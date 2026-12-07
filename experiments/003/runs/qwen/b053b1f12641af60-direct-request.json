@@ -1,0 +1,140 @@
+{
+  "model": "local",
+  "temperature": 0,
+  "seed": 20261208,
+  "max_tokens": 768,
+  "cache_prompt": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "scene_graph",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "enum": [
+                    "n1",
+                    "n2",
+                    "n3",
+                    "n4",
+                    "n5",
+                    "n6",
+                    "n7",
+                    "n8",
+                    "n9",
+                    "n10",
+                    "n11",
+                    "n12"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "person",
+                    "dog",
+                    "bicycle",
+                    "horse",
+                    "chair",
+                    "table",
+                    "bottle",
+                    "cup",
+                    "wine glass",
+                    "hat"
+                  ]
+                },
+                "bbox": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "bbox"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "subject_id": {
+                  "type": "string",
+                  "enum": [
+                    "n1",
+                    "n2",
+                    "n3",
+                    "n4",
+                    "n5",
+                    "n6",
+                    "n7",
+                    "n8",
+                    "n9",
+                    "n10",
+                    "n11",
+                    "n12"
+                  ]
+                },
+                "predicate": {
+                  "type": "string",
+                  "enum": [
+                    "on",
+                    "holding",
+                    "wearing",
+                    "riding"
+                  ]
+                },
+                "object_id": {
+                  "type": "string",
+                  "enum": [
+                    "n1",
+                    "n2",
+                    "n3",
+                    "n4",
+                    "n5",
+                    "n6",
+                    "n7",
+                    "n8",
+                    "n9",
+                    "n10",
+                    "n11",
+                    "n12"
+                  ]
+                }
+              },
+              "required": [
+                "subject_id",
+                "predicate",
+                "object_id"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "nodes",
+          "edges"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "prompt": "Construct a scene graph from this image. Only include objects visibly present. Use only these object labels: person, dog, bicycle, horse, chair, table, bottle, cup, wine glass, hat. Use only these relation labels: on, holding, wearing, riding. Give each distinct object an ID n1 to n12, and a bbox as integer [xmin,ymin,xmax,ymax] from 0 to 1000 in original image coordinates. Use at most 12 objects and 12 relations. Each relation must connect existing IDs. Do not invent unseen relations. Return empty arrays when uncertain.",
+  "image_sha256": "587c8ae8dd930fa57b02cc9313a954548dc0fe0ba6053decb164f7748e1517b8",
+  "given_nodes": null,
+  "coordinate_adjustments": []
+}
