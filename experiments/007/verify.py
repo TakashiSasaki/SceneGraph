@@ -1,0 +1,6 @@
+import json,hashlib,collections
+from pathlib import Path
+H=Path(__file__).resolve().parent;B=H.parent/'003';imgs=[json.loads(s) for s in (B/'images.jsonl').read_text(encoding='utf8').splitlines()];counts=collections.Counter()
+for img in imgs:
+ i=img['id'];im=(B/img['path']).read_bytes();assert hashlib.sha256(im).hexdigest()==img['sha256'];q=H/'runs/qwen4';o=H.parent/'004/runs/direct1536';r=json.loads((q/(i+'-direct.json')).read_text());a=json.loads((q/(i+'-direct-request.json')).read_text());b=json.loads((o/(i+'-direct-request.json')).read_text());resp=json.loads((q/(i+'-direct-response.txt')).read_text());assert a['image_sha256']==b['image_sha256']==r['image_sha256']==img['sha256'];assert a['prompt']==b['prompt'] and a['response_format']==b['response_format'] and a['max_tokens']==b['max_tokens']==1536 and a['temperature']==b['temperature']==0 and a['seed']==b['seed']==20261208 and a['cache_prompt']==b['cache_prompt']==False;assert a['chat_template_kwargs']['reasoning_effort']=='off';counts[r['status']]+=1;counts['cached:'+str(resp.get('usage',{}).get('prompt_tokens_details',{}).get('cached_tokens','missing'))]+=1
+(H/'verification.json').write_text(json.dumps(dict(counts),indent=2),encoding='utf8');print(dict(counts))
