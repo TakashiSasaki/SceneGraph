@@ -1,0 +1,1 @@
+GT subject: green; GT object: yellow; RelTR subject: red; RelTR object: cyan. Query IDs are in make_failure_overlays.py. Images are derived from Open Images CC BY 2.0 images; original authors and links are recorded in ../../../001/ATTRIBUTION.md. These overlays are illustrative, not new annotation.
