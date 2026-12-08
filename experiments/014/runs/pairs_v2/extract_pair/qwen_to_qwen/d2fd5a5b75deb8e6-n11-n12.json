@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0497,0.04739,0.94949,0.95444]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0497,0.04739,0.94949,0.95444]}]\nDescription: A tall, clear glass filled with a bubbly, golden liquid—likely champagne or sparkling wine—sits on a dark, textured surface, possibly a table. Inside the glass, a large, red strawberry is floating near the top, partially submerged. Below it, a small, white, circular object, resembling a miniature plate or a floating coaster, holds several small, golden-brown, bite-sized items that look like miniature pastries or candied fruits, each topped with a tiny red garnish. A yellow straw is inserted into the drink, positioned near the top of the glass. The glass is in the foreground, and the background is blurred, suggesting a shallow depth of field. No people or actions are visible; the image focuses solely on the drink and its contents.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n11-n12.json",
+    "source_sha256": "527abc057725bbd9d54fe2442058fa14c2cf10381ad705c922fbd5f72c6a1d8c"
+  },
+  "utc": "2026-12-08T13:54:09Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738049,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":318,\"total_tokens\":330,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XHKVNaTXhlkl5pTZnKgq4axWmeajZPxL\",\"timings\":{\"cache_n\":0,\"prompt_n\":318,\"prompt_ms\":89.97,\"prompt_per_token_ms\":0.2829245283018868,\"prompt_per_second\":3534.5115038346116,\"predicted_n\":12,\"predicted_ms\":159.6,\"predicted_per_token_ms\":14.509090909090908,\"predicted_per_second\":68.92230576441104}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

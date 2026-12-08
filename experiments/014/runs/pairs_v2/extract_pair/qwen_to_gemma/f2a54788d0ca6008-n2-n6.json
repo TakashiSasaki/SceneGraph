@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.45696,0.0,0.95423,0.95115]},{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04626,0.12072,0.47354,0.91161]}]\nDescription: The image shows an outdoor café or patio scene with several people seated at tables.\n\n- A man in the foreground, wearing a red and white plaid shirt and glasses, is partially visible, looking down at a table.\n- To his left, another person is seated at a green metal table, wearing a red top and shorts, with their feet in sandals. They are holding a black object, possibly a phone or a small bag.\n- To the right, a person in a white shirt and dark pants is seated in a green plastic chair, with their hands resting on their lap. They are looking down, possibly at something in their hands or on their lap.\n- On the green metal table, there is a white cup and saucer, a black smartphone, and a small black object that might be a bottle or a container.\n- The scene is set on a paved surface with some grass or plants visible in the background, suggesting an outdoor setting.\n\nThere is no clear indication of direct interaction or action between the people, such as one person doing something to another. The people appear to be engaged in individual activities, such as using a phone or drinking. The image captures a casual, everyday moment at an outdoor café.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f2a54788d0ca6008-n2-n6.json",
+    "source_sha256": "543c873a3e256a25cba1bcc831ac8d06d7d91740b287a94b0419c7d1c7c3edcd"
+  },
+  "utc": "2026-12-08T14:08:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738913,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":410,\"total_tokens\":425,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gaXl5kEGjJoPraZH7rpTV9P1IaNpl7s3\",\"timings\":{\"cache_n\":0,\"prompt_n\":410,\"prompt_ms\":129.424,\"prompt_per_token_ms\":0.31566829268292684,\"prompt_per_second\":3167.8823093089377,\"predicted_n\":15,\"predicted_ms\":264.721,\"predicted_per_token_ms\":18.90864285714286,\"predicted_per_second\":52.88586851817574}}",
+  "finish_reason": "stop",
+  "seconds": 0.39100000029429793
+}

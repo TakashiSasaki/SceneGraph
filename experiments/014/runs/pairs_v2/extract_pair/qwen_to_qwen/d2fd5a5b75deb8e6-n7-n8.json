@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.72312,0.40772,0.9989,0.95123]},{\"id\":\"n8\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04852,0.04538,0.26386,0.38803]}]\nDescription: The image shows a close-up of a table with several small glass bowls and a champagne flute, all resting on a dark, perforated metal surface.\n\n- In the center, there is a tall, slender champagne flute filled with a clear, bubbly liquid, likely champagne or sparkling wine. The glass is in the foreground and is the most prominent object.\n- To the left of the flute, there is a small glass bowl containing what appear to be roasted potato chips or similar fried snacks.\n- Behind the potato chips, another small glass bowl holds a mix of nuts, possibly almonds or peanuts.\n- To the right of the flute, there is a small glass bowl filled with what looks like croutons or small fried bread pieces, with a spoon resting inside.\n- Behind the croutons, another small glass bowl contains a mix of small, round, light-colored items, possibly dried beans or seeds, with a spoon also in it.\n- A small white napkin or paper wrapper is visible on the table, near the center, behind the flute.\n- The table surface is dark and has a grid-like pattern of holes.\n\nThere is no indication of any human activity or interaction in the image. No one is visible, and no one is doing anything to anyone. The objects are simply arranged on the table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n7-n8.json",
+    "source_sha256": "74fcfde2b48eb5f1776e692db3f147efba079fffb15744a6e42726ccf7cfc7c4"
+  },
+  "utc": "2026-12-08T13:54:04Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738045,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":424,\"total_tokens\":436,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8h8PkmzXC6zN2K9Exe0FZIFq3cZB7L4S\",\"timings\":{\"cache_n\":0,\"prompt_n\":424,\"prompt_ms\":105.851,\"prompt_per_token_ms\":0.2496485849056604,\"prompt_per_second\":4005.630556159129,\"predicted_n\":12,\"predicted_ms\":159.417,\"predicted_per_token_ms\":14.492454545454546,\"predicted_per_second\":69.00142393847582}}",
+  "finish_reason": "stop",
+  "seconds": 0.2820000001229346
+}

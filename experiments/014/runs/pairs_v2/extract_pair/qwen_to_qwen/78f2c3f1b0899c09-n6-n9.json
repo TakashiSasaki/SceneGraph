@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71501,0.04612,0.95334,0.60061]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.02636,0.32974,0.26365,0.95275]}]\nDescription: In a conference room, several people are seated at tables, appearing to be in a meeting or hearing. The room has gray carpeting, white walls, and a wooden door with a gold handle in the background.\n\nOn the left, a man in a dark suit, blue shirt, and patterned tie sits in a black office chair. He is holding a pen and looking at a woman across from him. On his table are papers, a water bottle, and a nameplate that reads “Mary McFadden, The Hon. Ms. McFadden.”\n\nNext to him, a man in a white shirt and tie sits at a table, looking at the woman across from him. He is holding a pen and appears to be listening or preparing to speak.\n\nAcross from them, a woman with long dark hair, wearing a black top and a scarf, sits at a table. She is looking at the man in the dark suit. Her table has papers, a water bottle, and a nameplate that reads “Chief Justice, Mr. Joseph.”\n\nBehind her, a woman in a white blouse sits at a table, looking at the man in the dark suit. She is holding a pen and appears to be taking notes.\n\nTo the right, a man in a pink shirt and tie sits with his legs crossed, looking at the group. He is holding a tablet. Next to him, a woman with short blonde hair, wearing a black top, sits with her legs crossed, looking at the group. She is holding a tablet.\n\nIn the foreground, a man in a dark suit is seated with his back to the camera, facing the group. His table has papers, a water bottle, and a folder.\n\nThe people are seated around tables, facing each other, suggesting a formal or official gathering. The man in the dark suit appears to be speaking or presenting, while the others are listening or taking notes. The nameplates indicate the presence of a judge and a legal representative. The overall atmosphere is professional and serious.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n6-n9.json",
+    "source_sha256": "5d14b81a0fa5e79bc860ff3ee8f81f158e9926309186fd7367e1e2c5b8ca1499"
+  },
+  "utc": "2026-12-08T13:51:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737891,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":565,\"total_tokens\":577,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Qr4rpZogbXVbdMuf0Slh3CPOhi2sbaIO\",\"timings\":{\"cache_n\":0,\"prompt_n\":565,\"prompt_ms\":140.213,\"prompt_per_token_ms\":0.24816460176991148,\"prompt_per_second\":4029.5835621518695,\"predicted_n\":12,\"predicted_ms\":158.968,\"predicted_per_token_ms\":14.451636363636363,\"predicted_per_second\":69.19631623974637}}",
+  "finish_reason": "stop",
+  "seconds": 0.3440000000409782
+}

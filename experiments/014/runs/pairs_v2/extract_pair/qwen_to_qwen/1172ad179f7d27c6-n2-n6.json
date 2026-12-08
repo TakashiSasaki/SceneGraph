@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.68463,0.04596,1.0,0.38062]},{\"id\":\"n6\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04846,0.62062,0.66968,0.95396]}]\nDescription: A Vietnamese-style coffee, known as phin coffee, is served on a white saucer on a wooden table. The coffee is in a clear glass, and a metal phin filter sits on top of it. The filter is covered with a metal lid. The coffee is dark and has a layer of foam on top. In the background, there is a potted plant with large green leaves. A white chair is partially visible to the right. A person’s arm and part of their body are visible on the left, but their actions are not clear. The image does not show any direct interaction between the objects or people.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1172ad179f7d27c6-n2-n6.json",
+    "source_sha256": "a45ce4d836948736a3d46acfefff8faa496019522fb33119bf237d7335b5dc5f"
+  },
+  "utc": "2026-12-08T13:55:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738155,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":281,\"total_tokens\":293,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PsVFC4x4YSi9kuOSZYVtPNp9CIFOvP3w\",\"timings\":{\"cache_n\":0,\"prompt_n\":281,\"prompt_ms\":79.567,\"prompt_per_token_ms\":0.2831565836298932,\"prompt_per_second\":3531.6148654592985,\"predicted_n\":12,\"predicted_ms\":158.05,\"predicted_per_token_ms\":14.368181818181819,\"predicted_per_second\":69.59822840873142}}",
+  "finish_reason": "stop",
+  "seconds": 0.25
+}

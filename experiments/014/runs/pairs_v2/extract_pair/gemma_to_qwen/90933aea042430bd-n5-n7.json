@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.58238,0.09425,1.0,0.99781]},{\"id\":\"n7\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04914,0.04819,0.37475,0.19294]}]\nDescription: This is a black and white photograph featuring two men seated next to each other.\n\n**Visible Objects and People:**\n\n*   **Two Men:** Both men are seated, facing generally toward the viewer.\n    *   The man on the left is wearing a light-colored, possibly denim or canvas, jacket over what appears to be a shirt. He is wearing a wide-brimmed hat.\n    *   The man on the right is wearing a dark jacket or vest. He is also wearing a hat.\n*   **Seating:** The men are sitting on a wooden structure, which appears to be a bench or porch railing.\n*   **Background:** Behind the men, there is a wooden building structure, possibly a cabin or house, with visible window frames.\n\n**Relationships and Actions:**\n\n*   The two men are positioned side-by-side, suggesting they are together.\n*   The man on the left has his hands resting in his lap or on his legs.\n*   The man on the right has his hands clasped or resting in front of him.\n*   No specific actions are clearly depicted where one person is actively doing something *to* the other; they appear to be posing or resting together.\n\n**Summary:**\n\nTwo men, both wearing hats, are seated on a wooden surface in front of a wooden building. They are positioned next to each other.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n5-n7.json",
+    "source_sha256": "e594bf04720ab79df3a69dc8dc9d938e07749284aa3c81055e02debd0dd06c0c"
+  },
+  "utc": "2026-12-08T14:00:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738460,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":431,\"total_tokens\":443,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-6C6WIowvawakvQ0UzqWJDavugHs5DN19\",\"timings\":{\"cache_n\":0,\"prompt_n\":431,\"prompt_ms\":107.169,\"prompt_per_token_ms\":0.24865197215777263,\"prompt_per_second\":4021.6853754350605,\"predicted_n\":12,\"predicted_ms\":160.124,\"predicted_per_token_ms\":14.556727272727272,\"predicted_per_second\":68.69676001099148}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

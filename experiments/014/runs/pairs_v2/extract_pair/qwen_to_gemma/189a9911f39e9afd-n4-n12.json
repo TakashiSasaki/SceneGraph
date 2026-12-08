@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.64699,0.04808,0.95157,0.94892]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04613,0.67093,0.66083,0.95244]}]\nDescription: The image shows a white, three-tiered cake stand with a decorative, lace-like pattern on its base. On the top tier, there is a wedding cake topper featuring two small figurines of a bride and groom, holding hands and standing beneath a heart-shaped arch. The topper is adorned with white lace and a small, decorative bow.\n\nTo the right of the cake stand is a tall, clear glass vase with a narrow neck and a wider base, holding a single green stem with a few white flowers at the top. The vase is placed on a flat surface.\n\nThe cake stand and vase are both on a white surface, likely a table or countertop. In the background, there is a blurred, greenish area that appears to be a plant or foliage, and a dark, possibly wooden, surface behind it. The overall scene suggests a wedding or celebratory setting, with the cake topper as the centerpiece. No one is doing anything; the objects are stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n4-n12.json",
+    "source_sha256": "9fd165c67e3355c45302fafad886af52fe3765d82e59918f03b0ab36de6027f7"
+  },
+  "utc": "2026-12-08T14:13:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739228,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":362,\"total_tokens\":377,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QiyD6kB9DRrTTAMbpV0AClefiT8Aiglh\",\"timings\":{\"cache_n\":0,\"prompt_n\":362,\"prompt_ms\":119.669,\"prompt_per_token_ms\":0.33057734806629835,\"prompt_per_second\":3025.010654388355,\"predicted_n\":15,\"predicted_ms\":263.376,\"predicted_per_token_ms\":18.812571428571427,\"predicted_per_second\":53.155944353319974}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

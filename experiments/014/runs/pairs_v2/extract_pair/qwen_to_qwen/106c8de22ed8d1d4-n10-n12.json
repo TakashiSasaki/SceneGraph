@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n10\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05088,0.67551,0.65508,0.95024]},{\"id\":\"n12\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.2085,0.05112,0.94404,0.95024]}]\nDescription: The image shows a close-up of a clear wine glass sitting on a white tablecloth. To the left of the glass, the handle of a silver fork is visible, resting on the tablecloth. The glass is empty and upright. The background is dark and out of focus, so no other objects or people can be clearly identified. There is no indication of any action or interaction occurring.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n10-n12.json",
+    "source_sha256": "d8e9d0305d27701270bb88ef3c94dd1c2b2d54c278b09603317ab540dbb3bea9"
+  },
+  "utc": "2026-12-08T13:55:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738129,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":239,\"total_tokens\":251,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UtjR497WDB8qUqlrD0VhvbgFIo0arBRl\",\"timings\":{\"cache_n\":0,\"prompt_n\":239,\"prompt_ms\":76.775,\"prompt_per_token_ms\":0.32123430962343097,\"prompt_per_second\":3112.9925105828715,\"predicted_n\":12,\"predicted_ms\":157.806,\"predicted_per_token_ms\":14.346000000000002,\"predicted_per_second\":69.70584134950508}}",
+  "finish_reason": "stop",
+  "seconds": 0.25
+}

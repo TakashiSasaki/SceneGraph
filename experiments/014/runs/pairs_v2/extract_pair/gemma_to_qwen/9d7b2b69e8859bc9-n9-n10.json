@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.05003,0.04817,0.48972,0.95439]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.48972,0.04817,0.95254,0.95439]}]\nDescription: This image is very blurry and out of focus, making it difficult to definitively identify specific objects or actions.\n\nHowever, based on the visible light and shapes, here is a description:\n\n*   **Visible Objects:** There are areas of bright, warm, yellowish-white light, suggesting a strong light source (like sunlight). There are also some green and darker shapes in the upper portion of the image, which appear to be foliage or leaves. In the lower right portion, there is a lighter, rounded object that might be part of a dish or table setting.\n*   **Relationships:** The bright light illuminates the scene, casting a warm glow over the objects. The green foliage is positioned above the lighter elements.\n*   **Actions:** No clear actions are visible. No person or object is clearly shown performing an action upon another.\n\n**In summary, the image is an abstract, bright, and blurry scene featuring warm light and some green foliage.**",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n9-n10.json",
+    "source_sha256": "c3ad39f21b3665569533ac8570488658fd47f1e14d4883305a4dff8565cabfe3"
+  },
+  "utc": "2026-12-08T14:01:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738480,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":353,\"total_tokens\":365,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-g2Sz3J4eUNDq8eVK1vanslvlRhHiKpRn\",\"timings\":{\"cache_n\":0,\"prompt_n\":353,\"prompt_ms\":98.667,\"prompt_per_token_ms\":0.27950991501416433,\"prompt_per_second\":3577.6906159100813,\"predicted_n\":12,\"predicted_ms\":159.104,\"predicted_per_token_ms\":14.464,\"predicted_per_second\":69.13716814159291}}",
+  "finish_reason": "stop",
+  "seconds": 0.2820000001229346
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.45324,0.106,0.99481,1.0]},{\"id\":\"n3\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04759,0.04846,0.99896,1.0]}]\nDescription: A man with a white beard and mustache, wearing a dark blue polo shirt, blue jeans, and brown leather suspenders, stands with his hands on his hips. He is wearing a dark cowboy hat and has rings on his fingers. He is standing next to a large brown longhorn cow, which has very long, curved white horns. The cow is wearing a brown leather halter with decorative stitching and is attached to a red metal fence. The man is positioned to the right of the cow, looking toward the camera. Behind the man and the cow, there is a saddle mounted on a horse or a stand, though the horse is not fully visible. The background is a light-colored building with steps. The man appears to be posing with the cow, possibly at a rodeo or livestock event.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\86463a5a7dcb1a69-n1-n3.json",
+    "source_sha256": "83488f9ee4e3cd76fdce725865b3f6fdb392b3b4a9d70ba60cba4719e2d68b4d"
+  },
+  "utc": "2026-12-08T13:53:18Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737998,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":311,\"total_tokens\":323,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ae4rLilh8tgidBd0v6EeFAQ0stj08Wyw\",\"timings\":{\"cache_n\":0,\"prompt_n\":311,\"prompt_ms\":88.494,\"prompt_per_token_ms\":0.2845466237942122,\"prompt_per_second\":3514.3625556534907,\"predicted_n\":12,\"predicted_ms\":157.462,\"predicted_per_token_ms\":14.314727272727271,\"predicted_per_second\":69.85812449987934}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04894,0.0463,0.46976,0.84655]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.46976,0.67521,0.9979,0.95339]}]\nDescription: This image displays a still life arrangement featuring several objects on a dark, textured surface, likely a table.\n\n**Visible Objects:**\n\n*   **Tall Glass:** A prominent, tall, clear glass occupies the left side of the image. It contains a beverage, which has a reddish, textured topping (possibly fruit or a garnish).\n*   **Beverage/Contents:** The glass holds a liquid and the aforementioned topping.\n*   **Small Bowls/Dishes:** There are at least three small, shallow bowls or dishes visible on the right side of the image.\n    *   One bowl contains small, light-colored, granular items (possibly nuts or small snacks).\n    *   Another bowl, in the foreground, contains small, irregularly shaped, golden-brown pieces (possibly roasted nuts or small pastries).\n    *   A third bowl is partially visible behind the others.\n*   **Background Elements:**\n    *   A light-colored, possibly white or cream-colored, object is visible behind the glass, which appears to be a piece of fabric or a serving item.\n    *   Further in the background, there is a blurred area suggesting an interior setting, including what looks like a window or wall with a muted, earthy tone.\n*   **Utensil:** A silver-colored spoon is resting near the bowls on the right side.\n\n**Relationships and Actions:**\n\n*   The glass is positioned to the left of the bowls.\n*   The spoon is positioned near the bowls on the right.\n*   The bowls are arranged on the dark surface.\n*   No direct action is depicted; the objects are stationary. No person is visible performing an action on any of the objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n3-n7.json",
+    "source_sha256": "1fa49c90aa4e738f9387ddef12b11b37546165974ef5179bc8124a920880bcc1"
+  },
+  "utc": "2026-12-08T14:01:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738489,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":504,\"total_tokens\":516,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-rSUNwBHQHobjpoTvxYCFbwQ9df8rbgIi\",\"timings\":{\"cache_n\":0,\"prompt_n\":504,\"prompt_ms\":128.641,\"prompt_per_token_ms\":0.25524007936507936,\"prompt_per_second\":3917.879991604543,\"predicted_n\":12,\"predicted_ms\":175.07,\"predicted_per_token_ms\":15.915454545454544,\"predicted_per_second\":62.83201005312161}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

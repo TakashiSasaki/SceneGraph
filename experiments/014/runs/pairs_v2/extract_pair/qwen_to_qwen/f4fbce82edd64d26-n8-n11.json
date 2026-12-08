@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.72016,0.04737,0.95098,0.35938]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04869,0.55938,0.36344,0.95138]}]\nDescription: The image shows a blurry, close-up view of a table setting, likely at a wedding or formal event. Visible objects include:\n\n- A large, bright red flower arrangement in a clear glass vase. The flowers are in the foreground and appear to be the main focus.\n- A small, round, golden-brown object, possibly a piece of bread or a pastry, resting on the table near the vase.\n- A pair of dark sunglasses lying on the table, to the left of the vase.\n- In the background, there are other out-of-focus elements, including what looks like another floral arrangement, a lit candle, and possibly other tableware or decorations. The background is very blurry, making it hard to distinguish specific items.\n\nThere is no clear indication of any person or action occurring. No one is visible, and no one is doing anything to anyone. The objects are stationary on the table. The image is a still shot of a decorated table scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n8-n11.json",
+    "source_sha256": "1629a1112eaa9cbd03e6b230a0bc26c59f64aa1a29861acc1f4424fc2b0134a9"
+  },
+  "utc": "2026-12-08T13:55:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738150,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":354,\"total_tokens\":366,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-4LUytsx4UCHCBmzZrmC5W5K6IUxdx2cl\",\"timings\":{\"cache_n\":0,\"prompt_n\":354,\"prompt_ms\":91.758,\"prompt_per_token_ms\":0.25920338983050845,\"prompt_per_second\":3857.9742365788275,\"predicted_n\":12,\"predicted_ms\":158.128,\"predicted_per_token_ms\":14.375272727272726,\"predicted_per_second\":69.56389760194274}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

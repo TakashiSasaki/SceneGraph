@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.0,1.0,0.999]},{\"id\":\"n5\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.314,0.045,0.47]}]\nDescription: In this image, there is a large, roughly rectangular, light-colored object resting on a brown surface, which appears to be a table or workbench. This large object looks like a mold or a piece of sculpted material, and its top surface is a reddish-brown color with numerous small, white, circular indentations scattered across it. The edges of this object are thick and uneven.\n\nTo the upper left of the main object, there is a stack of light-colored, rectangular pieces of material, possibly wood or cardboard. Next to this stack, there is a clear plastic bottle containing a liquid, and some white, crinkled plastic sheeting is visible behind the main object.\n\nTo the upper right, there is a wooden surface or plank, which appears to be stained or painted with yellow and brown colors.\n\nThe overall scene suggests a workspace where crafting or sculpting is taking place. No people are visible, so it is not possible to describe who is doing what to whom.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\554fd125a75491c5-n1-n5.json",
+    "source_sha256": "c8e087ebee2cb871d8f69e78e30e0c8997d54169ba5619cec1de31f4d93e07e2"
+  },
+  "utc": "2026-12-08T14:01:43Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738503,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":333,\"total_tokens\":345,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FWgFoYFEzmthydgCeRni1iL9PFKmX6aU\",\"timings\":{\"cache_n\":0,\"prompt_n\":333,\"prompt_ms\":86.902,\"prompt_per_token_ms\":0.260966966966967,\"prompt_per_second\":3831.9026029320385,\"predicted_n\":12,\"predicted_ms\":157.456,\"predicted_per_token_ms\":14.314181818181817,\"predicted_per_second\":69.86078650543644}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

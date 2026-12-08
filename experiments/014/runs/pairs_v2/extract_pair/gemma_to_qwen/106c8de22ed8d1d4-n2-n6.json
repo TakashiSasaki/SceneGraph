@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04852,0.31718,0.9978]},{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.85111,0.5759,0.95155,0.86815]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person whose torso and arms are visible, wearing a white, button-up shirt and a dark, pinstriped apron or waist covering. This person appears to be standing or leaning over a table.\n*   Part of another person is visible in the background, near a table setting, but their actions are unclear.\n\n**Objects and Relationships:**\n*   **Furniture:** There is a wooden chair with a brown upholstered seat visible on the left side of the image. There is also a white tablecloth covering a table in the foreground.\n*   **Table Setting (Foreground):** On the white tablecloth, there is a plate containing food. The food appears to be a piece of cooked meat (possibly fish or poultry) topped with some green garnish, served with what looks like a yellow sauce or garnish. Next to the plate, there is a folded white napkin. To the right of the plate, there are two empty wine glasses. Below the plate, there is a knife resting on the tablecloth.\n*   **Table Setting (Background):** In the background, there is another table covered with a white cloth. On this table, there are some dishes and what looks like a small, round, golden-brown item (perhaps a pastry or dish) on a plate.\n*   **Interaction:** The person in the foreground, wearing the apron, is positioned near the foreground table, suggesting they might be serving or attending to the meal. The relationship between the person and the food/table is one of service or presentation.\n\n**Summary of Actions:**\nThe person in the apron is positioned near the dining setup. The objects are arranged for a meal. It is uncertain what the person is actively doing to the food or the other person in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n2-n6.json",
+    "source_sha256": "3653b8f333d04f06604ff4c3668de212520078365cf113c4d922cec9acb44548"
+  },
+  "utc": "2026-12-08T14:02:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738567,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":535,\"total_tokens\":547,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hzlusYrZf1kB0MQbk4zId3hbvzfeKSbf\",\"timings\":{\"cache_n\":0,\"prompt_n\":535,\"prompt_ms\":129.161,\"prompt_per_token_ms\":0.24142242990654206,\"prompt_per_second\":4142.117202561145,\"predicted_n\":12,\"predicted_ms\":158.112,\"predicted_per_token_ms\":14.373818181818182,\"predicted_per_second\":69.57093705727586}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

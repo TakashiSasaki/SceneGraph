@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.767,0.04869,0.818,0.15931]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.32049,1.0,1.0]}]\nDescription: This image appears to be taken at a social gathering or event, likely a dinner or reception, given the table setting.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible, mostly seated or standing around a long table.\n    *   On the left, a man in a light blue shirt and bow tie is visible.\n    *   In the center-left, a woman with dark hair and a light-colored top is visible, smiling.\n    *   In the center, a man wearing a dark vest over a white shirt and bow tie is visible, also smiling.\n    *   To the right, several other people are visible in the background, including a man in a light-colored jacket.\n*   **Table:** A long table dominates the foreground and middle ground. It is covered with a light-colored tablecloth.\n*   **Table Settings:** On the table, there are various items suggesting a meal or decoration:\n    *   Glasses and plates are visible.\n    *   There are floral arrangements, notably some bright red flowers on the right side of the table.\n    *   Candles or small lights are present, including a prominent lit candle in a pink holder in the lower left foreground.\n*   **Background:** The background suggests an indoor setting with some textured or paneled walls.\n\n**Actions and Interactions:**\n\n*   The people in the image appear to be socializing and enjoying the event, as several individuals are smiling and looking toward each other or generally in the direction of the camera/event.\n*   No specific, direct actions between individuals are clearly discernible (e.g., one person handing something to another). They are gathered together at the table.\n\n**Uncertainties:**\n\n*   The exact nature of the event (e.g., wedding, party) is uncertain.\n*   The relationship between the individuals is uncertain.\n*   The specific actions of all individuals are unclear due to cropping and focus.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n5-n10.json",
+    "source_sha256": "7d63e1aef6c9bfd22939d7d8c2c10cee50602c981cfb706dd4f82bddcc668977"
+  },
+  "utc": "2026-12-08T14:03:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738601,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":536,\"total_tokens\":548,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-JbZxCV5z38gcuym77mObXmoU5hKRoKVG\",\"timings\":{\"cache_n\":0,\"prompt_n\":536,\"prompt_ms\":132.968,\"prompt_per_token_ms\":0.2480746268656716,\"prompt_per_second\":4031.0450634739186,\"predicted_n\":12,\"predicted_ms\":159.261,\"predicted_per_token_ms\":14.478272727272726,\"predicted_per_second\":69.06901250149126}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

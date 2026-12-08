@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.76759,0.0,0.95214,0.95161]},{\"id\":\"n8\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.0,0.24498,0.68867]}]\nDescription: In the image, a man with dark, medium-length hair is sitting on the ground, facing away from the camera. He is wearing a light-colored t-shirt and has a dark scarf or bandana around his neck. He has a tattoo on his left arm. He is positioned next to a bright orange and white traffic cone. In front of him, on the ground, is a dark jacket or piece of clothing.\n\nBehind him, there are several other people standing. One person, partially visible, is wearing brown pants and a dark top, and is holding a brown bag or satchel. Another person, to the right, is wearing black pants and a dark top, and is holding a black plastic bag. A third person, on the far right, is wearing a blue top and camouflage pants, and is holding a red bottle. A fourth person, mostly obscured, is wearing a green top and dark pants.\n\nIn the background, there is a brick wall and a pink bicycle leaning against it. The bicycle has a black handlebar and a black seat. The scene appears to be outdoors on a sidewalk or street. No one is clearly interacting with the man sitting on the ground, and no one is clearly doing anything to him. The man appears to be sitting quietly, possibly waiting or resting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n5-n8.json",
+    "source_sha256": "01d87e139c6cfe0c3c22ee3783b24782dc27e7108afbf06504dd1574d4c5f421"
+  },
+  "utc": "2026-12-08T13:50:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737836,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":410,\"total_tokens\":422,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ZsI08dWZIjr0LPcqdoWz5SKXKzamovMU\",\"timings\":{\"cache_n\":0,\"prompt_n\":410,\"prompt_ms\":111.76,\"prompt_per_token_ms\":0.27258536585365856,\"prompt_per_second\":3668.5755189692195,\"predicted_n\":12,\"predicted_ms\":159.679,\"predicted_per_token_ms\":14.516272727272728,\"predicted_per_second\":68.88820696522397}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

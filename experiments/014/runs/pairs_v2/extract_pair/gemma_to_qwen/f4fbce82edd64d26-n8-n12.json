@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.89368,0.04701,0.95523,0.35659]},{\"id\":\"n12\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.0465,0.48757,0.12708,0.95194]}]\nDescription: This image appears to be a photograph taken at a formal gathering or dinner, likely indoors.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible, primarily seated around a long table.\n    *   In the foreground, there are at least two individuals whose upper bodies are visible. One person on the left is wearing light-colored clothing. Another person, centrally located, is wearing a dark vest over a lighter shirt and appears to be interacting with the person next to them.\n    *   Further back, other guests are seated at the table.\n*   **Table Setting:** A long table is covered with a white tablecloth. The table is set with various items, including:\n    *   Place settings (plates, silverware, though details are blurry).\n    *   Glasses and cups.\n    *   Centerpieces or decorative items, including some red flowers visible in the background.\n*   **Lighting/Ambiance:** The scene is brightly lit, with some visible light sources in the foreground (bottom left).\n\n**Actions and Interactions:**\n\n*   The central figure in the foreground seems to be engaged in an interaction with the person to their left. The central figure's hands are raised or positioned near the other person, suggesting they might be speaking, gesturing, or participating in a toast or conversation.\n*   The other people are seated at the table, suggesting they are dining or socializing together.\n\n**Uncertainties:**\n\n*   The specific actions of the individuals are unclear due to the blurriness of the image. It is uncertain exactly what is being said or done between the people.\n*   The exact nature of the event (e.g., wedding, banquet) cannot be determined from the image alone.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n8-n12.json",
+    "source_sha256": "91ff91b3d3cb7fce9fcd67739ff175cd254eadb391f0c8c751b96ca9676f4c7a"
+  },
+  "utc": "2026-12-08T14:03:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738606,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":513,\"total_tokens\":525,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mlV4iJkugefXHc8gY65s7uzH6QgNGmUa\",\"timings\":{\"cache_n\":0,\"prompt_n\":513,\"prompt_ms\":130.13,\"prompt_per_token_ms\":0.25366471734892787,\"prompt_per_second\":3942.211634519327,\"predicted_n\":12,\"predicted_ms\":158.557,\"predicted_per_token_ms\":14.414272727272726,\"predicted_per_second\":69.375681931419}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

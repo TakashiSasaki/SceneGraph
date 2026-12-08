@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04554,0.0,0.57231,0.88588]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.81846,0.88588,0.95138,0.95186]}]\nDescription: The image shows a partial view of a person standing on a sidewalk next to a brick wall. The person is wearing dark blue jeans, a light-colored top, and light-colored sneakers. Their left arm is bent, and they are holding a green object, possibly a bag or a phone, in their left hand. To the right of the person, a bicycle with a light blue or teal rim is leaning against the brick wall. The bicycle’s front wheel is visible, and part of the frame and handlebars can be seen. The sidewalk has a small piece of litter, possibly a crumpled paper or plastic wrapper, near the bottom right corner. The person’s posture suggests they are standing still, possibly waiting or observing something. There is no clear indication of any action being performed by the person or the bicycle. The image is blurry, making precise details difficult to discern.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n6-n11.json",
+    "source_sha256": "b8ea04a9fac3e7af3b1689365f3336ee40908faaeef28e030813c65202f2fa7f"
+  },
+  "utc": "2026-12-08T14:06:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738793,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":339,\"total_tokens\":354,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-YQDHAU0S2owlbL7cuCRLXMLvBm8dwgtj\",\"timings\":{\"cache_n\":0,\"prompt_n\":339,\"prompt_ms\":122.719,\"prompt_per_token_ms\":0.36200294985250736,\"prompt_per_second\":2762.408429012622,\"predicted_n\":15,\"predicted_ms\":269.765,\"predicted_per_token_ms\":19.26892857142857,\"predicted_per_second\":51.89702148165997}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

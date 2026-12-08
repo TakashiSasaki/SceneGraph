@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.16398,0.1562,0.95,0.95221]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04951,0.048,0.23266,0.20257]}]\nDescription: In this image, there are several visible objects arranged around what appears to be a dining setting.\n\n**Visible Objects:**\n\n*   **Table:** A white tablecloth covers a table.\n*   **Food:** There is a small dish on the table containing what looks like a dessert or small food item, possibly with some fruit or garnish.\n*   **Glassware:** At least one stemmed wine glass is visible on the table.\n*   **People/Body Parts:** Parts of at least two people are visible:\n    *   A person whose arm and hand are prominently featured on the right side of the image. This person has visible tattoos on their forearm.\n    *   Another person whose torso and possibly another arm are partially visible on the left side, seated in a chair.\n*   **Chairs:** At least two wooden chairs are visible. One is on the left, and another is partially visible on the right.\n\n**Relationships and Actions:**\n\n*   The food and glassware are placed **on** the white tablecloth.\n*   The people are seated **in** the chairs around the table.\n*   The person on the right has their hand resting near the edge of the table or possibly on the chair/another person.\n*   The person on the left is seated in a chair.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. The image captures a moment during a meal or gathering. The person on the right is positioned near the table, and the person on the left is seated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n4-n9.json",
+    "source_sha256": "640f56c6fe1242cc3ebfec2b52d2b68997de15e1c2ab2ba5ba4117a3d6f09a49"
+  },
+  "utc": "2026-12-08T14:02:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738573,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":475,\"total_tokens\":487,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-3NjWzgCl0ncdL5CZOC53Sysnhc4MQzm3\",\"timings\":{\"cache_n\":0,\"prompt_n\":475,\"prompt_ms\":117.463,\"prompt_per_token_ms\":0.24729052631578946,\"prompt_per_second\":4043.8265666635452,\"predicted_n\":12,\"predicted_ms\":159.22,\"predicted_per_token_ms\":14.474545454545455,\"predicted_per_second\":69.08679814093708}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

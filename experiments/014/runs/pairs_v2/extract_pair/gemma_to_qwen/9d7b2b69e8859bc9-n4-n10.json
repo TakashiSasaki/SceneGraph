@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.52294,0.0,0.95421,0.95172]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04705,0.44467,0.21701,0.87974]}]\nDescription: This image is a close-up shot featuring several objects, primarily related to dining or a tasting experience.\n\n**Visible Objects:**\n\n*   **Wine Glasses:** There are at least two prominent wine glasses visible. One is in the foreground, sharply focused, and appears to be filled with a clear liquid (likely white wine). Another glass is partially visible behind and to the right of the main glass.\n*   **Food/Serving Items:** In the background, there are blurred elements that appear to be food or serving platters. One area shows light-colored, possibly bread-like or cheese-like items.\n*   **Foliage/Plants:** In the upper left and center background, there is out-of-focus greenery and clusters of purple flowers, suggesting a natural or decorative setting.\n*   **Paper/Menu:** In the very bottom foreground, there is a piece of paper, possibly a menu or label, with visible text that includes the words \"DECITAS\" and \"NEWFRON.\"\n\n**Relationships and Actions:**\n\n*   The wine glasses are positioned in the foreground and middle ground, suggesting they are ready for use or have just been used.\n*   The food/serving items are situated behind the wine glasses, implying they are meant to accompany the drinks.\n*   The foliage and flowers form the backdrop, providing a decorative setting for the scene.\n*   The paper is resting on a surface in the immediate foreground, beneath the wine glasses.\n\n**Who does what to whom:**\n\nThere are no discernible people in the image, so no actions are being performed by people upon the objects. The objects are arranged in a static scene, suggesting preparation for a meal or tasting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n4-n10.json",
+    "source_sha256": "d3521372768b2fa903b136bda5791b0bfcc07d5ae5dedf38e58919c6747da6f4"
+  },
+  "utc": "2026-12-08T14:01:12Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738472,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":499,\"total_tokens\":511,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7Tsl5zj4zBXGmBd6Og7oqb56URC3fx8y\",\"timings\":{\"cache_n\":0,\"prompt_n\":499,\"prompt_ms\":119.86,\"prompt_per_token_ms\":0.2402004008016032,\"prompt_per_second\":4163.190388786918,\"predicted_n\":12,\"predicted_ms\":157.736,\"predicted_per_token_ms\":14.339636363636362,\"predicted_per_second\":69.73677537150682}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

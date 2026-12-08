@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n10\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04593,0.04923,0.1265,0.50154]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.59431,0.51631,0.95427,1.0]}]\nDescription: This is an indoor meeting or conference room with several people seated at tables. The perspective is from behind a man in a dark suit, who is seated in a black office chair and is facing away from the camera. He is not interacting with anyone directly.\n\nTo his left, there is a table with a clipboard, a bottle of water, and a notepad. In front of him, another table holds a similar setup: a clipboard, a bottle of water, and a notepad. A man in a dark suit and brown shoes is seated at this table, with his legs crossed, and he is looking toward the center of the room.\n\nTo the right, a woman with long dark hair, wearing a black top and a scarf, is seated at a table. She is looking down at her own notepad. Next to her, a man in a white shirt and tie is seated, looking toward the center of the room. He is holding a pen.\n\nFurther to the right, a man in a pink shirt is seated, with his legs crossed. He is holding a pen and looking toward the center of the room. He is seated next to a woman in a white top, who is also looking toward the center of the room.\n\nIn the center of the room, there is a table with a nameplate that reads “Chief Accountant.” A man in a dark suit is seated at this table, looking toward the center of the room. He is holding a pen.\n\nThe room has a carpeted floor and a white wall in the background. There are no visible windows or doors. The tables are white, and the chairs are black. The people are all seated, and there is no visible movement or interaction between them. The room appears to be a conference room or meeting room, and the people are likely attending a meeting or conference.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n10-n12.json",
+    "source_sha256": "35262b3d280e15f3844a48fd7790c1ce4e8233e6f50d8d7fc6b37fb8041b7cba"
+  },
+  "utc": "2026-12-08T14:08:12Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738892,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":534,\"total_tokens\":549,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-fy0fxxzHQNRLWegLo2DjGTVVMMVN6qgG\",\"timings\":{\"cache_n\":0,\"prompt_n\":534,\"prompt_ms\":175.719,\"prompt_per_token_ms\":0.32906179775280897,\"prompt_per_second\":3038.9428576306486,\"predicted_n\":15,\"predicted_ms\":263.742,\"predicted_per_token_ms\":18.838714285714286,\"predicted_per_second\":53.08217879594452}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

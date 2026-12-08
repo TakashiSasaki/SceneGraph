@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04859,0.03476,0.38679,0.79596]},{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.38679,0.0,0.95046,0.95238]}]\nDescription: This is a close-up, soft-focus image of what appears to be a table setting, likely for a meal or event.\n\n**Visible Objects:**\n\n*   **Glassware:** There are several pieces of glassware visible in the foreground and middle ground. They are somewhat blurred, suggesting they are close to the camera.\n*   **Bottles:** In the background, there are dark bottles, one of which is clearly visible on the left. These appear to be wine or similar bottles.\n*   **Foliage/Decorations:** There are blurred elements of green and reddish/purplish foliage or floral arrangements in the background, suggesting decoration.\n*   **Table Surface:** The objects are resting on a light-colored surface, likely a table.\n\n**Relationships and Actions:**\n\n*   The bottles and foliage are positioned behind the glassware.\n*   The glassware is in the foreground, partially obscuring the view of the bottles and decorations behind it.\n*   There are no discernible actions occurring between the objects; they are static items arranged on a surface.\n\n**Certainty:**\n\nI am certain that the image depicts tableware, bottles, and some kind of floral arrangement on a table. Due to the heavy blur (shallow depth of field), specific details about the contents of the bottles or the exact nature of the foliage are uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n2-n7.json",
+    "source_sha256": "529e638bc0f6ca3dab076aa89b3a22b73b9a09d187dc745e3e540cc2bfdfd645"
+  },
+  "utc": "2026-12-08T14:01:06Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738466,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":432,\"total_tokens\":444,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-oLNtjYHxGJfGSvFXA4pjOCWRHpf2gOYm\",\"timings\":{\"cache_n\":0,\"prompt_n\":432,\"prompt_ms\":105.433,\"prompt_per_token_ms\":0.24405787037037038,\"prompt_per_second\":4097.388863069437,\"predicted_n\":12,\"predicted_ms\":157.777,\"predicted_per_token_ms\":14.343363636363636,\"predicted_per_second\":69.71865354265832}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

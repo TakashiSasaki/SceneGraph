@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.79869,0.0,0.95345,0.95076]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0466,0.31962,0.26644,0.55629]}]\nDescription: This image shows a group of people outdoors, possibly in an urban or semi-urban setting, given the visible brickwork and pavement.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   On the left, there is a person with dark hair, facing toward the right, who appears to be holding or interacting with something near the bottom left.\n    *   In the center-left, there are at least two other people whose bodies are partially visible. One is wearing light-colored pants and a dark top, and another is wearing darker clothing.\n    *   In the center-right, there is a person wearing a bright blue top and camouflage-patterned pants. This person is standing prominently.\n    *   To the right of the person in blue and camo, there is another person wearing a light-colored top and dark pants.\n*   **Objects:**\n    *   A white and orange traffic cone is visible on the ground in the lower left quadrant.\n    *   A dark, possibly furry or cloth object (perhaps a bag or piece of clothing) is on the ground near the center-left.\n    *   A metal object, possibly part of a cart or equipment, with spokes is visible in the lower center.\n    *   In the background, there are brick walls and some greenery/foliage visible through an opening on the right.\n\n**Relationships and Actions:**\n\n*   The people are positioned near each other, suggesting they are gathered in the same area.\n*   The person on the far left appears to be looking down or interacting with something near the ground.\n*   The person in the blue top and camo pants is standing upright and facing generally toward the viewer's left.\n*   The person on the far right is standing next to the person in blue and camo.\n*   The traffic cone is resting on the ground.\n*   The metal object is resting on the ground in the foreground.\n\n**Who does what to whom:**\n\nThere are no clear, definitive actions shown where one person is actively doing something *to* another person. The people appear to be standing or gathered in proximity to each other and the objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n6-n10.json",
+    "source_sha256": "e420240cacd65717c925a4e763689b401dc22c30bde50e8ca950bf5620922ec0"
+  },
+  "utc": "2026-12-08T13:58:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738293,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":598,\"total_tokens\":610,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OvaoVAihmFK4W2QBU7tcQwFtT4wtED7m\",\"timings\":{\"cache_n\":0,\"prompt_n\":598,\"prompt_ms\":146.179,\"prompt_per_token_ms\":0.2444464882943144,\"prompt_per_second\":4090.8748862695734,\"predicted_n\":12,\"predicted_ms\":159.122,\"predicted_per_token_ms\":14.465636363636365,\"predicted_per_second\":69.12934729327182}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

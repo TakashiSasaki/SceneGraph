@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.75722,0.04685,0.95358,0.39676]},{\"id\":\"n4\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04703,0.34887,0.52783,0.95415]}]\nDescription: This is a black-and-white photograph of three men on horseback in an open field. All three are dressed in what appears to be 19th-century military or cavalry uniforms, complete with hats and rifles.\n\n- The man on the left is riding a dark-colored horse. He is holding a rifle with both hands, pointing it forward. He is wearing a dark jacket, light-colored trousers, and a hat. He is seated in a riding position, with his legs on the horse’s sides.\n- The man on the right is riding a white horse. He is also holding a rifle, pointing it forward. He is wearing a dark jacket, light-colored trousers, and a hat. He is seated in a riding position, with his legs on the horse’s sides.\n- The man in the background, positioned higher in the frame, is riding a dark-colored horse. He is holding a rifle, pointing it forward. He is wearing a dark jacket, light-colored trousers, and a hat. He is seated in a riding position, with his legs on the horse’s sides.\n\nAll three men are moving forward, as indicated by the horses’ posture and the direction they are facing. The horses are in motion, with their legs in a running or galloping position. The men appear to be in a line, with the man on the left slightly ahead of the man on the right, and the man in the background positioned behind them. The field is open and grassy, with no other people or objects visible in the image. The photograph captures a moment of movement and action, with the men appearing to be on a mission or engaged in a military exercise.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\ccdde26daf772b7f-n2-n4.json",
+    "source_sha256": "3fab6f62993379a97a25bc409dce9656d19f340c54f0c829b89dfd57ec948cde"
+  },
+  "utc": "2026-12-08T13:53:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"riding\\\", \\\"object_id\\\": \\\"n4\\\"},\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"holding\\\", \\\"object_id\\\": \\\"n4\\\"},\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n4\\\"}\\n  ]\\n}\"}}],\"created\":1796737989,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":85,\"prompt_tokens\":495,\"total_tokens\":580,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-44r1RvONnvVsVoHzYe0JEemQzk08Lo72\",\"timings\":{\"cache_n\":0,\"prompt_n\":495,\"prompt_ms\":115.299,\"prompt_per_token_ms\":0.23292727272727273,\"prompt_per_second\":4293.185543673405,\"predicted_n\":85,\"predicted_ms\":1107.484,\"predicted_per_token_ms\":13.184333333333333,\"predicted_per_second\":75.84759689530505}}",
+  "finish_reason": "stop",
+  "seconds": 1.2809999999590218
+}

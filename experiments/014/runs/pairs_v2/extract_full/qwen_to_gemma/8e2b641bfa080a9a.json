@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.173,0.012,0.873,0.98]},{\"id\":\"n2\",\"label\":\"hat\",\"bbox\":[0.438,0.012,0.575,0.1]}]\nDescription: The image shows a single, stylized humanoid figure against a plain gray background. The figure has a metallic, silver-colored body with defined muscle contours, suggesting a muscular physique. It is wearing a brown fedora hat, a red necktie, and dark-colored boots. The figure’s arms are extended horizontally to the sides, with black straps or cords running from the shoulders down the arms and around the torso, suggesting a harness or costume. The figure’s head has a face with large, round, gold-rimmed eyes and a small mouth, and the ears are represented by rectangular, blocky shapes. The figure is standing upright, facing forward, and appears to be stationary. There is no indication of any interaction or movement between the figure and any other object or entity.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\8e2b641bfa080a9a-description.json",
+    "source_sha256": "7e564d4e034b87b727427be38b55788897a26fd390d2bb487723416f3d2e7708"
+  },
+  "utc": "2026-12-08T14:15:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739353,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":56,\"prompt_tokens\":296,\"total_tokens\":352,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DsphwtCaEqiAu58EqVQSEvhMFaLZKed0\",\"timings\":{\"cache_n\":0,\"prompt_n\":296,\"prompt_ms\":112.781,\"prompt_per_token_ms\":0.3810168918918919,\"prompt_per_second\":2624.555554570362,\"predicted_n\":56,\"predicted_ms\":1010.581,\"predicted_per_token_ms\":18.374200000000002,\"predicted_per_second\":54.424138193771704}}",
+  "finish_reason": "stop",
+  "seconds": 1.141000000294298
+}

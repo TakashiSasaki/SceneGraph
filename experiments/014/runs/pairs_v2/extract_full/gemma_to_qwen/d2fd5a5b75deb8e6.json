@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.178,0.178,0.725,0.692]},{\"id\":\"n2\",\"label\":\"table\",\"bbox\":[0.0,0.67,1.0,1.0]},{\"id\":\"n3\",\"label\":\"cup\",\"bbox\":[0.548,0.48,0.748,0.877]},{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox\":[0.414,0.485,0.527,0.63]},{\"id\":\"n5\",\"label\":\"bottle\",\"bbox\":[0.748,0.578,0.875,0.71]},{\"id\":\"n6\",\"label\":\"bottle\",\"bbox\":[0.734,0.708,0.912,0.797]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox\":[0.748,0.792,0.999,0.93]},{\"id\":\"n8\",\"label\":\"bottle\",\"bbox\":[0.134,0.7,0.33,0.787]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox\":[0.0,0.74,0.238,0.94]},{\"id\":\"n10\",\"label\":\"bottle\",\"bbox\":[0.448,0.625,0.557,0.684]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox\":[0.55,0.528,0.748,0.877]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox\":[0.55,0.528,0.748,0.877]}]\nDescription: A man is seated at a dark, textured table outdoors, holding a glass of wine in his right hand. He is looking directly at the viewer. In front of him on the table, there is a small white plate holding some small, round food items, and next to it, there is a glass containing a light-colored beverage with a red, textured topping. To the right of the man, there is a white container.\n\nOn the table in the foreground, there are several small bowls containing nuts or small snacks. Specifically, there are three bowls visible: one on the left containing what appears to be small, brown, irregularly shaped items, one in the center-right containing similar items, and one on the far right containing small, golden-brown, possibly fried items.\n\nThe background consists of a building with a bright orange facade. There are dark green trees and foliage visible to the left of the man. The building has a rectangular window with a dark frame on the right side.\n\nThe man is positioned in front of the table, and the food and drinks are arranged on the table surface in front of him.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\d2fd5a5b75deb8e6-description.json",
+    "source_sha256": "d228a860b4c713e93a6f6c40442987ea4db92d347c50c7f36f42211274dc2e70"
+  },
+  "utc": "2026-12-08T14:03:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738634,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":714,\"total_tokens\":726,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uTfHfTqczulDgK7aQK2OV1UMVS4z5Xx6\",\"timings\":{\"cache_n\":0,\"prompt_n\":714,\"prompt_ms\":169.839,\"prompt_per_token_ms\":0.23786974789915966,\"prompt_per_second\":4203.981417695582,\"predicted_n\":12,\"predicted_ms\":159.073,\"predicted_per_token_ms\":14.461181818181819,\"predicted_per_second\":69.15064152936074}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

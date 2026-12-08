@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04641,0.019,0.43474,0.598]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.27063,0.132,0.95252,0.998]}]\nDescription: This is a black and white photograph featuring two men seated next to each other.\n\nThe man on the left is larger and appears to be looking toward the viewer or slightly off-camera with a serious expression. He is wearing a patterned, possibly textured, dark shirt.\n\nThe man on the right is seated next to the first man and is wearing a light-colored, possibly denim or canvas, jacket over a lighter shirt. He is looking toward the viewer.\n\nBoth men are seated on what appears to be a wooden bench or structure.\n\nIn the background, there is a wooden building or structure visible, which has horizontal wooden siding and a window with multiple panes.\n\nThe relationship between the men is not explicitly stated, but they are positioned close together, suggesting they are together in the photograph. No actions are clearly depicted where one person is actively doing something to the other; they are both seated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n3-n4.json",
+    "source_sha256": "cd1eb41fd6ad0e4a8ece007ed2f5383e5267902dc5e9552546663051faf20bb5"
+  },
+  "utc": "2026-12-08T14:00:56Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738457,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":328,\"total_tokens\":340,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-0GebpV2XIOcIZVkuLKIczWLUlwlulVvQ\",\"timings\":{\"cache_n\":0,\"prompt_n\":328,\"prompt_ms\":102.948,\"prompt_per_token_ms\":0.3138658536585366,\"prompt_per_second\":3186.074523060186,\"predicted_n\":12,\"predicted_ms\":174.027,\"predicted_per_token_ms\":15.820636363636362,\"predicted_per_second\":63.208582576266906}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

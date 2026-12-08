@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04719,0.18384,0.95186]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.79052,0.22942,0.9523,0.88678]}]\nDescription: In the image, several people are seated at a table in what appears to be a meeting or hearing room.\n\n- A man in a dark suit, blue shirt, and patterned tie sits on the left. He is holding a pen and looking at a notepad on his lap. He is also looking toward the woman across from him.\n- A woman with long dark hair, wearing a black jacket and a patterned scarf, sits across from the man. She is looking at him and appears to be listening or speaking.\n- Behind the woman, another person is seated, wearing a white shirt and tie, with their hands clasped. They are looking toward the woman.\n- To the right, a woman in a light-colored top is seated, looking down at papers on the table.\n- On the table, there are several items: a nameplate for “Mary M. M.,” a bottle of soda, a bottle of water, and papers.\n- The people are seated in black office chairs around a light-colored table.\n- The man on the left is actively engaged, possibly taking notes or preparing to speak.\n- The woman across from him is engaged in conversation or listening intently.\n- The other individuals are seated and appear to be observing or participating in the meeting.\n\nThere is no visible indication of any physical interaction or direct action between the people, such as one person speaking to another or one person handing something to another. The scene suggests a formal, seated discussion or hearing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n8-n11.json",
+    "source_sha256": "9602e72cd791eeb557d1400908de784ff3ea0a69bd1e9b171ff90bb4c6930f5e"
+  },
+  "utc": "2026-12-08T13:51:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737894,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":454,\"total_tokens\":466,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-JLNnguu9pLmoCTrAzlON8wNjwAKo7SbE\",\"timings\":{\"cache_n\":0,\"prompt_n\":454,\"prompt_ms\":118.587,\"prompt_per_token_ms\":0.261204845814978,\"prompt_per_second\":3828.4128951740067,\"predicted_n\":12,\"predicted_ms\":167.743,\"predicted_per_token_ms\":15.249363636363636,\"predicted_per_second\":65.57650691832148}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

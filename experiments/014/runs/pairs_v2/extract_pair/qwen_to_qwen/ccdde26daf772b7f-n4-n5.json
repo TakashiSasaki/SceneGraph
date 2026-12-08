@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04547,0.05996,0.42388,0.95259]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.43543,0.04728,0.95393,0.81679]}]\nDescription: This is a black-and-white photograph of two people riding horses on a grassy field. The image is in motion, as the horses are running.\n\nOn the left, a man in a dark uniform, possibly military, rides a dark-colored horse. He is holding a rifle with both hands, pointing it forward. He is wearing a hat and appears to be in a riding posture, with his legs on the horse’s sides. The horse is running, with its front legs lifted and its head turned slightly to the left.\n\nOn the right, another man, also in a dark uniform, rides a white horse. He is holding a rifle, but it is not pointed forward; it is held more casually, possibly resting on his shoulder or held in a relaxed grip. He is wearing a hat and boots, and his posture suggests he is also in motion, though perhaps at a slightly different pace or direction. The white horse is running, with its head turned slightly to the right, and its tail is flowing behind it.\n\nThe two riders are moving in the same direction, side by side, with the dark horse on the left and the white horse on the right. The background is a grassy field, and there is no other visible equipment or people.\n\nThere is no clear indication of who is doing what to whom, as the image shows two individuals riding horses, each holding a rifle, and moving together. The image does not suggest any direct interaction or conflict between the two riders.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\ccdde26daf772b7f-n4-n5.json",
+    "source_sha256": "a1c9d1886c47a6425857f096f5aa79de2ab11d04eccad2d5cce60a270e545eae"
+  },
+  "utc": "2026-12-08T13:53:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737995,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":457,\"total_tokens\":469,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-X7WsF4AO5MHcAnQHwS3Kvvm5lTMOa5Pb\",\"timings\":{\"cache_n\":0,\"prompt_n\":457,\"prompt_ms\":114.098,\"prompt_per_token_ms\":0.24966739606126914,\"prompt_per_second\":4005.3287524759417,\"predicted_n\":12,\"predicted_ms\":158.399,\"predicted_per_token_ms\":14.399909090909091,\"predicted_per_second\":69.44488285910896}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

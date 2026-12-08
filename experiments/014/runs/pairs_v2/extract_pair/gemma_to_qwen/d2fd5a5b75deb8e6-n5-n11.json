@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.59951,0.17734,0.9529,0.52041]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04855,0.04739,0.59951,0.95444]}]\nDescription: This image displays a tall, clear glass filled with a light-colored, bubbly liquid, likely a cocktail or sparkling beverage. Floating on the surface of the liquid is a red, textured garnish, possibly a piece of fruit or a decorative element. A thin, light-colored stick, perhaps a straw or stirrer, is partially submerged in the liquid.\n\nIn the background, there are several other objects:\n*   To the right, there is a white or light-colored object that appears to be a container or pitcher, possibly holding a beverage.\n*   In the foreground, there are two small, clear glass bowls containing snacks. The bowl on the left holds small, light-brown, irregularly shaped items, resembling nuts or croutons. The bowl on the right holds similar-looking, golden-brown pieces.\n\nThe glass containing the drink is resting on a dark, textured surface, which appears to be a table or placemat.\n\nThere are no visible people in the image, so it is impossible to say who does what to whom. The objects are arranged as if they are set out for serving or consumption.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n5-n11.json",
+    "source_sha256": "3869096f175d0c6fa487600ff78c56bdd56bb9d8a537cc437dea21828b2200bc"
+  },
+  "utc": "2026-12-08T14:01:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738495,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":385,\"total_tokens\":397,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-cqkiYburtWiCVpdG71yhlljOPAgM9jwA\",\"timings\":{\"cache_n\":0,\"prompt_n\":385,\"prompt_ms\":113.045,\"prompt_per_token_ms\":0.2936233766233766,\"prompt_per_second\":3405.723384492901,\"predicted_n\":12,\"predicted_ms\":163.679,\"predicted_per_token_ms\":14.879909090909091,\"predicted_per_second\":67.20471166123939}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

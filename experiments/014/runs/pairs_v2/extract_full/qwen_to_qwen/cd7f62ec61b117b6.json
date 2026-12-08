@@ -1,0 +1,79 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"cup\",\"bbox\":[0.018,0.082,1.0,0.997]},{\"id\":\"n2\",\"label\":\"table\",\"bbox\":[0.0,0.14,1.0,1.0]},{\"id\":\"n3\",\"label\":\"chair\",\"bbox\":[0.428,0.028,0.697,0.106]},{\"id\":\"n4\",\"label\":\"chair\",\"bbox\":[0.678,0.0,0.84,0.14]},{\"id\":\"n5\",\"label\":\"chair\",\"bbox\":[0.83,0.0,0.998,0.157]}]\nDescription: A black ceramic mug with a light blue Twitter bird logo on its side sits on a white surface. The mug is filled with a light brown liquid, likely coffee or tea, with a frothy top. The mug has a handle on its right side. In the background, there is a blurred view of a table with some objects, including what appears to be a laptop and possibly a knife or utensil. No people are visible in the image, so no actions are performed by any individuals.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\cd7f62ec61b117b6-description.json",
+    "source_sha256": "31735282382a83a99a43401010520732159f887106f67b24ec6ed2d9bb086eb7"
+  },
+  "utc": "2026-12-08T13:56:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738207,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":329,\"total_tokens\":341,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wtwQ8zjNQtz9CyNcK2U6LLaN2M5Rs8YZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":329,\"prompt_ms\":88.733,\"prompt_per_token_ms\":0.26970516717325227,\"prompt_per_second\":3707.7524708958335,\"predicted_n\":12,\"predicted_ms\":159.547,\"predicted_per_token_ms\":14.504272727272728,\"predicted_per_second\":68.94520110061612}}",
+  "finish_reason": "stop",
+  "seconds": 0.25
+}

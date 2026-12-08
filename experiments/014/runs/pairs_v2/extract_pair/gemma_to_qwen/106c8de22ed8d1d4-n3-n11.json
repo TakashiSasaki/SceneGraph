@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.15014,0.5819,1.0,1.0]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.0478,0.04864,0.27695,0.21694]}]\nDescription: In the image, there is a person, likely a man, dressed in a white, button-up chef-style coat. This person is standing and facing slightly towards the viewer. They have their hands positioned on their waist area, where a dark, striped apron or waistband is visible beneath the coat.\n\nIn the foreground, there is a white tablecloth covering a table. On this table, there is a plate containing food, which appears to be a dish with some kind of meat or protein, possibly with vegetables. Next to the plate, there are two stemmed glasses containing clear liquid, likely water or wine. There is also a folded white napkin on the table.\n\nIn the background, there are some wooden chairs visible, one of which is partially seen on the left. The setting appears to be indoors, possibly a dining or event space.\n\nThe person in the chef's coat is standing near the table, and the objects on the table are arranged in front of them. No direct action is clearly depicted between the person and the objects; the person is posing near the set table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n3-n11.json",
+    "source_sha256": "9787f0de244de523543bcf6ad7004a3a431542d7b5c2e099847b91e8b65fb74e"
+  },
+  "utc": "2026-12-08T14:02:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738571,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":368,\"total_tokens\":380,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uMRDiyTP9b9WZj17w6rZvA5uS3kfsDTe\",\"timings\":{\"cache_n\":0,\"prompt_n\":368,\"prompt_ms\":96.858,\"prompt_per_token_ms\":0.2632010869565217,\"prompt_per_second\":3799.376406698466,\"predicted_n\":12,\"predicted_ms\":166.344,\"predicted_per_token_ms\":15.122181818181817,\"predicted_per_second\":66.1280238541817}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

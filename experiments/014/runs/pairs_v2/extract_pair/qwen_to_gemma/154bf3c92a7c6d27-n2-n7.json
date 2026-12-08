@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04827,0.27219,0.91712,1.0]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.74024,0.04781,0.95435,0.30233]}]\nDescription: A young girl with blonde hair in a braid is riding a light green bicycle on a paved street. She is wearing a purple long-sleeved shirt, black pants, and light blue socks. She is looking forward, away from the camera.\n\nTo her left, another person’s legs and part of their torso are visible, suggesting they are sitting on or standing next to a bicycle, though the full context is unclear.\n\nIn the background, several other people are walking on the street. A man in a red hoodie and dark pants walks away from the camera. A woman in a black jacket and blue jeans walks beside him, holding a bag. Further back, a man in a green shirt is riding a bicycle. Behind them is a large building with a wooden door and windows.\n\nThe scene appears to be a sunny day in a city or town, with people casually moving about. The girl is the main focus, riding her bike in the foreground.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n2-n7.json",
+    "source_sha256": "393462ad7d1895839e134f4f5fcc187f4ed79a658d325970d9ca18ce9f66e5e9"
+  },
+  "utc": "2026-12-08T14:05:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738701,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":355,\"total_tokens\":370,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DJMbYdRza2ILrI8T36UdqhWQBa92W99x\",\"timings\":{\"cache_n\":0,\"prompt_n\":355,\"prompt_ms\":120.965,\"prompt_per_token_ms\":0.34074647887323944,\"prompt_per_second\":2934.733187285579,\"predicted_n\":15,\"predicted_ms\":264.765,\"predicted_per_token_ms\":18.911785714285713,\"predicted_per_second\":52.87707967442827}}",
+  "finish_reason": "stop",
+  "seconds": 0.39099999982863665
+}

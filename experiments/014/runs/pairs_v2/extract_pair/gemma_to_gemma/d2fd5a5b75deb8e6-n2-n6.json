@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.04811,1.0,1.0]},{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.734,0.15772,0.912,0.41445]}]\nDescription: In this image, there are several objects arranged on a dark, textured surface, which appears to be a table.\n\n**Visible Objects:**\n\n*   **Snack Bowls:** There are multiple small, clear glass bowls containing snacks.\n    *   One bowl on the left contains what looks like potato chips.\n    *   Another bowl to the right of the chips contains small, brownish, irregular snacks (possibly nuts or crackers).\n    *   A third bowl further to the right contains small, light-colored, irregular snacks.\n    *   A fourth bowl in the foreground contains small, yellowish/brownish, irregular snacks.\n*   **Glassware:** There is a tall, clear glass in the center-right, which appears to be a champagne flute or similar stemmed glass. It contains a light-colored liquid.\n*   **Plates/Dishes:**\n    *   A white plate is visible in the upper center, holding some small, yellow/orange items.\n    *   A small white napkin or piece of paper is visible near the upper center.\n    *   A small white piece of paper or card is visible in the bottom right corner.\n*   **Surface:** The objects are resting on a dark, textured surface, possibly a woven placemat or table cloth.\n\n**Relationships and Actions:**\n\n*   The snack bowls are positioned around the central glassware.\n*   The food items are contained *within* the glass bowls and *on* the white plate.\n*   The glassware is *resting* on the dark surface.\n\n**Who does what to whom:**\n\nThere are no people visible in the image, so no actions are being performed by people on any of the objects. The objects are static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n2-n6.json",
+    "source_sha256": "eeb8c422093d601d38893503c246d46c8ad1cac791a876b5cebe1b264ac9e1a1"
+  },
+  "utc": "2026-12-08T14:22:44Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739765,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":56,\"prompt_tokens\":509,\"total_tokens\":565,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CWlItXvfsxw65hoI6yCR4SplflExwliE\",\"timings\":{\"cache_n\":0,\"prompt_n\":509,\"prompt_ms\":137.844,\"prompt_per_token_ms\":0.27081335952848723,\"prompt_per_second\":3692.5800179913526,\"predicted_n\":56,\"predicted_ms\":1035.073,\"predicted_per_token_ms\":18.819509090909094,\"predicted_per_second\":53.136348837231765}}",
+  "finish_reason": "stop",
+  "seconds": 1.2030000002123415
+}

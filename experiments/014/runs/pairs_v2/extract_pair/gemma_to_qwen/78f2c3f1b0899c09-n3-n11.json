@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04992,0.04547,0.67017,0.9531]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.43611,0.29826,0.95104,0.78458]}]\nDescription: This image shows a group of people, likely in a classroom or meeting setting, with some objects on a desk in the foreground.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three visible people.\n    *   One person on the left (partially visible, wearing a light-colored top) appears to be looking toward the center.\n    *   A young woman in the center-left is looking toward the right. She has long, dark hair and is wearing a patterned scarf over a dark top.\n    *   A woman on the right is looking toward the center-left. She has blonde hair and is wearing a light-colored, patterned top.\n*   **Furniture:** There are dark chairs visible, one of which the central woman appears to be seated in or near. There is also a light-colored desk or table in the immediate foreground.\n*   **Objects on the Desk:** On the desk in the foreground, there is:\n    *   A clear plastic water bottle.\n    *   A stack of light-colored, possibly paper or notebook, items.\n    *   A dark object, possibly a pen or marker, near the stack of papers.\n\n**Relationships and Actions:**\n\n*   The people are positioned near each other, suggesting they are engaged in a shared activity or conversation.\n*   The central woman and the woman on the right appear to be looking toward each other or toward the area where the person on the left is situated.\n*   The people are not actively interacting with the objects on the desk in the foreground; they are positioned behind or above the desk.\n\n**Summary of Interactions:**\n\nNo specific actions are clearly depicted between the people and the objects on the desk. The people appear to be observing or participating in an event, while the objects are stationary on the desk.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n3-n11.json",
+    "source_sha256": "1189a9c8a062e282288a0ce4321e5584167536dded028ff8531b5a39b41c70fe"
+  },
+  "utc": "2026-12-08T13:58:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738339,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":528,\"total_tokens\":540,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mYmqYnb2X0w91nrMfknC01O7ZWl6ylIn\",\"timings\":{\"cache_n\":0,\"prompt_n\":528,\"prompt_ms\":131.75,\"prompt_per_token_ms\":0.24952651515151514,\"prompt_per_second\":4007.5901328273244,\"predicted_n\":12,\"predicted_ms\":159.798,\"predicted_per_token_ms\":14.527090909090909,\"predicted_per_second\":68.83690659457565}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

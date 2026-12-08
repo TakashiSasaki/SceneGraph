@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04742,0.04657,0.48558,0.52685]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.43142,0.11961,0.95327,0.95401]}]\nDescription: In this image, there are several people seated around tables in what appears to be a meeting or conference setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three visible individuals.\n    *   One man is seated on the left, wearing a white collared shirt. He is looking towards the center of the image.\n    *   A woman is seated in the center-right, looking towards the left. She has long brown hair and is wearing a patterned top.\n    *   Part of another person is visible on the far right, also seated.\n*   **Tables:** There are white tables visible in the foreground and middle ground.\n*   **Objects on Tables:**\n    *   On the table in the foreground, there is a clear plastic bottle of water.\n    *   On the table near the man on the left, there is a dark-colored bottle (possibly containing a drink) and some papers.\n\n**Relationships and Actions:**\n\n*   The man on the left is seated at a table.\n*   The woman in the center-right is seated at a table, positioned near the man.\n*   The man appears to be holding a pen or similar writing instrument near his mouth, suggesting he might be speaking or pausing while speaking.\n*   The woman is looking towards the man.\n*   The people are situated in close proximity to each other around the tables.\n\n**What does who do what to whom?**\n\nThe image captures a moment of interaction, but specific actions are not definitively clear. The man appears to be engaged in conversation or presentation, as he is holding a pen near his mouth while looking towards the woman. The woman is attentively looking towards him. No direct action is being performed *on* another person; rather, they appear to be participating in a shared event or discussion.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n2-n3.json",
+    "source_sha256": "362fa3515d010ca870b7966fa77c8371c4587e82870658513ff984ff908a7877"
+  },
+  "utc": "2026-12-08T13:58:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738333,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":531,\"total_tokens\":543,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QG2F7Ypj2ks6OgdZtUiSr0jmlDEqfrXQ\",\"timings\":{\"cache_n\":0,\"prompt_n\":531,\"prompt_ms\":135.82,\"prompt_per_token_ms\":0.25578154425612054,\"prompt_per_second\":3909.586217051981,\"predicted_n\":12,\"predicted_ms\":161.017,\"predicted_per_token_ms\":14.63790909090909,\"predicted_per_second\":68.31576790028382}}",
+  "finish_reason": "stop",
+  "seconds": 0.3440000000409782
+}

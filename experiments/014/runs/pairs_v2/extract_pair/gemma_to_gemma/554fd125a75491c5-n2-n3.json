@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04795,0.0,0.18455,0.45298]},{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.77893,0.06177,1.0,0.95125]}]\nDescription: In this image, there are several visible objects on a surface that appears to be covered in brown paper or cardboard.\n\nThe objects include:\n*   A large, clear plastic bag filled with a white, granular substance, possibly some kind of material or powder. This bag is positioned in the upper left and center of the image.\n*   A partially visible, light-colored, rectangular object on the left side, which looks like a piece of wood or cardboard with some markings.\n*   A clear plastic bottle, partially visible in the upper left corner, containing a liquid.\n*   A large, shallow, light-colored, irregularly shaped object in the lower center, which resembles a mold or a tray. This object has a reddish-brown substance inside it, which appears to be partially formed or being worked on.\n*   A wooden object, possibly a piece of furniture or a support structure, is visible on the right side.\n*   There are some small, white, crumbly pieces scattered on the brown surface near the center-right.\n\n**Relationships and Actions:**\n\nThere are no clear actions depicted where one object is actively \"doing\" something to another object in a dynamic sense. The objects are arranged in a scene, suggesting a workspace or a process is underway.\n\n*   The plastic bag containing the white substance is situated near the other items.\n*   The mold/tray in the lower center contains the reddish-brown substance.\n*   The wooden object on the right is adjacent to the workspace.\n\nIt is uncertain what the overall activity is, but the arrangement suggests that the materials (like the substance in the bag) might be related to the substance being formed in the mold.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\554fd125a75491c5-n2-n3.json",
+    "source_sha256": "16c9bef072e5ded79a18adf663c9a9e47ec68760ba9b12607b5b3a4d26a40639"
+  },
+  "utc": "2026-12-08T14:23:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739794,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":507,\"total_tokens\":522,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-GXWyAS4uhOVCJdJg49pBDPQdmryqE4qZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":507,\"prompt_ms\":141.208,\"prompt_per_token_ms\":0.27851676528599606,\"prompt_per_second\":3590.448133250241,\"predicted_n\":15,\"predicted_ms\":272.648,\"predicted_per_token_ms\":19.474857142857143,\"predicted_per_second\":51.34825856048824}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

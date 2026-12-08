@@ -1,0 +1,77 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.034,0.105,0.287,0.578]},{\"id\":\"n2\",\"label\":\"dog\",\"bbox\":[0.393,0.353,0.624,0.65]},{\"id\":\"n3\",\"label\":\"bicycle\",\"bbox\":[0.01,0.3,0.372,0.68]},{\"id\":\"n4\",\"label\":\"hat\",\"bbox\":[0.165,0.105,0.254,0.18]}]\nDescription: A man wearing a red hat and a white t-shirt is sitting on a small, purple, motorized cart. The cart has four wheels and is decorated with signs that say \"LAZY DOG SHOW\" and \"FREE BELLYRUBS.\" The man is positioned behind the cart, and a dog is sitting on the purple surface of the cart in front of him. The dog is wearing a blue harness.\n\nThe cart is situated on a paved surface in front of a storefront. The storefront has a red awning and displays signs for \"SOUVENIRS\" and \"MOCCASINS.\" The cart is positioned near the entrance of the store.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\f592b26ed34432ed-description.json",
+    "source_sha256": "9bebf061148cc23a2fc50c637361fc08c8c020cb3ebedbc640fb72e372349a3f"
+  },
+  "utc": "2026-12-08T14:03:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738618,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":338,\"total_tokens\":350,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7W2YZ7iN6CbuUycAac4xx28tp4KNTsNH\",\"timings\":{\"cache_n\":0,\"prompt_n\":338,\"prompt_ms\":97.459,\"prompt_per_token_ms\":0.2883402366863905,\"prompt_per_second\":3468.1250577165783,\"predicted_n\":12,\"predicted_ms\":157.039,\"predicted_per_token_ms\":14.276272727272726,\"predicted_per_second\":70.04629423264285}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

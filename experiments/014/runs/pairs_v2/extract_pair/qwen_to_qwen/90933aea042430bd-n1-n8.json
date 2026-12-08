@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04819,0.287,0.99781]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.84,0.09425,0.968,0.22145]}]\nDescription: This is a black-and-white photograph of six people, likely actors, posing together outdoors in a Western setting. They are seated on a long wooden bench or platform, with a rustic wooden building and a rocky hillside in the background.\n\nFrom left to right:\n\n- A man in a wide-brimmed hat, dark jacket, and tall boots sits on the left. He is smiling broadly and looking toward the camera. His hands are resting on his lap.\n- Next to him, a woman with long, wavy hair is seated. She is wearing a dark, off-the-shoulder dress and is smiling, looking toward the man on her left. Her right arm is resting on her lap, and her left hand is on her thigh.\n- Behind the woman, a man in a dark, patterned shirt and glasses leans forward, with his right arm resting on the woman’s shoulder. He is looking toward the camera with a slight smile.\n- To the woman’s right, an older man in a light-colored jacket, light pants, and a wide-brimmed hat sits. He has a mustache and is looking slightly to his right. His left hand rests on his knee, and his right hand is on his thigh.\n- On the far right, a man with a mustache and a wide-brimmed hat sits with his hands clasped in his lap. He is looking toward the camera with a slight smile.\n- The man on the far right is seated next to the older man, and his left arm is resting on the older man’s shoulder.\n\nThe people are all posing for the photo, smiling, and looking at the camera. There is no visible action or interaction between them beyond posing. The setting appears to be a Western town or ranch, with a wooden building and a rocky background. The photograph is a group portrait, likely from a film or television production.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n1-n8.json",
+    "source_sha256": "15cf193fe523995b2b7c137c46ee8f023c3bf5b90ffedbe4d9851cbdb8ee0242"
+  },
+  "utc": "2026-12-08T13:53:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738003,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":529,\"total_tokens\":541,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hlWF0s3jowKtnEW6W33Wq6QC1MJceZAq\",\"timings\":{\"cache_n\":0,\"prompt_n\":529,\"prompt_ms\":127.726,\"prompt_per_token_ms\":0.24144801512287334,\"prompt_per_second\":4141.678280068271,\"predicted_n\":12,\"predicted_ms\":159.146,\"predicted_per_token_ms\":14.467818181818181,\"predicted_per_second\":69.11892224749602}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

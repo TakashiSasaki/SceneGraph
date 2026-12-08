@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.63636,0.04713,0.95425,0.93211]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04559,0.3294,0.1328,0.95245]}]\nDescription: In a conference room, several people are seated at tables, engaged in a meeting or hearing.\n\nOn the left, a man in a white shirt and tie sits at a table with a nameplate that reads “Mary M. M. M. M.” (the text is partially obscured). He is looking at a woman seated across from him. The woman, with long dark hair and wearing a black top and a scarf, is seated at a table with a bottle of soda and papers. She is looking toward the man, and they appear to be in conversation.\n\nBehind her, a woman in a light-colored top sits at a table with a nameplate that reads “Chief, K. K. K. K.” (the text is partially obscured). She is looking toward the man on the left, with her hand near her chin, as if listening or thinking.\n\nTo the right, a man in a light-colored shirt and pink tie sits with his legs crossed, holding a tablet or notebook. He is looking toward the woman in the center. Next to him, a woman with short blonde hair, wearing a dark suit, is seated and looking at the man with the tablet.\n\nIn the foreground, the back of a man’s head is visible, and he is seated at a table with papers and a water bottle. He is facing the group, suggesting he is part of the meeting but not actively speaking.\n\nThe room has a door in the background, and the tables are arranged in a semi-circle, indicating a formal or official gathering. The people are engaged in discussion, with some listening and some speaking. No one is clearly being addressed or directed by another person; it appears to be a collaborative or consultative meeting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n6-n10.json",
+    "source_sha256": "62c54df5aebb12ea45bde4582c9b83bb93e3a9d06c0fab317fe3d0d59dd7b044"
+  },
+  "utc": "2026-12-08T14:08:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738886,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":518,\"total_tokens\":533,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-o97GlLhH3tgTkWzqfnMw6WOU6KKuAuKl\",\"timings\":{\"cache_n\":0,\"prompt_n\":518,\"prompt_ms\":149.409,\"prompt_per_token_ms\":0.2884343629343629,\"prompt_per_second\":3466.993286883655,\"predicted_n\":15,\"predicted_ms\":265.228,\"predicted_per_token_ms\":18.944857142857142,\"predicted_per_second\":52.78477385494744}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

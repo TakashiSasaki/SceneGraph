@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04939,0.05004,0.73587,0.95388]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.6615,0.212,0.95325,0.57771]}]\nDescription: The image shows two people seated at a table, likely in a restaurant or similar setting. The person on the left, a man with dark hair and glasses, is looking toward the right. He appears to be wearing a light-colored shirt. The person on the right, who is partially obscured and appears to be a woman, is facing the man and seems to be in the process of kissing him on the cheek or mouth. The man’s head is slightly tilted toward her. In the foreground, there is a large, blurry red object, possibly a flower or a decorative item on the table. The background is out of focus but suggests an indoor environment with wooden elements. No other specific actions or interactions are clearly visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n4-n5.json",
+    "source_sha256": "f09e0ca5582197a5017fcd1042afb0ee97ce2f0f690de11731dae2703ac9a3a2"
+  },
+  "utc": "2026-12-08T14:14:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739289,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":308,\"total_tokens\":323,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-rnESzX4xIT05ITSRsDNaoirUsnDZ2OIT\",\"timings\":{\"cache_n\":0,\"prompt_n\":308,\"prompt_ms\":116.372,\"prompt_per_token_ms\":0.37783116883116885,\"prompt_per_second\":2646.68476953219,\"predicted_n\":15,\"predicted_ms\":263.09,\"predicted_per_token_ms\":18.792142857142856,\"predicted_per_second\":53.21372914211867}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

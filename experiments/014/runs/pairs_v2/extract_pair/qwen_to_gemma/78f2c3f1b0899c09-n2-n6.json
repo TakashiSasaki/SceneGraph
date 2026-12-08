@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04572,0.04736,0.17647,0.60474]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.62162,0.05763,0.95365,0.95149]}]\nDescription: In a conference room, several people are seated around tables, appearing to be in a meeting or hearing.\n\nOn the left, a man in a white shirt and tie sits at a table with a bottle of soda and papers. He is looking at a woman next to him, who has long dark hair and is wearing a black top and a scarf. She is looking toward the center of the room, with her hands clasped. Behind her, a woman with blonde hair, wearing a light-colored top, sits with her arms crossed, looking toward the center.\n\nIn the center of the room, a man in a light pink shirt and tie sits at a table with a nameplate that reads “Chief Assistant to the Mayor.” He is holding a tablet or folder and looking toward the group. Next to him, a woman with short blonde hair, wearing a dark suit, sits with her legs crossed, holding a notebook and looking at the man in the pink shirt.\n\nIn the foreground, the back of a man’s head is visible as he sits facing the group. He is wearing a dark suit.\n\nThe people are seated around a U-shaped or semi-circular arrangement of tables, suggesting a formal or official gathering. The man in the white shirt appears to be speaking or listening intently to the woman beside him. The woman in the black top is listening, while the woman in the light-colored top is observing. The man in the pink shirt is actively engaged, possibly presenting or taking notes. The woman in the dark suit is also attentive, taking notes. The man in the foreground is not interacting with anyone directly, as his back is to the camera.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n2-n6.json",
+    "source_sha256": "5f75c249dc9b76e7e30032fdb7dca2b30651c965d51f98203ff8386a85da0354"
+  },
+  "utc": "2026-12-08T14:07:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738867,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":504,\"total_tokens\":519,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WVxRjS4NoYK46LmjWbo155N8jap0ENUU\",\"timings\":{\"cache_n\":0,\"prompt_n\":504,\"prompt_ms\":143.345,\"prompt_per_token_ms\":0.28441468253968255,\"prompt_per_second\":3515.9928843001153,\"predicted_n\":15,\"predicted_ms\":275.275,\"predicted_per_token_ms\":19.662499999999998,\"predicted_per_second\":50.8582326764145}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

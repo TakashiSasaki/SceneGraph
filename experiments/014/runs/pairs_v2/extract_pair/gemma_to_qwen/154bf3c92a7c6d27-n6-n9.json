@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04683,0.04914,0.29064,0.83328]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.67377,0.18145,0.95241,0.95267]}]\nDescription: This image shows a group of people outdoors, seemingly in a paved area with some greenery and buildings in the background.\n\n**Visible Objects and People:**\n\n*   There are at least five people visible, appearing to be young adults or students.\n*   They are dressed in casual clothing.\n*   In the background, there are buildings and trees/foliage.\n\n**Relationships and Actions:**\n\n*   The people are gathered in a group, suggesting they are together.\n*   The individuals are standing near each other, interacting or moving together.\n*   One person on the left is wearing a red hooded sweatshirt.\n*   The people in the center and right are standing in close proximity to each other.\n\n**What people do to whom:**\n\n*   It is not possible to definitively state what any specific person is doing *to* another person. They appear to be standing and conversing or walking together as a group.\n\n**Uncertainties:**\n\n*   The exact nature of their interaction (e.g., talking, waiting, walking) is uncertain, though they are clearly in proximity to one another.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n6-n9.json",
+    "source_sha256": "4ca35f1ef4f8c4cd61e95285f5f263dca2388f5e206bc72b999b1b6d504efca2"
+  },
+  "utc": "2026-12-08T13:57:44Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738264,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":385,\"total_tokens\":397,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-P9p9St2OxuJS0vk6m7rUjoVZuIaJf4iV\",\"timings\":{\"cache_n\":0,\"prompt_n\":385,\"prompt_ms\":104.916,\"prompt_per_token_ms\":0.2725090909090909,\"prompt_per_second\":3669.6023485455034,\"predicted_n\":12,\"predicted_ms\":158.184,\"predicted_per_token_ms\":14.380363636363636,\"predicted_per_second\":69.53927072270268}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

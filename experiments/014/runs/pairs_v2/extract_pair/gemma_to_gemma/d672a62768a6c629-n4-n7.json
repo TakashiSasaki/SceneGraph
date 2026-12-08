@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85398,0.16398,0.95262,0.95438]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01298,0.04651,0.19468,0.76979]}]\nDescription: This image captures a group of people, some appearing to be athletes or involved in a sporting event, in an outdoor setting, possibly near a track or stadium.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   In the foreground, there is a person wearing a white and blue cycling jersey with the text \"FRANÇAISE DES JEUX\" and the brand \"uvex\" visible on a helmet. This person appears to be a cyclist or athlete.\n    *   In the background, there are several other people standing or walking. Some are wearing casual or athletic clothing.\n*   **Equipment/Setting:**\n    *   There is a metal barrier or railing separating the foreground from the background area.\n    *   In the background, there are structures that look like parts of a building or stadium seating/walls.\n    *   There are some white and blue signs or panels visible behind the railing.\n\n**Relationships and Actions:**\n\n*   The person in the foreground (the cyclist/athlete) is positioned closest to the viewer, facing slightly to the right. They are wearing cycling gear, including a helmet.\n*   The other people in the background are standing or moving behind the metal railing, observing or participating in the environment.\n*   The metal railing separates the immediate area of the foreground subject from the area where the background figures are located.\n\n**Who does what to whom:**\n\n*   No direct interaction or action between the foreground subject and the background figures is clearly visible. The foreground subject appears to be focused on their activity (cycling or posing), while the background figures are standing in the vicinity.\n\n**Uncertainties:**\n\n*   It is uncertain what the exact nature of the event is (a race, a presentation, etc.).\n*   It is uncertain what the background figures are doing specifically, other than being present in the area.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n4-n7.json",
+    "source_sha256": "40799a9cddf10e04ac1c5356b8ebd0f8106364ea7e658f95cffccfdcfebeb4ba"
+  },
+  "utc": "2026-12-08T14:20:18Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739618,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":561,\"total_tokens\":576,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Z9UTGgJalH9AUees13mk2yf41T17aYuy\",\"timings\":{\"cache_n\":0,\"prompt_n\":561,\"prompt_ms\":160.866,\"prompt_per_token_ms\":0.2867486631016043,\"prompt_per_second\":3487.3745850583714,\"predicted_n\":15,\"predicted_ms\":292.969,\"predicted_per_token_ms\":20.926357142857142,\"predicted_per_second\":47.78662588874591}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

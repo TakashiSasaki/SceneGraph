@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.52294,0.0,0.95421,0.95172]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04705,0.44467,0.21701,0.87974]}]\nDescription: The image shows a close-up of a table setting, likely for a formal dinner or event. In the foreground, there is a large, clear wine glass with a long stem, positioned slightly to the right. To its right is a smaller, clear glass, possibly for water or another drink. In front of the wine glass, there is a white napkin or cloth napkin, and just below it, a white paper or card with the words “DIGITALS NEWPRO” printed on it, though the text is partially cut off.\n\nTo the left, there is a fork resting on the table, with its tines pointing toward the left. Behind the fork and the napkin, there is a small, white ceramic bowl or dish, which appears to be part of the place setting.\n\nIn the background, out of focus, there is a floral arrangement with purple flowers and green leaves. The arrangement is placed on the table, behind the wine glass and other items.\n\nThere is no indication of any person or action occurring in the image. No one is visible, and no one is doing anything to anyone. The objects are simply arranged on a table, presumably for a meal or event. The image is a still life, capturing the arrangement of items without any movement or interaction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n4-n10.json",
+    "source_sha256": "02a7beb4478d5a6b3b03683d82f4237e7b19441c589d3a579b84d7d40ae9c803"
+  },
+  "utc": "2026-12-08T13:53:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738021,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":415,\"total_tokens\":427,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-W1xxvmFsjSDwBBMRn6lBHBFHsJeVyIMG\",\"timings\":{\"cache_n\":0,\"prompt_n\":415,\"prompt_ms\":106.106,\"prompt_per_token_ms\":0.2556771084337349,\"prompt_per_second\":3911.1831564661757,\"predicted_n\":12,\"predicted_ms\":158.965,\"predicted_per_token_ms\":14.451363636363636,\"predicted_per_second\":69.1976221180763}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04821,0.0,0.30749,0.95214]},{\"id\":\"n8\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.88513,0.19088,0.98359,0.32337]}]\nDescription: A large, dark gray Great Dane stands on a paved sidewalk, wearing a thick metal chain collar. A woman in a black top and blue jeans stands next to the dog, her left hand resting on its back. She is wearing a bracelet and a ring on her left hand, and she is barefoot. The dog is looking to the right, with its mouth open and tongue out.\n\nIn the background, several other people are visible. One person, wearing a light blue tie-dye shirt and jeans, is walking away. Another person, in a white t-shirt, is also walking away. Further back, a man in a white shirt and dark shorts sits on a chair at an outdoor table, looking toward the camera. The sidewalk is made of dark gray bricks, and there is a small black base with a green can on it near the dog’s front paw. The scene appears to be an outdoor public area, possibly a patio or street.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n1-n8.json",
+    "source_sha256": "640aedf48f73ec04cf687baacd8c20cbdcb8a28980ddb8995ed1e581d0628009"
+  },
+  "utc": "2026-12-08T14:06:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738812,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":354,\"total_tokens\":369,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dG8hiu1RY7oXqudNjceCqhR99hGzSdeL\",\"timings\":{\"cache_n\":0,\"prompt_n\":354,\"prompt_ms\":131.283,\"prompt_per_token_ms\":0.3708559322033898,\"prompt_per_second\":2696.464888827952,\"predicted_n\":15,\"predicted_ms\":270.348,\"predicted_per_token_ms\":19.31057142857143,\"predicted_per_second\":51.78510660334088}}",
+  "finish_reason": "stop",
+  "seconds": 0.42100000008940697
+}

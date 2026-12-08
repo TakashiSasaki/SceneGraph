@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.20084,0.04707,0.71718,0.8969]},{\"id\":\"n2\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04572,0.31733,0.95365,0.97598]}]\nDescription: In the image, there is a young person riding a bicycle on a paved area that appears to be a sidewalk or street edge.\n\n**Visible Objects and Relationships:**\n\n*   **Young Person:** The person is wearing a black helmet, a red short-sleeved shirt, and black pants. They are seated on and actively riding the bicycle.\n*   **Bicycle:** The bicycle is dark-colored (black/dark gray) with yellow accents on the frame and handlebars. It has two wheels, a seat, pedals, and handlebars. The young person is controlling the bicycle using the handlebars.\n*   **Ground/Pavement:** The bicycle and person are situated on a textured, gray paved surface.\n*   **Background Elements:** In the background, there are buildings lining a street. These buildings have various storefronts and architectural features. There are also trees visible, some with green foliage, and a yellow pole or structure leaning near the curb on the right side of the image.\n\n**Actions:**\n\n*   The young person is **riding** the bicycle.\n*   The young person is **sitting** on the bicycle seat.\n*   The young person is **holding** the handlebars of the bicycle.\n\n**Relationships:**\n\nThe young person is the operator of the bicycle, and the bicycle is the object being propelled by the person. The person and bicycle are positioned in front of the urban background elements (buildings and trees).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\6a316f2b341bdc0b-n1-n2.json",
+    "source_sha256": "88b384a37b1f641d06e2e12f2e20bd5be99bbe7e78a22fecc9161aaea27f3ef4"
+  },
+  "utc": "2026-12-08T13:58:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738315,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":72,\"prompt_tokens\":452,\"total_tokens\":524,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uFQdSAwW7VPF0E29ikLEmRgq0i4h8s2c\",\"timings\":{\"cache_n\":0,\"prompt_n\":452,\"prompt_ms\":112.49,\"prompt_per_token_ms\":0.2488716814159292,\"prompt_per_second\":4018.1349453284733,\"predicted_n\":72,\"predicted_ms\":940.077,\"predicted_per_token_ms\":13.240521126760564,\"predicted_per_second\":75.52572821162522}}",
+  "finish_reason": "stop",
+  "seconds": 1.0630000000819564
+}

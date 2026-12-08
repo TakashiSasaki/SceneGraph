@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04688,0.04811,0.74815,0.99892]},{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.35604,0.80358,0.97436,1.0]}]\nDescription: In the image, a woman is seated in front of a piano.\n\nThe woman has short, light brown hair and is wearing a coral or salmon-colored long-sleeved shirt and dark pants. She is smiling and looking directly at the viewer. She is seated on what appears to be a dark, wooden surface or stool in front of the piano.\n\nThe piano is a dark wooden instrument with a keyboard visible in the foreground. It has a lid that is partially open, revealing the interior.\n\nIn the background, there are several framed pictures or pieces of artwork hanging on a light-colored wall. To the right of the woman, there is a window with horizontal blinds, and next to the window, there is a small, dark object that resembles a decorative statue or sculpture.\n\nThe woman is positioned in front of the piano, suggesting she might be playing it or posing with it. No direct action is explicitly shown between the woman and the piano, other than her proximity to it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9241919da2d4ac28-n1-n2.json",
+    "source_sha256": "6f403ca716b897300b3b42cafb57210016a566fe3930ad6b708c88fa35ff3ab1"
+  },
+  "utc": "2026-12-08T14:20:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739653,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":362,\"total_tokens\":377,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-zmw1QWmWUM2dLowJH4eqdy2qta9Bgesa\",\"timings\":{\"cache_n\":0,\"prompt_n\":362,\"prompt_ms\":123.136,\"prompt_per_token_ms\":0.3401546961325967,\"prompt_per_second\":2939.8388773388774,\"predicted_n\":15,\"predicted_ms\":265.0,\"predicted_per_token_ms\":18.928571428571427,\"predicted_per_second\":52.83018867924528}}",
+  "finish_reason": "stop",
+  "seconds": 0.3899999996647239
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.767,0.04869,0.818,0.15931]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.32049,1.0,1.0]}]\nDescription: The image shows a group of people seated at a long table during what appears to be a wedding reception or similar formal event. The table is covered with a white tablecloth and set with plates, glasses, and napkins. In the foreground, a lit candle in a pink paper holder sits on the table.\n\nFrom left to right, the visible people are:\n\n- A man in a blue suit and bow tie, seated at the table. He is looking toward the center of the group.\n- A woman in a white dress with her hair pulled back and a white flower accessory. She is smiling and looking toward the man in the center.\n- A man in a dark vest and white shirt, standing or leaning forward. He is smiling broadly and giving a thumbs-up with both hands, as if acknowledging the crowd or celebrating.\n- A man in a light-colored shirt and tie, seated to the right of the standing man. He is looking toward the right side of the frame, away from the group.\n\nIn the background, there are more guests, including a man with glasses and a woman with dark hair. The setting has wooden walls and a warm, dimly lit ambiance, with candles and red flowers on the table.\n\nThe people are seated or standing around the table, engaged in the event. The man in the center is the focal point, gesturing with enthusiasm. The others are observing or participating in the celebration. No one is clearly doing anything to anyone else; they are all part of the same social gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n5-n10.json",
+    "source_sha256": "064d50bb5dc96084c6a7573cd60b3c123248449d4e82868e93036ab9e6ccdfb8"
+  },
+  "utc": "2026-12-08T14:14:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739294,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":460,\"total_tokens\":475,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-t3tQxYwVOfNWCDTXRhf2i2boo8rI1Jae\",\"timings\":{\"cache_n\":0,\"prompt_n\":460,\"prompt_ms\":138.11,\"prompt_per_token_ms\":0.3002391304347826,\"prompt_per_second\":3330.678444717978,\"predicted_n\":15,\"predicted_ms\":261.764,\"predicted_per_token_ms\":18.69742857142857,\"predicted_per_second\":53.483290292018765}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

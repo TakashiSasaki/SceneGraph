@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61078,0.0,0.95319,0.95132]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04548,0.51835,0.10039,0.88221]}]\nDescription: This image is a close-up shot featuring several objects and animals.\n\n**Visible Objects and Animals:**\n\n*   **People:** There are at least two people visible. One person is partially visible on the left, wearing a dark top. Another person is more centrally located, wearing a light blue/gray top and dark pants.\n*   **Dog/Animal:** A light-colored, fluffy animal (likely a dog) is in the foreground, facing toward the right.\n*   **Objects on the Left:** On the left side, there are some dark objects, possibly equipment or bags, and a brown, rolled-up object (perhaps a blanket or mat). There is also a small, colorful object near the rolled-up item.\n*   **Background Elements:** In the background, there is a dark, textured surface (possibly a tree trunk or dark fabric) and some lighter, possibly green, foliage or structures. There is also a sign or banner visible in the background with some text, including the word \"FOUNDATION.\"\n\n**Relationships and Actions:**\n\n*   The person in the center appears to be standing near the dog in the foreground.\n*   The person on the left is positioned near the objects on the left side of the frame.\n*   The dog is positioned in front of the people and objects.\n*   The people are standing in relation to the background elements.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one entity is actively doing something to another. The people are standing near the dog and the various objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n3-n7.json",
+    "source_sha256": "807f4cfa38001ac206c06e78c1f32f76ea8ffcfc7572a15702b0492579ccb94c"
+  },
+  "utc": "2026-12-08T14:16:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739373,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":485,\"total_tokens\":500,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-2pV7KxQoWc8wMDt5tYtm5St8vgB5jpX6\",\"timings\":{\"cache_n\":0,\"prompt_n\":485,\"prompt_ms\":139.145,\"prompt_per_token_ms\":0.28689690721649486,\"prompt_per_second\":3485.572604118006,\"predicted_n\":15,\"predicted_ms\":263.463,\"predicted_per_token_ms\":18.818785714285717,\"predicted_per_second\":53.138391349069884}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

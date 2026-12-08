@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.15014,0.4923,1.0,1.0]},{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0478,0.04914,0.27695,0.4923]}]\nDescription: A chef, wearing a white chef's coat and a black pinstriped apron, stands behind a set dining table. He has his hands on his hips, with one hand resting on the apron and the other on his waist. He is wearing a watch on his left wrist.\n\nOn the table in front of him is a plated dish: a piece of cooked meat (possibly chicken or fish) with a sauce, a small red cherry tomato, and a side of green vegetables. The plate is square and sits on a white tablecloth. Next to the plate are two empty wine glasses, a knife, and a fork. A folded white napkin rests on the table near the plate.\n\nIn the background, there is another table with a dessert on it, and a chair with a cushioned seat. The setting appears to be a restaurant or dining room. The chef is standing behind the table, suggesting he is presenting or preparing to serve the dish. There is no visible interaction between the chef and any other person in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n3-n4.json",
+    "source_sha256": "e00af0b8e87c1e9d46189f51b1de72a091eb7eda8c544cdbf3d0d189ec34a242"
+  },
+  "utc": "2026-12-08T13:55:16Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738116,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":358,\"total_tokens\":370,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-bC4h2mUxT8630ea4gCfr9uWLpk3aabp3\",\"timings\":{\"cache_n\":0,\"prompt_n\":358,\"prompt_ms\":100.618,\"prompt_per_token_ms\":0.2810558659217877,\"prompt_per_second\":3558.0114889979927,\"predicted_n\":12,\"predicted_ms\":158.253,\"predicted_per_token_ms\":14.386636363636363,\"predicted_per_second\":69.50895085717174}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04626,0.04601,0.4486,0.65433]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.68528,0.28354,0.9539,0.95414]}]\nDescription: In this image, there are three main figures and two dogs.\n\n- A man is riding a light-colored horse. He is wearing a hat and a vest, and he is pointing his right hand toward the right side of the image, as if directing attention or giving a command. He is seated on the horse, which is standing still.\n- A second man is standing on the ground to the right of the horse. He is wearing a hat, a vest, and shorts, and he is holding a long stick or staff in his right hand. He is looking up at the man on the horse, seemingly engaged in conversation or reacting to what the rider is pointing at.\n- Two small dogs are on the ground near the horse’s front legs. One dog is dark-colored and is walking toward the right, while the other dog is lighter-colored and is standing near the dark dog, looking up at the man on the horse.\n\nThe man on the horse is pointing at something off-frame, and the standing man is looking up at him, suggesting a conversation or interaction between them. The dogs are on the ground, near the horse, and appear to be moving or observing the interaction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\a9e4e1c802bcaee5-n1-n2.json",
+    "source_sha256": "38db7836777bed168bfcd826c002d7749182426916e11d6dc9f200c863c3f187"
+  },
+  "utc": "2026-12-08T14:08:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738893,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":409,\"total_tokens\":424,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qABWCZqjFJUj74IKz7jw2ikmcw6OPrkq\",\"timings\":{\"cache_n\":0,\"prompt_n\":409,\"prompt_ms\":132.034,\"prompt_per_token_ms\":0.32282151589242053,\"prompt_per_second\":3097.6869594195437,\"predicted_n\":15,\"predicted_ms\":265.148,\"predicted_per_token_ms\":18.93914285714286,\"predicted_per_second\":52.80069998642267}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

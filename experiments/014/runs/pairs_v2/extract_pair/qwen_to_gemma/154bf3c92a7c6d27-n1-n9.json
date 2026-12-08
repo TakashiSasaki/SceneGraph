@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04583,0.04123,0.42848,0.95356]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84617,0.21004,0.95396,0.51801]}]\nDescription: In a sunlit city street, several people are moving in different directions.\n\nA man with blond hair, wearing a gray long-sleeved shirt and blue jeans, is riding a red bicycle with a wire basket in the front. He is looking forward, away from the camera. His left foot is on the pedal, and his right foot is on the ground, suggesting he is in motion or about to stop.\n\nA small child with blonde hair in a braid, wearing a purple long-sleeved shirt and black pants, is crouched beside the bicycle. The child is holding onto the handlebars or frame, seemingly helping or steadying the bike, or perhaps preparing to ride it.\n\nIn the background, a group of pedestrians is walking away from the camera. From left to right, they are:\n- A man in a red hoodie and dark pants, walking with his hands in his pockets.\n- A woman in a black jacket and blue jeans, walking with a black bag in her right hand.\n- A man in a blue and white striped shirt and jeans, walking with his hands in his pockets.\n- A woman in a white jacket and blue jeans, carrying a black bag over her shoulder.\n\nFurther back, another person is riding a bicycle, wearing a dark jacket and dark pants, and carrying a bag. To the left, a man wearing a cap and sunglasses is sitting on a bicycle, looking toward the camera.\n\nThe street is paved, and there are buildings with classical architecture in the background, including a large yellow building with columns and a wooden door. Trees and greenery are visible along the sidewalk. The scene suggests a casual, everyday moment in a city.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n1-n9.json",
+    "source_sha256": "ee175b02f4079dd7e372b21a266fc99501131830d5c6c543cc68dd8c2bfe977a"
+  },
+  "utc": "2026-12-08T14:04:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738691,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":508,\"total_tokens\":523,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-aV5qpElKnzi16d8TLFGVHUrCuH4qt8w2\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":155.665,\"prompt_per_token_ms\":0.3064271653543307,\"prompt_per_second\":3263.4182378826326,\"predicted_n\":15,\"predicted_ms\":281.01,\"predicted_per_token_ms\":20.072142857142858,\"predicted_per_second\":49.820291092843675}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

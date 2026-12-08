@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.36476,0.0,0.95427,0.95115]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04599,0.0,0.13987,0.21854]}]\nDescription: The image shows an outdoor patio scene with several people and objects.\n\n- A man in a white shirt and dark trousers is seated on a green plastic chair. He is holding a dark object, possibly a phone or wallet, in his right hand. His left hand is resting on his lap. He is wearing dark shoes.\n- To his left, there is a green metal table with a glass top. On the table, there is a white coffee cup on a saucer, a dark smartphone, and a dark bottle (possibly a soda or beer bottle) with a label that is not clearly visible.\n- Another person is partially visible on the left side of the image, wearing shorts and sandals. Their legs are visible, and they are seated at the same table.\n- In the foreground, the top of a green plastic chair is visible, and the arm of a person is visible at the bottom of the frame.\n- In the background, there is a green plastic chair and a person wearing a red skirt or dress, though only their lower body is visible.\n- The ground is paved with concrete or stone, and there is some sunlight and shadow on the ground.\n\nThere is no clear indication of who is doing what to whom. The people appear to be seated and relaxed, possibly having a conversation or enjoying a drink. The man in the white shirt is not actively doing anything to anyone else; he is simply seated. The other people are similarly seated and not interacting with the man or each other in a visible way. The objects on the table are stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f2a54788d0ca6008-n2-n7.json",
+    "source_sha256": "efbd2e4c45ecc19be1c1fe97580be4978944ad91772777578f6d4e467b17e9ef"
+  },
+  "utc": "2026-12-08T13:51:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737912,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":464,\"total_tokens\":476,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-yXM9ZqFI0DgQudgc86bHxJy1EV971Geu\",\"timings\":{\"cache_n\":0,\"prompt_n\":464,\"prompt_ms\":121.413,\"prompt_per_token_ms\":0.26166594827586204,\"prompt_per_second\":3821.6665431214124,\"predicted_n\":12,\"predicted_ms\":158.696,\"predicted_per_token_ms\":14.42690909090909,\"predicted_per_second\":69.31491657004587}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

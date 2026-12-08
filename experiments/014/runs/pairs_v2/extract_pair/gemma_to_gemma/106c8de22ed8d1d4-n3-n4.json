@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.15014,0.4923,1.0,1.0]},{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0478,0.04914,0.27695,0.4923]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person whose torso and arms are visible, wearing a white, collared shirt. This person appears to be standing or leaning over a table.\n*   There is another person partially visible, suggested by the presence of a white napkin or cloth near the edge of the frame, but their body is not clearly discernible.\n\n**Objects:**\n*   A white, rectangular table cloth covers a table surface.\n*   On the table, there is a plate containing food, which appears to be a piece of meat (possibly fried or roasted) served with some green garnish.\n*   Next to the plate, there are several pieces of silverware, including a knife and forks.\n*   There are two stemmed glasses on the table, likely for wine or water.\n*   In the background, to the left, there is a small table covered with a white cloth. On this background table, there are some small items, possibly food or decorative objects, arranged on a platter.\n*   There is a wooden chair visible in the foreground on the left, with a brown seat cushion.\n\n**Relationships and Actions:**\n*   The person in the white shirt is positioned near the table, seemingly attending to or standing near the place settings.\n*   The food is placed on the plate on the table.\n*   The silverware and glasses are arranged on the table near the plate.\n*   The chair is positioned near the table in the foreground.\n\n**Who does what to whom:**\nThe image does not clearly show any direct action being performed by one person *to* another person. The person in the white shirt is positioned near the table where the food and place settings are located.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n3-n4.json",
+    "source_sha256": "12fc0cc323b2749959f1850adcf4cd9b2979b4984d6b2e3da01e09888431f36f"
+  },
+  "utc": "2026-12-08T14:24:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739889,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":520,\"total_tokens\":535,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-t43UjYjQ5qY2z9pwRgklhlbxZ4uItRI2\",\"timings\":{\"cache_n\":0,\"prompt_n\":520,\"prompt_ms\":151.832,\"prompt_per_token_ms\":0.2919846153846154,\"prompt_per_second\":3424.8379788186944,\"predicted_n\":15,\"predicted_ms\":264.463,\"predicted_per_token_ms\":18.890214285714286,\"predicted_per_second\":52.93746195119922}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.51845,0.06469,0.95265,0.78313]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04806,0.04536,0.44608,0.95066]}]\nDescription: This image features several people and some objects.\n\n**People:**\nThere are at least three visible people.\n1.  One person is in the foreground, partially visible, wearing what appears to be a white top. This person is positioned low in the frame.\n2.  A person in the middle ground is wearing a dark jacket and a cap. This person is seated or leaning forward.\n3.  Two other people are visible in the background. One is on the right, appearing to be a man with light hair, and another person is partially visible near the center-right background.\n\n**Objects:**\n*   There are some orange and white barriers or railings visible in the foreground and middle ground, separating the people.\n*   There is a white object in the immediate foreground, which seems to be part of a structure or equipment.\n*   There are some indistinct objects or materials visible on the ground or near the people in the background.\n\n**Relationships and Actions:**\n*   The people are positioned relative to each other in different planes (foreground, middle ground, background).\n*   The people appear to be gathered in an area, possibly an event or public setting, given the barriers.\n*   No specific actions are clearly discernible between the individuals; they are generally present in the scene. The person in the foreground is partially obscuring the view of the scene behind them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n5-n6.json",
+    "source_sha256": "aaa0985a48a724e6f4968f5b557cd30c030128c5088798449b2cdcbf98136127"
+  },
+  "utc": "2026-12-08T14:20:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739622,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":451,\"total_tokens\":466,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hneZZvbhfj8Iw7sAhO4T6Z9b5v6MrrDx\",\"timings\":{\"cache_n\":0,\"prompt_n\":451,\"prompt_ms\":136.186,\"prompt_per_token_ms\":0.30196452328159645,\"prompt_per_second\":3311.647305890473,\"predicted_n\":15,\"predicted_ms\":267.904,\"predicted_per_token_ms\":19.136,\"predicted_per_second\":52.25752508361204}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

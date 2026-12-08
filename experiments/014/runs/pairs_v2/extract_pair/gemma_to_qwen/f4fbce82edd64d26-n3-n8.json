@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04627,0.0464,0.53785,0.95259]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.86767,0.34846,0.95405,0.58407]}]\nDescription: This image is a photograph of a group of people gathered around a table, likely at an indoor event such as a party or dinner.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   In the foreground, on the left, there is a person (partially visible) who appears to be smiling.\n    *   Next to this person is a man who is prominently featured, smiling broadly, and wearing a light-colored shirt and a dark vest over it. He is gesturing with his right hand.\n    *   Further back, there are several other people seated or standing around the table. One man in the middle-right is visible, wearing a light-colored shirt.\n    *   Other faces and figures are visible in the background, suggesting a larger gathering.\n*   **Table:** A table is present in the center of the image.\n*   **Table Contents:** On the table, there are various items, including:\n    *   A bowl or dish containing red items (possibly fruit or flowers).\n    *   Other dishes and glassware are scattered on the table surface.\n    *   There appears to be some kind of light source or candle on the table, casting a warm glow.\n*   **Background:** The background consists of wooden paneling or walls, suggesting a rustic or wooden interior setting.\n\n**Relationships and Actions:**\n\n*   The people are gathered in proximity to each other around the table, indicating they are participating in the same event.\n*   The man in the vest is actively smiling and gesturing with his hand toward the general area of the group or the table.\n*   The other people are positioned around the table, suggesting they are seated or socializing with the man and the others.\n*   No specific action is clearly depicted where one person is performing a direct action *to* another person (e.g., handing something to someone). The interaction appears to be social and conversational.\n\n**Uncertainties:**\n\n*   The exact nature of the event (e.g., wedding, dinner party) is uncertain.\n*   The specific relationship between any of the individuals is uncertain.\n*   The exact contents of the dishes on the table are uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n3-n8.json",
+    "source_sha256": "8dc9ccc5ba6d6aee8342caf3a1b3095517276f901000b7939120e9bb9525882e"
+  },
+  "utc": "2026-12-08T14:03:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738595,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":606,\"total_tokens\":618,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-RcJfOns3BW5yN3hSXcrbo89zMoXKhYky\",\"timings\":{\"cache_n\":0,\"prompt_n\":606,\"prompt_ms\":148.583,\"prompt_per_token_ms\":0.2451864686468647,\"prompt_per_second\":4078.5284992226566,\"predicted_n\":12,\"predicted_ms\":159.177,\"predicted_per_token_ms\":14.470636363636363,\"predicted_per_second\":69.10546121613048}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

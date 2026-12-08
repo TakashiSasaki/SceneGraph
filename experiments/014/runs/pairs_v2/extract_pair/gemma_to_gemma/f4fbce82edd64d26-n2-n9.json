@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04843,0.04708,0.26572,0.95292]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.93756,0.0799,1.0,0.39497]}]\nDescription: This image is a photograph of a group of people gathered around a long table, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible. In the foreground, there is a woman on the left, and a man next to her who appears to be smiling broadly. Further down the table, there are other people seated.\n*   **Table:** A long table dominates the foreground and middle ground.\n*   **Table Settings/Objects on Table:** There are various objects on the table, including what appear to be glasses, plates, and possibly food items. Some objects look like decorative items or serving dishes.\n\n**Relationships and Actions:**\n\n*   The people are seated around the table, suggesting they are interacting with each other.\n*   The man in the center foreground is smiling and gesturing with his hands, suggesting he is speaking or engaged in conversation.\n*   The woman on the left is looking toward the man, suggesting she is listening to him or participating in the conversation.\n*   The other people at the table are seated in relation to the central group.\n\n**Summary of Interactions:**\n\nThe people are gathered together at a table, engaged in a social setting, with the central man appearing to be actively speaking or expressing himself to the others.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n2-n9.json",
+    "source_sha256": "e80e5ca58561b2c08e3433e34496fb369535f723dd35cef089af9b2180f6305f"
+  },
+  "utc": "2026-12-08T14:25:22Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739922,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":431,\"total_tokens\":446,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SQ5bppObolxJVzwlg3Y3H7c3g7eCtbU1\",\"timings\":{\"cache_n\":0,\"prompt_n\":431,\"prompt_ms\":126.046,\"prompt_per_token_ms\":0.2924501160092808,\"prompt_per_second\":3419.3865731558317,\"predicted_n\":15,\"predicted_ms\":263.654,\"predicted_per_token_ms\":18.832428571428572,\"predicted_per_second\":53.09989607591768}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

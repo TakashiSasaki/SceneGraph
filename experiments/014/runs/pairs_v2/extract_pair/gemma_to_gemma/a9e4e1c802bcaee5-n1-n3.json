@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04582,0.04662,0.64335,0.61103]},{\"id\":\"n3\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.51506,0.79245,0.95442,0.95371]}]\nDescription: This image depicts a scene with several figures and animals.\n\n**Visible Objects and Relationships:**\n\n*   **A person:** This individual is dressed in what appears to be rustic or historical clothing, including a hat. They are seated on a horse.\n*   **A horse:** This animal is standing, and the person is mounted upon it.\n*   **A small dog:** This dog is on the ground in the foreground, to the right of the horse's legs.\n*   **A medium-sized dog:** This dog is positioned near the small dog, also on the ground.\n*   **The setting:** The scene takes place outdoors in a muted, earthy environment.\n\n**Actions and Interactions:**\n\n*   The person is seated on the horse.\n*   The person is extending their right arm and pointing with their index finger toward the right side of the image.\n*   The dogs are standing on the ground near each other.\n\n**Summary of Interactions:**\n\nThe person is riding the horse and appears to be directing attention or pointing something out to the viewer or to something off-frame, while the dogs are present on the ground nearby.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\a9e4e1c802bcaee5-n1-n3.json",
+    "source_sha256": "0d849a8da1cda6877fa6afa01d4bfd48c8faad64b0af5a5a34c3e8fe0e1b8f94"
+  },
+  "utc": "2026-12-08T14:19:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739574,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":404,\"total_tokens\":458,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SJU7e5ZKwcL3bUdXcghaQ68LtYZos405\",\"timings\":{\"cache_n\":0,\"prompt_n\":404,\"prompt_ms\":126.811,\"prompt_per_token_ms\":0.31388861386138617,\"prompt_per_second\":3185.8434993809683,\"predicted_n\":54,\"predicted_ms\":1022.971,\"predicted_per_token_ms\":19.30133962264151,\"predicted_per_second\":51.80987535326026}}",
+  "finish_reason": "stop",
+  "seconds": 1.1719999997876585
+}

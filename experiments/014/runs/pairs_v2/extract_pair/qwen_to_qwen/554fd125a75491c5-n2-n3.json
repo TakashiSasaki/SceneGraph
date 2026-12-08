@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04795,0.0,0.18455,0.45298]},{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.77893,0.06177,1.0,0.95125]}]\nDescription: The image shows a cluttered work surface, likely a workshop or studio, with several items scattered around.\n\nIn the center, there is a brown, wet-looking object that appears to be a mold or a cast, possibly of a torso or a similar shape. It is sitting inside a white paper or cardboard mold, which is lined with a white material. The object has small white dots or pins stuck into it, possibly for reference or to hold it in place during a process.\n\nTo the left, there is a clear plastic bottle with a label that says “MULTI-M” and “PURPOSE CO.” — likely a bottle of a type of adhesive or sealant. Next to it is a large, crumpled bubble wrap bag, which is partially covering the bottle and the surface.\n\nOn the right, there is a wooden table or workbench with paint splatters on it. A yellow paint or substance is visible on the edge of the table.\n\nAlso visible are a few small wooden boards, a metal tool (possibly a screwdriver or a similar instrument), and some white, crumbly material on the floor, which might be leftover material from a crafting or sculpting process.\n\nThere is no clear indication of who is doing what to whom, as no people are visible in the image. The scene suggests an ongoing creative or craft project, but no specific actions or relationships between people are depicted.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\554fd125a75491c5-n2-n3.json",
+    "source_sha256": "2b1e5fbe8e12307c813687511c4671f9abc6bec68bbc44969b320245983f19e4"
+  },
+  "utc": "2026-12-08T13:54:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738053,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":434,\"total_tokens\":446,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-i9Ti0arRTXzQ57HhDcsTVJypuXefrBzr\",\"timings\":{\"cache_n\":0,\"prompt_n\":434,\"prompt_ms\":110.635,\"prompt_per_token_ms\":0.2549193548387097,\"prompt_per_second\":3922.8092375830433,\"predicted_n\":12,\"predicted_ms\":158.578,\"predicted_per_token_ms\":14.416181818181819,\"predicted_per_second\":69.36649472184035}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

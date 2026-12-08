@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04589,0.36746,0.2271,0.9488]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.90065,0.04634,0.95364,0.71073]}]\nDescription: The image shows a close-up view of a person seated, with a portion of a piano visible in the background.\n\n**Visible Objects:**\n\n*   **Person:** A person is visible, primarily showing their torso, arms, and hands. They are wearing a bright coral or salmon-colored long-sleeved top and dark pants.\n*   **Piano:** A dark wooden piano is visible in the upper left portion of the image. The white and black keys of the keyboard are also visible.\n*   **Chair/Furniture:** A dark wooden chair or piece of furniture is partially visible to the right of the person.\n\n**Relationships and Actions:**\n\n*   The person is positioned in front of the piano.\n*   The person's hands are resting near or on the keyboard of the piano, suggesting they might be playing or about to play.\n*   The person is seated in a chair or on furniture.\n\n**Who does what to whom:**\n\nThe person is interacting with the piano by having their hands near the keys. No other specific actions between the objects are clearly depicted beyond the person being seated near the instrument.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9241919da2d4ac28-n3-n12.json",
+    "source_sha256": "84e4334730250099f36688436d0dee1b9af5cf2bbaebdda2f85f18c22b7eb9bb"
+  },
+  "utc": "2026-12-08T14:00:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738417,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":384,\"total_tokens\":396,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dDfddoGh43s9ivvV1wqc4UpRkJsCwfLw\",\"timings\":{\"cache_n\":0,\"prompt_n\":384,\"prompt_ms\":99.748,\"prompt_per_token_ms\":0.25976041666666666,\"prompt_per_second\":3849.7012471427997,\"predicted_n\":12,\"predicted_ms\":157.874,\"predicted_per_token_ms\":14.352181818181817,\"predicted_per_second\":69.67581742402169}}",
+  "finish_reason": "stop",
+  "seconds": 0.2820000001229346
+}

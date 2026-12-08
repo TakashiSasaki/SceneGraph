@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,0.29561,0.95117]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.70119,0.0,0.95187,0.49025]}]\nDescription: In this image, there are several visible objects and people in an outdoor setting, likely a grassy area.\n\n**People:**\n*   There are at least three people visible in the background on the left side. Two are standing, and one appears to be partially visible.\n*   The person on the far left is wearing a blue/gray t-shirt and light-colored pants.\n*   The person next to them is wearing a blue t-shirt and dark pants.\n*   Another person is visible further back, wearing a light-colored top.\n*   On the right side, there is a person whose lower body is visible, wearing light-colored pants, and they appear to be holding or standing near a dog.\n\n**Animals:**\n*   A large, white, fluffy dog is prominently featured in the center-right of the image.\n\n**Objects:**\n*   In the background, there are some objects that look like equipment or displays, including a dark object with some visible text (\"HYDRATION\") and some brown, rolled-up material.\n*   There is a dark, curved object, possibly part of a piece of equipment or a barrier, near the people on the left.\n*   The ground is covered in green grass.\n\n**Relationships and Actions:**\n*   The large white dog is standing on the grass in the foreground.\n*   The people in the background are standing near each other and near some equipment.\n*   The person on the right side appears to be associated with the dog, as they are near it, but no direct interaction (like petting or leading) is clearly visible.\n*   The people in the background are observing or standing in the area where the dog is located.\n\nIn summary, the image shows a large white dog standing on grass, with several people and some equipment visible in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n1-n3.json",
+    "source_sha256": "4ffbcf53f9effddd55a2c45910e36f64b4410730f9e31c6a03bd13067f922574"
+  },
+  "utc": "2026-12-08T13:56:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738208,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":515,\"total_tokens\":527,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-kzuP8WQWfg8QtXjNCq7yUehYAseKnGxw\",\"timings\":{\"cache_n\":0,\"prompt_n\":515,\"prompt_ms\":136.095,\"prompt_per_token_ms\":0.2642621359223301,\"prompt_per_second\":3784.121385796686,\"predicted_n\":12,\"predicted_ms\":158.303,\"predicted_per_token_ms\":14.391181818181819,\"predicted_per_second\":69.48699645616318}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

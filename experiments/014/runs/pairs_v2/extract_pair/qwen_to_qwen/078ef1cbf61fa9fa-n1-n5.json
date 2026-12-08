@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0486,0.27,0.89926]},{\"id\":\"n5\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.559,0.24448,0.965,0.99888]}]\nDescription: In an indoor room with blinds and a flag in the background, three police officers are seated on chairs, each with a police dog beside them.\n\nThe officer on the left, wearing glasses, is seated and looking down at a clipboard or paper he is holding. He is not interacting with his dog.\n\nThe officer in the center is petting the head of a tan and black German Shepherd. He is looking down at the dog, and his right hand is on the dog’s head. The dog is sitting calmly beside him.\n\nThe officer on the right, with a mustache, is seated with his German Shepherd in front of him. He is looking forward, not at his dog, and his left hand is resting on the dog’s back or harness. The dog is looking toward the camera with its mouth open.\n\nAll three officers are wearing dark uniforms with badges and patches, and the dogs are wearing harnesses with identification tags. The room has a carpeted floor and a window with blinds behind the officers.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\078ef1cbf61fa9fa-n1-n5.json",
+    "source_sha256": "9d6aa615be8ada9f9767176d496803c28186b08e6bb414428246ff637024ad82"
+  },
+  "utc": "2026-12-08T13:51:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737865,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":349,\"total_tokens\":361,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-YXBw0aVhLuv5UGJkezfjsq6HHK47Bm9P\",\"timings\":{\"cache_n\":0,\"prompt_n\":349,\"prompt_ms\":97.247,\"prompt_per_token_ms\":0.27864469914040113,\"prompt_per_second\":3588.799654488056,\"predicted_n\":12,\"predicted_ms\":159.177,\"predicted_per_token_ms\":14.470636363636363,\"predicted_per_second\":69.10546121613048}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

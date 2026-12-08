@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.8358,0.09772,0.95389,0.95328]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04643,0.04685,0.21736,0.55729]}]\nDescription: This image shows a group of people, some of whom appear to be athletes or involved in a sporting event, and a close-up of one individual.\n\n**Visible Objects and People:**\n\n*   **People in the background:** There are several people visible in the background, some standing and some possibly moving. They are dressed in various casual and athletic attire. Some appear to be observing or participating in an event.\n*   **The central figure (close-up):** The most prominent figure is in the foreground, seen from the chest up. This person is wearing a white helmet with the logo \"uvex\" visible on it. They are also wearing a white and blue top that has the text \"FRANÇAISE DES JEUX\" printed on it. This person is looking towards the right side of the frame.\n*   **Barriers/Rails:** There are metal barriers or rails visible in the foreground and extending across the image, separating the foreground figure from the background.\n\n**Relationships and Actions:**\n\n*   The central figure is positioned in front of the background group, separated by the barriers.\n*   The central figure is wearing protective gear (the helmet) and athletic apparel, suggesting participation in a sport.\n*   The people in the background are situated behind the barriers relative to the central figure.\n\n**What does each person do to whom?**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. The central figure is posing or moving within the context of the event, and the background figures are present in the setting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n4-n6.json",
+    "source_sha256": "54bb9fe6c06f0bcc6b04707121eb4441d5c68a351ee6ecb2d1af64fbecee9d6f"
+  },
+  "utc": "2026-12-08T14:20:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739618,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":491,\"total_tokens\":506,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CvLjc6T1Wn1zfQzQId6JzfqKy26lZDei\",\"timings\":{\"cache_n\":0,\"prompt_n\":491,\"prompt_ms\":136.347,\"prompt_per_token_ms\":0.27769246435845213,\"prompt_per_second\":3601.1060015988614,\"predicted_n\":15,\"predicted_ms\":264.554,\"predicted_per_token_ms\":18.896714285714285,\"predicted_per_second\":52.91925278015075}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04757,0.04819,0.952,0.99781]},{\"id\":\"n7\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.23152,0.04819,0.65461,0.19294]}]\nDescription: This is a black and white photograph featuring a single person, an older man, seated outdoors.\n\n**Visible Objects and Relationships:**\n\n*   **Man:** The central figure is a man with a light-colored hat on his head. He appears to be seated on some kind of dark, possibly wooden, bench or chair. He is wearing a light-colored, possibly denim or canvas, shirt or jacket over what looks like a lighter-colored undershirt or vest. He is wearing light-colored trousers.\n*   **Background Structure:** Behind the man, there is a wooden structure, resembling a cabin or building, with visible horizontal wooden planks and a window with multiple panes.\n*   **Other Elements:** To the left and right of the man, parts of other objects or people are visible, but they are mostly cropped or obscured. On the far left, there is a dark, textured object that might be part of another person or object. On the far right, a portion of another person's body (perhaps a leg or torso) is visible.\n\n**Actions and Interactions:**\n\n*   The man is seated and looking directly toward the viewer (the camera).\n*   There are no clear actions depicted between the man and any other visible elements; he is stationary.\n*   The relationship between the man and the background structure is that he is positioned in front of it.\n\n**Uncertainties:**\n\n*   The exact nature of the seating object (bench, chair) is uncertain.\n*   The identity and actions of the partially visible figures on the left and right are uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n4-n7.json",
+    "source_sha256": "9fd517b01d1797f7b907f52be2251d78e8a52c4ed585914a29f1fc0690a0dcee"
+  },
+  "utc": "2026-12-08T14:00:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738459,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":475,\"total_tokens\":487,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5Y4n8X0QvVm34zZGw7nIYVAkEL4Jo18g\",\"timings\":{\"cache_n\":0,\"prompt_n\":475,\"prompt_ms\":114.37,\"prompt_per_token_ms\":0.24077894736842106,\"prompt_per_second\":4153.18702456938,\"predicted_n\":12,\"predicted_ms\":158.793,\"predicted_per_token_ms\":14.435727272727274,\"predicted_per_second\":69.27257498756242}}",
+  "finish_reason": "stop",
+  "seconds": 0.29600000008940697
+}

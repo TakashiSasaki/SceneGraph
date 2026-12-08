@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.51475,0.11595,0.95317,0.95302]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04568,0.04289,0.21737,0.13819]}]\nDescription: Three people are standing behind a metal barrier with a blue banner that has the word “franc” visible on it.\n\n- On the left, a man wearing a blue cap and a light-colored jacket is holding the barrier with his left hand. He is looking toward the right.\n- In the center, a young boy wearing a dark jacket with red and white details is standing behind the barrier, looking forward.\n- On the right, an older man wearing a cap and a dark jacket over a red apron is holding the barrier with both hands. He is smiling.\n\nThe barrier separates the people from the area in front of them, and the banner is held by the people behind it. The people appear to be posing or participating in an event, possibly a parade or public gathering, as suggested by the banner. No one is actively doing anything to anyone else; they are all standing still.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n3-n11.json",
+    "source_sha256": "f701ee150f19cd89bfb0ac6fcdbb94898f53048119efc246d11078577701a500"
+  },
+  "utc": "2026-12-08T13:52:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737925,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":339,\"total_tokens\":351,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DnzPw8QOHASpsOxJbbD20NewFr74N5UQ\",\"timings\":{\"cache_n\":0,\"prompt_n\":339,\"prompt_ms\":91.733,\"prompt_per_token_ms\":0.27059882005899705,\"prompt_per_second\":3695.507614489878,\"predicted_n\":12,\"predicted_ms\":158.451,\"predicted_per_token_ms\":14.404636363636364,\"predicted_per_second\":69.42209263431597}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

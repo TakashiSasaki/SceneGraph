@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04748,0.0,0.80337,0.95172]},{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.28579,0.0,0.95232,0.87654]}]\nDescription: The image shows a close-up of two drinking glasses on a surface, likely a table.\n\n- On the left is a wine glass, with a wide bowl, a long stem, and a foot. It is in the foreground and in focus, though slightly blurred. Its bowl is empty and reflects the surroundings, including a blurry red object and some lights.\n- To the right and slightly behind the wine glass is a shorter, wider glass, possibly a water glass or a tumbler. It is also in focus and appears to be empty. It has a thick base and a smooth, rounded rim.\n- The glasses are placed on a surface that appears to be a table or countertop. In the bottom left corner, part of a white object with some text is visible, possibly a menu or a placemat.\n- The background is out of focus and shows blurred shapes and lights, suggesting an indoor setting, perhaps a restaurant or bar.\n\nThere is no indication of any person or action occurring. No one is doing anything to anyone. The glasses are stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n4-n6.json",
+    "source_sha256": "96d211286155d392c6f2bf4415ca37d07f6c444deafdeff9acd377181d4fd89e"
+  },
+  "utc": "2026-12-08T14:11:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739087,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":375,\"total_tokens\":390,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-cQwHPwld1uIKVXQsKCHlblFkLVkaLoqN\",\"timings\":{\"cache_n\":0,\"prompt_n\":375,\"prompt_ms\":121.326,\"prompt_per_token_ms\":0.323536,\"prompt_per_second\":3090.846150042036,\"predicted_n\":15,\"predicted_ms\":262.518,\"predicted_per_token_ms\":18.75128571428571,\"predicted_per_second\":53.32967644123451}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

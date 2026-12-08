@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.37031,0.06793,0.95393,0.99781]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04666,0.04819,0.35793,0.19294]}]\nDescription: This is a black and white photograph featuring a group of people, seemingly outdoors or in a setting with a textured background.\n\n**Visible Objects and People:**\n\n*   **Man on the left:** A man wearing a hat and a dark, patterned shirt is seated on the left side of the image. He is smiling and looking towards the camera.\n*   **Woman in the center:** A woman with long, light-colored hair is positioned in the center. She is wearing a dark, draped dress and is smiling.\n*   **Man on the right (background):** A man with glasses and a patterned shirt is visible in the upper right background. He appears to be looking towards the center or slightly off-camera.\n*   **Person on the far right (foreground/middle ground):** Another person is partially visible on the far right, wearing a lighter-colored top.\n*   **Seating/Surface:** The man on the left is seated on a wooden or plank-like surface. There is also a textured, possibly rocky or rough surface in the immediate foreground.\n\n**Relationships and Actions:**\n\n*   The man on the left is seated.\n*   The woman in the center is positioned near the man on the left and the man in the background.\n*   The man in the background is standing or positioned behind the central figures.\n*   The person on the far right is positioned next to the central group.\n*   No specific actions are clearly depicted between the individuals other than posing for the photograph; they are all looking generally towards the viewer or in the vicinity of the camera.\n\n**Summary:**\n\nThe image shows a group portrait of at least four people—two men and two women (or people whose gender is not definitively clear for the far-right figure)—gathered together. The man on the left is seated, and the woman in the center is prominently featured.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n2-n6.json",
+    "source_sha256": "42022e8af12991258b09e9b1de4471307a12c841e64f71feae999bdaed1473cc"
+  },
+  "utc": "2026-12-08T14:00:55Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738456,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":538,\"total_tokens\":550,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pD9vWTcw7ybyDBl1Y50OHBhuBSPq1QB9\",\"timings\":{\"cache_n\":0,\"prompt_n\":538,\"prompt_ms\":134.39,\"prompt_per_token_ms\":0.24979553903345722,\"prompt_per_second\":4003.2740531289533,\"predicted_n\":12,\"predicted_ms\":158.267,\"predicted_per_token_ms\":14.38790909090909,\"predicted_per_second\":69.50280222661705}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

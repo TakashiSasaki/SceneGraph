@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.19218,1.0,1.0]},{\"id\":\"n5\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.0,0.04768,0.17,0.24907]}]\nDescription: The image shows a table with coffee and a person partially visible.\n\nIn the foreground, there is a traditional Vietnamese coffee setup: a glass jar filled with dark coffee, topped with a metal filter (phin) that has a lid. The jar and filter sit on a white saucer, with a metal spoon resting beside them on the saucer. The coffee is in the jar, and the filter is placed on top, suggesting the coffee is being brewed or has just been brewed.\n\nIn the background, to the left, there is a glass of coffee with a layer of foam on top, sitting on a white saucer. The glass is on a wooden table.\n\nTo the left of the coffee setup, a person’s arm and hand are visible. The person is wearing a dark, patterned top and a blue bracelet. Their hand is resting on the table, near the glass of coffee.\n\nThere is no visible interaction or action between the person and the coffee objects. The person is not actively using or preparing the coffee; they are simply seated at the table. The coffee is stationary, and the spoon is resting on the saucer, not being used.\n\nThe objects are arranged on a wooden table, with the coffee setup in the foreground and the glass of coffee and the person’s arm in the background. The image does not show any movement or action; everything is still.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1172ad179f7d27c6-n4-n5.json",
+    "source_sha256": "45f70288429b21d359bffe8f12985307a77c86a6f95fee55e6ed8e552580e5c6"
+  },
+  "utc": "2026-12-08T14:15:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739311,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":424,\"total_tokens\":478,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-jfk13DxETgYP2oP2sxr1cpfMzKbY6PMC\",\"timings\":{\"cache_n\":0,\"prompt_n\":424,\"prompt_ms\":130.973,\"prompt_per_token_ms\":0.3088985849056604,\"prompt_per_second\":3237.308452887236,\"predicted_n\":54,\"predicted_ms\":956.661,\"predicted_per_token_ms\":18.050207547169812,\"predicted_per_second\":55.401025023493176}}",
+  "finish_reason": "stop",
+  "seconds": 1.125
+}

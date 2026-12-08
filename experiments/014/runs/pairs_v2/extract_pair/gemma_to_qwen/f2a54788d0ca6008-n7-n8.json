@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05079,0.0,0.34631,0.94871]},{\"id\":\"n8\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.65557,0.42466,0.95109,0.81318]}]\nDescription: The image is quite blurry, making a precise description difficult. However, based on the visible shapes and colors, here is what can be observed:\n\n**Visible Objects:**\n\n*   **On the left:** There is a dark, cylindrical object, possibly a piece of equipment or a container.\n*   **In the center/background:** There is a large area of bright red fabric or material.\n*   **On the right:** There is a small, metallic, cup-like object resting on a small, dark saucer or plate.\n*   **In the foreground/bottom:** There are some indistinct shapes, including what might be a dark, elongated object (possibly a tool or utensil) lying on a surface that appears to be green or teal.\n\n**Relationships and Actions:**\n\n*   The metallic cup is **resting on** the small saucer.\n*   The objects are arranged on a surface.\n*   There are no clear actions depicted where one object is actively doing something *to* another object. The objects appear to be stationary.\n\n**Conclusion:**\n\nDue to the low resolution and blurriness, it is uncertain what the objects are specifically (e.g., is the dark object a camera, a canister, or something else?). No interactions or actions between the objects can be definitively described.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n7-n8.json",
+    "source_sha256": "dd83e12d94f729514783d774e6093c4e48d51288cfa4ead59fb0537a40b2650a"
+  },
+  "utc": "2026-12-08T13:59:30Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738370,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":424,\"total_tokens\":436,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-C2OFVMwsgZOyjViRcYlrQWPdU07snyA7\",\"timings\":{\"cache_n\":0,\"prompt_n\":424,\"prompt_ms\":101.183,\"prompt_per_token_ms\":0.23863915094339624,\"prompt_per_second\":4190.427245683563,\"predicted_n\":12,\"predicted_ms\":159.845,\"predicted_per_token_ms\":14.531363636363636,\"predicted_per_second\":68.81666614532828}}",
+  "finish_reason": "stop",
+  "seconds": 0.2820000001229346
+}

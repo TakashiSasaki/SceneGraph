@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04713,0.04889,0.94904,0.95423]},{\"id\":\"n10\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.12594,0.04889,0.32733,0.14558]}]\nDescription: A person’s right hand and wrist are visible, wearing a silver-toned watch with a black face and a metal link bracelet. The hand is resting on the back of a chair, which has a dark, possibly leather or fabric, surface. The person is wearing a dark, vertically striped garment, likely a shirt or jacket.\n\nIn the background, there is a white tablecloth covering a table. On the table sits a plate with a small, round, dark-colored dessert, possibly a chocolate cake or tart, with a golden-brown crust or topping. The dessert is placed on a decorative plate with a gold rim. The plate is slightly out of focus, suggesting it is in the background.\n\nThe chair the person is leaning on is positioned in front of the table, and the table is to the left of the person’s hand. The setting appears to be a restaurant or dining room, with a wooden chair leg visible on the far left. The person’s hand is not actively interacting with anything; it is resting passively on the chair.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n4-n10.json",
+    "source_sha256": "4b1ecfda3f05751a5ee7425b0363bd15a098a2802cd2e19ce3d60b61ce18a152"
+  },
+  "utc": "2026-12-08T14:14:16Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739256,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":380,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KKj0gDXNF77lbiGEdyen9ZnUdAhsXDwG\",\"timings\":{\"cache_n\":0,\"prompt_n\":380,\"prompt_ms\":122.55,\"prompt_per_token_ms\":0.3225,\"prompt_per_second\":3100.7751937984494,\"predicted_n\":15,\"predicted_ms\":265.684,\"predicted_per_token_ms\":18.97742857142857,\"predicted_per_second\":52.69417804609987}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

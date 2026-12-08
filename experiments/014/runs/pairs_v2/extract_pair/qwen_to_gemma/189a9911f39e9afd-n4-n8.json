@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.61028,0.04825,0.95391,0.95219]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04797,0.11887,0.24478,0.32014]}]\nDescription: The image shows a wedding cake topper on a three-tiered cake stand, next to a tall, clear glass vase with a single green stem inside it.\n\nThe cake topper is a decorative figurine of two people, likely a bride and groom, standing on a white, lace-like base. The figurine is positioned on the top tier of the cake stand. The cake stand has three levels: the top tier is a flat, circular glass plate; the middle tier is a glass pedestal; and the bottom tier is a white, ornate, circular platform with a decorative pattern around its edge.\n\nThe vase is tall and slender, with a flared top and a narrow base. It contains a single green stem, possibly from a plant or flower, which is visible through the clear glass. The vase is placed to the right of the cake stand.\n\nThere is no indication of any action or interaction between the objects. They are stationary and arranged on a surface, likely a table or countertop. The background is blurry but appears to be an indoor setting with some greenery and possibly a window or glass door.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n4-n8.json",
+    "source_sha256": "5fc7e6b503dd8fa5f89be3bcdc71ade8d2ddcd7a00adfa6b8436073e0fd3815e"
+  },
+  "utc": "2026-12-08T14:13:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739226,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":386,\"total_tokens\":401,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-fnnFjU2lOYoNoJdma1ZNF9loIRVc77qJ\",\"timings\":{\"cache_n\":0,\"prompt_n\":386,\"prompt_ms\":130.538,\"prompt_per_token_ms\":0.3381813471502591,\"prompt_per_second\":2956.993365916438,\"predicted_n\":15,\"predicted_ms\":265.482,\"predicted_per_token_ms\":18.963,\"predicted_per_second\":52.73427200337498}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

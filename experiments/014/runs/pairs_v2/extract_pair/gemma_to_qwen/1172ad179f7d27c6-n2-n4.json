@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.768,0.04842,1.0,0.3009]},{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.28582,1.0,1.0]}]\nDescription: In this image, there is a collection of objects arranged on a dark brown wooden table.\n\nThe main objects are:\n1.  A silver, cylindrical metal container with a lid, which is sitting on a small, round, silver base or saucer.\n2.  A clear glass cup containing a dark liquid (likely coffee), which is sitting on a white, round plate.\n3.  A small, silver spoon resting on the white plate next to the glass cup.\n\nIn the background, there are several people visible, though they are out of focus. One person on the left is partially visible, wearing dark clothing and has dark hair. Further in the background, there are green plants and some wooden furniture.\n\nThe objects are positioned on the table. The spoon is near the glass cup, and the metal container is separate from the glass cup and spoon. No direct action is depicted; the objects are stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1172ad179f7d27c6-n2-n4.json",
+    "source_sha256": "1ed93c73714e332be43493f1b712eef69fcc51a040928a98430e2bc59f328704"
+  },
+  "utc": "2026-12-08T14:03:30Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738610,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":323,\"total_tokens\":335,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-kawA5IfAEO4hbvfDl5Z7l6D3tIDUT3nP\",\"timings\":{\"cache_n\":0,\"prompt_n\":323,\"prompt_ms\":86.43,\"prompt_per_token_ms\":0.26758513931888545,\"prompt_per_second\":3737.1283119287277,\"predicted_n\":12,\"predicted_ms\":162.185,\"predicted_per_token_ms\":14.74409090909091,\"predicted_per_second\":67.82378148410766}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

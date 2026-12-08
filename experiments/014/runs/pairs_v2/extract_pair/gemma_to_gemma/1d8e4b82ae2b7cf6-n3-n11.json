@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.62964,0.0,0.95414,0.95132]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04647,0.60576,0.08474,0.9005]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There are at least two people visible in the foreground and middle ground.\n*   One person on the left is wearing a light-colored top (possibly white or light gray) and dark pants. This person appears to be standing.\n*   Another person in the center/right is wearing a blue top and dark pants. This person is standing and appears to be holding or interacting with something.\n\n**Objects:**\n*   In the middle ground, there is a dark, rectangular object that looks like a piece of equipment or a stand, possibly with some visible text like \"HYDRATION.\"\n*   Next to this equipment, there is a large, brown, curved object that resembles a piece of leather or a rolled-up mat.\n*   In the foreground, there are several white, fluffy objects that look like sheep or sheepskin.\n*   The person in the center/right is interacting with or standing near a dark, possibly fabric or leather, object that is draped or held.\n\n**Relationships and Actions:**\n*   The person on the left is standing near the equipment and the brown object.\n*   The person in the center/right is standing near the sheep/sheepskin and the dark draped object.\n*   It is not entirely clear what the people are doing to each other, but the person in the center/right appears to be handling the dark object.\n*   The sheep/sheepskin are positioned in the immediate foreground.\n\nIn summary, the image shows people standing near various objects, including equipment, a brown rolled item, and sheep in the foreground.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n3-n11.json",
+    "source_sha256": "e2668f36308757f380d3a7566ab3f690b881255d92c900c934bd7e5d96d0498a"
+  },
+  "utc": "2026-12-08T14:16:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739375,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":507,\"total_tokens\":522,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-3IilTe6yHNu8jGk0pCenLooTrkzJ2pLK\",\"timings\":{\"cache_n\":0,\"prompt_n\":507,\"prompt_ms\":142.075,\"prompt_per_token_ms\":0.28022682445759367,\"prompt_per_second\":3568.5377441492174,\"predicted_n\":15,\"predicted_ms\":270.011,\"predicted_per_token_ms\":19.2865,\"predicted_per_second\":51.849739455059236}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04692,0.04708,0.33805,0.95292]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.75301,0.06349,0.95379,0.63128]}]\nDescription: This image is a photograph featuring several people gathered around a table, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four visible individuals.\n    *   A woman on the left, with dark hair styled up, wearing a light-colored, possibly white or cream, sleeveless top. She is looking toward the center/right of the image.\n    *   A man in the center, wearing a dark vest over a light-colored shirt and a bow tie. He is smiling broadly and appears to be interacting with the people around him.\n    *   A man on the right, wearing a light-colored shirt, who is looking toward the center.\n    *   Another person (partially visible) on the far right, wearing a reddish top.\n*   **Table Setting:** There is a table in the foreground covered with a light-colored cloth. On the table, there are several objects, including:\n    *   Glasses (some containing liquid).\n    *   Dishes or plates.\n    *   Other indistinct items related to dining.\n\n**Relationships and Actions:**\n\n*   The people are positioned around the table, suggesting they are engaged in a shared activity, likely dining or socializing.\n*   The central man appears to be actively engaging with the others, as he is smiling widely and gesturing with his hands (one hand is raised near his chest).\n*   The woman on the left is looking toward the central man or the area where the central man is gesturing.\n*   The man on the right is looking toward the center of the group.\n\n**Summary of Interactions:**\n\nThe people are gathered together at a table, and the central man appears to be the focus of the interaction, smiling and gesturing toward the others who are seated nearby.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n2-n4.json",
+    "source_sha256": "a3825bfdb0aff39851a0713c9299b8e1707fa8337976cddf2a8e2532c942aa37"
+  },
+  "utc": "2026-12-08T14:25:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739920,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":543,\"total_tokens\":558,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-lWDkhU7DOLiJ4W5JqIXISZP9TrGIjQKZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":543,\"prompt_ms\":160.504,\"prompt_per_token_ms\":0.29558747697974214,\"prompt_per_second\":3383.093256242835,\"predicted_n\":15,\"predicted_ms\":264.375,\"predicted_per_token_ms\":18.883928571428573,\"predicted_per_second\":52.95508274231679}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

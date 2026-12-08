@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04668,0.10976,0.13724,0.72257]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85752,0.04609,0.95365,0.95337]}]\nDescription: In this image, there are several people and objects visible in an outdoor, paved area that appears to be a courtyard or plaza, possibly in front of a large building.\n\n**People:**\n*   There is a person in the foreground, seen from the back, wearing a gray hooded sweatshirt. This person is positioned centrally and is facing away from the viewer.\n*   To the left, there is a person wearing a red jacket and dark pants, standing near a bicycle.\n*   Further back on the left, there is another person wearing a light-colored top and dark pants, standing near the red-jacketed person.\n*   In the middle-right background, there is a person wearing a green top and dark pants, standing near a bicycle.\n*   To the right, there are three other people:\n    *   One person wearing a red jacket, standing.\n    *   One person wearing a dark top and pants, standing next to the person in red.\n    *   One person wearing a striped top (light and dark), standing to the right of the person in dark top.\n*   In the bottom right foreground, there is a person partially visible, seated or crouching, wearing a light-colored top.\n\n**Objects:**\n*   There are several bicycles visible. One is prominently featured in the lower left, being interacted with by the person in the gray sweatshirt. Another bicycle is visible in the middle background, near the person in the green top.\n*   The ground is paved with light-colored stone or concrete.\n*   In the background, there is a large, light-colored building with architectural details, including what looks like large doorways or windows.\n*   There are some low walls or barriers visible on the left side of the image.\n\n**Relationships and Actions:**\n*   The person in the gray sweatshirt appears to be near or interacting with the bicycle in the lower left.\n*   The people are generally standing or positioned in various parts of the paved area.\n*   The people in the background are positioned near the building.\n\n**What does who do what to whom?**\nIt is not clearly discernible what any specific person is actively doing *to* another person. The people are in proximity to each other and to the objects, but no direct interaction (like pushing, holding, or speaking to) is clearly visible between individuals. The person in the gray sweatshirt is near a bicycle, suggesting they might be standing next to it or preparing to use it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n4-n7.json",
+    "source_sha256": "7f85f9b129cdd68c7123e30f8de5a64df40c86467e191b29579855b1f17b3467"
+  },
+  "utc": "2026-12-08T14:17:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739428,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":683,\"total_tokens\":698,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OulKITSdLYWyj7WuiozeRzp2Cwnu4sAW\",\"timings\":{\"cache_n\":0,\"prompt_n\":683,\"prompt_ms\":177.961,\"prompt_per_token_ms\":0.26055783308931185,\"prompt_per_second\":3837.91954416979,\"predicted_n\":15,\"predicted_ms\":262.161,\"predicted_per_token_ms\":18.725785714285713,\"predicted_per_second\":53.4022985875092}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

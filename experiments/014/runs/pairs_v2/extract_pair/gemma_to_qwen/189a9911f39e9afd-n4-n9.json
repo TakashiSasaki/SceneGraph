@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.79236,0.04825,0.95415,0.95219]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04666,0.18596,0.19374,0.92748]}]\nDescription: This image displays a collection of decorative objects, primarily centered around a small, white, tiered stand.\n\n**Visible Objects:**\n\n*   **Blue Fabric:** A large piece of bright blue, sheer, and somewhat crumpled fabric is draped over the central display area.\n*   **White Object on Stand:** Resting on the white, tiered stand is a mound of white, fluffy material, possibly artificial snow or cotton batting.\n*   **Small Figurines:** Two small, white, possibly ceramic or plastic figurines are placed on top of the white material. They appear to be small figures, perhaps representing people or characters.\n*   **Tall Glass Vases/Holders:** There are at least two tall, clear glass objects flanking the central display. They have a distinct, somewhat ornate shape.\n*   **Silver/Metallic Objects:** On either side of the glass vases, there are tall, rectangular objects with a silver or metallic finish. These appear to be decorative holders or stands.\n*   **Background:** The objects are set against a background that looks like a photograph or print of a natural scene, featuring dark foliage and some lighter, possibly white, flowers in the upper right.\n\n**Relationships and Actions:**\n\n*   The blue fabric is draped *over* the central display area, partially covering the white stand and the objects on it.\n*   The two small figurines are placed *on top of* the white, fluffy material on the stand.\n*   The tall glass vases and the silver/metallic objects are positioned *around* the central display, flanking it on both the left and right sides.\n\n**Who does what to whom:**\n\nThere are no living beings depicted in the image, so no one is performing an action on another. The objects are arranged in a static display.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n4-n9.json",
+    "source_sha256": "8fc741ded66b6a37201e68627a072294644ed2187a578cb2d91165d28fa8aedf"
+  },
+  "utc": "2026-12-08T14:02:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738553,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":534,\"total_tokens\":546,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UFKIP3cNBlnamzbMvchAqEUlSbfZPg9H\",\"timings\":{\"cache_n\":0,\"prompt_n\":534,\"prompt_ms\":133.343,\"prompt_per_token_ms\":0.2497059925093633,\"prompt_per_second\":4004.7096585497557,\"predicted_n\":12,\"predicted_ms\":157.652,\"predicted_per_token_ms\":14.331999999999999,\"predicted_per_second\":69.77393245883339}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

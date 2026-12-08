@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04757,0.0,0.33935,0.72046]},{\"id\":\"n5\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.38065,0.0,0.99862,0.95086]}]\nDescription: The image shows an indoor scene with several objects and a person.\n\n- A person wearing an orange shirt is in the foreground, bent over and looking down. Their head is partially visible, and they appear to be wearing glasses. A strap, possibly from a camera or bag, is visible over their shoulder.\n- To the left, there is a bicycle or similar object with a black and yellow handlebar grip. The front part of a bicycle frame is visible.\n- In the center, there is a metal wire basket or rack filled with newspapers or magazines. The basket is mounted on a metal stand.\n- Behind the basket, there is a wooden desk or table with a brown surface. A black object, possibly a lamp or a device, is on the desk.\n- To the right, there is a dark-colored cabinet or storage unit with a green object on top.\n- The floor is made of wooden planks.\n- In the background, there is a dark-colored chair or stool with a metal frame.\n\nThe person is not interacting with any of the objects directly, as they are focused downward. The objects are stationary and arranged in a typical office or home workspace setting. There is no clear indication of who is doing what to whom, as the person is not performing any visible action on any object.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\79a8e9cae9182c30-n4-n5.json",
+    "source_sha256": "9581b43aec54c0dcba16fe0eda1b1a2cbf4c2e468c8beb9f46c654ae88d6f885"
+  },
+  "utc": "2026-12-08T14:04:44Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738684,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":426,\"total_tokens\":441,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-lg77zuyLB58GKiAE4Xi8Fb0qvCmlQENK\",\"timings\":{\"cache_n\":0,\"prompt_n\":426,\"prompt_ms\":127.828,\"prompt_per_token_ms\":0.30006572769953055,\"prompt_per_second\":3332.603185530557,\"predicted_n\":15,\"predicted_ms\":262.961,\"predicted_per_token_ms\":18.782928571428574,\"predicted_per_second\":53.23983404383159}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

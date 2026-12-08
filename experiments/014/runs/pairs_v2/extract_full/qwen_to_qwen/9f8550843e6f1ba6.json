@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.255,0.136,0.998,0.999]},{\"id\":\"n2\",\"label\":\"hat\",\"bbox\":[0.33,0.136,0.903,0.46]}]\nDescription: A woman stands in front of a white garage door. She is wearing a wide-brimmed maroon hat, glasses, a white short-sleeved T-shirt, and a floral skirt with red, blue, and pink flowers. She also wears a brown leather belt with a large metal buckle and a long necklace with a gold owl pendant. Her dark, wavy hair falls over her shoulders. She is looking slightly to her right with a neutral expression. The hat covers the top of her head and frames her face. The necklace hangs down from her neck, resting on her chest. The belt is around her waist, cinching the skirt. The white T-shirt is tucked into the skirt. The background is a plain white garage door with horizontal panels. No one is doing anything to anyone else; the woman is stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\9f8550843e6f1ba6-description.json",
+    "source_sha256": "1c0c3f2a29e74dc1c98649e0d59f16df83af52c9ace1429fed327c75e6889796"
+  },
+  "utc": "2026-12-08T13:56:41Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738202,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":74,\"prompt_tokens\":302,\"total_tokens\":376,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SY409nsuhdXPLf0FoiuQICCkcj0ufgr2\",\"timings\":{\"cache_n\":0,\"prompt_n\":302,\"prompt_ms\":88.239,\"prompt_per_token_ms\":0.292182119205298,\"prompt_per_second\":3422.522920703997,\"predicted_n\":74,\"predicted_ms\":943.535,\"predicted_per_token_ms\":12.92513698630137,\"predicted_per_second\":77.3686190761339}}",
+  "finish_reason": "stop",
+  "seconds": 1.0619999999180436
+}

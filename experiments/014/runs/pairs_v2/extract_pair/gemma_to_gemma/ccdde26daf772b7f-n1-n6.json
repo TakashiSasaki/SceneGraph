@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04578,0.20888,0.45364,0.95287]},{\"id\":\"n6\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.83764,0.04698,0.95263,0.32453]}]\nDescription: This is a black and white photograph featuring several people and animals.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are at least three visible people.\n    *   One person, wearing a hat, is seated on a horse on the left side of the image. This person appears to be holding something (possibly a rifle or stick) in their hands.\n    *   Two other people are visible on the right side, mounted on horses. They are dressed in what appears to be riding or military attire.\n*   **Horses:** There are at least three horses visible.\n    *   One horse is being ridden by the person on the left.\n    *   Two horses are being ridden by the people on the right.\n    *   One horse, positioned prominently in the foreground/middle ground, is lighter in color (appears white or light gray) and is standing or walking.\n*   **Setting:** The scene takes place outdoors in a large, open field covered in grass.\n\n**Actions and Interactions:**\n\n*   The people are mounted on the horses.\n*   The person on the left is holding an object.\n*   The people on the right are riding their horses.\n*   The lighter-colored horse in the foreground is positioned near the riders on the right.\n\n**Summary of Relationships:**\n\nThe people are interacting with the horses by riding them. The overall scene depicts mounted figures in a grassy field.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\ccdde26daf772b7f-n1-n6.json",
+    "source_sha256": "8138503400458c4fcecae33e2d409a6d5f05a0be7eb7d0cd33fb75d26454d33c"
+  },
+  "utc": "2026-12-08T14:21:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739686,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":465,\"total_tokens\":519,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-bzCJ9fA0Dbgcpf9i17zodFFBNges8pMy\",\"timings\":{\"cache_n\":0,\"prompt_n\":465,\"prompt_ms\":137.258,\"prompt_per_token_ms\":0.2951784946236559,\"prompt_per_second\":3387.780675807603,\"predicted_n\":54,\"predicted_ms\":962.813,\"predicted_per_token_ms\":18.166283018867926,\"predicted_per_second\":55.04703405541886}}",
+  "finish_reason": "stop",
+  "seconds": 1.108999999705702
+}

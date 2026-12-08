@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04819,0.45777,0.99781]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.42587,0.06793,0.95222,0.99781]}]\nDescription: This is a black-and-white photograph of four people sitting together outdoors, likely in a Western setting.\n\n- On the left, a man wearing a wide-brimmed hat, a dark jacket, and tall boots is smiling broadly at the camera. He is seated on a wooden barrel or similar object.\n- To his right, a woman with long, wavy hair is sitting. She is wearing a dark, off-the-shoulder dress with a light-colored, draped fabric over her lap. She is smiling and looking toward the man on her left.\n- Behind the woman, a man with glasses is partially visible. He is wearing a patterned shirt and has his arm around the woman’s shoulder or back. He is looking toward the camera with a slight smile.\n- On the far right, a fourth person is partially visible, with only their arm and shoulder in the frame. They are wearing a light-colored jacket or shirt.\n\nThe people are seated close together, suggesting they are posing for a group photo. The man on the left is the most prominent figure, smiling directly at the camera. The woman is looking at the man on her left, and the man behind her is supporting her from behind. The fourth person is mostly out of frame. The background shows a rocky or desert-like landscape and a wooden structure, possibly a barn or shed.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n1-n2.json",
+    "source_sha256": "b4ff39f912b13055923c2f9f736513044b8cdbe1e9f2fdb3572817e69def72f4"
+  },
+  "utc": "2026-12-08T13:53:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738001,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":426,\"total_tokens\":438,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-MgSeSPRsvqmV7CcKNFaMct5WUPr3Rz9c\",\"timings\":{\"cache_n\":0,\"prompt_n\":426,\"prompt_ms\":105.585,\"prompt_per_token_ms\":0.24785211267605634,\"prompt_per_second\":4034.6640147748262,\"predicted_n\":12,\"predicted_ms\":162.38,\"predicted_per_token_ms\":14.761818181818182,\"predicted_per_second\":67.74233279960586}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

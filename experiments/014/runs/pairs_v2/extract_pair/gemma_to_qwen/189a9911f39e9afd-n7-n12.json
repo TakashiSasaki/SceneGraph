@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.45407,0.04771,0.58475,0.21221]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04569,0.62345,0.95229,0.95245]}]\nDescription: This image displays a tiered serving stand, likely made of ceramic or porcelain, with a light, neutral color.\n\nThe stand has at least three visible tiers. The top tier is small and holds a small, decorative object, which appears to be a figurine or small ornament, possibly white or light-colored. This top tier is supported by a central pedestal. The middle tier is larger and is also supported by the central pedestal. The bottom tier is the largest and rests on a base.\n\nThe entire stand is situated on a reflective surface, possibly glass or polished material, which reflects the bottom tier.\n\nIn the background, there is a blurred area that suggests a natural setting, possibly containing foliage or plants, and some dark, textured material (like bark or soil).\n\nThere are no people visible in the image, so no actions between people can be described. The objects are static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n7-n12.json",
+    "source_sha256": "2ad22f322be1e1012d604457b17354a8cad6d400e9da9a73fe571b69909a0424"
+  },
+  "utc": "2026-12-08T14:02:39Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738559,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":337,\"total_tokens\":349,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PBynw510WMiWR63fWTioDEo7PyuAV9lU\",\"timings\":{\"cache_n\":0,\"prompt_n\":337,\"prompt_ms\":98.94,\"prompt_per_token_ms\":0.29359050445103857,\"prompt_per_second\":3406.104709925207,\"predicted_n\":12,\"predicted_ms\":157.815,\"predicted_per_token_ms\":14.34681818181818,\"predicted_per_second\":69.70186610905174}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

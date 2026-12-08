@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.835,0.04872,0.888,0.1808]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.36186,1.0,1.0]}]\nDescription: In a warmly lit, rustic indoor setting, likely a wedding reception, several people are seated at a long table covered with a white tablecloth. The table is set with wine glasses, plates, and candles in pink paper holders. In the center of the image, a man in a dark vest and bow tie is laughing and giving two thumbs-up to the camera. To his left, a woman in a white dress is smiling and looking at him. To his right, another man in a light-colored shirt and bow tie is also smiling and looking toward the man in the center. In the background, other guests are seated at the table, including a man in a light-colored shirt and a woman with dark hair. The room has wooden walls and a rustic ambiance. The man in the center appears to be the focus of the moment, possibly making a toast or giving a speech, as he is the most animated and expressive. The others are reacting positively to him.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n7-n10.json",
+    "source_sha256": "14403c2d2440c2468c49a1cb010a3ab2960ce35e32cb0813dbb447d1c6e4bcc6"
+  },
+  "utc": "2026-12-08T13:55:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738149,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":336,\"total_tokens\":348,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-MEPU5zmcGXkj4ZiiAEsZbFwk6Usw4rif\",\"timings\":{\"cache_n\":0,\"prompt_n\":336,\"prompt_ms\":88.321,\"prompt_per_token_ms\":0.262860119047619,\"prompt_per_second\":3804.3047519842394,\"predicted_n\":12,\"predicted_ms\":157.948,\"predicted_per_token_ms\":14.358909090909092,\"predicted_per_second\":69.64317370273761}}",
+  "finish_reason": "stop",
+  "seconds": 0.26500000013038516
+}

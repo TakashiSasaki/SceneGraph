@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,0.95167,0.95117]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.80702,0.31217,0.90219,0.46406]}]\nDescription: In the image, there are several visible objects and elements.\n\n**Visible Objects:**\n\n*   **A person:** The upper body and legs of a person are visible, wearing a blue short-sleeved shirt and light-colored (possibly khaki or beige) trousers.\n*   **Trousers:** These are the light-colored pants worn by the person. They appear to have pockets on the thighs.\n*   **Shirt:** A blue, short-sleeved shirt is worn by the person.\n*   **Ground/Grass:** The objects are situated on a patch of green grass.\n*   **Objects in the background (right side):** There are some colorful objects in the background, including what looks like a red and white striped item, and some green plastic items (possibly bottles or containers).\n*   **A dark object (bottom right):** A dark, circular object, possibly a tire or part of equipment, is visible on the ground in the lower right corner.\n*   **A light-colored object (bottom left):** A small, light-colored object, possibly a piece of fabric or debris, is visible on the grass in the lower left.\n\n**Relationships and Actions:**\n\n*   The person is wearing the blue shirt and the light-colored trousers.\n*   The person is standing on the grass.\n*   The colorful objects and the dark circular object are located in the background relative to the person.\n\n**Who does what to whom:**\n\nThere are no discernible actions being performed by one person upon another person in the image. The person is simply standing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n1-n11.json",
+    "source_sha256": "f0fbd60b86216969e412ed4c29bac8d7bbd29a7f205ed093f30899ed041aa7e8"
+  },
+  "utc": "2026-12-08T14:16:04Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739366,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":489,\"total_tokens\":579,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UOCPrmYAcaOQP8hRyxd8sei3IzH5DHHg\",\"timings\":{\"cache_n\":0,\"prompt_n\":489,\"prompt_ms\":137.766,\"prompt_per_token_ms\":0.28173006134969325,\"prompt_per_second\":3549.4969731283486,\"predicted_n\":90,\"predicted_ms\":1567.431,\"predicted_per_token_ms\":17.61158426966292,\"predicted_per_second\":56.780808852191896}}",
+  "finish_reason": "stop",
+  "seconds": 1.733999999705702
+}

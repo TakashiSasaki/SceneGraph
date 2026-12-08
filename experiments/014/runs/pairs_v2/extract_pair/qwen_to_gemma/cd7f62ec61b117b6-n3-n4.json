@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04575,0.18988,0.63812,0.71883]},{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.59628,0.0,0.95303,0.9494]}]\nDescription: The image shows a close-up, blurry view of a dark, curved surface in the foreground, possibly the rim of a bowl or a plate. Behind it, there is a dark, rectangular object with a pattern of small, evenly spaced circular indentations or holes. The background is out of focus and indistinct, suggesting a shallow depth of field. No people or actions are visible. There is no indication of who does what to whom, as no individuals or interactions are present.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\cd7f62ec61b117b6-n3-n4.json",
+    "source_sha256": "d2735ad891aa006a607d21f3e91be62b3a1b8c1dbb6947c6cd0fc8aeb8a71e4d"
+  },
+  "utc": "2026-12-08T14:14:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739274,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":256,\"total_tokens\":271,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uRB0HBMLr2KvvW9PszfnPBKViY67HSCJ\",\"timings\":{\"cache_n\":0,\"prompt_n\":256,\"prompt_ms\":110.767,\"prompt_per_token_ms\":0.43268359375,\"prompt_per_second\":2311.157655258335,\"predicted_n\":15,\"predicted_ms\":264.497,\"predicted_per_token_ms\":18.892642857142857,\"predicted_per_second\":52.93065705849216}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

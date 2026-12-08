@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.78018,0.0,0.99782,0.94755]},{\"id\":\"n8\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04782,0.48069,0.17732,0.95101]}]\nDescription: The image shows a close-up, shallow depth-of-field shot of a table setting, likely for a formal dinner or wine tasting. The focus is on several clear glass items in the foreground.\n\nVisible objects include:\n- Multiple wine glasses, some upright and others slightly tilted or overlapping. Their stems and bowls are in focus, reflecting light and showing the clarity of the glass.\n- A short, wide glass tumbler or water glass, positioned in front of the wine glasses.\n- A blurred background containing a floral arrangement with purple flowers and green leaves, possibly lilacs or hydrangeas, in a vase.\n- A bottle, likely wine, is visible on the left, out of focus, with its neck and cap discernible.\n- A fork is partially visible in the lower-left corner, resting on a white plate or napkin.\n- The table surface is covered with a white cloth or placemat.\n\nThere is no indication of people or any action taking place. The objects are stationary, arranged for a meal or event. The lighting is soft and warm, creating reflections and highlights on the glass surfaces. The composition suggests a quiet, elegant setting, with the focus drawn to the glassware and the blurred floral centerpiece.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n5-n8.json",
+    "source_sha256": "a68b6b71bad493498446c4d74201b4fcf62564a54348ae922e85beaa2d414219"
+  },
+  "utc": "2026-12-08T13:53:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738022,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":401,\"total_tokens\":413,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Kx7UIxBqeGh2aJGrE2fvXL4YVmJjDzlb\",\"timings\":{\"cache_n\":0,\"prompt_n\":401,\"prompt_ms\":107.093,\"prompt_per_token_ms\":0.26706483790523694,\"prompt_per_second\":3744.409065018255,\"predicted_n\":12,\"predicted_ms\":160.841,\"predicted_per_token_ms\":14.621909090909092,\"predicted_per_second\":68.39052231707089}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

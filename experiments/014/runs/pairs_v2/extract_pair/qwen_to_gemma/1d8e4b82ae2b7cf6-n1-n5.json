@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,0.25,0.95117]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85,0.35617,0.999,0.62853]}]\nDescription: A large, fluffy white dog stands on a grassy area, looking to its right. The dog is wearing a blue collar. Around the dog, several people are standing or walking, mostly in the background or partially visible.\n\nOn the left, a person in a blue shirt and beige cargo pants stands with their hands in their pockets, looking down. To the right of the dog, a person in a blue shirt and dark pants stands with their hands clasped in front of them. Behind the dog, a woman in a light-colored top and dark shorts holds a towel or cloth and appears to be adjusting or holding something. Another person, wearing a white shirt and orange shorts, stands to the far right, partially obscured.\n\nIn the background, there is a stroller with a brown cover, a cooler, and a table with various items, including bottles and a box labeled “HYDRATION.” A tree trunk is visible behind the people. The scene appears to be an outdoor gathering, possibly a dog event or festival, with people casually standing around the dog. The dog is the central focus, and no one is actively interacting with it in a direct way, though people are surrounding it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n1-n5.json",
+    "source_sha256": "2c9b615b27c321d7dbeb8e5bbdfbb30fedb137b789e5d6a4f6efd6f66c62d876"
+  },
+  "utc": "2026-12-08T14:04:03Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738644,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":389,\"total_tokens\":404,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1RXO2dErujaA4XXZSTpheaKsXR5jyzKk\",\"timings\":{\"cache_n\":0,\"prompt_n\":389,\"prompt_ms\":124.34,\"prompt_per_token_ms\":0.3196401028277635,\"prompt_per_second\":3128.5185780923275,\"predicted_n\":15,\"predicted_ms\":267.92,\"predicted_per_token_ms\":19.13714285714286,\"predicted_per_second\":52.25440429979098}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

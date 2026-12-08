@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.233,0.048,0.709,0.897]},{\"id\":\"n2\",\"label\":\"bicycle\",\"bbox\":[0.09,0.318,0.927,0.976]}]\nDescription: A young person wearing a black helmet and a red t-shirt and black pants is sitting on a black and yellow bicycle. The person is positioned on the bicycle, appearing to be ready to ride or posing with it. The bicycle has black tires and a yellow front fork.\n\nThe scene takes place outdoors on a paved area with a patterned, gray surface in the foreground. In the background, there are buildings visible, one with a light-colored facade and another with a red and yellow exterior. There are also trees with foliage visible in the background, and a pole is present on the right side of the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\6a316f2b341bdc0b-description.json",
+    "source_sha256": "f9b43b46eb2c8ec0c5ef4580f4f11dd03f3a940013ef8688efe31332c0495f5e"
+  },
+  "utc": "2026-12-08T14:03:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738617,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":102,\"prompt_tokens\":260,\"total_tokens\":362,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-b4XkEongZImyAotjmraAt1QstF1iMtFP\",\"timings\":{\"cache_n\":0,\"prompt_n\":260,\"prompt_ms\":78.728,\"prompt_per_token_ms\":0.30279999999999996,\"prompt_per_second\":3302.5099075297226,\"predicted_n\":102,\"predicted_ms\":1291.889,\"predicted_per_token_ms\":12.7909801980198,\"predicted_per_second\":78.1800913236354}}",
+  "finish_reason": "stop",
+  "seconds": 1.4059999999590218
+}

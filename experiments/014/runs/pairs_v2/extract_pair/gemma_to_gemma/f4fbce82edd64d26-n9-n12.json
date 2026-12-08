@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.94417,0.04754,1.0,0.36061]},{\"id\":\"n12\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04858,0.57259,0.12899,0.95414]}]\nDescription: This image appears to be a photograph taken indoors at a social gathering or celebration, possibly a dinner or reception, given the table setting.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible.\n    *   In the foreground, there are at least two women and one man seated or standing near a table.\n    *   The woman on the left is looking toward the center of the image.\n    *   The man in the center is smiling broadly and appears to be the focus of attention. He is wearing a light-colored shirt and a dark vest.\n    *   Other people are visible in the background, seated at tables.\n*   **Table Setting:** There is a long table in the foreground covered with a light-colored cloth. On the table, there are:\n    *   Glasses (some containing liquid).\n    *   Plates or dishes.\n    *   A centerpiece or arrangement of red flowers on the table.\n    *   Other indistinct objects related to dining.\n*   **Background:** The background shows wooden paneling or walls, suggesting a rustic or warmly decorated interior. There is bright light coming from the upper left, creating lens flare or strong highlights.\n\n**Actions and Relationships (Who does what to whom):**\n\n*   The man in the center is smiling, suggesting he is enjoying the event or interacting with others.\n*   The woman on the left is looking toward the man in the center, suggesting she is observing him or engaged in conversation with him.\n*   The people in the background are seated at tables, suggesting they are participating in the gathering.\n\n**Uncertainties:**\n\n*   The specific nature of the interaction between the people is unclear; they appear to be socializing.\n*   The exact relationship between the individuals (e.g., family, friends) cannot be determined from the image.\n*   The purpose of the gathering is not explicitly stated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n9-n12.json",
+    "source_sha256": "fc0462f3f625597c732e10333f8e1b2bedc27e9a695243cb85ed71e43d9e08e2"
+  },
+  "utc": "2026-12-08T14:25:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739942,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":566,\"total_tokens\":581,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7uSPxHU7cY43UZqULFhSDGuumPoGat27\",\"timings\":{\"cache_n\":0,\"prompt_n\":566,\"prompt_ms\":157.737,\"prompt_per_token_ms\":0.27868727915194347,\"prompt_per_second\":3588.2513297450823,\"predicted_n\":15,\"predicted_ms\":264.8,\"predicted_per_token_ms\":18.914285714285715,\"predicted_per_second\":52.870090634441084}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

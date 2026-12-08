@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.02216,0.04594,0.33247,0.9517]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.77132,0.10899,0.95307,0.51038]}]\nDescription: This image shows a group of people gathered, possibly at an event or competition, with a person in athletic gear prominently featured in the foreground.\n\n**Visible Objects and People:**\n\n*   **People in the background:** There are several adults visible in the background. Some are standing and observing. They appear to be dressed in casual or team-related attire.\n*   **Person in the foreground:** A person is visible in the immediate foreground, wearing white and blue athletic gear. The gear has the word \"uvex\" visible on it. This person appears to be lying down or positioned low to the ground, possibly in a prone or recovery position.\n*   **Other objects:** There are some vertical metal barriers or railings visible in the middle ground, separating the foreground from the background group.\n\n**Relationships and Actions:**\n\n*   The people in the background are positioned behind the metal barriers relative to the person in the foreground.\n*   The person in the foreground is positioned in front of the barriers and the background group.\n*   No specific actions are clearly depicted between the people; the background individuals appear to be watching or standing around, while the foreground person is in a specific physical posture. It is uncertain what the relationship is between the foreground person and the people in the background (e.g., are they coaches, spectators, or teammates?).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n7-n8.json",
+    "source_sha256": "713b62c08cbb6faa139557d1a6433a665515867714f091f28962f23157168b0e"
+  },
+  "utc": "2026-12-08T14:20:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739629,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":439,\"total_tokens\":454,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gZ3UYfuS4GWkzJewoCliQs54RQqAZe5H\",\"timings\":{\"cache_n\":0,\"prompt_n\":439,\"prompt_ms\":132.962,\"prompt_per_token_ms\":0.30287471526195897,\"prompt_per_second\":3301.695221191017,\"predicted_n\":15,\"predicted_ms\":263.247,\"predicted_per_token_ms\":18.803357142857145,\"predicted_per_second\":53.18199257731332}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

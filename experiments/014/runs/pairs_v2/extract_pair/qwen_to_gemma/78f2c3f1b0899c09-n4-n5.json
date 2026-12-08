@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0459,0.09334,0.28536,0.61124]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.47009,0.04787,0.95359,0.95229]}]\nDescription: In a conference room, several people are seated at a table. A woman with blonde hair, wearing a white top, sits at the table with her arms crossed, looking toward the right. In front of her is a nameplate that reads “Chief Accountant, W. Doughty.” She has a can of soda and a pen on the table. To her right, a man in a pink shirt and tie sits in a chair, holding a tablet or folder. He is looking toward the right, possibly at someone off-camera or at the woman. To his right, another person, partially visible, is seated and holding a notebook. In the foreground, a person’s back is visible, wearing a dark suit jacket. The room has a white wall, a door with a yellow trim, and a gray carpet. The people appear to be in a meeting or hearing, with the man in the pink shirt possibly taking notes or reviewing documents. No one is actively speaking or interacting with each other in a direct way, but their attention is directed toward the same area.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n4-n5.json",
+    "source_sha256": "e6ef65bb6325abf74dfd68e186e8833a3560fdfe295b959a97e1d1e498ae492d"
+  },
+  "utc": "2026-12-08T14:07:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738874,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":380,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-I62bkpBCLjpqZKHhJh72lE7VSVlWcWlV\",\"timings\":{\"cache_n\":0,\"prompt_n\":380,\"prompt_ms\":128.903,\"prompt_per_token_ms\":0.33921842105263156,\"prompt_per_second\":2947.953112029976,\"predicted_n\":15,\"predicted_ms\":270.171,\"predicted_per_token_ms\":19.29792857142857,\"predicted_per_second\":51.819033130868974}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

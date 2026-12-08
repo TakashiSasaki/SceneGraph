@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.53773,0.0,0.95308,0.91067]},{\"id\":\"n8\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04663,0.64004,0.13806,0.95147]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There are at least two people visible. One person is on the left, partially visible, wearing a dark top.\n*   Another person is on the right, whose torso and arm are prominently featured. This person is wearing a light blue/gray top and dark pants.\n\n**Objects:**\n*   In the foreground, there is a large, light-colored, fluffy object, possibly a rug or blanket, partially visible at the bottom.\n*   To the left, there is a dark object that appears to be a piece of equipment or a stand. Attached to this object is a green bottle.\n*   Resting on or near this dark object is a brown, curved object, which looks like a piece of leather or a rolled-up mat.\n*   Behind the foreground objects, there is a dark surface, possibly a table or counter.\n*   On this dark surface, there is a rectangular object with the word \"HYDRATION\" visible on it.\n*   In the background, there are blurred elements suggesting an outdoor or crowded setting, including some people and structures.\n\n**Relationships and Actions:**\n*   The person on the right is standing near the foreground objects.\n*   The person on the left is standing near the foreground objects.\n*   The green bottle is attached to the dark object on the left.\n*   The brown, curved object is near the dark object on the left.\n*   The rectangular \"HYDRATION\" object is situated on the dark surface behind the foreground items.\n\nIt is uncertain what the people are doing in relation to the objects, other than standing near them. No direct actions between the people and the objects are clearly depicted.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n2-n8.json",
+    "source_sha256": "4f41180ca07379b7a26a6306cc31c4ed8fef34f0b3651eceafc06d5c9c8d6a1d"
+  },
+  "utc": "2026-12-08T13:56:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738213,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":509,\"total_tokens\":521,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sKP8df9PtmPvJeh605RdqzmtKOcGEn1y\",\"timings\":{\"cache_n\":0,\"prompt_n\":509,\"prompt_ms\":118.897,\"prompt_per_token_ms\":0.23358939096267192,\"prompt_per_second\":4281.016341875741,\"predicted_n\":12,\"predicted_ms\":162.202,\"predicted_per_token_ms\":14.745636363636363,\"predicted_per_second\":67.81667303732384}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

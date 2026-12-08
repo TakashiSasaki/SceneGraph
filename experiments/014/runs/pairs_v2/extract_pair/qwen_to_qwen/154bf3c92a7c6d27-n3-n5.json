@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04673,0.04717,0.30508,0.95283]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85231,0.16672,0.9533,0.56521]}]\nDescription: In the image, there are three people and several bicycles on a paved street, with buildings in the background.\n\n- A man in a grey long-sleeved shirt is in the foreground, seen from behind, holding the handlebars of a bicycle. He is not looking at anyone or anything directly.\n- To the left, another man wearing a striped green and brown shirt and a baseball cap is standing next to a bicycle. He is smiling and looking toward the camera or the person in the foreground. He appears to be interacting with or observing the man in the grey shirt.\n- In the background, a third person, wearing a dark green shirt and dark pants, is riding a bicycle away from the camera. They are carrying a basket on the front of their bike.\n\nThe bicycles are parked or being ridden on the street. The man in the grey shirt is on a bicycle, and the man in the striped shirt is standing beside another bicycle. The third person is actively riding their bike.\n\nThere is no clear indication of who is doing what to whom, except that the man in the striped shirt is standing next to his bike and smiling, and the third person is riding their bike. The man in the grey shirt is seated on his bike, facing away from the camera.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n3-n5.json",
+    "source_sha256": "79c8db03d79356694c57d33a1d99265d2772ed7ea6a66b48b157541c344fd48b"
+  },
+  "utc": "2026-12-08T13:49:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737793,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":413,\"total_tokens\":425,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-noIgSbSjVtRN7sikEUAKuClQfioruLHV\",\"timings\":{\"cache_n\":0,\"prompt_n\":413,\"prompt_ms\":104.385,\"prompt_per_token_ms\":0.2527481840193705,\"prompt_per_second\":3956.5071609905635,\"predicted_n\":12,\"predicted_ms\":170.381,\"predicted_per_token_ms\":15.489181818181818,\"predicted_per_second\":64.56118933449153}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

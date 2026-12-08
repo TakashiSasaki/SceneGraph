@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.76843,0.04534,0.95098,0.57904]},{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.22758,0.17385,0.95132]}]\nDescription: In a conference room, four people are seated at a table, appearing to be in a meeting or hearing.\n\n- On the left, a man in a dark suit and patterned tie is seated, holding a pen and looking at a woman across the table. He has a nameplate in front of him that reads “Marc M. M. (Counselor)”. He is also holding a folder or stack of papers.\n- Across from him, a woman with long dark hair, wearing a black top and a scarf, is seated. She is looking at the man on the left and appears to be speaking or listening intently. She has a nameplate in front of her that reads “Mary M. M. (Counselor)”.\n- Behind the woman, a man in a white shirt and tie is seated, looking toward her. He is holding a pen and appears to be listening or taking notes.\n- To the right, a woman in a light-colored top is seated, looking at the woman in the center. She is holding a pen and appears to be listening or taking notes.\n- The table has several items: nameplates, papers, a bottle of soda, a bottle of water, and a can of soda. The chairs are black office chairs.\n- The room has a door with a gold handle in the background, and a wall with a small plaque or sign.\n\nThe people appear to be engaged in a professional discussion or hearing, with the man on the left and the woman in the center being the primary focus of the interaction. The others are listening or taking notes. No one is clearly doing anything to anyone else; they are all seated and participating in the meeting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n4-n8.json",
+    "source_sha256": "3cfab1cee2de6c6d29ec471eaee39c71b9172cc28e7ff1e846b9db1effeb45a4"
+  },
+  "utc": "2026-12-08T14:07:56Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738877,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":505,\"total_tokens\":520,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-0wtwK7oCB9xBXBqre2T9xDrEpVdLfOsN\",\"timings\":{\"cache_n\":0,\"prompt_n\":505,\"prompt_ms\":137.46,\"prompt_per_token_ms\":0.2721980198019802,\"prompt_per_second\":3673.796013385712,\"predicted_n\":15,\"predicted_ms\":272.149,\"predicted_per_token_ms\":19.439214285714286,\"predicted_per_second\":51.44240838658235}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

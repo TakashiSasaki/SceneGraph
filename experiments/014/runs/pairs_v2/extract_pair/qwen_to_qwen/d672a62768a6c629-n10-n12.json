@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.8028,0.65422,1.0]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.89316,0.04791,0.95232,0.08077]}]\nDescription: A cyclist in a white, blue, and orange racing suit with the “Française des Jeux” logo is leaning forward on a bicycle, appearing to be in a race or time trial. The cyclist is wearing a white helmet with “uvex” written on it, sunglasses, and white gloves. The bicycle has black handlebars and a white frame with “Mavic” written on it.\n\nIn the background, a crowd of spectators stands behind a metal barrier. They are watching the cyclist. Some are wearing casual clothes, including jackets and hats. One man in a grey jacket and blue cap is holding a red bag. Another man, wearing a red apron, stands next to a blue banner with the word “fran” visible. A young boy in a dark jacket stands near the barrier. The spectators are not interacting with the cyclist, but are observing the event. The cyclist is focused on the race and is not interacting with the spectators.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n10-n12.json",
+    "source_sha256": "55f177649ccf0fabe9f89f259267f460f8f3fe92dffad06ff4f5faf1bd1010af"
+  },
+  "utc": "2026-12-08T13:52:16Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737937,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":346,\"total_tokens\":358,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-LFKBebXkUwdrvC53yOC4QPHoKqHKIU6t\",\"timings\":{\"cache_n\":0,\"prompt_n\":346,\"prompt_ms\":93.42,\"prompt_per_token_ms\":0.27,\"prompt_per_second\":3703.703703703704,\"predicted_n\":12,\"predicted_ms\":158.783,\"predicted_per_token_ms\":14.43481818181818,\"predicted_per_second\":69.2769377074372}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

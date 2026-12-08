@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04852,0.047,0.232,0.34219]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.59083,0.67198,0.99838,0.95292]}]\nDescription: In this image, there are several visible objects arranged on a dark, textured surface, likely a table.\n\nThe main objects are:\n*   **Two glasses of liquid:** One glass, positioned prominently in the center, contains a light-colored liquid and has a red, textured object (possibly a garnish or part of a drink) floating in it. A second glass, located to the left, also contains a light-colored liquid.\n*   **Small food items:** There are small, golden-brown, irregularly shaped food items scattered on a white plate located to the left of the central glass. There are also several small, golden-brown food items contained within a clear glass bowl in the lower right corner.\n*   **A white plate:** This plate holds the small food items on the left.\n*   **A clear glass bowl:** This bowl holds the small food items on the lower right.\n*   **A background element:** Behind the glasses, there is a light-colored, possibly beige or tan, vertical object that resembles a piece of furniture or a partition. Further in the background, there is a structure with a window, suggesting an indoor or semi-outdoor setting.\n\n**Relationships and Actions:**\n\n*   The glasses are resting on the dark surface.\n*   The food items on the white plate are positioned near the central glass.\n*   The food items in the clear glass bowl are positioned in the lower right foreground.\n*   The central glass has a red, textured object inside it.\n\n**Who does what to whom:**\nThere are no people visible in the image, so no actions are being performed by people on any of the objects. The objects are static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n4-n7.json",
+    "source_sha256": "35d8b7acf868146222a9499dadc7022bdc290ba1b14f892e0808e897d3f2a1d8"
+  },
+  "utc": "2026-12-08T14:01:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738492,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":496,\"total_tokens\":508,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-eAzTwT5XL9rbiMqWIdGnQtQr6UGvREcq\",\"timings\":{\"cache_n\":0,\"prompt_n\":496,\"prompt_ms\":123.085,\"prompt_per_token_ms\":0.24815524193548386,\"prompt_per_second\":4029.735548604623,\"predicted_n\":12,\"predicted_ms\":157.205,\"predicted_per_token_ms\":14.291363636363638,\"predicted_per_second\":69.9723291243917}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

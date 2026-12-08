@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.15862,0.978,1.0]},{\"id\":\"n3\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.33,0.04775,0.45,0.13254]}]\nDescription: A man in a military uniform is sitting on a dark horse. He is wearing a cap, a jacket with pockets, and tall boots. He is holding the reins and looking at the camera. The horse is standing still, with its head turned slightly to the right. The man is seated on a saddle, with a small pouch attached to the saddle. The horse has a bridle with a large ring on the noseband. In the background, there is a doorway or archway, and a small child is partially visible standing near it. The setting appears to be outdoors, with some potted plants and foliage visible at the bottom of the image. The man is not actively riding or moving the horse; he is simply seated on it. The child is standing still, observing or waiting. There is no visible interaction between the man and the child.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d9cc58f72a51e6f1-n2-n3.json",
+    "source_sha256": "72276a22f7ad1f5fed5c65bc8e2e54502da5bdd9771e11df16b04172eb7bd0f7"
+  },
+  "utc": "2026-12-08T14:10:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739043,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":318,\"total_tokens\":372,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qoyoYFdVcX2WC92rY3OGMZ8zImhGgtb5\",\"timings\":{\"cache_n\":0,\"prompt_n\":318,\"prompt_ms\":137.912,\"prompt_per_token_ms\":0.43368553459119497,\"prompt_per_second\":2305.8182029120017,\"predicted_n\":54,\"predicted_ms\":956.861,\"predicted_per_token_ms\":18.05398113207547,\"predicted_per_second\":55.38944527993094}}",
+  "finish_reason": "stop",
+  "seconds": 1.1099999998696148
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04884,0.04671,0.72773,0.60555]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.52972,0.63785,0.95403,0.95442]}]\nDescription: This image is somewhat blurry, making a precise description difficult. However, based on what is visible, here is a description:\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are at least three people visible, seated around what appears to be a table.\n    *   One person in the foreground/center is a man with dark hair, wearing a light-colored (possibly gray or beige) collared shirt. He is facing toward the right side of the image.\n    *   To the right of this man, there is another person (partially visible) with lighter hair, who appears to be looking toward the man in the center.\n    *   To the far right, there is a third person whose features are less clear.\n*   **Table Setting:** There is a surface in front of the people, likely a table. On this table, there are several objects:\n    *   A dark, bowl-like object (possibly containing food or drink) is visible in the lower left area.\n    *   There are various lighter-colored objects scattered on the table, which could be dishes, glasses, or napkins.\n    *   In the lower right area, there is a dark object that resembles a piece of equipment or a bag, possibly with some reflective elements.\n\n**Actions and Relationships:**\n\n*   The people appear to be seated together, suggesting they are engaged in a social gathering, meal, or meeting.\n*   The man in the center is positioned near the table setting.\n*   The other individuals are positioned around him, interacting with the setting or each other.\n\n**Uncertainties:**\n\n*   It is uncertain what the people are doing specifically (e.g., eating, talking, drinking).\n*   The exact nature of the objects on the table (e.g., are they plates, bowls, or decorative items?) cannot be definitively determined due to the blurriness.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n4-n11.json",
+    "source_sha256": "38d1de4d20b96a8b3fc2ede09e3d4e63aa76bf0ff26a4f0e4be3d86ea8d1782b"
+  },
+  "utc": "2026-12-08T14:03:18Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738599,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":545,\"total_tokens\":557,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5iWcGiXc4hojn9zTwtA63Rw0rECYr7Ik\",\"timings\":{\"cache_n\":0,\"prompt_n\":545,\"prompt_ms\":137.992,\"prompt_per_token_ms\":0.25319633027522936,\"prompt_per_second\":3949.504319090962,\"predicted_n\":12,\"predicted_ms\":159.116,\"predicted_per_token_ms\":14.465090909090911,\"predicted_per_second\":69.13195404610472}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

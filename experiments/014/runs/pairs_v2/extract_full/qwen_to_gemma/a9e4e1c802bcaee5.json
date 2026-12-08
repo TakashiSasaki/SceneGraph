@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.168,0.272,0.508,0.692]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.708,0.436,0.935,0.899]},{\"id\":\"n3\",\"label\":\"dog\",\"bbox\":[0.435,0.827,0.685,0.947]},{\"id\":\"n4\",\"label\":\"dog\",\"bbox\":[0.522,0.783,0.703,0.91]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox\":[0.0,0.447,0.712,0.887]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox\":[0.298,0.272,0.397,0.33]}]\nDescription: In this image, there are three figures and two dogs in an outdoor, possibly rural, setting under a cloudy sky.\n\n- A man is riding a light-colored horse. He is wearing a hat, a vest, and trousers. He is pointing his right hand toward the right side of the image, as if directing attention or giving instructions.\n- A second man is standing on the ground to the right of the horse. He is wearing a hat, a vest, and shorts. He is holding a long stick or staff in his right hand and appears to be looking toward the man on the horse.\n- Two dogs are on the ground near the horse’s front legs. One is a small, dark-colored dog, and the other is a lighter-colored dog. They are both looking toward the man on the horse.\n- The horse is standing still, with its head slightly lowered, and the man on its back is seated. The man on the ground is standing with his feet apart, facing the horse and rider.\n\nThe man on the horse is gesturing toward the other man, suggesting communication or direction. The man on the ground is observing the gesture. The dogs are positioned near the horse’s legs, possibly at the man’s feet or near the horse’s hooves. The scene appears to be a moment of interaction between the two men, with the dogs nearby.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\a9e4e1c802bcaee5-description.json",
+    "source_sha256": "106c544dd35fb8ed5e40b2675ec1376faeb6e5a6f4372c1f45c82dfa8a2b9746"
+  },
+  "utc": "2026-12-08T14:15:32Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739334,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":132,\"prompt_tokens\":565,\"total_tokens\":697,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xcoeJbNGTNtcvJ4jKdPnVFj6M6X7E1RC\",\"timings\":{\"cache_n\":0,\"prompt_n\":565,\"prompt_ms\":157.009,\"prompt_per_token_ms\":0.27789203539823004,\"prompt_per_second\":3598.5198300734355,\"predicted_n\":132,\"predicted_ms\":2205.091,\"predicted_per_token_ms\":16.83275572519084,\"predicted_per_second\":59.40797908113543}}",
+  "finish_reason": "stop",
+  "seconds": 2.375
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.62825,0.04825,0.95248,0.95219]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04757,0.36957,0.60761,0.56731]}]\nDescription: The image shows a wedding cake topper on a two-tiered glass cake stand, which sits on a white, ornate, circular base. The topper features two figurines of a bride and groom, holding hands and standing on a white, lace-like platform. Behind the topper, there is a green surface, possibly a countertop or table. To the right of the cake stand is a tall, clear glass vase with vertical ridges, containing a single green plant stem. The vase is placed on a white surface, likely a table or shelf. The background includes a dark, out-of-focus area with some greenery, possibly a plant or decorative element. No one is doing anything; the objects are stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n4-n11.json",
+    "source_sha256": "1c6c0781ea5ada430829971fe9e1dcb94129f1f88a01485e36c142253d643985"
+  },
+  "utc": "2026-12-08T13:55:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738102,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":308,\"total_tokens\":320,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WljSMzgrBTeokRL4KF1CfjaKGev2Cwu9\",\"timings\":{\"cache_n\":0,\"prompt_n\":308,\"prompt_ms\":87.264,\"prompt_per_token_ms\":0.2833246753246753,\"prompt_per_second\":3529.5196186285298,\"predicted_n\":12,\"predicted_ms\":168.811,\"predicted_per_token_ms\":15.346454545454547,\"predicted_per_second\":65.16163046246986}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

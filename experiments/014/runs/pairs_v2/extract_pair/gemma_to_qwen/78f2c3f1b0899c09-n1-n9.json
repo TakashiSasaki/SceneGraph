@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.1522,0.04718,0.95309,0.94518]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04637,0.28494,0.68994,0.95373]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There are at least two men visible. One man is seated in the foreground, and another man is partially visible in the background to the right.\n\n**Objects:**\n*   The seated man is wearing a suit jacket (appears to be dark blue or black) and a light-colored shirt with a patterned tie.\n*   He is seated in an office-style chair, which is black and has wheels.\n*   On the table in front of him, there are papers and what appears to be a pen or writing instrument.\n*   There is a table surface in front of the seated man.\n*   In the background, there is another table. On this table, there is a dark cup or container.\n*   The background also shows wooden paneling or furniture.\n\n**Relationships and Actions:**\n*   The seated man is positioned at a table, seemingly engaged in a discussion or meeting, as he is looking toward the background area where the other man is located.\n*   The seated man appears to be holding or resting his hands near the papers on the table.\n*   The man in the background is seated or standing behind a table, facing the seated man.\n*   No specific actions of \"doing\" are clearly depicted between the individuals, other than the implied interaction of a meeting or conversation.\n\n**Summary:**\nA man in a suit is seated at a table, looking toward another man who is visible in the background near another table. They appear to be participating in a meeting or discussion.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n1-n9.json",
+    "source_sha256": "d6874156d45db8003c753288a400dbf9d9a168b3b7aecbc2a1d30e7b5abf825c"
+  },
+  "utc": "2026-12-08T13:58:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738332,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":479,\"total_tokens\":491,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-fvYOd7mnbw9UlLqJMDgAPoHK99MWvnUP\",\"timings\":{\"cache_n\":0,\"prompt_n\":479,\"prompt_ms\":118.214,\"prompt_per_token_ms\":0.24679331941544885,\"prompt_per_second\":4051.9735395130865,\"predicted_n\":12,\"predicted_ms\":160.451,\"predicted_per_token_ms\":14.586454545454545,\"predicted_per_second\":68.55675564502559}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.0,1.0,0.999]},{\"id\":\"n11\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.314,0.045,0.47]}]\nDescription: The image shows a workbench with various items on it, suggesting a crafting or sculpting project in progress.\n\n- In the center is a large, flat, irregularly shaped object that appears to be a mold or a sculpture base. It has a brownish, textured surface with small white dots scattered across it, possibly indicating areas where material has been applied or where holes have been drilled. The object is mounted on a white, possibly foam or plaster, base that is shaped to fit it. The top of the object has a narrow, cylindrical protrusion, like a neck or collar, and the overall shape resembles a torso or a body form.\n\n- To the left, there is a stack of thin wooden boards, possibly used as a work surface or for support.\n\n- Behind the central object, there is a clear plastic bag filled with bubble wrap, which is commonly used for protection or padding.\n\n- In the upper left corner, there is a plastic bottle with a label that reads “MULTI-PURPOSE CO...” — likely a cleaning or solvent product.\n\n- To the right, there is a wooden board or stand with paint splatters on it, indicating it has been used for painting or sculpting.\n\n- In the background, there is a small, white, curved object that looks like a piece of plastic or a mold fragment.\n\n- The entire scene is set on a brown work surface, which is covered with various tools, materials, and debris from the crafting process.\n\nThere is no clear indication of who is performing any action, as no people are visible in the image. The objects are stationary, suggesting the photo was taken during a pause in the work or after the work was completed. The relationships between the objects are functional: the central object is the focus of the project, the bubble wrap and bottle are tools or materials, and the wooden boards and painted surface are part of the workspace.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\554fd125a75491c5-n1-n11.json",
+    "source_sha256": "e280d8ad280a8b57a9aeaf4c53d2cca04e37f2f790d3d9dcc811cae66035df1d"
+  },
+  "utc": "2026-12-08T13:54:12Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738052,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":518,\"total_tokens\":530,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-h1onvtWOcaJRXEc1waRlDOe6uCIawjD6\",\"timings\":{\"cache_n\":0,\"prompt_n\":518,\"prompt_ms\":131.378,\"prompt_per_token_ms\":0.2536254826254826,\"prompt_per_second\":3942.821476959613,\"predicted_n\":12,\"predicted_ms\":157.766,\"predicted_per_token_ms\":14.342363636363636,\"predicted_per_second\":69.72351457221454}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04583,0.04123,0.42848,0.95356]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84617,0.21004,0.95396,0.51801]}]\nDescription: In this outdoor scene, there are several people and objects visible.\n\n**People:**\n*   There is a man in a grey shirt riding a bicycle.\n*   There are several other people standing in the background:\n    *   A person in a light-colored top is standing to the left, near some trees.\n    *   A group of people is standing further back near a building entrance. This group includes:\n        *   A person in a red jacket.\n        *   A person in a dark jacket.\n        *   A person in a light top and dark pants.\n        *   A person in a dark top and light pants.\n        *   A young girl in a light top and dark pants.\n*   In the foreground, there is a young girl with blonde hair wearing a purple top.\n\n**Objects:**\n*   There are several bicycles visible. The man is riding one, and another bicycle is partially visible near the left edge.\n*   There is a large, light-colored building in the background, which appears to be made of stone or stucco and has architectural details like columns and doorways.\n*   There are trees and greenery visible around the edges of the scene.\n*   The ground is paved, suggesting a street or plaza.\n\n**Relationships and Actions:**\n*   The man in the grey shirt is actively riding his bicycle across the paved area.\n*   The young girl in the purple top is standing in the foreground, facing toward the right side of the image, near the bicycles.\n*   The other people in the background are standing stationary, observing or gathered near the building.\n*   The bicycles are stationary or being ridden by the man.\n\nIn summary, the image captures a mix of activity—a man cycling and several people standing—in an urban or semi-urban setting with a large building in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n1-n9.json",
+    "source_sha256": "72c24a722ca367fc7087c2f5672d8c37a85bb6e220eb67bef15b4e656dccf14e"
+  },
+  "utc": "2026-12-08T14:16:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739406,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":556,\"total_tokens\":571,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WJY1kROo6fyNb3o84CjmIQkVpJwkQI3g\",\"timings\":{\"cache_n\":0,\"prompt_n\":556,\"prompt_ms\":162.346,\"prompt_per_token_ms\":0.2919892086330935,\"prompt_per_second\":3424.784103088465,\"predicted_n\":15,\"predicted_ms\":265.203,\"predicted_per_token_ms\":18.943071428571425,\"predicted_per_second\":52.78974973887927}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

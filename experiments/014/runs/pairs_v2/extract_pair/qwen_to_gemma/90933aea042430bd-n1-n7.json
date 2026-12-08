@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04819,0.37154,0.99781]},{\"id\":\"n7\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.77285,0.04819,0.9515,0.19294]}]\nDescription: This is a black-and-white photograph of four people posing together outdoors, likely on a set for a Western film or television show. They are seated on a wooden bench or platform, with a rustic, possibly Western-style building and a rocky hillside in the background.\n\nFrom left to right:\n\n- A man in a wide-brimmed hat, dark jacket, and boots sits on the left. He is smiling broadly at the camera. His hands are resting on his lap or the bench. He is not interacting with anyone directly, but his posture suggests he is part of the group.\n\n- A woman with long, wavy hair sits in the center. She is wearing a dark, off-the-shoulder dress and has a light-colored, possibly white, shawl or coat draped over her lap. She is smiling and looking toward the right, at the man next to her. Her left hand is resting on her knee, and her right hand is partially visible, possibly resting on her thigh or the bench.\n\n- A man stands behind the woman, partially obscured. He is wearing glasses and a dark, patterned shirt. His left arm is draped over the woman’s shoulder, and his right hand is resting on her right shoulder or upper arm. He is smiling and looking toward the camera.\n\n- A man on the far right sits with his legs crossed. He is wearing a light-colored jacket, a shirt, and a wide-brimmed hat. He is smiling at the camera. His left hand is resting on his knee, and his right hand is resting on his thigh or the bench. He is not interacting with anyone directly, but his posture suggests he is part of the group.\n\nThe group appears to be posing for a photograph, with the man in the center and the man behind her being the most physically engaged with the others. The man on the left and the man on the right are more passive in their posture, but all are smiling and looking toward the camera. There is no clear indication of any action or interaction beyond posing for the photo.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n1-n7.json",
+    "source_sha256": "3d73a9011166030a7a29884749e0ba0abaf316092d7cc37c0bb31bcc44e34b68"
+  },
+  "utc": "2026-12-08T14:10:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739057,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":584,\"total_tokens\":599,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-azWr15zQVzjqKsmpBfINkuNMfkoK28X5\",\"timings\":{\"cache_n\":0,\"prompt_n\":584,\"prompt_ms\":161.013,\"prompt_per_token_ms\":0.2757071917808219,\"prompt_per_second\":3627.03632625937,\"predicted_n\":15,\"predicted_ms\":265.59,\"predicted_per_token_ms\":18.970714285714283,\"predicted_per_second\":52.71282804322452}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

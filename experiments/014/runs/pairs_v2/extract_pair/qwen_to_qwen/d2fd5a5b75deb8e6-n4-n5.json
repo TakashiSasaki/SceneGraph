@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04603,0.04583,0.26855,0.63039]},{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.70375,0.42076,0.95385,0.95291]}]\nDescription: The image shows a close-up of a tall glass filled with a clear, carbonated beverage, possibly sparkling water or a cocktail. Inside the glass, there is a large, red strawberry floating near the top, and a yellow straw is sticking out of the drink. Below the strawberry, there are several small, round, golden-brown pastries or canapés, each topped with a small red garnish, possibly a cherry or a berry. The glass is sitting on a table, and in the background, there is a white plate with more of these pastries. To the left, there is a wine glass filled with a pale yellow liquid, likely white wine. The setting appears to be a dining table, possibly at a restaurant or a café, with a blurred background that includes a yellow wall and a white chair or cushion. No people are clearly visible, but the presence of the wine glass and the food suggests someone is seated at the table. The glass of drink is the main focus, with the other items arranged around it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n4-n5.json",
+    "source_sha256": "9507e45721d9a782d1dc15069bc5f0566f46c5bf5b5c96a5c9abb01ea70d74c8"
+  },
+  "utc": "2026-12-08T13:53:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738038,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":370,\"total_tokens\":382,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7MsxidUZvy0ld7X4m0CKy2VxafgoyLP9\",\"timings\":{\"cache_n\":0,\"prompt_n\":370,\"prompt_ms\":94.863,\"prompt_per_token_ms\":0.2563864864864865,\"prompt_per_second\":3900.361574059433,\"predicted_n\":12,\"predicted_ms\":157.59,\"predicted_per_token_ms\":14.326363636363636,\"predicted_per_second\":69.80138333650612}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

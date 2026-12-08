@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.34204,0.0464,0.61258,0.43563]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04622,0.37281,0.95392,0.95324]}]\nDescription: This is a black-and-white photograph of two men on horseback in an open field.\n\n- The man in the foreground is riding a white horse. He is wearing a dark uniform jacket, a cap, and boots. He is holding a rifle with both hands, pointing it forward. He is seated in a saddle with a patterned blanket, and a pouch is visible on his left hip. His horse is in motion, with its left front hoof lifted off the ground.\n\n- Behind him, another man is riding a darker horse. He is also wearing a dark uniform jacket and a hat. He is holding a rifle, pointing it forward, with the barrel angled slightly upward. He is seated in a saddle, and his horse is also in motion, with its head lowered.\n\nThe two men are riding side-by-side, with the man on the white horse slightly ahead. They appear to be in a field of grass, and the image captures them in motion, as if they are moving together or in formation. The photograph is in black and white, and no other people or objects are clearly visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\ccdde26daf772b7f-n2-n5.json",
+    "source_sha256": "d979bc04b747134020b1d2c18c899b6dd8560ed147df42803df3ca00c710348b"
+  },
+  "utc": "2026-12-08T14:10:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739026,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":198,\"prompt_tokens\":390,\"total_tokens\":588,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-AN9izZqFgV862aK63OwkBomEn1FbeCox\",\"timings\":{\"cache_n\":0,\"prompt_n\":390,\"prompt_ms\":151.924,\"prompt_per_token_ms\":0.389548717948718,\"prompt_per_second\":2567.073010189305,\"predicted_n\":198,\"predicted_ms\":3258.112,\"predicted_per_token_ms\":16.53863959390863,\"predicted_per_second\":60.46446530997092}}",
+  "finish_reason": "stop",
+  "seconds": 3.4219999997876585
+}

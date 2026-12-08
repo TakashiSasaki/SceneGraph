@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,0.85906,0.95117]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.83501,0.26712,0.95184,0.45463]}]\nDescription: In the image, there are several visible objects and elements.\n\n**Visible Objects:**\n\n*   **A person:** The upper body of a person is visible, wearing a short-sleeved, light blue or gray t-shirt and light-colored (possibly khaki or beige) pants.\n*   **Pants:** The person is wearing light-colored pants that appear to have pockets on the thighs.\n*   **A dark object/handle:** A dark, curved object, possibly a handle or part of equipment, is visible extending from the right side of the frame, near the person.\n*   **A green object:** A green object, possibly a bottle or container, is visible behind the person on the right side.\n*   **A red object:** A red object, possibly another bottle or container, is visible next to the green object.\n*   **A white/light object:** A white or light-colored object, possibly a piece of fabric or equipment, is visible on the ground near the person's right leg.\n*   **A wheel:** A dark, circular object resembling a wheel is visible on the ground in the lower right portion of the image.\n*   **Grass/Ground:** The objects are situated on green grass.\n\n**Relationships and Actions:**\n\n*   The person is standing on the grass.\n*   The person is wearing the t-shirt and pants.\n*   The dark object/handle is positioned near the person.\n*   The green and red objects are located behind and to the right of the person.\n*   The white/light object and the wheel are on the ground near the person.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one object or person is actively doing something to another. The person is standing, and the other objects are surrounding or near the person.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n1-n7.json",
+    "source_sha256": "bb408e68c0f7ba036349feea3df73f453a076085145fc11fd1c8d1002a0231ba"
+  },
+  "utc": "2026-12-08T13:56:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738209,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":519,\"total_tokens\":531,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-C6AVDfgHyiTiMGe4u8B4yyZNcKtMXVvX\",\"timings\":{\"cache_n\":0,\"prompt_n\":519,\"prompt_ms\":135.651,\"prompt_per_token_ms\":0.2613699421965318,\"prompt_per_second\":3825.994648030608,\"predicted_n\":12,\"predicted_ms\":159.382,\"predicted_per_token_ms\":14.489272727272727,\"predicted_per_second\":69.0165765268349}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

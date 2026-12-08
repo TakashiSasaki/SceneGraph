@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.54201,0.14385,0.9524,0.95413]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04794,0.04873,0.59779,0.91185]}]\nDescription: The image shows a group of people gathered, likely in a social setting.\n\n**Visible Objects and People:**\n\n*   There are at least three people visible, though the focus is on the central figures.\n*   One person in the foreground is seen from the back, wearing a white shirt.\n*   Another person, positioned slightly behind and to the right of the first, is holding and playing a brass instrument (possibly a trumpet or cornet). This person is wearing a light-colored, possibly patterned, shirt.\n*   A third person is partially visible on the far right edge of the image.\n*   The background is dark and somewhat indistinct, suggesting an indoor venue with some ambient lighting.\n\n**Relationships and Actions:**\n\n*   The person in the foreground (back to the viewer) is positioned near the person playing the instrument.\n*   The person playing the instrument is actively holding and playing the brass instrument.\n*   The relationship between the individuals appears to be social, as they are gathered together.\n\n**Summary of Interactions:**\n\nThe person playing the instrument is performing music, and the other visible individuals are present in the vicinity. No specific actions between the individuals are clearly defined beyond their shared presence in the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n3-n5.json",
+    "source_sha256": "06d47638c8d98e0966b46855aa4b630e91bd50e03ca45bb2c3849c35de3f712b"
+  },
+  "utc": "2026-12-08T14:23:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739828,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":418,\"total_tokens\":433,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IRGJJdxrhBZX5emcaX3Huk4gdGj1zBen\",\"timings\":{\"cache_n\":0,\"prompt_n\":418,\"prompt_ms\":129.876,\"prompt_per_token_ms\":0.3107081339712919,\"prompt_per_second\":3218.4545258554313,\"predicted_n\":15,\"predicted_ms\":267.669,\"predicted_per_token_ms\":19.119214285714285,\"predicted_per_second\":52.30340457804228}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

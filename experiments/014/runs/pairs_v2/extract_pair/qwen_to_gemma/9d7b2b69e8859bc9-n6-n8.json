@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.70857,0.0,0.95427,0.94755]},{\"id\":\"n8\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04558,0.48069,0.20892,0.95101]}]\nDescription: The image shows a close-up, shallow depth-of-field shot of a dining table, likely set for a meal. The foreground is dominated by several clear glass items: a tall wine glass on the right, a shorter tumbler or water glass to its right, and a partially visible wine glass to the left. In the center, there is a small, white, round object, possibly a salt or pepper shaker, and a fork is visible just below it. Behind these, a larger, out-of-focus glass object, possibly a wine glass or water glass, is visible. Further back, there is a blurred floral arrangement with green leaves and purple flowers. To the left, a dark bottle, possibly wine or spirits, is partially visible. The table surface is white or light-colored, and the lighting is warm, creating soft highlights and reflections on the glassware. No people are visible, so no actions are occurring. The objects are stationary, arranged for a meal, with no indication of movement or interaction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n6-n8.json",
+    "source_sha256": "df56be129c8f552b0e9035a5597d03b979a7add039e580891bcef706d3431f72"
+  },
+  "utc": "2026-12-08T14:11:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739093,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":368,\"total_tokens\":383,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gbrTeVlaRXrRr43A9snsYrygH2F20uJB\",\"timings\":{\"cache_n\":0,\"prompt_n\":368,\"prompt_ms\":120.997,\"prompt_per_token_ms\":0.32879619565217394,\"prompt_per_second\":3041.3977206046434,\"predicted_n\":15,\"predicted_ms\":263.026,\"predicted_per_token_ms\":18.78757142857143,\"predicted_per_second\":53.22667721061796}}",
+  "finish_reason": "stop",
+  "seconds": 0.39099999982863665
+}

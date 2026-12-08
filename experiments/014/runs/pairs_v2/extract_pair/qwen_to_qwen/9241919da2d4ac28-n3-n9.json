@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04589,0.36746,0.2271,0.9488]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.90065,0.04634,0.95364,0.71073]}]\nDescription: A person wearing a pink long-sleeved top and dark pants is seated at a wooden piano. Their right hand is resting on their lap, near the piano’s base. The piano has a dark wood finish and a white keyboard is visible at the top left. The person’s hand is positioned in a relaxed, resting posture, not actively playing the keys. The setting appears to be indoors, with a carpeted floor and a dark object (possibly a stool or part of the piano stand) visible behind the person’s hand. The image does not show any interaction between the person and the piano’s keys or any other object.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9241919da2d4ac28-n3-n9.json",
+    "source_sha256": "f37f57741c331e7b0fac46a1b23155ce06f81492653bdd51b11ff1a195af0ffc"
+  },
+  "utc": "2026-12-08T13:52:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737966,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":284,\"total_tokens\":296,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7D2KICvA5BTCR4QEfMfeoCsB4tw7Jakg\",\"timings\":{\"cache_n\":0,\"prompt_n\":284,\"prompt_ms\":80.128,\"prompt_per_token_ms\":0.28214084507042253,\"prompt_per_second\":3544.329073482428,\"predicted_n\":12,\"predicted_ms\":163.207,\"predicted_per_token_ms\":14.837,\"predicted_per_second\":67.39906989283548}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.218,0.04775,0.538,0.81607]},{\"id\":\"n2\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.15862,0.978,1.0]}]\nDescription: A man in a military uniform is sitting on a dark horse. He is wearing a cap, a jacket with pockets, and tall boots. He is holding the reins and looking at the camera. The horse is standing still, with its head turned slightly to the right. The man is seated on a saddle, with a small pouch attached to the saddle. The horse has a bridle with a large ring on the noseband. In the background, there is a doorway or archway, and a small child is partially visible standing near it. The setting appears to be outdoors, with some potted plants and foliage visible at the bottom of the image. The man is not actively riding or moving the horse; he is simply seated on it. The child is standing still, observing or waiting. There is no visible interaction between the man and the child.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d9cc58f72a51e6f1-n1-n2.json",
+    "source_sha256": "c6b285ab60b3750a0eaaebfe664eebc6bf9ebdae14cff7abccfc441b1a05e374"
+  },
+  "utc": "2026-12-08T13:53:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737997,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":316,\"total_tokens\":328,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mlj1gohiCrnN0I0tNbS8gQ3nkaQ4YDVi\",\"timings\":{\"cache_n\":0,\"prompt_n\":316,\"prompt_ms\":88.211,\"prompt_per_token_ms\":0.2791487341772152,\"prompt_per_second\":3582.3196653478594,\"predicted_n\":12,\"predicted_ms\":157.541,\"predicted_per_token_ms\":14.32190909090909,\"predicted_per_second\":69.82309367085394}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

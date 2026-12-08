@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.09018,0.0456,0.95386,0.95439]},{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04661,0.53754,0.11837,0.63075]}]\nDescription: A man, dressed as a chef in a white double-breasted jacket with blue piping and a black pinstriped apron, stands with his hands on his hips. He has dark hair, a beard, and a tattoo on his left arm. He is smiling at the camera.\n\nHe is standing in a restaurant setting. To his left (the viewer’s left), there is a table with a white tablecloth, a small plate with a dessert, and two wine glasses. Behind him, on the wall, hangs a framed painting. In the foreground, to his right, is another table set with a white tablecloth, a folded white napkin, silverware, and a small green garnish. Two empty wine glasses sit on this table. The man is positioned between these two tables, suggesting he is a staff member, possibly a chef or waiter, attending to the tables. He does not appear to be actively doing anything—just standing and posing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n1-n7.json",
+    "source_sha256": "bd29b70aef9b2bb8e3ae8830ef107d660c60d0c65fab040da6ef5ecf11aa59e2"
+  },
+  "utc": "2026-12-08T13:55:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738112,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":353,\"total_tokens\":365,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tzuuvE2CMDAgXWgI2XX828arvFuU4pXX\",\"timings\":{\"cache_n\":0,\"prompt_n\":353,\"prompt_ms\":95.722,\"prompt_per_token_ms\":0.27116713881019827,\"prompt_per_second\":3687.762478844989,\"predicted_n\":12,\"predicted_ms\":157.908,\"predicted_per_token_ms\":14.355272727272727,\"predicted_per_second\":69.66081515819339}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

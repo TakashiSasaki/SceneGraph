@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.72016,0.04737,0.95098,0.35938]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04869,0.55938,0.36344,0.95138]}]\nDescription: The image is blurry and lacks sharp detail, making a precise description difficult. However, based on the visible shapes and colors, here is what can be observed:\n\n**Visible Objects:**\n\n*   **Flowers/Floral Arrangement:** There are prominent areas of bright red and pink, suggesting flowers or a floral arrangement.\n*   **Vase/Container:** There appears to be a glass or clear container holding some of the flowers.\n*   **Table Surface:** The objects seem to be resting on a light-colored, possibly wooden or covered, surface (a table).\n*   **Candle/Light Source:** There is a glowing, warm light source visible in the middle-right area, which looks like a lit candle or lamp.\n*   **Other Objects:** In the foreground, there are some indistinct, darker, and brownish objects.\n\n**Relationships and Actions:**\n\n*   The flowers are contained within the vase.\n*   The vase and other objects are placed on the table surface.\n*   The candle is emitting light onto the surrounding objects.\n\n**Who does what to whom:**\n\nThere are no discernible people in the image, so no actions involving people can be described. The objects are static; the candle is emitting light onto the other objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n8-n11.json",
+    "source_sha256": "9d5240ef85a7992b98a1ae32d5b08195ad2e8a540faa9f91f7eb1479574c2239"
+  },
+  "utc": "2026-12-08T14:03:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738606,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":418,\"total_tokens\":430,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tn366mI4rFzHd2UC9jNYoiN8rQfiewRs\",\"timings\":{\"cache_n\":0,\"prompt_n\":418,\"prompt_ms\":117.396,\"prompt_per_token_ms\":0.28085167464114835,\"prompt_per_second\":3560.598316808068,\"predicted_n\":12,\"predicted_ms\":156.626,\"predicted_per_token_ms\":14.238727272727273,\"predicted_per_second\":70.23099613091058}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

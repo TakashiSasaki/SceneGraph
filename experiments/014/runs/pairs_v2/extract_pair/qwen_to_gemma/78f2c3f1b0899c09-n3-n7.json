@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04786,0.04547,0.20655,0.9531]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61675,0.24288,1.0,0.94588]}]\nDescription: In a conference room, several people are seated around tables, appearing to be in a meeting or hearing.\n\n- On the left, a man in a suit and tie is seated at a table, looking toward the center. Next to him, a woman with long dark hair, wearing a black jacket and a scarf, is seated and looking toward the center as well. She has her hand near her chin.\n- Across from them, a woman in a white blouse is seated, looking toward the center. She has her hands clasped and is smiling slightly.\n- To the right, a man in a pink shirt and tie is seated, holding a tablet or folder. He is looking toward the center, with his legs crossed. Next to him, a woman in a black top is seated, looking toward the center as well.\n- In the foreground, a man with a shaved head, wearing a dark suit, is seated with his back to the camera. He is looking toward the center of the room.\n- On the tables, there are nameplates, notebooks, pens, and water bottles. One nameplate reads “Chief Counsel, Mr. Joseph.” A black bag is on the floor near the foreground table.\n- The people are all seated in office chairs, and the room has a neutral-colored wall and carpet. The overall impression is of a formal, professional gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n3-n7.json",
+    "source_sha256": "5f89af1d2395a8bf7ba358b51ae9c59389f3f5e911350398d048880712ca3943"
+  },
+  "utc": "2026-12-08T14:07:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738871,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":442,\"total_tokens\":457,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-kj9c7xT7sDl8TaGtZDmHOt45wXSviZJs\",\"timings\":{\"cache_n\":0,\"prompt_n\":442,\"prompt_ms\":155.054,\"prompt_per_token_ms\":0.3508009049773756,\"prompt_per_second\":2850.619784075225,\"predicted_n\":15,\"predicted_ms\":283.958,\"predicted_per_token_ms\":20.282714285714288,\"predicted_per_second\":49.30306594637235}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

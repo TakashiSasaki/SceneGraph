@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04579,0.13486,0.18382,0.51033]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.72953,0.04612,0.95423,0.95065]}]\nDescription: In this image, there are several people visible outdoors, likely in a paved area with some greenery and buildings in the background.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least six people visible.\n    *   One person on the left is riding a bicycle. This person is wearing green clothing.\n    *   Two people in the center are walking together. One is wearing a red hooded sweatshirt, and the other is wearing a dark jacket.\n    *   Two people are walking or standing on the right side. One is wearing a striped shirt, and another is partially visible next to them, wearing a lighter-colored top.\n    *   One person in the foreground is partially visible, with only the top of their head and shoulders showing.\n*   **Bicycle:** A bicycle is present, being ridden by the person on the left.\n*   **Environment:** The setting includes a paved ground surface, some trees/foliage, and buildings in the background.\n\n**Relationships and Actions:**\n\n*   The person on the left is **riding** the bicycle.\n*   The two people in the center appear to be **walking** alongside each other.\n*   The people on the right are **walking** or standing near each other.\n*   The person in the foreground is positioned in front of the others, but their specific action relative to the others is unclear.\n\n**Summary of Interactions:**\n\nThe people are generally in proximity to each other in the outdoor space, but there are no clear interactions depicted (e.g., one person actively touching or directing another). The actions are individual movements (riding, walking).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n5-n8.json",
+    "source_sha256": "79183d02dd7361a58693a86a8f0e36bfa9e1fae56cbf3195e2268f12661c8d22"
+  },
+  "utc": "2026-12-08T13:57:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738260,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":492,\"total_tokens\":504,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UpeVV7MScpaLM30BtyR9sTu8QofUyxAP\",\"timings\":{\"cache_n\":0,\"prompt_n\":492,\"prompt_ms\":122.534,\"prompt_per_token_ms\":0.2490528455284553,\"prompt_per_second\":4015.2121043955144,\"predicted_n\":12,\"predicted_ms\":165.417,\"predicted_per_token_ms\":15.037909090909091,\"predicted_per_second\":66.49860655192634}}",
+  "finish_reason": "stop",
+  "seconds": 0.29600000008940697
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,0.95164,0.958]},{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.38229,0.058,0.69905,0.438]}]\nDescription: A man with gray hair and glasses, wearing a red, white, and blue plaid shirt, is sitting at an outdoor table. He is holding a small black device, possibly a microphone or a recording device, in his right hand and appears to be adjusting or using it. His left hand is resting on a spiral-bound notebook on the table. He is seated on a green plastic chair.\n\nIn the background, there is a green metal table with a white cup on it. Another person, wearing a white shirt and dark pants, is seated at the same table, partially visible. Behind them, another person is seated, wearing shorts and sandals, with their legs visible. The setting appears to be an outdoor café or public seating area with gravel or paved ground. The man in the foreground is focused on the device in his hand, seemingly engaged in recording or preparing to speak.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f2a54788d0ca6008-n1-n6.json",
+    "source_sha256": "5c118049a102cd212ac41e25dec84bc65c596158817f253140a2fd8c6b67ddb8"
+  },
+  "utc": "2026-12-08T13:51:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737910,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":321,\"total_tokens\":333,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-RjFqojbWH2xv4pXeCg0SXJaAOWfApL81\",\"timings\":{\"cache_n\":0,\"prompt_n\":321,\"prompt_ms\":85.186,\"prompt_per_token_ms\":0.26537694704049847,\"prompt_per_second\":3768.22482567558,\"predicted_n\":12,\"predicted_ms\":157.107,\"predicted_per_token_ms\":14.282454545454545,\"predicted_per_second\":70.01597637279052}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

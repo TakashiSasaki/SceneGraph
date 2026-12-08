@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.47546,0.0,0.95413,0.95211]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04677,0.0,0.22249,0.51826]}]\nDescription: The image shows a group of people standing on a sidewalk next to a street, with bicycles and a traffic cone visible. Here's what can be observed:\n\n- A man in the center of the frame is wearing a blue vest over a green shirt, camouflage pants, and green-and-white sneakers. He is standing with his hands clasped in front of him, looking toward the right side of the image. He is holding a bicycle part — specifically, the crankset and chainring — which is detached from a red bicycle that is lying on the ground in front of him. He appears to be inspecting or working on the bike.\n\n- To his left, a red bicycle is lying on the pavement. Its front wheel is not visible, but the handlebars, frame, and the detached crankset are visible. The bike is leaning against the man’s legs.\n\n- To the left of the man, a person with dark hair is partially visible, sitting or crouching on the sidewalk. They are wearing dark pants and are looking down at the ground or the bike.\n\n- Behind the man, a group of people are standing. One person is wearing a black top and brown pants, holding a brown bag. Another person is wearing a black jacket and dark pants, holding a black bag. A third person, partially visible, is wearing a green shirt and dark pants, and is holding a pink object (possibly a bag or a phone).\n\n- To the right, a person wearing a green shirt and dark pants is standing, holding a pink object. Their legs are visible, and they are standing next to a bicycle wheel that is partially visible.\n\n- A white and orange traffic cone is on the sidewalk, near the man’s left foot.\n\n- The ground is paved with concrete, and there are some leaves scattered on the sidewalk.\n\nIn summary, the man in the center is working on or inspecting a bicycle, while others are standing nearby, possibly waiting or observing. The scene appears to be a casual gathering or event involving bicycles.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n2-n4.json",
+    "source_sha256": "8bb764d3e59a7052973b8b53bb4b3d89b5d58033be9c5854de3344ce5c8ee838"
+  },
+  "utc": "2026-12-08T14:06:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738769,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":56,\"prompt_tokens\":573,\"total_tokens\":629,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-yHK6y5ynqmszgVuvcecKFFWWKFBvyJg0\",\"timings\":{\"cache_n\":0,\"prompt_n\":573,\"prompt_ms\":163.288,\"prompt_per_token_ms\":0.2849703315881327,\"prompt_per_second\":3509.13722992504,\"predicted_n\":56,\"predicted_ms\":1123.747,\"predicted_per_token_ms\":20.431763636363637,\"predicted_per_second\":48.943400961248386}}",
+  "finish_reason": "stop",
+  "seconds": 1.2809999999590218
+}

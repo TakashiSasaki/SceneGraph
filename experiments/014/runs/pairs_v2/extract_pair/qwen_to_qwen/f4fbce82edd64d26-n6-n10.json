@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.812,0.04903,0.872,0.17334]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.33184,1.0,1.0]}]\nDescription: The image shows a group of people seated at a long table in what appears to be a wedding reception or similar formal event, with a rustic wooden wall in the background. The table is covered with a white tablecloth and set with plates, wine glasses, and candles in pink paper holders. Several people are visible, mostly in the middle ground of the image.\n\n- A man in a dark vest and bow tie is standing and smiling broadly, giving a thumbs-up with his right hand. He is positioned near the center of the frame, slightly behind a woman.\n- A woman in a white dress with her hair in a bun and a white flower accessory is seated next to him, looking up and smiling, possibly at the man or someone else off-camera.\n- To the left, a man in a blue shirt and bow tie is seated, partially in the frame, with his head turned away.\n- To the right, another man in a light-colored shirt is seated, looking toward the right side of the frame, away from the camera.\n- In the background, more guests are seated, including a man with glasses and a woman with dark hair, both partially visible.\n- On the table, there are several wine glasses, some with red wine, and a vase with red flowers. A folded white napkin is draped over the edge of the table in the foreground.\n\nThe people appear to be enjoying themselves, with the man in the vest being particularly animated. There is no clear indication of who is doing what to whom, as the image captures a moment of celebration or conversation rather than an action involving direct interaction between specific individuals. The focus is on the group's collective enjoyment rather than individual actions.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n6-n10.json",
+    "source_sha256": "933e39872dd06e0484d673112f8dcdad7a1a589b7a54092aca640fe0763c061c"
+  },
+  "utc": "2026-12-08T13:55:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738147,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":484,\"total_tokens\":496,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5gN63Nm8dhtt3mS8b0YGKrUVDt9CCnWH\",\"timings\":{\"cache_n\":0,\"prompt_n\":484,\"prompt_ms\":137.202,\"prompt_per_token_ms\":0.2834752066115702,\"prompt_per_second\":3527.6453696010262,\"predicted_n\":12,\"predicted_ms\":165.694,\"predicted_per_token_ms\":15.063090909090908,\"predicted_per_second\":66.38743708281531}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

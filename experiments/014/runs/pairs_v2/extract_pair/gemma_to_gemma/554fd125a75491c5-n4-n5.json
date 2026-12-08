@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.04713,0.95196,0.61702]},{\"id\":\"n5\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.57055,0.23156,0.9521]}]\nDescription: The image shows a stack of light-colored, possibly wooden or cardboard, rectangular objects, which appear to be pages or boards. These objects are resting on a surface that is brown and appears to be wood or a similar material.\n\nThere are also some other objects visible:\n*   To the right of the stack, there is a partially visible glass jar or container with a label, which has some text on it.\n*   A dark, slender object, possibly a tool or stick, is resting diagonally across the stack of boards.\n*   In the bottom left corner, there is a piece of light-colored, rough material, possibly wood or fabric.\n*   In the bottom center/right, there is a small, dark object and a lighter, textured piece of material.\n\n**Relationships and Actions:**\n\n*   The stack of boards is resting *on* the brown surface.\n*   The dark, slender object is resting *across* the stack of boards.\n*   The jar is positioned *near* the stack of boards on the brown surface.\n*   The other materials (bottom left and bottom center/right) are situated *on* the brown surface, near the stack.\n\nNo specific actions are clearly depicted where one object is actively doing something *to* another object, other than the static arrangement of the items on the surface.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\554fd125a75491c5-n4-n5.json",
+    "source_sha256": "d8717f8ad32f1c311952eb00b52b648f22efc1658ab21df5f54b93f74f6740fa"
+  },
+  "utc": "2026-12-08T14:23:22Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739802,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":436,\"total_tokens\":451,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FY1GmEMeqZGtuYOQaCl7FKDc6DJYR6Ce\",\"timings\":{\"cache_n\":0,\"prompt_n\":436,\"prompt_ms\":130.122,\"prompt_per_token_ms\":0.2984449541284404,\"prompt_per_second\":3350.7016492214993,\"predicted_n\":15,\"predicted_ms\":274.324,\"predicted_per_token_ms\":19.59457142857143,\"predicted_per_second\":51.034543095026315}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

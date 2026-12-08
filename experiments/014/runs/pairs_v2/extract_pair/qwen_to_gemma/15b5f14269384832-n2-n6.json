@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01456,0.0,0.14789,0.404]},{\"id\":\"n6\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.18934,0.104,0.9523,0.974]}]\nDescription: A large, dark gray Great Dane stands on a brick sidewalk, wearing a chain collar and a black leash. A woman in a black top and blue jeans stands next to the dog, holding the leash with her right hand and resting her left hand on the dog’s back. She is wearing a bracelet and a ring on her left hand. The dog’s mouth is open, and its tongue is out.\n\nIn the background, several people are visible. A man in a red t-shirt and jeans sits on a low concrete ledge to the left. Behind the dog, a man in a light blue tie-dye shirt and jeans walks away. Further back, another man in a white t-shirt sits on a bench. The scene appears to be an outdoor public area, possibly a shopping street or plaza, with storefronts and steps visible. The dog is being walked by the woman, who is standing beside it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n2-n6.json",
+    "source_sha256": "7759190687f950f46024cf1e459fcf88ace0c4b10527642f058e2571e520f204"
+  },
+  "utc": "2026-12-08T14:06:55Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738817,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":341,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KZ1YOVGJIPZwljysNUiKYHUf93BCCabb\",\"timings\":{\"cache_n\":0,\"prompt_n\":341,\"prompt_ms\":121.805,\"prompt_per_token_ms\":0.3571994134897361,\"prompt_per_second\":2799.556668445466,\"predicted_n\":54,\"predicted_ms\":984.116,\"predicted_per_token_ms\":18.56822641509434,\"predicted_per_second\":53.85543980587655}}",
+  "finish_reason": "stop",
+  "seconds": 1.125
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04808,0.0,0.19223,0.952]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.7614,0.0,1.0,0.8024]}]\nDescription: The image shows a group of people standing on a sidewalk next to a brick wall, with bicycles parked nearby. The scene is blurry and low-resolution, making precise details difficult.\n\n- A person in the center is wearing a blue vest over a green shirt and camouflage pants. They are holding a wrench in their right hand and appear to be in motion, possibly walking or gesturing. Their left hand is raised, and they are looking toward the left side of the frame.\n- To the left, a person with dark hair is partially visible, bent over or looking down. They are near a white and orange traffic cone.\n- Behind the central figure, a person in a black top and dark pants is holding a black plastic bag in their left hand. They are standing with their body angled slightly away from the camera.\n- To the right of the central figure, another person is wearing a white shirt and dark pants. They are standing with their arms crossed or near their chest.\n- In the background, two bicycles are leaning against the brick wall. One has a light blue rim, and the other is partially visible.\n- A person in a brown jacket and tan pants is standing behind the person in the black top, but their face and actions are not clearly visible.\n- The group appears to be gathered casually, possibly for a street event or activity, with no clear indication of who is doing what to whom. The central figure’s wrench suggests they might be involved in some kind of repair or construction work, but there is no clear interaction with others.\n\nThe relationships are not clear or defined; the people are simply standing together in a public space.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n4-n9.json",
+    "source_sha256": "bbd41c5b51de51b8abbe055481213e50eed4832fe687a6c0761f8ba423596109"
+  },
+  "utc": "2026-12-08T13:50:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737834,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":473,\"total_tokens\":485,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uWEr938ylqFMGjgAjG8yPmW9vHDcRGAQ\",\"timings\":{\"cache_n\":0,\"prompt_n\":473,\"prompt_ms\":130.221,\"prompt_per_token_ms\":0.27530866807610993,\"prompt_per_second\":3632.286651154576,\"predicted_n\":12,\"predicted_ms\":161.148,\"predicted_per_token_ms\":14.649818181818182,\"predicted_per_second\":68.2602328294487}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

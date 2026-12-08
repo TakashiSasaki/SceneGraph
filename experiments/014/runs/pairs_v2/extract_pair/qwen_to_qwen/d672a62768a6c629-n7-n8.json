@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.02216,0.04594,0.33247,0.9517]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.77132,0.10899,0.95307,0.51038]}]\nDescription: The image shows a group of people watching an event, likely a cycling race, from behind a metal barrier. In the foreground, a cyclist is partially visible, wearing a white helmet with “uvex” written on it and a blue and white cycling jersey. The cyclist’s head and shoulders are visible, but their face is not.\n\nBehind the barrier, several spectators are standing and watching. From left to right:\n\n- A man in a yellow cap and dark jacket is holding a yellow object, possibly a flag or a piece of equipment.\n- A man in a dark jacket and a yellow scarf is standing next to him, looking toward the cyclist.\n- A man in a dark jacket and a grey cap is leaning on the barrier, looking at the cyclist.\n- A man in a dark jacket is smiling and looking at the cyclist, holding a red object.\n- A woman with short brown hair, wearing a blue jacket, is standing behind the man with the red object, also watching the event.\n\nThe spectators appear to be observing the cyclist, who is likely in motion, though the image is blurry and the cyclist’s action is not clearly visible. No direct interaction or action is shown between the spectators and the cyclist; they are simply watching.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n7-n8.json",
+    "source_sha256": "8a0858567d38d9a83b1b9513fbb22aa57ef5b67c8792978aee24cbe71b59afcd"
+  },
+  "utc": "2026-12-08T13:52:12Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737932,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":407,\"total_tokens\":419,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-S7lpNWzTSQAZhfM2HK6PO0oKaRsV7CLo\",\"timings\":{\"cache_n\":0,\"prompt_n\":407,\"prompt_ms\":107.065,\"prompt_per_token_ms\":0.26305896805896806,\"prompt_per_second\":3801.429038434596,\"predicted_n\":12,\"predicted_ms\":171.552,\"predicted_per_token_ms\":15.595636363636363,\"predicted_per_second\":64.12049990673381}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

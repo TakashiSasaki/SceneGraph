@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.24971,0.04309,0.9527,0.95429]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04654,0.11649,0.37568,0.84577]}]\nDescription: In the foreground, a person wearing a white helmet with a logo and sunglasses is seen from the side, looking down and to the right. They are standing behind a white metal barrier.\n\nBehind the barrier, a man in a light-colored jacket and a blue cap is walking, holding onto the barrier with both hands. He is looking forward, away from the camera.\n\nTo the left, a woman with dark hair, wearing a blue jacket, is walking behind the barrier, looking toward the right.\n\nA red bag is visible hanging from the barrier, near the man’s right hand.\n\nThe image is slightly blurry, suggesting motion or a shallow depth of field. The people appear to be moving through a public space, possibly a race or event, as indicated by the barrier and the helmet.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n2-n9.json",
+    "source_sha256": "8bf2c16ed3811f5a04b66d7632e51e731bdcfe7cd77bd15bb570d2efe6edfbf5"
+  },
+  "utc": "2026-12-08T13:52:02Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737922,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":315,\"total_tokens\":327,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hd1dlrlchqm7ZLmlgrkiz6TZl2sD7WqV\",\"timings\":{\"cache_n\":0,\"prompt_n\":315,\"prompt_ms\":87.259,\"prompt_per_token_ms\":0.27701269841269843,\"prompt_per_second\":3609.9428139217734,\"predicted_n\":12,\"predicted_ms\":158.439,\"predicted_per_token_ms\":14.403545454545453,\"predicted_per_second\":69.42735058918574}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

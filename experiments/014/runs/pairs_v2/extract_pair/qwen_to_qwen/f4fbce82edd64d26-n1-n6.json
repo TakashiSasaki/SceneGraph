@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04593,0.16375,0.95451]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.88645,0.26694,0.95195,0.46339]}]\nDescription: The image shows a group of people seated at a long table in what appears to be a rustic dining room with wooden walls. The table is set with plates, wine glasses, and a lit candle. In the center, a man in a dark vest and bow tie is laughing and gesturing with both hands, as if making a point or reacting to something amusing. To his left, a woman in a light-colored dress with a white hair accessory is smiling and looking toward him. To the man’s right, another man in a light-colored shirt and bow tie is also smiling and looking in the same direction. In the foreground, a man in a blue suit and bow tie is partially visible, looking toward the center of the table. The table is set with wine glasses, plates, and a vase with red flowers. The overall scene suggests a celebratory or formal gathering, possibly a wedding reception, with people enjoying each other’s company.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n1-n6.json",
+    "source_sha256": "7b4d80399964592dda8e34ea213ff5ce05eb62b6aa708eaaac8f61a986849a2b"
+  },
+  "utc": "2026-12-08T13:55:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738134,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":343,\"total_tokens\":355,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-oHYx8de0znnlMm36futO0al9driiaT4M\",\"timings\":{\"cache_n\":0,\"prompt_n\":343,\"prompt_ms\":94.713,\"prompt_per_token_ms\":0.27613119533527697,\"prompt_per_second\":3621.4669580733375,\"predicted_n\":12,\"predicted_ms\":158.513,\"predicted_per_token_ms\":14.410272727272728,\"predicted_per_second\":69.39493921634187}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

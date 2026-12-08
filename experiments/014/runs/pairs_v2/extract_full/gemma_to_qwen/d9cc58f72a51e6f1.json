@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.218,0.27,0.538,0.859]},{\"id\":\"n2\",\"label\":\"horse\",\"bbox\":[0.0,0.355,0.978,1.0]},{\"id\":\"n3\",\"label\":\"hat\",\"bbox\":[0.33,0.27,0.45,0.335]}]\nDescription: In this black and white photograph, a man is seated on a dark horse.\n\nThe man is wearing a military-style uniform and a cap. He is sitting astride the horse, holding onto the reins.\n\nThe horse is dark brown or black and is standing, positioned next to a dark, arched doorway or entrance to a building.\n\nThe background includes the exterior wall of a building with a tiled roof visible above the man and horse. Some foliage is visible to the left of the man.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\d9cc58f72a51e6f1-description.json",
+    "source_sha256": "d16ba0cac8a2f01a24e74493c9146ad562302d527ab694968c084599adc97441"
+  },
+  "utc": "2026-12-08T14:03:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738627,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":102,\"prompt_tokens\":264,\"total_tokens\":366,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-kEk4DJIPksY2dNuSkQvJ9sgUMGZdre6b\",\"timings\":{\"cache_n\":0,\"prompt_n\":264,\"prompt_ms\":101.105,\"prompt_per_token_ms\":0.38297348484848487,\"prompt_per_second\":2611.1468275555117,\"predicted_n\":102,\"predicted_ms\":1325.708,\"predicted_per_token_ms\":13.12582178217822,\"predicted_per_second\":76.18570605291663}}",
+  "finish_reason": "stop",
+  "seconds": 1.4380000000819564
+}

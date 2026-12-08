@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04153,0.47456,0.37638]},{\"id\":\"n6\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.37664,0.62946,0.95038,0.95392]}]\nDescription: The image shows a table in what appears to be a café or restaurant. In the foreground, there is a traditional Vietnamese coffee setup: a glass jar filled with dark coffee, topped with a metal filter (phin) that has a lid. A white saucer sits beneath the glass, and a metal spoon rests on it. To the left, there is a glass of iced coffee with a layer of foam on top, sitting on a white saucer. In the background, a person wearing a dark, patterned shirt and a blue bracelet is seated, with their hand resting near the glass of iced coffee. Behind them, there is a large green plant with broad leaves. The table is made of wood, and other people and furniture are partially visible in the background, but not clearly identifiable. No one is actively doing anything to anyone; the scene is static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1172ad179f7d27c6-n1-n6.json",
+    "source_sha256": "155f4f37613bb834a211a6e9d8b6011d0de1ce26683c545a8c9dfb8ed9d8c977"
+  },
+  "utc": "2026-12-08T13:55:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738153,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":330,\"total_tokens\":342,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ZyeyBoUGdqLZeP9DZ4ksKW7CPw67Yy2S\",\"timings\":{\"cache_n\":0,\"prompt_n\":330,\"prompt_ms\":94.964,\"prompt_per_token_ms\":0.28776969696969695,\"prompt_per_second\":3475.001053030622,\"predicted_n\":12,\"predicted_ms\":158.831,\"predicted_per_token_ms\":14.439181818181817,\"predicted_per_second\":69.25600166214404}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

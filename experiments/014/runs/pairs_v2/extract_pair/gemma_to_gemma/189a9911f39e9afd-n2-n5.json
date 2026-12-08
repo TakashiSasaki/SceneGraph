@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04967,0.35444,0.20812,0.94933]},{\"id\":\"n5\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.44938,0.05211,0.95352,0.94933]}]\nDescription: This image is a close-up of what appears to be a decorative or miniature scene, possibly a cake topper or a diorama.\n\n**Visible Objects:**\n\n*   **Figures:** There are two small figures, likely representing people, positioned together. One figure appears to be wearing a white or light-colored dress, possibly a bride, and is central to the scene. The other figure is smaller and positioned near the first.\n*   **Cloud/Smoke Effect:** Surrounding the figures is a white, fluffy, cloud-like or smoke-like element, which seems to be part of the display.\n*   **Heart Shape:** Behind the figures and the cloud effect, there is a large, dark, heart-shaped outline. This outline appears to be decorated with small, light-colored dots or beads.\n*   **Base/Platform:** The figures and the cloud effect are resting on a circular, gray or dark-colored base.\n*   **Background:** The background is dark and textured, resembling wood or a natural, dark surface. To the right, there are some lighter green and white elements that look like foliage or flowers.\n*   **Foreground Object:** In the lower left corner, there is a blue, rounded object, and next to it, a tall, white object resembling a bottle (possibly champagne or wine), which has a gold label near the base.\n\n**Relationships and Actions:**\n\n*   The two figures are positioned together on the circular base, in front of the heart-shaped outline.\n*   The cloud/smoke effect surrounds and is associated with the figures.\n*   The bottle and the blue object are in the foreground, separate from the main scene on the base.\n*   No specific actions are clearly depicted between the figures; they are posed together.\n\n**Summary:**\n\nThe image shows a miniature display featuring two figures, a cloud effect, and a heart-shaped backdrop, all situated on a circular base. A bottle and a blue object are visible in the foreground.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n2-n5.json",
+    "source_sha256": "f35cd75dac4db7c84483708dc8d4bc3e4c43ada7a8a84a457f27231920071711"
+  },
+  "utc": "2026-12-08T14:24:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739857,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":580,\"total_tokens\":595,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-MEv03RgEj0IFnnPnY1kBK5aYEhzTw0yv\",\"timings\":{\"cache_n\":0,\"prompt_n\":580,\"prompt_ms\":161.528,\"prompt_per_token_ms\":0.2784965517241379,\"prompt_per_second\":3590.708731613095,\"predicted_n\":15,\"predicted_ms\":223.972,\"predicted_per_token_ms\":15.998000000000001,\"predicted_per_second\":62.50781347668458}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

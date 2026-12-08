@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05024,0.35444,0.27835,0.94933]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.62571,0.05211,0.95233,0.608]}]\nDescription: In the image, a person wearing a blue glove is holding a white bottle with a gold label. The bottle is positioned in the foreground, and the person’s hand is gripping it. In the background, there is a white, ornate object that resembles a wedding cake or a decorative cake stand, with a small, white, possibly floral or decorative element on top. The background also includes a dark, textured surface, possibly a wall or a backdrop. There is no visible interaction or action between the person and the cake; the person is simply holding the bottle, and the cake is stationary in the background. The image does not show any movement or direct relationship between the objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n2-n8.json",
+    "source_sha256": "d341376b6d587a3fed7178f66e5e07f5299ff410ccb49b636b1a6cef682918cf"
+  },
+  "utc": "2026-12-08T14:13:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n8\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739218,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":299,\"total_tokens\":353,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UUAT5MKldxsfwpLAnCJoA5uISLIlOUJI\",\"timings\":{\"cache_n\":0,\"prompt_n\":299,\"prompt_ms\":113.548,\"prompt_per_token_ms\":0.3797591973244147,\"prompt_per_second\":2633.2476133441364,\"predicted_n\":54,\"predicted_ms\":958.21,\"predicted_per_token_ms\":18.07943396226415,\"predicted_per_second\":55.31146617129856}}",
+  "finish_reason": "stop",
+  "seconds": 1.0940000000409782
+}

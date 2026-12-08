@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.65921,0.04648,0.95333,0.95359]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04553,0.04648,0.19078,0.62703]}]\nDescription: This image is a close-up shot featuring several objects, likely set on a table for a meal or event.\n\n**Visible Objects:**\n\n*   **Glassware:** There are several pieces of clear glassware visible. One prominent glass in the foreground is a tumbler or water glass, reflecting light. Behind it, there are other glasses, including one with a stem (like a wine glass) that appears to be partially filled or reflecting light.\n*   **Paper/Card:** In the lower center, there is a white or light-colored piece of paper or card. Text is visible on it, including \"DIGITALS NEWFRONT2012.\"\n*   **Food/Serving Dish (Implied):** In the background, there are blurred elements that suggest food or serving dishes, possibly light-colored plates or bread.\n*   **Foliage/Decor:** In the upper left corner, there is blurred green and purplish foliage, suggesting floral arrangements or greenery used as decoration.\n\n**Relationships and Actions:**\n\n*   The glassware is positioned on a surface (implied table) near the paper card.\n*   The paper card is lying flat on the surface, in front of the glassware.\n*   The foliage is situated in the background, above and to the left of the main objects.\n\n**Who does what to whom:**\n\nThere are no people visible in the image, so no actions are being performed by people upon the objects. The objects are simply arranged in a scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n3-n10.json",
+    "source_sha256": "b8a8c7f6520d232784d3c2525a74789c7b66f51679d21b332e8cf6de0d8ba49b"
+  },
+  "utc": "2026-12-08T14:22:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739741,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":476,\"total_tokens\":491,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-kb1J5Y352tcFiX9rOFxNBv0uSphXo5kz\",\"timings\":{\"cache_n\":0,\"prompt_n\":476,\"prompt_ms\":139.717,\"prompt_per_token_ms\":0.2935231092436975,\"prompt_per_second\":3406.886778273223,\"predicted_n\":15,\"predicted_ms\":265.745,\"predicted_per_token_ms\":18.981785714285714,\"predicted_per_second\":52.682082447459024}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

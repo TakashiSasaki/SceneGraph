@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04583,0.10917,0.34795,0.95269]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71051,0.04651,0.95437,0.60564]}]\nDescription: In a conference room, several people are seated around tables, appearing to be in a meeting or hearing. The room has a neutral color scheme with gray carpeting and dark wood doors in the background.\n\nOn the left, a man in a dark suit and tie sits at a table, holding a pen and looking toward the center of the room. He has a nameplate in front of him, but the text is not legible. He is wearing a red and blue patterned tie and khaki pants.\n\nNext to him, a man in a white shirt and blue tie sits at a table, looking at a woman seated across from him. He is wearing glasses and has his hand near his chin, as if listening or thinking.\n\nThe woman across from him, wearing a black top and a scarf, is looking at the man in the white shirt. She has dark hair and is seated at a table with papers and a bottle of soda.\n\nBehind her, a woman in a light-colored top is seated at a table, looking toward the center of the room. She has blonde hair and is holding a pen.\n\nTo the right, a man in a pink shirt and tie is seated, looking at the group. He is holding a tablet or folder. Next to him, a woman with blonde hair, wearing a dark top, is seated and looking toward the group. She is holding a pen.\n\nIn the foreground, a man with his back to the camera is seated at a table, looking at the group. He is wearing a dark suit and has a folder and a bottle of water on the table in front of him.\n\nThe tables are arranged in a semi-circle, with each person having a nameplate, papers, and a bottle of water or soda. The chairs are office chairs with wheels. The room has a professional, formal atmosphere. The people appear to be engaged in a discussion or hearing, with some looking at each other and others looking at documents or devices. No one is clearly doing anything to anyone else; they are all seated and participating in the meeting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n1-n6.json",
+    "source_sha256": "f933141363eac221db7cda404986ab668bba9888a79269d9ac36dde74ef4e858"
+  },
+  "utc": "2026-12-08T14:07:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738861,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":586,\"total_tokens\":601,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-kGarK2LGzWAJxiCYbLXg4GYa9M4TJSkM\",\"timings\":{\"cache_n\":0,\"prompt_n\":586,\"prompt_ms\":165.164,\"prompt_per_token_ms\":0.2818498293515358,\"prompt_per_second\":3547.9886658109517,\"predicted_n\":15,\"predicted_ms\":266.207,\"predicted_per_token_ms\":19.014785714285715,\"predicted_per_second\":52.59065313834723}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

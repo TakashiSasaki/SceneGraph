@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04623,0.09568,0.48509,0.90298]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.42983,0.04567,0.95321,0.95299]}]\nDescription: In this image, there are several people gathered around a table, seemingly in a social setting like a dinner or gathering.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are at least four visible people.\n    *   A woman on the left, with blonde hair, is smiling and holding a small camera up to her face, as if taking a picture.\n    *   A man in the center, wearing a light blue, patterned button-down shirt, is looking down and slightly to the right, seemingly engaged in conversation or looking at something on the table.\n    *   Another man is visible behind the central man, wearing a darker shirt, and appears to be looking toward the right.\n    *   A fourth person is partially visible on the far right, also looking toward the center.\n*   **Table Setting:** There is a table in the foreground.\n    *   A large, clear glass or vase containing a lit candle is prominent in the lower left. The candle is actively burning, producing light.\n    *   Several drinking glasses are on the table. One is in front of the central man, and others are visible around the setting.\n    *   There are also some white objects on the table, possibly plates or napkins.\n\n**Actions and Relationships:**\n\n*   The woman on the left is **taking a picture** using the camera she is holding.\n*   The central man is **seated** at the table, and his gaze is directed downward and to the right.\n*   The people are **gathered around** the table, suggesting they are socializing or dining together.\n\n**Uncertainties:**\n\n*   It is uncertain what the central man is looking at or what the other individuals are doing besides being present at the table.\n*   The exact relationship between the people (e.g., friends, colleagues) is not discernible from the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n1-n2.json",
+    "source_sha256": "bfa0f0b4fb98785a5215e24291184ab20c197a9c00375da0d371d67303892480"
+  },
+  "utc": "2026-12-08T14:23:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739817,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":557,\"total_tokens\":572,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-9KpyKR6PlfyEpqGDHB7rnCzrj5fkUmDm\",\"timings\":{\"cache_n\":0,\"prompt_n\":557,\"prompt_ms\":158.655,\"prompt_per_token_ms\":0.2848384201077199,\"prompt_per_second\":3510.762345970817,\"predicted_n\":15,\"predicted_ms\":266.738,\"predicted_per_token_ms\":19.052714285714284,\"predicted_per_second\":52.48596000569847}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

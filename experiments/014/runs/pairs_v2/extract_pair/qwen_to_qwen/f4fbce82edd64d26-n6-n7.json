@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.05159,0.28709,0.75779,0.95311]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.3223,0.04566,0.94611,0.7866]}]\nDescription: The image is very blurry and low-resolution, making it difficult to discern fine details.\n\nWhat can be seen:\n- A person with dark hair, likely a woman, is visible. She appears to be sitting or standing.\n- She is wearing a red garment, possibly a dress or top, with a pattern that might be floral or decorative, though the details are indistinct.\n- The person is looking slightly to the right of the camera.\n- The background is indistinct and appears to be a plain, possibly indoor, setting.\n\nRelationships and actions:\n- The person is the only visible subject. There is no clear indication of any interaction with another person or object.\n- No specific actions are discernible beyond the person’s posture and gaze.\n\nIn summary: A blurry image of a person in a red garment, with no clear actions or interactions visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n6-n7.json",
+    "source_sha256": "0e44c4796f51d8388ac7790c08207bdb2fadb7f804c4571f2890c30fca274d9a"
+  },
+  "utc": "2026-12-08T13:55:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738146,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":330,\"total_tokens\":342,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-blN1Fj9GBYjE94wRnxjcrcLTrI8mRIc4\",\"timings\":{\"cache_n\":0,\"prompt_n\":330,\"prompt_ms\":101.674,\"prompt_per_token_ms\":0.3081030303030303,\"prompt_per_second\":3245.667525621103,\"predicted_n\":12,\"predicted_ms\":176.698,\"predicted_per_token_ms\":16.063454545454547,\"predicted_per_second\":62.25310982580447}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

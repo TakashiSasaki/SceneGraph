@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04791,0.0,0.24926,0.95182]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.72387,0.0,1.0,0.68989]}]\nDescription: The image shows a group of people standing on a sidewalk next to a brick wall, with a bicycle parked nearby.\n\nIn the center, a man is wearing a blue jacket over a green shirt and camouflage pants. He is holding a bicycle wheel in his hands, with a wrench or similar tool resting on it. He appears to be working on or examining the wheel.\n\nTo his left, a woman in a black top and brown pants is standing, holding a black plastic bag. She is looking down, possibly at something in her hands or on the ground.\n\nTo his right, another person is partially visible, wearing a white shirt and dark pants. They are standing next to the man, but their hands are not clearly visible.\n\nBehind the man, another person is partially visible, wearing a dark jacket and holding a red object, possibly a bottle or container.\n\nIn the background, a bicycle with a light blue rim is leaning against the brick wall. The bike is parked on the sidewalk, next to some greenery.\n\nThere is also a brown leather bag or satchel on the ground near the man’s feet, and a black jacket or bag is lying on top of it.\n\nNo one is clearly seen actively doing something to another person; the man is focused on the bicycle wheel, and the others are standing nearby, possibly observing or waiting. The image is blurry, so precise actions or relationships are not clear.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n3-n9.json",
+    "source_sha256": "adbc446177673dd993fa791e6b1ea15cb076dce36c3f231432eb7d0c3ff4cc37"
+  },
+  "utc": "2026-12-08T13:50:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737832,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":431,\"total_tokens\":443,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-k0QER8dMS9n0EWDVFJYVjLog2LI97v6W\",\"timings\":{\"cache_n\":0,\"prompt_n\":431,\"prompt_ms\":109.34,\"prompt_per_token_ms\":0.25368909512761023,\"prompt_per_second\":3941.832815072252,\"predicted_n\":12,\"predicted_ms\":159.004,\"predicted_per_token_ms\":14.45490909090909,\"predicted_per_second\":69.18064954340771}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

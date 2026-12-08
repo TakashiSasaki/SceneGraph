@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.46684,0.04309,0.95352,0.95429]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04767,0.13883,0.27835,0.44363]}]\nDescription: This image appears to be a photograph taken at an outdoor event, possibly a race or public gathering, given the presence of barriers.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible.\n    *   In the foreground, there is a person wearing a white and blue athletic top with the logo \"uvex.\" This person is facing toward the right side of the frame.\n    *   Behind the foreground person, there are several other individuals.\n    *   To the left, there is a person with dark hair wearing a dark top.\n    *   In the center-background, there is a woman with dark, curly hair wearing a light-colored top.\n    *   To the right-background, there is a man wearing a light-colored, long-sleeved shirt and a blue cap.\n    *   Further to the right, there are other indistinct figures.\n*   **Barriers/Fencing:** There are metal barriers or fencing running horizontally across the middle ground of the image. These barriers separate the foreground area from the background area where some of the people are standing.\n*   **Ground/Setting:** The setting appears to be an urban or paved outdoor area.\n\n**Actions and Relationships (Who does what to whom):**\n\n*   The person in the foreground (wearing the \"uvex\" top) is positioned near the barriers, seemingly observing or participating in the event.\n*   The other people in the background are standing behind or near the barriers.\n*   No direct actions between the individuals are clearly discernible; they appear to be present at the same event.\n\n**Uncertainties:**\n\n*   The exact nature of the event is uncertain.\n*   The relationship between the foreground person and the people in the background is uncertain (e.g., are they spectators, participants, or staff?).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n8.json",
+    "source_sha256": "e3e9adcad0c989c92b3301ee9d101de0f19e242ae29e6c13747f3740422c7c2a"
+  },
+  "utc": "2026-12-08T13:59:39Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738380,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":528,\"total_tokens\":540,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-nrnaclmveRk55lAnxXPC7AOklF7OCTri\",\"timings\":{\"cache_n\":0,\"prompt_n\":528,\"prompt_ms\":132.74,\"prompt_per_token_ms\":0.25140151515151515,\"prompt_per_second\":3977.7007684194664,\"predicted_n\":12,\"predicted_ms\":175.858,\"predicted_per_token_ms\":15.98709090909091,\"predicted_per_second\":62.55046685393897}}",
+  "finish_reason": "stop",
+  "seconds": 0.39000000013038516
+}

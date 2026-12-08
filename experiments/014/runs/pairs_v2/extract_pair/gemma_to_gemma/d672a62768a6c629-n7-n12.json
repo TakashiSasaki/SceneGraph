@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01138,0.04594,0.17067,0.9517]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.89316,0.07957,0.95232,0.14682]}]\nDescription: This image features a group of people, some of whom appear to be involved in a sporting event or are spectators.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible, some in the background and one prominently in the foreground.\n    *   In the background, there are several adults standing, some wearing casual or athletic attire. Some appear to be observing or participating in an event.\n    *   In the foreground, there is a person whose upper body is visible, wearing a white and blue top with the brand name \"uvex\" visible on a head covering or part of the uniform. This person is positioned low in the frame.\n*   **Setting:** The background suggests an indoor venue, possibly a gymnasium or arena, indicated by the visible structural elements like railings and what looks like a wooden or metal barrier/wall structure.\n*   **Objects:** There are some barriers or railings visible in the middle ground.\n\n**Relationships and Actions:**\n\n*   The people in the background are positioned relative to each other and to the setting, appearing to be gathered or standing in an area.\n*   The person in the foreground is positioned closest to the viewer, and their body is oriented towards the right side of the frame.\n*   There are no clear, definitive actions shown where one person is actively doing something *to* another person. The people in the background appear to be observing or standing.\n\n**Summary:**\n\nThe image shows a group of people in an indoor setting. One person is prominently featured in the foreground wearing gear with the \"uvex\" logo. The other people are in the background, appearing to be gathered or observing. No specific interactions or actions between individuals can be definitively described.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n7-n12.json",
+    "source_sha256": "4f67e1003fed02bace98ef91adca5f20c20e30d0cf56abd61c5234f5650ec14e"
+  },
+  "utc": "2026-12-08T14:20:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739631,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":521,\"total_tokens\":536,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-TUevk2IfukINzFQCAKLb0vsrh7dIlywR\",\"timings\":{\"cache_n\":0,\"prompt_n\":521,\"prompt_ms\":157.784,\"prompt_per_token_ms\":0.3028483685220729,\"prompt_per_second\":3301.982457029864,\"predicted_n\":15,\"predicted_ms\":271.985,\"predicted_per_token_ms\":19.427500000000002,\"predicted_per_second\":51.47342684339209}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

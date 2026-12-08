@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.17827,0.04745,0.81827,0.74818]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.05027,0.3894,0.95209,0.95279]}]\nDescription: In the image, a man is riding a bicycle on a paved path. He is wearing a striped green and white long-sleeved shirt, sunglasses, and a baseball cap. He is looking forward, focused on riding.\n\nIn the foreground, another person is partially visible, wearing a gray jacket. This person is also on a bicycle, and their left hand is gripping the handlebar. The bicycle has a wire basket attached to the front.\n\nThe two bicycles are close together, suggesting they are riding side by side or following each other. The man on the bicycle in the background is riding ahead of the person in the foreground. The image is taken from a perspective slightly behind and to the side of the person in the foreground, so we can see both the rider and their bicycle, as well as the man ahead of them.\n\nThere is a grassy area to the left of the path, and a fence or barrier is visible in the background behind the man. The setting appears to be a park or a public area with trees and a path.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n3-n11.json",
+    "source_sha256": "2c55de2c35c5e34dadcc9e3918a3deb6843a3e7f5fb087ab8c8730df1ecf54db"
+  },
+  "utc": "2026-12-08T14:05:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738714,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":55,\"prompt_tokens\":376,\"total_tokens\":431,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-VOVQ7hZ4d67Snz17D2Vm8YC14KjaWfvj\",\"timings\":{\"cache_n\":0,\"prompt_n\":376,\"prompt_ms\":144.164,\"prompt_per_token_ms\":0.38341489361702125,\"prompt_per_second\":2608.1407286146336,\"predicted_n\":55,\"predicted_ms\":982.531,\"predicted_per_token_ms\":18.195018518518516,\"predicted_per_second\":54.960097951107905}}",
+  "finish_reason": "stop",
+  "seconds": 1.1409999998286366
+}

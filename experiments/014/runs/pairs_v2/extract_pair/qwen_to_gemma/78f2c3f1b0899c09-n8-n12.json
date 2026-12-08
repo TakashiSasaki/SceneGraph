@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04782,0.1,0.53086]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.68,0.54476,0.957,1.0]}]\nDescription: This is a photo of a formal meeting or hearing in a conference room. Several people are seated around tables, facing each other or looking at documents.\n\n- On the left, a man in a dark suit and patterned tie is sitting in a black office chair. He is holding a pen and looking at a man across the table. He has a nameplate in front of him that reads “Mark M. M. (Chairman)”. He is also holding a folder and has a water bottle on the table in front of him.\n- Across from him, a woman with long dark hair, wearing a black top and a scarf, is seated at a table. She is looking at the man on the left, possibly listening or preparing to speak. She has a water bottle and papers in front of her.\n- Behind the woman, a man in a white shirt and tie is seated, looking toward the woman or the man on the left. He has a nameplate that says “Mr. John Smith”.\n- To the right, a woman in a white blouse is seated at a table, looking down at her papers. She has a nameplate that says “Chief Counsel, U.S. Dept.”.\n- Further to the right, a man in a pink shirt and tie is seated, looking at a tablet or notebook. He is wearing black shoes and has a nameplate that says “Chief Counsel, U.S. Dept.”.\n- In the foreground, a man with a shaved head, wearing a dark suit, is seated with his back to the camera. He is looking at documents on the table in front of him.\n- The tables are white with gray legs and have papers, folders, and water bottles on them. There are also nameplates on the tables for the people seated.\n- The room has a carpeted floor and a door in the background. The chairs are black office chairs with wheels.\n\nThe people appear to be engaged in a formal discussion or hearing, with some looking at documents, others looking at each other, and one person holding a pen as if ready to speak or take notes. There is no visible indication of who is speaking or who is listening to whom, but the man on the left appears to be the main speaker or chairperson, as indicated by his nameplate. The woman in the black top is listening to him, and the man in the white shirt is also looking in his direction. The woman in the white blouse is looking down at her papers, and the man in the pink shirt is looking at his tablet. The man with the shaved head is looking at his documents, possibly preparing to speak or take notes. The overall atmosphere is formal and professional.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n8-n12.json",
+    "source_sha256": "1d017634b1b1493ce747efbcc9f7ff12ed2e5913c62f5cb09976e88ba243daf9"
+  },
+  "utc": "2026-12-08T14:08:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738890,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":697,\"total_tokens\":712,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qIdjkGFk3GGmDEZn464nw0elj5bNE7Cy\",\"timings\":{\"cache_n\":0,\"prompt_n\":697,\"prompt_ms\":180.589,\"prompt_per_token_ms\":0.25909469153515063,\"prompt_per_second\":3859.592776968697,\"predicted_n\":15,\"predicted_ms\":263.116,\"predicted_per_token_ms\":18.794,\"predicted_per_second\":53.20847078854953}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

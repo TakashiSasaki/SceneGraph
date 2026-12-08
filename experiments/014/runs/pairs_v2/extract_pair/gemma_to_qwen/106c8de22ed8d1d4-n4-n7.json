@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04713,0.22281,0.94904,0.95272]},{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.17847,0.04565,0.42365,0.30076]}]\nDescription: In this image, there are several visible objects and elements:\n\n**Objects:**\n\n*   **Table Setting:** There is a white tablecloth covering a table. On the table, there are several objects related to dining:\n    *   A glass of white liquid (likely wine) is visible.\n    *   Another glass, possibly empty or containing a clear liquid, is visible.\n    *   A small plate containing what appears to be a piece of dark food (perhaps chocolate or a dessert) with some yellow elements (like fruit or garnish) is present.\n*   **People/Body Parts:**\n    *   A person's arm and hand are visible on the right side of the image. This arm has visible tattoos on the forearm.\n    *   The hand is resting on the edge of a chair.\n    *   Part of another person's clothing (dark, possibly striped fabric) is visible below the hand.\n*   **Furniture:**\n    *   A wooden chair back is visible on the left side, partially framing the scene.\n    *   The table is covered by the white tablecloth.\n\n**Relationships and Actions:**\n\n*   The glasses and the plate are situated on the white tablecloth.\n*   The tattooed arm and hand are positioned near the table and resting on the wooden chair.\n*   The hand appears to be resting on or near the edge of the chair, adjacent to the table setting.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. The image captures a static scene of people seated at a table. The hand is resting, not actively interacting with the food or the other visible elements in a dynamic way.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n4-n7.json",
+    "source_sha256": "9f7e8f4c5cc0dbcdcb4a3ae963ae1ced9ded9b82d79044d7608ad3b8cab1715a"
+  },
+  "utc": "2026-12-08T14:02:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738572,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":511,\"total_tokens\":523,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gNwFmdh1zsCMX4B4zK6096AgYurJjhYi\",\"timings\":{\"cache_n\":0,\"prompt_n\":511,\"prompt_ms\":118.788,\"prompt_per_token_ms\":0.23246183953033267,\"prompt_per_second\":4301.781324712934,\"predicted_n\":12,\"predicted_ms\":161.0,\"predicted_per_token_ms\":14.636363636363637,\"predicted_per_second\":68.32298136645963}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

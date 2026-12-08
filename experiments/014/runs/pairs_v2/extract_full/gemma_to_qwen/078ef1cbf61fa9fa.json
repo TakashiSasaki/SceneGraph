@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.0,0.15,0.27,0.91]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.188,0.095,0.543,0.999]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.489,0.0,0.975,0.999]},{\"id\":\"n4\",\"label\":\"dog\",\"bbox\":[0.22,0.378,0.52,0.999]},{\"id\":\"n5\",\"label\":\"dog\",\"bbox\":[0.559,0.325,0.965,0.999]},{\"id\":\"n6\",\"label\":\"chair\",\"bbox\":[0.0,0.4,0.214,0.88]},{\"id\":\"n7\",\"label\":\"chair\",\"bbox\":[0.528,0.378,0.664,0.949]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox\":[0.649,0.0,0.774,0.095]}]\nDescription: In this image, there are two men and two dogs.\n\nThe man on the left is seated and appears to be wearing a dark uniform with insignia. He is looking towards the right side of the image. Next to him, a dog is sitting or standing, looking forward.\n\nThe man on the right is also seated and is wearing a dark uniform with a cap that has writing on it. He is looking towards the left side of the image. In front of him, another dog is sitting or standing, looking forward and slightly to the left.\n\nThe two men are positioned near each other, and the two dogs are positioned near their respective men. The dogs appear to be accompanying the men.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\078ef1cbf61fa9fa-description.json",
+    "source_sha256": "759bdeef708ee9046f6160967f3082e1725cfa75994a9ab136c9bd8903ac98d3"
+  },
+  "utc": "2026-12-08T14:03:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738617,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":477,\"total_tokens\":489,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PoKeKr7t8KgagekGCDrJTeOuQhr0ZLxd\",\"timings\":{\"cache_n\":0,\"prompt_n\":477,\"prompt_ms\":119.941,\"prompt_per_token_ms\":0.25144863731656186,\"prompt_per_second\":3976.9553363737173,\"predicted_n\":12,\"predicted_ms\":158.576,\"predicted_per_token_ms\":14.415999999999999,\"predicted_per_second\":69.36736958934517}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

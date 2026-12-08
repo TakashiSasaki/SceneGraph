@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.132,0.44937,0.998]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.68893,0.019,0.95198,0.598]}]\nDescription: This is a black-and-white photograph of five people sitting together outdoors, likely on a set or in a Western-style location. The background shows a rocky hill and a wooden structure, possibly a barn or shed.\n\nFrom left to right:\n\n- A man in a wide-brimmed hat, dark jacket, and boots is sitting on a wooden barrel or similar object. He is smiling broadly at the camera. His hands are resting on his lap or the barrel. He appears to be a cowboy or Western character.\n\n- Next to him, a woman with long, light-colored hair is seated. She is wearing a dark, off-the-shoulder dress with a light-colored, possibly frayed, fabric draped over her lap or legs. She is smiling and looking toward the man on her left. Her right arm is resting on her knee or thigh.\n\n- Behind the woman, a man with glasses and a dark, patterned shirt is leaning forward, resting his left arm on the woman’s shoulder. He is looking toward the camera with a slight smile or smirk. His right hand is not visible, but his posture suggests he is supporting himself on the woman or the object she is sitting on.\n\n- To the far right, a man in a light-colored jacket and a hat is partially visible. He is sitting next to the woman and appears to be leaning on her or the object she is sitting on. His face is mostly obscured, and he is not looking at the camera.\n\nThe people are all seated closely together, suggesting they are part of a group, possibly a film or television production crew or cast. The man in the hat is the most prominent figure, smiling at the camera. The woman is the center of attention, with the man behind her leaning on her shoulder. The man on the far right is partially obscured. There is no clear indication of who is doing what to whom, as they are all posing for the photo. The image captures a moment of camaraderie or collaboration among the group.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n1-n3.json",
+    "source_sha256": "7896b12ac70d2b3b4cb7bf7c203408eb2d2948e8043115dda7adfaf354492d52"
+  },
+  "utc": "2026-12-08T13:53:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738002,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":550,\"total_tokens\":562,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-R9orcttONrHXSB3qSuVfdBcNjZr3deZj\",\"timings\":{\"cache_n\":0,\"prompt_n\":550,\"prompt_ms\":139.823,\"prompt_per_token_ms\":0.2542236363636364,\"prompt_per_second\":3933.544552755984,\"predicted_n\":12,\"predicted_ms\":158.526,\"predicted_per_token_ms\":14.411454545454546,\"predicted_per_second\":69.38924845135813}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

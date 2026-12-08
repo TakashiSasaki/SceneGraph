@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04647,0.04123,0.47102,0.95356]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84923,0.17009,0.95387,0.51157]}]\nDescription: In this image, there are several people and objects visible in an outdoor, paved area that appears to be a street or plaza.\n\n**People:**\n*   There is a man in the foreground wearing a grey shirt and blue jeans, who is seated on a bicycle.\n*   There is a young girl in the foreground wearing a purple top, who is seated on a bicycle.\n*   In the background, there are several other people standing or walking:\n    *   A man on the left wearing a light-colored shirt and dark pants is standing near a bicycle.\n    *   A man in the center-right wearing a red jacket and dark pants is standing.\n    *   A woman next to him wearing a dark jacket is standing.\n    *   Another woman further to the right wearing a light-colored top is standing.\n    *   A person further to the right is also visible.\n\n**Objects:**\n*   There are at least three bicycles visible: one being ridden by the man in the foreground, one near the man on the left, and one being ridden by the girl in the foreground.\n*   There is a large building in the background with architectural details, including columns and windows.\n*   There are trees and greenery visible around the edges of the scene.\n\n**Relationships and Actions:**\n*   The man in the foreground is sitting on and operating a bicycle.\n*   The young girl in the foreground is sitting on and operating a bicycle.\n*   The other people in the background are standing or walking near each other in the paved area.\n*   The bicycles are positioned on the paved ground, near the people.\n*   The people are situated in front of the large building.\n\nIt is uncertain what the specific interactions are between the people in the background, other than they are present in the same space. The man and girl in the foreground appear to be engaged in cycling.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n1-n8.json",
+    "source_sha256": "53d928c638699e72e4c0dcf52cb9cda89240460eb25524c8e3708853a8e44b44"
+  },
+  "utc": "2026-12-08T14:16:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739406,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":563,\"total_tokens\":578,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FyO67GAqSVnkIeq6HTUWpcp9GtZyysky\",\"timings\":{\"cache_n\":0,\"prompt_n\":563,\"prompt_ms\":157.45,\"prompt_per_token_ms\":0.27966252220248666,\"prompt_per_second\":3575.7383296284534,\"predicted_n\":15,\"predicted_ms\":266.82,\"predicted_per_token_ms\":19.05857142857143,\"predicted_per_second\":52.469829847837495}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

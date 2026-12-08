@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.0486,0.28951,0.8907,0.95015]},{\"id\":\"n4\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.34165,0.04727,0.95133,0.74645]}]\nDescription: There are two dogs in the image.\n\nOne dog, which is lighter in color (white or light gray), is standing and looking down at the other dog. It appears to be observing or watching the other dog.\n\nThe other dog, which is darker in color (black or dark brown), is in motion, with its body angled and its legs in a running or moving posture. It is moving away from the lighter dog, and the lighter dog is watching it.\n\nThe two dogs are close to each other, suggesting they are interacting or in the same space. The darker dog is moving, while the lighter dog is stationary and watching.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\a9e4e1c802bcaee5-n3-n4.json",
+    "source_sha256": "516b580c886837e48bded9c049c59bc4db2271f6069d8d463802e34d0107c5e0"
+  },
+  "utc": "2026-12-08T14:08:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738900,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":293,\"total_tokens\":308,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-X1GQ9WMgF9NWs0LKZTyEnK9GQi9oiiPj\",\"timings\":{\"cache_n\":0,\"prompt_n\":293,\"prompt_ms\":111.993,\"prompt_per_token_ms\":0.3822286689419795,\"prompt_per_second\":2616.234943255382,\"predicted_n\":15,\"predicted_ms\":269.5,\"predicted_per_token_ms\":19.25,\"predicted_per_second\":51.94805194805195}}",
+  "finish_reason": "stop",
+  "seconds": 0.39099999982863665
+}

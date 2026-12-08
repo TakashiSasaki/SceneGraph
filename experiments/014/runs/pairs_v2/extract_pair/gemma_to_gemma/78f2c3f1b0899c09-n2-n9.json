@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.72371,0.04569,0.95443,0.38931]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04709,0.33389,0.63038,0.95304]}]\nDescription: In this image, there are four people seated around a table, and several objects are visible on and around the table.\n\n**People:**\n*   There is a man in the center-left, wearing a blue shirt and a tie. He appears to be speaking or engaged in discussion, as his hands are near the table.\n*   To the man's right (viewer's left), there is another person whose face is partially visible, but they are mostly obscured by the man speaking.\n*   To the man's left (viewer's right), there is a woman with dark hair, who is looking toward the center of the group.\n*   Further to the right, there is a man wearing a light-colored, possibly white, collared shirt. He is looking toward the center of the group.\n\n**Objects:**\n*   A rectangular table is present, around which the people are gathered.\n*   On the table, there are several items:\n    *   A stack of papers or documents is in front of the man speaking.\n    *   A dark cup or container is on the table near the man in the light shirt.\n    *   Another dark object, possibly a cup or container, is near the woman.\n    *   A clear plastic bottle with a blue cap is on the table in the foreground.\n    *   A white object, possibly a small container or cup, is next to the blue bottle.\n*   In the background, there is a dark wooden structure, possibly a cabinet or wall paneling.\n\n**Relationships and Actions:**\n*   The people are gathered together at the table, suggesting a meeting or discussion.\n*   The man in the blue shirt appears to be actively participating in the conversation, possibly speaking to the others.\n*   The other individuals are positioned around the table, observing or listening to the interaction.\n\n**Uncertainties:**\n*   The specific roles or relationships between the individuals (e.g., colleagues, participants) are not clear.\n*   The exact nature of the discussion or the purpose of the meeting is unknown.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n2-n9.json",
+    "source_sha256": "4714ef628378947d993f2072c60fd60bce3f33cfdc3c10577d004f927013ad19"
+  },
+  "utc": "2026-12-08T14:19:09Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739550,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":604,\"total_tokens\":619,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-nJ84ZGbYpA8KAOM0m5irYixGMTXxdbRl\",\"timings\":{\"cache_n\":0,\"prompt_n\":604,\"prompt_ms\":163.03,\"prompt_per_token_ms\":0.26991721854304634,\"prompt_per_second\":3704.839600073606,\"predicted_n\":15,\"predicted_ms\":263.319,\"predicted_per_token_ms\":18.808500000000002,\"predicted_per_second\":53.16745088656724}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

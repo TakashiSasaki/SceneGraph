@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04613,0.05314,0.38339,0.80271]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.64,0.29164,0.95282,0.95036]}]\nDescription: This is a low-resolution, black-and-white photograph showing two people, both wearing hats, standing in front of a building.\n\n- The person on the left is wearing a wide-brimmed hat and is looking toward the camera. Their face is partially visible, and they appear to be smiling.\n- The person on the right is also wearing a hat, but it is a smaller, more traditional style. This person is looking down and away from the camera, so their face is not visible.\n- Behind them is a building with vertical siding and a window with multiple panes. The window is located on the upper part of the building, to the right of the center of the frame.\n\nThere is no visible action or interaction between the two people. They are simply standing next to each other, facing different directions. The photograph is blurry and grainy, making finer details indistinct.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n7-n8.json",
+    "source_sha256": "6a5161df655ed6ce579d98202cfd1581684866677e5b0924be9164cbe2d9e454"
+  },
+  "utc": "2026-12-08T14:11:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739073,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":344,\"total_tokens\":359,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-keAsp70FwoeJ51e3JLtPM8lwQ7mli0ox\",\"timings\":{\"cache_n\":0,\"prompt_n\":344,\"prompt_ms\":120.711,\"prompt_per_token_ms\":0.3509040697674419,\"prompt_per_second\":2849.7817100347106,\"predicted_n\":15,\"predicted_ms\":262.203,\"predicted_per_token_ms\":18.728785714285713,\"predicted_per_second\":53.39374454144309}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

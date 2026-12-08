@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04647,0.15193,0.12935,0.67758]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.86516,0.04612,0.95442,0.95065]}]\nDescription: This image depicts an outdoor scene, likely a street or plaza, with several people present.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least seven visible people.\n    *   One person in the foreground, facing away from the camera, wearing a gray long-sleeved shirt. This person appears to be standing or walking.\n    *   A person to the left, wearing a red jacket, walking toward the right.\n    *   A person near the center-left, wearing a light-colored top and dark pants, possibly walking or standing near a bicycle.\n    *   A person further back, wearing a dark top and light pants, riding a bicycle.\n    *   A person to the right of the cyclist, wearing a red jacket, walking.\n    *   A person next to the red-jacketed walker, wearing a dark top and light pants, walking.\n    *   A person on the far right, wearing a light-colored top, walking.\n    *   A person in the immediate foreground, lower right, with visible hair, possibly sitting or crouching.\n*   **Bicycles:** There are at least two bicycles visible. One is near the center-left, and another is being ridden by a person further back.\n*   **Setting:** The background shows a paved area, some greenery (trees/bushes), and a large building with architectural details (stone facade, windows, doors).\n\n**Relationships and Actions:**\n\n*   The person in the gray shirt is positioned in the foreground, closest to the viewer.\n*   The people are generally moving or standing in the paved area.\n*   The person riding the bicycle is moving along the path, and the people near them are walking alongside or nearby.\n*   The people on the far left (red jacket) and the people on the right are walking in the same general direction as the cyclist, along the edge of the paved area.\n*   The person in the immediate foreground (lower right) is separate from the main group of walkers and cyclists.\n\n**Who does what to whom:**\n\nThere are no clear interactions depicted where one person is actively performing an action *to* another person (e.g., pushing, hitting, helping). The people are generally coexisting in the shared public space. The cyclist is operating the bicycle. The walkers are moving along the path.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n4-n8.json",
+    "source_sha256": "ad439c539d1db3ab5613755ae39dc56a3dd3e7b06b880ca3b65cb65a9a1765d5"
+  },
+  "utc": "2026-12-08T13:57:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738256,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":638,\"total_tokens\":650,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DYatgPM4XPFKsfr2rkbZgWUZ0bKPeNTG\",\"timings\":{\"cache_n\":0,\"prompt_n\":638,\"prompt_ms\":150.203,\"prompt_per_token_ms\":0.2354278996865204,\"prompt_per_second\":4247.5849350545595,\"predicted_n\":12,\"predicted_ms\":159.992,\"predicted_per_token_ms\":14.544727272727272,\"predicted_per_second\":68.75343767188359}}",
+  "finish_reason": "stop",
+  "seconds": 0.35900000017136335
+}

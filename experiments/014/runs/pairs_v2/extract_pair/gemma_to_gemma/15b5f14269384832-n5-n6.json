@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.82865,0.04658,0.95432,0.25834]},{\"id\":\"n6\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.04552,0.05607,0.83795,0.97261]}]\nDescription: In this image, there is a large, dark-colored dog standing on a paved outdoor area. The dog is wearing a collar with a chain attached, and a leash is visible, held by a person whose torso and arms are visible in the upper left portion of the image.\n\nThe person holding the leash appears to be a woman, as she is wearing a dark top. She is positioned behind and slightly to the left of the dog.\n\nIn the background, there are several other people. To the right, a man wearing a light-colored shirt is standing, and another person is visible near him. Further in the background, there are building facades with windows and doorways.\n\nThe dog is standing on a reddish-brown brick or paver patio. The leash connects the person to the dog, indicating the person is controlling or walking the dog.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\15b5f14269384832-n5-n6.json",
+    "source_sha256": "b876b31adf3641cb68f0b4d46d8b1eb757488d2dabd3697d5efabdc503a0a264"
+  },
+  "utc": "2026-12-08T14:18:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739509,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":337,\"total_tokens\":391,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dv6D7UfWUHrsnuGxRH85VqxSTVHYLc8j\",\"timings\":{\"cache_n\":0,\"prompt_n\":337,\"prompt_ms\":119.231,\"prompt_per_token_ms\":0.35380118694362017,\"prompt_per_second\":2826.4461423623047,\"predicted_n\":54,\"predicted_ms\":958.107,\"predicted_per_token_ms\":18.077490566037735,\"predicted_per_second\":55.31741235582247}}",
+  "finish_reason": "stop",
+  "seconds": 1.0780000002123415
+}

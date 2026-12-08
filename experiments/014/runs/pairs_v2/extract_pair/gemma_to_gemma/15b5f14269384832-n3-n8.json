@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04676,0.0,0.2882,0.71856]},{\"id\":\"n8\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.85431,0.56034,0.97919,0.94929]}]\nDescription: In this image, there are several visible objects and people.\n\n**Objects:**\n*   There is a large, dark-colored animal, which appears to be a rhinoceros, prominently in the foreground.\n*   There are at least two human figures visible in the background.\n*   There are some architectural elements in the background, including what looks like a doorway or entrance area with glass and framing.\n*   There are some metal railings or barriers visible near the people in the background.\n\n**People and Actions:**\n*   One person, wearing a light blue and white patterned shirt, is visible on the left side of the image. This person appears to be standing near the rhinoceros.\n*   Another person, wearing a light-colored shirt, is visible in the background to the right. This person appears to be standing near the metal railings.\n\n**Relationships and Interactions:**\n*   The rhinoceros is the central subject in the foreground.\n*   The people in the background are positioned near the entrance area, separate from the immediate foreground where the rhinoceros is.\n*   It is not clear from the image whether any specific action is being performed by one person *to* another person or to the rhinoceros. The people appear to be observing or standing in the vicinity of the animal and the entrance.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\15b5f14269384832-n3-n8.json",
+    "source_sha256": "311fb7cfa4231a79a55f66a0f39e0c09c2d361297176cdb9e43b4b521b2453d2"
+  },
+  "utc": "2026-12-08T14:18:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739506,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":426,\"total_tokens\":441,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qm1DCEvcxIUONfsF93YLnbSBmSwJ5Z9c\",\"timings\":{\"cache_n\":0,\"prompt_n\":426,\"prompt_ms\":133.832,\"prompt_per_token_ms\":0.31415962441314554,\"prompt_per_second\":3183.0952238627533,\"predicted_n\":15,\"predicted_ms\":266.182,\"predicted_per_token_ms\":19.013,\"predicted_per_second\":52.595592489349386}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

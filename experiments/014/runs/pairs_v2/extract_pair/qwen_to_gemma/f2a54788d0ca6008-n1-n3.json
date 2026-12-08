@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,0.70596,0.958]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.82447,0.0,0.95209,0.172]}]\nDescription: A man with gray hair and glasses, wearing a red and blue plaid shirt, is sitting in a green plastic chair outdoors. He is holding a small electronic device with wires and appears to be adjusting or connecting it. A coiled black cable rests on the chair next to him. In front of him is a green plastic table, on which sits a spiral-bound notebook. He is looking down at the device in his hands.\n\nIn the background, other people are seated at another green plastic table. One person, wearing a white shirt and dark pants, is seated at the table and appears to be looking at a tablet or similar device. Another person, partially visible, is sitting at the same table with a cup of coffee. The setting appears to be an outdoor café or event space with paved ground and other chairs visible. The man in the foreground is focused on his task, while the others are engaged in their own activities.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f2a54788d0ca6008-n1-n3.json",
+    "source_sha256": "ac289f9c6085bcd8fb862bf6ce4c188b51ea967b9e5a740f24d84bf4439a5d18"
+  },
+  "utc": "2026-12-08T14:08:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738907,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":335,\"total_tokens\":350,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PYD19dAxbMenD6LmyT68exlYgniUNoMn\",\"timings\":{\"cache_n\":0,\"prompt_n\":335,\"prompt_ms\":116.84,\"prompt_per_token_ms\":0.3487761194029851,\"prompt_per_second\":2867.1687778158166,\"predicted_n\":15,\"predicted_ms\":270.19,\"predicted_per_token_ms\":19.299285714285713,\"predicted_per_second\":51.815389170583664}}",
+  "finish_reason": "stop",
+  "seconds": 0.3899999996647239
+}

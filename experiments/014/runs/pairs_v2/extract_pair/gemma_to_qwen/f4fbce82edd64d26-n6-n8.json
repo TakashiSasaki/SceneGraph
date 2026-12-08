@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.05052,0.0497,0.41624,0.69474]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61738,0.32384,0.95262,0.95276]}]\nDescription: The image provided is very blurry and lacks clear detail, making a precise description difficult.\n\nHowever, based on the visible shapes and colors, I can say the following:\n\n*   **Visible Objects:** There are several indistinct shapes that appear to be people. Some areas show patches of red and other muted colors.\n*   **Relationships:** The shapes suggest people are gathered together, as they are close to one another.\n*   **Actions:** Due to the extreme blurriness, it is impossible to determine what anyone is doing to anyone else. No specific actions can be described.\n\n**In summary, the image shows a group of indistinct figures, but no specific objects or actions can be clearly identified.**",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n6-n8.json",
+    "source_sha256": "9d2e5cdf19638c7ef8d4ea5d210ab9a51f0bb1e7893384e216768a5c6f09a5a3"
+  },
+  "utc": "2026-12-08T14:03:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738602,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":303,\"total_tokens\":315,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8hyyOaInLvpEkuRvRyVwEkKY2hfv2VI4\",\"timings\":{\"cache_n\":0,\"prompt_n\":303,\"prompt_ms\":87.244,\"prompt_per_token_ms\":0.28793399339933995,\"prompt_per_second\":3473.0182018247674,\"predicted_n\":12,\"predicted_ms\":159.617,\"predicted_per_token_ms\":14.510636363636364,\"predicted_per_second\":68.91496519794258}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

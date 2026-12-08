@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.382,0.04764,0.695,0.46904]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.39599,1.0,1.0]}]\nDescription: In a warmly lit, rustic dining room with wooden walls, several people are seated at a long table covered with a white tablecloth. The table is set with plates, glasses, and napkins, and there are candles in pink paper holders and red floral arrangements in vases.\n\nAt the center of the image, a man in a dark vest and bow tie is laughing heartily, raising his right hand in a gesture of excitement or applause. He is seated next to a woman in a white halter-neck dress, who is smiling and looking toward him. Both appear to be enjoying the moment.\n\nTo the left, another man in a blue shirt and bow tie is seated, looking toward the laughing man. He is holding a glass of red wine.\n\nTo the right, another man in a light-colored shirt is also seated, looking toward the laughing man. He is holding a glass of red wine.\n\nIn the background, other guests are seated at the table, including a man with glasses and a woman with dark hair. The overall atmosphere is celebratory and joyful, with the central figures clearly engaged in a moment of shared happiness. The man in the center is the focus of attention, and his laughter and gestures suggest he is the center of a humorous or emotional moment, possibly during a wedding reception or similar event.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n3-n10.json",
+    "source_sha256": "1fda30c4f5ffd8cd77abfad1e01b5924e842a068ed54fa741d29466c256bff1e"
+  },
+  "utc": "2026-12-08T14:14:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739287,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":414,\"total_tokens\":429,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Y3vPoNNsXhTMhm4Rk82UnvS9PJojf1Xb\",\"timings\":{\"cache_n\":0,\"prompt_n\":414,\"prompt_ms\":133.499,\"prompt_per_token_ms\":0.3224613526570048,\"prompt_per_second\":3101.146825069851,\"predicted_n\":15,\"predicted_ms\":264.555,\"predicted_per_token_ms\":18.896785714285716,\"predicted_per_second\":52.91905274895579}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

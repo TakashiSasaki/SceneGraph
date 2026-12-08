@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.68654,0.0,0.95451,0.95238]},{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04579,0.0,0.22544,0.95238]}]\nDescription: This is a close-up, softly focused image of a table setting, likely for a meal or event.\n\n**Visible Objects:**\n\n*   **Glassware:** There are several wine glasses visible. Some are prominently in the foreground and middle ground, appearing to be empty or holding a clear liquid.\n*   **Table Setting/Linens:** The objects are resting on a surface that appears to be a table, possibly covered with a light-colored cloth.\n*   **Floral Arrangement:** In the background, there is a large floral arrangement featuring green leaves and clusters of purple/mauve flowers.\n*   **Other Objects:** There are some indistinct, lighter-colored objects in the middle ground that could be plates or serving dishes.\n\n**Relationships and Actions:**\n\n*   The glassware is positioned on the table surface, near the floral arrangement.\n*   The floral arrangement is situated behind the glassware and table setting.\n*   No specific actions are clearly depicted between the objects; they are arranged together as part of a decorative setting.\n\n**Summary:**\n\nThe image shows a collection of wine glasses arranged on a table near a floral centerpiece. No interaction or action is clearly visible between the objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n6-n7.json",
+    "source_sha256": "1a229404bc7589c098051328a7fa0508cffef84a0058ccb26c38c8d59e9e9eba"
+  },
+  "utc": "2026-12-08T14:01:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738475,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":395,\"total_tokens\":407,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Z5onb1g87ahWZOyFCwPs8IfSOmIYlfhR\",\"timings\":{\"cache_n\":0,\"prompt_n\":395,\"prompt_ms\":105.411,\"prompt_per_token_ms\":0.2668632911392405,\"prompt_per_second\":3747.2370056255986,\"predicted_n\":12,\"predicted_ms\":158.093,\"predicted_per_token_ms\":14.372090909090907,\"predicted_per_second\":69.57929826115009}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

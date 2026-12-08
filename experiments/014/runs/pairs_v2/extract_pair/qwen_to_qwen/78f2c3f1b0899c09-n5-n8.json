@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71136,0.04694,0.9515,0.93386]},{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.26495,0.11327,0.95368]}]\nDescription: In a conference room, several people are seated at tables, engaged in a meeting or hearing. The room has dark wood doors and gray carpeting.\n\nOn the left, a man in a dark suit and patterned tie sits at a table, holding a pen and looking at papers. He appears to be taking notes or preparing to speak. Next to him, a man in a white shirt and tie is seated, looking at a woman across from him. The woman, wearing a black top and a scarf, is seated at the same table and appears to be speaking or listening intently to the man in the white shirt.\n\nBehind them, a woman in a light-colored top sits at a separate table, looking down at her own papers. She is seated in a black office chair.\n\nTo the right, a man in a pink shirt and tie sits with his legs crossed, holding a tablet or folder. He is looking toward the group. Next to him, a woman in a dark suit is seated, holding a notebook and looking at the man in the pink shirt. She appears to be taking notes or observing the proceedings.\n\nIn the foreground, the back of a person’s head is visible, suggesting someone is seated at the front of the room, possibly facing the group.\n\nThe tables have nameplates, including one for “Chief Assistant St. Joseph,” indicating this may be a formal or official meeting. There are also bottles of water and cans on the tables. The overall atmosphere suggests a professional, possibly legal or administrative, gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n5-n8.json",
+    "source_sha256": "0bfc36cdd1e9a1d06696b528ba0ace2461adbe0a5ca96f13d355fd1b0704f7ed"
+  },
+  "utc": "2026-12-08T13:51:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737889,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":461,\"total_tokens\":473,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mrC1djmA4SzH8JEF70GP8czl4EgH35mI\",\"timings\":{\"cache_n\":0,\"prompt_n\":461,\"prompt_ms\":111.768,\"prompt_per_token_ms\":0.2424468546637744,\"prompt_per_second\":4124.615274497173,\"predicted_n\":12,\"predicted_ms\":163.296,\"predicted_per_token_ms\":14.845090909090908,\"predicted_per_second\":67.3623358808544}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04676,0.05314,0.22992,0.80271]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.8335,0.29164,0.9667,0.95036]}]\nDescription: This image is a black and white photograph featuring a group of people.\n\n**Visible Objects and People:**\nThere are at least five individuals visible, positioned in a row or cluster. They appear to be adults.\n\n*   **On the left:** A man wearing a dark hat is visible. He is smiling.\n*   **Next to him:** A woman is visible, also smiling.\n*   **In the center:** A larger man is visible, wearing a patterned or textured shirt. He appears to be smiling or laughing.\n*   **To the right of the center man:** Another man is visible, wearing a light-colored hat. He is smiling.\n*   **On the far right:** Part of another person's face is visible, suggesting another individual is present.\n\n**Background:**\nThe people are positioned in front of a building facade, which has visible windows and siding.\n\n**Relationships and Actions:**\nThe people are grouped together, suggesting they are posing for a photograph or are together in a social setting. All the visible individuals appear to be smiling or looking toward the camera.\n\n**Who does what to whom:**\nThere is no discernible action where one person is actively doing something *to* another person. They are simply gathered together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n6-n8.json",
+    "source_sha256": "64c1c84d5dd627e3125c6671bb94b8dc99cc70f62a34bcf25b3d8baeef7f1474"
+  },
+  "utc": "2026-12-08T14:01:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738460,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":409,\"total_tokens\":421,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-bDtO4VIOpFLExgkAGPe7QMCvNMGBvvjZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":409,\"prompt_ms\":108.881,\"prompt_per_token_ms\":0.2662127139364303,\"prompt_per_second\":3756.3945959350112,\"predicted_n\":12,\"predicted_ms\":159.055,\"predicted_per_token_ms\":14.459545454545456,\"predicted_per_second\":69.15846719688157}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

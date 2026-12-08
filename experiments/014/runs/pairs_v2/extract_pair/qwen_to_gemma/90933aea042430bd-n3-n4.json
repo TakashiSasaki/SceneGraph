@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04641,0.019,0.43474,0.598]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.27063,0.132,0.95252,0.998]}]\nDescription: This is a black-and-white photograph of four people, likely in a film or television production, sitting on a wooden bench or platform in front of a wooden building.\n\n- A man in the center is seated, wearing a wide-brimmed hat, a light-colored jacket over a shirt, and light pants. He has a relaxed, smiling expression and is looking toward the camera. His left hand is resting on his knee, and his right hand is on his thigh. He is wearing boots.\n\n- To his left (from the viewer’s perspective), a woman is seated, wearing a dark, strapless dress. Her head is turned away from the camera, and her right hand is resting on her lap. She appears to be looking down or away.\n\n- Behind the central man, a man with glasses and a dark, patterned shirt is standing. He has his left arm draped over the central man’s right shoulder, as if embracing or supporting him. He is looking toward the camera with a serious expression.\n\n- To the far right, a partial view of a fourth person is visible, showing only their arm and part of their torso, suggesting they are also seated.\n\nThe setting appears to be outdoors, with a wooden building in the background. The people are posed for the photograph, suggesting a staged or professional context.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n3-n4.json",
+    "source_sha256": "d4dcc966a383af0f8241d519a745947c01837cb4b07edc7baf82e86c444790b2"
+  },
+  "utc": "2026-12-08T14:11:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739062,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":432,\"total_tokens\":447,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-W0rbjpl3dVd8qGed3arB61FVIfzr3yum\",\"timings\":{\"cache_n\":0,\"prompt_n\":432,\"prompt_ms\":129.298,\"prompt_per_token_ms\":0.29930092592592594,\"prompt_per_second\":3341.118965490572,\"predicted_n\":15,\"predicted_ms\":264.745,\"predicted_per_token_ms\":18.910357142857144,\"predicted_per_second\":52.881074241251014}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

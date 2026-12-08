@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04677,0.37034,0.42797,0.95311]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.55504,0.04566,0.95118,0.7866]}]\nDescription: The image is blurry, making a precise description difficult. However, I can describe what is visible:\n\nThere are several people visible, appearing to be in a group setting. They are positioned close to one another.\n\n*   There are at least three distinct figures visible, though their features are indistinct due to the blurriness.\n*   One figure in the upper right appears to be a woman with dark hair.\n*   Another figure in the center seems to be a person with lighter-colored hair or skin, possibly wearing red or pink clothing.\n*   Other figures are partially visible around the edges.\n\n**Relationships and Actions:**\n\nDue to the extreme blurriness, it is impossible to definitively state the relationships between the people (e.g., family, friends) or what any specific person is doing to another. They appear to be gathered together, but no clear actions are discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n5-n7.json",
+    "source_sha256": "36a0b255ad509459859e524f2487bfc93eda8297b2545ee7848bf7c4647a1274"
+  },
+  "utc": "2026-12-08T14:03:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738600,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":339,\"total_tokens\":351,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-oJqUPAxspxJz4F4XXY5uhnsvgizFFhtb\",\"timings\":{\"cache_n\":0,\"prompt_n\":339,\"prompt_ms\":99.516,\"prompt_per_token_ms\":0.2935575221238938,\"prompt_per_second\":3406.4873990112137,\"predicted_n\":12,\"predicted_ms\":156.607,\"predicted_per_token_ms\":14.237,\"predicted_per_second\":70.23951675212474}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

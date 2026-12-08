@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04623,0.032,0.52932,0.74]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.47829,0.348,0.95456,1.0]}]\nDescription: In the image, several people are on bicycles on a paved street, with buildings and trees in the background.\n\n- A man with short blond hair, wearing a gray long-sleeved shirt and blue jeans, is riding a red bicycle. He is looking forward, with his left hand on the handlebar and his right foot on the pedal. He is riding ahead of a small child.\n- A young girl with blonde hair in a braid, wearing a purple long-sleeved shirt and black pants with light blue socks, is riding a light green bicycle. She is positioned behind the man on the red bike, with her right hand on the handlebar and her left foot on the pedal. She is looking forward, following the man.\n- To the left, another person is riding a bicycle with a basket. This person is wearing a striped shirt and a cap, and is looking forward.\n- In the background, a man in a green shirt and dark pants is riding a bicycle, moving away from the camera.\n- Further in the background, a group of pedestrians is walking on the street. One is wearing a red hoodie and dark pants, another is wearing a black jacket and blue jeans, and a third person is partially visible on the far right.\n- Behind the group of pedestrians, there is a large, light-colored building with arched windows and a central arched doorway. A blue circular sign with a white number “1” is mounted on a pole near the building.\n\nThe man on the red bike is riding ahead of the child on the green bike. The other cyclist is to the left, and the pedestrians are walking in the background. The buildings and trees form the backdrop of the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n1-n2.json",
+    "source_sha256": "20c21299f7532240d0f0e251916e613cf3ea708b2a236e54a09e9887879307e5"
+  },
+  "utc": "2026-12-08T13:49:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737756,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":188,\"prompt_tokens\":492,\"total_tokens\":680,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-g52M4ZzgEORwGmnVxtjRiKbKmRMOGDBj\",\"timings\":{\"cache_n\":0,\"prompt_n\":492,\"prompt_ms\":118.394,\"prompt_per_token_ms\":0.24063821138211383,\"prompt_per_second\":4155.615994053753,\"predicted_n\":188,\"predicted_ms\":2399.754,\"predicted_per_token_ms\":12.83290909090909,\"predicted_per_second\":77.9246539436959}}",
+  "finish_reason": "stop",
+  "seconds": 2.514999999664724
+}

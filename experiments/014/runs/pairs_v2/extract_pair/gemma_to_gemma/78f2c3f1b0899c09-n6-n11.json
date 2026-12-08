@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.52111,0.04824,0.95449,0.95422]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04554,0.3971,0.21429,0.92298]}]\nDescription: In this image, there are several people gathered, seemingly in a meeting or presentation setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least seven visible people.\n    *   One person is seated in the foreground, facing away from the camera (back of head visible).\n    *   Another person is seated to the right of the foreground person, also facing forward.\n    *   A group of people is seated or standing in the middle ground, facing toward the right side of the image.\n    *   One man in the middle ground is standing and appears to be speaking or presenting. He is wearing a light-colored shirt and a tie.\n    *   A woman seated near the speaker is looking toward him.\n    *   Another woman is seated to the left of the speaker, looking toward the speaker.\n    *   A woman is seated further to the left, looking toward the center of the group.\n*   **Furniture:** There are several chairs visible. Some are occupied, and some are empty or part of the setting.\n*   **Table:** A light-colored table is visible in the middle ground, in front of the seated group.\n*   **Objects on the Table:** On the table, there is a small, dark object (possibly a microphone or remote) and a piece of paper or booklet.\n\n**Relationships and Actions:**\n\n*   The man in the middle ground appears to be addressing or presenting to the group of people seated around the table and in the immediate vicinity.\n*   The seated individuals in the middle ground are oriented toward the standing man, suggesting they are listening to him.\n*   The people in the foreground are positioned as observers or attendees, facing the general direction of the activity in the middle ground.\n\n**Summary of Interactions:**\n\nThe standing man seems to be presenting or speaking to the seated group. The other individuals are observing or participating in the gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n6-n11.json",
+    "source_sha256": "0a93e224ca3412d2392627f6fd8afc9e3665e93abf0855e1cb5b2cb9f78a2479"
+  },
+  "utc": "2026-12-08T14:19:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739564,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":566,\"total_tokens\":581,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Yc0orffBrS6d9q2jiZy3oqbBifnqRrE8\",\"timings\":{\"cache_n\":0,\"prompt_n\":566,\"prompt_ms\":187.539,\"prompt_per_token_ms\":0.33134098939929324,\"prompt_per_second\":3018.038914572436,\"predicted_n\":15,\"predicted_ms\":263.448,\"predicted_per_token_ms\":18.817714285714285,\"predicted_per_second\":53.14141690200723}}",
+  "finish_reason": "stop",
+  "seconds": 0.48400000017136335
+}

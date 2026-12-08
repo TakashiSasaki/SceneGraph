@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.744,0.04763,1.0,0.62561]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.025,0.18025,0.25,0.95419]}]\nDescription: In this image, there is a group of people gathered in what appears to be a meeting or conference setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   One man in a suit is seated at a desk on the left, facing toward the center of the room. He is looking down at papers on the desk.\n    *   A woman is seated across the desk from the man in the suit, also looking down at papers.\n    *   Other individuals are seated further back in the room, some at tables.\n    *   A man in a dark suit is seated prominently in the foreground on the right, facing toward the left side of the image.\n*   **Furniture:** There are several desks and chairs.\n    *   A large desk is visible in the center-left area where the two main figures are seated.\n    *   Other tables are visible in the background.\n    *   Various office chairs are present.\n*   **Items on Desks/Tables:**\n    *   Papers and documents are spread across the desks.\n    *   A water bottle is visible on a table in the center.\n    *   A notepad or binder with lines is visible on the desk in the foreground.\n    *   A dark folder or binder is also on the desk in the foreground.\n\n**Relationships and Actions:**\n\n*   The man in the suit on the left appears to be engaged in reviewing documents with the woman seated opposite him.\n*   The man in the dark suit in the foreground is seated and observing the scene or perhaps waiting.\n*   The people in the background are seated at tables, suggesting they are also participating in the meeting.\n\n**Summary of Interactions:**\n\nThe scene depicts a formal meeting where several people are seated around tables and desks, engaged in reviewing documents or participating in discussion. The specific actions of who is speaking to whom are not entirely clear, but the overall atmosphere is one of a professional meeting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n7-n9.json",
+    "source_sha256": "e71b2f21f5103e658f7f9624d8450ef7170451cb0bf96e5ab05069fbdc347729"
+  },
+  "utc": "2026-12-08T13:59:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738347,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":549,\"total_tokens\":561,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-6FWdZHW0VSTZdCTzBK8hFkrNexcdguwH\",\"timings\":{\"cache_n\":0,\"prompt_n\":549,\"prompt_ms\":157.256,\"prompt_per_token_ms\":0.2864408014571949,\"prompt_per_second\":3491.122755252582,\"predicted_n\":12,\"predicted_ms\":167.381,\"predicted_per_token_ms\":15.216454545454546,\"predicted_per_second\":65.7183312323382}}",
+  "finish_reason": "stop",
+  "seconds": 0.35900000017136335
+}

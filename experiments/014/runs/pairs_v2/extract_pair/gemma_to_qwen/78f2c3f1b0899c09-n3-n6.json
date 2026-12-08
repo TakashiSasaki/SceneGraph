@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04554,0.11193,0.22378,0.9536]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.57352,0.04719,0.95352,0.82412]}]\nDescription: In this image, there are several people gathered in what appears to be a meeting or classroom setting.\n\n**People:**\n*   There are at least six visible people.\n*   On the left, there is a man wearing a light-colored shirt (possibly white or light blue) who is partially visible.\n*   Next to him is a woman with long brown hair, wearing a dark top. She is looking towards the center of the group.\n*   Further back, there is a woman with brown hair, wearing a light-colored top, who is looking towards the center.\n*   In the center-right, there is a man with short dark hair, wearing a light-colored shirt and a dark jacket. He is seated and appears to be speaking or presenting, as he is gesturing with his hands.\n*   To the right of the speaker, there is a woman with dark hair, wearing a dark top. She is seated and looking towards the speaker.\n*   In the foreground on the right, there is a man whose back is mostly to the viewer. He is seated.\n\n**Objects and Relationships:**\n*   The people are gathered around tables.\n*   In the center, there is a small table on which a piece of paper or a document is visible, with the text \"Chad Keegan\" and \"Jr. Knight\" visible on it.\n*   The man in the center-right is positioned near this table.\n*   The woman on the right is seated near the speaker.\n*   The man in the foreground is seated in a chair facing away from the viewer, positioned in front of the main group.\n*   There are several chairs and tables visible, suggesting a formal meeting arrangement.\n\n**Actions:**\n*   The man in the center-right appears to be addressing the group, possibly speaking or presenting information, as he is gesturing.\n*   The other individuals are seated and observing the speaker or participating in the meeting.\n\n**Uncertainties:**\n*   It is uncertain what the exact nature of the meeting is (e.g., a presentation, a discussion, a training session).\n*   It is uncertain what the man in the foreground is doing other than being seated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n3-n6.json",
+    "source_sha256": "d81c3c0782944dbc383dfd9d4139f8f8810fd54657a1d4fc6f0bda050f225403"
+  },
+  "utc": "2026-12-08T13:58:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738337,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":601,\"total_tokens\":613,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-LSK0r4jsmfXEryORohlCt9DZvGaYy36H\",\"timings\":{\"cache_n\":0,\"prompt_n\":601,\"prompt_ms\":146.958,\"prompt_per_token_ms\":0.24452246256239601,\"prompt_per_second\":4089.603832387485,\"predicted_n\":12,\"predicted_ms\":159.269,\"predicted_per_token_ms\":14.479000000000001,\"predicted_per_second\":69.06554320049727}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

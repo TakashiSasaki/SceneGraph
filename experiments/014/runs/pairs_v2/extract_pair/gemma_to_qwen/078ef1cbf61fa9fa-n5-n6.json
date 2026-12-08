@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.559,0.04824,0.965,0.99859]},{\"id\":\"n6\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.15399,0.214,0.8308]}]\nDescription: In this image, there are several people and two dogs.\n\n**People:**\nThere are at least four people visible, all appearing to be wearing dark, possibly uniform-like clothing.\n*   On the left, one person is seated and appears to be holding a piece of paper.\n*   In the center, another person is seated and has their arm around the dog next to them.\n*   To the right, two other people are seated, one of whom is positioned behind the dog in the foreground.\n\n**Dogs:**\nThere are two dogs present.\n*   One dog, a light brown/tan color, is standing or sitting between the two people in the center. This dog is positioned near the person whose arm is around it.\n*   The second dog, a darker, grayish-brown color, is prominently featured in the foreground, facing toward the right.\n\n**Relationships and Actions:**\n*   The person in the center appears to be interacting with or resting their arm on the light brown dog.\n*   The people are seated in a row, and the dogs are positioned near them.\n*   The dog in the foreground is positioned in front of the seated people.\n\nIn summary, the image shows a group of people, some in uniform, seated with two dogs positioned among them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\078ef1cbf61fa9fa-n5-n6.json",
+    "source_sha256": "b1719e44dce7dab0cdc5804dbab217008d00ad775d72a54026207973002a4f4b"
+  },
+  "utc": "2026-12-08T13:58:43Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738323,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":410,\"total_tokens\":422,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WTYAs6vpGwFcNsvBD2FrPOcWamE2Up3m\",\"timings\":{\"cache_n\":0,\"prompt_n\":410,\"prompt_ms\":118.275,\"prompt_per_token_ms\":0.2884756097560976,\"prompt_per_second\":3466.4975692242656,\"predicted_n\":12,\"predicted_ms\":158.712,\"predicted_per_token_ms\":14.428363636363635,\"predicted_per_second\":69.30792882705782}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

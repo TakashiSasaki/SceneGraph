@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04899,0.0,0.47236,0.95172]},{\"id\":\"n5\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.57872,0.0,0.99583,0.87654]}]\nDescription: The image shows several clear glassware items arranged on a table, likely for a meal or event. Here’s what’s visible:\n\n- Two large wine glasses are in the foreground, standing upright. They are empty and have long stems and wide bowls. Their surfaces reflect light and show blurred background elements, including what appears to be a red object and some soft-focus floral or decorative elements to the left.\n- A smaller, short, wide glass (possibly a water glass or a tumbler) is positioned in front of the wine glasses, also empty and upright.\n- To the right, the edge of another glass is visible, suggesting there may be more glassware.\n- In the foreground, partially visible, are the edges of what appear to be menus or placemats. One has the word “MEMORY” printed on it, and another has “FROM” visible, possibly part of a restaurant or event name.\n- The background is blurred, suggesting a shallow depth of field, and shows indistinct shapes and lights, possibly from a restaurant or banquet setting.\n\nThere is no indication of any human activity or interaction — no one is using or moving the glasses. The objects are stationary and arranged for use, but no one is doing anything to them.\n\nIn summary: The glasses are set out on a table, ready to be used, with no action occurring. No people are visible, and no one is doing anything to the objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n4-n5.json",
+    "source_sha256": "2c83160cd2a771f234892f24105c66004bce7d74662be37b535950b7ba2e2f53"
+  },
+  "utc": "2026-12-08T14:11:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739086,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":452,\"total_tokens\":467,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-o4O1BYX2xwpJycRStRdVZfIGXigMgM48\",\"timings\":{\"cache_n\":0,\"prompt_n\":452,\"prompt_ms\":134.054,\"prompt_per_token_ms\":0.2965796460176991,\"prompt_per_second\":3371.7755531353037,\"predicted_n\":15,\"predicted_ms\":263.477,\"predicted_per_token_ms\":18.81978571428571,\"predicted_per_second\":53.13556781047303}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

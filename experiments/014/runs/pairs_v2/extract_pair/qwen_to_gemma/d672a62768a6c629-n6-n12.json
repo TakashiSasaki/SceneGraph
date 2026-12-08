@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04594,0.12335,0.19128,0.9506]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.88495,0.04681,0.95366,0.14101]}]\nDescription: The image shows a group of people standing behind a metal barrier, watching an event. In the foreground, a white object with the logo “UVEX” and the text “FRANÇOIS DUTHEIL” is visible, likely a helmet or part of a racing vehicle.\n\nThe people are mostly adults, with one small child standing near the center. They are all looking toward the event, which is not visible in the frame. The child is wearing a dark jacket with red and white stripes. One man in a light-colored jacket and a blue cap is leaning forward, looking intently at the event. Another man, wearing a dark jacket and a cap, is also leaning forward. A woman in a blue jacket is standing next to the child. A man in a dark jacket with a yellow scarf is on the far left. A man in a dark jacket and red apron is standing to the left of the child. A man in a dark jacket and red apron is on the far right, smiling.\n\nThere is no clear indication of who is doing what to whom, as the people are spectators watching an event. The image does not show any direct interaction or action between the people. The focus is on the spectators and the object in the foreground, which is likely part of a sporting event, possibly cycling, given the helmet and the context.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n6-n12.json",
+    "source_sha256": "89a4b8e057b33e84f443bce48414eb647062aa69226fc7c01e83ed4738274c2a"
+  },
+  "utc": "2026-12-08T14:09:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738951,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":438,\"total_tokens\":453,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-p9JRSKvAl38B1mRZY0f38JohmTlfaN2R\",\"timings\":{\"cache_n\":0,\"prompt_n\":438,\"prompt_ms\":129.201,\"prompt_per_token_ms\":0.29497945205479453,\"prompt_per_second\":3390.066640351081,\"predicted_n\":15,\"predicted_ms\":266.27,\"predicted_per_token_ms\":19.01928571428571,\"predicted_per_second\":52.57821008750517}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

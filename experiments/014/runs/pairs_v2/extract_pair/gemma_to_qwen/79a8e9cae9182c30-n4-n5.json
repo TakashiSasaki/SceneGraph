@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04757,0.0,0.33935,0.72046]},{\"id\":\"n5\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.38065,0.0,0.99862,0.95086]}]\nDescription: In this image, there are several visible objects and elements.\n\n**Visible Objects:**\n\n*   **A person:** Only the upper part of a person is visible in the foreground, specifically their head and shoulders. They appear to be wearing a bright orange or coral-colored shirt.\n*   **A stack of papers/documents:** These are piled up on a surface in the middle ground.\n*   **A metal or dark-colored stand/frame:** This structure is holding up the stack of papers.\n*   **A piece of equipment (possibly a camera or tripod component):** This is visible on the left side of the image. It is dark-colored and has some visible mechanical parts.\n*   **A wooden floor:** This forms the ground surface in the image.\n*   **Furniture/Cabinetry:** In the background, there are elements that look like the sides of furniture or cabinets, colored in shades of brown and gray.\n\n**Relationships and Actions:**\n\n*   The person in the foreground is positioned in front of the other objects.\n*   The stack of papers is resting on or supported by the metal/dark-colored stand.\n*   The equipment on the left is situated near the stack of papers and the background furniture.\n*   The person is not actively shown interacting with the papers or the equipment; they are simply present in the frame.\n\n**Who does what to whom:**\n\nThere is no clear action depicted where one object or person is actively doing something to another. The objects are arranged in a scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\79a8e9cae9182c30-n4-n5.json",
+    "source_sha256": "62ee642a9eb40c508d7bcd4b9e4908c4925663c16ed4b0a2cd59b2149781a53f"
+  },
+  "utc": "2026-12-08T13:57:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738233,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":455,\"total_tokens\":467,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PGIa6y4XcLL9jKqDVD9qSZlYNUu9YLIt\",\"timings\":{\"cache_n\":0,\"prompt_n\":455,\"prompt_ms\":131.942,\"prompt_per_token_ms\":0.2899824175824176,\"prompt_per_second\":3448.484940352579,\"predicted_n\":12,\"predicted_ms\":162.018,\"predicted_per_token_ms\":14.728909090909092,\"predicted_per_second\":67.8936908244763}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04607,0.0739,0.4597,0.45312]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.54546,0.0461,0.95405,0.95346]}]\nDescription: This image is a close-up shot featuring several people, some of whom appear to be involved in a sporting event, given the visible branding.\n\nIn the foreground, there is a person whose head and upper body are visible. This person is wearing a white helmet with the brand name \"uvex\" clearly visible on it. There is also a logo on the helmet that reads \"FRANÇAISE DES JEUX.\" This person is looking towards the right side of the frame.\n\nIn the background, there are several other individuals.\n*   To the left, there is a person with light-colored hair wearing a dark top.\n*   Slightly behind and to the right of this person, there is another individual with light-colored hair wearing a light blue top.\n*   Further to the right, there is a person with dark, curly hair wearing a blue top.\n*   To the far right, there is another person wearing a light-colored top, possibly white or gray.\n\nThe people in the background appear to be standing or observing, while the person in the foreground is prominently featured. There are no clear actions depicted where one person is actively doing something *to* another person; they appear to be in a shared setting, possibly watching or participating in an event.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n8-n9.json",
+    "source_sha256": "b0aeed33c2c1079fd71e5302f45af1aa9e1e7cd73d12d2f420479f3c82aad092"
+  },
+  "utc": "2026-12-08T14:20:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739632,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":428,\"total_tokens\":443,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qNC428u7IaAiIVIzb0eDE5tJ4PNKbQcF\",\"timings\":{\"cache_n\":0,\"prompt_n\":428,\"prompt_ms\":134.038,\"prompt_per_token_ms\":0.31317289719626173,\"prompt_per_second\":3193.124337874334,\"predicted_n\":15,\"predicted_ms\":264.832,\"predicted_per_token_ms\":18.916571428571427,\"predicted_per_second\":52.86370227162881}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

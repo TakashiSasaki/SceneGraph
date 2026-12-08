@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.10026,0.027,0.99214,0.999]},{\"id\":\"n2\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04836,0.757,1.0,0.999]}]\nDescription: A man is riding a bicycle on a road, leaning forward over the handlebars. He is wearing a silver helmet with the word \"GIRO\" on it, a white and black sleeveless top, and black shorts with \"USMA\" written in gold on the side. He has the number \"226\" written in black on his left arm. He is gripping the handlebars with both hands, and his mouth is slightly open as if he is exerting effort. The background is blurred, suggesting motion, and there is a guardrail visible behind him. The bicycle has black handlebars and a black seat. A small white tag with the number \"226\" is attached to the bike’s frame near the seat. The man appears to be competing in a race, as indicated by his athletic gear and the race number.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\65e09a0b34a86860-n1-n2.json",
+    "source_sha256": "d93328f76557e4310445e7e8aa8892297890c963e82cccf0dbb3062b080e0157"
+  },
+  "utc": "2026-12-08T14:10:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739015,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":319,\"total_tokens\":373,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wr4cs1coz24sa4pUH1KCSfX65d3053Hb\",\"timings\":{\"cache_n\":0,\"prompt_n\":319,\"prompt_ms\":115.965,\"prompt_per_token_ms\":0.36352664576802507,\"prompt_per_second\":2750.8299918078733,\"predicted_n\":54,\"predicted_ms\":960.133,\"predicted_per_token_ms\":18.115716981132078,\"predicted_per_second\":55.20068573833}}",
+  "finish_reason": "stop",
+  "seconds": 1.0940000000409782
+}

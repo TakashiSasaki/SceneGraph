@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.72115,0.04678,0.95236,0.9533]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.06831,0.72522,0.9298]}]\nDescription: This image depicts a scene with several figures and animals.\n\n**Visible Objects and Relationships:**\n\n*   **Horse and Rider:** There is a light-colored horse, which is being ridden by a person. The rider is seated on the horse's back.\n*   **Man on Foot:** To the right of the horse, there is a man standing on foot. He appears to be holding a long stick or staff.\n*   **Dogs:** In the foreground, near the horse's legs, there are at least two dogs. One dog is lighter in color and appears to be standing or walking, while another, darker dog is positioned lower, possibly sniffing or moving toward the foreground.\n*   **Setting:** The scene takes place outdoors in what appears to be a dusty or open, muted landscape.\n\n**Actions and Interactions:**\n\n*   The **rider** is mounted on the **horse**.\n*   The **man on foot** is standing near the horse and appears to be holding a stick, possibly directing or accompanying the group.\n*   The **dogs** are in the immediate vicinity of the horse and the man on foot.\n\n**Summary of Interactions:**\n\nThe horse is being ridden by a person. A second person is standing nearby, holding a stick. Two dogs are present in the foreground near the horse. The specific actions between the man on foot and the horse/rider, or the dogs, are not entirely clear, other than the man appears to be accompanying the group.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\a9e4e1c802bcaee5-n2-n5.json",
+    "source_sha256": "6611569159f7bed65dd85c7445a045cf853bff71b5a800363ef62f062781d44b"
+  },
+  "utc": "2026-12-08T13:59:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738357,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":457,\"total_tokens\":500,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mXa8y2WDjgvQg4W7Buqt7MGFnFQ4fFnY\",\"timings\":{\"cache_n\":0,\"prompt_n\":457,\"prompt_ms\":119.631,\"prompt_per_token_ms\":0.2617746170678337,\"prompt_per_second\":3820.0800795780356,\"predicted_n\":43,\"predicted_ms\":564.098,\"predicted_per_token_ms\":13.430904761904761,\"predicted_per_second\":74.45514786437818}}",
+  "finish_reason": "stop",
+  "seconds": 0.7030000002123415
+}

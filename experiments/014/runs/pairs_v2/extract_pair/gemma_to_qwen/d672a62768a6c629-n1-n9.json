@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.25846,0.95127,1.0]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.65018,0.04791,0.768,0.51728]}]\nDescription: This image primarily features a cyclist in action, with several other people visible in the background.\n\n**Central Subject:**\nThe main subject is a cyclist, who is leaning forward in a racing posture, suggesting they are actively riding or preparing to ride. The cyclist is wearing a white and blue cycling kit with the text \"FRANÇAISE DES JEUX\" and the number \"1997\" visible on the shorts. The helmet has the brand name \"uvex\" visible. The cyclist is positioned over a bicycle, which is partially visible in the foreground.\n\n**Background Subjects:**\nIn the background, there are several other people standing, observing the scene. These individuals appear to be spectators or officials. They are dressed in casual to semi-casual clothing.\n\n**Relationships and Actions:**\n*   The cyclist is engaged in the activity of cycling.\n*   The other people in the background are standing and observing the cyclist and the event. There is no direct interaction shown between the cyclist and the background figures; they are separate from the action.\n\n**Setting:**\nThe scene appears to be outdoors, possibly near a track or road, given the paved surface and the presence of barriers (metal railings) separating the foreground action from the background observers.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n1-n9.json",
+    "source_sha256": "b06831cd8b4256b9bc8d46568173ec34aa592f066f0897badc24050ba9e372b7"
+  },
+  "utc": "2026-12-08T13:59:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n9\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738376,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":403,\"total_tokens\":446,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-eUaVFkPhUz0ln2kvyhvDO23NkYM9BXxh\",\"timings\":{\"cache_n\":0,\"prompt_n\":403,\"prompt_ms\":104.218,\"prompt_per_token_ms\":0.258605459057072,\"prompt_per_second\":3866.8943944424186,\"predicted_n\":43,\"predicted_ms\":559.351,\"predicted_per_token_ms\":13.317880952380952,\"predicted_per_second\":75.08702049339324}}",
+  "finish_reason": "stop",
+  "seconds": 0.7030000002123415
+}

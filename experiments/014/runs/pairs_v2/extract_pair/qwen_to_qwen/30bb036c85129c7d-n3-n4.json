@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.05055,0.04601,0.29375,0.95265]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61375,0.07623,0.95295,0.95265]}]\nDescription: The image is very blurry, making it difficult to discern fine details. However, based on what can be roughly identified:\n\n- On the left, there is a person standing, wearing what appears to be a dark vest over a shirt and dark pants. They are holding something in their hands, possibly a camera or a small device, and are looking toward the right.\n- In the center, there is a person crouching or sitting low to the ground, with their head down and hands near their face or chest. It is unclear what they are doing, but they appear to be focused on something in front of them or on the ground.\n- On the right, there is a person standing, wearing a long, light-colored (possibly blue or white) dress or robe. They are holding a large, dark object, which might be a camera or a similar device, and are looking toward the left.\n- The background is dark and indistinct, suggesting an outdoor setting at night or in a dimly lit area.\n\nThe relationships: The three people appear to be grouped together, possibly working as a team. The person on the left and the person on the right are both holding devices and looking toward the center or each other, suggesting they might be taking photos or recording something. The person in the center appears to be observing or working with the others, possibly adjusting equipment or preparing for a task. The exact nature of their actions is unclear due to the poor image quality.\n\nNo clear action is visible between any of them, such as one person doing something to another. They appear to be stationary or engaged in a shared activity, but the specifics are not discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\30bb036c85129c7d-n3-n4.json",
+    "source_sha256": "8663bc6525fa4969fdd991131044861d5f02edbcd01ec9cbb1eaa5b72bc8a053"
+  },
+  "utc": "2026-12-08T13:52:32Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737952,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":495,\"total_tokens\":507,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pkG50h9FEsto7Vtp1GIVifx6COYZXrlR\",\"timings\":{\"cache_n\":0,\"prompt_n\":495,\"prompt_ms\":120.933,\"prompt_per_token_ms\":0.24430909090909092,\"prompt_per_second\":4093.1755600208376,\"predicted_n\":12,\"predicted_ms\":158.819,\"predicted_per_token_ms\":14.438090909090908,\"predicted_per_second\":69.2612344870576}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

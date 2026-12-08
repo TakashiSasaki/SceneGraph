@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.3348,1.0,1.0]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.55,0.04857,0.748,0.75206]}]\nDescription: In this image, there are several objects arranged on a dark, textured, woven surface, likely a table.\n\n**Visible Objects:**\n\n*   **People:** A person is partially visible on the left side, showing their arm and torso, wearing a white garment.\n*   **Drinks:** There are at least two tall glasses containing a light-colored, bubbly beverage. One glass has a garnish of red, granular material (possibly crushed fruit or spice) on top.\n*   **Food/Snacks:**\n    *   A small, round white plate holds several small, yellowish items (possibly pastries or fruit).\n    *   There are several small, clear glass bowls containing snacks:\n        *   One bowl on the left contains small, brown, irregularly shaped items (nuts or dried fruit).\n        *   One bowl on the right contains small, light brown, granular items (nuts or seeds).\n        *   One bowl in the foreground contains slices of golden-brown chips or crisps.\n        *   One bowl on the right contains small, cubed, light brown items (possibly cheese or nuts).\n*   **Other Items:**\n    *   A small, white, folded piece of paper or napkin is visible near the center.\n    *   A silver or metal utensil (possibly a fork or spoon) is visible near the right side.\n    *   In the background, there is a light-colored, rectangular object, possibly a lamp or part of furniture.\n    *   Green foliage is visible in the upper left background.\n\n**Relationships and Actions:**\n\n*   The person is positioned near the table, suggesting they are present at the setting.\n*   The drinks are placed on the table, ready to be consumed.\n*   The various bowls of snacks and the plate of small items are arranged on the table, suggesting they are available for consumption.\n*   No direct action is clearly depicted between the objects; the scene appears to be a still life setup of refreshments. The person is not shown actively interacting with the food or drinks in a clear manner.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n2-n12.json",
+    "source_sha256": "b9a27b250c020fa2de3de1b2451280232c5fa6cd97c18e87182da55ea05d8c2c"
+  },
+  "utc": "2026-12-08T14:01:27Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738488,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":569,\"total_tokens\":581,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gnvqZwSO3Wkmbqur9XJULucornf7aqis\",\"timings\":{\"cache_n\":0,\"prompt_n\":569,\"prompt_ms\":139.074,\"prompt_per_token_ms\":0.24441827768014063,\"prompt_per_second\":4091.34705264823,\"predicted_n\":12,\"predicted_ms\":158.014,\"predicted_per_token_ms\":14.364909090909093,\"predicted_per_second\":69.61408482792663}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04949,0.04531,0.50897,0.93404]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.42364,0.14928,0.94877,0.95081]}]\nDescription: A man and a woman are walking side by side on a paved path, both moving away from the camera.\n\nThe man, on the left, is wearing a long-sleeved shirt with horizontal stripes in blue, purple, and white, and blue jeans. He is walking with his left hand in his pocket and his right arm linked with the woman’s left arm.\n\nThe woman, on the right, has curly brown hair and is wearing a white jacket, blue jeans, and a black shoulder bag slung over her right shoulder. She is walking with her left hand linked with the man’s right arm and her right hand in her pocket.\n\nThey are walking in the same direction, away from the camera, and appear to be holding hands or linked arms. In the background, there is a green hedge, trees, and a building with a white facade. The ground is paved, and there are some shadows cast by the people and surrounding objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n8-n9.json",
+    "source_sha256": "5db30cbb968684c3521296b188f4512ca5358e4214cb845e3859ac962358822e"
+  },
+  "utc": "2026-12-08T13:50:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737817,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":349,\"total_tokens\":361,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DmgwNHmutsnipbhVu9gR10j9VGEX5sfM\",\"timings\":{\"cache_n\":0,\"prompt_n\":349,\"prompt_ms\":90.763,\"prompt_per_token_ms\":0.2600659025787966,\"prompt_per_second\":3845.1792029791873,\"predicted_n\":12,\"predicted_ms\":157.775,\"predicted_per_token_ms\":14.343181818181819,\"predicted_per_second\":69.71953731579781}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

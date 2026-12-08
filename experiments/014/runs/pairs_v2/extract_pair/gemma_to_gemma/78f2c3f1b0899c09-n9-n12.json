@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.025,0.04955,0.25,0.87907]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.68,0.44415,0.957,1.0]}]\nDescription: This image shows an indoor setting, likely a meeting or conference, with several people seated at tables.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible, some seated and some partially visible.\n    *   On the left, a person wearing a dark jacket and light-colored pants is seated in an office-style chair, leaning slightly forward. This person appears to be looking down at papers on the table in front of them.\n    *   In the center-left, another person is seated at a table, partially obscured, with papers in front of them.\n    *   In the center-right, a person is seated at a table, facing away from the camera, wearing a dark suit jacket.\n    *   To the far right, the back of another person's head and shoulders is visible, also facing away from the camera.\n    *   Other people are visible in the background, seated at tables.\n*   **Furniture:**\n    *   There are several tables, which appear to be light-colored (possibly white or light gray).\n    *   There are several office-style chairs with wheels.\n*   **Items on Tables:**\n    *   Papers and documents are spread across the tables in front of the seated individuals.\n    *   On the table in the foreground center, there is a clear plastic water bottle.\n    *   Next to the water bottle, there is a stack of white paper or a notepad.\n    *   Further down the table, there is a black folder or binder, and a spiral-bound notebook with white pages.\n    *   On the table in the background, there are more papers and possibly a pen or small object.\n\n**Relationships and Actions:**\n\n*   The people are gathered around tables, suggesting they are participating in a meeting or discussion.\n*   The person on the left is interacting with the papers on the table in front of them (reading or reviewing).\n*   The other visible individuals are seated at the tables, facing various directions, suggesting they are attending the event.\n*   The objects (water bottles, notebooks, papers) are placed on the tables in front of the participants.\n\n**Uncertainties:**\n\n*   It is uncertain what the specific purpose of the meeting is.\n*   It is uncertain what the individuals are discussing or doing beyond being present at the tables.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n9-n12.json",
+    "source_sha256": "3bd2e6a2b6080bfe04e875384fff22ae983cdffd51eb86637db7545ddd4200a5"
+  },
+  "utc": "2026-12-08T14:19:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739571,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":651,\"total_tokens\":666,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WvUp3PZMrhwVkuEC0OFFxG7bO3svILpI\",\"timings\":{\"cache_n\":0,\"prompt_n\":651,\"prompt_ms\":180.497,\"prompt_per_token_ms\":0.27726113671274966,\"prompt_per_second\":3606.708144733707,\"predicted_n\":15,\"predicted_ms\":268.609,\"predicted_per_token_ms\":19.18635714285714,\"predicted_per_second\":52.12036826763065}}",
+  "finish_reason": "stop",
+  "seconds": 0.48499999986961484
+}

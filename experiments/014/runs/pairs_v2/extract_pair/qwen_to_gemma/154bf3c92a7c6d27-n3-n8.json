@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04586,0.04762,0.20541,0.87879]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85229,0.07089,0.95382,0.95193]}]\nDescription: In the image, several people are on a paved street or sidewalk in front of a large building with stone architecture and wooden doors.\n\n- A man in a green and white striped shirt and a baseball cap is riding a bicycle on the left side of the frame. He is smiling and looking toward the camera.\n- In the foreground, a person wearing a gray long-sleeved shirt is riding a bicycle, but their back is to the camera. They are holding the handlebars and appear to be moving forward.\n- Further down the street, a person in a dark shirt and dark pants is riding a bicycle, carrying a basket on the front.\n- On the right side of the image, a group of four people is walking away from the camera. From left to right:\n  - A man in a red hoodie is walking with his hands in his pockets.\n  - A woman in a black jacket and blue jeans is walking beside him, holding his hand.\n  - A man in a blue and white striped shirt is walking next to her.\n  - A woman in a white top and blue jeans is walking beside him, holding his hand.\n- In the bottom right corner, the top of a child’s head is visible, suggesting someone is sitting or crouching in the foreground, possibly watching the scene.\n\nThere is no clear indication of who is doing what to whom, as the people are mostly moving independently. The man on the bicycle in the foreground is not interacting with anyone directly. The group walking is holding hands, suggesting companionship. The cyclist in the distance is riding alone. The cyclist on the left is smiling at the camera, but no one is clearly doing anything to anyone else.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n3-n8.json",
+    "source_sha256": "b003d8f9cb83e1938504cd48f3696aff8c90c282bf74ea4bdfea02fa530fffc2"
+  },
+  "utc": "2026-12-08T14:05:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738711,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":513,\"total_tokens\":528,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sXq9x1qW0tbfmLhhROJ75Umu2ESKnws2\",\"timings\":{\"cache_n\":0,\"prompt_n\":513,\"prompt_ms\":141.84,\"prompt_per_token_ms\":0.27649122807017545,\"prompt_per_second\":3616.751269035533,\"predicted_n\":15,\"predicted_ms\":224.524,\"predicted_per_token_ms\":16.03742857142857,\"predicted_per_second\":62.35413586075431}}",
+  "finish_reason": "stop",
+  "seconds": 0.39000000013038516
+}

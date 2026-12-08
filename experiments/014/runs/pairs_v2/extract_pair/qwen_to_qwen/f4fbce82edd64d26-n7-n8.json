@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04958,0.0476,0.43177,0.6172]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.55437,0.4508,0.95099,0.95]}]\nDescription: The image is very blurry and low-resolution, making it difficult to discern fine details.\n\nThere appear to be at least two people in the image, both wearing red clothing. One person, on the left, is standing and appears to be looking down or toward the other person. The other person, on the right, is seated and also appears to be looking down, possibly at something in their hands or on a surface in front of them.\n\nThe two individuals are close to each other, suggesting they are interacting or sharing a space, perhaps at a table or in a group setting. However, due to the poor image quality, it is not possible to determine what specific actions are taking place or what they are looking at. The image does not clearly show any objects other than the clothing worn by the people.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n7-n8.json",
+    "source_sha256": "ba94a5a887b29b027f489481296cb5a6e4d092629f2c7338528285764730a0f5"
+  },
+  "utc": "2026-12-08T13:55:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738148,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":314,\"total_tokens\":326,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-BGotzQ3GiholB7DEk4cIXu1ZRmvl3irP\",\"timings\":{\"cache_n\":0,\"prompt_n\":314,\"prompt_ms\":88.321,\"prompt_per_token_ms\":0.28127707006369423,\"prompt_per_second\":3555.2133694138424,\"predicted_n\":12,\"predicted_ms\":158.025,\"predicted_per_token_ms\":14.365909090909092,\"predicted_per_second\":69.609239044455}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05129,0.04742,0.52941,0.38704]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05129,0.59801,0.99624,0.95307]}]\nDescription: There are two clear glass bowls on a dark, textured surface, possibly a table or tray. The bowl in the foreground contains a mix of chopped vegetables, including what appear to be carrots, potatoes, and possibly cucumbers or green peppers. The bowl behind it contains what looks like roasted or toasted peanuts or similar nuts. A metal spoon is resting inside the back bowl. In the background, there is a white, cylindrical object, possibly a napkin holder or a paper towel dispenser, and a blurred, warm-lit area to the left, suggesting a light source or a lamp. No people are visible in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n5-n7.json",
+    "source_sha256": "c8992ceed9fa8f91042dcdfb9d1bff6fc37bda48ea28624668e1925204ff5661"
+  },
+  "utc": "2026-12-08T14:11:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739117,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":288,\"total_tokens\":303,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hUQN2gS7h79zgBf4vNApyqTaSueXsfQN\",\"timings\":{\"cache_n\":0,\"prompt_n\":288,\"prompt_ms\":111.741,\"prompt_per_token_ms\":0.38798958333333333,\"prompt_per_second\":2577.3887829892337,\"predicted_n\":15,\"predicted_ms\":272.976,\"predicted_per_token_ms\":19.498285714285714,\"predicted_per_second\":51.28655999062189}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

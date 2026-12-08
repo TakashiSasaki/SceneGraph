@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04669,0.04309,0.50802,0.95429]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.81469,0.11649,0.95335,0.16756]}]\nDescription: This image shows a group of people outdoors, possibly in a public or urban setting.\n\n**Visible Objects and People:**\n\n*   There are several people visible, including at least three men and one woman.\n*   One man in the center is wearing a light-colored, possibly gray or beige, collared shirt and a blue cap. He appears to be looking forward or slightly down.\n*   To the left, there is a woman with dark hair, wearing a light-colored top.\n*   To the right, there is another man wearing a dark jacket and a bright orange or red vest/shirt.\n*   In the center-right, there is a younger person (possibly a child or young adult) wearing a red and black top.\n*   In the foreground, there is a metal barrier or railing.\n*   Attached to or near this barrier is a large blue sign with white text that starts with \"fra\".\n\n**Relationships and Actions:**\n\n*   The people are positioned near the metal barrier.\n*   The man in the center appears to be standing near or leaning slightly on the barrier.\n*   The barrier separates the people in the foreground from whatever is beyond it (though the background is somewhat indistinct).\n*   The blue sign is attached to or positioned immediately behind the barrier.\n\n**Summary of Interactions:**\n\nThe people are standing near a barrier that has a large blue sign attached to it. No specific actions of one person directly affecting another are clearly visible; they appear to be standing together or in proximity to the barrier and sign.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n12.json",
+    "source_sha256": "061ad528c4349c669fd0af75a674a9bb3297700d53ca5f76a4d4623fab763667"
+  },
+  "utc": "2026-12-08T14:20:12Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739612,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":490,\"total_tokens\":505,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-W1fjwaqhnLQmvyw3aCgUhrz8ngNiplUO\",\"timings\":{\"cache_n\":0,\"prompt_n\":490,\"prompt_ms\":136.913,\"prompt_per_token_ms\":0.2794142857142857,\"prompt_per_second\":3578.9150774579475,\"predicted_n\":15,\"predicted_ms\":262.86,\"predicted_per_token_ms\":18.775714285714287,\"predicted_per_second\":53.26029064901468}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

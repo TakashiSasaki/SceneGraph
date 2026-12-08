@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.09732,0.04655,0.85479,0.94929]},{\"id\":\"n7\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04822,0.38339,0.95299,0.94929]}]\nDescription: A man is sitting in a black metal-framed chair with a high back and a seat that appears to be made of a dark, possibly leather or vinyl material. He is wearing a white short-sleeved t-shirt, dark shorts, and dark athletic shoes with white soles. He is barefoot on the floor, with his right foot resting on the floor and his left foot slightly lifted. His left hand is resting on his left thigh, and his right hand is resting on his right thigh. He is looking slightly to his right, away from the camera. The chair is positioned on a light-colored wooden floor. Behind him, there is a white wall and a window or glass door with a white frame. To the right of the man, there is a small, dark-colored table or side table with a glass top, which is partially visible. The man is not interacting with any other objects in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n5-n7.json",
+    "source_sha256": "1cc6ac8b006ae868ad1b57b6d4c3b563bf4d5dfd6ffefded327c280293e9e2aa"
+  },
+  "utc": "2026-12-08T14:07:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738826,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":351,\"total_tokens\":366,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-AIESnbMcg0NYTBw8RgNkQ4DVbx7TTBwh\",\"timings\":{\"cache_n\":0,\"prompt_n\":351,\"prompt_ms\":124.265,\"prompt_per_token_ms\":0.35403133903133904,\"prompt_per_second\":2824.608699151008,\"predicted_n\":15,\"predicted_ms\":268.607,\"predicted_per_token_ms\":19.18621428571429,\"predicted_per_second\":52.12075634663281}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

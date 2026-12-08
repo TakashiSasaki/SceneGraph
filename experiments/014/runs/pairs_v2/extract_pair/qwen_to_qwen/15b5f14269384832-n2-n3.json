@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01883,0.0,0.19119,0.95175]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.78502,0.0,0.95303,0.51357]}]\nDescription: A large, dark-colored dog is being held on a leash by a person whose hands and lower body are visible. The person is wearing a black top, blue jeans, and a silver bracelet on their right wrist. They are holding the leash with their left hand and resting their right hand on the dog’s back, with a ring visible on their right ring finger. The dog is wearing a chain collar.\n\nTo the left, a man in a red t-shirt with “FONTE 55” printed on it and blue jeans is sitting on a low concrete ledge. He is looking toward the camera.\n\nIn the background, there are steps, a large black and white geometric sculpture, and other people. One person is wearing a light blue shirt and jeans, and another is partially visible on the far right.\n\nThe dog is being walked by the person, and the man is sitting and observing. The person’s hand is on the dog’s back, suggesting they are guiding or comforting it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n2-n3.json",
+    "source_sha256": "3557b97ee09cf06ecc8253fb096483ecddf4f9924d95f4d10937582f4add2c00"
+  },
+  "utc": "2026-12-08T13:50:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737854,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":350,\"total_tokens\":362,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UWzzd1B4Nk6ijD9fgj91rLS92fjDaRLo\",\"timings\":{\"cache_n\":0,\"prompt_n\":350,\"prompt_ms\":96.705,\"prompt_per_token_ms\":0.2763,\"prompt_per_second\":3619.2544335866814,\"predicted_n\":12,\"predicted_ms\":158.601,\"predicted_per_token_ms\":14.418272727272727,\"predicted_per_second\":69.35643533142918}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

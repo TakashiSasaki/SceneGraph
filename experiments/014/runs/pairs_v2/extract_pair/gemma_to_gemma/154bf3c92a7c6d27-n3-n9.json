@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04652,0.04681,0.19056,0.86383]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84922,0.171,0.95397,0.95207]}]\nDescription: This image shows a group of people outdoors, likely on a paved street or walkway, with some buildings in the background.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   In the foreground, there is a person whose back is mostly to the camera, wearing a gray long-sleeved shirt. This person appears to be standing or walking.\n    *   To the left, there is another person wearing a green and black patterned jacket, who seems to be standing or walking near a bicycle.\n    *   Further back, there are several other people walking or standing:\n        *   A person in a dark top and light pants (possibly a child or shorter adult) is walking in the middle distance.\n        *   A person in a red jacket is walking.\n        *   A person in a dark top and light pants is walking next to the person in red.\n        *   A person in a striped shirt is walking.\n        *   A person in a white top and dark pants is walking on the right side.\n    *   In the immediate foreground, the top of a person's head (light brown/blonde hair) is visible, suggesting they are closest to the viewer.\n*   **Bicycle:** A bicycle is visible on the left side, near the person in the green jacket. It appears to be parked or being used by someone nearby.\n*   **Environment:** The setting includes a paved ground surface, and in the background, there are large, light-colored buildings with architectural details (like columns or large doorways). There is also some greenery visible on the far right.\n\n**Relationships and Actions:**\n\n*   The people are generally positioned in a group, suggesting they are together or moving in the same general direction (from left to right, or into the distance).\n*   The person in the gray shirt is positioned in front of the group, facing away from the viewer.\n*   The person in the green jacket is near the bicycle on the left.\n*   The other individuals are walking or standing in the middle and background of the scene.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. Most people appear to be walking or standing independently within the shared space.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n3-n9.json",
+    "source_sha256": "0ec69ae5c51581b033f56aff9895a8b12bc8f41ec01084c6a3eed5563e539acd"
+  },
+  "utc": "2026-12-08T14:17:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739421,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":647,\"total_tokens\":662,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-2osTATP5ijkfRRU3hpmgRPDzY5a19txl\",\"timings\":{\"cache_n\":0,\"prompt_n\":647,\"prompt_ms\":171.959,\"prompt_per_token_ms\":0.2657789799072643,\"prompt_per_second\":3762.5247878854843,\"predicted_n\":15,\"predicted_ms\":293.397,\"predicted_per_token_ms\":20.95692857142857,\"predicted_per_second\":47.7169159875527}}",
+  "finish_reason": "stop",
+  "seconds": 0.5
+}

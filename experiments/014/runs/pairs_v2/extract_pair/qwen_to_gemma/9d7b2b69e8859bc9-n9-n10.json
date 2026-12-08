@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.05003,0.04817,0.48972,0.95439]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.48972,0.04817,0.95254,0.95439]}]\nDescription: The image is very blurry and out of focus, so no specific objects can be clearly identified. What is visible are soft, glowing circular highlights (bokeh) and indistinct shapes that suggest a table setting, possibly with glassware and greenery. The lighting is bright and warm, creating a hazy, dreamlike effect. There is no clear indication of who is doing what to whom, as no people or actions are discernible. The image does not convey any narrative or interaction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n9-n10.json",
+    "source_sha256": "6a94eec37aabd8d7aef74100e53fec96a57fba77a299b8e741bc62aafa445d7a"
+  },
+  "utc": "2026-12-08T14:11:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739099,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":258,\"total_tokens\":273,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1Eru8jJnL7F5vKSe36llSsAKXm1n9kNh\",\"timings\":{\"cache_n\":0,\"prompt_n\":258,\"prompt_ms\":109.419,\"prompt_per_token_ms\":0.42410465116279067,\"prompt_per_second\":2357.908589915828,\"predicted_n\":15,\"predicted_ms\":267.949,\"predicted_per_token_ms\":19.139214285714285,\"predicted_per_second\":52.24874882906821}}",
+  "finish_reason": "stop",
+  "seconds": 0.39099999982863665
+}

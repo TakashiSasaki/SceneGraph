@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.72115,0.04678,0.95236,0.9533]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.06831,0.72522,0.9298]}]\nDescription: In this image, there are three main figures: a person on horseback, a standing man, and two dogs.\n\nThe person on horseback is seated on a light-colored horse. The horse is standing still, facing slightly toward the right. The rider’s legs are positioned on the horse’s sides, and their feet are on the horse’s stirrups. The rider’s hands are not clearly visible, but they appear to be holding the reins.\n\nThe standing man is to the right of the horse, facing the horse and the rider. He is holding a long stick or staff in his right hand. He is wearing a hat, a vest, and shorts. He is looking toward the horse and the rider, as if observing or interacting with them.\n\nThe two dogs are on the ground near the horse’s front legs. One dog is dark-colored and is positioned in front of the other, which is lighter-colored. The dark dog is walking toward the horse’s front leg, while the lighter dog is standing near the horse’s head, looking up at it.\n\nThere is no visible interaction between the man and the dogs, nor between the rider and the dogs. The man and the rider appear to be looking at each other or at the horse. The dogs are not interacting with either the man or the rider. The horse is standing still, and the rider is seated. The man is standing still, holding a stick. The dogs are on the ground, moving or standing near the horse.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\a9e4e1c802bcaee5-n2-n5.json",
+    "source_sha256": "5435c5b2f078fe53d41dfe05271636593e72c630ea69b4b5ff1b94f16f1908b4"
+  },
+  "utc": "2026-12-08T13:51:43Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737904,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":101,\"prompt_tokens\":453,\"total_tokens\":554,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wBlacIlpKtHnHzhjZX1tFzWZaD8l3SE0\",\"timings\":{\"cache_n\":0,\"prompt_n\":453,\"prompt_ms\":113.535,\"prompt_per_token_ms\":0.2506291390728477,\"prompt_per_second\":3989.9590434667725,\"predicted_n\":101,\"predicted_ms\":1290.877,\"predicted_per_token_ms\":12.908769999999999,\"predicted_per_second\":77.46671448945175}}",
+  "finish_reason": "stop",
+  "seconds": 1.4219999997876585
+}

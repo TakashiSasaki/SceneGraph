@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01578,0.02053,0.63428,0.95279]},{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.30801,0.95142,0.89324]}]\nDescription: A man with dark hair, wearing a beige t-shirt, dark pants, and black shoes, is sitting on a small red bicycle with white tires. He is holding the handlebars and looking to his left. The bicycle has a yellow seat and a chain that is visible. He has a black scarf or bandana around his neck and a tattoo on his left arm.\n\nBehind him, there are several other people standing on a sidewalk next to a brick wall. One person is wearing a black top and shorts, carrying a brown bag. Another person is wearing a green top and carrying a black bag. A third person is wearing a blue top and camouflage pants, and is holding a red bottle. A fourth person, partially visible, is wearing a gray top and brown pants.\n\nTo the left of the man on the bike, there is a pink bicycle parked against the brick wall. A traffic cone with orange and white stripes is on the sidewalk near the man’s feet.\n\nThe man on the bike is not interacting with any of the other people or objects directly. He is simply sitting on his bike, looking around. The other people are standing and appear to be observing or passing by. The pink bicycle and the traffic cone are stationary. The man’s bike is also stationary, with the man seated on it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n1-n7.json",
+    "source_sha256": "d9631e4ce54b36cc1642f951b51939fd6b5010e2656bae3c1b4d5092aebd8a5d"
+  },
+  "utc": "2026-12-08T14:05:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738762,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":198,\"prompt_tokens\":427,\"total_tokens\":625,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-hbBY0qCtT40sene3V5kQg7Q8AqJdI8wk\",\"timings\":{\"cache_n\":0,\"prompt_n\":427,\"prompt_ms\":131.877,\"prompt_per_token_ms\":0.30884543325526936,\"prompt_per_second\":3237.865586872616,\"predicted_n\":198,\"predicted_ms\":3291.514,\"predicted_per_token_ms\":16.708192893401016,\"predicted_per_second\":59.85087713435215}}",
+  "finish_reason": "stop",
+  "seconds": 3.4369999999180436
+}

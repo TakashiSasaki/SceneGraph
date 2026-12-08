@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.22969,0.15823,1.0,0.99899]},{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04867,0.04808,0.35521,0.43208]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person in the foreground whose arms and torso are visible. This person appears to be holding and interacting with some electronic equipment.\n*   In the background, there are at least two other people seated at a table. One person is wearing a white shirt and dark pants, and another person is partially visible wearing dark pants.\n\n**Objects:**\n*   In the foreground, there is a dark green, slatted chair. The person in the foreground is seated in or near this chair.\n*   On the seat or surface in front of the foreground person, there is a black electronic device (possibly a controller or piece of equipment) and a coiled black cable.\n*   In the background, there is a small, round table with a dark green frame.\n*   On the table in the background, there are some objects, including what looks like a red object and some papers or items.\n*   There are also some dark green chairs visible in the background, surrounding the table.\n\n**Relationships and Actions:**\n*   The person in the foreground is actively holding and manipulating the black electronic device with their hands.\n*   The other people in the background are seated at the table, suggesting they are engaged in conversation or an activity at the table.\n*   The foreground person is positioned in front of the green chair, and the equipment is placed on the surface near them.\n\nIn summary, one person in the foreground is operating electronic equipment while seated near a green chair, and other people are seated and gathered around a table in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n4-n6.json",
+    "source_sha256": "c59d87a47179d37df9e78b82aa028e989676d114a4b95cfa27fb36d664de188f"
+  },
+  "utc": "2026-12-08T13:59:27Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738368,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":484,\"total_tokens\":496,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-McRI4vn6MwHwcTtV1QM8qan10aBupfgv\",\"timings\":{\"cache_n\":0,\"prompt_n\":484,\"prompt_ms\":124.756,\"prompt_per_token_ms\":0.2577603305785124,\"prompt_per_second\":3879.5729263522394,\"predicted_n\":12,\"predicted_ms\":157.937,\"predicted_per_token_ms\":14.357909090909091,\"predicted_per_second\":69.64802421218586}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

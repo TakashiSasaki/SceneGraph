@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.59975,0.17359,0.95227,0.88252]},{\"id\":\"n3\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.01526,0.04709,0.5677,0.95413]}]\nDescription: In the image, there are two main subjects: a person and a dog.\n\nThe person, who appears to be a man, is seated on what looks like a bicycle. He is wearing a white t-shirt and blue jeans. He is positioned on the left side of the frame.\n\nThe dog is sitting on a purple, cushioned surface, which appears to be part of a cart or vehicle. The dog is light brown and is looking towards the left.\n\nThe bicycle is positioned in the foreground and middle ground, with the person seated on it. The purple cushion is in the foreground and middle ground, beneath the dog.\n\nThe person is sitting on the bicycle. The dog is sitting on the purple cushion. There is no visible interaction shown where one object or person is actively doing something to the other.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f592b26ed34432ed-n2-n3.json",
+    "source_sha256": "00846020ac2da68351358d730f92f6805262dbd10a57d12edf8c4fe34f85b038"
+  },
+  "utc": "2026-12-08T14:18:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739539,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":329,\"total_tokens\":383,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-AiDLxmksAc7NSIAPXRu3LK52Jaq7xXja\",\"timings\":{\"cache_n\":0,\"prompt_n\":329,\"prompt_ms\":120.848,\"prompt_per_token_ms\":0.36731914893617024,\"prompt_per_second\":2722.4281742354033,\"predicted_n\":54,\"predicted_ms\":989.625,\"predicted_per_token_ms\":18.672169811320753,\"predicted_per_second\":53.555639762536316}}",
+  "finish_reason": "stop",
+  "seconds": 1.125
+}

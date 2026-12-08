@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04652,0.67268,0.43935,0.95158]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84242,0.04829,0.95173,0.2148]}]\nDescription: The image shows a collection of objects, primarily centered around a blue, textured, somewhat amorphous object.\n\n**Visible Objects:**\n\n*   **Blue Object:** This object is large, blue, and appears to have a wrinkled or textured surface, resembling a draped cloth or a stylized, organic form. It is resting on a clear, circular base.\n*   **Small Bottle:** A small, white bottle with a gold label is positioned on top of the blue object.\n*   **White/Light Objects on Stand:** To the right, there is a tiered stand (or pedestal) holding several small, white or light-colored objects. These objects appear somewhat fluffy or textured, possibly decorative items.\n*   **Stand/Pedestal:** The tiered stand is made of a light-colored material and has a visible base.\n*   **Background:** The background is somewhat blurred but suggests an outdoor setting with greenery and possibly some darker elements.\n\n**Relationships and Actions:**\n\n*   The small bottle is **resting on** the blue object.\n*   The blue object is **resting on** a clear, circular base.\n*   The white/light objects are **placed upon** the tiered stand.\n\n**Who does what to whom:**\n\nThere are no discernible living beings performing actions on other objects in this image. The objects are static and arranged in a display.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n3-n7.json",
+    "source_sha256": "8313d1e26bfc603150126cbba6cfbeb47a67cfeb30bcfe9d6473c4a5ca60dac9"
+  },
+  "utc": "2026-12-08T14:24:22Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739863,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":445,\"total_tokens\":460,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DKXFvJbvsybK39MvqErA0TwWKRbWNgoe\",\"timings\":{\"cache_n\":0,\"prompt_n\":445,\"prompt_ms\":134.707,\"prompt_per_token_ms\":0.3027123595505618,\"prompt_per_second\":3303.4660411114496,\"predicted_n\":15,\"predicted_ms\":268.559,\"predicted_per_token_ms\":19.182785714285718,\"predicted_per_second\":52.13007197673509}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

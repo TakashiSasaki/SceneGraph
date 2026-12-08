@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71393,0.0475,0.9532,0.95416]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04633,0.07159,0.18353,0.40019]}]\nDescription: This image captures a scene that appears to be a public event, possibly a parade or a gathering, with several people visible.\n\n**Visible Objects and People:**\n\n*   **People:** There are multiple individuals visible, including several men and at least one woman.\n    *   In the background, there are several people standing or walking. One man in the center background is wearing a light-colored, possibly gray or beige, collared shirt and dark pants.\n    *   To the right, there is a man wearing a dark jacket and a bright red shirt/vest, who is looking forward.\n    *   To the left, there are several other people, including a woman with dark hair and another person partially visible.\n    *   In the foreground, there is a person whose head and shoulders are visible, wearing a white cap with the word \"uvex\" on it. This person is facing toward the right.\n*   **Signage/Barrier:** In the immediate foreground, there is a large blue sign or barrier that has the word \"franc\" visible on it (likely part of \"france\").\n*   **Setting:** The background suggests an outdoor, possibly urban or semi-enclosed area, with some vertical structures that look like fencing or railings.\n\n**Relationships and Actions:**\n\n*   The people in the background appear to be observing or participating in the event.\n*   The person in the foreground (wearing the \"uvex\" cap) is positioned closest to the viewer, seemingly looking toward the right side of the frame, near the blue sign.\n*   The blue sign/barrier is positioned in front of the people in the background, separating the foreground from the middle ground.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. The people are generally positioned near each other, suggesting they are all present at the same event. The foreground person is positioned near the blue sign, but no interaction is clearly shown between them and the sign or the people behind it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n3-n8.json",
+    "source_sha256": "3a1cada557abe0bf3ead4a2d57afdf53dceafbad6dfdcaef1d12863fd9fc1d69"
+  },
+  "utc": "2026-12-08T14:20:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739614,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":588,\"total_tokens\":603,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-unzPLnAOGaINolB2XGfOLbk40eyM3I2F\",\"timings\":{\"cache_n\":0,\"prompt_n\":588,\"prompt_ms\":162.758,\"prompt_per_token_ms\":0.2767993197278912,\"prompt_per_second\":3612.725641750328,\"predicted_n\":15,\"predicted_ms\":261.997,\"predicted_per_token_ms\":18.71407142857143,\"predicted_per_second\":53.43572636327897}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

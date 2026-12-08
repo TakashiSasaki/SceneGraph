@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04673,0.04717,0.30508,0.95283]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85231,0.16672,0.9533,0.56521]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person in the foreground, viewed from the back, wearing a grey long-sleeved shirt. This person is positioned centrally and is facing away from the viewer.\n*   There is another person further back on the left side, wearing a green and yellow patterned shirt. This person appears to be standing or walking near some bicycles.\n*   There is a third person further back on the right side, wearing a dark top. This person is standing near a bicycle.\n\n**Objects:**\n*   There are several bicycles visible. Some are near the person on the left, and one is near the person on the right.\n*   The setting appears to be an outdoor paved area, possibly a street or plaza, with some buildings visible in the background.\n\n**Relationships and Actions:**\n*   The person in the foreground is positioned in front of the other individuals and objects.\n*   The person on the left is near some bicycles.\n*   The person on the right is near a bicycle.\n*   No direct actions between the people are clearly visible; they appear to be in the same general area. The person in the foreground is not visibly interacting with the others.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n3-n5.json",
+    "source_sha256": "cba4a789ac4205dfd4685fd0dfd93697021fa0f0fd97ddbed57e64b914d85f08"
+  },
+  "utc": "2026-12-08T14:16:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739419,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":426,\"total_tokens\":441,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-b9AyH6Tp35jjQkpuR4JtNR8wGrmkJtC9\",\"timings\":{\"cache_n\":0,\"prompt_n\":426,\"prompt_ms\":172.38,\"prompt_per_token_ms\":0.40464788732394363,\"prompt_per_second\":2471.2843717368605,\"predicted_n\":15,\"predicted_ms\":267.893,\"predicted_per_token_ms\":19.135214285714284,\"predicted_per_second\":52.25967083873039}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

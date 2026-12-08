@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04647,0.0,0.2677,0.76714]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.91086,0.88588,0.95353,0.95186]}]\nDescription: This image shows a group of people outdoors, with some objects visible in the foreground.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three people visible, though only parts of them are clearly seen.\n    *   One person on the left is wearing dark clothing (possibly black or dark brown) and has a light-colored bag slung over their shoulder.\n    *   A person in the center is wearing a bright blue top and camouflage-patterned pants.\n    *   A person on the right is wearing a white top and dark pants.\n*   **Objects in the Foreground:**\n    *   There is a metal object in the immediate foreground, which appears to be part of a bicycle or some wheeled apparatus. It has a wheel with spokes and a silver frame.\n    *   There is a brown, possibly leather or fabric, object resting near the base of the metal object.\n*   **Background:**\n    *   The background includes a brick wall structure.\n    *   To the right, there is a bicycle visible, with a large wheel that has a light-colored rim.\n\n**Relationships and Actions:**\n\n*   The people are standing near each other in an outdoor setting.\n*   The metal object and the brown object are positioned on the ground in front of the people.\n*   No specific actions are clearly depicted between the people and the objects; they appear to be standing or posing near them.\n\n**Uncertainties:**\n\n*   It is uncertain what the people are doing (e.g., walking, standing still, interacting).\n*   It is uncertain what the metal object is exactly, other than being part of a wheeled apparatus.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n3-n11.json",
+    "source_sha256": "c01bdc6ba2bfe9fc03ec50fa6fd5d830aa34008b1cccef2d6aed23bd9f4aaee7"
+  },
+  "utc": "2026-12-08T13:58:06Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738287,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":497,\"total_tokens\":509,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1lLJ3Q1POIex69P7h6LsDqRyo1eCaAwK\",\"timings\":{\"cache_n\":0,\"prompt_n\":497,\"prompt_ms\":112.976,\"prompt_per_token_ms\":0.2273158953722334,\"prompt_per_second\":4399.164424302507,\"predicted_n\":12,\"predicted_ms\":158.228,\"predicted_per_token_ms\":14.384363636363638,\"predicted_per_second\":69.51993326086406}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

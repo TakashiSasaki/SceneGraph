@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04647,0.15193,0.12935,0.67758]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.86516,0.04612,0.95442,0.95065]}]\nDescription: In this image, several people are on a paved street or sidewalk in what appears to be a city or town. Here’s what is visible:\n\n- A person in a gray long-sleeved shirt is in the foreground, riding a bicycle. Their back is to the camera, and they are holding the handlebars.\n- To the left, a man wearing a striped shirt, sunglasses, and a cap is sitting on a bench, smiling and looking toward the camera. He is holding a bicycle that is parked next to him.\n- Behind him, another person in a red jacket is sitting on the same bench, facing away from the camera.\n- In the center of the image, a person in a green shirt is riding a bicycle away from the camera, carrying a basket on the front of their bike.\n- To the right, a group of people is walking away from the camera. They include:\n  - A man in a red hoodie and dark pants.\n  - A woman in a black jacket and blue jeans.\n  - A man in a striped shirt and jeans.\n  - A woman in a white top and jeans, holding a black bag.\n- In the background, there is a large stone building with wooden doors and windows. A blue circular sign with a white arrow is mounted on a post near the building.\n- The street is lined with trees and greenery, and the scene is lit by daylight.\n\nNo one is clearly doing anything to anyone else — they are all moving or sitting in the scene, engaged in their own activities. There is no indication of conflict, interaction, or direct action between any of the individuals. The image captures a casual, everyday moment in a public space.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n4-n8.json",
+    "source_sha256": "036a19a4839c390c4d445ec3b23d1adf929722462c45a78436ecdc5e4d6c085f"
+  },
+  "utc": "2026-12-08T13:50:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737801,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":501,\"total_tokens\":513,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xz84OOSWSXPZjbEd9Som8FxtX2Uv9pSr\",\"timings\":{\"cache_n\":0,\"prompt_n\":501,\"prompt_ms\":122.997,\"prompt_per_token_ms\":0.24550299401197606,\"prompt_per_second\":4073.2700797580424,\"predicted_n\":12,\"predicted_ms\":164.27,\"predicted_per_token_ms\":14.933636363636365,\"predicted_per_second\":66.96292688865891}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

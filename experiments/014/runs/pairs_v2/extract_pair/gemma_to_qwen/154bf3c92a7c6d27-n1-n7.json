@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04681,0.04123,0.51891,0.95356]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.83974,0.18942,0.95444,0.48322]}]\nDescription: In this image, there are several people and objects visible in an outdoor, paved area that appears to be a street or plaza.\n\n**People:**\n*   There is a man in the foreground wearing a grey shirt and blue jeans. He is seated on a bicycle.\n*   There is a young girl in the foreground wearing a purple top. She is standing near the bicycle.\n*   In the background, there are several other people:\n    *   A person on the far left is visible, possibly wearing a light-colored top, and appears to be near some bicycles.\n    *   Further back, there are at least three other adults standing or walking: one wearing a red jacket, one wearing a dark top, and one wearing a light top.\n\n**Objects:**\n*   There are several bicycles visible. The man in the foreground is sitting on one. Another bicycle is partially visible near the person on the far left.\n*   The ground is paved.\n*   In the background, there is a large building with architectural details, possibly a historical or official building.\n*   There are trees and foliage visible around the edges of the scene.\n\n**Relationships and Actions:**\n*   The man in the grey shirt is **sitting on** a bicycle.\n*   The young girl in the purple top is **standing near** the bicycle.\n*   The other people in the background are **standing or walking** in the area.\n*   The bicycles are **located on** the paved ground.\n*   The people are **located in front of** the large building.\n\nIt is uncertain what the specific interactions are between the man and the girl, other than them being in close proximity in the foreground.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n1-n7.json",
+    "source_sha256": "c7fab8b07e811bc325320ed1fa516c825ccbdbb8dc786dfa4ebd4d2eb512dd3a"
+  },
+  "utc": "2026-12-08T13:57:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738239,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":502,\"total_tokens\":514,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-EkedolZ2DUJmzYDVXt04wTdNkSfqEqD2\",\"timings\":{\"cache_n\":0,\"prompt_n\":502,\"prompt_ms\":115.493,\"prompt_per_token_ms\":0.2300657370517928,\"prompt_per_second\":4346.5837756400815,\"predicted_n\":12,\"predicted_ms\":160.487,\"predicted_per_token_ms\":14.589727272727272,\"predicted_per_second\":68.54137718319865}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.0,0.04638,0.21343,0.32738]},{\"id\":\"n6\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.37664,0.55758,0.95038,0.95448]}]\nDescription: In this image, there are several visible objects arranged on a brown, textured surface, likely a table.\n\nThe main objects are:\n1.  **A glass of liquid:** This glass, located on the left, contains a light brown or tan liquid.\n2.  **A metal container (top):** This is a silver or metallic, cylindrical container with a lid, positioned in the center-right.\n3.  **A glass container (bottom):** This is a clear glass container, positioned directly beneath the metal container.\n4.  **A dark liquid:** This liquid is inside the bottom glass container.\n5.  **A spoon:** This small, metallic spoon is resting on a white plate in the foreground.\n6.  **A white plate:** This plate is in the foreground, holding the spoon and the bottom glass container.\n\n**Relationships and Actions:**\n\n*   The glass of liquid is sitting on the brown surface to the left of the other items.\n*   The metal container is stacked on top of the bottom glass container.\n*   The bottom glass container and the spoon are resting on the white plate.\n*   The spoon is positioned next to the bottom glass container on the white plate.\n\n**Who does what to whom:**\nThere are no people visible performing actions on the objects in the image. The objects are stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1172ad179f7d27c6-n5-n6.json",
+    "source_sha256": "ce49bc25a301aea0051f909974d145b94de30fd2a3bfb4a7177741713f0be0bf"
+  },
+  "utc": "2026-12-08T14:03:32Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738612,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":426,\"total_tokens\":438,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-yuUdyodWsGHr126XFARZNhuFYHgois2H\",\"timings\":{\"cache_n\":0,\"prompt_n\":426,\"prompt_ms\":105.401,\"prompt_per_token_ms\":0.24742018779342723,\"prompt_per_second\":4041.7073841804154,\"predicted_n\":12,\"predicted_ms\":159.818,\"predicted_per_token_ms\":14.528909090909092,\"predicted_per_second\":68.82829218235743}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

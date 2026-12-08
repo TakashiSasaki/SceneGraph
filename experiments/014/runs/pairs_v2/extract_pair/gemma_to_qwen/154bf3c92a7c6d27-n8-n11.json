@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85598,0.04618,0.95404,0.80558]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0463,0.37573,0.26343,0.95173]}]\nDescription: This image shows a group of people outdoors, likely in a paved area or plaza, with some buildings visible in the background.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   In the foreground, there is a person whose back is mostly to the viewer. This person appears to be wearing a gray long-sleeved shirt and blue jeans.\n    *   To the left, there is a person wearing a green and black patterned top and dark pants, who is standing near a bicycle.\n    *   Further back, there are several other people standing or walking:\n        *   A person in a red jacket is visible.\n        *   A person in a dark top is standing near the red-jacketed person.\n        *   A person in a light top is visible on the far right.\n        *   Other figures are visible further in the background.\n*   **Bicycle:** A bicycle is present near the person on the left.\n*   **Ground/Pavement:** The scene takes place on a gray paved surface.\n*   **Buildings:** In the background, there are large, light-colored buildings with architectural details, including what looks like a wooden door.\n*   **Vegetation:** Some greenery or trees are visible in the far background.\n\n**Relationships and Actions:**\n\n*   The person in the foreground is positioned closest to the viewer, facing away.\n*   The person on the left is standing near the bicycle.\n*   The other people are generally grouped in the middle and background of the scene.\n*   No specific actions are clearly depicted between the individuals; they appear to be standing or moving around in the area. The person in the foreground is not actively interacting with anyone visible.\n\n**Summary of Interactions:**\n\nIt is not possible to definitively say who is doing what to whom, as the image captures a static scene of people gathered in an outdoor space.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n8-n11.json",
+    "source_sha256": "3f23a035b6dbf880b86d5ffcc247a3cb952654eff9e920000f880cfa6c580186"
+  },
+  "utc": "2026-12-08T13:57:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738271,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":554,\"total_tokens\":566,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-15wcTmK3ozikmJpggBfpUIeqMqswnFFa\",\"timings\":{\"cache_n\":0,\"prompt_n\":554,\"prompt_ms\":133.623,\"prompt_per_token_ms\":0.24119675090252707,\"prompt_per_second\":4145.992830575575,\"predicted_n\":12,\"predicted_ms\":158.061,\"predicted_per_token_ms\":14.369181818181818,\"predicted_per_second\":69.5933848324381}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

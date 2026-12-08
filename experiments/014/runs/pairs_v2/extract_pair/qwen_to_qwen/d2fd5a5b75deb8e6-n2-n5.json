@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.25568,1.0,1.0]},{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.748,0.04818,0.875,0.3459]}]\nDescription: The image shows a table set for a meal or celebration, with a focus on a champagne flute in the foreground. The table is made of dark, perforated metal.\n\nIn the foreground, there is a tall, slender champagne flute filled with a clear, sparkling liquid, likely champagne or sparkling wine. Inside the glass, a strawberry is floating, and there are small, round, white objects, possibly sugar-coated or candied, also floating in the liquid. The glass is in the center of the frame, with its stem and base visible.\n\nSurrounding the glass are several small, clear glass bowls containing snacks:\n- To the left, a bowl of golden, crispy potato chips.\n- Behind the champagne glass, a bowl of mixed nuts, which appear to be almonds and possibly pistachios.\n- To the right, another bowl of nuts, which look like roasted peanuts or similar.\n- Further to the right, a bowl of small, golden-brown fried items, possibly fried potatoes or croquettes, with some green herbs or vegetables mixed in.\n\nIn the background, there is a white cake stand holding small pastries or desserts. One pastry is round and golden, and another is a small, round, red item, possibly a fruit tart or a small cake. A person is partially visible in the background, wearing a white shirt, with their arm resting on the table. Their hand is near the cake stand.\n\nThere is also a white napkin on the table, and a spoon resting in one of the bowls. The setting appears to be outdoors, with some greenery visible in the background.\n\nNo one is actively doing anything to anyone; the scene is static, showing a table set for a meal or celebration. The person in the background is not interacting with the food or drink, just seated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n2-n5.json",
+    "source_sha256": "900f525853848af3fbc4548c21527524b1af0d45ca9cfce6715d365e254c27d7"
+  },
+  "utc": "2026-12-08T13:53:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738033,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":509,\"total_tokens\":521,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8mnQkYCSxxaBoaFwsM4D3HeMA2Mt2JSf\",\"timings\":{\"cache_n\":0,\"prompt_n\":509,\"prompt_ms\":123.697,\"prompt_per_token_ms\":0.2430196463654224,\"prompt_per_second\":4114.893651422427,\"predicted_n\":12,\"predicted_ms\":161.929,\"predicted_per_token_ms\":14.720818181818181,\"predicted_per_second\":67.93100679927622}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

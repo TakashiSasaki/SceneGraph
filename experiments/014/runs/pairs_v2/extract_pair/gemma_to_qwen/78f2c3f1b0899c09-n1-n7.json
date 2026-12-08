@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04806,0.04546,0.33222,0.95357]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.74019,0.17,1.0,0.67508]}]\nDescription: This image appears to be a photograph taken in a meeting or conference room setting.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible, seated around tables.\n    *   In the background, there is a group of people seated at a table. Some are facing each other, suggesting a discussion or meeting.\n    *   In the foreground, there are several individuals seated at a table facing the viewer or slightly angled.\n*   **Furniture:** There are several tables and chairs.\n    *   The foreground features a large table where some people are seated.\n    *   The background shows another table where the group in the background is seated.\n    *   Chairs are positioned around these tables.\n*   **Items on the Table (Foreground):** On the table in the foreground, there are several items:\n    *   Papers or documents.\n    *   A clear bottle of water.\n    *   Notebooks or pads of paper (some with visible lines).\n    *   A pen or similar small object near the water bottle.\n*   **Room Features:** The room has light-colored walls and what appears to be a door or partition in the background.\n\n**Actions and Relationships (Who does what to whom):**\n\n*   The people in the background appear to be engaged in a meeting or discussion with each other. Their posture suggests they are participating in the event.\n*   The people in the foreground are seated at a table with materials (papers, water, notebooks) in front of them, suggesting they are participants in the same meeting or session.\n*   No specific, active interaction (like one person actively speaking to another, or one person physically acting upon another) is clearly depicted in a dynamic way; they are mostly seated and present.\n\n**Uncertainties:**\n\n*   It is uncertain what the specific purpose of the meeting is.\n*   It is uncertain who is leading the discussion or what the exact roles of the individuals are.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n1-n7.json",
+    "source_sha256": "dc6ecdaef15316483297a6f279089e945052980332ffd0a1f2758e844ca36cf6"
+  },
+  "utc": "2026-12-08T13:58:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738331,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":548,\"total_tokens\":560,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-3xGTfUziM8uCxwexnP2OrH5bDvO2i2Kw\",\"timings\":{\"cache_n\":0,\"prompt_n\":548,\"prompt_ms\":136.518,\"prompt_per_token_ms\":0.2491204379562044,\"prompt_per_second\":4014.122679793141,\"predicted_n\":12,\"predicted_ms\":159.893,\"predicted_per_token_ms\":14.535727272727273,\"predicted_per_second\":68.79600732990187}}",
+  "finish_reason": "stop",
+  "seconds": 0.32899999991059303
+}

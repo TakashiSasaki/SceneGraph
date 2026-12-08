@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.38031,0.0,0.59098,0.848]},{\"id\":\"n6\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.04565,0.104,0.95365,0.974]}]\nDescription: A large, dark gray Great Dane stands on a paved sidewalk, wearing a thick, silver-colored chain collar and a black leash. A woman, wearing a black top and blue jeans, stands next to the dog, holding the leash with her right hand and resting her left hand on the dog’s back. She has dark nail polish and a ring on her left ring finger. The dog is looking forward with its tongue out.\n\nIn the background, several other people are visible. One person, wearing a light blue tie-dye shirt and jeans, walks away from the camera. Another person, in a light-colored shirt, stands nearby. Further back, a man in a white shirt sits on a chair. The sidewalk is made of dark gray bricks, and there is a metal grate in the lower left corner. The scene appears to be outdoors, possibly in a city or shopping area, with some storefronts and steps visible in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n1-n6.json",
+    "source_sha256": "364f167f9345f6718360dece3d0d1c8e93f3778aba34031498c430387c8ef4f1"
+  },
+  "utc": "2026-12-08T14:06:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738811,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":126,\"prompt_tokens\":347,\"total_tokens\":473,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Fij4sCa8TbkEc5q9REiwdkFe4mJ5kzXk\",\"timings\":{\"cache_n\":0,\"prompt_n\":347,\"prompt_ms\":125.252,\"prompt_per_token_ms\":0.3609567723342939,\"prompt_per_second\":2770.414843675151,\"predicted_n\":126,\"predicted_ms\":2095.41,\"predicted_per_token_ms\":16.763279999999998,\"predicted_per_second\":59.65419655341914}}",
+  "finish_reason": "stop",
+  "seconds": 2.233999999705702
+}

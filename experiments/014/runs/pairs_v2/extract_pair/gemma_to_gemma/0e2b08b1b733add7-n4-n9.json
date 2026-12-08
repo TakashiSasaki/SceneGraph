@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04808,0.0,0.19223,0.952]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.7614,0.0,1.0,0.8024]}]\nDescription: This image shows a group of people outdoors, possibly in an urban or public setting, given the brick wall visible in the background.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   On the left, there is a person whose face is partially visible, wearing dark clothing.\n    *   Next to this person, there is another individual wearing a light-colored top and dark pants, carrying a bag slung over their shoulder.\n    *   In the center-right, there is a person wearing a bright blue top and camouflage-patterned pants.\n    *   To the right of the person in blue, there is another person wearing a light-colored top and dark pants.\n    *   In the foreground, at the bottom center, there is a person whose head is visible, wearing dark clothing.\n*   **Objects:**\n    *   A white and orange traffic cone is visible in the lower left area.\n    *   A bicycle is visible on the right side of the image, leaning against or near the brick wall.\n    *   A brick wall forms the background on the right side.\n\n**Relationships and Actions:**\n\n*   The people are standing in close proximity to each other, suggesting they are gathered together.\n*   The person in the center-right (blue top) appears to be standing near the person in dark pants (right side).\n*   The bicycle is positioned near the brick wall.\n*   The traffic cone is on the ground near the group on the left.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something to another person. The people appear to be standing or gathered.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n4-n9.json",
+    "source_sha256": "905cbed2d950cb5d6f9071b7a2e62c7bda8d0230c246a62b00163c2dc2f7b6c2"
+  },
+  "utc": "2026-12-08T14:17:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739473,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":508,\"total_tokens\":523,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CnJHYs40drozot9AnmPRyqxISAYlfwTA\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":152.351,\"prompt_per_token_ms\":0.29990354330708663,\"prompt_per_second\":3334.405419065185,\"predicted_n\":15,\"predicted_ms\":278.751,\"predicted_per_token_ms\":19.910785714285712,\"predicted_per_second\":50.22403507072621}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

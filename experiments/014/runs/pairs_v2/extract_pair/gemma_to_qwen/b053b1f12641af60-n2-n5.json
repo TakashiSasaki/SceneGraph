@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04613,0.04567,0.95198,0.95299]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.45967,0.06889,0.84789,0.50647]}]\nDescription: This image shows a group of people gathered, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   There are several people visible, including at least three men in the foreground and background.\n*   The man in the immediate foreground is light-skinned, has short brown hair, and is wearing a light blue, long-sleeved button-down shirt. He is looking down and slightly to his left, with a slight smile.\n*   To the left of the foreground man, there is another person (partially visible) with light-colored hair.\n*   In the background, there are other individuals, including a man wearing a darker shirt.\n*   On the table in the foreground, there are several objects:\n    *   A white or light-colored bowl on the left.\n    *   Two clear drinking glasses filled with a clear liquid (likely water).\n    *   Some silverware (a fork or knife) is visible near the glasses.\n    *   A metallic object, possibly part of a serving dish or utensil, is visible on the right side of the table.\n\n**Relationships and Actions:**\n\n*   The people are positioned around a table, suggesting they are dining or socializing together.\n*   The foreground man is seated at the table and appears to be engaged in conversation or focused on something on the table.\n*   The other people are situated around him, participating in the gathering.\n*   No specific actions of \"doing\" are clearly depicted between the people; they appear to be in a state of social interaction.\n\n**Uncertainties:**\n\n*   The exact nature of the event (e.g., dinner, reception) is uncertain.\n*   The relationship between the individuals (e.g., friends, colleagues) is uncertain.\n*   The contents of the bowl are uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n2-n5.json",
+    "source_sha256": "5529cc3a8b46acba3cb7887c2f5d309d6e1fa03938db28c222476f5ff5d1565f"
+  },
+  "utc": "2026-12-08T14:02:06Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738526,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":527,\"total_tokens\":539,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mZ2i9FATv6OvCbhFLbUpl8nxWGjwPtBG\",\"timings\":{\"cache_n\":0,\"prompt_n\":527,\"prompt_ms\":131.96,\"prompt_per_token_ms\":0.25039848197343456,\"prompt_per_second\":3993.634434677175,\"predicted_n\":12,\"predicted_ms\":164.616,\"predicted_per_token_ms\":14.965090909090911,\"predicted_per_second\":66.82218010399961}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

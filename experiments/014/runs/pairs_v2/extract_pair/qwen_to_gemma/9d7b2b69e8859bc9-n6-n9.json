@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.65456,0.0,0.95407,0.94755]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04552,0.48069,0.17268,0.95101]}]\nDescription: The image shows a close-up of a table setting, likely for a formal dinner or event. In the foreground, there are several clear glass items: a tall wine glass on the right, a shorter tumbler or water glass to its right, and the base of another glass to the left. The wine glass is empty and reflects light and the surrounding environment. The tumbler is also empty and has a slightly curved rim.\n\nBehind these glasses, there is a blurred floral arrangement. It includes green leaves and clusters of small, light purple or pink flowers, possibly lilacs. The flowers are in a vase, which is not clearly visible but appears to be a simple, light-colored container.\n\nThe table surface is visible, and there are hints of other items, such as a fork in the lower left corner and what appears to be a napkin or cloth napkin near the center. The lighting is warm and soft, suggesting an indoor, possibly evening setting.\n\nThere is no indication of any human activity or interaction in the image. No one is present, and no objects are being used or moved. The scene is static, showing a prepared table setting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n6-n9.json",
+    "source_sha256": "ef4e098223d77688286ddff17b783be47fd7b4fdc57c3406d01824e369214ea0"
+  },
+  "utc": "2026-12-08T14:11:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739093,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":394,\"total_tokens\":409,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-avKhlvtrK3Zeld8meWCkx40GzB2OYdZD\",\"timings\":{\"cache_n\":0,\"prompt_n\":394,\"prompt_ms\":126.304,\"prompt_per_token_ms\":0.3205685279187817,\"prompt_per_second\":3119.4578160628325,\"predicted_n\":15,\"predicted_ms\":264.46,\"predicted_per_token_ms\":18.889999999999997,\"predicted_per_second\":52.93806246691371}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.01,0.02,0.402,0.928]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.517,0.0,0.833,0.643]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.338,0.0,0.478,0.407]},{\"id\":\"n4\",\"label\":\"person\",\"bbox\":[0.234,0.0,0.35,0.35]},{\"id\":\"n5\",\"label\":\"person\",\"bbox\":[0.47,0.0,0.583,0.38]},{\"id\":\"n6\",\"label\":\"person\",\"bbox\":[0.728,0.0,0.835,0.47]},{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox\":[0.0,0.3,0.603,0.87]},{\"id\":\"n8\",\"label\":\"bicycle\",\"bbox\":[0.0,0.0,0.15,0.275]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox\":[0.808,0.0,1.0,0.295]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox\":[0.208,0.158,0.36,0.275]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox\":[0.885,0.47,0.912,0.505]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox\":[0.47,0.102,0.495,0.158]}]\nDescription: In the image, a man with dark hair, wearing a beige t-shirt and dark pants, is crouched beside a small red bicycle with white tires. He is holding the handlebars and appears to be adjusting or inspecting the bike. The bicycle has a distinctive design with a red frame, a yellow seat, and a visible chain and gear system.\n\nStanding nearby is another man wearing a blue vest over a green shirt, camouflage pants, and green and white sneakers. He is standing with his arms crossed, observing the scene.\n\nBehind them, several other people are standing on a sidewalk next to a brick wall. One person is wearing a black top and shorts, another is in brown pants and a dark top, and a third is in dark jeans and a white top. A brown leather bag and a black bag are on the ground near them.\n\nSeveral bicycles are parked against the brick wall in the background, including a pink one and a silver one. A traffic cone is also visible on the sidewalk.\n\nThere is no clear indication of who is actively doing something to whom, except that the man with the bicycle is interacting with it. The other people are mostly standing and observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\0e2b08b1b733add7-description.json",
+    "source_sha256": "595a2e9ac6cf7890ef0a2958465bcc8755e3bd26e3357446f881bb88a36bb73e"
+  },
+  "utc": "2026-12-08T13:56:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n12\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n8\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n9\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738170,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":367,\"prompt_tokens\":710,\"total_tokens\":1077,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SsLLi8KHcrxgu0ppOWl7g057WEmh7TsR\",\"timings\":{\"cache_n\":0,\"prompt_n\":710,\"prompt_ms\":166.578,\"prompt_per_token_ms\":0.2346169014084507,\"prompt_per_second\":4262.267526324004,\"predicted_n\":367,\"predicted_ms\":4686.291,\"predicted_per_token_ms\":12.804073770491804,\"predicted_per_second\":78.10014358903447}}",
+  "finish_reason": "stop",
+  "seconds": 4.907000000122935
+}

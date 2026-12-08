@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.30408,0.95098,0.95424]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.39802,0.04549,0.53025,0.1312]}]\nDescription: A man is riding a light-colored horse. He is wearing a hat, a vest, and trousers, and is pointing his right hand forward, as if directing attention or giving a command. The horse is standing still, with its head slightly lowered and its reins held by the rider. The man is holding the reins with his left hand and has a dark bag or saddlebag slung across his body.\n\nOn the ground near the horse’s front legs, there are two dogs. One is a small, light-colored dog standing and looking up at the horse’s head. The other is a larger, dark-colored dog, possibly a black or dark brown dog, walking toward the horse’s front legs. The dogs appear to be interacting with or observing the horse and rider.\n\nIn the background, to the right, there is a partially visible figure holding a long stick or pole, but their face and full form are obscured. The setting appears to be an open, possibly arid or rocky landscape under a cloudy sky. The image is rendered in a monochromatic, sketchy style, suggesting it is a drawing or painting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\a9e4e1c802bcaee5-n5-n6.json",
+    "source_sha256": "074c6f37f033e456fba0995ead5bb6960ca1f2738a40821a40659d9282645c8c"
+  },
+  "utc": "2026-12-08T14:08:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738904,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":57,\"prompt_tokens\":389,\"total_tokens\":446,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-S8SWz3NNntl3ALoOymUWb7kyr44ZYMvY\",\"timings\":{\"cache_n\":0,\"prompt_n\":389,\"prompt_ms\":122.911,\"prompt_per_token_ms\":0.31596658097686375,\"prompt_per_second\":3164.8916695820553,\"predicted_n\":57,\"predicted_ms\":1085.81,\"predicted_per_token_ms\":19.389464285714286,\"predicted_per_second\":51.57440067783498}}",
+  "finish_reason": "stop",
+  "seconds": 1.2179999998770654
+}

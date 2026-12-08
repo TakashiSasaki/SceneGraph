@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04758,0.11095,0.97978,0.97222]},{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.29731,0.04744,0.41358,0.1804]}]\nDescription: The image shows a table covered with a white tablecloth that has a scalloped edge and a thin, reddish-brown trim. The tablecloth drapes over the table, pooling slightly on the floor, which is a dark red color. The table has dark legs.\n\nOn the table, there are several decorative items:\n\n- Two silver-colored candlesticks, one on each side of the table, standing on the table surface.\n- A clear glass vase or container, positioned between the two candlesticks.\n- A white, ornate cake stand with a decorative, lacy edge, placed near the center of the table.\n- A blue plastic bag or wrap, partially covering a glass object (possibly a bowl or vase) that is behind the cake stand.\n- A tall, clear glass vase or container, standing to the right of the cake stand, next to a silver-colored candlestick.\n\nThere is no indication of any human activity or interaction between the objects. The objects are stationary and arranged on the table. The tablecloth is draped over the table, covering its surface and hanging down to the floor. The objects are arranged on top of the tablecloth, not on the table itself. The objects are not interacting with each other or with any person. The image shows a still life arrangement of decorative items on a table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n1-n3.json",
+    "source_sha256": "30c308bb047df4e058c495c05ca78a948c5ce144cda80cab50759e1fa45939c5"
+  },
+  "utc": "2026-12-08T13:54:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738090,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":425,\"total_tokens\":437,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wYm9eTikHEbG0UKl7yAHztz7vUowWBQn\",\"timings\":{\"cache_n\":0,\"prompt_n\":425,\"prompt_ms\":104.835,\"prompt_per_token_ms\":0.2466705882352941,\"prompt_per_second\":4053.989602709019,\"predicted_n\":12,\"predicted_ms\":156.576,\"predicted_per_token_ms\":14.234181818181817,\"predicted_per_second\":70.2534232577151}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.0,0.28818,0.94961]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.90296,0.35222,0.95099,0.54559]}]\nDescription: This image is a close-up shot featuring several people and objects.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three people visible.\n    *   One person in the foreground has dark hair and is facing toward the right side of the image. This person appears to be wearing a light-colored (possibly beige or white) shirt.\n    *   Another person is positioned behind and to the right of the foreground person. This person is wearing a dark top and has a light-colored, possibly khaki or olive-green, bag slung across their body.\n    *   A third person is partially visible to the far right, also wearing dark clothing.\n*   **Bicycle:** A bicycle is visible on the left side of the image. It has a frame that is pink or reddish.\n*   **Background:** The background consists of a brick wall, which appears to be made of reddish-brown bricks.\n\n**Relationships and Actions:**\n\n*   The person in the foreground is positioned near the bicycle.\n*   The person in the middle/background is standing near the foreground person and the bicycle.\n*   The bicycle is leaning against or positioned near the brick wall.\n*   No specific actions between the people are clearly discernible; they appear to be standing in proximity to each other and the bicycle. The person in the middle/background is carrying a bag.\n\n**Summary:**\n\nThe image shows a group of people standing near a pink bicycle against a brick wall. One person in the foreground is visible, and another person behind them is carrying a bag.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n8-n12.json",
+    "source_sha256": "573c5e14ed7052f863c1664fdd818bc83bb046b34fff98c797deeb44274a5a44"
+  },
+  "utc": "2026-12-08T14:18:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739486,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":488,\"total_tokens\":503,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-MYAY6mcnrurZ8HczbSNRP3wKTQw2iXzG\",\"timings\":{\"cache_n\":0,\"prompt_n\":488,\"prompt_ms\":137.594,\"prompt_per_token_ms\":0.2819549180327869,\"prompt_per_second\":3546.666279052866,\"predicted_n\":15,\"predicted_ms\":266.435,\"predicted_per_token_ms\":19.03107142857143,\"predicted_per_second\":52.54564903259707}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

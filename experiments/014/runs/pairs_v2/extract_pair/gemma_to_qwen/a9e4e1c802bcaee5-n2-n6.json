@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.63032,0.28354,0.95377,0.95414]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04613,0.04601,0.18719,0.13001]}]\nDescription: This image depicts a scene with several figures and animals in an outdoor, somewhat muted setting.\n\n**Visible Objects and Figures:**\n\n*   **A man on horseback:** On the left, there is a man seated on a light-colored horse. The man is wearing a hat and appears to be gesturing with his right arm extended toward the right side of the image.\n*   **A horse:** The horse is light-colored and is standing. It is positioned between the man on horseback and the other figures.\n*   **A standing man:** On the right, there is a man standing on the ground. He is dressed in lighter-colored clothing and is holding a long stick or staff in his right hand. He is facing toward the man on horseback.\n*   **A dog:** In the foreground, near the bottom center, there is a dark-colored dog.\n*   **A small animal (possibly a wild boar or large pig):** Near the dog, there is a small, light-colored animal that appears to be foraging or standing low to the ground.\n\n**Relationships and Actions:**\n\n*   The man on horseback is gesturing toward the standing man and the area in front of them.\n*   The standing man is facing the man on horseback, seemingly engaged in conversation or observation.\n*   The horse is standing near both men.\n*   The dog and the small animal are on the ground in the foreground, near each other.\n\n**Summary of Interactions:**\n\nThe man on horseback is interacting with the standing man, possibly directing attention or speaking to him, while the dog and the small animal are present on the ground nearby.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\a9e4e1c802bcaee5-n2-n6.json",
+    "source_sha256": "001946f40ec0ffb72be899f96512e4f7dedefe2a8cae743fbfb82424a6d10f82"
+  },
+  "utc": "2026-12-08T13:59:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738358,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":496,\"total_tokens\":508,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KIj7MCDOF0hd2NIJ4daa4xduVjFKNPOO\",\"timings\":{\"cache_n\":0,\"prompt_n\":496,\"prompt_ms\":114.055,\"prompt_per_token_ms\":0.22994959677419355,\"prompt_per_second\":4348.77909780369,\"predicted_n\":12,\"predicted_ms\":158.236,\"predicted_per_token_ms\":14.385090909090907,\"predicted_per_second\":69.51641851411816}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

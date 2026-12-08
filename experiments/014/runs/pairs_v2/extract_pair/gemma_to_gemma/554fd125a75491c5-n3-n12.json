@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.788,0.04656,1.0,0.95305]},{\"id\":\"n12\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.19344,0.185,0.68236]}]\nDescription: In this image, there are several objects visible on a surface that appears to be covered in brown paper or cardboard.\n\nThe visible objects include:\n*   A large, clear plastic bag filled with a white, granular substance, possibly a powder or granular material. This bag is positioned in the upper center of the image.\n*   To the left, there is a stack of light-colored, rectangular pieces, possibly wood or cardboard.\n*   Near the stack of pieces, there is a small, clear plastic container with a lid, which appears to contain a liquid or substance.\n*   In the lower center, there is a shallow, irregularly shaped, light-colored tray or mold. Inside this tray, there is a reddish-brown, textured substance that has a somewhat organic or molded appearance.\n*   To the right, there is a wooden object, possibly a piece of furniture or a board, which has some yellow and dark markings on its surface.\n\n**Relationships and Actions:**\n\nThere are no clear actions depicted where one object is actively \"doing\" something to another object in a dynamic sense. The objects are simply placed in proximity to each other on the surface.\n\n*   The plastic bag, the stack of pieces, the container, the tray with the reddish-brown substance, and the wooden object are all resting on the brown surface.\n\n**Who does what to whom:**\n\nNo people or agents are visible in the image, so it is impossible to say who is doing anything to whom. The objects are static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\554fd125a75491c5-n3-n12.json",
+    "source_sha256": "4c11b65529835cb1f9ce8c684770ba16ff11eaac6bf987950687319fabf76194"
+  },
+  "utc": "2026-12-08T14:23:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739802,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":468,\"total_tokens\":483,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ds5RIAhmjO3ebNeVaKxnBytTfwsN31ua\",\"timings\":{\"cache_n\":0,\"prompt_n\":468,\"prompt_ms\":136.61,\"prompt_per_token_ms\":0.29190170940170945,\"prompt_per_second\":3425.8107019983895,\"predicted_n\":15,\"predicted_ms\":265.71,\"predicted_per_token_ms\":18.979285714285712,\"predicted_per_second\":52.689021865944085}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

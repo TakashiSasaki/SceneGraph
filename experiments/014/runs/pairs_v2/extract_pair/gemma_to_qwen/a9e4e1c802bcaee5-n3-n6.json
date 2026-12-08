@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.36722,0.79245,0.95437,0.95371]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04546,0.04662,0.27797,0.12457]}]\nDescription: This image depicts a scene with several figures and animals in a muted, earthy-toned setting.\n\n**Visible Objects and Figures:**\n\n*   **A person on horseback:** A figure, dressed in what appears to be historical or rustic attire (including a hat), is seated on a horse. This person is gesturing with their right arm extended toward the right side of the image.\n*   **A horse:** A light-colored horse is standing, supporting the rider. It is equipped with tack (saddle and reins).\n*   **A dog:** A dark-colored dog is standing or walking in the foreground, to the right of the horse's legs.\n*   **A lighter-colored animal (possibly a sheep or another dog):** A lighter-colored animal is positioned near the dark dog, slightly behind it.\n*   **Ground/Landscape:** The figures are situated on uneven, earthy ground, with some suggestion of low terrain or water in the background.\n\n**Relationships and Actions:**\n\n*   The **person** is mounted **on the horse**.\n*   The **person** is actively **gesturing** with their arm.\n*   The **dog** and the **lighter-colored animal** are positioned near each other on the ground in the foreground.\n\n**Who does what to whom:**\n\nThe rider is gesturing, but it is not explicitly clear *to whom* they are gesturing. The horse is supporting the rider. The dog and the lighter animal are simply present in the scene near each other.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\a9e4e1c802bcaee5-n3-n6.json",
+    "source_sha256": "3700baa32822884acc9449d8cbf6ecc35841da0f4fe3925050a0c14a3a34839c"
+  },
+  "utc": "2026-12-08T13:59:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738359,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":468,\"total_tokens\":511,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-NguqR0gUQrI4M5bwpGN77aJUBPcbTOF7\",\"timings\":{\"cache_n\":0,\"prompt_n\":468,\"prompt_ms\":117.185,\"prompt_per_token_ms\":0.2503952991452992,\"prompt_per_second\":3993.68519861757,\"predicted_n\":43,\"predicted_ms\":558.402,\"predicted_per_token_ms\":13.295285714285715,\"predicted_per_second\":75.21463032009197}}",
+  "finish_reason": "stop",
+  "seconds": 0.703999999910593
+}

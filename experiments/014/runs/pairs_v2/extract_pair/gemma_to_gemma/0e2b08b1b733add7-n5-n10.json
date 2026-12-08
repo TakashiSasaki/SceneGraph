@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.67991,0.0,0.95281,0.95161]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04715,0.39567,0.41425,0.68867]}]\nDescription: This image shows a group of people gathered outdoors, with some animals present.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible. Some are partially obscured.\n    *   One person on the left has dark hair and is wearing a dark top. They appear to be looking towards the center or right.\n    *   Another person in the center is wearing a dark top and light-colored pants. This person has a bag slung over their shoulder.\n    *   Other individuals are visible in the background and on the right side, some wearing dark clothing.\n*   **Animals:** There is at least one dog visible in the foreground, near the bottom center. It has brown and black fur.\n*   **Objects:**\n    *   A bright orange and white traffic cone is visible in the lower left/center area.\n    *   A dark bag or object is visible near the center-right, possibly on the ground.\n    *   There are some brick structures visible in the background.\n    *   A bicycle wheel or part of a bicycle is visible in the middle left background.\n\n**Actions and Interactions:**\n\n*   The people are gathered in proximity to each other and the dog.\n*   The dog is positioned on the ground in the foreground.\n*   It is uncertain what specific actions are being performed by the people towards the dog or each other, other than being in the same area.\n\n**Summary:**\n\nThe image depicts a scene outdoors where several people are gathered near a dog and some miscellaneous objects like a traffic cone and a bicycle. The specific interactions between the individuals and the dog are not clearly discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n5-n10.json",
+    "source_sha256": "06d31df22c5ed004ee7cd2e4635dbe2d3bae5a9b492a07dd712c1bbb9602207f"
+  },
+  "utc": "2026-12-08T14:17:56Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739477,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":507,\"total_tokens\":522,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KCOt1nGQWYf0fQhX6utkATzOXjIFAFRL\",\"timings\":{\"cache_n\":0,\"prompt_n\":507,\"prompt_ms\":141.224,\"prompt_per_token_ms\":0.27854832347140035,\"prompt_per_second\":3590.041352744576,\"predicted_n\":15,\"predicted_ms\":276.556,\"predicted_per_token_ms\":19.753999999999998,\"predicted_per_second\":50.62265870203503}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

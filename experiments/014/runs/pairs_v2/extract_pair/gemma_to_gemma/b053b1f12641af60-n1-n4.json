@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04779,0.05969,0.4135,0.85224]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.82392,0.04566,1.0,0.95394]}]\nDescription: In this image, there are several people gathered around a table, seemingly in a social setting like a dinner or party.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four visible individuals.\n    *   A woman on the left, with blonde hair, is smiling and holding a small camera up to her face, appearing to take a picture.\n    *   A man next to her, with short brown hair, is smiling and looking towards the woman or the activity around the table.\n    *   A man in the background, wearing a light-colored shirt, is partially visible.\n    *   A woman on the right, with dark hair, is looking towards the center of the group.\n*   **Table Setting:** There is a table in the foreground covered with various items:\n    *   A large, clear glass or vase containing several lit candles.\n    *   Several glasses, some containing liquid.\n    *   Small white dishes or cups.\n    *   Cutlery (like forks) are visible near the plates/glasses.\n    *   Other indistinct food or decorative items are on the table.\n\n**Relationships and Actions:**\n\n*   The woman on the left is **taking a picture** using the camera she is holding.\n*   The man next to her is **looking** at the scene or the woman.\n*   The people are **gathered around** the table, suggesting they are socializing or dining together.\n*   The candles are **lit** on the table.\n\n**Uncertainties:**\n\n*   It is uncertain what the people are specifically talking about or the exact nature of the event.\n*   It is uncertain who is interacting directly with whom, other than the shared activity of being at the table together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n1-n4.json",
+    "source_sha256": "4d67bf8337442c883f125b231fb43e39d142770f2742da3a8de0875fea7f6bf9"
+  },
+  "utc": "2026-12-08T14:23:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739818,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":531,\"total_tokens\":546,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sFjFT42tddpCdR3DrngrYqJ2lAY9e1NQ\",\"timings\":{\"cache_n\":0,\"prompt_n\":531,\"prompt_ms\":165.785,\"prompt_per_token_ms\":0.31221280602636536,\"prompt_per_second\":3202.9435714931988,\"predicted_n\":15,\"predicted_ms\":265.707,\"predicted_per_token_ms\":18.979071428571427,\"predicted_per_second\":52.68961675830897}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

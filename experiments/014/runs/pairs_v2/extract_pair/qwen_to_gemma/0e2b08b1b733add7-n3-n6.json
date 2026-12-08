@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04655,0.0,0.30209,0.82331]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.75842,0.0,0.95373,0.95076]}]\nDescription: The image shows a group of people standing on a sidewalk next to a bicycle. The central figure is a man wearing a blue vest over a green shirt and camouflage pants. He is holding a bicycle’s crankset and chainring, which is detached from the bike, and appears to be examining or adjusting it. His hands are near the bike parts, suggesting he is working on or inspecting the bicycle.\n\nTo his left, a woman in a black top and brown shorts is standing, holding a black plastic bag. She is not interacting with the bicycle or the man.\n\nTo his right, another person in a white shirt and dark jeans is standing, also not interacting with the bicycle or the man.\n\nIn the foreground, on the ground, there is a brown leather bag and a black jacket or bag. The bicycle is partially visible, with its front wheel and crankset in the foreground, suggesting it may have been taken apart or is being repaired.\n\nThere is no clear evidence of any direct interaction or action between the people, except that the man is focused on the bicycle parts. The others are standing nearby, possibly waiting or observing. The setting appears to be an urban sidewalk, with a brick wall in the background and a bicycle wheel visible behind the person on the right.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n3-n6.json",
+    "source_sha256": "c3b000129f21713b9ac0b95a4a88af318b1a763a7e8283ef898677292b054b1c"
+  },
+  "utc": "2026-12-08T14:06:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738775,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":416,\"total_tokens\":431,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-bq7V7TIayiBB0PPsNhLDdL8vmYbi0xT9\",\"timings\":{\"cache_n\":0,\"prompt_n\":416,\"prompt_ms\":130.922,\"prompt_per_token_ms\":0.31471634615384614,\"prompt_per_second\":3177.4644444783917,\"predicted_n\":15,\"predicted_ms\":267.938,\"predicted_per_token_ms\":19.13842857142857,\"predicted_per_second\":52.25089386350574}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

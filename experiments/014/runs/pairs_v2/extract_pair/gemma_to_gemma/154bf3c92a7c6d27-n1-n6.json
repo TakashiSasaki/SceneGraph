@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04548,0.04123,0.57811,0.95356]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.82192,0.15721,0.9532,0.47034]}]\nDescription: This image depicts an outdoor scene, likely a street or plaza, with several people and objects.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are at least five visible people.\n    *   One man in a grey shirt is prominently featured in the foreground, standing next to a bicycle.\n    *   A woman in a light-colored top is visible in the background, to the left, riding or standing near a bicycle.\n    *   A man in a red shirt is visible in the middle background, standing near the street.\n    *   Another person is partially visible next to the man in the red shirt.\n    *   A blonde woman is in the right foreground, facing the man in the grey shirt.\n*   **Bicycles:** There are several bicycles visible.\n    *   One bicycle is directly associated with the man in the grey shirt, and it is leaning or being held near him.\n    *   At least two other bicycles are visible in the background, near the woman on the left.\n*   **Setting:** The scene takes place outdoors, with buildings visible in the background. These buildings appear to be large, light-colored structures, possibly historical or institutional. There is also some greenery (trees/foliage) visible.\n\n**Actions and Relationships (Who does what to whom):**\n\n*   The man in the grey shirt is standing next to a bicycle.\n*   The blonde woman is positioned near the man in the grey shirt, seemingly interacting with him or observing him.\n*   The woman on the left is near or on a bicycle in the background.\n*   The man in the red shirt is standing in the middle background.\n\n**Uncertainties:**\n\n*   It is uncertain what the exact interaction is between the man in the grey shirt and the blonde woman.\n*   It is uncertain if the man in the grey shirt is actively riding or just standing with the bicycle.\n*   The relationship between all the individuals is not clear from the image alone.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n1-n6.json",
+    "source_sha256": "36af0f8ff0db994cbd34fd49ce2e30833561e48d13bb0296e1577d199e207119"
+  },
+  "utc": "2026-12-08T14:16:44Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739405,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":585,\"total_tokens\":600,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5DWpWsyCdkTIxWw9Jk6CT1uvC9BFZjOv\",\"timings\":{\"cache_n\":0,\"prompt_n\":585,\"prompt_ms\":162.959,\"prompt_per_token_ms\":0.2785623931623932,\"prompt_per_second\":3589.8600261415445,\"predicted_n\":15,\"predicted_ms\":262.629,\"predicted_per_token_ms\":18.759214285714286,\"predicted_per_second\":53.307136683306105}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

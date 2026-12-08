@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04685,0.12892,0.40905,0.95248]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.70417,0.04602,0.95459,0.15415]}]\nDescription: This image features several people in what appears to be an outdoor or semi-outdoor setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three visible individuals.\n    *   One person in the foreground on the left is partially visible, wearing a white cap with a blue \"X\" logo and sunglasses. This person is facing toward the right.\n    *   A person in the middle ground is wearing a light-colored, possibly gray or beige, button-up shirt and a blue cap. This person is facing toward the right.\n    *   A person in the background on the left is wearing a blue top and is facing toward the right.\n*   **Barrier/Railing:** There is a horizontal metal railing or barrier running across the lower portion of the image, separating the foreground from the middle ground.\n*   **Other Elements:** There is a red object visible near the railing on the right side.\n\n**Relationships and Actions:**\n\n*   The person in the foreground (with the white cap) is positioned closest to the viewer, near the railing.\n*   The person in the middle ground (in the gray shirt and blue cap) is standing behind the railing, to the right of the foreground person. This person appears to be looking toward the right.\n*   The person in the background (in the blue top) is further back and to the left of the middle ground person.\n*   The people are generally standing near or behind the metal railing.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. They appear to be standing or walking in proximity to each other.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n9-n11.json",
+    "source_sha256": "864f27c752a66e83408ffd69e0dd64e44e2a536a841b5eb82a202d1f208061cd"
+  },
+  "utc": "2026-12-08T13:59:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738398,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":498,\"total_tokens\":510,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-f2uec80ptWPweLJnROeOLpBY4lQ6j9J1\",\"timings\":{\"cache_n\":0,\"prompt_n\":498,\"prompt_ms\":118.071,\"prompt_per_token_ms\":0.23709036144578313,\"prompt_per_second\":4217.801153543208,\"predicted_n\":12,\"predicted_ms\":159.182,\"predicted_per_token_ms\":14.471090909090908,\"predicted_per_second\":69.10329057305475}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

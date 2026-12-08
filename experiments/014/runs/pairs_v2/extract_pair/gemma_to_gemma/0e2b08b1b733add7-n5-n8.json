@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.76759,0.0,0.95214,0.95161]},{\"id\":\"n8\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.0,0.24498,0.68867]}]\nDescription: This image is a photograph featuring several people and some objects.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four visible people.\n    *   One person in the foreground, on the left, is a man with dark, curly hair, wearing a light-colored (possibly tan or beige) t-shirt. He appears to be looking toward the center/right of the image.\n    *   Behind and to the right of the man in the foreground, there are at least two other individuals. One is wearing dark clothing (possibly black or dark brown) and has a light-colored bag or object slung across their chest. Another person is visible further to the right, wearing a bright blue top.\n    *   In the bottom right corner, there is a dog, which appears to be brown and black, lying down or resting.\n*   **Objects:**\n    *   A bicycle is visible on the left side of the image. It has a pink frame and black tires.\n    *   A traffic cone (orange and white) is visible near the center-bottom of the image.\n    *   There are some indistinct objects in the background, possibly related to a setting like a street or outdoor area.\n\n**Relationships and Actions:**\n\n*   The man in the foreground is positioned near the bicycle and the traffic cone.\n*   The people in the background are standing near each other.\n*   The dog is positioned in the bottom right corner, near the people.\n*   No clear actions are definitively shown between the people and objects, other than the people being present in the scene. For example, it is not certain who is holding the bicycle or who is interacting with the dog.\n\n**Summary of Interactions:**\n\nThe image shows a group of people, a dog, a bicycle, and a traffic cone gathered in an outdoor setting. The man in the foreground is facing toward the center of the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n5-n8.json",
+    "source_sha256": "fc1ce6db5844eecd49344a9bd6b7f5deae4cfc836ed7f6fc1c8a617885444934"
+  },
+  "utc": "2026-12-08T14:17:55Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739476,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":556,\"total_tokens\":571,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-90F2OMk8Jea4GBMepigUKc5jcgAoH3Bq\",\"timings\":{\"cache_n\":0,\"prompt_n\":556,\"prompt_ms\":156.99,\"prompt_per_token_ms\":0.2823561151079137,\"prompt_per_second\":3541.6268552137076,\"predicted_n\":15,\"predicted_ms\":264.73,\"predicted_per_token_ms\":18.909285714285716,\"predicted_per_second\":52.88407056245986}}",
+  "finish_reason": "stop",
+  "seconds": 0.45399999991059303
+}

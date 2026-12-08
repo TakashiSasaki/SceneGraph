@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.24016,0.04923,1.0,0.58831]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0502,0.51631,0.87237,1.0]}]\nDescription: In the image, there are at least three people in a room that looks like an office or meeting room.\n\n- One person, seen from behind, is sitting in a black office chair. This person has a shaved head and is wearing a dark suit jacket. They are facing away from the camera, toward a table or desk area.\n\n- To the left, another person is seated, wearing a light pink shirt and dark trousers. This person is holding a black folder or tablet and appears to be writing or reviewing something on a notepad. They are also seated in a black office chair.\n\n- A third person is partially visible on the right side of the image, wearing a dark jacket or coat. This person is leaning over a table or desk, with their arm resting on it. They are also seated in a chair.\n\nThe people appear to be in a meeting or interview setting, with the person in the pink shirt possibly acting as a host or interviewer, while the person in the dark suit is the subject or participant being interviewed. The third person is also part of the group, possibly a colleague or another participant. The scene suggests a formal or professional interaction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n7-n12.json",
+    "source_sha256": "acc8bd55fbe8d7c159468dc03ecf0f4b39eda9dde2b2d7f91367b0898a796eda"
+  },
+  "utc": "2026-12-08T14:08:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738888,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":393,\"total_tokens\":408,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gsVH3OU6Tb984s0SQysaqgP80N4yQSDH\",\"timings\":{\"cache_n\":0,\"prompt_n\":393,\"prompt_ms\":130.464,\"prompt_per_token_ms\":0.33196946564885493,\"prompt_per_second\":3012.325239146431,\"predicted_n\":15,\"predicted_ms\":264.635,\"predicted_per_token_ms\":18.9025,\"predicted_per_second\":52.903055151435}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

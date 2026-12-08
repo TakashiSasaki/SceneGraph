@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.49561,0.0,0.9546,0.95211]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0468,0.23396,0.26757,0.4072]}]\nDescription: The image shows a street scene with several people and a bicycle. Here's what is visible:\n\n- A man in the foreground, wearing a blue vest over a green shirt and camouflage pants, is standing. He is holding a bicycle part — specifically, the crankset and chainring — and appears to be working on or displaying it. He is wearing green and white sneakers.\n- To his left, another person is sitting on a red bicycle, which is lying on the ground. This person is wearing a light-colored t-shirt and dark pants. They are looking down, possibly at the bike or the ground.\n- Behind the standing man, there is a group of people standing on the sidewalk. One person is wearing a black top and shorts, another is in dark pants and a dark top, and a third person is wearing a green shirt and dark pants. One person is holding a brown bag.\n- A bicycle is leaning against the standing man’s leg, with its crankset and chainring visible. The bike is red and silver.\n- A traffic cone is on the sidewalk near the seated person.\n- The background includes a brick wall and the wheels of other bicycles.\n\nThere is no clear evidence of one person actively doing something to another person. The standing man is handling a bicycle part, and the seated person is on a bike. The others are standing or walking nearby. No direct interaction or action between individuals is clearly depicted.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n2-n10.json",
+    "source_sha256": "87b299050e3454d297517c9303ea62541a9bd9349cae267cbc93dca9b278bb0c"
+  },
+  "utc": "2026-12-08T14:06:12Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738773,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":55,\"prompt_tokens\":457,\"total_tokens\":512,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-LqeKNIzIFwNz75SElNLekf0kvUZ9ATaz\",\"timings\":{\"cache_n\":0,\"prompt_n\":457,\"prompt_ms\":137.236,\"prompt_per_token_ms\":0.3002975929978118,\"prompt_per_second\":3330.0300212772163,\"predicted_n\":55,\"predicted_ms\":992.378,\"predicted_per_token_ms\":18.37737037037037,\"predicted_per_second\":54.41474921854375}}",
+  "finish_reason": "stop",
+  "seconds": 1.1409999998286366
+}

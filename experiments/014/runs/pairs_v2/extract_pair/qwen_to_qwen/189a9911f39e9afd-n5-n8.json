@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04624,0.05211,0.9519,0.94933]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04624,0.05211,0.45379,0.608]}]\nDescription: The image shows a decorative wedding cake topper, likely made of plastic or resin, set on a small, round, white cake or stand.\n\nThere are two figures: a bride and a groom, both dressed in white. The bride is on the left, and the groom is on the right. They are standing close together, facing each other, with their arms around each other’s waists. Their heads are close, suggesting they are kissing or about to kiss.\n\nAbove their heads is a large, heart-shaped arch. The arch is made of two curved, white, wing-like structures that meet at the top. The arch is decorated with small, clear, sparkling elements, possibly crystals or beads, and a central, larger, clear, faceted gemstone at the top point.\n\nThe figures are wearing white wedding attire. The bride has a veil and a tiara or headpiece. The groom has a small, white, feathered or wing-like accessory on his head. Both are wearing white dresses or suits with lace or ruffled details.\n\nThe topper is placed on a small, round, white cake or stand, which is decorated with white lace or ruffles around the base. The background is blurry, but appears to be a green plant or floral arrangement.\n\nThere is no indication of any action or interaction between the figures beyond their posed, romantic stance. The topper is a static decorative object, not a scene of action.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n5-n8.json",
+    "source_sha256": "dd2ecee1948b7279c0536166478a64d399ade941ba33375bf3013cd42bfc3fe6"
+  },
+  "utc": "2026-12-08T13:55:02Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738103,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":446,\"total_tokens\":458,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-t1Y91CtOeyFZMPXeiBXMkOH4xw1H7h6b\",\"timings\":{\"cache_n\":0,\"prompt_n\":446,\"prompt_ms\":124.398,\"prompt_per_token_ms\":0.27891928251121073,\"prompt_per_second\":3585.2666441582664,\"predicted_n\":12,\"predicted_ms\":172.26,\"predicted_per_token_ms\":15.659999999999998,\"predicted_per_second\":63.85696040868455}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

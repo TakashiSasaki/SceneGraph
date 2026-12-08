@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.50721,0.51521,0.9525,0.74652]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04691,0.04739,0.54223,0.95444]}]\nDescription: A tall glass of sparkling wine, filled with bubbles, sits in the foreground. Inside the glass, a strawberry is floating near the top, and a small, round, white object with miniature food items (possibly candied fruits or small pastries) is suspended in the liquid. A yellow straw is sticking out of the glass.\n\nIn the background, there are two small glass bowls on a dark, textured surface, likely a table. One bowl contains what looks like roasted peanuts or similar nuts, with a spoon resting inside. The other bowl holds small, golden-brown, cubed snacks, possibly fried or baked, with a spoon also in it.\n\nBehind the bowls, a white paper napkin or paper towel is visible, and further back, a blurred, light-colored object, possibly a napkin holder or part of a table setting.\n\nThere is no indication of any person or action occurring; the scene is static, showing food and drink arranged for consumption. No one is doing anything to anyone.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n6-n11.json",
+    "source_sha256": "0e53a71cd556bb323d750d724562ccb5dff3a3533523cf9a0e472687d315b53f"
+  },
+  "utc": "2026-12-08T14:12:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739122,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":365,\"total_tokens\":380,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-cHZ1mbLIFhm2jWy8vqU78wnLyuI08mt4\",\"timings\":{\"cache_n\":0,\"prompt_n\":365,\"prompt_ms\":139.222,\"prompt_per_token_ms\":0.3814301369863014,\"prompt_per_second\":2621.7120857335763,\"predicted_n\":15,\"predicted_ms\":263.598,\"predicted_per_token_ms\":18.82842857142857,\"predicted_per_second\":53.11117686780628}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

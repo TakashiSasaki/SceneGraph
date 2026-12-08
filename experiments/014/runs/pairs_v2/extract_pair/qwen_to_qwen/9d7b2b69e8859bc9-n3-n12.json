@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.52029,0.04648,0.95229,0.95359]},{\"id\":\"n12\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04562,0.04648,0.25896,0.62703]}]\nDescription: The image shows a close-up of a table setting, likely at a formal event or conference. Visible objects include:\n\n- A clear, empty wine glass with a long stem, positioned in the center-left of the frame.\n- A taller, clear, empty tumbler or water glass, placed to the right of the wine glass.\n- A white card or placard with text that reads “DIGITAS NEWFRONT 2012” in blue and black lettering. The card is resting on the table, partially under the tumbler.\n- The table surface is reflective, showing faint reflections of the glasses and the card.\n- In the blurred background, there are hints of other objects, including what appears to be a plate or dish, and possibly greenery or a plant.\n\nThere is no indication of any human activity or interaction. No one is present in the image, and no one is doing anything to anyone. The objects are stationary and arranged for a setting, likely for a conference or dinner event. The relationship between the objects is spatial: the wine glass is to the left of the tumbler, and the card is beneath the tumbler.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n3-n12.json",
+    "source_sha256": "4dfc240be1d8ed04ba25110ace90263c3a5c1416033bbdc07a4c68b997aed718"
+  },
+  "utc": "2026-12-08T13:53:39Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738019,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":398,\"total_tokens\":410,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-g7ItpmlZi6uoeWn8noDchTeVu1CFWCyf\",\"timings\":{\"cache_n\":0,\"prompt_n\":398,\"prompt_ms\":107.056,\"prompt_per_token_ms\":0.2689849246231156,\"prompt_per_second\":3717.6804662980126,\"predicted_n\":12,\"predicted_ms\":157.923,\"predicted_per_token_ms\":14.356636363636364,\"predicted_per_second\":69.65419856512351}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

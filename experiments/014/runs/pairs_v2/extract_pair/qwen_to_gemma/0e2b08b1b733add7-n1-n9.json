@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01,0.02051,0.402,0.95168]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.808,0.0,1.0,0.30253]}]\nDescription: In the image, a man with dark hair, wearing a beige t-shirt and dark pants, is crouched on a small red bicycle with white tires. He is holding the handlebars and appears to be adjusting or working on the bike. The bicycle has a distinctive design with a red frame, a yellow seat, and a visible chain and gear system.\n\nStanding nearby is another man wearing a blue vest over a green shirt and camouflage pants. He is standing with his hands clasped in front of him, watching the first man. He is wearing bright green and white sneakers.\n\nBehind them, several other people are standing on a sidewalk next to a brick wall. One person is wearing a black top and shorts, another is in brown pants and a dark top, and a third is in dark jeans and a white top. A brown leather bag and a black bag are on the ground near them. A traffic cone is also visible on the sidewalk.\n\nIn the background, several bicycles are parked against the brick wall, including a pink one and a black one with a light blue wheel. The scene appears to be an outdoor gathering or event, possibly involving bicycle repair or a demonstration. The man on the bike is the main focus, and the others are observing or standing by. No one is actively interacting with the man on the bike except for the man standing nearby, who is watching.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n1-n9.json",
+    "source_sha256": "b2a0b57c67b551722531d0c357a0e387b4a0ebca5e67d0af2e606b3628f49934"
+  },
+  "utc": "2026-12-08T14:06:03Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n9\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738765,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":429,\"total_tokens\":519,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WeUsC6cllT6pxzvApf5mj3Qk9CbAjiON\",\"timings\":{\"cache_n\":0,\"prompt_n\":429,\"prompt_ms\":130.364,\"prompt_per_token_ms\":0.3038787878787879,\"prompt_per_second\":3290.78579976067,\"predicted_n\":90,\"predicted_ms\":1566.505,\"predicted_per_token_ms\":17.6011797752809,\"predicted_per_second\":56.81437339810598}}",
+  "finish_reason": "stop",
+  "seconds": 1.7029999997466803
+}

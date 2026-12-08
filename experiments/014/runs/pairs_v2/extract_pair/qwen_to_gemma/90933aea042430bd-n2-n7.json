@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04623,0.06793,0.68623,0.99781]},{\"id\":\"n7\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.68623,0.04819,0.95386,0.19294]}]\nDescription: This is a black-and-white photograph of three people sitting on a wooden bench or platform outdoors, in front of a rustic building with wooden siding.\n\n- A woman with long, wavy hair is seated on the left. She is wearing a dark, off-the-shoulder dress and has a light-colored, possibly white, garment draped over her lap and legs. She is smiling and looking toward the right side of the frame, away from the camera. Her left arm is resting on her knee, and her right hand is on her thigh.\n\n- A man is seated to her right, wearing a light-colored, possibly beige or khaki, jacket over a lighter shirt, and a wide-brimmed hat. He is smiling and looking toward the camera. His left arm is resting on the bench, and his right hand is on his thigh. He appears to be leaning slightly toward the woman.\n\n- A third man stands behind the woman, partially obscured. He is wearing glasses and a dark, patterned shirt. He has his left arm around the woman’s shoulders, suggesting he is supporting or embracing her. He is looking toward the camera with a smile.\n\nThe three people are positioned close together, suggesting a casual or intimate moment. The woman and the man in the hat are seated side by side, while the man behind her stands behind them. The setting appears to be outdoors, possibly on a film set or in a rural location, given the rustic background and the clothing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n2-n7.json",
+    "source_sha256": "cc993bee6222803d3ba357374f2b33c3717f469a7160506025ee39f6bc29bf55"
+  },
+  "utc": "2026-12-08T14:11:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739061,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":469,\"total_tokens\":484,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5fZtERW3IsBiewgH9Mzdzb8p55OwHuzf\",\"timings\":{\"cache_n\":0,\"prompt_n\":469,\"prompt_ms\":136.875,\"prompt_per_token_ms\":0.2918443496801706,\"prompt_per_second\":3426.48401826484,\"predicted_n\":15,\"predicted_ms\":264.797,\"predicted_per_token_ms\":18.91407142857143,\"predicted_per_second\":52.87068962261656}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

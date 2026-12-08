@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04673,0.05004,0.4092,0.95388]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.78678,0.33739,0.95292,0.7449]}]\nDescription: The image shows a group of people seated at a table, likely in a restaurant or similar setting. The scene is blurry and low-resolution, making precise details difficult to discern.\n\n- A man in a light-colored shirt is seated on the left side of the frame. He is looking toward his right, at another person, and appears to be engaged in conversation.\n- To his right, another person is partially visible, with their face mostly obscured or turned away.\n- In the center of the table, there is a large, bright red floral arrangement, possibly a bouquet of roses or similar flowers.\n- Behind the man on the left, a woman with dark hair is visible, seated and looking forward or slightly to her right.\n- To the right of the red flowers, another person is partially visible, with their head turned toward the center of the table.\n- The table surface is visible, with what appears to be a glass or cup in front of the man on the left.\n- The background is indistinct, but appears to be a wooden or rustic interior.\n\nThere is no clear evidence of any direct action or interaction between the individuals beyond their seated positions and apparent engagement in conversation. The image does not show any one person actively doing something to another person. The relationships are not explicitly defined, but the arrangement suggests a social gathering or meal.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n4-n8.json",
+    "source_sha256": "5152e11a7b4bb069a20200c6d5a2c466ba88374ca14858c7fe3e9b8f3d0e80d7"
+  },
+  "utc": "2026-12-08T13:55:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738143,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":427,\"total_tokens\":439,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XbLlJqukSJrkohv3ZwFnxLF0XqnEvka2\",\"timings\":{\"cache_n\":0,\"prompt_n\":427,\"prompt_ms\":107.149,\"prompt_per_token_ms\":0.2509344262295082,\"prompt_per_second\":3985.1048539883714,\"predicted_n\":12,\"predicted_ms\":158.19,\"predicted_per_token_ms\":14.38090909090909,\"predicted_per_second\":69.5366331626525}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

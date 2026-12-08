@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.15373,0.31267,0.9541,0.95399]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04612,0.04646,0.08816,0.20107]}]\nDescription: In this image, there is a white, fluffy dog standing on green grass.\n\nIn the background, there are several objects and people:\n*   To the left, there is a piece of equipment, possibly a cart or stand, with a black frame and some visible parts that look like wheels or supports.\n*   Behind the dog and to the left, there is a large, brown, rolled-up object, possibly a blanket or mat.\n*   Further in the background, there are parts of people visible. One person, whose torso and legs are visible, is wearing dark clothing. Another person, whose lower body is visible, is wearing light-colored pants and dark tops.\n\nThe dog is standing on the grass, and the people and equipment are situated behind and around it. No direct actions between the dog and the people or objects are clearly visible; the dog appears to be standing still while the other elements are in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n6-n9.json",
+    "source_sha256": "b5e633c057cafebb54a1f036864746f1cb9df080d2358b087e8bd260839713c9"
+  },
+  "utc": "2026-12-08T14:16:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739383,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":357,\"total_tokens\":372,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QMKAnKtfOG9qaLjOf6p45cMFtXnUpsr9\",\"timings\":{\"cache_n\":0,\"prompt_n\":357,\"prompt_ms\":121.734,\"prompt_per_token_ms\":0.34099159663865547,\"prompt_per_second\":2932.6235891369706,\"predicted_n\":15,\"predicted_ms\":265.238,\"predicted_per_token_ms\":18.94557142857143,\"predicted_per_second\":52.78278376401571}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

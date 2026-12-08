@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04555,0.04611,0.17774,0.95345]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.83471,0.04611,0.95368,0.94049]}]\nDescription: This image displays a collection of decorative objects, primarily centered around a small, tiered serving stand.\n\n**Visible Objects:**\n\n*   **Blue/Teal Fabric:** A piece of bright blue or teal, somewhat sheer, crumpled fabric is draped over a glass or clear base in the foreground.\n*   **Tiered Serving Stand:** A small, white, ceramic or porcelain tiered stand is present. It has at least two visible tiers.\n*   **Contents on the Stand:** On the top tier of the stand, there is a white, fluffy substance (possibly cotton or sugar/icing) and two small, light-colored objects that resemble small figurines or candles.\n*   **Tall Glass Vases/Holders:** To the right of the stand, there are at least two tall, clear glass objects, possibly vases or decorative holders.\n*   **Metal Candlesticks/Holders:** On either side of the central arrangement, there are two matching, ornate metal objects that appear to be candlesticks or decorative holders. They have a dark base and a silver/metallic shaft.\n*   **Background:** The objects are set against a background that appears to be a dark, possibly natural or textured surface, with some lighter, possibly floral or leafy elements visible in the upper right.\n\n**Relationships and Actions:**\n\n*   The blue fabric is resting on a clear base in the foreground.\n*   The tiered stand is positioned centrally among the other objects.\n*   The small figurines/objects are placed *on* the top tier of the stand.\n*   The tall glass holders and the metal candlesticks are arranged *around* the central tiered stand.\n\n**Who does what to whom:**\n\nThere are no living beings depicted in the image, so no actions are being performed by people or animals upon the objects. The objects are simply arranged together for display.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n9-n10.json",
+    "source_sha256": "674d055390a737d62c9f5a45024ff9a8a33b41a1a35b2064978417b243ce4c6a"
+  },
+  "utc": "2026-12-08T14:24:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739878,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":549,\"total_tokens\":564,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-neyVsL0gGQP2GshgE1mUpEoCvHb2EEVp\",\"timings\":{\"cache_n\":0,\"prompt_n\":549,\"prompt_ms\":154.975,\"prompt_per_token_ms\":0.28228597449908926,\"prompt_per_second\":3542.506855944507,\"predicted_n\":15,\"predicted_ms\":266.873,\"predicted_per_token_ms\":19.06235714285714,\"predicted_per_second\":52.45940953187471}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

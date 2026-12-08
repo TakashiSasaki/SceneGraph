@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.48422,0.26082,0.9547,0.95154]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05524,0.04859,0.40119,0.49234]}]\nDescription: The image is somewhat blurry, but the visible objects appear to be various containers, possibly bottles or jars, arranged together.\n\nHere is a description of the visible objects and their relationships:\n\n*   **Containers:** There are several containers visible.\n    *   One container on the left has a green top or lid and a light-colored body.\n    *   Next to it, there is a larger, orange-colored container with visible text on its label.\n    *   To the right of the orange container, there is a red container with a white lid.\n    *   Below the red container, there is another container with a purple label.\n*   **Foreground Element:** A dark, curved object runs across the lower right portion of the image, partially obscuring the containers underneath it. This object appears to be part of a larger structure or surface.\n\n**Relationships and Actions:**\n\n*   The containers are positioned next to and behind each other.\n*   The dark, curved object in the foreground is positioned in front of the containers.\n\n**Who does what to whom:**\n\nThere are no discernible people or active agents in the image, so no actions are being performed by one entity upon another. The objects are simply arranged in a static grouping.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n7-n9.json",
+    "source_sha256": "a7b262b9805874f5c296d58ed1e9a6baea456f769a84cca02a550e00a9b3f8e2"
+  },
+  "utc": "2026-12-08T14:16:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739386,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":424,\"total_tokens\":439,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ZK2RYPk4IWsbdXA6CYdzqHYT4HfSacgf\",\"timings\":{\"cache_n\":0,\"prompt_n\":424,\"prompt_ms\":129.549,\"prompt_per_token_ms\":0.30554009433962265,\"prompt_per_second\":3272.89288222989,\"predicted_n\":15,\"predicted_ms\":266.614,\"predicted_per_token_ms\":19.043857142857142,\"predicted_per_second\":52.51037079823266}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

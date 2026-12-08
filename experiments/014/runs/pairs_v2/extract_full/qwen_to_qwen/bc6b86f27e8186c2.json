@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.156,0.0,0.999,1.0]},{\"id\":\"n2\",\"label\":\"hat\",\"bbox\":[0.2,0.0,0.716,0.425]}]\nDescription: A man is standing outdoors, smiling at the camera. He is wearing a light-colored, pinstriped suit jacket over a white collared shirt. Around his neck is a colorful bow tie with a geometric, abstract pattern in yellow, red, blue, and green. A pair of eyeglasses hangs from the collar of his shirt, resting just below the bow tie. He is also wearing a light-colored, woven straw hat with a wide brim and a solid green band around the base of the crown. The man has a white beard and mustache and is looking directly at the camera. The background is out of focus but shows green and purple foliage, suggesting a garden or park setting. No one else is visible in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\bc6b86f27e8186c2-description.json",
+    "source_sha256": "f2a3845de25788b084de34c85ae7540b8a52a98612c170c33a6597a47d3170cb"
+  },
+  "utc": "2026-12-08T13:56:43Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738204,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":44,\"prompt_tokens\":280,\"total_tokens\":324,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Af2DDIXq0l1emYZ460jKuWqjV1hLHlUn\",\"timings\":{\"cache_n\":0,\"prompt_n\":280,\"prompt_ms\":77.885,\"prompt_per_token_ms\":0.2781607142857143,\"prompt_per_second\":3595.0439750914807,\"predicted_n\":44,\"predicted_ms\":587.604,\"predicted_per_token_ms\":13.665209302325582,\"predicted_per_second\":73.1785352039809}}",
+  "finish_reason": "stop",
+  "seconds": 0.6880000000819564
+}

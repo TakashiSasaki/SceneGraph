@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85815,0.04611,0.95367,0.38953]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04739,0.32397,0.39169,0.95148]}]\nDescription: The image shows a street scene with several people on bicycles.\n\nIn the foreground, a person wearing a gray long-sleeved shirt and blue jeans is riding a bicycle. The person is seen from behind, holding the handlebars and looking forward. The bicycle has a wire basket in the front.\n\nTo the left, another person is riding a bicycle. This person is wearing a green and white striped shirt and a cap. They are looking toward the camera.\n\nIn the background, further down the street, a third person is riding a bicycle. This person is wearing a dark shirt and is carrying a basket on the front of their bike.\n\nThe scene takes place on a paved street with buildings and trees visible in the background. The people are all riding their bikes in the same direction, presumably along the street. There is no visible interaction or direct action between any of the individuals; they are all independently riding their bikes.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n5-n11.json",
+    "source_sha256": "6bc32a7dcdf39c48d2cc2f2cc28cae16c130f197c5767ac74ccfc7fcc3077fc2"
+  },
+  "utc": "2026-12-08T13:50:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n11\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737810,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":135,\"prompt_tokens\":344,\"total_tokens\":479,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ogdxFUcERrYQtneRYtG8rtYB9VW90QDb\",\"timings\":{\"cache_n\":0,\"prompt_n\":344,\"prompt_ms\":96.051,\"prompt_per_token_ms\":0.27921802325581396,\"prompt_per_second\":3581.430698274875,\"predicted_n\":135,\"predicted_ms\":1709.803,\"predicted_per_token_ms\":12.759723880597015,\"predicted_per_second\":78.37160187460192}}",
+  "finish_reason": "stop",
+  "seconds": 1.8279999997466803
+}

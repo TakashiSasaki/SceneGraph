@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.0482,0.05735,0.25673,0.74035]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.75942,0.58098,0.95305,0.94525]}]\nDescription: The image is blurry and low-resolution, making precise details hard to discern.\n\nVisible objects:\n- A person wearing a blue hat (possibly a fedora or similar style) is on the left side of the frame. Their face is not visible.\n- To the right, another person is partially visible, wearing a light-colored (possibly white or light gray) cap or hat.\n- Behind them is a dark, vertical-barred structure, possibly a fence, gate, or window grille.\n\nRelationships and actions:\n- The two people are standing next to each other, facing forward or slightly toward the camera.\n- The person on the left is not interacting with the person on the right; there is no visible action or movement between them.\n- The structure behind them is stationary and serves as a backdrop.\n\nNo specific actions are visible, and no clear interaction is occurring between the two individuals. The image appears to be a candid shot of two people in front of a barred structure.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n11-n12.json",
+    "source_sha256": "d816ddb6e8dd157f210bb865385db5957e57dc1c11b233b3fe4a2e0a0252ba46"
+  },
+  "utc": "2026-12-08T13:52:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737937,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":355,\"total_tokens\":367,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KXzKnlifQgP1660pr5PQmdnFNUWC2USi\",\"timings\":{\"cache_n\":0,\"prompt_n\":355,\"prompt_ms\":96.487,\"prompt_per_token_ms\":0.27179436619718306,\"prompt_per_second\":3679.252127229575,\"predicted_n\":12,\"predicted_ms\":159.218,\"predicted_per_token_ms\":14.474363636363636,\"predicted_per_second\":69.08766596741575}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

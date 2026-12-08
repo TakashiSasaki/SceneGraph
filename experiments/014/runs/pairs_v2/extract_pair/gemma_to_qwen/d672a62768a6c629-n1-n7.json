@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.2716,0.95127,1.0]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01455,0.04864,0.21818,0.48346]}]\nDescription: In the image, there is a cyclist in the foreground, wearing a white and blue cycling kit with the text \"FRANÇAISE DES JEUX\" visible. This cyclist is leaning forward over a bicycle, suggesting they are in the act of riding or preparing to ride.\n\nThe bicycle is visible beneath the cyclist, and it appears to be a racing bicycle.\n\nIn the background, there are several other people standing or walking. These individuals are spectators or other participants. They are dressed in various casual and athletic clothing.\n\nThe relationship between the cyclist and the background figures is that the cyclist is the primary subject in the foreground, while the other people are in the background, observing or present in the environment.\n\nNo specific actions are clearly depicted between the cyclist and the background figures; the cyclist is focused on the bike, and the background figures are generally standing or observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n1-n7.json",
+    "source_sha256": "fc5f32d8d918771b6444d9aa7e4bc7a86e17e03dd5488b9e77c1da8a05a3ce7a"
+  },
+  "utc": "2026-12-08T13:59:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738375,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":323,\"total_tokens\":335,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-e72fwEOOqncbe6l6kzAgvOCrXbTk41Aq\",\"timings\":{\"cache_n\":0,\"prompt_n\":323,\"prompt_ms\":100.4,\"prompt_per_token_ms\":0.3108359133126935,\"prompt_per_second\":3217.131474103586,\"predicted_n\":12,\"predicted_ms\":174.579,\"predicted_per_token_ms\":15.870818181818182,\"predicted_per_second\":63.00872384421952}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.048,0.04684,0.16667,0.5299]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.65867,0.30284,1.0,0.95286]}]\nDescription: This image depicts a meeting or presentation setting with several people present.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least seven visible people.\n    *   A man on the far left, wearing a light-colored shirt and tie, is seated at a table.\n    *   A woman next to him, wearing a dark top, is seated at the table.\n    *   A woman in the center-left, wearing a light top, is seated at the table.\n    *   A man in the center-right, wearing a light shirt and tie, is standing and appears to be presenting or speaking.\n    *   A woman to the right of the speaker, wearing a dark top, is seated.\n    *   A man in the foreground, facing away from the camera, is seated at a table.\n    *   Other individuals are partially visible in the background.\n*   **Furniture:** There are several tables visible, some of which are covered with dark cloths.\n*   **Objects on Tables:** There are papers, notebooks, and possibly water bottles on the tables.\n*   **Background:** The background includes a plain wall and what appears to be a doorway or partition with a dark brown surface.\n\n**Relationships and Actions:**\n\n*   The man in the center-right (the speaker) is standing and addressing the seated individuals.\n*   The seated individuals appear to be listening to the speaker.\n*   The people are gathered around tables, suggesting a formal meeting or discussion.\n*   The man in the foreground is seated at a table, facing the general direction of the speaker and other attendees.\n\n**Summary of Interactions:**\n\nThe man standing is presenting or speaking to the group of seated attendees. The attendees are positioned to receive the information being presented.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n2-n7.json",
+    "source_sha256": "991489ac2f8c2f00b0f960dc80c31bfb31d98e9574484ee86aee6b2f5cf6dc02"
+  },
+  "utc": "2026-12-08T14:19:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739549,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":533,\"total_tokens\":548,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-nfzoQ8sBCRI7RIkaGbcBJyDNM4XqtBo9\",\"timings\":{\"cache_n\":0,\"prompt_n\":533,\"prompt_ms\":162.738,\"prompt_per_token_ms\":0.30532457786116324,\"prompt_per_second\":3275.2030871707902,\"predicted_n\":15,\"predicted_ms\":225.558,\"predicted_per_token_ms\":16.111285714285714,\"predicted_per_second\":62.06829285593949}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.85208,0.18195,0.9534,0.93648]},{\"id\":\"n12\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04558,0.05107,0.14285,0.95188]}]\nDescription: The image is a close-up, somewhat blurry photograph featuring several objects on a light-colored surface, possibly a table.\n\nVisible objects include:\n*   A **wine glass** containing a light-colored liquid, positioned toward the left side of the frame.\n*   A **piece of fabric or clothing** with a dark pattern (possibly black and white or dark and light) draped or laid out in the center.\n*   A **light-colored, possibly textured object** (perhaps a piece of cloth or paper) underneath the dark fabric.\n*   A **small, dark object** (possibly an animal or a piece of debris) near the bottom center.\n*   A **glass or container** with a light-colored liquid, visible on the right side.\n*   A **bright light source** in the lower left corner, causing a lens flare or strong glare.\n\n**Relationships and Actions:**\nThere are no clear actions depicted where one object is actively doing something to another. The objects are simply placed in proximity to each other on the surface. The wine glass and the glass on the right are near each other, and the fabric is situated between them.\n\n**Uncertainties:**\nIt is uncertain what the small dark object is, or the exact nature of the light-colored surface.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n11-n12.json",
+    "source_sha256": "69fc66651a85526c565cefc602fccf92f1a6d4dd56ce702247165e951c469a8b"
+  },
+  "utc": "2026-12-08T14:25:44Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739944,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":438,\"total_tokens\":453,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-kedngWS3UzSncfEG1DgKnu1aKAI3V3IL\",\"timings\":{\"cache_n\":0,\"prompt_n\":438,\"prompt_ms\":132.187,\"prompt_per_token_ms\":0.30179680365296807,\"prompt_per_second\":3313.487710591813,\"predicted_n\":15,\"predicted_ms\":264.503,\"predicted_per_token_ms\":18.893071428571428,\"predicted_per_second\":52.929456376676264}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

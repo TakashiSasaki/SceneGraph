@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.65921,0.04648,0.95333,0.95359]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04553,0.04648,0.19078,0.62703]}]\nDescription: The image shows a close-up of a table setting, likely at a formal event or conference. Visible objects include:\n\n- A clear wine glass with a long stem, positioned in the center of the frame.\n- A tall, clear water glass to the right of the wine glass.\n- A white paper or card with text printed on it: “DIGITS NEWFRONT 2012”. The text is in blue and black, and the card appears to be placed on a napkin or placemat.\n- A fork, partially visible on the left side of the frame, resting on the table.\n- The background is blurred but shows other glasses, a white bowl or cup, and some greenery, suggesting a decorated table.\n\nThere is no indication of any person or action occurring. No one is doing anything to anyone. The objects are stationary, arranged for a meal or event. The focus is on the table setting, with the “DIGITS NEWFRONT 2012” card suggesting the event’s name or theme.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n3-n10.json",
+    "source_sha256": "3d5b94675482348ad7a71254deb4b47883cd733ceb829a38879cdae3b870e635"
+  },
+  "utc": "2026-12-08T14:11:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739085,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":380,\"total_tokens\":395,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-lqyAjIjiqa21yHKzxnDApR1xoi3PWtw1\",\"timings\":{\"cache_n\":0,\"prompt_n\":380,\"prompt_ms\":127.619,\"prompt_per_token_ms\":0.3358394736842105,\"prompt_per_second\":2977.6130513481535,\"predicted_n\":15,\"predicted_ms\":265.94,\"predicted_per_token_ms\":18.995714285714286,\"predicted_per_second\":52.643453410543735}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.68463,0.04596,1.0,0.38062]},{\"id\":\"n6\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04846,0.62062,0.66968,0.95396]}]\nDescription: In this image, there are several visible objects arranged on a wooden surface.\n\nThe most prominent object is a silver, cylindrical metal container, which appears to be a sugar or creamer dispenser, sitting on a small, round, metallic base or saucer.\n\nBelow this metal container is a glass cup or small bowl containing a dark liquid, likely coffee. This glass cup is resting on a white, round plate.\n\nThe wooden surface upon which these items are placed is visible in the foreground and around the objects.\n\nIn the background, there are some green plants with large leaves, suggesting an indoor or semi-outdoor setting. There is also a light-colored, folded or draped fabric object visible behind the plants, possibly a napkin or part of furniture.\n\nThere are no people visible performing actions in the image, so no one is described as doing anything to anyone else.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1172ad179f7d27c6-n2-n6.json",
+    "source_sha256": "438984c71112fbeb2d15469dd89f910c5605fed187d7ea4a3a31177b7c7a2406"
+  },
+  "utc": "2026-12-08T14:25:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739949,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":337,\"total_tokens\":352,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-vwTm6sX5hGKtfvshTAtQ3sncPvWdAYhA\",\"timings\":{\"cache_n\":0,\"prompt_n\":337,\"prompt_ms\":117.751,\"prompt_per_token_ms\":0.34940949554896145,\"prompt_per_second\":2861.971448225492,\"predicted_n\":15,\"predicted_ms\":262.702,\"predicted_per_token_ms\":18.76442857142857,\"predicted_per_second\":53.29232362144179}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

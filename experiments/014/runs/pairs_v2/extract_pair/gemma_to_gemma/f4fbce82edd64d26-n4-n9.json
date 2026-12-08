@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04874,0.05004,0.38448,0.95388]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.86011,0.07616,1.0,0.57771]}]\nDescription: The image is a close-up, somewhat blurry photograph featuring several people gathered together, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   There are multiple individuals visible, though their features are not entirely clear due to the image quality.\n*   In the foreground, there is a table surface, on which some objects are placed.\n*   There are dishes or items on the table, some of which appear to be food or serving ware.\n*   One person in the center-left foreground is wearing a light-colored shirt and appears to be looking toward the center of the group.\n*   Another person, slightly behind and to the right of the first, is wearing a bright red top.\n*   Several other people are visible in the background, some seated and some standing.\n\n**Relationships and Actions:**\n\n*   The people are gathered in close proximity, suggesting they are interacting socially.\n*   The people are positioned around a table, implying they are sharing a meal or conversation.\n*   It is not possible to definitively state who is doing what to whom, as the actions are not clearly defined. Some people appear to be looking at others, but specific interactions (like giving or receiving something) cannot be confirmed.\n\n**Summary:**\n\nThe image shows a group of people gathered around a table, likely socializing or dining. The relationships are those of a group gathering, but specific actions between individuals are unclear due to the image quality.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n4-n9.json",
+    "source_sha256": "adc58083aefca7d926bbc0be3d116b75e7c5adaae9b240869c0494cf5c1f8e69"
+  },
+  "utc": "2026-12-08T14:25:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739930,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":464,\"total_tokens\":479,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-eSeTnvEaCaPAh0tt7fCq6T3oCrkSnjec\",\"timings\":{\"cache_n\":0,\"prompt_n\":464,\"prompt_ms\":135.706,\"prompt_per_token_ms\":0.2924698275862069,\"prompt_per_second\":3419.156116899769,\"predicted_n\":15,\"predicted_ms\":262.657,\"predicted_per_token_ms\":18.761214285714285,\"predicted_per_second\":53.30145398751985}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

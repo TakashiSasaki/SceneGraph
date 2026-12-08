@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04758,0.1295,0.97978,0.9728]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.43178,0.04789,0.65624,0.20334]}]\nDescription: The image shows a table covered with a white tablecloth that has a scalloped edge and a thin, reddish-brown trim. On top of the tablecloth, there are several decorative items:\n\n- Two ornate, silver-colored candlesticks or lamp bases, one on each side of the table, near the edge.\n- A clear glass vase or container, standing in the center-right area.\n- A white, ornate cake stand with a decorative, lacy edge, positioned near the center.\n- A blue, translucent, crinkled fabric or decorative bag, placed to the left of the cake stand.\n- A clear glass pedestal or bowl, partially visible behind the blue fabric.\n\nThe table is set against a plain wall, and the floor is a dark red or maroon color. The tablecloth drapes over the table’s edges, and the items are arranged as if for display or a celebration. No people are visible, and no actions are taking place. The objects are stationary and arranged in a decorative manner.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n1-n12.json",
+    "source_sha256": "684a85ba2007d31a1f9e341eed1a3e19cb2dad3db114537232a690a63afa2830"
+  },
+  "utc": "2026-12-08T14:13:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739214,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":373,\"total_tokens\":388,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-F6DStdRHhASoKfm60osBfUBC5msCTfE1\",\"timings\":{\"cache_n\":0,\"prompt_n\":373,\"prompt_ms\":137.709,\"prompt_per_token_ms\":0.3691930294906166,\"prompt_per_second\":2708.610185245699,\"predicted_n\":15,\"predicted_ms\":267.495,\"predicted_per_token_ms\":19.106785714285714,\"predicted_per_second\":52.33742686779192}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

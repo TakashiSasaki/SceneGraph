@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04617,0.12384,0.3731,0.95347]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.70704,0.0464,0.95457,0.61213]}]\nDescription: This is a photo of a formal meeting or hearing in a conference room. Several people are seated around tables, facing each other or in a semi-circle, suggesting a discussion or presentation.\n\n- On the left, a man in a dark suit and tie is seated in a black office chair. He is holding a pen and looking at a stack of papers on the table in front of him. He appears to be taking notes or preparing to speak.\n- Next to him, a man in a white shirt and tie is seated, facing a woman. He is looking at her, suggesting he is engaged in conversation with her.\n- The woman, wearing a black top and a scarf, is seated across from the man in the white shirt. She is looking at him, indicating she is actively participating in the discussion.\n- Behind them, a woman in a light-colored top is seated at a table, looking down at her phone or tablet.\n- To the right, a man in a pink shirt and tie is seated, holding a tablet or notebook. He is looking at the group, possibly listening or preparing to speak.\n- Next to him, a woman in a dark outfit is seated, also holding a tablet or notebook.\n- In the foreground, a man in a dark suit is seated, but his back is to the camera, so his actions are not visible.\n- The tables are covered with papers, notebooks, and water bottles. There are also nameplates on the tables, indicating the participants' roles or names.\n- The room has a door with a gold handle and a wall with a light switch, suggesting a professional or institutional setting.\n\nThe people are engaged in a discussion or meeting, with some taking notes, others listening, and a few looking at their devices. The overall atmosphere is formal and focused.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n1-n5.json",
+    "source_sha256": "7602d53f794125989b7a7537d0b07175ef6c0f552bd0607ecd5ce658c0faec33"
+  },
+  "utc": "2026-12-08T14:07:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738860,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":538,\"total_tokens\":553,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-oMQJSGOjceeWhVGq8eawQqkhihBsTM84\",\"timings\":{\"cache_n\":0,\"prompt_n\":538,\"prompt_ms\":158.057,\"prompt_per_token_ms\":0.29378624535315984,\"prompt_per_second\":3403.8353252307716,\"predicted_n\":15,\"predicted_ms\":270.087,\"predicted_per_token_ms\":19.29192857142857,\"predicted_per_second\":51.83514941481819}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

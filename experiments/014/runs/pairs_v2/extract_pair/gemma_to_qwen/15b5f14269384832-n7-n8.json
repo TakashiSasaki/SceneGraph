@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04594,0.05148,0.80078,0.94748]},{\"id\":\"n8\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.60183,0.05148,0.95291,0.89059]}]\nDescription: The image shows a person seated on a chair.\n\n**Visible Objects:**\n*   A person (whose upper body is visible, wearing a white shirt).\n*   A chair (dark in color, with visible legs and a seat).\n*   The person's legs and lower body, which are resting on the chair.\n*   A surface or table in the background (light-colored, possibly with some objects on it).\n\n**Relationships and Actions:**\n*   The person is sitting on the chair.\n*   The person's legs are positioned on the chair.\n\n**Who does what to whom:**\n*   The person is using the chair for support while sitting.\n\nThe image is somewhat cropped and blurry, so details about the person's exact posture or the objects on the table are unclear.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\15b5f14269384832-n7-n8.json",
+    "source_sha256": "a5b845b9a1fcaedb55ce3d1aa28278f03b66bb3e7173824c64863ab6e762e1ec"
+  },
+  "utc": "2026-12-08T13:58:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n7\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n8\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738312,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":318,\"total_tokens\":361,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OZZbxaj6wDdp0ck3GJPJQ39oD3OsHRDL\",\"timings\":{\"cache_n\":0,\"prompt_n\":318,\"prompt_ms\":89.383,\"prompt_per_token_ms\":0.28107861635220127,\"prompt_per_second\":3557.7235044695303,\"predicted_n\":43,\"predicted_ms\":575.104,\"predicted_per_token_ms\":13.692952380952383,\"predicted_per_second\":73.03026930781215}}",
+  "finish_reason": "stop",
+  "seconds": 0.6869999999180436
+}

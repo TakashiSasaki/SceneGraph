@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04758,0.32238,0.97978,0.97882]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.53289,0.04709,0.56524,0.10759]}]\nDescription: In this image, there is a white-clothed table set up, likely for an event.\n\nOn top of the table, there are several objects arranged:\n*   On the left, there is a tall, silver-colored candlestick or decorative stand with a white object (possibly a candle or decoration) on it.\n*   In the center, there is a tiered white cake stand holding a small, white, decorated object, possibly a cake or centerpiece.\n*   To the right of the cake stand, there is a tall, clear glass vase containing white flowers.\n*   On the far right, there is another tall, silver-colored candlestick or decorative stand.\n\nThe table itself is covered with a white tablecloth that has a draped edge.\n\nThe background shows a framed piece of artwork or a mirror with a green frame.\n\nNo people are visible in the image, so there is no action described regarding who does what to whom.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n1-n7.json",
+    "source_sha256": "1699ea67aaaaa908a29b9e101c2e103244ab194e91bf18daa2e1e0a4d496611c"
+  },
+  "utc": "2026-12-08T14:02:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738543,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":347,\"total_tokens\":359,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uKT6NlcazNUSYVUlhZCCM5ApzvJNGn9p\",\"timings\":{\"cache_n\":0,\"prompt_n\":347,\"prompt_ms\":103.506,\"prompt_per_token_ms\":0.29828818443804034,\"prompt_per_second\":3352.4626591695164,\"predicted_n\":12,\"predicted_ms\":159.957,\"predicted_per_token_ms\":14.541545454545455,\"predicted_per_second\":68.76848152941103}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

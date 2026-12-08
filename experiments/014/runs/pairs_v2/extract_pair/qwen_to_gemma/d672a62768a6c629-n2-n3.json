@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04714,0.04289,0.44613,0.94985]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.62371,0.11595,0.95351,0.95302]}]\nDescription: There are several people standing behind a metal barrier with a blue sign that has the word “franc” visible on it. The barrier is likely part of a crowd control setup, perhaps for an event or protest.\n\n- A man in a blue cap and light-colored jacket is leaning on the barrier with his hands. He is looking down and to his right, not at the camera.\n- A young boy in a dark jacket with red and white stripes stands behind the barrier, looking forward. He is holding a red bag or object.\n- An older man wearing a dark jacket, a red apron, and a flat cap is also leaning on the barrier. He is smiling and looking toward the camera.\n- To the left, a woman with dark hair is partially visible, looking away from the camera. She is wearing a blue jacket.\n- The barrier is made of metal poles and is positioned in front of the people, separating them from the area beyond.\n- The sign is blue with white lettering, and the visible portion reads “franc,” which may be part of a larger word like “francophone” or “francs” (French currency), or it could be a brand or event name.\n\nThere is no clear indication of who is doing what to whom. The people appear to be standing still, observing something in front of them, or waiting. No direct interaction or action is evident between them. The image is slightly blurry, making precise details difficult to discern.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n2-n3.json",
+    "source_sha256": "2da8fdd0f5f257661941f1aeeaba909069dfc98077fb599c99c84100013f1775"
+  },
+  "utc": "2026-12-08T14:08:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738929,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":466,\"total_tokens\":481,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-NikJs8mC13jvH25A6kSviIJVTqwHo57k\",\"timings\":{\"cache_n\":0,\"prompt_n\":466,\"prompt_ms\":138.377,\"prompt_per_token_ms\":0.2969463519313305,\"prompt_per_second\":3367.6116695693645,\"predicted_n\":15,\"predicted_ms\":263.015,\"predicted_per_token_ms\":18.786785714285713,\"predicted_per_second\":53.22890329448891}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

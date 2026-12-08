@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04709,0.25883,0.54763,0.95329]},{\"id\":\"n6\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.8533,0.04612,0.95455,0.24897]}]\nDescription: This is a black and white photograph depicting a scene involving horses and people, likely a historical or equestrian event.\n\n**Visible Objects and Relationships:**\n\n*   **Horses and Riders (Foreground/Center):** There is a dark-colored horse being ridden by a man in the center-left. This rider is wearing a hat and dark clothing. The horse is in motion, facing toward the right.\n*   **Horses and Riders (Background/Right):** Further back and to the right, there are at least two other horses and riders.\n    *   One rider, positioned slightly higher and further back, is visible, also mounted on a horse.\n    *   Another rider, positioned lower and more prominently on the right, is mounted on a lighter-colored (white or gray) horse. This rider is wearing a hat and appears to be holding something or wearing gear.\n*   **Ground:** All the subjects are situated on a grassy field.\n\n**Actions and Interactions:**\n\n*   The riders are mounted on their horses, suggesting they are traveling or participating in an activity together.\n*   The central rider is controlling the dark horse.\n*   The riders in the background are also controlling their respective horses.\n\n**Summary of Relationships:**\n\nThe image shows multiple individuals controlling horses across a grassy field. The central figure is clearly visible on a dark horse, while other figures are visible further back on other horses. No specific actions of one person directly affecting another person are clearly discernible, other than the general activity of riding.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\ccdde26daf772b7f-n4-n6.json",
+    "source_sha256": "72a3fa90063558242d78a4a51e594d35da8fa7e8536e5c847346563bcda1fa74"
+  },
+  "utc": "2026-12-08T14:21:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739698,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":480,\"total_tokens\":570,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-NWVlN2omQ8Aou11m4xoDk2P2dBvBD6Ag\",\"timings\":{\"cache_n\":0,\"prompt_n\":480,\"prompt_ms\":141.964,\"prompt_per_token_ms\":0.29575833333333335,\"prompt_per_second\":3381.1388802795077,\"predicted_n\":90,\"predicted_ms\":1601.759,\"predicted_per_token_ms\":17.99729213483146,\"predicted_per_second\":55.56391442158277}}",
+  "finish_reason": "stop",
+  "seconds": 1.7649999996647239
+}

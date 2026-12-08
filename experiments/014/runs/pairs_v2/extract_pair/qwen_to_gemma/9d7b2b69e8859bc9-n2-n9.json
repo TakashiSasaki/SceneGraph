@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0483,0.03467,0.3555,0.79394]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.62857,0.48191,0.95283,0.95343]}]\nDescription: The image shows a close-up, blurry view of a table setting, likely in a restaurant or dining room. The focus is shallow, so details are soft and indistinct.\n\nVisible objects include:\n- A dark bottle, possibly wine, with a gold-colored cap, positioned on the left.\n- A clear glass, likely a water glass, in the foreground, slightly out of focus.\n- Another glass, possibly a wine glass, behind the water glass, also blurred.\n- A green leafy plant or garnish on the right side of the frame.\n- A white surface, likely a tablecloth or plate, at the bottom of the image.\n\nThere is no indication of any action or interaction between objects. No person is visible, so no one is doing anything to anyone. The objects are stationary and arranged on a table. The blur suggests motion or a shallow depth of field, but no specific action is occurring.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n2-n9.json",
+    "source_sha256": "649c0046780d4be1ef91b663985e27ba359e114bf6fac105162835f16bc953d1"
+  },
+  "utc": "2026-12-08T14:11:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739081,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":352,\"total_tokens\":367,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-joA4wJUQPXpzF0EN7hxIotfJKwgOz5AX\",\"timings\":{\"cache_n\":0,\"prompt_n\":352,\"prompt_ms\":122.236,\"prompt_per_token_ms\":0.3472613636363637,\"prompt_per_second\":2879.6753820478416,\"predicted_n\":15,\"predicted_ms\":262.394,\"predicted_per_token_ms\":18.742428571428572,\"predicted_per_second\":53.35487854143006}}",
+  "finish_reason": "stop",
+  "seconds": 0.39000000013038516
+}

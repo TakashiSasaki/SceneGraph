@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.58101,0.73555,0.91492,0.95342]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.04562,0.95098,0.84448]}]\nDescription: The image shows a close-up of a scene with a horse, a rider, and two dogs.\n\n- A light-colored horse is standing, with a rider mounted on its back. The horse is wearing a bridle and has a rope or lead attached to its reins, which is lying on the ground. The horse’s head is turned slightly to the right, looking toward the viewer or slightly away.\n- The rider is seated on the horse, wearing a coat and boots. Their right hand is gripping the reins, and their left hand is holding a riding crop or similar object. The rider’s body is leaning forward slightly.\n- Two small dogs are on the ground near the horse’s front legs. One dog is dark-colored and is walking toward the right, with its head down. The other dog is lighter-colored and is standing near the dark dog, looking up at the horse or rider.\n- In the background, to the right, there is a partial view of another person, possibly a man, holding a long stick or pole. Only part of their body is visible.\n\nThe horse is being ridden by the rider, who is controlling it with reins and a crop. The dogs are on the ground, moving around the horse’s legs. The other person is standing nearby, holding a stick. The scene appears to be outdoors, on a flat, possibly muddy or dusty surface.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\a9e4e1c802bcaee5-n3-n5.json",
+    "source_sha256": "2dfae891408ac1f924be8d322d99bd57697ca03ff9508de5d30b9fc9b3447a8c"
+  },
+  "utc": "2026-12-08T14:08:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738902,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":450,\"total_tokens\":504,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FsNGS1LeEXsvDkPoGJxxYVJd2eYUGG9D\",\"timings\":{\"cache_n\":0,\"prompt_n\":450,\"prompt_ms\":133.818,\"prompt_per_token_ms\":0.2973733333333334,\"prompt_per_second\":3362.7763081199832,\"predicted_n\":54,\"predicted_ms\":960.221,\"predicted_per_token_ms\":18.117377358490565,\"predicted_per_second\":55.19562684007119}}",
+  "finish_reason": "stop",
+  "seconds": 1.1099999998696148
+}

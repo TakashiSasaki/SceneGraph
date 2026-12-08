@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.32822,0.603,0.95183]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.808,0.0,1.0,0.32275]}]\nDescription: In this image, there are several people and a bicycle visible.\n\n**People:**\n*   There is a man on the left, who appears to be riding or leaning on a red bicycle. He is wearing a light-colored t-shirt and dark pants.\n*   To the right of the man, there are several other individuals.\n*   One person in the center-right is wearing a blue top and camouflage pants. This person appears to be standing or walking.\n*   Other people are visible further in the background, some partially obscured.\n\n**Objects:**\n*   A red bicycle is prominent in the foreground. It has a front wheel with a silver hub and a chain mechanism visible.\n*   In the background, there are some brick walls and what looks like a paved area or sidewalk.\n*   To the far right, there is a bicycle leaning against something or standing upright.\n*   Near the center, there is a brown dog sitting or standing on the ground.\n*   There is a white and orange traffic cone visible near the center-left.\n\n**Relationships and Actions:**\n*   The man on the left is positioned next to the red bicycle. It is unclear if he is actively pedaling or just standing with it.\n*   The dog is near the center of the group of people.\n*   The people in the background are standing or walking in the area behind the bicycle and the man.\n*   The bicycle is resting on the paved ground.\n\nIn summary, a man is near a red bicycle, and several other people, including one in camouflage pants, are standing nearby, along with a dog and a traffic cone, in an outdoor setting with brick walls and other bicycles in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n7-n9.json",
+    "source_sha256": "fba67cec054d0854d45d5ecff2a57118d4bdd63afb15f9781a9577ea9ca3580e"
+  },
+  "utc": "2026-12-08T14:18:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739482,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":508,\"total_tokens\":523,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ExWdGLSSuGNb5u6WnR8LQx10aWaaoUvD\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":138.733,\"prompt_per_token_ms\":0.2730964566929134,\"prompt_per_second\":3661.709903195346,\"predicted_n\":15,\"predicted_ms\":272.638,\"predicted_per_token_ms\":19.474142857142855,\"predicted_per_second\":51.35014194646381}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

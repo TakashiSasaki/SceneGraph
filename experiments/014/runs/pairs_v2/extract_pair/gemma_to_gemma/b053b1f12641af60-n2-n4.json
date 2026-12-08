@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04929,0.04746,0.70481,0.90304]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.73535,0.08114,1.0,0.95356]}]\nDescription: This image shows a group of people gathered, likely at a social event or dinner.\n\n**Visible Objects and People:**\n\n*   There are several people visible, including at least four clearly distinguishable individuals.\n*   One man in the foreground is wearing a light blue, long-sleeved button-down shirt. He is looking towards the right side of the frame and smiling.\n*   To the man's left (viewer's left), there is another person whose face is partially visible, suggesting they are seated next to the man in the blue shirt.\n*   Behind the man in the blue shirt, there is another person whose face is visible, wearing a dark top.\n*   To the right, there is a woman with dark, curly hair. She is wearing a light-colored, possibly white or cream, dress. She appears to be looking towards the center or right.\n*   In the immediate foreground, there is a table surface. On this table, there are several objects:\n    *   A clear glass containing water or a clear liquid.\n    *   Another clear glass, possibly containing a beverage, with a straw in it.\n    *   A small, metallic object, possibly a sugar bowl or creamer.\n    *   Another glass, partially visible on the right.\n    *   Some cutlery or napkins are visible near the glasses.\n\n**Relationships and Actions:**\n\n*   The people are seated near each other around a table, suggesting they are interacting socially.\n*   The man in the blue shirt is smiling, indicating a positive mood or engagement with someone off-camera or to his right.\n*   The woman on the right is seated near the man in the blue shirt.\n*   The objects on the table (glasses, etc.) are placed on the table surface in front of the seated individuals.\n\n**Who does what to whom:**\n\n*   No direct actions between people are clearly depicted (e.g., one person is not actively serving another). They appear to be in the act of socializing or dining.\n*   The people are positioned relative to each other around the table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n2-n4.json",
+    "source_sha256": "c182e6fd178ff2403bd17dfac93801ed43fba33f5a6d515827f649d8dd7dc2c5"
+  },
+  "utc": "2026-12-08T14:23:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739823,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":602,\"total_tokens\":617,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ae6TTy2lcR6y2L2DQuv7EGPUcWNgAIeB\",\"timings\":{\"cache_n\":0,\"prompt_n\":602,\"prompt_ms\":168.461,\"prompt_per_token_ms\":0.2798355481727575,\"prompt_per_second\":3573.5274039688707,\"predicted_n\":15,\"predicted_ms\":266.149,\"predicted_per_token_ms\":19.01064285714286,\"predicted_per_second\":52.60211385351814}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85247,0.04621,0.9541,0.80469]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04572,0.31279,0.24264,0.95068]}]\nDescription: In this image, there are several people and some objects visible in an outdoor setting, likely a paved area or walkway.\n\n**People:**\n*   There are at least seven people visible.\n*   In the foreground, there is a person with blonde hair, facing toward the right side of the image.\n*   To the left, there is a person wearing a dark top and light pants, standing near a bicycle.\n*   Next to this person, there is another individual wearing a dark top and light pants, who appears to be standing near the bicycle.\n*   Further back, there are several other individuals standing or walking.\n    *   One person is wearing a dark top and light pants, standing near the center-right.\n    *   Another person is wearing a dark top and light pants, standing to the right of the previous person.\n    *   A person in a light top and dark pants is visible further to the right.\n    *   Another person is visible near the far right edge.\n\n**Objects:**\n*   There is at least one bicycle visible on the left side of the image. It has wheels and a frame.\n*   The ground is paved.\n*   In the background, there are buildings visible.\n\n**Relationships and Actions:**\n*   The people are positioned in relation to each other in a group setting, but no specific interactions (like touching or direct communication) are clearly visible between all individuals.\n*   The bicycle is positioned near the people on the left side.\n*   The people are standing or walking on the paved ground in front of the buildings.\n\n**Summary of Actions:**\nNo definitive actions are clearly depicted between the people; they appear to be gathered or moving through the area.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n9-n11.json",
+    "source_sha256": "1d656e7a395046e11bfd0dd403c5b74b63b4bcf7470ca8be5886f107f0cce07e"
+  },
+  "utc": "2026-12-08T14:17:30Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739450,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":528,\"total_tokens\":543,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5vRcmE4ybuKf0uOGHsPlRYNAMBjvgpSO\",\"timings\":{\"cache_n\":0,\"prompt_n\":528,\"prompt_ms\":156.727,\"prompt_per_token_ms\":0.2968314393939394,\"prompt_per_second\":3368.915375142764,\"predicted_n\":15,\"predicted_ms\":263.906,\"predicted_per_token_ms\":18.850428571428573,\"predicted_per_second\":53.04919175767129}}",
+  "finish_reason": "stop",
+  "seconds": 0.45399999991059303
+}

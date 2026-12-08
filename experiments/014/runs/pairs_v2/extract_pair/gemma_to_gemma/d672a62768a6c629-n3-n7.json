@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.7993,0.073,0.95231,0.95306]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0107,0.04629,0.1605,0.76602]}]\nDescription: This image captures a scene involving several people, likely athletes or participants in an event, and some visible equipment.\n\n**Visible Objects and People:**\n\n*   **People:** There are numerous people visible, some in the foreground and others in the background.\n    *   In the foreground, there is a person wearing a white and blue uniform with the text \"FRANÇAISE DES JEUX\" and a blue cap. This person appears to be in motion or posed for the photo.\n    *   In the background, there are several other individuals standing or walking. Some are wearing casual clothing, while others might be associated with the event.\n*   **Equipment/Objects:**\n    *   A blue barrier or sign is prominent in the lower right foreground, displaying the word \"franc\" (likely part of \"france\").\n    *   There are some metal railings or barriers separating the foreground from the background area.\n    *   In the background, there are structures that look like bleachers or stadium seating, and some vertical poles or posts.\n\n**Relationships and Actions:**\n\n*   The person in the foreground (wearing the white/blue uniform) is the most clearly focused subject. They are positioned in front of the blue sign.\n*   The other people in the background are situated behind the foreground action, separated by barriers. Their specific interactions with the foreground subject are not clearly discernible.\n*   No direct action is clearly depicted where one person is actively doing something *to* another person. The scene appears to be a moment captured during or around an organized event.\n\n**Summary:**\n\nThe image shows a person in athletic gear in the foreground, positioned near a blue sign, with several other people visible in the background behind barriers. The relationship is one of proximity within an event setting, but specific interactions are unclear.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n3-n7.json",
+    "source_sha256": "b6428ce64d926451c8dc1bc3b582e1fdc9de782c17f62fabfe73d738b84e56d4"
+  },
+  "utc": "2026-12-08T14:20:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739614,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":536,\"total_tokens\":551,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pZXUFUjPKhUw57MzjNGm5i7g2Zg6TTUt\",\"timings\":{\"cache_n\":0,\"prompt_n\":536,\"prompt_ms\":155.039,\"prompt_per_token_ms\":0.2892518656716418,\"prompt_per_second\":3457.1946413483065,\"predicted_n\":15,\"predicted_ms\":266.027,\"predicted_per_token_ms\":19.00192857142857,\"predicted_per_second\":52.626237186451}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

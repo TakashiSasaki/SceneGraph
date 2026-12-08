@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.25568,1.0,1.0]},{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.748,0.04818,0.875,0.3459]}]\nDescription: In this image, there is a dark, textured table surface upon which several objects are placed.\n\nThe visible objects include:\n*   A tall, clear glass containing a light-colored, bubbly beverage, possibly champagne or sparkling wine. This glass is prominently featured in the center-right.\n*   A small plate or dish containing several pieces of food, possibly appetizers or snacks, situated near the top center of the image.\n*   A small bowl filled with small, brown, irregularly shaped items, located to the left of the tall glass.\n*   Another small bowl, similar to the first, containing more of the same small, brown items, located to the right of the tall glass.\n*   A bowl filled with golden-brown, crispy-looking chips or crackers, positioned in the lower left corner.\n*   A white cloth or napkin, partially visible in the upper left, draped over something.\n*   A white object, possibly a cup or small dish, visible in the upper right background.\n*   A small white piece of paper or napkin is visible beneath the small plate in the upper center.\n\n**Relationships and Actions:**\n\n*   The food items (chips, small brown items, and the items on the small plate) are resting *on* the dark table surface.\n*   The tall glass is resting *on* the dark table surface.\n*   The white cloth/napkin is positioned *near* the upper left area of the table.\n*   The small bowls and the plate are arranged *around* the tall glass on the table.\n\n**Who does what to whom:**\n\nThere are no people visible in the image, so it is not possible to describe who does what to whom. The objects are static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n2-n5.json",
+    "source_sha256": "ea3b999e47be045bf1eeb1fa4f4285eaa2b7f4a629659fe5ed073bbe0e3476b6"
+  },
+  "utc": "2026-12-08T14:22:43Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739764,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":511,\"total_tokens\":526,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1dIXXQtFNAZTHwLq06wOpOt3DvozkmWp\",\"timings\":{\"cache_n\":0,\"prompt_n\":511,\"prompt_ms\":140.173,\"prompt_per_token_ms\":0.2743111545988258,\"prompt_per_second\":3645.4952094911287,\"predicted_n\":15,\"predicted_ms\":268.966,\"predicted_per_token_ms\":19.211857142857145,\"predicted_per_second\":52.05118862607169}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

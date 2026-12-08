@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.3791,0.0,0.94992,0.6281]},{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.2855,0.80613,0.95072]}]\nDescription: The image shows a stack of thin, light-colored wooden planks resting on a flat surface, possibly a workbench. The planks are covered with a white, powdery substance, which could be sawdust or a coating. A small, dark nail or pin is embedded in the top plank.\n\nBehind the planks, a clear plastic bottle with a label is partially visible. The bottle appears to be empty or nearly empty, and its cap is not visible. To the right of the bottle, a yellow and black object, possibly a container or packaging, is partially in view.\n\nA metal tool, perhaps a screwdriver or a similar implement, lies on the surface next to the planks, angled toward them.\n\nThere is no indication of any person or action occurring in the image. No one is doing anything to anyone. The objects are stationary and arranged in a casual, possibly workshop or crafting environment.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\554fd125a75491c5-n2-n6.json",
+    "source_sha256": "944f42e35de253c51d298bad700e0ed1563291d7e571567c610310981d4d66fa"
+  },
+  "utc": "2026-12-08T13:54:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738054,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":333,\"total_tokens\":345,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-djQv1LCk2MOwqya1EjaaytAEgli517bO\",\"timings\":{\"cache_n\":0,\"prompt_n\":333,\"prompt_ms\":104.125,\"prompt_per_token_ms\":0.3126876876876877,\"prompt_per_second\":3198.079231692677,\"predicted_n\":12,\"predicted_ms\":177.862,\"predicted_per_token_ms\":16.169272727272727,\"predicted_per_second\":61.84570059934106}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

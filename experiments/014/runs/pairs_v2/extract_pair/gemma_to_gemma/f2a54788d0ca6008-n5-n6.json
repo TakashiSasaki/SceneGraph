@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.38772,0.0,0.95306,0.8678]},{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04639,0.12583,0.45883,0.95024]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n* There are at least two people visible. One person is partially visible in the foreground on the left, with their arm and shoulder in the frame.\n* Another person is seated at a table in the background. This person is wearing a white shirt and dark pants.\n\n**Objects:**\n* There is a dark-colored table in the background where the seated person is located.\n* On the table, there are some small, light-colored objects, possibly cups or dishes.\n* There are several dark, curved metal or plastic chairs surrounding the table. One chair is prominently visible in the foreground on the right.\n\n**Relationships and Actions:**\n* The person in the background is seated in one of the chairs at the table.\n* The person in the foreground is positioned near the table and chairs, but their specific action toward the other elements is unclear.\n* The objects (table, chairs, cups) are arranged around the seated person.\n\n**Summary of Interactions:**\nThe seated person is occupying a chair at a table. The foreground person is near this setting. No direct actions between the people or objects can be definitively stated beyond the arrangement of the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n5-n6.json",
+    "source_sha256": "ac1044825a24e72fe307e51b60fcddeb6a5188f4054a8373d600dbc6c8acdc13"
+  },
+  "utc": "2026-12-08T14:19:55Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739595,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":416,\"total_tokens\":431,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-V2Yb6nhybZoF05QE6ad1of9UPKUgdFHJ\",\"timings\":{\"cache_n\":0,\"prompt_n\":416,\"prompt_ms\":125.533,\"prompt_per_token_ms\":0.30176201923076923,\"prompt_per_second\":3313.8696597707376,\"predicted_n\":15,\"predicted_ms\":260.86,\"predicted_per_token_ms\":18.632857142857144,\"predicted_per_second\":53.668634516598935}}",
+  "finish_reason": "stop",
+  "seconds": 0.39099999982863665
+}

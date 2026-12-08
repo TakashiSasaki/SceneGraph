@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04791,0.0,0.24926,0.95182]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.72387,0.0,1.0,0.68989]}]\nDescription: This image shows a group of people and some objects in an outdoor setting.\n\n**Visible Objects and People:**\n\n*   There are several people visible, though some are partially obscured.\n*   One person in the center is wearing a blue shirt and camouflage pants. This person appears to be standing upright.\n*   To the left, there is a person wearing dark clothing, including what looks like a dark top and black shorts or pants. This person is partially visible.\n*   To the right, there is another person wearing a light-colored top (possibly white or light gray) and dark pants.\n*   In the foreground, at the bottom left, there is a brown dog.\n*   In the background, there are several objects:\n    *   A brick wall is visible behind the people.\n    *   There are at least two bicycles visible on the right side. One has a visible wheel and frame.\n    *   There is a circular, light-colored object on the ground near the bicycles.\n    *   There are some bags or objects near the feet of the people on the left.\n\n**Relationships and Actions:**\n\n*   The people are standing near each other in a group.\n*   The dog is in the foreground, near the people.\n*   The bicycles and wall form the background setting for the people.\n\n**Who does what to whom:**\n\n*   There are no clear actions depicted where one person is actively doing something to another person. The people appear to be standing or gathered.\n*   The dog is present near the people, but its specific interaction with any individual is not clearly visible.\n\n**Uncertainties:**\n\n*   The exact relationship between the people (e.g., friends, family) is uncertain.\n*   The specific actions of the people (e.g., talking, waiting) are not clearly discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n3-n9.json",
+    "source_sha256": "6086611260cd6b7dc79175242c0391368b3284fbb3f87674d07b5e29ac307c08"
+  },
+  "utc": "2026-12-08T14:17:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739470,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":543,\"total_tokens\":558,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-T9W6QoEZXBB3LcefjbeQdiq4WtmGQU4H\",\"timings\":{\"cache_n\":0,\"prompt_n\":543,\"prompt_ms\":157.92,\"prompt_per_token_ms\":0.29082872928176795,\"prompt_per_second\":3438.4498480243165,\"predicted_n\":15,\"predicted_ms\":265.948,\"predicted_per_token_ms\":18.996285714285712,\"predicted_per_second\":52.641869839216696}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

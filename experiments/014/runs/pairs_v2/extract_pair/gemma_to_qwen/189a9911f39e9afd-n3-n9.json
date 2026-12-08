@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.57057,0.67,0.95443,0.95118]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04652,0.04889,0.38031,0.9302]}]\nDescription: The image displays a collection of objects, primarily centered around a blue, translucent, and somewhat crumpled material.\n\nVisible objects include:\n*   A tall, ornate, dark-colored object that resembles a candlestick or a small decorative column. It has a base, a shaft, and a top section.\n*   A bright blue, sheer, and voluminous piece of fabric or material. This material is draped or piled up.\n*   A small, light-colored object, possibly a small bottle or vial, with a gold or yellow cap/top, resting on top of the blue material.\n*   A clear, roundish object underneath the blue material, which appears to be a bowl or dish.\n\nRelationships and Actions:\n*   The candlestick-like object is standing upright to the left of the blue material.\n*   The blue material is draped over and around the clear, roundish object.\n*   The small, light-colored object is resting on top of the blue material.\n\nNo specific actions are clearly depicted where one object is actively doing something *to* another object, other than the physical arrangement (e.g., the blue material is covering the bowl, and the small object is resting on the blue material).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n3-n9.json",
+    "source_sha256": "7fbee1aeebbe9ffaf44c202b1b37413f15eaf3c779cb1e298f3283f749f63c48"
+  },
+  "utc": "2026-12-08T14:02:30Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738551,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":402,\"total_tokens\":414,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-yJ6NPyMsB2WTZmhaglqyOqwzVNtCNN47\",\"timings\":{\"cache_n\":0,\"prompt_n\":402,\"prompt_ms\":104.767,\"prompt_per_token_ms\":0.2606144278606965,\"prompt_per_second\":3837.086105357603,\"predicted_n\":12,\"predicted_ms\":159.11,\"predicted_per_token_ms\":14.464545454545457,\"predicted_per_second\":69.13456099553767}}",
+  "finish_reason": "stop",
+  "seconds": 0.2820000001229346
+}

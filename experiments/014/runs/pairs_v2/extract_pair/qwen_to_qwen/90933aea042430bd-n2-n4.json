@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04617,0.06793,0.57665,0.99781]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.4802,0.04819,0.95442,0.99781]}]\nDescription: This is a black-and-white photograph of a group of people, likely on a film set, sitting outdoors in front of a wooden building.\n\n- A woman with long, wavy hair is seated on the left. She is wearing a dark, off-the-shoulder dress and is smiling, looking toward the right. She has a light-colored, draped garment or coat draped over her lap and legs.\n- A man is seated to her right, wearing a wide-brimmed hat, a light-colored jacket over a shirt, and light-colored pants. He is looking toward the camera with a slight smile. His left hand is resting on his knee, and his right hand is on his thigh. He appears to be the main subject of the photo.\n- Behind the woman, a man with glasses and a patterned shirt is standing. His left arm is draped over the shoulder of the man in the hat, suggesting a supportive or familiar relationship. He is looking toward the camera with a smile.\n- To the far left, a person is partially visible, wearing a dark jacket and a hat. Only their shoulder and part of their arm are visible.\n- To the far right, another person is partially visible, wearing a dark jacket and a hat. Only their shoulder and part of their arm are visible.\n- The group is seated on a wooden bench or platform in front of a wooden building with visible siding and a window.\n- The woman is seated on the bench, and the man in the hat is seated next to her. The man with glasses is standing behind the woman, with his arm around the man in the hat. The other two people are partially visible on the far sides of the group.\n\nThere is no clear indication of who is doing what to whom, as the image is a posed group shot. The people are all seated or standing in a relaxed, informal manner, suggesting a moment of camaraderie or a break during filming.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n2-n4.json",
+    "source_sha256": "c65f2770570ef712cdc43377b37ed9780967cafee842da1bcb5ac694000c2f19"
+  },
+  "utc": "2026-12-08T13:53:24Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738004,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":549,\"total_tokens\":561,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QCEunIj6Il1oPyio6xNTSLDF4Ya0xhLj\",\"timings\":{\"cache_n\":0,\"prompt_n\":549,\"prompt_ms\":137.024,\"prompt_per_token_ms\":0.24958834244080147,\"prompt_per_second\":4006.597384399813,\"predicted_n\":12,\"predicted_ms\":159.575,\"predicted_per_token_ms\":14.506818181818181,\"predicted_per_second\":68.93310355632148}}",
+  "finish_reason": "stop",
+  "seconds": 0.3440000000409782
+}

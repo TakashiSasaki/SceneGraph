@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04852,0.3,0.9978]},{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.236,0.48141,1.0,1.0]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person whose torso and arms are visible, wearing a white, button-up shirt and a dark, pinstriped apron or waist covering. This person appears to be standing or leaning over a table.\n*   Part of another person is visible in the upper left corner, suggested by a hand and part of a white garment, possibly seated at a table.\n\n**Objects and Relationships:**\n*   **Table Setting (Upper Left):** In the upper left, there is a white tablecloth covering a table. On this table, there are some dishes, including what looks like food items (possibly appetizers or a meal) placed on a plate.\n*   **Foreground Table:** In the foreground, there is a white tablecloth covering a table where the main action is taking place.\n*   **Food/Serving Items (Foreground):** On the foreground table, there is a white, folded cloth or napkin. Next to it, there is a square white plate containing a prepared dish, which appears to have meat and vegetables.\n*   **Utensils (Foreground):** Several pieces of silverware are on the foreground table:\n    *   A set of forks and knives are resting near the folded napkin.\n    *   A knife and a fork are placed on the right side of the plate.\n    *   A long knife is visible on the far right edge of the table.\n*   **Glassware (Foreground):** Two stemmed glasses are on the foreground table, positioned to the right of the plate.\n*   **Furniture (Left):** To the left, there is a wooden chair with a brown upholstered seat.\n\n**Actions and Interactions:**\n*   The person in the white shirt and apron is positioned near the foreground table, seemingly attending to or presenting the food on the plate.\n*   The person in the upper left corner appears to be seated at a separate table, possibly dining or observing.\n*   No direct action is clearly depicted between the person in the apron and the food, other than their proximity to it. The person in the apron is positioned as if serving or overseeing the meal setup.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n2-n3.json",
+    "source_sha256": "5643bca918510baddc51cb129a4434c96e148686c3c4285bfd100ec574b04423"
+  },
+  "utc": "2026-12-08T14:02:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738566,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":595,\"total_tokens\":607,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KOCYvEaa5iMQ0On7MN9MCJON3oJJdJ8a\",\"timings\":{\"cache_n\":0,\"prompt_n\":595,\"prompt_ms\":159.457,\"prompt_per_token_ms\":0.2679949579831933,\"prompt_per_second\":3731.413484513066,\"predicted_n\":12,\"predicted_ms\":164.121,\"predicted_per_token_ms\":14.92009090909091,\"predicted_per_second\":67.0237203039221}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

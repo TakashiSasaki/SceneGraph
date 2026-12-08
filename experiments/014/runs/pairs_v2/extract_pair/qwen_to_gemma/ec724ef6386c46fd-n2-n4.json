@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.2924,0.04841,1.0,0.99796]},{\"id\":\"n4\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04899,0.56857,0.29772,0.71136]}]\nDescription: In a large, industrial-style building with a high ceiling and metal beams, a bald man with a goatee is leaning over a black bicycle, inspecting or adjusting it. He is wearing a gray t-shirt with a blue logo that says “Still the Ride,” black shorts, and a watch on his left wrist. He is holding a tool or part of the bike’s frame with both hands. The bicycle has a water bottle attached to its frame and is standing on a kickstand. The man’s right hand is on the handlebars, and his left hand is near the bike’s frame or crank area.\n\nTo the left, another man in a light blue uniform (possibly a police or security officer) is standing and watching the first man. He is partially visible, with only his head, shoulders, and upper body in the frame.\n\nIn the background, there are many other bicycles stacked or parked in rows, suggesting this is a bike storage or maintenance area. The floor is covered with a gray tarp or sheet. The lighting is bright, coming from windows or skylights above.\n\nThe man in the gray shirt is actively working on the bicycle, while the man in the uniform observes. There is no indication of any direct interaction or communication between them beyond the observation.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\ec724ef6386c46fd-n2-n4.json",
+    "source_sha256": "93fb8f1f7d0530073c832addbcea1c8eeac6b36b93dad71f0f2f76aa981ef15d"
+  },
+  "utc": "2026-12-08T14:07:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738830,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":420,\"total_tokens\":435,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dW7LBzfqkkkjrK2o0yY7otAxSX1TQ5py\",\"timings\":{\"cache_n\":0,\"prompt_n\":420,\"prompt_ms\":167.527,\"prompt_per_token_ms\":0.3988738095238095,\"prompt_per_second\":2507.0585636942105,\"predicted_n\":15,\"predicted_ms\":268.24,\"predicted_per_token_ms\":19.16,\"predicted_per_second\":52.192066805845506}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

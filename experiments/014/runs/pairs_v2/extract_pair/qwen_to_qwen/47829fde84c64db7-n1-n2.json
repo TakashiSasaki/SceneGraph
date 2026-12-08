@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.48511,0.21,1.0,0.9]},{\"id\":\"n2\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.04774,0.025,0.87851,0.967]}]\nDescription: A black and tan dachshund with long ears and brown eyes is looking directly at the camera. Its head is close to a metal cage bar in the foreground. A person’s arm and hand are visible on the right side of the image, holding the dog’s body. The person is wearing a watch with a brown strap and a gold-colored case. The dog’s face is the main focus, and the person’s hand is gently touching or supporting the dog. The background is blurry, but appears to be an indoor setting with some furniture or equipment. The dog is not moving, and the person’s hand is not actively petting or restraining the dog; it is simply holding it.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\47829fde84c64db7-n1-n2.json",
+    "source_sha256": "4262c80d9b00d7d6c328dbcdaa2e859482741de4bd8ceee8db404fb4a7eb208c"
+  },
+  "utc": "2026-12-08T13:50:43Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737844,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":73,\"prompt_tokens\":283,\"total_tokens\":356,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pyNzfuJZGoSAqeJPYn8P76gL4hOxik1A\",\"timings\":{\"cache_n\":0,\"prompt_n\":283,\"prompt_ms\":79.425,\"prompt_per_token_ms\":0.2806537102473498,\"prompt_per_second\":3563.109852061694,\"predicted_n\":73,\"predicted_ms\":939.974,\"predicted_per_token_ms\":13.055194444444446,\"predicted_per_second\":76.59786334515636}}",
+  "finish_reason": "stop",
+  "seconds": 1.0309999999590218
+}

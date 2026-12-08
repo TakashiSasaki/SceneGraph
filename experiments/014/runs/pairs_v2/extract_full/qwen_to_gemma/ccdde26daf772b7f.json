@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.192,0.312,0.38,0.698]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.522,0.133,0.629,0.418]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.55,0.288,0.702,0.654]},{\"id\":\"n4\",\"label\":\"horse\",\"bbox\":[0.135,0.379,0.397,0.872]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox\":[0.405,0.372,0.764,0.797]},{\"id\":\"n6\",\"label\":\"horse\",\"bbox\":[0.557,0.228,0.61,0.372]}]\nDescription: This is a black and white photograph of three men on horseback in an open grassy field. All three men are dressed in what appears to be historical military or cavalry uniforms, including dark jackets, hats, and boots.\n\n- The man on the left is riding a dark-colored horse. He is holding a rifle with both hands, pointing it forward. He is wearing a dark hat and a dark jacket, and his horse is in motion, with its legs lifted as if galloping.\n- The man in the center is riding a dark horse. He is also holding a rifle, pointing it forward. He is wearing a dark hat and a dark jacket, and his horse is also in motion.\n- The man on the right is riding a white horse. He is holding a rifle, pointing it forward. He is wearing a dark hat and a dark jacket, and his horse is in motion.\n\nAll three men are riding their horses in the same direction, across the field. The white horse is in the foreground, the dark horse on the left is slightly behind it, and the other dark horse is further back and to the right. The men appear to be moving together, possibly in a formation or as part of a reenactment. There is no visible interaction or direct action between the men or their horses; they are all moving independently but in the same general direction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\ccdde26daf772b7f-description.json",
+    "source_sha256": "a1d1376803565fa260345c849d5e530205654114ebe4ce14cd9b83ab09a8b4f3"
+  },
+  "utc": "2026-12-08T14:15:39Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\\"subject_id\\\": \\\"n1\\\", \\\"predicate\\\": \\\"riding\\\", \\\"object_id\\\": \\\"n4\\\"},\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"riding\\\", \\\"object_id\\\": \\\"n5\\\"},\\n    {\\\"subject_id\\\": \\\"n3\\\", \\\"predicate\\\": \\\"riding\\\", \\\"object_id\\\": \\\"n3\\\"}\\n  ]\\n}\"}}],\"created\":1796739341,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":102,\"prompt_tokens\":558,\"total_tokens\":660,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-a1d5d62R2nm4QWDxvcEsZ09ZfD7xiszD\",\"timings\":{\"cache_n\":0,\"prompt_n\":558,\"prompt_ms\":126.46,\"prompt_per_token_ms\":0.22663082437275986,\"prompt_per_second\":4412.4624387158,\"predicted_n\":102,\"predicted_ms\":1790.801,\"predicted_per_token_ms\":17.730702970297028,\"predicted_per_second\":56.39934308725537}}",
+  "finish_reason": "stop",
+  "seconds": 1.953999999910593
+}

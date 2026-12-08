@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.70935,0.0,0.95371,0.40897]},{\"id\":\"n5\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04608,0.0,0.6628,0.95108]}]\nDescription: A person wearing a white shirt and dark pants is seated on a green plastic chair. Their left hand is resting on their lap, and their right hand is on the armrest of the chair. To the left of the person, there is a small green table with a white cup and saucer on it. In the foreground, the back of another green plastic chair is visible. To the right, the legs and feet of another person are visible, wearing blue jeans and dark shoes, standing near the seated person. The setting appears to be outdoors on a paved surface with some grass or leaves visible. No one is actively doing anything to anyone else; the scene is static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f2a54788d0ca6008-n3-n5.json",
+    "source_sha256": "4bdb84b1683dbd5f42006bb327d4d9cedc0e037d8abc274ecc23101b0c22bbca"
+  },
+  "utc": "2026-12-08T14:08:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738916,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":290,\"total_tokens\":380,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-0yO0JexnXNzBcaoohGjS4zw84zxEBfJG\",\"timings\":{\"cache_n\":0,\"prompt_n\":290,\"prompt_ms\":131.172,\"prompt_per_token_ms\":0.45231724137931034,\"prompt_per_second\":2210.837678772909,\"predicted_n\":90,\"predicted_ms\":1517.497,\"predicted_per_token_ms\":17.050528089887642,\"predicted_per_second\":58.64920985016774}}",
+  "finish_reason": "stop",
+  "seconds": 1.6559999999590218
+}

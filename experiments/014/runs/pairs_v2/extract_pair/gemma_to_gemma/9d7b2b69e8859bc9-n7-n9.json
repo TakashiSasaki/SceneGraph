@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04633,0.0,0.82405,0.94755]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.46111,0.48069,0.95367,0.95101]}]\nDescription: This image is a very close-up, soft-focus photograph, making it difficult to identify specific objects with certainty.\n\n**Visible elements and relationships:**\n\n*   There are several **blurry, light-colored shapes** in the foreground and middle ground, which appear to be **tables or surfaces** with some kind of **reflective or illuminated objects** on them (possibly glassware or metallic items).\n*   In the background, there are **blurry shapes of people** (suggested by vertical forms and indistinct shapes) and some **green foliage** (plants).\n*   The overall lighting is bright, creating many **bokeh** (out-of-focus light circles) throughout the image.\n\n**Actions:**\n\nNo specific actions are clearly visible or discernible between any objects or people due to the extreme blurriness of the photograph. It is impossible to say who does what to whom.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n7-n9.json",
+    "source_sha256": "ebad90a6dc4170fbbd31f9b3e6eae542f0df929a40af942169beb36c6e6de923"
+  },
+  "utc": "2026-12-08T14:22:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739752,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":345,\"total_tokens\":360,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1rMOG5thfxjQUXgqcOpnt2WwtfWEu9qI\",\"timings\":{\"cache_n\":0,\"prompt_n\":345,\"prompt_ms\":129.849,\"prompt_per_token_ms\":0.3763739130434782,\"prompt_per_second\":2656.932282882425,\"predicted_n\":15,\"predicted_ms\":261.509,\"predicted_per_token_ms\":18.679214285714288,\"predicted_per_second\":53.53544237483222}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

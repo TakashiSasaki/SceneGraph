@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.57236,0.04648,1.0,0.9544]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04783,0.11799,0.19483,0.74607]}]\nDescription: The image shows a meeting or conference room with several people seated around a table. Here’s what’s visible:\n\n- In the foreground, a man with a shaved head, wearing a dark suit, is seated with his back to the camera. He is looking toward the center of the room.\n- To his left (from the viewer’s perspective), a woman with long dark hair is seated, facing away from the camera. She is wearing a dark top and has a water bottle on the table in front of her.\n- In the center of the image, a man in a dark suit and black shoes is seated, facing slightly toward the right. He is holding a tablet or clipboard and appears to be taking notes or reviewing documents. He is wearing a pink shirt underneath his suit jacket.\n- Behind him, another person is partially visible, wearing a light-colored shirt and holding a pen or similar object.\n- On the table, there is a nameplate that reads “Neal K. Joseph, Sr. Joseph.” There is also a can of soda, a water bottle, and a notebook with a pen on it.\n- A black briefcase or portfolio is on the floor next to the table.\n- The room has a carpeted floor, and the chairs are office-style.\n\nThe people appear to be engaged in a meeting or discussion, with one person taking notes and others listening or participating. No one is clearly seen actively speaking or acting on another person. The relationships are not explicitly defined, but the setting suggests a professional or formal gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n7-n11.json",
+    "source_sha256": "647aaf49b803b3409686e8639c07b427a80d7bbce2d0e8a5745bbdf768b1668d"
+  },
+  "utc": "2026-12-08T13:51:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737893,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":463,\"total_tokens\":475,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dGSNsXadPhRjsd6JRdzxEWXP0QehfpL4\",\"timings\":{\"cache_n\":0,\"prompt_n\":463,\"prompt_ms\":115.121,\"prompt_per_token_ms\":0.2486414686825054,\"prompt_per_second\":4021.8552653295233,\"predicted_n\":12,\"predicted_ms\":162.262,\"predicted_per_token_ms\":14.751090909090909,\"predicted_per_second\":67.79159630720686}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71294,0.04602,0.95361,0.60713]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.02838,0.34069,0.28381,0.95352]}]\nDescription: In a conference room, several people are seated around tables, engaged in a meeting or discussion.\n\n- On the left, a man in a dark suit and patterned tie sits in a black office chair, looking toward the center of the room. He holds a folder and has a nameplate in front of him that reads “Mark M. M. (M. M.)”.\n- Next to him, a man in a white shirt and tie sits at a table, looking at a woman across from him. He is holding a pen and appears to be listening or preparing to speak.\n- The woman in the center, wearing a black top and a scarf, is seated at a table with a bottle of soda and papers. She is looking at the man in the white shirt, suggesting she is engaged in the conversation.\n- Behind her, a woman in a light-colored top sits at a table, looking down at her phone or tablet.\n- To the right, a man in a pink shirt and tie sits with his legs crossed, holding a tablet or notebook. He is looking toward the center of the room.\n- Next to him, a woman in a dark suit sits with her legs crossed, holding a notebook and looking at the man in the pink shirt.\n- In the foreground, a man in a dark suit is seated with his back to the camera, looking at the table in front of him.\n- The tables are arranged in a semi-circle, with nameplates visible, including one for “Chad K. (K.)”.\n- The room has a carpeted floor, and the walls are lined with wood-paneled doors and a door with a gold handle.\n- The people are all seated in office chairs, and there are bottles of water and other items on the tables.\n\nThe people appear to be in a professional setting, possibly a meeting, interview, or discussion, with some individuals actively engaged in conversation while others are listening or taking notes. There is no clear indication of who is speaking to whom or what specific actions are being taken, but the overall atmosphere suggests a formal or semi-formal gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n5-n9.json",
+    "source_sha256": "d2551204064295efbb7cde174622a18b646c4bccb887cff920d770026185febc"
+  },
+  "utc": "2026-12-08T13:51:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737890,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":586,\"total_tokens\":598,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-eaP0xbZDVVXCck71OykowV04nln64XUf\",\"timings\":{\"cache_n\":0,\"prompt_n\":586,\"prompt_ms\":140.557,\"prompt_per_token_ms\":0.239858361774744,\"prompt_per_second\":4169.127115689721,\"predicted_n\":12,\"predicted_ms\":163.545,\"predicted_per_token_ms\":14.867727272727272,\"predicted_per_second\":67.25977559693051}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

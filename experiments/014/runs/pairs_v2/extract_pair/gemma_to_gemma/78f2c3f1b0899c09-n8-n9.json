@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.046,0.38067,0.55923]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.09517,0.23062,0.95167,0.95246]}]\nDescription: In the image, there is a man seated in an office chair.\n\n**Visible Objects and Relationships:**\n\n*   **Man:** The man is sitting in the chair. He is wearing a suit jacket, a patterned tie, and a light-colored shirt. He appears to be looking toward the right side of the frame.\n*   **Office Chair:** The man is seated in a black, wheeled office chair.\n*   **Desk/Table (implied):** To the man's right, there is a surface (likely a desk or table) on which some objects are placed.\n*   **Papers/Documents:** The man is holding some papers or documents in his hands, resting them on his lap or on the chair.\n*   **Cup/Mug:** On the surface to the man's right, there is a white cup or mug.\n*   **Name Plate/Sign:** Next to the cup, there is a small sign or name plate that reads \"Zimmerman\" and \"Cole Rapids, MN.\"\n*   **Background:** The background includes a dark piece of furniture (possibly a cabinet or credenza) and a wall.\n\n**Actions and Interactions:**\n\n*   The man is **sitting** in the office chair.\n*   The man is **holding** papers.\n*   The man is **positioned** near the desk/table where the cup and name plate are located.\n\nNo specific actions are described where one object acts upon another, other than the man occupying the chair and holding the papers.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n8-n9.json",
+    "source_sha256": "bc8f528b81d6c1c0ec5471573e070594c199ffb5af256d98946e3dcf0efd92ba"
+  },
+  "utc": "2026-12-08T14:19:27Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n9\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n8\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739569,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":479,\"total_tokens\":533,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uGLMLbLD62TXyAlqQdl1rDTVHy5lRvRD\",\"timings\":{\"cache_n\":0,\"prompt_n\":479,\"prompt_ms\":139.247,\"prompt_per_token_ms\":0.29070354906054285,\"prompt_per_second\":3439.9304832420084,\"predicted_n\":54,\"predicted_ms\":1000.621,\"predicted_per_token_ms\":18.879641509433963,\"predicted_per_second\":52.96710742628828}}",
+  "finish_reason": "stop",
+  "seconds": 1.1559999999590218
+}

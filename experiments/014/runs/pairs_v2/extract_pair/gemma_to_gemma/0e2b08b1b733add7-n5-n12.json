@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04906,0.0,0.95306,0.95161]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04906,0.25543,0.24906,0.39567]}]\nDescription: The image is a close-up, somewhat blurry photograph featuring parts of at least two people.\n\n**Visible Objects and People:**\n\n*   **Person 1 (Closer/Left):** This person is wearing dark clothing, possibly a black top or jacket. A portion of a brightly colored, possibly patterned, garment (yellow/green/black) is visible near the top left, suggesting they might be wearing a patterned shirt underneath or that the garment is part of their attire. They have visible skin on their arm/hand area.\n*   **Person 2 (Right/Center):** This person is wearing a dark top (black) and dark pants. A bare, light-skinned upper body area is visible, suggesting they might be shirtless or wearing a very low-cut top. They are also wearing dark pants.\n*   **Clothing:** There are dark pants visible on both individuals.\n*   **Background/Foreground:** There is a light-colored, possibly concrete or paved surface in the lower part of the image. A dark, amorphous object (possibly a bag or part of another object) is visible in the lower left.\n\n**Relationships and Actions:**\n\n*   The two people are positioned close to each other, suggesting they are near or interacting in the same space.\n*   No specific actions are clearly discernible between the individuals. No one is visibly performing an action *to* another person.\n\n**Summary:**\n\nThe image shows two individuals standing near each other. One person is wearing dark clothing with a patterned element visible, and the other is wearing dark clothing and appears to have bare skin on their torso. They are situated near a light-colored ground surface.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n5-n12.json",
+    "source_sha256": "bf1bad331d456e266a09997c82ba44935f17041380458fa253bd1a66caddbf79"
+  },
+  "utc": "2026-12-08T14:17:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739478,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":507,\"total_tokens\":522,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-3NZyIDHUtE5sdqt6hTjACmkGLSy8SKE9\",\"timings\":{\"cache_n\":0,\"prompt_n\":507,\"prompt_ms\":143.083,\"prompt_per_token_ms\":0.28221499013806706,\"prompt_per_second\":3543.3978879391684,\"predicted_n\":15,\"predicted_ms\":271.322,\"predicted_per_token_ms\":19.380142857142857,\"predicted_per_second\":51.599206846477614}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

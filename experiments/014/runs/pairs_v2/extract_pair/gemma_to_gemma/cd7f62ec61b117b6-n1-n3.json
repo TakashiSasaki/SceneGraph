@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.018,0.082,1.0,0.997]},{\"id\":\"n3\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.428,0.028,0.697,0.106]}]\nDescription: In this image, there is a black mug filled with a light brown beverage, likely coffee with milk. The mug has a white silhouette of the Twitter bird logo printed on its side. The mug is sitting on a white surface. In the background, there are some out-of-focus objects that appear to be part of a cafe or similar setting, including some dark, possibly wooden or metal, furniture and some blurry items on a counter.\n\nNo actions are explicitly shown between the objects; the mug is simply resting on the surface.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\cd7f62ec61b117b6-n1-n3.json",
+    "source_sha256": "24607e85861fa9d2814a553f38b73050a25bf6418dac636a83c7255fe2cc98d0"
+  },
+  "utc": "2026-12-08T14:25:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739911,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":255,\"total_tokens\":270,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-4VGFtG5dmXlKxbS8CgowvDNDFjcbXLAf\",\"timings\":{\"cache_n\":0,\"prompt_n\":255,\"prompt_ms\":105.92,\"prompt_per_token_ms\":0.41537254901960785,\"prompt_per_second\":2407.4773413897283,\"predicted_n\":15,\"predicted_ms\":271.225,\"predicted_per_token_ms\":19.373214285714287,\"predicted_per_second\":51.617660613881455}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

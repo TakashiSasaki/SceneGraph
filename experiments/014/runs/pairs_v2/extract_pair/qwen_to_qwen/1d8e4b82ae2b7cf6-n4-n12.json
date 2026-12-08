@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.81887,0.0,1.0,0.95081]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04845,0.47224,0.07864,0.70202]}]\nDescription: In a grassy outdoor area, a fluffy white dog is walking on a leash, with its head lowered and looking toward the right. The dog is in the foreground, and its leash is held by a person standing behind it, who is wearing a blue t-shirt and dark shorts. This person is standing next to a stroller with a brown cover, which is parked on the grass. The stroller has a black frame and handle, and there are several bottles and containers on a table behind it.\n\nTo the right of the dog, a woman in a light blue shirt and black shorts is holding a blue jacket and a small dog, which is mostly obscured. She is standing near a tree trunk. Behind her, another person in a white shirt and orange vest is partially visible, holding a bag or a strap. To the far right, a person wearing blue jeans and a white shoe is standing, with their foot on the grass.\n\nThe scene appears to be a casual outdoor gathering, possibly a pet event or a community gathering, with people standing around and interacting with dogs. The dog in the foreground is the main focus, and its leash is being held by the person in the blue shirt. The other people are in the background, and their actions are not clearly defined, but they appear to be standing or moving around. The dog is walking on the grass, and the people are standing nearby, suggesting a relaxed, social atmosphere.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n4-n12.json",
+    "source_sha256": "208f8b466724df05836a546d08d8ea2ca154f1ffc12fb9b94145665eb4fb3d2d"
+  },
+  "utc": "2026-12-08T13:48:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737738,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":441,\"total_tokens\":453,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SVUsenmzkKguDMZuMy601WAKxiL8gKNR\",\"timings\":{\"cache_n\":0,\"prompt_n\":441,\"prompt_ms\":105.64,\"prompt_per_token_ms\":0.23954648526077096,\"prompt_per_second\":4174.555092767891,\"predicted_n\":12,\"predicted_ms\":159.238,\"predicted_per_token_ms\":14.476181818181818,\"predicted_per_second\":69.07898868360567}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

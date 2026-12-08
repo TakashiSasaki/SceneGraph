@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.12072,0.10414,1.0,0.9521]},{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04927,0.0,0.34054,0.24422]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is one person, likely a woman, who is seated or leaning over a bicycle. This person is wearing a bright orange/red short-sleeved shirt and a dark blue apron. This person appears to be actively working on the bicycle.\n*   There are parts of at least two other people visible: one person whose upper body and head are visible in the lower left corner, and another person whose hands are visible near the bicycle in the lower center.\n\n**Objects:**\n*   A blue and black bicycle is prominently featured.\n*   The person in the apron is focused on the front area of the bicycle, specifically near the handlebars and front wheel assembly.\n*   In the background, there is a wooden floor.\n*   Further in the background, there are some tables or surfaces with stacks of papers or materials, and some metal stands or equipment.\n\n**Relationships and Actions:**\n*   The person in the apron is performing an action on the bicycle; they appear to be adjusting, repairing, or working on the bike's components.\n*   The hands of the people in the foreground are positioned near the bicycle, suggesting they are also involved in the activity surrounding the bike.\n*   The background objects (tables, papers) are situated behind the main activity area.\n\nIn summary, one person wearing an apron is working on a bicycle, with other people nearby, all situated indoors on a wooden floor.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\79a8e9cae9182c30-n1-n4.json",
+    "source_sha256": "a494d06a54cf74a3a1359c3a8643569c0d2575621c8f5647bd2ebbb97d6bb364"
+  },
+  "utc": "2026-12-08T13:57:09Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738229,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":455,\"total_tokens\":467,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-4RrBrHU1h7lMp9Cxjwn59iHZvWAMQme8\",\"timings\":{\"cache_n\":0,\"prompt_n\":455,\"prompt_ms\":116.393,\"prompt_per_token_ms\":0.2558087912087912,\"prompt_per_second\":3909.1697954344336,\"predicted_n\":12,\"predicted_ms\":168.006,\"predicted_per_token_ms\":15.273272727272728,\"predicted_per_second\":65.4738521243289}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

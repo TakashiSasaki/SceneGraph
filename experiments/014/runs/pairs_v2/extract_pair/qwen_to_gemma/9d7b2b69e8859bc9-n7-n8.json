@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.3299,0.0,0.95051,0.94755]},{\"id\":\"n8\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04545,0.48069,0.66089,0.95101]}]\nDescription: The image shows a close-up, blurry view of objects on a table, likely a dining or bar setting. The focus is shallow, so details are soft and indistinct.\n\nVisible objects include:\n- A dark bottle, possibly wine, with a gold-colored cap or foil, positioned on the left.\n- A clear glass, possibly a wine glass or water glass, in the foreground, slightly out of focus.\n- Another glass, perhaps a wine glass, behind the first one, also blurred.\n- A bright, out-of-focus light source or reflection, possibly from a candle or lamp, creating a glowing spot in the center.\n- Faint, blurred shapes of greenery or flowers in the background, suggesting a decorative arrangement.\n\nThere is no clear indication of who is doing what to whom, as no people are visible. The objects are stationary, arranged on a surface, and appear to be part of a still-life composition. The image does not convey any action or interaction between objects or people.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n7-n8.json",
+    "source_sha256": "b46bbbeb4e88b86c63058766df3c0a0ed6a93aa46ed808212b11603a8b380349"
+  },
+  "utc": "2026-12-08T14:11:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739095,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":371,\"total_tokens\":386,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Mj4l3yAqLYClNI1clFD9P0lLO0oXSE81\",\"timings\":{\"cache_n\":0,\"prompt_n\":371,\"prompt_ms\":124.488,\"prompt_per_token_ms\":0.33554716981132077,\"prompt_per_second\":2980.206927575349,\"predicted_n\":15,\"predicted_ms\":265.624,\"predicted_per_token_ms\":18.973142857142857,\"predicted_per_second\":52.706080775833506}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

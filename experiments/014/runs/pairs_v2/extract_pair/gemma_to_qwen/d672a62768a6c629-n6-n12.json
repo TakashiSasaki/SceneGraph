@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04594,0.12335,0.19128,0.9506]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.88495,0.04681,0.95366,0.14101]}]\nDescription: This image appears to be a photograph taken at an event, possibly a sporting event, given the presence of people in what might be team or event attire.\n\n**Visible Objects and People:**\n\n*   There are several people visible, arranged in a line or group.\n*   Some individuals are wearing clothing that suggests they might be participants or staff (e.g., some are wearing jackets or shirts).\n*   One person in the center-right is wearing a light-colored, possibly khaki or beige, button-up shirt and dark pants.\n*   Another person to the right is wearing a red and white top.\n*   In the foreground, there is a white object, possibly a banner, sign, or part of a barrier, with some visible text, including \"LIVOX\" and \"FRANÇAISE.\"\n*   There are metal railings or barriers separating the foreground from the background area where the people are standing.\n*   The background shows architectural elements, possibly columns or building facades, suggesting an indoor or covered outdoor venue.\n\n**Relationships and Actions:**\n\n*   The people are standing near or behind a barrier/railing.\n*   The people in the background are facing generally toward the viewer or slightly toward the center of the frame.\n*   No specific actions between individuals are clearly discernible; they appear to be standing and observing or posing for the photo.\n*   The foreground object (the white sign/banner) is positioned in front of the people, separating the viewer from them.\n\n**Summary:**\n\nThe image shows a group of people gathered near a barrier in what looks like an organized event setting. They are standing in relation to each other and the foreground signage. No definitive actions are observable between the individuals.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n6-n12.json",
+    "source_sha256": "5ca9e30449800f378bdc5397477e96f743801fb892ee365d0bd3c76ab1b5805b"
+  },
+  "utc": "2026-12-08T13:59:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738393,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":507,\"total_tokens\":519,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Z03iV3NVv05MQBXfb5nyuZM9eUPLr7Nm\",\"timings\":{\"cache_n\":0,\"prompt_n\":507,\"prompt_ms\":118.646,\"prompt_per_token_ms\":0.23401577909270216,\"prompt_per_second\":4273.216121908871,\"predicted_n\":12,\"predicted_ms\":161.277,\"predicted_per_token_ms\":14.661545454545454,\"predicted_per_second\":68.20563378535067}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

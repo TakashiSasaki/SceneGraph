@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04593,0.6481,0.95451]},{\"id\":\"n12\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.63946,0.623,0.95055,0.91031]}]\nDescription: The image is somewhat blurry and low in resolution, making precise identification difficult. However, based on what is visible:\n\n**Visible Objects:**\n\n*   **A person:** A man is visible, appearing to be middle-aged or older, wearing glasses and a light blue or gray suit jacket with a bow tie.\n*   **Food/Object being held:** The man is holding something near his mouth, which appears to be food or perhaps a piece of something being offered to him. This object is pinkish or reddish.\n*   **Light source:** There is a bright, glowing light source in the lower center of the image, possibly a candle or small lamp.\n*   **Background elements:** There are indistinct background elements that suggest an indoor setting, possibly wooden structures or furniture.\n\n**Relationships and Actions:**\n\n*   **The man is interacting with the object:** The man is holding the pinkish/reddish object near his mouth, suggesting he is in the process of eating or receiving something.\n*   **The light source is present:** The glowing light source is positioned in the foreground relative to the man.\n\n**Who does what to whom:**\n\n*   The man is holding the object to his mouth. It is uncertain if he is feeding himself or if someone else is feeding him, as no other person is clearly visible performing the action.\n\n**Uncertainties:**\n\n*   The exact nature of the pinkish/reddish object is uncertain (is it food, a flower, etc.).\n*   The identity of the person offering the object (if any) is uncertain.\n*   The specific context or setting is uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n1-n12.json",
+    "source_sha256": "2d155b30928012bd29b2c57b40612397cd218a020ee4b75e2de4098644cbeed5"
+  },
+  "utc": "2026-12-08T14:03:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738590,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":486,\"total_tokens\":498,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CdZsXz5olEibFBTenJYwVIheB15KsntD\",\"timings\":{\"cache_n\":0,\"prompt_n\":486,\"prompt_ms\":116.984,\"prompt_per_token_ms\":0.24070781893004115,\"prompt_per_second\":4154.4142788757445,\"predicted_n\":12,\"predicted_ms\":161.868,\"predicted_per_token_ms\":14.715272727272726,\"predicted_per_second\":67.95660661773792}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

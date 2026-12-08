@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.52111,0.04824,0.95449,0.95422]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04554,0.3971,0.21429,0.92298]}]\nDescription: In a conference room, several people are seated around a table. A woman with blonde hair, wearing a white blouse, sits at the table with her hands on a notepad, looking down. In front of her is a nameplate that reads “Child Services, Ms. Joseph.” To her right, a man in a light pink shirt and tie sits in a chair, holding a tablet computer and looking toward the woman on his right. He is wearing black trousers and black shoes. The woman on his right, with short blonde hair and wearing a black top, is also seated and holding a folder or notebook. She is looking at the man. In the foreground, the back of a man’s head is visible, and to his left, another person is seated at the table, but only their back is visible. The room has a white wall, a door, and a small round doorknob. A water bottle is on the table in the foreground. The people appear to be in a meeting or hearing, with the man in the pink shirt possibly leading or participating in a discussion.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n6-n11.json",
+    "source_sha256": "0877d68154ff84c1d83ddc50f48feb996d5f0b13f6a9133adefd62ddcd9e5d93"
+  },
+  "utc": "2026-12-08T14:08:06Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738886,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":384,\"total_tokens\":399,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UvO2TuvTPvPNctnlrmXr4e75FTCq6TtI\",\"timings\":{\"cache_n\":0,\"prompt_n\":384,\"prompt_ms\":122.669,\"prompt_per_token_ms\":0.3194505208333333,\"prompt_per_second\":3130.375237427549,\"predicted_n\":15,\"predicted_ms\":265.855,\"predicted_per_token_ms\":18.989642857142858,\"predicted_per_second\":52.66028474168249}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.37461,0.0,0.95347,0.95211]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04671,0.0,0.30317,0.60266]}]\nDescription: This image shows a group of people outdoors, with one person in the foreground interacting with a bicycle.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible.\n    *   On the left, there is a person wearing dark clothing, including a bag slung over their shoulder.\n    *   In the center, there is a person wearing a blue and green top and camouflage pants. This person appears to be standing near the bicycle.\n    *   To the right, there is another person wearing a light-colored top and dark pants.\n    *   Other figures are partially visible in the background.\n*   **Bicycle:** A red bicycle is visible in the lower left and center foreground.\n*   **Bicycle Component:** A close-up view of the bicycle's front wheel area is prominent. A person's hands (presumably the person in the blue/green top) are near or on the wheel mechanism.\n\n**Relationships and Actions:**\n\n*   The person in the blue and green top appears to be attending to or working on the bicycle, as their hands are near the wheel.\n*   The bicycle is positioned in front of the people.\n*   The other people are standing near or around the central figures and the bicycle.\n\n**Summary of Interactions:**\n\nThe central action involves a person manipulating or working on the mechanism of a red bicycle. The other individuals are present in the vicinity.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n2-n3.json",
+    "source_sha256": "8acf7fee647801d9a68a61c6c560b55e2fde565912a0c258926e04d8b8063d06"
+  },
+  "utc": "2026-12-08T13:58:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738282,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":438,\"total_tokens\":450,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8Ff2GbdGuGtHABFhJOonv6OxTHV8sHVj\",\"timings\":{\"cache_n\":0,\"prompt_n\":438,\"prompt_ms\":107.034,\"prompt_per_token_ms\":0.24436986301369865,\"prompt_per_second\":4092.1576321542684,\"predicted_n\":12,\"predicted_ms\":166.926,\"predicted_per_token_ms\":15.175090909090908,\"predicted_per_second\":65.8974635467213}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04661,0.06442,0.66856,0.95449]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71743,0.04747,0.95289,0.68662]}]\nDescription: This image shows a group of people gathered around a table, seemingly in a meeting or discussion setting.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are at least five people visible.\n    *   One man in the foreground, wearing a suit jacket and tie, is seated at the table. He is looking towards the right side of the image.\n    *   A woman seated to the right of the man in the foreground is looking towards the left. She is wearing a patterned top.\n    *   Another woman is seated further to the right, wearing a light-colored top, and is looking towards the left.\n    *   A man is seated further back, near the center-right, wearing a light-colored shirt and tie.\n    *   There is another person partially visible in the background on the far right.\n*   **Table:** A large table is present, around which the people are gathered.\n*   **Objects on the Table:**\n    *   There are several papers and documents on the table.\n    *   A small, dark object (possibly a cup or container) is on the table near the center.\n    *   A clear plastic bottle of water is on the table in the foreground.\n    *   There are some dark objects on the table near the right side, possibly containers or accessories.\n*   **Background:** The background includes a wall with what appears to be a wooden door or paneling.\n\n**Actions and Relationships:**\n\n*   The man in the foreground is seated at the table.\n*   The women and the man in the background are seated around the same table.\n*   The people appear to be engaged in conversation or a meeting, as they are oriented towards each other.\n*   The man in the foreground has his hands resting on the table near some papers.\n*   The woman in the foreground is looking towards the man in the foreground or the area to his left.\n\n**Uncertainties:**\n\n*   It is uncertain what the specific nature of the meeting or discussion is.\n*   It is uncertain who is speaking to whom, although the arrangement suggests interaction.\n*   The exact relationship between the individuals (e.g., colleagues, friends) is unknown.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n1-n3.json",
+    "source_sha256": "ee18a44b07c401f3c90b19e992685baac5de6bfb85b6ef922900723b10ba5355"
+  },
+  "utc": "2026-12-08T13:58:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738330,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":605,\"total_tokens\":617,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-I7gXS0kQCdpznAjSGYf1SY2LK9UokM2x\",\"timings\":{\"cache_n\":0,\"prompt_n\":605,\"prompt_ms\":144.592,\"prompt_per_token_ms\":0.23899504132231408,\"prompt_per_second\":4184.187230275534,\"predicted_n\":12,\"predicted_ms\":158.692,\"predicted_per_token_ms\":14.426545454545455,\"predicted_per_second\":69.31666372595973}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

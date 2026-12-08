@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0461,0.04581,0.36294,0.85648]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.58335,0.1027,0.95071,0.95248]}]\nDescription: Three people are walking on a paved sidewalk, moving away from the camera. They are walking side-by-side, with a man in the center and two women on either side of him.\n\nThe man, wearing a blue and white striped long-sleeved shirt and blue jeans, is walking between the two women. He is holding the left hand of the woman on his left.\n\nThe woman on his left is wearing a black long-sleeved top, blue jeans, and red sneakers. She is walking with her left hand held by the man.\n\nThe woman on his right is wearing a white long-sleeved top, blue jeans, and is carrying a black shoulder bag over her right shoulder. She is walking with her left hand free.\n\nAll three are walking in the same direction, away from the camera, on a sidewalk next to a grassy area and a street with some trees and buildings in the background. No one is interacting with anyone else except for the man holding the woman’s hand.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n7-n9.json",
+    "source_sha256": "f065d280d54052f9d61c0b978ef72707828a7d1e9346568d8e3bf56836e1151f"
+  },
+  "utc": "2026-12-08T13:50:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737815,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":357,\"total_tokens\":369,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Zf7XL6AvRJD5NjEsACi3U1MY9GAIzpep\",\"timings\":{\"cache_n\":0,\"prompt_n\":357,\"prompt_ms\":106.619,\"prompt_per_token_ms\":0.2986526610644258,\"prompt_per_second\":3348.371303426218,\"predicted_n\":12,\"predicted_ms\":162.62,\"predicted_per_token_ms\":14.783636363636363,\"predicted_per_second\":67.64235641372525}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0237,0.02053,0.95289,0.95279]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.49304,0.16222,0.85333,0.28235]}]\nDescription: A man with dark hair, wearing a beige t-shirt, dark pants, and black shoes, is sitting on a red bicycle. He is holding the handlebars with his right hand and has his left leg bent, with his foot resting on the ground. He is looking to his right, away from the camera.\n\nBehind him, there is a pink bicycle leaning against a brick wall. To his right, a white and orange traffic cone stands on the pavement. In the background, other people are partially visible, including a person in brown pants and another in dark pants and a short skirt, standing near the cone. A brown leather bag is on the ground next to the cone.\n\nThe man appears to be resting or adjusting his bicycle, possibly in a street or public area. No one else is actively interacting with him or the bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n1-n10.json",
+    "source_sha256": "816bf31acbc0f8d07d075978d9cfb103196ac0a6e92cb1ca89ffe21d929a2596"
+  },
+  "utc": "2026-12-08T13:50:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737826,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":327,\"total_tokens\":339,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CzhgVwt4vGj2z3B1gY9NjMoQ0arAPJlH\",\"timings\":{\"cache_n\":0,\"prompt_n\":327,\"prompt_ms\":95.006,\"prompt_per_token_ms\":0.29053822629969417,\"prompt_per_second\":3441.8878807654255,\"predicted_n\":12,\"predicted_ms\":161.225,\"predicted_per_token_ms\":14.656818181818181,\"predicted_per_second\":68.22763219103737}}",
+  "finish_reason": "stop",
+  "seconds": 0.2820000001229346
+}

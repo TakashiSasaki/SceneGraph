@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.12147,0.04787,0.76316,0.5929]},{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05074,0.58465,0.95011,0.95213]}]\nDescription: In this image, there are several visible objects.\n\nThere is a light-colored, cylindrical object in the background that appears to be illuminated, possibly a candle or a lamp.\n\nIn the foreground, there is a clear glass bowl containing small, round, light brown objects, which look like chickpeas or nuts.\n\nResting on top of or near the bowl of chickpeas is a spoon, which is metallic and silver-toned.\n\nBelow the bowl, there is a partial view of another, flatter, round object, possibly a plate or another dish, which also contains some small, round, orange-colored objects.\n\nThe relationships are spatial: the light source is in the background, the bowl of chickpeas is in the middle foreground, and the spoon is positioned above the bowl. The plate/dish is in the immediate foreground.\n\nNo actions are explicitly shown, so it is not possible to say who does what to whom.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n5-n6.json",
+    "source_sha256": "ea0564f238eb3c99c4c971f25325e7f78392da78f286172478140251e716c730"
+  },
+  "utc": "2026-12-08T14:22:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739778,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":352,\"total_tokens\":367,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-d28t5EQxe7TRRk8FDY9QOuPYsk9s0TWF\",\"timings\":{\"cache_n\":0,\"prompt_n\":352,\"prompt_ms\":118.921,\"prompt_per_token_ms\":0.33784375,\"prompt_per_second\":2959.948200906484,\"predicted_n\":15,\"predicted_ms\":263.304,\"predicted_per_token_ms\":18.80742857142857,\"predicted_per_second\":53.17047974964301}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

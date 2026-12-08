@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.83409,0.04543,0.95405,0.31155]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04653,0.28004,0.59765,0.9535]}]\nDescription: In this image, there are several people and objects visible in an outdoor setting, likely a paved area or street.\n\n**People:**\n*   **A man** is seated on a bicycle. He is wearing a grey long-sleeved shirt and light-colored jeans. He appears to be operating the bicycle.\n*   **A young girl** is standing next to the bicycle, positioned near the handlebars. She has blonde hair and is wearing a purple long-sleeved top and dark pants. She appears to be near or interacting with the bicycle.\n*   **Several other people** are visible in the background, further down the street or in the distance. These include:\n    *   A person in a light-colored top and dark pants on the far left.\n    *   A person in a red top and dark pants in the middle background.\n    *   A person in a dark top and light pants next to the person in red.\n    *   A person in a dark top and light pants on the far right.\n\n**Objects:**\n*   **A bicycle** is prominently featured. It is red and black and is being ridden or is stationary with the man seated on it.\n*   **Another bicycle** is partially visible behind the main bicycle, near the man's left side.\n*   **Buildings** are visible in the background, suggesting an urban or town environment.\n\n**Relationships and Actions:**\n*   The **man** is seated on and operating the **bicycle**.\n*   The **young girl** is standing near the **bicycle**, close to the man.\n*   The **other people** are in the background, moving or standing in the distance relative to the main subjects.\n\nIn summary, a man is riding a red bicycle while a young girl stands beside it in the foreground, with several other people visible in the background near buildings.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n7-n10.json",
+    "source_sha256": "b39ae2927964b8c54c3ac25a418a3d7e905020040f1b460a36ec9681366ac910"
+  },
+  "utc": "2026-12-08T13:57:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n7\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n7\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n10\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738269,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":104,\"prompt_tokens\":540,\"total_tokens\":644,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CIYTXhVpEdRXoSAIDtOVJ6TSqM3b5Dvf\",\"timings\":{\"cache_n\":0,\"prompt_n\":540,\"prompt_ms\":133.248,\"prompt_per_token_ms\":0.24675555555555553,\"prompt_per_second\":4052.5936599423635,\"predicted_n\":104,\"predicted_ms\":1324.967,\"predicted_per_token_ms\":12.863757281553399,\"predicted_per_second\":77.73778516747964}}",
+  "finish_reason": "stop",
+  "seconds": 1.483999999705702
+}

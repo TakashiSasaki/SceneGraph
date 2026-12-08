@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.83266,0.046,0.95354,0.72217]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04696,0.39383,0.31462,0.95313]}]\nDescription: This image shows a group of people outdoors, likely in a paved area or courtyard, with some architectural elements in the background.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible.\n    *   One person in the foreground is prominently featured, seen from the back, wearing a gray long-sleeved shirt and blue jeans. This person is facing away from the viewer.\n    *   To the left, another person is visible, wearing a light-colored top and dark pants, and appears to be standing near a bicycle.\n    *   Further back, near the building, there are at least two other individuals. One is wearing a dark top and light pants, and another is partially visible.\n    *   In the lower right foreground, the back of a person's head and shoulders is visible, suggesting they are seated or positioned low to the ground.\n*   **Bicycles:** At least one bicycle is visible on the left side of the image. It has a frame, wheels, and appears to be parked or being held near the person on the left.\n*   **Architecture:** In the background, there is a large building with stone or stucco walls. It features several windows and doorways, suggesting a formal or institutional structure.\n*   **Ground:** The ground is paved, appearing to be concrete or light-colored stone.\n\n**Relationships and Actions:**\n\n*   The person in the foreground is positioned closest to the viewer, facing the background architecture.\n*   The person on the left is near the bicycle. It is uncertain if this person is actively riding, standing next to, or interacting with the bicycle.\n*   The people in the background are situated near the building. Their specific interactions with each other or the building are not clearly discernible.\n*   The person in the lower right foreground is positioned separately from the main group, facing away from the viewer.\n\n**Summary of Interactions:**\n\nNo clear, definitive actions are visible where one person is actively doing something *to* another person. The people are gathered in the same outdoor space, near a building and a bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n6-n11.json",
+    "source_sha256": "7bd4c17532cce5d4ac93944effa372758717b2a23f73d9ccc51c6109c8689e48"
+  },
+  "utc": "2026-12-08T13:57:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738265,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":588,\"total_tokens\":600,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IDvcmrlGGZGRKTmsartrqsGvsUmUzn8K\",\"timings\":{\"cache_n\":0,\"prompt_n\":588,\"prompt_ms\":136.939,\"prompt_per_token_ms\":0.2328894557823129,\"prompt_per_second\":4293.882677688606,\"predicted_n\":12,\"predicted_ms\":159.818,\"predicted_per_token_ms\":14.528909090909092,\"predicted_per_second\":68.82829218235743}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

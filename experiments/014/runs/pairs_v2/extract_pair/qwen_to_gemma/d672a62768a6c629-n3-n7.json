@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.7993,0.073,0.95231,0.95306]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0107,0.04629,0.1605,0.76602]}]\nDescription: A cyclist in a white, blue, and orange jersey with “FRANÇAISE DES JEUX” written on it is bent over, in a racing posture, wearing a white “uvex” helmet and sunglasses. He is in the foreground, focused on the race ahead.\n\nBehind him, separated by a metal barrier, is a group of spectators watching. From left to right: a man in a yellow cap and dark jacket holds a yellow object; another man in a dark jacket and cap stands beside him; a woman in a dark jacket and red scarf stands next to them; a woman in a blue jacket is partially visible; a man in a light-colored jacket and blue cap leans on the barrier; a young boy in a dark jacket stands behind him; and a man in a dark jacket and red apron stands on the far right, smiling.\n\nA large blue banner with the word “franc” is visible on the right side of the image, suggesting it’s part of a larger sign for “francophone” or “France” related to the event.\n\nThe spectators are watching the cyclist, presumably cheering or observing the race. The cyclist is not interacting with any of them directly; he is focused on the race. The barrier separates the cyclist from the spectators, indicating a public event with safety measures.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n3-n7.json",
+    "source_sha256": "d644c156e7b08dad86590debbd5572d58f718a32265a73f4258e1a35e2d674dd"
+  },
+  "utc": "2026-12-08T14:08:55Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738935,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":429,\"total_tokens\":444,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wCkp1AWPW2n1f5WEbVi3JxdSvqwNDzsO\",\"timings\":{\"cache_n\":0,\"prompt_n\":429,\"prompt_ms\":133.82,\"prompt_per_token_ms\":0.3119347319347319,\"prompt_per_second\":3205.7988342549697,\"predicted_n\":15,\"predicted_ms\":264.214,\"predicted_per_token_ms\":18.87242857142857,\"predicted_per_second\":52.9873511623154}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

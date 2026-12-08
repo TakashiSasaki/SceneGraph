@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.36,0.084,1.0,0.768]},{\"id\":\"n3\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.014,0.01,0.72,1.0]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n1.  There is an adult person, likely male based on the shirt, wearing a bright orange t-shirt and a dark blue apron. This person is leaning over a bicycle and appears to be working on it.\n2.  There is a younger person, likely a child, seated or positioned in the foreground, facing away from the camera. This person is wearing a white t-shirt.\n\n**Objects:**\n1.  There are at least two bicycles visible. One is prominently featured, being worked on by the adult. Another bicycle is visible in the background on the left side.\n2.  The setting appears to be indoors, with light-colored wooden flooring.\n3.  In the background, there are shelves or tables holding various items, including stacks of papers or magazines.\n\n**Relationships and Actions:**\n*   The adult person is actively engaged in working on the bicycle in the center of the image. Their hands are near the handlebars or frame of this bicycle.\n*   The younger person is positioned near the bicycle being worked on, looking toward it or the adult.\n*   The adult is performing an action (repairing or adjusting) on the bicycle.\n*   The younger person is observing or present near the activity.\n\nIn summary, an adult wearing an apron is working on a bicycle while a younger person is nearby, all situated indoors on a wooden floor.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\79a8e9cae9182c30-n1-n3.json",
+    "source_sha256": "d5270d9e782b0e1cadbd8407bbc97fd522cc226304d1e19e98d939a49a2a1dce"
+  },
+  "utc": "2026-12-08T14:16:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739393,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":445,\"total_tokens\":499,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7vPzIYrM34B2BkCVwAk6jTNkAb4UbRw2\",\"timings\":{\"cache_n\":0,\"prompt_n\":445,\"prompt_ms\":132.065,\"prompt_per_token_ms\":0.2967752808988764,\"prompt_per_second\":3369.55287169197,\"predicted_n\":54,\"predicted_ms\":963.782,\"predicted_per_token_ms\":18.18456603773585,\"predicted_per_second\":54.99168899190896}}",
+  "finish_reason": "stop",
+  "seconds": 1.1090000001713634
+}

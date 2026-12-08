@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.27968,0.95142,0.95332]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.74157,0.04568,0.78102,0.11186]}]\nDescription: A man with dark hair, wearing a beige t-shirt and dark pants, is sitting on a small red and silver bicycle with white tires. He is holding the handlebars with one hand and has a black scarf or neckerchief around his neck. He has a tattoo on his left arm. He is on a paved street, and his feet are on the ground, not on the pedals.\n\nBehind him, there is a traffic cone with orange and white stripes. To his right, a brown leather bag is on the ground, next to a black jacket or bag. In the background, several other people are standing on the sidewalk. One person is wearing tan pants and a dark top, another is in black pants and a dark top, and a third person is wearing camouflage pants and a blue top. A pink bicycle is partially visible behind the man. The man is not actively riding or moving; he is stationary, seated on the bike.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n7-n12.json",
+    "source_sha256": "fc3aed65b0ac5177e84de9cd5ae484495106d0bd6f48ad571049ca36cf1fa4f5"
+  },
+  "utc": "2026-12-08T13:50:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737840,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":347,\"total_tokens\":359,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DgYU1PMpmn3I9NuaUMZlXrAFMZVmCthF\",\"timings\":{\"cache_n\":0,\"prompt_n\":347,\"prompt_ms\":97.413,\"prompt_per_token_ms\":0.2807291066282421,\"prompt_per_second\":3562.1528954041046,\"predicted_n\":12,\"predicted_ms\":158.146,\"predicted_per_token_ms\":14.37690909090909,\"predicted_per_second\":69.55597991729162}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

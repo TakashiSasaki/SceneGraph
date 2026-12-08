@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04796,0.04817,0.50055,0.95439]},{\"id\":\"n11\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.50055,0.04817,0.95315,0.95439]}]\nDescription: The image is a close-up, somewhat blurry photograph featuring what appears to be a glass containing a light-colored liquid or substance.\n\n**Visible Objects and Relationships:**\n\n*   **Glass/Vessel:** There is a prominent, curved object that looks like a glass or a vessel. It is translucent and reflects light.\n*   **Liquid/Contents:** Inside the glass, there is a light-colored substance or liquid.\n*   **Background Elements:** In the background, there are blurred areas of green and reddish/purplish colors, suggesting foliage or other objects out of focus.\n*   **Light/Reflections:** The image is characterized by bright, diffused light and numerous circular bokeh (out-of-focus light spots) scattered throughout the frame.\n\n**Actions and Interactions:**\n\nThere are no discernible actions or interactions between distinct subjects in this image. The objects are static. The light interacts with the glass and its contents by reflecting off them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n10-n11.json",
+    "source_sha256": "1a32b057f0eebdec7c63f25eaab014eb71d3d4215ff62b2f28c2f8f36191a3ea"
+  },
+  "utc": "2026-12-08T14:01:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738481,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":353,\"total_tokens\":365,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-4vYDRYqlUyTlHiyGAykD5FzLgyqgLhHf\",\"timings\":{\"cache_n\":0,\"prompt_n\":353,\"prompt_ms\":96.504,\"prompt_per_token_ms\":0.27338243626062325,\"prompt_per_second\":3657.8794661361185,\"predicted_n\":12,\"predicted_ms\":161.24,\"predicted_per_token_ms\":14.658181818181818,\"predicted_per_second\":68.22128504093277}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

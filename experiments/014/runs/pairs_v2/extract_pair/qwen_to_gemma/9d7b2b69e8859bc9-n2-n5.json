@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04754,0.03476,0.12442,0.79596]},{\"id\":\"n5\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.78431,0.0,0.99786,0.95238]}]\nDescription: The image shows a close-up, shallow depth-of-field view of a dining table set for a meal. The foreground is dominated by several clear glass items: two wine glasses are prominent, one slightly in front of the other, and a smaller, shorter glass (possibly for water or a cocktail) is between them. To the right, another wine glass is partially visible. The table surface is covered with a white tablecloth, and a fork is visible near the bottom edge of the frame.\n\nIn the background, which is blurred, there is a floral arrangement with green leaves and purple flowers. To the left, a dark bottle, likely wine, is partially visible. The lighting is warm and soft, suggesting an indoor, possibly upscale or romantic setting. No people are visible, so no actions are occurring. The objects are stationary, arranged for a meal, and there is no indication of who is doing what to whom.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n2-n5.json",
+    "source_sha256": "8ba61ebb7c51588fcd6c1b35e91a1470a80747f9bbd8a97ac3aa5a8c3bc7d6c2"
+  },
+  "utc": "2026-12-08T14:11:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739079,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":349,\"total_tokens\":364,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pQ1muPSDuMh25z9wTQYyH8RInWtjYSFg\",\"timings\":{\"cache_n\":0,\"prompt_n\":349,\"prompt_ms\":122.134,\"prompt_per_token_ms\":0.3499541547277937,\"prompt_per_second\":2857.517153290648,\"predicted_n\":15,\"predicted_ms\":263.361,\"predicted_per_token_ms\":18.8115,\"predicted_per_second\":53.15897190548335}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.15373,0.20422,0.9541,0.95316]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04612,0.0472,0.08816,0.27487]}]\nDescription: A large, long-haired white dog stands on a grassy area. The dog has a thick, shaggy coat and is wearing a blue collar. It is looking to the right side of the frame.\n\nTo the left of the dog, a person wearing light-colored pants is standing, with only their lower body visible. Behind the dog, a stroller with a black wheel is partially visible. The stroller has a brown fabric cover or bag draped over it.\n\nIn the background, there are other people. One person, wearing dark clothing, is standing behind the dog, holding a leash that is attached to the dog. Another person’s legs are visible on the right side of the image, standing near a tree trunk.\n\nThe dog is standing still, and the people around it appear to be observing or attending to it, possibly at an outdoor event or gathering. The dog is not interacting with any of the people directly, but is being held by a leash.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n6-n11.json",
+    "source_sha256": "f5213c9d9fa79ec6ed56e15c456276be6e5fc2bb465c93a2cc5518e5f1b44668"
+  },
+  "utc": "2026-12-08T14:04:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738666,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":360,\"total_tokens\":375,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7F4vJFu7KrQmZQYAeRhfKfYApP8Wt4lQ\",\"timings\":{\"cache_n\":0,\"prompt_n\":360,\"prompt_ms\":121.585,\"prompt_per_token_ms\":0.33773611111111107,\"prompt_per_second\":2960.891557346712,\"predicted_n\":15,\"predicted_ms\":264.115,\"predicted_per_token_ms\":18.865357142857142,\"predicted_per_second\":53.00721276716581}}",
+  "finish_reason": "stop",
+  "seconds": 0.39100000029429793
+}

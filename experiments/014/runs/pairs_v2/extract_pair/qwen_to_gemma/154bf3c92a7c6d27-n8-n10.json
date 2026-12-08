@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84456,0.04676,0.9535,0.35007]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04621,0.29399,0.53954,0.9544]}]\nDescription: In a sunlit city street, several people are moving about on foot or by bicycle.\n\nA man in a gray long-sleeved shirt and blue jeans is riding a red bicycle with a wire basket on the front. He is looking forward, and his left hand is on the handlebar. His right foot is on the pedal, and he is wearing brown shoes.\n\nA small child with blonde hair in a braid, wearing a purple long-sleeved shirt and black pants, is riding a light green bicycle. The child is leaning forward, holding the handlebars, and looking ahead. The child’s left foot is on the pedal, and they are wearing light blue socks.\n\nThe man’s bicycle has a red frame, black handlebars, and a black seat. The child’s bicycle has a light green frame, black handlebars, and a black seat. The child’s bike has a black fender over the front wheel.\n\nIn the background, a man in a red hoodie and dark pants is walking away from the camera, holding hands with a woman in a black jacket and blue jeans. The woman is walking beside him, looking forward.\n\nFurther back, a man in a green and black striped shirt and a baseball cap is riding a bicycle, looking ahead. He is wearing sunglasses and a green and black striped shirt.\n\nTo the right, a man in a blue and white striped shirt and blue jeans is walking, looking forward. He is holding a black bag in his right hand.\n\nNext to him, a woman in a black jacket and blue jeans is walking, looking forward. She is holding a black bag in her right hand.\n\nFurther to the right, a woman in a white top and blue jeans is walking, looking forward. She is holding a black bag in her right hand.\n\nIn the background, a man in a green and black striped shirt and a baseball cap is riding a bicycle, looking ahead. He is wearing sunglasses and a green and black striped shirt.\n\nThe street is paved, and there are buildings with arched doorways and windows in the background. The sky is clear and blue.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n8-n10.json",
+    "source_sha256": "ade239aaacfd5050b24603ae219dd8a475664088711e3cdf8c3f7a3601cf6430"
+  },
+  "utc": "2026-12-08T14:05:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738748,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":595,\"total_tokens\":610,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-27ZESDnIOOGpowLkXh5J4bxXjgphWbAF\",\"timings\":{\"cache_n\":0,\"prompt_n\":595,\"prompt_ms\":160.914,\"prompt_per_token_ms\":0.27044369747899155,\"prompt_per_second\":3697.6273040257533,\"predicted_n\":15,\"predicted_ms\":267.767,\"predicted_per_token_ms\":19.126214285714287,\"predicted_per_second\":52.284262063659824}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

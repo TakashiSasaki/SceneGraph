@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04819,0.287,0.99781]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.84,0.09425,0.968,0.22145]}]\nDescription: This is a black and white photograph featuring five people seated together, likely on a wooden bench or structure.\n\n**Visible Objects and People:**\n\n*   **Five People:** There are five individuals in the photo:\n    *   A man on the far left wearing a hat and a dark jacket.\n    *   A woman seated next to him, wearing a dark, draped top.\n    *   A man in the center background, wearing a patterned shirt and a hat.\n    *   A man seated next to the woman, wearing a light-colored jacket and a hat.\n    *   A man on the far right, wearing a dark jacket and a hat.\n*   **Seating:** The people are seated on a long, low wooden structure, which appears to be a bench.\n*   **Background:** The background includes what looks like the siding of a wooden building with visible windows.\n\n**Relationships and Actions:**\n\n*   **Relationships:** The people are positioned close to one another, suggesting they are together as a group.\n*   **Actions:**\n    *   The man on the far left is smiling and looking toward the camera.\n    *   The woman next to him is smiling and looking toward the camera.\n    *   The man in the center background is looking toward the camera.\n    *   The man in the light jacket is looking toward the camera.\n    *   The man on the far right is looking toward the camera.\n    *   The people are generally posed for the photograph, sitting on the bench.\n\n**Summary:**\n\nFive people are seated together on a wooden bench in front of a wooden building. They are all looking toward the viewer.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n1-n8.json",
+    "source_sha256": "da48d3fb92268bdbb5a940a37817302de7289c8fd6a321598004695f6dc363f6"
+  },
+  "utc": "2026-12-08T14:00:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738454,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":486,\"total_tokens\":498,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qZpeeMyfBcGvM4QF3HKjgujevGKBAEc8\",\"timings\":{\"cache_n\":0,\"prompt_n\":486,\"prompt_ms\":117.974,\"prompt_per_token_ms\":0.2427448559670782,\"prompt_per_second\":4119.551765643277,\"predicted_n\":12,\"predicted_ms\":157.397,\"predicted_per_token_ms\":14.30881818181818,\"predicted_per_second\":69.88697370343782}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

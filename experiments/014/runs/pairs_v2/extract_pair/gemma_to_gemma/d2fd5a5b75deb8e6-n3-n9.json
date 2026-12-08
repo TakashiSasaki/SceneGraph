@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.69679,0.04715,0.9511,0.82894]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0,0.55915,0.30262,0.953]}]\nDescription: In this image, there are several visible objects arranged on a dark, textured outdoor table.\n\n**Visible Objects:**\n\n*   **Person:** A person is visible in the upper portion of the image, showing their torso and arms. They appear to be holding or near a glass of white wine.\n*   **Wine Glass (held by person):** A glass containing a light-colored liquid (likely white wine) is being held by the person.\n*   **Cocktail/Drink Glass (foreground):** A tall, clear glass containing a clear liquid and garnished with a red, textured element (possibly a fruit or sugar rim) is prominently featured in the foreground.\n*   **Small Plate/Dish:** A small, white plate or dish is visible on the table, holding some small items, possibly food or garnishes.\n*   **Snack Bowl (left):** A clear glass bowl containing small, brown, irregularly shaped items (snacks or nuts) is on the left side of the table.\n*   **Chip Bowl (lower left):** A clear glass bowl containing golden-brown chips or crisps is in the lower left corner.\n*   **Table:** A dark, textured, woven or mesh outdoor table serves as the surface for all the objects.\n\n**Relationships and Actions:**\n\n*   The **person** is positioned above the table, and their hand is near the **wine glass**.\n*   The **wine glass** is being held by the **person**.\n*   The **cocktail/drink glass** is sitting on the **table** in the foreground.\n*   The **small plate/dish** is sitting on the **table**, near the center.\n*   The **snack bowl** and the **chip bowl** are sitting on the **table** on the left side.\n\n**Who does what to whom:**\n\nThe image primarily depicts objects placed on a table. The **person** is interacting with the **wine glass** by holding it. No other direct actions between the objects are visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n3-n9.json",
+    "source_sha256": "0ce2dedf607f9c275089f139bc1d6f7dd3d2c10311495d58c46b804e3046c8cc"
+  },
+  "utc": "2026-12-08T14:22:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739773,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":580,\"total_tokens\":595,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gvenq0RBPl7p8xP782FbrCMCckc0g65k\",\"timings\":{\"cache_n\":0,\"prompt_n\":580,\"prompt_ms\":161.188,\"prompt_per_token_ms\":0.2779103448275862,\"prompt_per_second\":3598.2827505769665,\"predicted_n\":15,\"predicted_ms\":262.821,\"predicted_per_token_ms\":18.772928571428572,\"predicted_per_second\":53.26819394188439}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

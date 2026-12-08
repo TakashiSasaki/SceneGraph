@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04567,0.0,0.3039,0.70052]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.7135,0.30527,0.95391,0.95116]}]\nDescription: The image shows an outdoor scene with several people and a large dog.\n\n- A large, dark gray or black dog, likely a Great Dane, is in the foreground. It is sitting or standing, facing to the right, with its head turned slightly toward the camera. Its tongue is out, and it appears to be panting. The dog is wearing a collar with a decorative pattern.\n- In the background, there are three people. Two are standing with their backs to the camera: one is wearing a light blue patterned shirt and jeans, and the other is wearing a light gray t-shirt. A third person, a man wearing glasses, a white t-shirt, and shorts, is seated on a metal-framed chair to the right. He is looking toward the camera or slightly to his left.\n- The setting appears to be a patio or outdoor seating area of a building, with a doorway visible behind the standing people. There is a small table next to the seated man, and a green bottle is on it. The ground is paved with tiles or bricks.\n- The dog is positioned in front of the standing people and to the left of the seated man, suggesting it is the main subject of the photo. The people are not interacting with the dog directly, but are in the same space, indicating a casual, public setting.\n\nThere is no clear evidence of direct interaction or action between the people and the dog. The dog appears calm and stationary, while the people are either standing or sitting, observing or simply being present in the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n3-n5.json",
+    "source_sha256": "f457b8b6bb52a8f99a0537943e57d80c623ef3577e27033260687ef547683784"
+  },
+  "utc": "2026-12-08T14:06:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738818,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":476,\"total_tokens\":491,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FClGkez0hc6KAXuWZCEE7B57k2esdGWb\",\"timings\":{\"cache_n\":0,\"prompt_n\":476,\"prompt_ms\":137.896,\"prompt_per_token_ms\":0.2896974789915966,\"prompt_per_second\":3451.876776701283,\"predicted_n\":15,\"predicted_ms\":264.374,\"predicted_per_token_ms\":18.883857142857146,\"predicted_per_second\":52.955283045987876}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

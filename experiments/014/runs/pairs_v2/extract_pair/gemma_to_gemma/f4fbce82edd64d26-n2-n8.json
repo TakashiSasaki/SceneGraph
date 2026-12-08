@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04627,0.04708,0.26489,0.95292]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.88432,0.244,0.95342,0.5]}]\nDescription: This image is a photograph of a group of people gathered around a table, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible, seated or standing around a table.\n    *   In the foreground, there is a woman on the left wearing a light-colored, possibly white or cream, dress. She is looking toward the center of the group.\n    *   Next to her is a man wearing a dark vest over a lighter shirt, who appears to be smiling or laughing. He is positioned centrally in the foreground.\n    *   Behind these two, there are other individuals. One man to the right of the central man has dark hair and is looking toward the center.\n    *   Further back, there are other indistinct figures.\n*   **Table Setting:** A table is visible in the foreground and middle ground. It is covered with a light-colored cloth.\n*   **Objects on the Table:**\n    *   There are several glasses and dishes on the table.\n    *   A prominent object in the center-right is a large arrangement of red flowers.\n    *   There are some dark objects on the table, possibly serving dishes or decorations.\n    *   In the background, there is a warm, glowing light source, possibly a candle or lamp, on the table.\n\n**Relationships and Actions:**\n\n*   The people are gathered in proximity to each other around the table, suggesting they are interacting socially.\n*   The central man and the woman on the left appear to be engaged in conversation or sharing a moment, as they are facing each other.\n*   The man in the center is smiling broadly, suggesting he is enjoying the event.\n*   The other individuals are seated or standing near the table, participating in the gathering.\n\n**What does who do what to whom?**\n\nThe image captures a social interaction. The people are gathered together, suggesting they are conversing, dining, or socializing with one another. No specific, definitive actions (like \"Person A is handing food to Person B\") can be confirmed with certainty; the overall impression is one of shared company.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n2-n8.json",
+    "source_sha256": "7fb6c2b64bfb046788dd67510c01be99d29728c01158a791d7ac07c9af8cbe93"
+  },
+  "utc": "2026-12-08T14:25:22Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739922,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":610,\"total_tokens\":625,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-YSCq1t2OOdicxqiG1raZZHQbiKr0Zdia\",\"timings\":{\"cache_n\":0,\"prompt_n\":610,\"prompt_ms\":161.781,\"prompt_per_token_ms\":0.26521475409836065,\"prompt_per_second\":3770.529295776389,\"predicted_n\":15,\"predicted_ms\":266.329,\"predicted_per_token_ms\":19.023500000000002,\"predicted_per_second\":52.56656240965122}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

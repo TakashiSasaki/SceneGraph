@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04577,0.04659,0.35242,0.38176]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.41484,0.14599,0.95217,0.9527]}]\nDescription: The image shows a close-up of a tall glass of sparkling wine or champagne, with a strawberry floating in it and a yellow straw sticking out of the top. The glass is in the foreground, resting on a dark, textured table surface. Inside the glass, there is also a small, round, white object with what looks like miniature fruit or candy on top.\n\nIn the background, to the left, there is another glass, this one holding a pale yellow liquid, likely white wine. Behind that glass, a white plate holds several small, round pastries or desserts, each topped with a red berry. The plate is on a table, and there is a napkin underneath it.\n\nThe scene appears to be an outdoor or semi-outdoor dining setting, possibly at a café or restaurant, with people seated at the table. The focus is on the sparkling drink in the foreground, with the other items slightly out of focus. No one is clearly visible performing any action, but the setting suggests people are enjoying a meal or drink.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n4-n11.json",
+    "source_sha256": "ad0d2c09d8a5a3ce35df515f5c7b44adf286e87b4d9ca310cefafce040754996"
+  },
+  "utc": "2026-12-08T14:11:56Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739116,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":374,\"total_tokens\":389,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-e7GgHFKqQl4bD1qTPETvrQOJ99LUENDl\",\"timings\":{\"cache_n\":0,\"prompt_n\":374,\"prompt_ms\":121.784,\"prompt_per_token_ms\":0.3256256684491979,\"prompt_per_second\":3071.010970242396,\"predicted_n\":15,\"predicted_ms\":264.991,\"predicted_per_token_ms\":18.92792857142857,\"predicted_per_second\":52.83198297300663}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.77475,0.11881,0.95325,0.95437]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04668,0.04785,0.23927,0.38669]}]\nDescription: A cyclist in a white helmet with “uvex” written on it and a white jersey with blue clover-like logos is in the foreground, leaning forward in a racing posture. He is wearing sunglasses and appears to be focused on the race ahead.\n\nBehind him, separated by a metal barrier, are several spectators. A man in a light gray jacket and blue cap stands near the barrier, holding a red bag. To his right, a young boy in a dark and red striped shirt stands with his hands on the barrier. Behind them, a woman in a blue jacket and a man in a dark jacket are also watching. The barrier is a simple metal fence with vertical bars and a horizontal top rail.\n\nThe cyclist is not interacting with the spectators; he is moving forward, presumably on a bicycle, while the spectators are watching from behind the barrier. The image captures a moment during a cycling event, with the cyclist in motion and the crowd observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n4-n8.json",
+    "source_sha256": "9bed9aa50f59ae049c9ffaa2849780c3671d8d6e8dbfcebc816d9fadb911bded"
+  },
+  "utc": "2026-12-08T14:08:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738939,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":357,\"total_tokens\":372,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UtIohULNDl83rHdEUSCZTvj2EG1BIcag\",\"timings\":{\"cache_n\":0,\"prompt_n\":357,\"prompt_ms\":154.934,\"prompt_per_token_ms\":0.4339887955182073,\"prompt_per_second\":2304.2069526378973,\"predicted_n\":15,\"predicted_ms\":263.607,\"predicted_per_token_ms\":18.82907142857143,\"predicted_per_second\":53.109363560148246}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04583,0.0464,0.60715,0.95259]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85821,0.15816,0.95326,0.427]}]\nDescription: This image is a photograph of a group of people gathered around a table, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   One man in the foreground, on the left, is smiling broadly and appears to be the central focus of the immediate foreground. He is wearing a light-colored shirt and a dark vest.\n    *   To the right of this man, there are several other people seated or standing around the table. One man is clearly visible to the right, wearing a light-colored shirt.\n    *   Other faces and figures are partially visible in the background and further to the right.\n*   **Table:** A table is present in the foreground and middle ground, covered with what appears to be a light-colored tablecloth.\n*   **Tableware/Objects on Table:** Various objects are on the table, including what looks like dishes, glasses, and possibly serving items. There is a white or light-colored object in the center of the table that might be a serving dish or centerpiece.\n*   **Background:** The background consists of wooden paneling or walls, suggesting an indoor setting with rustic or wooden decor.\n\n**Relationships and Actions:**\n\n*   The people are gathered in proximity to each other around the table, suggesting they are interacting socially.\n*   The man in the foreground is smiling, indicating a positive emotional state.\n*   The people appear to be seated or positioned to be engaged in conversation or dining together.\n*   No specific actions of \"doing\" are clearly discernible between individuals (e.g., one person is not clearly seen serving another or actively speaking to a specific person). They are simply present together at the table.\n\n**Summary:**\n\nThe image depicts a group of people socializing around a table in a room with wooden walls. The people are gathered together, and the man in the foreground is smiling.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n3-n7.json",
+    "source_sha256": "b49e6710129414d3f93247d13f84e7e70442889c220b588c7cd17f4bac03f1ba"
+  },
+  "utc": "2026-12-08T14:03:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738595,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":544,\"total_tokens\":556,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-6tse4tbrwA4fkRRvGeADnkdCIxIkAEG1\",\"timings\":{\"cache_n\":0,\"prompt_n\":544,\"prompt_ms\":132.644,\"prompt_per_token_ms\":0.24383088235294118,\"prompt_per_second\":4101.203220650765,\"predicted_n\":12,\"predicted_ms\":159.379,\"predicted_per_token_ms\":14.488999999999999,\"predicted_per_second\":69.01787562978812}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

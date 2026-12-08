@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04578,0.04309,0.95426,0.95429]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.55516,0.04309,0.84923,0.13883]}]\nDescription: This image is somewhat blurry, making precise identification difficult. However, here is a description of the visible objects and their relationships:\n\n**Visible Objects:**\n\n*   **People:** There are several people visible, though most are indistinct due to the blur.\n    *   One person in the center is wearing a light-colored (possibly gray or beige) button-up shirt and a dark blue cap. This person appears to be standing or walking.\n    *   Other figures are visible around this central person, some partially obscured.\n*   **Barrier/Railing:** There is a prominent horizontal barrier or railing running across the lower portion of the image. This barrier appears to be made of metal or a similar material, featuring vertical and horizontal bars.\n*   **Object in Foreground:** To the right, there is a bright orange or red object, possibly a bag or piece of equipment, situated near the barrier.\n*   **Background:** The background suggests an outdoor or urban setting, with some indistinct structures or buildings visible behind the people.\n\n**Relationships and Actions:**\n\n*   The central person is positioned behind or near the barrier.\n*   The barrier separates the viewer's space (or the immediate foreground) from the people in the middle ground.\n*   The people are standing or moving in the area behind the barrier.\n*   The orange/red object is located near the barrier on the right side.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something to another person. The people appear to be present in the same general area, separated by the barrier.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n11.json",
+    "source_sha256": "082398472dd6b8862638639b24a31d6c31b8e95ca252808e4585b2321808963a"
+  },
+  "utc": "2026-12-08T14:20:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739612,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":501,\"total_tokens\":516,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1W2thFe6dOBrTJRdVI3NXy0VnV35yDm0\",\"timings\":{\"cache_n\":0,\"prompt_n\":501,\"prompt_ms\":138.953,\"prompt_per_token_ms\":0.2773512974051896,\"prompt_per_second\":3605.5356847279295,\"predicted_n\":15,\"predicted_ms\":275.228,\"predicted_per_token_ms\":19.659142857142857,\"predicted_per_second\":50.866917610126876}}",
+  "finish_reason": "stop",
+  "seconds": 0.4679999998770654
+}

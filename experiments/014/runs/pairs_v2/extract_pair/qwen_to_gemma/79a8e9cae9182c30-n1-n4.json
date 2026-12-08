@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.12072,0.10414,1.0,0.9521]},{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04927,0.0,0.34054,0.24422]}]\nDescription: In the image, a man wearing a pink shirt and a dark blue apron is kneeling on a wooden floor, working on a blue bicycle. He is holding the bicycle's seat with his right hand and appears to be adjusting or fixing it. He is wearing glasses and has a name tag on his apron that reads \"平岡\" (Hirano). His left hand is resting on the floor, and he is wearing a black watch on his left wrist.\n\nAnother person, whose head and hands are visible, is holding the bicycle's blue frame near the bottom. This person is wearing a dark-colored top and is assisting the man with the bike.\n\nIn the background, there is a metal shelving unit with newspapers or magazines on it, and a chair with a dark seat. The setting appears to be a workshop or a repair shop. The man is focused on the bicycle, suggesting he is performing maintenance or repair work. The second person is helping by holding the bike steady.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\79a8e9cae9182c30-n1-n4.json",
+    "source_sha256": "e2f6e9f27d84c5f5b12da5b92aaea9c307b384a575452f3f980f7ded1866710a"
+  },
+  "utc": "2026-12-08T14:04:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738676,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":355,\"total_tokens\":370,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IvkXQZhkQ5oof1iWXH7ViccCbRmGwhGD\",\"timings\":{\"cache_n\":0,\"prompt_n\":355,\"prompt_ms\":121.956,\"prompt_per_token_ms\":0.3435380281690141,\"prompt_per_second\":2910.8858932729836,\"predicted_n\":15,\"predicted_ms\":267.854,\"predicted_per_token_ms\":19.13242857142857,\"predicted_per_second\":52.267279936084584}}",
+  "finish_reason": "stop",
+  "seconds": 0.39100000029429793
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.36476,0.0,0.95427,0.95115]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04599,0.0,0.13987,0.21854]}]\nDescription: In this image, there are several visible objects and elements.\n\n**Visible Objects:**\n\n*   **People:** There are at least two people visible. One person is prominently featured in the upper right, wearing a white shirt and dark pants. Another person is partially visible on the left, with their arm and torso showing, wearing light-colored clothing.\n*   **Furniture:** There is a dark, round or oval table with a metal frame. There are also dark, curved chairs surrounding the table.\n*   **Objects on the Table:** On the table, there is a white object, possibly a cup or small container.\n*   **Background Elements:** In the background, there are hints of other structures or objects, including what appears to be a red object on the left.\n\n**Relationships and Actions:**\n\n*   The person in the white shirt is seated in one of the dark chairs, positioned near the table.\n*   The person on the left is seated or positioned near the table as well.\n*   The table is situated among the chairs.\n*   The person in the white shirt appears to be resting their arm on the table or near it.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. The people appear to be seated or present in the same area, possibly interacting or simply occupying the space.\n\n**Uncertainties:**\n\n*   The exact relationship between the two people (e.g., friends, colleagues) is uncertain.\n*   The specific function of the white object on the table is uncertain.\n*   The full context of the scene (e.g., a cafe, an outdoor gathering) is uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n2-n7.json",
+    "source_sha256": "5b4700c7e6f68cb39c81b4178705e31a2d1c37b356c789cc014420647eaf44f4"
+  },
+  "utc": "2026-12-08T13:59:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738365,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":496,\"total_tokens\":508,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ENXpMdEqw9bwd3mRLMgdQdulRMZRiiyh\",\"timings\":{\"cache_n\":0,\"prompt_n\":496,\"prompt_ms\":118.55,\"prompt_per_token_ms\":0.23901209677419355,\"prompt_per_second\":4183.888654576128,\"predicted_n\":12,\"predicted_ms\":158.7,\"predicted_per_token_ms\":14.427272727272726,\"predicted_per_second\":69.31316950220543}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

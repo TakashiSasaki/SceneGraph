@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.22969,0.15823,1.0,0.99899]},{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04867,0.04808,0.35521,0.43208]}]\nDescription: In the image, a man wearing a red and black plaid shirt is sitting in a green plastic chair outdoors. He is holding a black cable with a connector in his hands and appears to be manipulating or preparing it. A coiled black cable lies on the seat of the chair next to him.\n\nBehind him, another man in a white shirt and dark pants sits in a similar green chair. He is looking down, possibly at something in his lap or on his lap, but his hands are not clearly visible.\n\nTo the left, a third person is partially visible, sitting at a green metal table. This person is wearing shorts and sandals and has a tablet or similar device on the table. A white cup is also on the table.\n\nThe scene appears to be an outdoor setting, possibly a café or event space, with a paved ground and other people and furniture in the background. The man in the plaid shirt is the main focus, actively handling the cable. No one else is clearly interacting with him or the cable.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f2a54788d0ca6008-n4-n6.json",
+    "source_sha256": "ecb15db7307f0c1e1b6a44a1a3e4edc8aefce28dc4b08f42eda59e8c1e9de231"
+  },
+  "utc": "2026-12-08T14:08:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738918,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":367,\"total_tokens\":382,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WQEQ04aHjsTobU8NC0bYCA3RcUsAlFLH\",\"timings\":{\"cache_n\":0,\"prompt_n\":367,\"prompt_ms\":122.094,\"prompt_per_token_ms\":0.33268119891008174,\"prompt_per_second\":3005.880714859043,\"predicted_n\":15,\"predicted_ms\":265.805,\"predicted_per_token_ms\":18.986071428571428,\"predicted_per_second\":52.670190553225105}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71294,0.04602,0.95361,0.60713]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.02838,0.34069,0.28381,0.95352]}]\nDescription: In this image, there is a group of people gathered around a table in what appears to be a meeting or conference room.\n\n**People:**\nThere are at least eight people visible. They are seated around a rectangular table.\n*   A man in a suit (on the left) is seated and appears to be participating in the discussion.\n*   Several women are seated around the table, some looking at documents or engaging with others.\n*   A man in a suit is seated on the far right side of the table, facing the group.\n*   Other individuals are seated in various positions around the table.\n\n**Objects:**\n*   A large, rectangular table is central to the scene.\n*   On the table, there are several stacks of papers, documents, and notebooks.\n*   A clear plastic bottle of water is visible on the table.\n*   There are chairs around the table, including an office-style chair occupied by the man on the left.\n\n**Relationships and Actions:**\nThe people are positioned in relation to the table, suggesting they are participating in a meeting or discussion. Some individuals are looking at documents on the table, implying they are reviewing information. The overall interaction suggests a collaborative or formal meeting setting. No specific actions of one person directly affecting another are clearly discernible, other than the general act of participating in the meeting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n5-n9.json",
+    "source_sha256": "3ef2be1dfe356765db324b0ea0469ad4363dd3946877d61b320cb86e0ef27980"
+  },
+  "utc": "2026-12-08T14:19:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739560,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":446,\"total_tokens\":461,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1D9bNUv6TUnkKs3FDwFtP8CDp1SYJmUR\",\"timings\":{\"cache_n\":0,\"prompt_n\":446,\"prompt_ms\":133.042,\"prompt_per_token_ms\":0.2983004484304933,\"prompt_per_second\":3352.32482975301,\"predicted_n\":15,\"predicted_ms\":264.54,\"predicted_per_token_ms\":18.895714285714288,\"predicted_per_second\":52.92205337567097}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

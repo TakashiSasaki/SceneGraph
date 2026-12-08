@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04652,0.04681,0.19056,0.86383]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84922,0.171,0.95397,0.95207]}]\nDescription: In the image, several people are on a paved street in what appears to be a city or town. Here’s what is visible:\n\n- A man in a gray shirt and jeans is walking away from the camera, holding the handlebars of a bicycle. He is not riding it; he is just walking with it.\n- To his left, another man is riding a bicycle. He is wearing a green and black striped shirt, a baseball cap, and sunglasses. He is smiling and looking toward the camera.\n- In the center of the image, a child is riding a bicycle. The child is wearing a dark shirt and is riding toward the camera.\n- To the right, a group of four people is walking away from the camera. They are:\n  - A man in a red hoodie and dark pants.\n  - A woman in a black jacket and blue jeans, walking beside him.\n  - A man in a striped shirt (blue and white) and jeans.\n  - A woman in a white jacket and blue jeans, walking beside him.\n- In the foreground, the top of a child’s head is visible, suggesting someone is sitting or crouching near the bottom of the frame.\n- In the background, there is a large stone building with arched windows and a wooden door. A blue circular sign with a white number “4” is mounted on a pole near the building.\n- The street is lined with trees and other buildings, and there are other bicycles parked or being ridden in the background.\n\nNo one is clearly interacting with another person in a direct way (like pushing or pulling), but the people are all moving in the same direction — either walking or riding — along the street. The man with the bicycle is moving with the group, while the child is riding independently. The group of four is walking together, and the man in the gray shirt is walking with his bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n3-n9.json",
+    "source_sha256": "b98b0e0e2447e1b19879561eeaed42bb240668fa98fe3148f1b6c82dd9999202"
+  },
+  "utc": "2026-12-08T13:49:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737795,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":539,\"total_tokens\":551,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-JhaOK6XXGuyat2ll0PTjl9y0qzcqbISG\",\"timings\":{\"cache_n\":0,\"prompt_n\":539,\"prompt_ms\":138.48,\"prompt_per_token_ms\":0.2569202226345083,\"prompt_per_second\":3892.2588099364534,\"predicted_n\":12,\"predicted_ms\":157.756,\"predicted_per_token_ms\":14.341454545454546,\"predicted_per_second\":69.72793427825249}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

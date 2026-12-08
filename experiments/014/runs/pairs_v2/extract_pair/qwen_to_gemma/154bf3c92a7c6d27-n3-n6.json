@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04644,0.06047,0.24475,0.95349]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.82706,0.04975,0.95325,0.91777]}]\nDescription: The image shows a street scene with several people and bicycles.\n\n- A person in a gray long-sleeved shirt is in the foreground, riding a bicycle. Their back is to the camera.\n- To the left, another person wearing a green and white striped shirt and a baseball cap is riding a bicycle. They are looking forward and smiling.\n- In the middle distance, a person in a dark green shirt is riding a bicycle, carrying a basket on the handlebars.\n- On the right, a person in a red hoodie is walking away from the camera, holding hands with someone else (partially visible, wearing blue jeans).\n- To the far right, a person in a black top is walking, also holding hands with the person in the red hoodie.\n- In the bottom right corner, the top of a child’s head is visible, suggesting someone is sitting or standing nearby.\n- The background shows a building with a large arched doorway and a blue circular sign with a white number “4” on it.\n\nThe people are all moving in different directions: the cyclists are riding, and the two people in the red hoodie and black top are walking. The child’s head is stationary in the foreground. There is no clear indication of direct interaction or conflict between any of the individuals.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n3-n6.json",
+    "source_sha256": "ebdd331b0178f9928d4c7439d87f642b334c431211623c46f2f67d47dc03036b"
+  },
+  "utc": "2026-12-08T14:05:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738710,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":432,\"total_tokens\":447,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-D8oFbgPQT8FnGHkjdMS9kNfNXEDfdZE4\",\"timings\":{\"cache_n\":0,\"prompt_n\":432,\"prompt_ms\":129.462,\"prompt_per_token_ms\":0.2996805555555555,\"prompt_per_second\":3336.886499513371,\"predicted_n\":15,\"predicted_ms\":264.832,\"predicted_per_token_ms\":18.916571428571427,\"predicted_per_second\":52.86370227162881}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

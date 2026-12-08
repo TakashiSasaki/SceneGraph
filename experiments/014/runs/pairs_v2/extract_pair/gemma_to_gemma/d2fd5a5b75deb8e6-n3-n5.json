@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04644,0.0458,0.60095,0.95323]},{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.60095,0.2698,0.95307,0.57152]}]\nDescription: This image displays a tall, clear glass filled with a light-colored, bubbly beverage, likely champagne or sparkling wine. The glass has a decorative, textured pattern. Floating on the surface of the drink is a red, textured object, possibly a piece of fruit or garnish.\n\nIn the background, there is a blurred setting that includes a light-colored, rectangular object, which appears to be a serving dish or part of a table setting. To the right, there is a glimpse of a wall or surface in a muted, earthy tone.\n\nIn the foreground, there are several small bowls containing food items:\n1.  One bowl, positioned slightly to the right, contains small, light-brown, irregularly shaped pieces, possibly nuts or croutons.\n2.  Another bowl, positioned lower and to the right, contains small, golden-brown, irregularly shaped pieces, which look like small pastries or fried snacks.\n\nA thin, light-colored stick, possibly a straw or stirrer, extends diagonally across the top of the glass from the upper left toward the center.\n\n**Relationships and Actions:**\n*   The red object is resting *on* the surface of the beverage inside the glass.\n*   The food items are contained *within* the small bowls.\n*   The glass and bowls are situated *on* a dark, textured surface (likely a table).\n*   The stick is positioned *in* or *near* the glass.\n\nNo specific actions are clearly depicted where one object is actively doing something *to* another object, other than the garnish resting on the liquid.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n3-n5.json",
+    "source_sha256": "19d9d913b20f99542235b45b59c4ad0ca023fc87551fc7bb41bcf88782a1155c"
+  },
+  "utc": "2026-12-08T14:22:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739771,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":490,\"total_tokens\":505,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-3APOEZ781W8G6gRRmtVHmCKJ4DC7EWfV\",\"timings\":{\"cache_n\":0,\"prompt_n\":490,\"prompt_ms\":136.126,\"prompt_per_token_ms\":0.2778081632653061,\"prompt_per_second\":3599.6062471533724,\"predicted_n\":15,\"predicted_ms\":262.063,\"predicted_per_token_ms\":18.718785714285712,\"predicted_per_second\":53.422268691116265}}",
+  "finish_reason": "stop",
+  "seconds": 0.42100000008940697
+}

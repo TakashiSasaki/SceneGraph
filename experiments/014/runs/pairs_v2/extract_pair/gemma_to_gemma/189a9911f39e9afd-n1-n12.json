@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04758,0.1295,0.97978,0.9728]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.43178,0.04789,0.65624,0.20334]}]\nDescription: In this image, there is a white-clothed table. On top of the table, there are several objects arranged.\n\nThe visible objects include:\n*   A white tablecloth covering the table.\n*   Several decorative or serving items on the cloth, including what appears to be a clear, blue, glass or plastic object, and a white, circular pedestal or cake stand.\n*   There are also some metallic or silver-colored objects flanking the central items, possibly candle holders or decorative stands.\n*   There are also some tall, clear objects, possibly vases or glasses, near the center.\n\nThe objects are resting *on* the white tablecloth, which covers the table. The metallic/silver objects are positioned *on* the tablecloth, near the edges of the central arrangement.\n\nNo people are visible in the image, so it is not possible to describe who does what to whom.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n1-n12.json",
+    "source_sha256": "fb5e70ef3bbc3f055c615f2c4237297c00455547f061bcbc2fa0bfe27097fad6"
+  },
+  "utc": "2026-12-08T14:24:16Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739856,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":348,\"total_tokens\":363,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sVBEQwlz0ntJuEoQMxoghE4I67r2YI9a\",\"timings\":{\"cache_n\":0,\"prompt_n\":348,\"prompt_ms\":120.631,\"prompt_per_token_ms\":0.34664080459770114,\"prompt_per_second\":2884.830599099734,\"predicted_n\":15,\"predicted_ms\":261.612,\"predicted_per_token_ms\":18.68657142857143,\"predicted_per_second\":53.514364784490006}}",
+  "finish_reason": "stop",
+  "seconds": 0.39099999982863665
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.295,0.0,0.609,0.88]},{\"id\":\"n2\",\"label\":\"bicycle\",\"bbox\":[0.588,0.0,1.0,1.0]}]\nDescription: A small child, wearing a blue and dark blue striped hooded jacket and striped pants, is standing next to a red bicycle. The child is holding a screwdriver and pointing it at the bicycle's pedal, which has the brand name \"KORE\" on it. The child appears to be pretending to fix or work on the bike.\n\nOn the ground next to the child is an open black tool case containing various screwdrivers and other tools. The bicycle is locked with a black U-lock, which is attached to the frame and a metal post or stand. The scene is outdoors on a paved brick surface, with some greenery and a toy in the background. The child is not actually repairing the bike, but is interacting with it as if they are doing so.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\34ec1592f40cdfaa-description.json",
+    "source_sha256": "54952516bd8de80ec2585d8f0b0ecce84eee98336b8c9b547af7ea97bd3267d8"
+  },
+  "utc": "2026-12-08T13:56:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738173,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":284,\"total_tokens\":296,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-aZuZgTkOEc5PXUNENVS0H2yijpHYkcSL\",\"timings\":{\"cache_n\":0,\"prompt_n\":284,\"prompt_ms\":96.469,\"prompt_per_token_ms\":0.3396795774647887,\"prompt_per_second\":2943.950906508827,\"predicted_n\":12,\"predicted_ms\":159.589,\"predicted_per_token_ms\":14.508090909090908,\"predicted_per_second\":68.92705637606602}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

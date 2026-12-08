@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.382,0.04764,0.695,0.46904]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.39599,1.0,1.0]}]\nDescription: This image appears to be taken indoors at an event, possibly a wedding reception or a gathering, given the table setting and attire.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible.\n    *   On the left, a man wearing a light blue or gray suit jacket and a bow tie is seated. He is looking toward the center of the image.\n    *   In the center-left, a woman is seated, wearing a light-colored top (possibly white or cream). She is looking toward the man in the center.\n    *   In the center, a man is standing or leaning slightly over the table, smiling broadly and gesturing with his hands. He is wearing a dark vest over a lighter shirt.\n    *   To the right of the central man, there are other seated individuals, including a man in a light-colored shirt who is looking toward the center.\n*   **Table Setting:** There is a long table covered with a light-colored tablecloth. On the table, there are:\n    *   Glasses (some containing liquid).\n    *   Plates and dishes.\n    *   A centerpiece or decoration featuring red flowers.\n    *   White folded napkins placed on the table in the foreground.\n*   **Foreground:** The immediate foreground is dominated by a large, light-colored surface (likely the edge of the table or a partition). On this surface, there is a small, lit candle in a pink holder.\n*   **Background:** The background shows wooden walls or paneling, suggesting a rustic or barn-like setting.\n\n**Relationships and Actions:**\n\n*   The people are gathered around the table, suggesting they are participating in the same event.\n*   The central man appears to be interacting with the woman and the man on the left, as he is smiling and gesturing toward them.\n*   The man on the left is looking toward the center of the group.\n*   The woman in the center-left is looking toward the central man.\n*   The candle in the foreground is lit, providing ambient light.\n\n**Uncertainties:**\n\n*   The specific relationship between the individuals (e.g., family, friends) is uncertain.\n*   The exact nature of the event is uncertain, though it appears celebratory.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n3-n10.json",
+    "source_sha256": "e0a4f7645c3066ab14905ba6357ddf33df8031af2b4091e7314e020e7a0c9a7a"
+  },
+  "utc": "2026-12-08T14:25:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739927,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":630,\"total_tokens\":645,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-L3kCOqqiptShP1XRfgncsZlap50QtF6C\",\"timings\":{\"cache_n\":0,\"prompt_n\":630,\"prompt_ms\":172.836,\"prompt_per_token_ms\":0.27434285714285717,\"prompt_per_second\":3645.0739429285563,\"predicted_n\":15,\"predicted_ms\":274.484,\"predicted_per_token_ms\":19.605999999999998,\"predicted_per_second\":51.00479445067837}}",
+  "finish_reason": "stop",
+  "seconds": 0.45399999991059303
+}

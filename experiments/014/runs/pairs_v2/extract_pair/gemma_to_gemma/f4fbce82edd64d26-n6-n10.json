@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.812,0.04903,0.872,0.17334]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.33184,1.0,1.0]}]\nDescription: This image appears to be a photograph taken at a social gathering or event, possibly a celebration, given the attire and setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible, seated at a long table.\n    *   On the left, there is a man wearing a light blue or gray suit jacket and a bow tie.\n    *   Next to him, there is a woman wearing a light-colored, possibly white, apron or dress.\n    *   In the center, there is a man wearing a dark vest over a white shirt and a bow tie, who appears to be smiling or laughing.\n    *   To the right of the central man, there are other individuals seated, including a man in a lighter-colored suit jacket.\n*   **Table Setting:** There is a long table covered with a light-colored tablecloth.\n    *   On the table, there are various items, including glassware (some empty or partially filled), plates, and what looks like food or decorations.\n    *   In the foreground, there is a small, lit candle in a pinkish holder.\n    *   Further down the table, there are arrangements of red flowers.\n*   **Background:** The background suggests an indoor setting, possibly with wooden paneling or a rustic wall texture.\n\n**Relationships and Actions:**\n\n*   The people are gathered around the table, suggesting they are socializing or dining together.\n*   The central man appears to be interacting with the people around him, possibly speaking or laughing, as he is smiling broadly.\n*   The other individuals are seated near him, participating in the gathering.\n*   The candle is placed on the table, providing light.\n\n**Uncertainties:**\n\n*   It is uncertain what specific actions are being performed by the people (e.g., are they eating, talking, or just posing?).\n*   The exact nature of the event (e.g., wedding, party) is not explicitly stated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n6-n10.json",
+    "source_sha256": "6535e5ec80dfd61d88f49f185919927a5b2dc9003c68ec664de28a8e035d2cd3"
+  },
+  "utc": "2026-12-08T14:25:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739936,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":566,\"total_tokens\":581,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pUtHuwBToQQDzVKgGAoSLFCdGWRW1dTN\",\"timings\":{\"cache_n\":0,\"prompt_n\":566,\"prompt_ms\":162.195,\"prompt_per_token_ms\":0.28656360424028265,\"prompt_per_second\":3489.626683929838,\"predicted_n\":15,\"predicted_ms\":264.078,\"predicted_per_token_ms\":18.862714285714283,\"predicted_per_second\":53.01463961405343}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

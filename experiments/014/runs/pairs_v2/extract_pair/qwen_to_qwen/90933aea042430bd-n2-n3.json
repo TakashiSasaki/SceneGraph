@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04769,0.15,0.92313,0.998]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.50663,0.019,0.95231,0.598]}]\nDescription: This is a black-and-white photograph showing three people in what appears to be an outdoor, rustic setting, possibly a film set or a set piece.\n\n- A woman is seated in the center of the frame. She has long, wavy hair and is wearing a dark, off-the-shoulder dress with a draped or flowing fabric. She is smiling and looking toward the right side of the frame, away from the camera. Her left arm is resting on her lap, and her right hand is visible, resting on her thigh. She is wearing a light-colored, possibly white or beige, garment draped over her left shoulder and arm, which looks like a cloak or a piece of costume fabric.\n\n- A man is standing behind the woman, to her right. He is wearing glasses and a dark, patterned shirt. He has a beard and is looking down toward the woman with a slight smile or smirk. His left arm is around the woman’s shoulder, suggesting he is supporting or holding her. His right arm is not visible, but his posture indicates he is leaning forward slightly.\n\n- A third person is partially visible on the far right edge of the image. Only their left shoulder and arm are visible, wearing a light-colored jacket or coat. Their face and body are not visible.\n\nThe woman is seated, and the man behind her is standing and leaning toward her. The third person is seated next to her, but only partially in the frame. There is no clear indication of any direct action or interaction between the people beyond their physical positioning and the man’s arm around the woman’s shoulder. The setting appears to be outdoors, with a rustic or wooden structure visible in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n2-n3.json",
+    "source_sha256": "04975ad3e601a9809245909219714ebada53eec02e1550ad2ba9bb60511a5b8f"
+  },
+  "utc": "2026-12-08T13:53:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738004,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":489,\"total_tokens\":501,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tm551bPt3eMy1OnZMlsoNX3Cs5U6oIiY\",\"timings\":{\"cache_n\":0,\"prompt_n\":489,\"prompt_ms\":117.085,\"prompt_per_token_ms\":0.23943762781186093,\"prompt_per_second\":4176.453004227698,\"predicted_n\":12,\"predicted_ms\":157.692,\"predicted_per_token_ms\":14.335636363636365,\"predicted_per_second\":69.75623367069984}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

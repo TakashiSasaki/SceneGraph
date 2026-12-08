@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.79127,0.04627,0.95185,0.95088]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.30104,0.13964,0.81058]}]\nDescription: In a dimly lit indoor setting, likely a restaurant or banquet hall, a woman with long blonde hair is holding a silver digital camera and smiling broadly. She is taking a photo of a man who is leaning close to her, smiling back at the camera. The man has short brown hair, is wearing a light-colored shirt with a tie, and is looking toward the camera with a happy expression. The woman’s left hand is holding the camera, and her right hand is near the camera’s lens, suggesting she is actively taking a picture. The man’s hands are not visible, but he is positioned close to the woman, indicating he is posing for the photo. In the background, other people are seated at tables, but they are out of focus and not the main subject. The lighting is warm and ambient, typical of a social gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\b053b1f12641af60-n5-n9.json",
+    "source_sha256": "de101146d5a668b24dd0f7c24c475993a58de67d3157007a0215de67041fe6a5"
+  },
+  "utc": "2026-12-08T13:54:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738082,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":325,\"total_tokens\":337,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Vu0wbZMiBfqdvSkaZcjAhDDt4R3Bx9jl\",\"timings\":{\"cache_n\":0,\"prompt_n\":325,\"prompt_ms\":87.411,\"prompt_per_token_ms\":0.2689569230769231,\"prompt_per_second\":3718.067520106165,\"predicted_n\":12,\"predicted_ms\":157.609,\"predicted_per_token_ms\":14.32809090909091,\"predicted_per_second\":69.79296867564669}}",
+  "finish_reason": "stop",
+  "seconds": 0.26500000013038516
+}

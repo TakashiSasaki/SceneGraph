@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04782,0.69238,0.38408,0.95128]},{\"id\":\"n5\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.5449,0.04706,0.95426,0.40257]}]\nDescription: This image displays a small, decorative arrangement.\n\nThe visible objects include:\n*   A small, light-colored bottle, possibly a miniature perfume or liquor bottle, which is partially wrapped.\n*   A piece of bright blue, sheer, draped fabric that surrounds the bottle.\n*   A small, white, tiered stand or pedestal.\n*   On top of the stand, there is a small, white, elaborate object that resembles a miniature wedding cake or a decorative figurine, possibly made of lace or white material.\n*   Next to this white object, there are two small, golden or light-colored figures, possibly figurines.\n*   In the background, there is a dark, textured surface, possibly wood or foliage, and some light-colored flowers on the right side.\n\n**Relationships and Actions:**\n\n*   The blue fabric is draped around the small bottle.\n*   The bottle and the blue fabric are positioned on the white, tiered stand.\n*   The white, elaborate object and the two small figures are placed on the top surface of the white stand.\n*   The stand is situated in front of the dark background and near the flowers.\n\nNo specific actions are depicted where one object is actively doing something *to* another object, other than the static arrangement of the items.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n3-n5.json",
+    "source_sha256": "2cbc7eb1b0ba63ec66beac1f976510631ae2787c29c1d95b034255e049eb08fa"
+  },
+  "utc": "2026-12-08T14:24:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739862,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":433,\"total_tokens\":448,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OSzwfgompuKa794CB6x3i7d0OurLVegm\",\"timings\":{\"cache_n\":0,\"prompt_n\":433,\"prompt_ms\":142.964,\"prompt_per_token_ms\":0.33017090069284066,\"prompt_per_second\":3028.7345065890713,\"predicted_n\":15,\"predicted_ms\":277.792,\"predicted_per_token_ms\":19.842285714285712,\"predicted_per_second\":50.39741965211381}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

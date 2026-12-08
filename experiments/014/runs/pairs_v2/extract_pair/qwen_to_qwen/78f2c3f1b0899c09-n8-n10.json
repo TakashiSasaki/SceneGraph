@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04719,0.29681,0.95186]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.76577,0.15458,0.9498,0.95186]}]\nDescription: A man in a dark suit, blue shirt, and patterned tie is seated in a black office chair at a table. He is holding a pen and looking toward his right, as if listening or waiting to speak. On the table in front of him are papers and a small white card with text on it. To his right, another person is partially visible, sitting at the same table and wearing a white shirt. A plastic bottle with a dark liquid is on the table near the second person. The setting appears to be a formal meeting or hearing, with chairs and a table arranged for participants. The man’s hands are resting on the papers, and he is wearing a ring on his right hand. There is no visible interaction between the two people, and the man’s posture suggests he is attentive.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n8-n10.json",
+    "source_sha256": "09c1a33f26acd858329cb17a10a443924de533130ae5197858ffd824281f37b4"
+  },
+  "utc": "2026-12-08T13:51:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737894,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":316,\"total_tokens\":328,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OCnbE6O6ElMFvrq8FmCNOqk8GAXag91B\",\"timings\":{\"cache_n\":0,\"prompt_n\":316,\"prompt_ms\":86.799,\"prompt_per_token_ms\":0.27468037974683546,\"prompt_per_second\":3640.594937729697,\"predicted_n\":12,\"predicted_ms\":157.691,\"predicted_per_token_ms\":14.335545454545455,\"predicted_per_second\":69.75667603097197}}",
+  "finish_reason": "stop",
+  "seconds": 0.26600000029429793
+}

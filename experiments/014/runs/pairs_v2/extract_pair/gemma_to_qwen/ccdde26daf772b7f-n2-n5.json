@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.34204,0.0464,0.61258,0.43563]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04622,0.37281,0.95392,0.95324]}]\nDescription: This is a black and white photograph featuring a man on horseback and a horse standing in a grassy field.\n\n**Visible Objects and Relationships:**\n\n*   **Man and Horse (Rider):** A man is seated on the back of a horse. The man appears to be holding a long object, possibly a rifle or stick, which is held diagonally across his body.\n*   **Horse (Rider's Mount):** The horse is standing still in the field. It is supporting the man.\n*   **Second Horse (Background):** Another horse is visible in the background, behind the main rider and his horse. This horse appears to be being ridden or is near the main rider.\n*   **Field:** The entire scene takes place in a large, open, grassy field.\n\n**Actions and Interactions:**\n\n*   The man is **riding** the horse.\n*   The man is **holding** an object (rifle/stick).\n*   The horse is **standing** in the field.\n\n**Summary:**\nA man is mounted on a horse in a grassy field. Another horse is visible in the background. The man is holding an object while riding the horse.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\ccdde26daf772b7f-n2-n5.json",
+    "source_sha256": "f3ec84ca4de6cbb2d9f90077962ab197d1e492b1ec857ad064190b8328832bc0"
+  },
+  "utc": "2026-12-08T14:00:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738436,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":101,\"prompt_tokens\":403,\"total_tokens\":504,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sENXvyIeNd931DAwVd7OCTMSnqIn5kuz\",\"timings\":{\"cache_n\":0,\"prompt_n\":403,\"prompt_ms\":125.601,\"prompt_per_token_ms\":0.3116650124069479,\"prompt_per_second\":3208.5731801498396,\"predicted_n\":101,\"predicted_ms\":1290.802,\"predicted_per_token_ms\":12.908019999999999,\"predicted_per_second\":77.47121556985502}}",
+  "finish_reason": "stop",
+  "seconds": 1.4380000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.83015,0.0,0.95216,0.51421]},{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.32822,0.68761,0.95183]}]\nDescription: In the image, a man with dark hair, wearing a beige t-shirt and dark pants, is sitting on a small red bicycle with white tires. He is holding the handlebars and appears to be adjusting or working on the bike. The bicycle has a yellow seat and a visible chainring with a wrench resting on it.\n\nTo his right, another man in a blue vest over a green shirt and camouflage pants stands with his hands clasped. He is wearing green and white sneakers and is looking toward the first man and the bike.\n\nBehind them, several other people are standing on a sidewalk next to a brick wall. One person is wearing a black top and shorts, another is in dark pants and a green shirt, and a third is in a white shirt and dark pants. A pink bicycle is parked against the brick wall in the background.\n\nThere is also a traffic cone with orange and white stripes on the ground near the man on the bike, and a brown bag or satchel is lying on the ground next to him.\n\nThe man on the bike is not actively riding or interacting with the others; he is focused on the bicycle. The man in the blue vest is standing still and observing. The others are standing around, possibly as part of a group or event, but no one is clearly interacting with the man on the bike or each other in a direct way.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n6-n7.json",
+    "source_sha256": "b359a4e4a407ed111a37dfe6dba9d60d011e8901d358bb94c4893e952b96c22a"
+  },
+  "utc": "2026-12-08T13:50:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737838,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":428,\"total_tokens\":440,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ClTylyM4Ay9EZSWWSkDRmvBv8icoJpPP\",\"timings\":{\"cache_n\":0,\"prompt_n\":428,\"prompt_ms\":106.522,\"prompt_per_token_ms\":0.24888317757009348,\"prompt_per_second\":4017.9493437975248,\"predicted_n\":12,\"predicted_ms\":159.443,\"predicted_per_token_ms\":14.494818181818182,\"predicted_per_second\":68.99017203640172}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

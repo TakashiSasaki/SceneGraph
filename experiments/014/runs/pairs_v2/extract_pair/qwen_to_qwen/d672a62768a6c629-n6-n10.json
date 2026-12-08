@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.24814,0.04887,0.43011,0.3455]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.79732,0.95121,1.0]}]\nDescription: A cyclist in a white, blue, and red jersey with “FRANÇAISE DES JEUX” and a clover logo is riding a bicycle, leaning forward in a racing posture. He wears a white helmet with “uvex” on it, sunglasses, and white gloves. The bicycle has a black frame with “SHIMANO” visible on the handlebars. The cyclist is on a road with a metal barrier behind him, and several spectators are standing behind the barrier, watching the event. The spectators are dressed in casual clothing, including jackets and hats, and some are holding drinks or items. The cyclist is focused on the race, with his body positioned low on the bike. The image captures a moment during a cycling event, with the cyclist in motion and the crowd observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n6-n10.json",
+    "source_sha256": "320a52bb1284dc8c427c7b4467d635a0ef2fe24f6a80065f8408971f532cc5fd"
+  },
+  "utc": "2026-12-08T13:52:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737931,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":74,\"prompt_tokens\":312,\"total_tokens\":386,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-BP88SPUn696HZpnPmelrGjNvvObfeVVE\",\"timings\":{\"cache_n\":0,\"prompt_n\":312,\"prompt_ms\":86.904,\"prompt_per_token_ms\":0.2785384615384615,\"prompt_per_second\":3590.1684617508977,\"predicted_n\":74,\"predicted_ms\":945.228,\"predicted_per_token_ms\":12.948328767123288,\"predicted_per_second\":77.23004396822778}}",
+  "finish_reason": "stop",
+  "seconds": 1.0780000002123415
+}

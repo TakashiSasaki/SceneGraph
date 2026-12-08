@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.14109,0.0,0.384,0.28248]},{\"id\":\"n6\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.3689,0.95127,0.95177]}]\nDescription: In the image, there are several visible objects and people.\n\n**People:**\n*   There are two people visible. One person is in the background, wearing a striped shirt and dark pants, who appears to be standing or walking.\n*   Another person is implied to be associated with the bicycle, as the bicycle is positioned as if it is being ridden or has just been ridden, though no person is actively shown riding it in the foreground.\n\n**Objects:**\n*   There is a pink bicycle in the foreground. It has two wheels, a frame, handlebars, and a seat.\n*   In the background, there is a wooden structure, possibly a building or shed, with a dark roof.\n*   There are some wooden posts or barriers on the ground behind the bicycle.\n*   The setting appears to be an outdoor paved area, possibly a path or road, with grass and trees visible in the distance.\n\n**Relationships and Actions:**\n*   The person in the background is standing near the wooden structure.\n*   The pink bicycle is resting on the paved ground in the foreground.\n*   The relationship between the people and the bicycle is unclear; the person in the background is separate from the bicycle in the foreground. No direct action is clearly depicted between the people and the bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\30bb036c85129c7d-n2-n6.json",
+    "source_sha256": "73697121bb2f27e600e1fa58b6353bd9180d4f551d8aceb95e5c65e01418b726"
+  },
+  "utc": "2026-12-08T14:20:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739645,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":422,\"total_tokens\":437,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5ckkrNqpBHHlyZxYZG80wL5XdXde2iWn\",\"timings\":{\"cache_n\":0,\"prompt_n\":422,\"prompt_ms\":127.938,\"prompt_per_token_ms\":0.3031706161137441,\"prompt_per_second\":3298.4726977129544,\"predicted_n\":15,\"predicted_ms\":271.977,\"predicted_per_token_ms\":19.42692857142857,\"predicted_per_second\":51.47494089573752}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

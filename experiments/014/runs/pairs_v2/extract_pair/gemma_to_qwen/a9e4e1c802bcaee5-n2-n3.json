@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.54185,0.04594,0.95302,0.86906]},{\"id\":\"n3\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.04736,0.74106,0.50019,0.95439]}]\nDescription: This image depicts a scene with several visible objects and figures.\n\n**Visible Objects and Figures:**\n\n*   **A horse:** This animal is on the left side of the image. It appears to be light-colored (perhaps gray or white) and is shown in profile, facing toward the right. It has tack or reins attached to it.\n*   **A person (a man):** This figure is on the right side of the image. He is dressed in what appears to be rustic or historical clothing, including a hat, a tunic or shirt, and short trousers.\n*   **A stick/staff:** The man is holding a long, thin stick or staff, which extends down toward the ground.\n*   **A dog:** This animal is in the foreground, near the bottom center. It is dark-colored and is positioned low to the ground, facing toward the left.\n*   **A second, lighter-colored dog:** This dog is positioned behind and slightly to the right of the dark dog. It is lighter in color and appears to be looking toward the left.\n*   **Ground/Setting:** The scene takes place outdoors on uneven ground, with some patches of grass visible in the immediate foreground. The background is muted and indistinct, suggesting an open, possibly rural, environment.\n\n**Relationships and Actions:**\n\n*   **The man and the horse:** The man is positioned near the horse, and the horse is standing nearby. The man appears to be in control of or attending to the horse, as he is near it and holding a staff.\n*   **The man and the dogs:** The man is standing near the dogs, but there is no clear action showing him directly interacting with them (e.g., petting or commanding them).\n*   **The dogs and the ground:** The dogs are standing on the ground in the foreground.\n*   **The man and the staff:** The man is holding the staff in his right hand, and the staff extends downward toward the ground.\n\n**Summary of Interactions:**\n\nThe man is standing next to the horse and the dogs, holding a staff. The horse is standing nearby. The dogs are standing on the ground in front of the man. It is not definitively clear what the man is doing to the horse or the dogs, other than being present in the scene with them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\a9e4e1c802bcaee5-n2-n3.json",
+    "source_sha256": "6f55b32df06d42c61e3c62900479a585a1f20fd4147f76ef7989c6029840a2a1"
+  },
+  "utc": "2026-12-08T13:59:16Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738356,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":634,\"total_tokens\":646,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-W8M695YMNqTMdZEddTKiT79gtMj130sv\",\"timings\":{\"cache_n\":0,\"prompt_n\":634,\"prompt_ms\":148.907,\"prompt_per_token_ms\":0.2348690851735016,\"prompt_per_second\":4257.691042059809,\"predicted_n\":12,\"predicted_ms\":158.684,\"predicted_per_token_ms\":14.425818181818181,\"predicted_per_second\":69.32015830203423}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

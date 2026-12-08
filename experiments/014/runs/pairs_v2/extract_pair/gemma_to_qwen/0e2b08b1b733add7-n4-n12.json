@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04616,0.0,0.44881,0.952]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.86536,0.27744,0.95214,0.42976]}]\nDescription: This image is a close-up shot featuring several people, though most of the faces are obscured or not clearly visible.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three individuals visible, positioned close together.\n    *   One person on the left has dark hair and is wearing a dark top.\n    *   A person in the center is wearing a light-colored top and has a patterned, possibly olive-green, bag slung across their body.\n    *   A person on the right is wearing a dark top.\n*   **Clothing/Accessories:**\n    *   The person in the center has a noticeable bag.\n    *   The person on the right is wearing a dark top.\n    *   The person on the left is wearing a dark top.\n*   **Objects in the Foreground/Bottom:**\n    *   There is a bright orange object, possibly a cone or a piece of equipment, in the bottom center/right.\n    *   There is a dark object in the very bottom center, which appears to be another person's head or a dark piece of equipment.\n*   **Background:**\n    *   The background shows some brickwork (reddish-brown) on the right side.\n    *   There are some indistinct shapes and possibly other people or objects further back.\n\n**Relationships and Actions:**\n\n*   The people are positioned in close proximity to each other, suggesting they are gathered together.\n*   The person in the center is carrying a bag.\n*   No specific actions between the individuals (like touching, speaking, or interacting) can be definitively described with certainty based on the image.\n\n**Summary:**\n\nThe image shows a group of people gathered closely together, with one person carrying a bag. There is an orange object visible in the foreground. The exact nature of their interaction is unclear.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n4-n12.json",
+    "source_sha256": "3bbe57188945c8e4c2e0cfec98514c4a99dc6821afe9a08d93bd8a3ab91ffdad"
+  },
+  "utc": "2026-12-08T13:58:09Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738290,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":535,\"total_tokens\":547,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-n7iZngJgP01ny8ScoIizkT5Nu5skCUQB\",\"timings\":{\"cache_n\":0,\"prompt_n\":535,\"prompt_ms\":133.43,\"prompt_per_token_ms\":0.24940186915887852,\"prompt_per_second\":4009.593045042344,\"predicted_n\":12,\"predicted_ms\":158.714,\"predicted_per_token_ms\":14.428545454545455,\"predicted_per_second\":69.30705545824566}}",
+  "finish_reason": "stop",
+  "seconds": 0.32899999991059303
+}

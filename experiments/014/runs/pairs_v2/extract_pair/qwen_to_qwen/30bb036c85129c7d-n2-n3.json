@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04658,0.0,0.27861,0.94841]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.90107,0.18756,0.95387,0.71839]}]\nDescription: There are two people on bicycles in the foreground, and a third person walking in the background.\n\nThe person on the left is riding a pink bicycle. They are wearing a white and black striped shirt, blue jeans, and white sneakers. They are holding the handlebars and pedaling.\n\nThe person on the right is also on a bicycle, but their bike is mostly obscured. They are wearing a blue t-shirt and dark-colored pants. They are leaning forward over the handlebars, with their hands gripping them, as if they are in motion or adjusting their position.\n\nIn the background, to the right, a third person is walking on the sidewalk. They are wearing dark clothing and appear to be moving away from the camera.\n\nThe two cyclists are on the same side of the road, close to each other, suggesting they are riding together or in close proximity. The person in the background is walking on the sidewalk, separate from the cyclists.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\30bb036c85129c7d-n2-n3.json",
+    "source_sha256": "692921f1aa6e604382c023ea32858d527121c43070bba33b5a72d4aeaea9529d"
+  },
+  "utc": "2026-12-08T13:52:24Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737947,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":188,\"prompt_tokens\":343,\"total_tokens\":531,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-a7IcUOjshmSgOLNPMmTA6Iw6L1y9W2Lv\",\"timings\":{\"cache_n\":0,\"prompt_n\":343,\"prompt_ms\":90.684,\"prompt_per_token_ms\":0.26438483965014575,\"prompt_per_second\":3782.3651360769263,\"predicted_n\":188,\"predicted_ms\":2382.969,\"predicted_per_token_ms\":12.74314973262032,\"predicted_per_second\":78.47353448576125}}",
+  "finish_reason": "stop",
+  "seconds": 2.516000000294298
+}

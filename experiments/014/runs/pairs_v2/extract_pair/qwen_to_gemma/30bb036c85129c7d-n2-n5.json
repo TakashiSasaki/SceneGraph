@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04587,0.0,0.26179,0.94841]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.91472,0.45297,0.95351,0.71839]}]\nDescription: There are two people on bicycles in a street scene.\n\nOn the left, a man wearing a white and black striped shirt and blue jeans is riding a pink bicycle. He is holding the handlebars and looking forward.\n\nIn the foreground, another man in a blue t-shirt and dark pants is leaning forward over his bicycle, with his hands on the handlebars. His head is turned to the right, away from the camera.\n\nIn the background, there is a grassy area with trees. A person in dark clothing is walking away from the camera, and another person is sitting on the ground, possibly on a bench or the grass. A blue vehicle is partially visible on the far right.\n\nThe two cyclists are on the same street, with the man in the blue shirt closer to the camera and the man on the pink bike further back. They appear to be moving in the same direction, though the man in the blue shirt is leaning forward as if pedaling or preparing to move.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\30bb036c85129c7d-n2-n5.json",
+    "source_sha256": "7ccb804f1fca3ea584d77d1dd5e8eaf5948ac469603836b333b001246edeeaf0"
+  },
+  "utc": "2026-12-08T14:09:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738970,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":360,\"total_tokens\":375,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SvjIb5tKR5BKwfWnkUZT66RGsjFCAwYq\",\"timings\":{\"cache_n\":0,\"prompt_n\":360,\"prompt_ms\":123.839,\"prompt_per_token_ms\":0.34399722222222223,\"prompt_per_second\":2907.0002180250167,\"predicted_n\":15,\"predicted_ms\":261.961,\"predicted_per_token_ms\":18.7115,\"predicted_per_second\":53.44306976992758}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

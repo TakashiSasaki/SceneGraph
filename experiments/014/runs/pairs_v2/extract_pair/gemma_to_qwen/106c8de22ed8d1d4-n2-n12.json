@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.16183,0.94861,0.99806]},{\"id\":\"n12\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.55019,0.04762,0.72727,0.18699]}]\nDescription: In the image, there is a wooden dining chair with a brown upholstered seat. This chair is positioned in front of a table. On the table, there is a white tablecloth, and on the tablecloth, there is a plate containing food, which appears to be some kind of meal with yellow elements.\n\nTo the right side of the image, there is a person whose arm and torso are visible. This person is wearing a dark-colored top and has visible tattoos on their arm. A hand belonging to this person is resting near the table.\n\nThe relationship is that the chair is placed near the table where the food is located, and the person is situated near the table. No direct action is clearly depicted between the objects or people; the person is near the table, and the chair is near the table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n2-n12.json",
+    "source_sha256": "10c27f8e406efc91dde90686c355d31a30a0c74f395e4097d379d8c98e2ce7e3"
+  },
+  "utc": "2026-12-08T14:02:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738568,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":319,\"total_tokens\":331,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uZAZM2QEo4AQjdDfoMGCZ39UjQRFmtmM\",\"timings\":{\"cache_n\":0,\"prompt_n\":319,\"prompt_ms\":88.876,\"prompt_per_token_ms\":0.2786081504702195,\"prompt_per_second\":3589.270444214411,\"predicted_n\":12,\"predicted_ms\":158.058,\"predicted_per_token_ms\":14.36890909090909,\"predicted_per_second\":69.59470574093055}}",
+  "finish_reason": "stop",
+  "seconds": 0.26500000013038516
+}

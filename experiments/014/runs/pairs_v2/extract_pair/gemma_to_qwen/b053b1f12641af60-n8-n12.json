@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.048,0.94523,0.95385]},{\"id\":\"n12\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.048,0.94523,0.95385]}]\nDescription: The image is very dark and blurry, making it difficult to definitively identify objects or actions.\n\nWhat is visible appears to be a dimly lit indoor scene, possibly a social gathering or restaurant, suggested by the presence of what might be tables and people.\n\nThere are several indistinct shapes that appear to be people, as suggested by the silhouettes and the general setting. Some areas show hints of light reflecting off surfaces, which could be drinks or tableware.\n\n**In plain English, the image shows a dark, blurry scene with several indistinct shapes that appear to be people gathered in an indoor setting.**\n\n**Regarding relationships and actions:**\n*   It is **uncertain** what specific actions are taking place.\n*   It is **uncertain** who is doing what to whom, as the figures are not clearly defined.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n8-n12.json",
+    "source_sha256": "1bd946a3e4a2f53036677fdae776f85b766c9d99913178bd8aae60b4aa47e913"
+  },
+  "utc": "2026-12-08T14:02:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738540,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":318,\"total_tokens\":330,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Ixjdlt0rWb2REw7FmAdi7ekNCgeU8QrY\",\"timings\":{\"cache_n\":0,\"prompt_n\":318,\"prompt_ms\":89.053,\"prompt_per_token_ms\":0.28004088050314463,\"prompt_per_second\":3570.9072125588136,\"predicted_n\":12,\"predicted_ms\":158.957,\"predicted_per_token_ms\":14.450636363636363,\"predicted_per_second\":69.20110470127142}}",
+  "finish_reason": "stop",
+  "seconds": 0.26500000013038516
+}

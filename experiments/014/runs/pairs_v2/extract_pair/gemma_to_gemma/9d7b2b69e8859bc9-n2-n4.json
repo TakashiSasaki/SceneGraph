@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04659,0.03199,0.14885,0.73259]},{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.66582,0.0,0.95413,0.95172]}]\nDescription: This image is a close-up shot of a table setting, likely for a meal or event.\n\n**Visible Objects:**\n\n*   **Glassware:** There are several pieces of clear glassware visible. In the foreground, there is a prominent wine glass with a stem, which is partially filled with a clear liquid. To the right, there are other pieces of glassware, including a tumbler or water glass. In the background, there are other glasses, some appearing to be empty or partially visible.\n*   **Table Surface/Linens:** The objects are resting on a light-colored surface, likely a tablecloth or table.\n*   **Bottles:** In the background on the left, there are at least two dark glass bottles, one of which appears to be wine or liquor.\n*   **Floral Arrangement/Greenery:** In the middle and background, there is a significant arrangement of greenery and flowers. The flowers appear to be shades of purple and pink.\n*   **Paper/Menu:** In the immediate foreground, there is a piece of white paper, possibly a menu or place setting card, with some visible text that reads \"DIGITAL NEWER.\"\n\n**Relationships and Actions:**\n\n*   The glassware is placed on the table surface.\n*   The bottles are positioned behind the glassware on the left side of the frame.\n*   The floral arrangement is situated behind the glassware, providing a backdrop.\n*   The paper/menu is lying flat in the very front of the scene, closest to the viewer.\n*   No specific actions are depicted where one object is actively doing something *to* another object; the scene is a static arrangement of objects on a table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n2-n4.json",
+    "source_sha256": "b5cdda43edb26d32d55190ef727f1f491cc7e2a169571098316d5f48e2354a4d"
+  },
+  "utc": "2026-12-08T14:22:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739735,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":508,\"total_tokens\":523,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XmhTecfyNiPUIqshTratlYojNwfNIDUO\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":141.39,\"prompt_per_token_ms\":0.2783267716535433,\"prompt_per_second\":3592.8990734846884,\"predicted_n\":15,\"predicted_ms\":271.048,\"predicted_per_token_ms\":19.36057142857143,\"predicted_per_second\":51.65136802337594}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

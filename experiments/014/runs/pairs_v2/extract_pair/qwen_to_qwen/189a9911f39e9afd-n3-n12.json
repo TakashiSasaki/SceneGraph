@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04862,0.15912,0.34153,0.91305]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.38738,0.04659,0.95282,0.94681]}]\nDescription: The image shows two objects on a flat surface, likely a table or countertop.\n\nOn the left is a clear glass pedestal bowl, partially covered by a crumpled blue plastic bag. The bag is draped over the bowl, obscuring most of it, but the bowl’s shape is visible beneath the plastic.\n\nOn the right is a white cake stand with a decorative, lacy, pierced edge around its top surface. The stand has a flat, circular top and a slightly wider base. A clear glass jar or vase is sitting on top of the cake stand, centered on its surface. The jar’s base is visible, but its top is cut off by the frame of the image.\n\nThere is no visible interaction or action between the objects. They are simply placed next to each other. The blue plastic bag is covering the glass bowl, and the jar is resting on the cake stand. No one is doing anything to them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n3-n12.json",
+    "source_sha256": "30560113f8234e77923ebd2d17608bec271936d78d279a210b4fd78abc6333ad"
+  },
+  "utc": "2026-12-08T13:54:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738100,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":348,\"total_tokens\":360,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-VkSqJWeCk2PUAcSAKJ71EnpbKbea7Jor\",\"timings\":{\"cache_n\":0,\"prompt_n\":348,\"prompt_ms\":93.917,\"prompt_per_token_ms\":0.2698764367816092,\"prompt_per_second\":3705.3994484491627,\"predicted_n\":12,\"predicted_ms\":159.553,\"predicted_per_token_ms\":14.504818181818182,\"predicted_per_second\":68.94260841225173}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

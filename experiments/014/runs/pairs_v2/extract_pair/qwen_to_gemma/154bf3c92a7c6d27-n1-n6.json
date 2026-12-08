@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04548,0.04123,0.57811,0.95356]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.82192,0.15721,0.9532,0.47034]}]\nDescription: In a sunlit street with buildings in the background, several people are on or near bicycles.\n\nA man with blond hair, wearing a gray long-sleeved shirt and blue jeans, is riding a red bicycle. He is looking forward, away from the camera. His left foot is on the pedal, and his right foot is on the ground, suggesting he is in motion or about to stop.\n\nA young girl with blonde hair in a braid, wearing a purple long-sleeved shirt and dark pants, is standing next to the man’s bicycle. She is holding the handlebars of a light green bicycle that is parked or being pushed next to the red one. She appears to be helping or assisting with the bike.\n\nBehind the man, another person is riding a bicycle with a wire basket in the front. This person is wearing a green and white striped shirt and a cap, and is looking toward the camera.\n\nFurther down the street, a man in a red hoodie and dark pants is walking away from the camera. He is walking on the pavement, not on a bike.\n\nTo his right, a woman in a dark jacket and blue jeans is also walking away from the camera.\n\nIn the background, another person is riding a bicycle, wearing a dark shirt and carrying a basket. This person is further down the street, near a building with arched doors and windows.\n\nThe scene suggests a casual, possibly leisurely, day out with people cycling and walking in a public area. The man and the girl are the most prominent figures, with the girl appearing to be helping or interacting with the man’s bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n1-n6.json",
+    "source_sha256": "1c5bdc5e785eb6a92187295c4ca5074de2cf699b1061c49b1731e3a89dbeebb0"
+  },
+  "utc": "2026-12-08T14:04:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738690,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":494,\"total_tokens\":509,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Ktp38NU7uWJczJI3F7q6XiAm3vRFKkzq\",\"timings\":{\"cache_n\":0,\"prompt_n\":494,\"prompt_ms\":140.6,\"prompt_per_token_ms\":0.2846153846153846,\"prompt_per_second\":3513.5135135135133,\"predicted_n\":15,\"predicted_ms\":262.833,\"predicted_per_token_ms\":18.773785714285715,\"predicted_per_second\":53.265761909653655}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

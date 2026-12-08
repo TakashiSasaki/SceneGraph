@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0456,0.04872,0.20441,0.27672]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.72619,0.12472,0.95305,0.95272]}]\nDescription: The image shows a collection of decorative items on a surface, likely a table or shelf.\n\n- On the left, there is a three-tiered cake stand. The bottom tier is white with a decorative, lacy edge. The middle and top tiers are clear glass. On the top tier sits a small, white figurine of a bride and groom, with a small white veil or lace detail. The figurine is positioned on a small, round, white base.\n\n- To the right of the cake stand is a tall, clear glass vase with vertical ridges. It contains a single green plant stem or leaf, which is not clearly identifiable.\n\n- Further to the right is a tall, silver-colored candlestick holder. It has a square base, a slender stem, and a flat top for a candle. The candlestick is empty.\n\n- In the background, behind the cake stand, there is a decorative element that appears to be a small, white, ornate frame or box with a floral design, possibly a wedding cake topper or a decorative box. It is partially obscured by the cake stand.\n\n- Behind the vase and candlestick, there is a green surface, possibly a shelf or a wall, with a small, white, decorative object on it.\n\nThere is no visible interaction or movement between any of the objects. They are all stationary and arranged on a surface. The figurine, vase, and candlestick are all positioned to the right of the cake stand. The background object is behind the cake stand. No one is doing anything to anyone; the objects are simply displayed.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n8-n10.json",
+    "source_sha256": "b009adc8a88b5439837ad6da6a897ac616532da8146127baf6bd7b7567813e7e"
+  },
+  "utc": "2026-12-08T14:13:55Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739236,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":483,\"total_tokens\":498,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-V4SpWjL0jKDMcSQh1GX3Tr4mgwLBASEM\",\"timings\":{\"cache_n\":0,\"prompt_n\":483,\"prompt_ms\":139.467,\"prompt_per_token_ms\":0.28875155279503106,\"prompt_per_second\":3463.18483942438,\"predicted_n\":15,\"predicted_ms\":279.752,\"predicted_per_token_ms\":19.982285714285716,\"predicted_per_second\":50.044324973548}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

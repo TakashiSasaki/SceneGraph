@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.73663,0.04547,0.95115,0.9531]},{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.16344,0.20237,0.83273]}]\nDescription: In a conference room, several people are seated around a table, engaged in a meeting or discussion.\n\n- A man in a dark suit, blue shirt, and patterned tie sits on the left, facing slightly toward the center. He is holding a pen and has a notepad on his lap. He appears to be speaking or listening intently, looking toward the woman across from him.\n- Across from him, a woman with long dark hair, wearing a black top and a patterned scarf, is seated. She is looking at the man and appears to be listening or responding to him.\n- Behind the woman, a man in a white shirt and tie is seated, looking toward the woman. He is holding a pen and has papers on the table in front of him.\n- To the far right, a woman in a light-colored top is partially visible, looking toward the group.\n- On the table, there are papers, a bottle of soda, and a water bottle. The table is a light-colored, rectangular surface with a metal frame.\n- The room has dark chairs, a wooden door with a brass handle in the background, and a gray carpeted floor.\n- The people are seated in a semi-circle around the table, suggesting a collaborative or formal discussion.\n\nThere is no clear indication of who is speaking to whom or what specific actions are being taken, but the posture and direction of gaze suggest active engagement in conversation.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n3-n8.json",
+    "source_sha256": "5cedd77cbd99040bafcd85cff8d6554b1b4fb732aeb1fd11a93f1a69f758d6a1"
+  },
+  "utc": "2026-12-08T14:07:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738871,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":455,\"total_tokens\":470,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-JdyJTCH8BOtiqoPc2Nz4o2iQFleQPDGT\",\"timings\":{\"cache_n\":0,\"prompt_n\":455,\"prompt_ms\":172.667,\"prompt_per_token_ms\":0.3794879120879121,\"prompt_per_second\":2635.13004801149,\"predicted_n\":15,\"predicted_ms\":268.208,\"predicted_per_token_ms\":19.157714285714288,\"predicted_per_second\":52.198293861480636}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

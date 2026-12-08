@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0,0.51346,0.30262,0.95389]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.69934,0.04661,0.9511,0.81516]}]\nDescription: The image shows a table set for a meal or drink, with several items and a person partially visible.\n\n- In the foreground, there is a tall glass of sparkling wine or champagne. It is filled with a clear liquid and has a strawberry and a small round food item (possibly a canapé or a small pastry) floating in it. The glass has a long stem and a silver base.\n- To the left of the glass, there is a clear glass bowl filled with potato chips.\n- Behind the chips, there is another clear glass bowl filled with nuts, possibly peanuts or cashews.\n- To the right of the chips, there is a small plate with several small, round, golden-brown pastries or canapés, each topped with a red fruit or garnish.\n- Behind the plate, there is a glass of white wine, with a light yellow liquid.\n- A person is seated at the table, wearing a white shirt. Their arm is visible, resting on the table or near the plate. They are holding a white napkin or cloth.\n- The table is made of dark metal with a grid pattern.\n- In the background, there is some green foliage, suggesting an outdoor setting.\n\nThere is no clear indication of who is doing what to whom, as the image does not show any action or interaction between people. The person is simply seated at the table with food and drinks. The objects are arranged for a meal or drink, but no specific actions are depicted.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n9-n11.json",
+    "source_sha256": "15b506e7e9cb7d075bf7b01d7af0b3d12f00b618c897b923fb4e230357ba494b"
+  },
+  "utc": "2026-12-08T13:54:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738048,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":458,\"total_tokens\":470,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gBu5DOAMBQRZfElDXr0zPIUjCJWjGb0x\",\"timings\":{\"cache_n\":0,\"prompt_n\":458,\"prompt_ms\":117.36,\"prompt_per_token_ms\":0.25624454148471615,\"prompt_per_second\":3902.522154055897,\"predicted_n\":12,\"predicted_ms\":166.31,\"predicted_per_token_ms\":15.11909090909091,\"predicted_per_second\":66.14154290180987}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

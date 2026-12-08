@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04616,0.0,0.44881,0.952]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.86536,0.27744,0.95214,0.42976]}]\nDescription: The image shows a street scene with several people and objects. Here’s what is visible:\n\n- A person wearing a black top and dark shorts is standing, with a tan or brown shoulder bag slung over their shoulder. They are wearing light brown or tan thigh-high boots. Their legs are visible, and they appear to be standing still or moving slightly.\n- To the left, another person is bent over, with their head down. They are wearing brown pants and dark shoes. Their hands are not clearly visible, but they appear to be interacting with something on the ground or near the ground.\n- In the foreground, there is a white traffic cone with an orange top. It is standing upright on the pavement.\n- Behind the person in the black top, there is a bicycle wheel visible, suggesting a bike is nearby or being used.\n- To the right, a person is holding a black plastic bag. Their hand and part of their arm are visible, and they are wearing a red or pink top.\n- In the background, there is a brick wall, suggesting an urban or city setting.\n- The ground is paved, and there are some shadows and blurriness, indicating motion or low light.\n\nThere is no clear indication of who is doing what to whom. The person on the left is bent over, possibly looking at or touching something, but it’s unclear what. The person with the bag is holding it, and the person in the black top is standing. No direct interaction or action between the people is clearly visible.\n\nThe traffic cone is stationary, and the bicycle wheel is partially visible, suggesting it may be parked or being used nearby.\n\nIn summary, the image captures a moment on a street with people standing or bending over, a traffic cone, a bicycle wheel, and a brick wall in the background. The exact actions or relationships between the people are not clearly defined.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n4-n12.json",
+    "source_sha256": "d0371e02b584343563e0f14cc080a0b0fd2c59f47b8ec7417ca453831caaa8bd"
+  },
+  "utc": "2026-12-08T13:50:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737835,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":534,\"total_tokens\":546,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QRkYDPPuvjaJdQDsPW7Ryg4nXfLHfSxa\",\"timings\":{\"cache_n\":0,\"prompt_n\":534,\"prompt_ms\":129.781,\"prompt_per_token_ms\":0.24303558052434457,\"prompt_per_second\":4114.623866359482,\"predicted_n\":12,\"predicted_ms\":158.574,\"predicted_per_token_ms\":14.415818181818183,\"predicted_per_second\":69.36824447891836}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

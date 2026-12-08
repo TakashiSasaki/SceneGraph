@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04607,0.0739,0.4597,0.45312]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.54546,0.0461,0.95405,0.95346]}]\nDescription: The image shows a close-up of a cyclist wearing a white helmet with the brand \"uvex\" printed on it and a logo that says \"FRANÇAIS DES POILS\". The cyclist is also wearing sunglasses and is looking forward, presumably during a race or event.\n\nIn the background, there are several people standing and watching. One person, a woman with short brown hair and glasses, is wearing a dark jacket over a light blue shirt. Another person, a woman with long dark hair, is wearing a light blue jacket and is holding a red object, possibly a bag or a piece of equipment. A third person, partially visible on the far right, is wearing a light-colored top.\n\nThe cyclist is in the foreground and appears to be in motion, while the people in the background are stationary, observing the cyclist. There is no clear indication of direct interaction or action between the cyclist and the spectators; they are simply present in the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n8-n9.json",
+    "source_sha256": "41edbe588496383d89659499f41a89615a43a16fe9ae80a33a1a3d74cb09b327"
+  },
+  "utc": "2026-12-08T14:09:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738954,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":357,\"total_tokens\":372,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ugXoVWF49akmKxPoo9v1bCY4QGOAZyx0\",\"timings\":{\"cache_n\":0,\"prompt_n\":357,\"prompt_ms\":124.707,\"prompt_per_token_ms\":0.3493193277310924,\"prompt_per_second\":2862.71019269167,\"predicted_n\":15,\"predicted_ms\":264.694,\"predicted_per_token_ms\":18.906714285714287,\"predicted_per_second\":52.89126311892222}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

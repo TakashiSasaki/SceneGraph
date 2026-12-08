@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04738,0.0,0.37407,0.95211]},{\"id\":\"n8\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.80783,0.44712,0.97255,0.75748]}]\nDescription: The image shows an outdoor scene with several people and a large dog.\n\n- A very large, dark-colored dog, likely a Great Dane, is in the foreground. It is standing on a tiled patio or walkway. Its head is turned to the right, and its tongue is hanging out. The dog is wearing a collar and a leash, which is attached to a black, circular base or stand on the ground.\n\n- In the background, a man is sitting on a metal-framed chair. He is wearing glasses, a white t-shirt, and shorts. He is looking toward the camera or slightly to his left. He has one leg crossed over the other and is holding a drink in his hand.\n\n- To the left, the back of another person is visible. This person is wearing a light-colored t-shirt and jeans. They are standing and appear to be near the dog.\n\n- The setting appears to be a covered outdoor area, possibly a patio or entrance to a building. There is a table with a green drink on it to the right of the seated man. The floor is made of interlocking tiles.\n\nThere is no clear indication of direct interaction between the people and the dog, though the dog is positioned near the standing person. The seated man is observing the scene. The dog is not actively interacting with anyone, but it is present in the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n4-n8.json",
+    "source_sha256": "0b0e1786fb591b614278345a2f61ef708a127fc4753b7a7b1e03265ef407bc0c"
+  },
+  "utc": "2026-12-08T14:07:03Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738823,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":443,\"total_tokens\":458,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-NvCLdx19JXFv0ifDMChyGxEwihxNaiEG\",\"timings\":{\"cache_n\":0,\"prompt_n\":443,\"prompt_ms\":133.2,\"prompt_per_token_ms\":0.30067720090293454,\"prompt_per_second\":3325.825825825826,\"predicted_n\":15,\"predicted_ms\":270.586,\"predicted_per_token_ms\":19.327571428571428,\"predicted_per_second\":51.73955784852136}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

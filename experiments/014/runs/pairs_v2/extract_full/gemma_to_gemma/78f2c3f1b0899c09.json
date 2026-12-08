@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.062,0.413,0.342,0.938]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.286,0.37,0.375,0.587]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.364,0.403,0.47,0.78]},{\"id\":\"n4\",\"label\":\"person\",\"bbox\":[0.442,0.382,0.547,0.587]},{\"id\":\"n5\",\"label\":\"person\",\"bbox\":[0.628,0.364,0.84,0.722]},{\"id\":\"n6\",\"label\":\"person\",\"bbox\":[0.678,0.374,0.904,0.722]},{\"id\":\"n7\",\"label\":\"person\",\"bbox\":[0.744,0.485,1.0,0.777]},{\"id\":\"n8\",\"label\":\"chair\",\"bbox\":[0.0,0.452,0.1,0.73]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox\":[0.025,0.552,0.25,0.943]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox\":[0.258,0.485,0.32,0.73]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox\":[0.43,0.508,0.518,0.71]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox\":[0.68,0.738,0.957,1.0]}]\nDescription: In this image, there is a meeting taking place in a conference room.\n\n**People:**\nThere are several people present, seated around a table.\n*   A man on the left, wearing a blue shirt and tie, is seated and appears to be speaking or engaged in the discussion.\n*   A woman next to him, wearing a light-colored top, is seated and looking towards the center of the group.\n*   Another woman, wearing a light-colored top, is seated across the table from the first woman.\n*   A man in a light-colored shirt is seated across the table, looking towards the group.\n*   A man in a dark shirt is seated on the right side of the table, facing the group.\n*   Another person is partially visible on the far right, seated.\n\n**Objects and Setting:**\n*   The people are gathered around a rectangular table.\n*   On the table, there are papers, notebooks, and what appears to be a water bottle.\n*   The room has light-colored walls and a ceiling with fluorescent lighting.\n*   There are two closed, dark brown doors visible on the back wall.\n*   A large, white dry-erase board is mounted on the right wall.\n*   There are several chairs around the table.\n\n**Relationships and Actions:**\nThe people are seated in a configuration suggesting a meeting or discussion. Some individuals appear to be listening to others, while at least one person on the left seems to be actively participating in the conversation.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\78f2c3f1b0899c09-description.json",
+    "source_sha256": "44ddbf2baef1b640d15c6607d96b9555daf40cbeb70054af25a0c292938f9f39"
+  },
+  "utc": "2026-12-08T14:26:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739966,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":803,\"total_tokens\":818,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-2gfVHuKTJmx6qQDKfJhF9FI4KwXO0qqj\",\"timings\":{\"cache_n\":0,\"prompt_n\":803,\"prompt_ms\":186.892,\"prompt_per_token_ms\":0.23274221668742215,\"prompt_per_second\":4296.599105365665,\"predicted_n\":15,\"predicted_ms\":268.226,\"predicted_per_token_ms\":19.159,\"predicted_per_second\":52.1947909598622}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

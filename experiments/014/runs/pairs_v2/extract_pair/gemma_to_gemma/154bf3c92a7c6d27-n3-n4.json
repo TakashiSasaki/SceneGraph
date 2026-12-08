@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.44314,0.04717,0.95052,0.95283]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04645,0.18483,0.34627,0.74272]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is an older man seated on a bench on the left side of the image. He is wearing a reddish-brown jacket.\n*   There is a person, likely an adult, standing or leaning near a bicycle on the right side of the image. This person is wearing a striped shirt (green and yellow/white) and a cap.\n\n**Objects:**\n*   A wooden or stone bench is visible where the older man is sitting.\n*   A bicycle is present on the right side of the image.\n*   There is a paved or dirt pathway in the foreground and middle ground.\n*   In the background, there is a line of trees or bushes, and some low stone or concrete barriers/walls.\n\n**Relationships and Actions:**\n*   The older man is **sitting** on the bench.\n*   The person on the right is **near** the bicycle.\n*   The bicycle is **on** the pathway.\n*   The people and objects are situated in an outdoor setting, likely a park or pathway area.\n\n**Who does what to whom:**\n*   The image does not show any direct interaction where one person is actively doing something *to* the other person. The older man is seated, and the person on the right is positioned near the bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n3-n4.json",
+    "source_sha256": "6924f452646bdf0ddc17d8662a3972daed5ae92f705076f4264ddde072ec3531"
+  },
+  "utc": "2026-12-08T14:16:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739419,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":452,\"total_tokens\":467,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uiKq1CZO6dFxjVe0t8RWYGldpnDca0CC\",\"timings\":{\"cache_n\":0,\"prompt_n\":452,\"prompt_ms\":132.389,\"prompt_per_token_ms\":0.29289601769911505,\"prompt_per_second\":3414.180936482638,\"predicted_n\":15,\"predicted_ms\":261.839,\"predicted_per_token_ms\":18.702785714285714,\"predicted_per_second\":53.46797077593483}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

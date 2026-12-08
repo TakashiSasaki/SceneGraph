@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.48396,0.04787,0.95283,0.95229]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04605,0.41166,0.24067,0.92197]}]\nDescription: In this image, there are several people gathered around a table in what appears to be an indoor setting, possibly a meeting or conference room.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least five visible people.\n    *   One woman on the left is seated, facing slightly toward the center-right. She has light-colored hair and is wearing a light-colored top.\n    *   Another woman is seated across the table from the first woman, facing the center-right. She has dark hair and is wearing a light-colored top.\n    *   A man is seated on the right side of the table, facing toward the left. He has dark hair and is wearing a light pink or salmon-colored dress shirt.\n    *   A woman is seated next to the man on the right, facing toward the center-left. She has light-colored hair and is wearing a dark top.\n    *   There is another person partially visible in the foreground on the bottom right, mostly showing a dark shoulder/back.\n*   **Table:** A light-colored rectangular table is in the center of the group.\n*   **Items on the Table:**\n    *   There is a small, light-colored sign or card on the table in front of the woman in the center-left. Text on this sign appears to read \"Chef Kevin St. Joseph.\"\n    *   There are some papers or documents on the table.\n    *   There is a dark object (possibly a cup or container) on the table near the center.\n\n**Relationships and Actions:**\n\n*   The people are positioned around the table, suggesting they are engaged in a discussion or meeting together.\n*   The woman on the left and the woman across from her appear to be looking toward the center of the group or the man on the right.\n*   The man on the right is looking toward the left side of the group.\n*   The woman next to the man on the right is looking toward the center-left.\n*   No specific actions like touching or direct interaction between individuals are clearly depicted; they appear to be seated and participating in a shared event.\n\n**Summary:**\n\nThe image shows a group of people seated around a table, seemingly participating in a meeting or event. Some identifying information, such as a name card, is visible on the table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n5-n11.json",
+    "source_sha256": "e473ab14273c474439a4ac2f7d3d46cdf81478450353085fa0c836c2d6272fb1"
+  },
+  "utc": "2026-12-08T13:59:03Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738344,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":627,\"total_tokens\":639,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7M6zGQi9XkXXy6yTtGpFbAN30d6OpUMO\",\"timings\":{\"cache_n\":0,\"prompt_n\":627,\"prompt_ms\":151.246,\"prompt_per_token_ms\":0.24122169059011167,\"prompt_per_second\":4145.564180209724,\"predicted_n\":12,\"predicted_ms\":158.831,\"predicted_per_token_ms\":14.439181818181817,\"predicted_per_second\":69.25600166214404}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

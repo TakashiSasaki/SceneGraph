@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.64459,0.32123,0.94449,0.95138]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.05417,0.05342,0.64459,0.95138]}]\nDescription: The image shows two dolls, one dressed as a bride and the other as a groom, standing side by side. They are positioned under a white, ornate arch that has a decorative, possibly floral or feathered, design. The dolls are facing forward, and their faces are not clearly visible. The bride doll is on the right, and the groom doll is on the left. The dolls appear to be standing still, with no visible action or interaction between them. The background is indistinct and blurry, making it impossible to determine the setting or context. There is no indication of who is doing what to whom, as the dolls are static and not interacting with each other or their surroundings.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n7-n8.json",
+    "source_sha256": "279748d973384e92297deb661410bfdab9e9340d67329f55233701c358a031e4"
+  },
+  "utc": "2026-12-08T14:13:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739233,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":301,\"total_tokens\":316,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-i7zbB8QHUToJwvU3V046o5wxqYQjF51T\",\"timings\":{\"cache_n\":0,\"prompt_n\":301,\"prompt_ms\":122.209,\"prompt_per_token_ms\":0.40600996677740864,\"prompt_per_second\":2462.9937238664907,\"predicted_n\":15,\"predicted_ms\":262.329,\"predicted_per_token_ms\":18.737785714285714,\"predicted_per_second\":53.368098837719046}}",
+  "finish_reason": "stop",
+  "seconds": 0.39099999982863665
+}

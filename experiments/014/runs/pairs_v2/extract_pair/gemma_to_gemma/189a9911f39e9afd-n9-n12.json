@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04646,0.04829,0.22346,0.9189]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.55975,0.6204,0.95269,0.95206]}]\nDescription: This image displays a collection of objects, primarily centered around a tiered display stand.\n\n**Visible Objects:**\n\n*   **Tiered Display Stand:** This is a white, multi-level stand, likely used for displaying items.\n*   **Small Figurines/Objects on the Stand:** On the top tier of the stand, there are several small, white, possibly ceramic or porcelain objects that resemble figures or decorative elements.\n*   **Tall, Decorative Object (Left):** To the left of the stand, there is a tall, slender object that appears to be a decorative piece, possibly a candlestick or a small lamp, featuring a dark base and a clear or dark central column.\n*   **White Cylindrical Object (Center):** Positioned near the center, slightly behind the stand, is a tall, white, cylindrical object, resembling a rolled scroll or a decorative candle/pillar.\n*   **Blue Fabric/Material:** A large amount of bright blue, sheer, and somewhat crumpled fabric or material is draped around the base of the central objects and the stand.\n*   **Background:** The objects are set against a background that appears to be a glass or reflective surface, behind which there is a blurred image of greenery or foliage.\n\n**Relationships and Actions:**\n\n*   The blue fabric is draped *around* the base of the tiered stand and the white cylindrical object.\n*   The small figurines are *placed upon* the top tier of the stand.\n*   The tall, decorative object stands *next to* the tiered stand on the left.\n*   The white cylindrical object stands *near* the tiered stand.\n\n**Who does what to whom:**\n\nThere are no living beings depicted, so no actions are being performed by people or animals. The objects are simply arranged in a display.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n9-n12.json",
+    "source_sha256": "72009cb196271de5cbaed990342a1671721a3faea2309673402816a8277a4747"
+  },
+  "utc": "2026-12-08T14:24:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739879,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":537,\"total_tokens\":552,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-0wFPZpPqbMov2z6LyDDVKuID9qdrUXdI\",\"timings\":{\"cache_n\":0,\"prompt_n\":537,\"prompt_ms\":159.067,\"prompt_per_token_ms\":0.29621415270018625,\"prompt_per_second\":3375.9359263706488,\"predicted_n\":15,\"predicted_ms\":263.738,\"predicted_per_token_ms\":18.838428571428572,\"predicted_per_second\":53.08298387035619}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

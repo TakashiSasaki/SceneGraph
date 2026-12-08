@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.78059,0.0,0.95377,0.37315]},{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0466,0.12583,0.36549,0.95024]}]\nDescription: This image shows a close-up view of several people gathered around a table outdoors.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three visible individuals.\n    *   One person is in the foreground on the left, with only their shoulder and part of their face visible. They appear to be looking toward the center of the image.\n    *   A second person is seated at the table, wearing a light-colored (possibly white or light blue) long-sleeved shirt. This person is facing toward the right side of the image.\n    *   A third person is partially visible on the far right, wearing dark pants and a dark top.\n*   **Table:** There is a dark, metal-framed table visible in the center-left.\n*   **Objects on the Table:** On the table, there are some dark objects, possibly cups or containers, and a small, light-colored object (perhaps a coaster or small dish).\n*   **Chairs:** Several chairs are visible.\n    *   The person in the center is seated in a chair with a dark frame.\n    *   In the foreground, there is a large, dark green or black chair back dominating the lower right portion of the image.\n\n**Relationships and Actions:**\n\n*   The people are gathered around the table, suggesting they are socializing or having a meal/drink together.\n*   The person in the foreground is positioned near the table, looking toward the group.\n*   The person in the light shirt is seated at the table.\n*   The person on the far right is seated or standing near the edge of the frame.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. They appear to be in a social setting together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n3-n6.json",
+    "source_sha256": "a786319dd762a8fdce74b4ce90057b9a6c1869b6a68da9f44a7cc3f55e6a0711"
+  },
+  "utc": "2026-12-08T14:19:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739592,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":543,\"total_tokens\":558,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ahtLyHUxfW4T5fMZJTgnfUuAmtMbwpaN\",\"timings\":{\"cache_n\":0,\"prompt_n\":543,\"prompt_ms\":159.888,\"prompt_per_token_ms\":0.29445303867403316,\"prompt_per_second\":3396.127289102372,\"predicted_n\":15,\"predicted_ms\":265.905,\"predicted_per_token_ms\":18.993214285714284,\"predicted_per_second\":52.650382655459666}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

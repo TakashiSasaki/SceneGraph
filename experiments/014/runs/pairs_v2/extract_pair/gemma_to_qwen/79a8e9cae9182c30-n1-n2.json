@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.35411,0.04773,1.0,0.75881]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04833,0.54258,0.54384,1.0]}]\nDescription: In this image, there are several visible objects and people.\n\n**Objects:**\n*   A blue bicycle is prominently featured, leaning or being worked on.\n*   The bicycle has various parts visible, including wheels, frame, and handlebars.\n*   The floor appears to be made of light-colored wood.\n*   In the background, there are some stacked items or materials, possibly papers or supplies, on a surface.\n\n**People:**\n*   There is an adult person on the right side of the image, wearing a coral/orange shirt and a dark apron. This person appears to be leaning over the bicycle and is actively engaged with it, possibly making adjustments or working on it.\n*   There is a child in the foreground, viewed from behind, wearing a white t-shirt. This child is positioned near the bicycle, looking toward it or the adult.\n\n**Relationships and Actions:**\n*   The adult is interacting with the bicycle, suggesting they are fixing, adjusting, or working on it.\n*   The child is near the bicycle and the adult, observing or participating in the activity.\n*   The bicycle is the central object of focus for the adult's attention.\n\nIn summary, an adult is working on a blue bicycle while a child observes nearby on a wooden floor.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\79a8e9cae9182c30-n1-n2.json",
+    "source_sha256": "8cf6cd8aaaae1ebe6cfe99d5afe87096ddc4155c47bdf60f55cdf7806b37d72d"
+  },
+  "utc": "2026-12-08T13:57:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738228,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":411,\"total_tokens\":423,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Ce3QBQTO9vWbxjhbwz6jdbzcZMkogNU2\",\"timings\":{\"cache_n\":0,\"prompt_n\":411,\"prompt_ms\":118.495,\"prompt_per_token_ms\":0.28830900243309004,\"prompt_per_second\":3468.500780623655,\"predicted_n\":12,\"predicted_ms\":160.773,\"predicted_per_token_ms\":14.615727272727272,\"predicted_per_second\":68.41944853924477}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

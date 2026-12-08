@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04841,0.21431,0.24101,0.94918]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.81005,0.04565,0.95012,0.52753]}]\nDescription: In the image, a person wearing a blue outfit is holding a white bottle with a gold cap and label. The bottle is positioned upright in the person’s hand, and the person’s hand is visible gripping it.\n\nIn the background, there is a large, white, cloud-like or smoke-like explosion or burst of energy. At the center of this explosion, a small, golden, humanoid figure is visible, seemingly emerging from or being surrounded by the white burst.\n\nThe person holding the bottle appears to be standing in front of or near the explosion, but there is no visible interaction between the person and the explosion or the figure. The person’s action is simply holding the bottle. The figure in the explosion appears to be stationary or in the process of being created or released by the explosion. The relationship between the objects is that the person is holding the bottle, and the explosion is occurring in the background, with the figure at its center. There is no indication of direct action or interaction between the person and the explosion or the figure.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n2-n7.json",
+    "source_sha256": "23b3ea49df8a25ec46a487a92ecce3d0b0ab1460bbc74323be90317a233e4068"
+  },
+  "utc": "2026-12-08T13:54:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n7\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738095,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":367,\"total_tokens\":410,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-aMCLVYQn0OblihONNBSf9a6x9PVICRRf\",\"timings\":{\"cache_n\":0,\"prompt_n\":367,\"prompt_ms\":91.645,\"prompt_per_token_ms\":0.24971389645776565,\"prompt_per_second\":4004.582901413062,\"predicted_n\":43,\"predicted_ms\":558.599,\"predicted_per_token_ms\":13.299976190476192,\"predicted_per_second\":75.18810452578683}}",
+  "finish_reason": "stop",
+  "seconds": 0.6570000001229346
+}

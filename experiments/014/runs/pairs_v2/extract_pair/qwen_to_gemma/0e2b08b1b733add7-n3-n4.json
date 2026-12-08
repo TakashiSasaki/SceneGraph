@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.43313,0.0,0.95444,0.95182]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04588,0.0,0.47782,0.81852]}]\nDescription: The image shows a street scene with several people and objects.\n\n- A person with dark hair is bent over, facing away from the camera. They are wearing brown pants and dark shoes. Their hands are not visible, but they appear to be interacting with something on the ground or a nearby object.\n- Standing next to them is another person wearing dark pants and a dark top. This person is holding a large, tan-colored bag or satchel over their shoulder. Their left hand is in their pocket.\n- To the right, a third person is wearing black shorts and brown leggings or tights. They are standing upright and holding a black plastic bag in their right hand.\n- In the foreground, there is a white traffic cone with an orange top and a red stripe around its middle. It is standing upright on the pavement.\n- Behind the cone, a bicycle is partially visible, with its front wheel and handlebars showing.\n- On the ground near the cone, there is a dark-colored jacket or piece of clothing lying on the pavement.\n- In the bottom right corner, a brown, furry object, possibly a dog or a stuffed animal, is lying on the ground.\n- In the background, a brick wall is visible, suggesting an urban setting.\n\nThe people are standing close together, suggesting they are in a public space like a sidewalk or street. The person with dark hair is bent over, possibly looking at or interacting with something on the ground. The others are standing, with one holding a bag and another holding a plastic bag. The cone is stationary, and the jacket is lying on the ground. The bicycle is parked or stationary behind them. No direct interaction between the people is visible, and no one is clearly doing anything to another person.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n3-n4.json",
+    "source_sha256": "4a884c42d5ba94bf1f3359bd31c12b3540a1bd959e37423f4f606694d95e2377"
+  },
+  "utc": "2026-12-08T14:06:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738774,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":517,\"total_tokens\":532,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-BgrUAx7dvUqu1syC843ioVT7Q1acMZD7\",\"timings\":{\"cache_n\":0,\"prompt_n\":517,\"prompt_ms\":140.27,\"prompt_per_token_ms\":0.27131528046421666,\"prompt_per_second\":3685.748912811007,\"predicted_n\":15,\"predicted_ms\":225.63,\"predicted_per_token_ms\":16.11642857142857,\"predicted_per_second\":62.04848646013385}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

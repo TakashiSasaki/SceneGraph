@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04664,0.0,0.40931,0.95211]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.62264,0.24986,0.95179,0.77852]}]\nDescription: This image features a large, dark-colored animal, which appears to be a hippopotamus, in the foreground. The hippo is positioned centrally and is facing slightly toward the viewer's right. Its mouth is slightly open, and it appears to be interacting with something near its mouth, possibly a piece of food or an object.\n\nIn the background, there are two human figures. One man, wearing a light-colored shirt, is standing on the right side of the image, looking toward the hippo or generally in the area of the hippo. Another person, whose clothing is less distinct, is visible to the left of the hippo, partially obscured.\n\nThe setting appears to be an indoor or covered area with tiled flooring. There are some vertical structures, possibly pillars or doorways, visible behind the hippo. To the right, there is a piece of furniture, possibly a table, with some metal supports visible.\n\nIn summary:\n*   A large hippo is the main subject in the foreground.\n*   Two people are visible in the background.\n*   The hippo is near the people, and the people are in the vicinity of the hippo.\n*   It is not clear what the people are doing to the hippo, or vice versa, other than being present in the same space.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\15b5f14269384832-n4-n5.json",
+    "source_sha256": "5bc63d6f90769c8cdd5cb8177e436a051d4fa084ac08a59feff2ee5494f74399"
+  },
+  "utc": "2026-12-08T13:58:27Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738307,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":418,\"total_tokens\":430,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-jGgTJW8BUpagegcHyiS7GF4K1GSyHIur\",\"timings\":{\"cache_n\":0,\"prompt_n\":418,\"prompt_ms\":107.545,\"prompt_per_token_ms\":0.25728468899521534,\"prompt_per_second\":3886.745083453438,\"predicted_n\":12,\"predicted_ms\":162.435,\"predicted_per_token_ms\":14.766818181818183,\"predicted_per_second\":67.7193954504879}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01,0.02051,0.402,0.95168]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.808,0.0,1.0,0.30253]}]\nDescription: In this image, there are several people and a bicycle visible in an outdoor setting, likely on a paved area next to a brick building.\n\n**People:**\n*   There is a man in the foreground on the left, wearing a light-colored t-shirt and dark pants. He is seated on a red bicycle.\n*   Behind the man on the bicycle, there are several other people standing.\n*   One person near the center-right is wearing a blue top and camouflage pants. This person appears to be standing or walking.\n*   To the left of the person in blue and camo, there are at least two other individuals whose clothing is partially visible. One person is wearing a dark top and light pants, and another person is wearing a dark top and light pants, standing near a pink object (possibly a bicycle or equipment).\n\n**Objects:**\n*   A prominent **red bicycle** is in the foreground. The man is seated on it.\n*   There is a **traffic cone** (orange and white) standing on the ground near the center-left.\n*   In the background, there are several **bicycles** parked or leaning against the building. One is pink, and others are dark-colored.\n*   The setting includes a **brick wall** forming the background structure.\n*   The ground is **asphalt or pavement**.\n\n**Relationships and Actions:**\n*   The man in the foreground is **sitting on** the red bicycle.\n*   The other people are **standing** in the background area.\n*   No direct interaction between the people is clearly visible; they appear to be in proximity to each other in the space.\n*   The bicycle is positioned on the pavement in front of the standing people.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n1-n9.json",
+    "source_sha256": "a8643056bfa77ba8f50176848ab1d63b57cd8c6dee253c0373554199d5d82459"
+  },
+  "utc": "2026-12-08T14:17:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n9\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739459,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":514,\"total_tokens\":568,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5CLu47SeeJaoIgk4vABuXVnZ9kVu1UpN\",\"timings\":{\"cache_n\":0,\"prompt_n\":514,\"prompt_ms\":152.928,\"prompt_per_token_ms\":0.2975252918287938,\"prompt_per_second\":3361.0587989119063,\"predicted_n\":54,\"predicted_ms\":958.617,\"predicted_per_token_ms\":18.08711320754717,\"predicted_per_second\":55.28798258324231}}",
+  "finish_reason": "stop",
+  "seconds": 1.125
+}

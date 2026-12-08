@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85815,0.04611,0.95367,0.38953]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04739,0.32397,0.39169,0.95148]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person in the foreground, whose back is mostly facing the viewer. This person is wearing a grey long-sleeved shirt and light blue jeans. This person appears to be seated on or near a bicycle.\n*   There is another person visible in the background, further down the path, who is wearing a green and brown patterned shirt. This person appears to be riding a bicycle.\n*   There is a partial view of a third person in the bottom right corner, only showing the top of their head and shoulder.\n\n**Objects:**\n*   There are at least two bicycles visible. One is in the foreground, associated with the person in the grey shirt. This bicycle has a basket attached to the handlebars. Another bicycle is visible further back, being ridden by the person in the patterned shirt.\n*   The setting appears to be an outdoor pathway or street, possibly paved or dirt.\n*   In the background, there are buildings visible, suggesting an urban or town environment.\n\n**Relationships and Actions:**\n*   The person in the foreground is positioned near or on the bicycle in the immediate foreground.\n*   The person in the background is riding the bicycle further down the path.\n*   The person in the foreground is facing away from the viewer, and their actions are not entirely clear, though they are associated with the bicycle.\n*   The person in the background is actively cycling.\n\nIn summary, the image shows people cycling on a path, with one person prominently featured in the foreground and another further back.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n5-n11.json",
+    "source_sha256": "d8573d030617c9e9a607ece2e7601a53ba123efb993d74af251b315858b13b4c"
+  },
+  "utc": "2026-12-08T13:57:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n11\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738263,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":74,\"prompt_tokens\":488,\"total_tokens\":562,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-NYb1PglnNIKhublUFCJTvUfFGuhyZ6XZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":488,\"prompt_ms\":122.932,\"prompt_per_token_ms\":0.25190983606557377,\"prompt_per_second\":3969.6742914782153,\"predicted_n\":74,\"predicted_ms\":953.164,\"predicted_per_token_ms\":13.05704109589041,\"predicted_per_second\":76.58703014381575}}",
+  "finish_reason": "stop",
+  "seconds": 1.108999999705702
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04623,0.032,0.52932,0.74]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.47829,0.348,0.95456,1.0]}]\nDescription: In this image, there are several people and bicycles visible in an outdoor, paved area that appears to be a street or plaza.\n\n**People and Actions:**\n*   A man, who is riding a bicycle, is in the foreground on the left. He is wearing a grey long-sleeved shirt and blue jeans. He is actively riding the bicycle.\n*   A young girl, who is standing next to the bicycle, is in the foreground on the right. She has blonde hair and is wearing a purple long-sleeved shirt and dark pants. She appears to be standing near or possibly interacting with the bicycle.\n*   In the background, there are several other people visible:\n    *   A person wearing a light-colored top and dark pants is standing on the far left, near some parked bicycles.\n    *   Further back, there are at least three other individuals standing or walking in the distance, near the buildings. One person in the middle distance is wearing a red top and dark pants. Another person is wearing a dark top and pants.\n\n**Objects and Relationships:**\n*   The most prominent object is the **bicycle** being ridden by the man. It is red and black.\n*   The **young girl** is positioned immediately next to the bicycle, near the rear wheel.\n*   In the background, there are several **buildings** with architectural details, suggesting an urban setting.\n*   There are also some **parked bicycles** visible on the far left side of the image.\n\n**Summary of Interactions:**\nThe man is operating the bicycle. The young girl is standing near the bicycle. The other people in the background are standing or walking in the vicinity. No direct interaction between the man and the girl is explicitly shown, other than their proximity.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n1-n2.json",
+    "source_sha256": "fd6fe74469d6a7ab84b68f36418301325b650eab93d11221dfc1ede78660698e"
+  },
+  "utc": "2026-12-08T13:57:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738235,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":508,\"total_tokens\":520,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DWnE18OJYAw6lzooKWKTWGwA8ORuIlYr\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":120.314,\"prompt_per_token_ms\":0.23683858267716534,\"prompt_per_second\":4222.2850208620785,\"predicted_n\":12,\"predicted_ms\":161.098,\"predicted_per_token_ms\":14.645272727272728,\"predicted_per_second\":68.28141876373387}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

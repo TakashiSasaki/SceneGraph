@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04693,0.04825,0.60148,0.95219]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.50066,0.18596,0.95438,0.91688]}]\nDescription: The image shows two objects placed side by side on a flat surface, likely a table or countertop.\n\nOn the left is a tall, clear glass vase with a flared top and a narrow base. It contains a single green stem, possibly from a plant or flower, which is submerged in water. The vase is transparent, so the water and stem inside are visible.\n\nOn the right is a candlestick holder. It is made of a metallic material, possibly silver or chrome, and has a tall, slender, rectangular body with decorative grooves or ridges. It has a flat, square base for stability and a small, circular top for holding a candle. The candlestick is empty and has no candle in it.\n\nThere is no interaction or action between the two objects. They are simply placed next to each other, with the vase on the left and the candlestick on the right. The background includes a window with a green frame and some out-of-focus foliage or flowers visible outside.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n4-n10.json",
+    "source_sha256": "f91cbfa7cdfa78107721710f55952a39d912b5a322184e2c65e7d805c355adf6"
+  },
+  "utc": "2026-12-08T14:13:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739227,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":365,\"total_tokens\":380,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WNQwrhIIT9G6lxins6vA0sJA40sWAfSq\",\"timings\":{\"cache_n\":0,\"prompt_n\":365,\"prompt_ms\":120.819,\"prompt_per_token_ms\":0.3310109589041096,\"prompt_per_second\":3021.0480139713127,\"predicted_n\":15,\"predicted_ms\":262.304,\"predicted_per_token_ms\":18.735999999999997,\"predicted_per_second\":53.37318531169941}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

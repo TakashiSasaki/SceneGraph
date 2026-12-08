@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0114,0.02051,0.45841,0.95168]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.83015,0.0,0.95216,0.482]}]\nDescription: A man with dark hair, wearing a beige t-shirt and black pants, is sitting on a small red bicycle with white tires. He is leaning forward, holding the handlebars, and appears to be adjusting or inspecting the bike. He has a black scarf around his neck and a tattoo on his left arm.\n\nTo his right, a man in a blue vest over a green shirt and camouflage pants stands with his hands clasped in front of him. He is wearing green and yellow sneakers. He is watching the man with the bicycle.\n\nBehind them, several other people are standing on a sidewalk next to a brick wall. One person, wearing a black top and shorts, is holding a brown bag. Another person, in a green shirt and dark pants, is holding a black bag. A pink bicycle is parked against the wall in the background.\n\nA traffic cone with orange and white stripes is on the sidewalk near the man on the bicycle. The scene appears to be a casual gathering or event on a street or sidewalk. No one is actively interacting with the man on the bicycle except for the man standing nearby, who is observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n1-n6.json",
+    "source_sha256": "8541b43ed35d60722fe185e7e7da54b130207921ebf3671cc0b965faef1fe8fd"
+  },
+  "utc": "2026-12-08T13:50:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737825,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":379,\"total_tokens\":391,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-HZy2SPf2FinXrdWJQLx5kPIC1aWTffw5\",\"timings\":{\"cache_n\":0,\"prompt_n\":379,\"prompt_ms\":104.249,\"prompt_per_token_ms\":0.27506332453825855,\"prompt_per_second\":3635.52647987031,\"predicted_n\":12,\"predicted_ms\":160.007,\"predicted_per_token_ms\":14.546090909090909,\"predicted_per_second\":68.74699231908605}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

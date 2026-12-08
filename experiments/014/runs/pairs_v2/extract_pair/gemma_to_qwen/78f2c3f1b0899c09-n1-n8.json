@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.17252,0.04546,0.95165,0.95357]},{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.11292,0.27826,0.59378]}]\nDescription: In the image, there are several visible objects and people.\n\n**People:**\n*   There is a man seated at a table on the left side of the image. He is wearing a suit jacket and a tie. He appears to be looking towards the right side of the image.\n*   There is another man visible on the far right side of the image, who is partially cropped. He is wearing a light-colored, possibly white, collared shirt and a tie.\n\n**Objects:**\n*   There is a dark, upholstered office chair in the foreground, occupied by the seated man.\n*   There is a table surface in the foreground where the seated man is positioned.\n*   On the table, there are several items, including what appears to be a document or paper in front of the seated man.\n*   To the right of the seated man, there is another table surface. On this table, there are some objects, including a dark cup or container.\n*   In the background, there is a dark piece of furniture, possibly a cabinet or desk, and a wooden door with a brass doorknob.\n\n**Relationships and Actions:**\n*   The seated man is sitting in the office chair at the table.\n*   The seated man has papers on the table in front of him.\n*   The man on the right is standing near the table on the right.\n*   The seated man appears to be engaged in a discussion or meeting with the man on the right, although no direct interaction (like speaking or touching) is clearly visible between them in a definitive way.\n*   The objects (chairs, tables, papers, cups) are arranged around the people in what appears to be a meeting or office setting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n1-n8.json",
+    "source_sha256": "6a67c0a48f0cf81820a03233918547081b9048d263378f60272fef1f3cf1b265"
+  },
+  "utc": "2026-12-08T13:58:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738332,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":506,\"total_tokens\":518,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-e5vK0N348DQ60DBd1lmukIH8bspuQIgv\",\"timings\":{\"cache_n\":0,\"prompt_n\":506,\"prompt_ms\":121.889,\"prompt_per_token_ms\":0.2408873517786561,\"prompt_per_second\":4151.3180024448475,\"predicted_n\":12,\"predicted_ms\":161.209,\"predicted_per_token_ms\":14.655363636363637,\"predicted_per_second\":68.2344037863891}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

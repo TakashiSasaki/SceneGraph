@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.748,0.28322,0.999,0.9085]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0,0.04761,0.238,0.95381]}]\nDescription: In this image, there are several visible objects arranged on a dark, textured surface, which appears to be a placemat or tablecloth.\n\nThe visible objects include:\n*   A clear glass bowl filled with light-colored, crispy chips or crackers on the left side.\n*   A small, clear glass bowl containing some small, brown, granular items (possibly nuts or snacks) near the top center.\n*   A tall, stemmed glass, likely containing a clear beverage, positioned centrally.\n*   A small, clear glass bowl filled with small, golden-brown, textured snacks (possibly nuts or small pastries) on the right side.\n\n**Relationships and Actions:**\n\nThere are no people visible in the image, so no one is performing any actions on any of the objects. The objects are simply placed next to each other on the dark surface. The bowls and the glass are positioned in relation to each other across the surface.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n7-n9.json",
+    "source_sha256": "30546fa4e107a3d12f7cad39e2ad3e876cadf10890032c149fb54d9252485611"
+  },
+  "utc": "2026-12-08T14:23:03Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739784,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":345,\"total_tokens\":360,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-v9CF3DAid8gzbkQ9bnEVmm4qRl8QGviN\",\"timings\":{\"cache_n\":0,\"prompt_n\":345,\"prompt_ms\":120.672,\"prompt_per_token_ms\":0.34977391304347827,\"prompt_per_second\":2858.9896579156725,\"predicted_n\":15,\"predicted_ms\":264.182,\"predicted_per_token_ms\":18.87014285714286,\"predicted_per_second\":52.99376944682075}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

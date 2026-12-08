@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05129,0.04742,0.52941,0.38704]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05129,0.59801,0.99624,0.95307]}]\nDescription: This image displays a close-up view of a food item presented in a clear glass bowl.\n\n**Visible Objects:**\n\n*   **Food in a bowl:** The bowl contains a mixture of small, brownish, textured pieces (possibly nuts or croutons) and some lighter, cubed pieces (possibly cheese or bread).\n*   **Glass bowl:** This transparent container holds the food.\n*   **Background:** The bowl is resting on a dark, textured surface, which appears to be a placemat or table covering. Behind the bowl, there is a blurred background featuring a light-colored, vertical object (possibly a lamp or piece of furniture) and a plain, brownish-tan wall.\n*   **Utensil (partially visible):** A silver-colored utensil, resembling a spoon or fork, is visible extending into the frame from the upper right, near the bowl.\n\n**Relationships and Actions:**\n\n*   The food is contained *within* the glass bowl.\n*   The glass bowl is *resting upon* the dark, textured surface.\n*   The utensil is positioned *near* or *over* the bowl.\n\n**Who does what to whom:**\n\nThere are no discernible people in the image, so no actions are being performed by people upon other objects. The objects are static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n5-n7.json",
+    "source_sha256": "298937b388de09224646e404be82403b042784990a6992b191365a116b6898ab"
+  },
+  "utc": "2026-12-08T14:01:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738494,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":429,\"total_tokens\":441,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mMbUYJiahoSd2qrJmk99gPj83b9ttV2q\",\"timings\":{\"cache_n\":0,\"prompt_n\":429,\"prompt_ms\":101.387,\"prompt_per_token_ms\":0.23633333333333334,\"prompt_per_second\":4231.311706629055,\"predicted_n\":12,\"predicted_ms\":157.764,\"predicted_per_token_ms\":14.34218181818182,\"predicted_per_second\":69.72439846859865}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

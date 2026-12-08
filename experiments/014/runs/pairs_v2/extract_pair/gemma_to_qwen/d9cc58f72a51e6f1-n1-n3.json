@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04735,0.0459,0.95282,0.95424]},{\"id\":\"n3\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.36426,0.0459,0.70381,0.14614]}]\nDescription: This is a black and white, full-length portrait of a man dressed in a military uniform, who is seated on a horse.\n\n**Visible Objects and Relationships:**\n\n*   **Man:** The man is positioned centrally in the image. He is wearing a military uniform, including a cap. He is seated on the horse.\n*   **Horse:** The horse is positioned beneath the man, supporting him. Only the upper body and neck of the horse are clearly visible.\n*   **Reins/Tack:** There are visible straps and tack associated with the horse, which the man appears to be holding or near.\n\n**Actions and Relationships:**\n\n*   The man is **sitting** on the horse.\n*   The man appears to be **holding** or resting his hands near the reins or tack of the horse.\n\n**Summary:**\nThe image depicts a man in a military uniform mounted on a horse. The man is seated on the horse, and his hands are near the horse's tack.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d9cc58f72a51e6f1-n1-n3.json",
+    "source_sha256": "dbc07cd660f75a380342ace21db9f4143927ee15583101eee96db355eb103ae2"
+  },
+  "utc": "2026-12-08T14:00:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738443,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":101,\"prompt_tokens\":359,\"total_tokens\":460,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-H0IARlNitdPGdbCA5T3WcdPoTaTPBxMW\",\"timings\":{\"cache_n\":0,\"prompt_n\":359,\"prompt_ms\":93.969,\"prompt_per_token_ms\":0.26175208913649023,\"prompt_per_second\":3820.4088582404834,\"predicted_n\":101,\"predicted_ms\":1281.725,\"predicted_per_token_ms\":12.81725,\"predicted_per_second\":78.01985605336559}}",
+  "finish_reason": "stop",
+  "seconds": 1.4059999999590218
+}

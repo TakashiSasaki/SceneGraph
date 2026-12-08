@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.55086,0.04309,0.95256,0.95429]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04698,0.16756,0.32562,0.52342]}]\nDescription: This image appears to be a photograph taken at an outdoor event, possibly a sporting event, given the presence of people in what might be team or event attire.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible.\n    *   In the foreground, there is a person wearing a white and blue cycling helmet with the word \"uvex\" visible on it. This person is facing toward the right side of the frame.\n    *   In the background, there are several other individuals.\n        *   On the left, a person with dark hair is visible, wearing a dark top.\n        *   Near the center-left, another person with lighter hair is visible, wearing a dark top.\n        *   In the center-background, a person with long, dark hair is visible, wearing a light-colored top.\n        *   On the right side, a man wearing a light-colored, long-sleeved shirt and a cap is visible.\n        *   Other figures are partially visible further in the background.\n*   **Structures/Setting:**\n    *   There is a metal barrier or railing running across the lower portion of the image, separating the foreground from the background activity.\n    *   In the far background, there are large, light-colored architectural structures, possibly buildings with vertical window or panel divisions.\n\n**Relationships and Actions:**\n\n*   The person in the foreground (wearing the helmet) is positioned closest to the viewer, behind the metal barrier.\n*   The other people are situated behind the metal barrier, in the background.\n*   The man on the right in the background appears to be standing or walking near the barrier.\n*   The relationship between the foreground person and the background people is one of separation by the barrier.\n\n**What people do to whom:**\n\n*   No direct actions between the individuals are clearly discernible. The people in the background appear to be standing or observing. The person in the foreground is positioned as if they are participating in or observing the event from a specific area.\n\n**Uncertainties:**\n\n*   The exact nature of the event (e.g., race, demonstration) is uncertain.\n*   The specific relationship between the foreground person and the background people is uncertain (e.g., are they competitors, spectators, staff?).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n5.json",
+    "source_sha256": "a338ea7a21801dab555156da084f77296ac630acca3277178c5d9126bc5d9f2f"
+  },
+  "utc": "2026-12-08T14:20:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739608,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":650,\"total_tokens\":665,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dbd3yiZJJZSdSrQgDJyNzG6Lmqf5pYpJ\",\"timings\":{\"cache_n\":0,\"prompt_n\":650,\"prompt_ms\":169.701,\"prompt_per_token_ms\":0.26107846153846154,\"prompt_per_second\":3830.2661740355097,\"predicted_n\":15,\"predicted_ms\":268.823,\"predicted_per_token_ms\":19.201642857142854,\"predicted_per_second\":52.07887717940802}}",
+  "finish_reason": "stop",
+  "seconds": 0.45399999991059303
+}

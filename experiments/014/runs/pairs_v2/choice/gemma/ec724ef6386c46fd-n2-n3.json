@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Consider only the two supplied object candidates. Their boxes are normalized xyxy relative to this crop. Report all visible directed relations between them, considering both directions. Predicates are on, holding, wearing, riding. If none are supported, return an empty edges array. Do not guess. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.468,0.04841,1.0,0.99796]},{\"id\":\"n3\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.12287,0.868,0.99796]}]",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "pair": "ec724ef6386c46fd-n2-n3",
+    "crop_sha256": "f3a0117f0c226358f3d99761bf682fba79e18c6697ae455d12d9f9f5686b0f58"
+  },
+  "utc": "2026-12-08T12:41:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"holding\\\", \\\"object_id\\\": \\\"n3\\\"},\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"on\\\", \\\"object_id\\\": \\\"n3\\\"}\\n  ]\\n}\"}}],\"created\":1796733721,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":74,\"prompt_tokens\":417,\"total_tokens\":491,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-TWJEqnjyngHeog8c5VwM6sjRCYEmwboc\",\"timings\":{\"cache_n\":0,\"prompt_n\":417,\"prompt_ms\":209.825,\"prompt_per_token_ms\":0.5031774580335732,\"prompt_per_second\":1987.3704277374004,\"predicted_n\":74,\"predicted_ms\":1311.537,\"predicted_per_token_ms\":17.966260273972605,\"predicted_per_second\":55.65988607260031}}",
+  "finish_reason": "stop",
+  "seconds": 1.5619999999180436
+}

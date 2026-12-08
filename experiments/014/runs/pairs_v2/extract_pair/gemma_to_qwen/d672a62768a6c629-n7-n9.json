@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01803,0.04743,0.27042,0.872]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.80586,0.07804,0.95189,0.95235]}]\nDescription: This image features a group of people, some of whom appear to be athletes or involved in a sporting event, and a close-up of a person wearing athletic gear.\n\n**Visible Objects and People:**\n\n*   **Group of People (Background):** There is a group of several individuals standing in the background. They are dressed in casual or athletic attire. Some are standing in a line or clustered together.\n*   **Close-up Person (Foreground):** In the immediate foreground, there is a person whose head and upper torso are visible. This person is wearing a white and blue athletic cap/headband that has the word \"uvex\" visible on it. They are also wearing a blue and white top that has the text \"FRANÇAISE\" visible on it.\n*   **Setting:** The background suggests an indoor setting, possibly a hallway or staging area, with light-colored walls and some vertical architectural elements (like pillars or door frames).\n\n**Relationships and Actions:**\n\n*   The people in the background are standing near each other.\n*   The person in the foreground is positioned closest to the viewer, suggesting they are the primary focus of the shot.\n*   No direct actions between the foreground person and the background people are clearly visible; they appear to be in the same general area.\n\n**Summary:**\n\nThe image shows a contrast between a group of people in the background and a close-up of an athlete in the foreground. The athlete is wearing branded sportswear.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n7-n9.json",
+    "source_sha256": "4e1a56349388971132ee39d4f0190ed443ed75d77ed45b52fc6bb02a2af364f0"
+  },
+  "utc": "2026-12-08T13:59:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738394,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":456,\"total_tokens\":468,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KvMy2GHjvISF2w75V80Bshew1CNKumj6\",\"timings\":{\"cache_n\":0,\"prompt_n\":456,\"prompt_ms\":116.463,\"prompt_per_token_ms\":0.25540131578947367,\"prompt_per_second\":3915.4066098245794,\"predicted_n\":12,\"predicted_ms\":160.249,\"predicted_per_token_ms\":14.568090909090909,\"predicted_per_second\":68.64317406036855}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

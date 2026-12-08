@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.23368,0.04572,0.95179,0.65845]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0,0.71567,0.31245,0.95409]}]\nDescription: In this image, a man is seated at a dark, textured table outdoors. The man has short hair and is wearing a white, short-sleeved collared shirt. He is looking towards the viewer and has his right arm resting on the table, with his hand near his chin.\n\nOn the table in front of him, there are several items:\n*   A small plate containing some small, light-colored items, possibly snacks or appetizers.\n*   A glass containing a light-colored beverage, which has a red, textured garnish floating in it.\n*   Another glass, positioned to the right, containing a clear liquid and garnished with what appears to be small, yellow and orange pieces.\n*   To the left, there is a small glass bowl filled with golden-brown, crispy-looking chips.\n*   Near the center, there is a small white dish containing several nuts or small brown items.\n\nThe background consists of lush green foliage on the left and a building with a yellow/orange facade on the right.\n\nThe man is positioned as the central subject, and the food and drinks are arranged on the table in front of him. No direct action is depicted between the man and the objects; he appears to be posing or pausing while having refreshments.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n1-n9.json",
+    "source_sha256": "ff2042feb8bc47e2af7e4175f2700e0a81d421661ea8aedc4d5441d108e566c7"
+  },
+  "utc": "2026-12-08T14:01:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738484,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":411,\"total_tokens\":423,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-AHaYrB0lsAtoqmgYQWJi9nrgSL3Xfqd6\",\"timings\":{\"cache_n\":0,\"prompt_n\":411,\"prompt_ms\":125.491,\"prompt_per_token_ms\":0.305330900243309,\"prompt_per_second\":3275.135268664685,\"predicted_n\":12,\"predicted_ms\":166.285,\"predicted_per_token_ms\":15.116818181818182,\"predicted_per_second\":66.15148690501248}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

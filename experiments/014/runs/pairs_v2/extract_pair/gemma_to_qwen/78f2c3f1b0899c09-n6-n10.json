@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.63636,0.04713,0.95425,0.93211]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04559,0.3294,0.1328,0.95245]}]\nDescription: This image shows a group of people gathered in what appears to be a meeting or classroom setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible. Some are seated at tables, and others are standing or seated in the background.\n    *   A man on the left, wearing a light-colored shirt and tie, is seated at a table.\n    *   A woman next to him, wearing a patterned top, is seated at the same table.\n    *   A woman further back, wearing a light-colored top, is seated at a table.\n    *   A man in the center-right, wearing a light-colored shirt, is seated at a table.\n    *   A woman to the right of the man in the center-right, wearing a dark top, is seated at the same table.\n    *   A man in the foreground on the right, wearing a dark shirt, is seated facing forward, seemingly observing the scene.\n*   **Furniture:** There are several tables visible, some of which are covered with light-colored cloths. There are also chairs around these tables.\n*   **Objects on Tables:** On the tables, there are cups or glasses, and some papers. One table has a small sign or card that reads \"Chef Bernard St. Joseph.\"\n\n**Relationships and Actions:**\n\n*   The people are generally positioned around tables, suggesting they are participating in a meeting, discussion, or class.\n*   The man on the left, the woman next to him, and the woman further back appear to be seated and engaged with the setting.\n*   The man in the center-right and the woman next to him are also seated at a table.\n*   The man in the foreground on the right is seated and facing the general direction of the other seated individuals.\n*   No specific actions of \"doing\" are clearly depicted between individuals; they appear to be in a state of listening, waiting, or participating in a group activity.\n\n**Uncertainties:**\n\n*   It is uncertain what the exact purpose of the gathering is (e.g., a business meeting, a culinary class, a seminar).\n*   It is uncertain what the man in the foreground on the right is doing other than being seated and observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n6-n10.json",
+    "source_sha256": "22a5292feab143c1eccc042b6cabe276a7797daafea34c30b16c6387dd21c4c3"
+  },
+  "utc": "2026-12-08T13:59:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738346,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":616,\"total_tokens\":628,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-v7LZBxgmYNya2JOcTBCGzGp2YsoTSUl3\",\"timings\":{\"cache_n\":0,\"prompt_n\":616,\"prompt_ms\":143.062,\"prompt_per_token_ms\":0.2322435064935065,\"prompt_per_second\":4305.825446309991,\"predicted_n\":12,\"predicted_ms\":158.84,\"predicted_per_token_ms\":14.44,\"predicted_per_second\":69.25207756232686}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

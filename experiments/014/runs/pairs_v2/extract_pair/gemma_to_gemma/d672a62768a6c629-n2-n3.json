@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04714,0.04289,0.44613,0.94985]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.62371,0.11595,0.95351,0.95302]}]\nDescription: This image shows a group of people outdoors, possibly in a public or urban setting.\n\n**Visible Objects and People:**\n\n*   There are several people visible, including at least four distinct individuals.\n*   One person on the left is wearing a light-colored top and appears to be looking toward the right.\n*   Another person near the center-left is wearing a light-colored, button-up shirt and a blue cap. This person is facing forward.\n*   A younger person is visible near the center, wearing a red and black top.\n*   On the right, there is an adult wearing a dark jacket and a bright red vest or apron. This person is also facing forward.\n*   In the foreground, there is a large, blue rectangular sign or barrier. The word \"franc\" (likely part of \"france\") is visible in white text on this sign.\n\n**Relationships and Actions:**\n\n*   The people are positioned near or behind the blue sign/barrier.\n*   The people appear to be standing or walking in proximity to each other.\n*   No specific actions of interaction (like touching or speaking) are clearly discernible between the individuals.\n*   The people are positioned relative to the background, which includes what looks like a building facade with vertical elements (possibly windows or columns).\n\n**Summary of Interactions:**\n\nThe image primarily shows a group of people standing near a large blue sign. It is not possible to definitively state who is doing what to whom based on the visual information provided.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n3.json",
+    "source_sha256": "2e2b3ab46862196011271db1dd91114f03aabaf813c2ee9958665c426b54383b"
+  },
+  "utc": "2026-12-08T14:20:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739607,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":480,\"total_tokens\":495,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dQGeallA221JlaTEa978tI5GplBEzHFa\",\"timings\":{\"cache_n\":0,\"prompt_n\":480,\"prompt_ms\":136.321,\"prompt_per_token_ms\":0.2840020833333333,\"prompt_per_second\":3521.1009308910584,\"predicted_n\":15,\"predicted_ms\":262.117,\"predicted_per_token_ms\":18.72264285714286,\"predicted_per_second\":53.41126290931149}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

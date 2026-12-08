@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04943,0.28947,0.2575,0.94708]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.79602,0.04521,1.0,0.94708]}]\nDescription: The image is blurry and low-resolution, making it difficult to discern fine details.\n\nVisible objects include:\n- A person with dark hair, possibly wearing a dark top, seated in the center or slightly to the right.\n- A person with light-colored hair or a light-colored head covering, seated to the left.\n- A red object, possibly a piece of clothing or a blanket, in the foreground, covering the lower part of the frame.\n- A light-colored, possibly white or beige, object or surface in the background, behind the central person.\n- A blue or light-colored object, possibly a garment or fabric, on the far right.\n\nRelationships and actions:\n- The person with dark hair appears to be seated next to the person with light-colored hair or head covering.\n- The red object is in the foreground, partially obscuring the view of the people.\n- The light-colored object in the background is behind the central person.\n- The blue object is on the far right, possibly to the side of the group.\n\nIt is unclear who is doing what to whom, as the image does not show any clear actions or interactions. The people appear to be seated, but their specific actions or relationships are not discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n5-n9.json",
+    "source_sha256": "ac877737e83cc8946076ec0193ee966dd95b9af1aab8069b4710ba1c57f2f5ec"
+  },
+  "utc": "2026-12-08T13:55:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738145,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":400,\"total_tokens\":412,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-vqFwsltw6tIft43yAoNnp6mcC9kqtNgf\",\"timings\":{\"cache_n\":0,\"prompt_n\":400,\"prompt_ms\":109.301,\"prompt_per_token_ms\":0.2732525,\"prompt_per_second\":3659.6188506966996,\"predicted_n\":12,\"predicted_ms\":159.211,\"predicted_per_token_ms\":14.473727272727274,\"predicted_per_second\":69.09070353179114}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

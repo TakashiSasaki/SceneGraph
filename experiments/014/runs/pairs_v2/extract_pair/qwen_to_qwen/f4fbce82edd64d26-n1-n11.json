@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04593,0.17415,0.95451]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.86494,0.66475,0.95202,0.9054]}]\nDescription: In a rustic, wood-paneled room, several people are seated at a long table covered with a white tablecloth, likely at a wedding reception. The table is set with wine glasses, plates, and a lit candle in the foreground.\n\nA man in a dark vest over a white shirt and bow tie is standing and laughing heartily, gesturing with both hands as if making a point or reacting to something amusing. He is positioned between a woman in a white dress and another man in a suit and bow tie.\n\nThe woman in the white dress, seated to his left, is smiling and looking toward him, appearing amused by his reaction. She has her hair pulled back with a white flower accessory.\n\nTo the left of the frame, a man in a blue suit and bow tie is seated, looking toward the center of the table, possibly at the man laughing.\n\nTo the right, another man in a light-colored suit is seated, looking away from the center, toward the right side of the image. Behind him, a woman with red flowers in a vase is partially visible.\n\nThe man in the center is the focal point of the scene, actively engaging with the group through his laughter and gestures. The others are reacting to him, with the woman smiling and the seated men observing. The setting suggests a celebratory, informal gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n1-n11.json",
+    "source_sha256": "e83871f7e055dad78425845b6d67a9df95b68744dcd623802c4b4221acf50ea4"
+  },
+  "utc": "2026-12-08T13:55:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738136,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":424,\"total_tokens\":436,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PRcX8DC8uh02Hu9aLJHmf3KUnMHIgtIC\",\"timings\":{\"cache_n\":0,\"prompt_n\":424,\"prompt_ms\":106.355,\"prompt_per_token_ms\":0.25083726415094343,\"prompt_per_second\":3986.6484885524887,\"predicted_n\":12,\"predicted_ms\":158.221,\"predicted_per_token_ms\":14.383727272727272,\"predicted_per_second\":69.5230089558276}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

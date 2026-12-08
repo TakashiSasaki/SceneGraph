@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04625,0.08987,0.22167,0.52759]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.67044,0.04609,0.95194,0.95337]}]\nDescription: In the image, there are several people on a paved street with buildings in the background.\n\n- A person wearing a green top and dark pants is riding a bicycle on the left side of the street. They are moving forward, away from the camera.\n- A man in a red hoodie and dark pants is walking on the street, holding hands with a woman to his right. He is walking forward, away from the camera.\n- The woman, wearing a black top and blue jeans, is walking beside the man, holding his left hand. She is also walking forward, away from the camera.\n- To the far right, a person in a striped shirt is partially visible, walking or standing near a parked car.\n- In the foreground, the top of a person’s head (with blonde hair) is visible, suggesting someone is sitting or crouching in the foreground, facing away from the camera.\n\nThe people are all moving in the same direction — away from the camera — along the street. The cyclist is moving independently, while the man and woman are walking together, holding hands. The partially visible person on the right is also moving away from the camera. There is no direct interaction between any of the individuals, except for the hand-holding between the man and the woman.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n5-n7.json",
+    "source_sha256": "17bf4cecb25d4b18d45f3559b84daabda92b9b93bb3c6990d2d03091f467a9ea"
+  },
+  "utc": "2026-12-08T13:50:06Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737806,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":416,\"total_tokens\":428,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7E6VDSlgWt3NqMBjlkzlrt3DlAuehDzz\",\"timings\":{\"cache_n\":0,\"prompt_n\":416,\"prompt_ms\":105.038,\"prompt_per_token_ms\":0.2524951923076923,\"prompt_per_second\":3960.471448428188,\"predicted_n\":12,\"predicted_ms\":158.108,\"predicted_per_token_ms\":14.373454545454546,\"predicted_per_second\":69.57269714372454}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.132,0.44937,0.998]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.68893,0.019,0.95198,0.598]}]\nDescription: This is a black and white photograph featuring a group of people outdoors, possibly in a rustic or outdoor setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least five visible individuals.\n    *   One man on the left, wearing a wide-brimmed hat and a dark jacket, is seated. He is smiling.\n    *   One man on the right, standing behind the seated group, is wearing a patterned shirt and appears to be looking toward the center.\n    *   A woman is seated or leaning in the center-right. She has long, wavy hair and is wearing a light-colored, off-the-shoulder top.\n    *   Another person (possibly a man, based on the visible clothing) is seated to the far right, wearing a light-colored jacket.\n    *   There is another person partially visible in the foreground, possibly lying down or seated low, with some fabric visible.\n*   **Setting/Objects:**\n    *   The people appear to be gathered around or on some kind of wooden structure or bench, visible beneath them.\n    *   The background is somewhat indistinct but suggests an outdoor environment with some structures or foliage.\n\n**Relationships and Actions:**\n\n*   The people are gathered together in a group setting.\n*   The man on the left is seated and smiling.\n*   The woman in the center is positioned near the man on the right and the person on the far right.\n*   The man on the right is standing behind the seated group.\n*   The person on the far right is seated next to the woman.\n*   The overall interaction appears to be a posed group portrait or candid moment among friends or acquaintances.\n\n**Uncertainties:**\n\n*   The exact relationship between the individuals (e.g., family, friends, colleagues) is uncertain.\n*   The specific activity they are engaged in beyond posing for the photo is uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n1-n3.json",
+    "source_sha256": "229fb9fbc2c103e77ddd06f2b44ea24e2c88eb3de10799d1706ff1e273d80f9d"
+  },
+  "utc": "2026-12-08T14:00:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738452,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":537,\"total_tokens\":549,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-m4dxiinwKu5EEdjXG4Qpwbmhh8KNmzUx\",\"timings\":{\"cache_n\":0,\"prompt_n\":537,\"prompt_ms\":137.994,\"prompt_per_token_ms\":0.25697206703910613,\"prompt_per_second\":3891.4735423279276,\"predicted_n\":12,\"predicted_ms\":158.838,\"predicted_per_token_ms\":14.43981818181818,\"predicted_per_second\":69.2529495460784}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

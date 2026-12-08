@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.17954,0.5224,1.0,1.0]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04853,0.04885,0.10007,0.1298]}]\nDescription: In the image, there are several visible objects and people.\n\n**People:**\n*   There is a person whose torso and arms are visible, wearing a white, collared shirt and dark, pinstriped trousers. This person appears to be standing or leaning over a table.\n*   There are other people partially visible in the background, including one whose dark clothing is visible on the right side.\n\n**Objects:**\n*   A white tablecloth covers a table in the foreground.\n*   On the table, there is a square white plate containing a prepared dish, which appears to have meat and vegetables.\n*   Next to the plate, there are several pieces of silverware (forks and knives).\n*   There is a folded white napkin on the table.\n*   In the background, there is another table covered with a white cloth. On this background table, there are some small items, possibly food or decorative objects, and some glassware.\n*   There are chairs visible, one of which is brown and upholstered, positioned near the person in the foreground.\n\n**Relationships and Actions:**\n*   The person in the foreground is positioned near the table where the food is set.\n*   The silverware and the plate are resting on the white tablecloth.\n*   The person in the foreground is not actively shown performing an action on the food or the other people; they are simply present near the dining setting.\n*   The background elements suggest a dining or social setting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n3-n9.json",
+    "source_sha256": "e427fb3da381784522410603817cb349fe112a230bd805a716291f605e8dabb1"
+  },
+  "utc": "2026-12-08T14:24:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739891,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":461,\"total_tokens\":476,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1PhzOg94snP76cpQWpBThhBwucLFFreK\",\"timings\":{\"cache_n\":0,\"prompt_n\":461,\"prompt_ms\":137.804,\"prompt_per_token_ms\":0.29892407809110627,\"prompt_per_second\":3345.331049896955,\"predicted_n\":15,\"predicted_ms\":262.645,\"predicted_per_token_ms\":18.760357142857142,\"predicted_per_second\":53.30388928020713}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

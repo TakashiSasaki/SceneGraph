@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04713,0.0463,0.94904,0.78327]},{\"id\":\"n12\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.17847,0.39539,0.42365,0.95394]}]\nDescription: A person’s left arm and hand are visible, resting on a table. The arm has a large, dark tattoo covering the forearm and part of the upper arm. The person is wearing a white chef’s coat, and a silver wristwatch is on their left wrist. The hand is resting near two empty wine glasses, which are placed on the table. The glasses are clear and have stems. The table surface appears to be dark, possibly wood or stone. The person’s hand is not actively doing anything; it is resting. The glasses are stationary and empty. The tattoo is on the person’s skin, and the watch is worn on their wrist. The chef’s coat is worn on the person’s upper body. There is no visible interaction between the person and the objects; the person is simply positioned with their arm and hand near the glasses.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n11-n12.json",
+    "source_sha256": "a70713d8326b99adc62469b922f672ef31e432f59dd7ef7592926907f3f7382c"
+  },
+  "utc": "2026-12-08T13:55:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738129,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":330,\"total_tokens\":342,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dryPVLdIjwXwwEyRwRwUVMwAF5EE0GTu\",\"timings\":{\"cache_n\":0,\"prompt_n\":330,\"prompt_ms\":94.689,\"prompt_per_token_ms\":0.2869363636363636,\"prompt_per_second\":3485.093305452587,\"predicted_n\":12,\"predicted_ms\":159.234,\"predicted_per_token_ms\":14.475818181818182,\"predicted_per_second\":69.08072396598716}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

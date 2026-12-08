@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04583,0.0,0.85577,0.95182]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.80949,0.23854,0.95412,0.3695]}]\nDescription: The image is a close-up, somewhat blurry photograph featuring several people.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least two individuals visible, though the focus is on the clothing and parts of the bodies.\n    *   One person is prominently featured in the center, wearing dark clothing (a black top/sweater) and light brown or tan pants. This person has visible legs.\n    *   Another person is partially visible to the left, wearing a dark top and a khaki or olive-colored garment draped over the shoulder.\n    *   A third person is partially visible on the right, whose hand is visible holding a dark bag.\n*   **Clothing:**\n    *   A black top/sweater is worn by the central figure.\n    *   Tan/brown pants are worn by the central figure.\n    *   A khaki/olive-colored garment is worn by the person on the left.\n    *   A dark bag is being held by the person on the right.\n*   **Other:** A portion of a brown, furry object (possibly a dog) is visible in the bottom foreground.\n\n**Relationships and Actions:**\n\n*   The people are positioned close to each other, suggesting they are in proximity, possibly walking or standing together.\n*   The person on the right is holding the dark bag.\n*   The central figure is standing or walking, displaying their legs in the tan pants.\n*   The person on the left is standing or walking, with the khaki garment visible.\n*   The dog appears to be in the immediate foreground, near the bottom of the frame.\n\n**Summary of Interactions:**\n\nThe image shows several people in close proximity, with one person holding a bag and another person's pet (the dog) visible in the foreground. No specific actions between the people are clearly discernible beyond their shared presence in the frame.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n3-n12.json",
+    "source_sha256": "77bc513820d8fb35bfc0b994d8adbf8d4576ce376c9b01c3bc49f1f564f38eab"
+  },
+  "utc": "2026-12-08T14:17:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739471,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":555,\"total_tokens\":570,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8yqGR5F14K6eOW2Oi6DjXsatnu1TeLuC\",\"timings\":{\"cache_n\":0,\"prompt_n\":555,\"prompt_ms\":170.673,\"prompt_per_token_ms\":0.3075189189189189,\"prompt_per_second\":3251.8324515301188,\"predicted_n\":15,\"predicted_ms\":266.281,\"predicted_per_token_ms\":19.02007142857143,\"predicted_per_second\":52.57603809509503}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

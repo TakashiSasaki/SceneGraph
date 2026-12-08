@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04593,0.34673,0.95451]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.55014,0.20309,0.95234,0.88084]}]\nDescription: In the image, a man and a woman are seated at a table, likely at a wedding reception or similar event. The man, on the left, is wearing a blue suit, a light-colored bow tie, and glasses. He is looking toward the woman. The woman, on the right, is wearing a white dress and has her hair styled in a bun with a white hair accessory. She is looking away from the man, toward the right side of the frame, with her mouth slightly open as if speaking or reacting.\n\nOn the table in front of them are two wine glasses, one of which is partially filled with red wine. A lit candle is also on the table, creating a warm glow. In the background, there is a wooden wall, and a pink rose is hanging from the ceiling or a fixture above the table. The lighting is dim, with a bright spot visible in the background, possibly from a window or a light source. The image is slightly blurry and has a warm color tone.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n1-n2.json",
+    "source_sha256": "94c8c5d658a09550272513e840d6e39fd8499227fd2350476230139e48e7dc6c"
+  },
+  "utc": "2026-12-08T14:14:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739275,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":366,\"total_tokens\":381,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-06J1MNZprgK0ERXjrh6QCIIUwbDrM2AR\",\"timings\":{\"cache_n\":0,\"prompt_n\":366,\"prompt_ms\":140.501,\"prompt_per_token_ms\":0.3838825136612022,\"prompt_per_second\":2604.963665739034,\"predicted_n\":15,\"predicted_ms\":263.074,\"predicted_per_token_ms\":18.791,\"predicted_per_second\":53.21696556862327}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

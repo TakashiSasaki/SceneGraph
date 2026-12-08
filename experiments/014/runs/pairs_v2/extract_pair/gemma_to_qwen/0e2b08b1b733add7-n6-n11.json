@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04554,0.0,0.57231,0.88588]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.81846,0.88588,0.95138,0.95186]}]\nDescription: The image shows a close-up view of a person, likely a torso and legs, standing near some objects on the ground.\n\n**Visible Objects and Relationships:**\n\n*   **Person:** A person is visible, with their torso and legs taking up a significant portion of the frame. They appear to be wearing dark pants and a light-colored top (partially visible).\n*   **Wheeled Object/Structure:** To the right of the person, there is a large, circular object with a visible rim, resembling a wheel or part of a large hoop structure. This object is resting on the ground or a surface.\n*   **Ground/Surface:** The person is standing on a light-colored, flat surface, possibly concrete or pavement.\n*   **Background:** Behind the person and the wheeled object, there is a brick wall visible, suggesting an outdoor or building setting.\n*   **Other Elements:** There are some indistinct elements on the ground near the bottom right, including what might be a small, light-colored object.\n\n**Actions and Interactions:**\n\n*   **Who does what to whom:** No specific actions are clearly depicted between the person and the other objects. The person is standing near the wheeled object and the wall.\n*   **Uncertainty:** The exact nature of the wheeled object (e.g., is it a bicycle wheel, part of equipment, etc.) is uncertain. The relationship between the person and the objects is one of proximity.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n6-n11.json",
+    "source_sha256": "b5c7874914fcebc1149825ca39863dae0cdfb7d544ff5bf8a48cf46b59738977"
+  },
+  "utc": "2026-12-08T13:58:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738294,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":454,\"total_tokens\":466,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-NuF017QjJmVkl75D5OjhNA2DXkJSxJLP\",\"timings\":{\"cache_n\":0,\"prompt_n\":454,\"prompt_ms\":116.177,\"prompt_per_token_ms\":0.2558964757709251,\"prompt_per_second\":3907.8302934315743,\"predicted_n\":12,\"predicted_ms\":157.994,\"predicted_per_token_ms\":14.363090909090909,\"predicted_per_second\":69.62289707204071}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04656,0.0,0.20183,0.6597]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.91796,0.88588,0.9541,0.95186]}]\nDescription: This image shows a group of people outdoors, possibly on a sidewalk or paved area.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible.\n    *   On the left, there is a person whose upper body is visible, wearing dark clothing.\n    *   Next to them, there is a person wearing a light-colored top and dark pants, carrying a brown bag slung over their shoulder.\n    *   Further right, there are at least two other people. One is wearing a bright blue top and camouflage pants. This person appears to be standing near a bicycle.\n    *   Another person is partially visible to the right, wearing a light-colored top and dark pants.\n*   **Bicycle:** A bicycle is visible on the right side of the image.\n*   **Objects on the ground/in the foreground:**\n    *   There is a cone-like object, colored orange and white, on the left side.\n    *   In the immediate foreground, there is a metal object that looks like part of a cart or some kind of wheeled apparatus, with a circular, spoked wheel visible.\n    *   There is a dark object on the ground near the foreground apparatus, which appears to be a bag or piece of fabric, and a brown object (possibly an animal or a bag) is partially visible near it.\n    *   There is a small white object on the ground in the bottom right corner.\n*   **Background:** The background includes a brick wall structure and some greenery.\n\n**Relationships and Actions:**\n\n*   The people are standing near each other in a group.\n*   The person in the blue and camouflage pants is standing near the bicycle.\n*   The foreground apparatus (the cart/wheel) is positioned in front of the group of people.\n*   The cone is on the ground near the left side of the group.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something to another person. The people appear to be standing or gathered.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n4-n11.json",
+    "source_sha256": "6a3ccc51ff82a2aa0af89e999a4213d20b202cb890f083575706ed68ab549d70"
+  },
+  "utc": "2026-12-08T14:17:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739474,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":593,\"total_tokens\":608,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7dzbdOZ1JpOXHbp10MUn2WqhkQwRBZGJ\",\"timings\":{\"cache_n\":0,\"prompt_n\":593,\"prompt_ms\":162.27,\"prompt_per_token_ms\":0.2736424957841484,\"prompt_per_second\":3654.4031552351016,\"predicted_n\":15,\"predicted_ms\":263.604,\"predicted_per_token_ms\":18.828857142857142,\"predicted_per_second\":53.10996798227645}}",
+  "finish_reason": "stop",
+  "seconds": 0.45399999991059303
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04982,0.04778,0.68566,0.41087]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.09983,0.39047,0.99643,0.95347]}]\nDescription: This image displays a close-up view of a small glass bowl containing a mixture of food items, resting on a dark, textured surface.\n\n**Visible Objects:**\n\n*   **Glass Bowl:** A clear, small glass bowl holds the food.\n*   **Food Mixture:** Inside the bowl, there is a mix of ingredients. These appear to include:\n    *   Small, round, brownish/orange items (possibly chickpeas or similar legumes).\n    *   Cubed or irregularly shaped pieces of light-colored food (possibly cheese or tofu).\n    *   Some smaller, lighter-colored pieces mixed throughout.\n*   **Spoon:** A metal spoon is partially visible, resting above the bowl, with its handle extending out of the frame.\n*   **Surface:** The bowl and spoon are situated on a dark, woven or textured surface (like a placemat).\n\n**Relationships and Actions:**\n\n*   The food mixture is contained *within* the glass bowl.\n*   The glass bowl is *resting on* the dark, textured surface.\n*   The spoon is positioned *above* the glass bowl, suggesting it is ready to be used with the food.\n\n**Who does what to whom:**\n\nThere are no people visible in the image, so no actions are being performed by people on the objects. The objects are static.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n6-n7.json",
+    "source_sha256": "d4e5d7a6a52c0229b7468d4d8130fdee30366c21973b2dc81545a1d0eb41e252"
+  },
+  "utc": "2026-12-08T14:23:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739781,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":444,\"total_tokens\":459,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-r527GOUSPC3UdOcrjrEZj6751EqbwRqk\",\"timings\":{\"cache_n\":0,\"prompt_n\":444,\"prompt_ms\":157.359,\"prompt_per_token_ms\":0.3544121621621622,\"prompt_per_second\":2821.5735992221607,\"predicted_n\":15,\"predicted_ms\":270.171,\"predicted_per_token_ms\":19.29792857142857,\"predicted_per_second\":51.819033130868974}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

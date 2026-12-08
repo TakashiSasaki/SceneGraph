@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61078,0.0,0.95319,0.95132]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04548,0.51835,0.10039,0.88221]}]\nDescription: The image shows a group of people at an outdoor event, with a focus on a stroller and a dog in the foreground.\n\n- A person wearing a blue t-shirt and black shorts is standing, holding the handle of a stroller. Their left hand is gripping the handle, and their right hand is clenched into a fist. They are standing next to a large tree trunk.\n- To the right, a woman in a light blue t-shirt and black shorts is holding a dog. She is also holding a blue jacket or towel in her left hand. The dog is brown and appears to be a medium-sized breed. The woman is standing next to the tree trunk, and the dog is leaning into her.\n- In the foreground, a fluffy white dog is sitting or lying down, with its head near the stroller. The dog is not interacting with any person directly.\n- The stroller has a black frame and a brown fabric cover. It is positioned in the foreground, with its handle being held by the person in the blue t-shirt.\n- Behind the stroller, there is a table with a brown tablecloth. On the table, there are several bottles of beverages, including a red bottle and a clear bottle with a white label. There is also a black container with a label that says \"HYDRATION\".\n- In the background, there are other people, some of whom are partially visible. One person is wearing a blue shirt and is standing near the table. Another person is wearing a red shirt and is standing near the tree trunk.\n- The setting appears to be outdoors, with trees and a grassy area visible. There is also a blue slide or ramp in the background, suggesting that this might be a park or a public event.\n\nThe people are standing around, and the dog is being held by the woman. The stroller is being held by the person in the blue t-shirt. The dog in the foreground is not interacting with anyone. The table with the beverages is in the background, and the people are standing around it. The setting is outdoors, with trees and a grassy area visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n3-n7.json",
+    "source_sha256": "ca7621f034ff83c7699b6b04a457483765a7aea70f95e3e64200bbafff711b60"
+  },
+  "utc": "2026-12-08T14:04:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738653,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":592,\"total_tokens\":607,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XwQNYUaBaZQ76AIeT77uSzdR2MzUYsYn\",\"timings\":{\"cache_n\":0,\"prompt_n\":592,\"prompt_ms\":181.936,\"prompt_per_token_ms\":0.3073243243243243,\"prompt_per_second\":3253.8914783220475,\"predicted_n\":15,\"predicted_ms\":269.722,\"predicted_per_token_ms\":19.26585714285714,\"predicted_per_second\":51.90529508160254}}",
+  "finish_reason": "stop",
+  "seconds": 0.45300000021234155
+}

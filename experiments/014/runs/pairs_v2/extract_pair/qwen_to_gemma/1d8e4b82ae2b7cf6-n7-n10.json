@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.48422,0.05046,0.9547,0.91142]},{\"id\":\"n10\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.05524,0.2669,0.40119,0.95471]}]\nDescription: The image shows a close-up of a pair of scissors with black handles, positioned diagonally across the frame. The blades of the scissors are open, and the tips are pointing toward the bottom right. The scissors are resting on top of a stack of three cylindrical objects, which appear to be bottles or tubes. From top to bottom, the objects are: a red bottle with a white cap, a white bottle with a red cap, and a yellow bottle with a white cap. The scissors are lying across these bottles, with the blades partially covering the top two bottles and the handles resting on the bottom one. The image is blurry and out of focus, making it difficult to discern fine details. There is no indication of any action or interaction occurring; the objects are simply arranged in this manner.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n7-n10.json",
+    "source_sha256": "eb814e8ad1e0c321394f3f262d446f0c5427eea8f04bc92debc8f661c9d9d512"
+  },
+  "utc": "2026-12-08T14:04:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738669,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":323,\"total_tokens\":338,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-iEtBSH9gK3SMsPrP6daJAsBUhdr40JDD\",\"timings\":{\"cache_n\":0,\"prompt_n\":323,\"prompt_ms\":118.805,\"prompt_per_token_ms\":0.36781733746130035,\"prompt_per_second\":2718.740793737637,\"predicted_n\":15,\"predicted_ms\":265.883,\"predicted_per_token_ms\":18.991642857142857,\"predicted_per_second\":52.654739114572955}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

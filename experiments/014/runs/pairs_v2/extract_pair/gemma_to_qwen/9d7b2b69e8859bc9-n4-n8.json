@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.65771,0.0,0.95425,0.95172]},{\"id\":\"n8\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04565,0.44467,0.21948,0.87974]}]\nDescription: This image is a close-up shot of a table setting, likely for a formal meal or event.\n\n**Visible Objects:**\n\n*   **Glassware:** There are several pieces of clear glassware visible. In the foreground, there are at least two wine or water glasses, one partially visible and another more clearly in focus. Further back, there are other glasses, some appearing to be empty or containing liquid.\n*   **Table Surface:** The objects are resting on a light-colored, possibly white or cream, tablecloth.\n*   **Bottles:** In the background on the left, there are at least two dark glass bottles, one of which appears to be a wine bottle.\n*   **Foliage/Flowers:** Behind the glassware, there is a significant arrangement of green foliage and purple/mauve flowers.\n*   **Paper/Menu:** In the bottom right corner, there is a piece of white paper with some printed text, which appears to be a menu or program.\n\n**Relationships and Actions:**\n\n*   The glassware is placed on the tablecloth.\n*   The bottles are positioned behind and to the left of the main cluster of glassware.\n*   The foliage and flowers form a backdrop behind the table setting.\n*   The paper/menu is lying flat on the tablecloth in the foreground.\n\n**Who does what to whom:**\n\nThere are no people visible in the image, so no actions are being performed by people on any objects. The objects are static elements of a setting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n4-n8.json",
+    "source_sha256": "44da02f520758b877f72b795bcf92c8777c23a4e34027b9ee1442e212445bd91"
+  },
+  "utc": "2026-12-08T14:01:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738471,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":464,\"total_tokens\":476,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-G5Qk2c0Od3z2Q2Hec8kJvYTWUywZOqfE\",\"timings\":{\"cache_n\":0,\"prompt_n\":464,\"prompt_ms\":115.874,\"prompt_per_token_ms\":0.24972844827586205,\"prompt_per_second\":4004.3495520996944,\"predicted_n\":12,\"predicted_ms\":156.614,\"predicted_per_token_ms\":14.237636363636364,\"predicted_per_second\":70.23637733535953}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

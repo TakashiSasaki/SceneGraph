@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.59951,0.17734,0.9529,0.52041]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04855,0.04739,0.59951,0.95444]}]\nDescription: A tall glass of sparkling water, possibly champagne or prosecco, is in the foreground. Inside the glass, there is a floating strawberry, a small white circular object with three small, colorful, possibly candied or chocolate-covered items on it, and a yellow straw. The glass is on a dark, textured surface, likely a table.\n\nIn the background, there are two small bowls. One bowl, to the right, contains what looks like peanuts or a similar nut. The other bowl, in the foreground to the right, contains what appears to be roasted or seasoned nuts or seeds. A spoon is resting in each bowl. Behind the bowls, there is a white paper napkin or a similar item, and a blurred, bright background suggesting an outdoor or well-lit setting.\n\nThere is no indication of any person or action occurring. No one is doing anything to anyone. The objects are stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n5-n12.json",
+    "source_sha256": "29f48990dcd0c22287ca2bb32c2f7276f064fc071805712178c8c9799a6ddc0d"
+  },
+  "utc": "2026-12-08T14:11:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739120,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":347,\"total_tokens\":362,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ygDbf2vhOpljGVwoIv6fsFCtjhqNKcKk\",\"timings\":{\"cache_n\":0,\"prompt_n\":347,\"prompt_ms\":121.607,\"prompt_per_token_ms\":0.35045244956772337,\"prompt_per_second\":2853.454159711201,\"predicted_n\":15,\"predicted_ms\":264.661,\"predicted_per_token_ms\":18.904357142857144,\"predicted_per_second\":52.89785801459225}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

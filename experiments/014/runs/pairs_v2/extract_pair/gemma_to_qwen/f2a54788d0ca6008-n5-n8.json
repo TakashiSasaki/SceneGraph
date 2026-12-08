@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.11652,0.0,0.95362,0.95108]},{\"id\":\"n8\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04545,0.11175,0.15864,0.21399]}]\nDescription: In this image, there are several visible objects.\n\nThere is a person seated at a table. The person is wearing a light-colored, long-sleeved shirt and dark pants. The person's arms are visible, and they appear to be resting on or near the table.\n\nThere is a round table, which appears to be dark in color, with a green rim or edge visible on the left side. On the table, there is a small, white cup or dish.\n\nThe person is seated on a chair, which is dark in color. There is another dark chair visible to the right, and a curved, dark object, possibly part of another chair or furniture, is prominent in the foreground.\n\nThe relationship between the objects is that the person is seated at the table, using the chair for support. The cup is placed on the table surface.\n\nRegarding actions:\n*   The person is **sitting** on the chair.\n*   The person is **near** the table.\n*   The person is **not actively doing** anything clearly visible to another object in a definitive way (e.g., they are not pouring, eating, or touching the cup in a clear action).\n\nI am uncertain about the exact nature of the curved object in the foreground—whether it is part of the furniture or something else.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n5-n8.json",
+    "source_sha256": "17be1fd14f36dbcef94ab06a6b533bac922d57cf28ccd25bf44abb61fb959ca2"
+  },
+  "utc": "2026-12-08T13:59:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738369,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":418,\"total_tokens\":430,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-t8E9k0hkHUs8qfZT50VOdgz3jFQJYiS7\",\"timings\":{\"cache_n\":0,\"prompt_n\":418,\"prompt_ms\":126.674,\"prompt_per_token_ms\":0.3030478468899522,\"prompt_per_second\":3299.8089584287222,\"predicted_n\":12,\"predicted_ms\":173.088,\"predicted_per_token_ms\":15.735272727272728,\"predicted_per_second\":63.551488260306904}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

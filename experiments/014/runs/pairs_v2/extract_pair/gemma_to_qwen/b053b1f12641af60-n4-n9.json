@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.87,0.04566,1.0,0.95394]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.15437,0.12,0.39635]}]\nDescription: In this image, there are several people gathered around a table, seemingly in a dimly lit indoor setting, possibly a restaurant.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four visible people.\n    *   A woman on the left, with blonde hair, is smiling and holding a camera up to her face, as if taking a picture.\n    *   A man next to her, with short hair, is looking down and smiling, positioned near the woman.\n    *   Two other individuals are visible further to the right and in the background, though they are less clearly focused.\n*   **Table Setting:** There is a table in the foreground covered with objects related to dining or socializing.\n    *   A large, clear glass or vase is prominent in the center foreground.\n    *   Several glasses are on the table, including wine glasses and other drinking glasses.\n    *   There are some small dishes or food items on the table.\n    *   There are candles or small flames visible within the large glass object, suggesting a centerpiece or lighting.\n\n**Relationships and Actions:**\n\n*   The blonde woman is **holding a camera** and appears to be **taking a picture** (or posing for one) near the man next to her.\n*   The man next to her is **sitting** at the table and **looking down/smiling**.\n*   The people are **gathered around** the table, suggesting they are socializing or dining together.\n\n**Uncertainties:**\n\n*   The specific relationship between the people (e.g., friends, partners) is uncertain.\n*   The exact activity of the people in the background is uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n4-n9.json",
+    "source_sha256": "caf1a07af54434d1af7fd1de8a9fb2f0fffaec81670346d814b56975ba9364e7"
+  },
+  "utc": "2026-12-08T14:02:12Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738532,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":488,\"total_tokens\":500,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Tp3sxJ7jB2ZgTxYFNQq4NNblvbgThmUy\",\"timings\":{\"cache_n\":0,\"prompt_n\":488,\"prompt_ms\":116.699,\"prompt_per_token_ms\":0.2391372950819672,\"prompt_per_second\":4181.69821506611,\"predicted_n\":12,\"predicted_ms\":158.92,\"predicted_per_token_ms\":14.447272727272725,\"predicted_per_second\":69.21721620941355}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

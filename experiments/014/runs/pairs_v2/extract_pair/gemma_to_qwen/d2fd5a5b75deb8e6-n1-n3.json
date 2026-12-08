@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04701,0.04603,0.91677,0.71397]},{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.63533,0.43848,0.95334,0.95438]}]\nDescription: In this image, there is a man seated at a dark, textured table. The man has short hair and is wearing a white, short-sleeved collared shirt. He is looking towards the camera.\n\nOn the table in front of the man, there are several objects:\n*   A clear glass containing a light-colored beverage, which has a red, textured garnish floating in it.\n*   Another clear glass, positioned to the right of the first, also containing a light-colored beverage.\n*   A small white plate holding some small, yellow/orange items (possibly food).\n*   To the left, there is a small, dark bowl containing nuts or small brown items.\n\nIn the background, there is an outdoor setting with a building facade featuring yellow and orange tones. There is also green foliage visible on the left side of the image.\n\nThe man is positioned behind the table, and the glasses and plate are in front of him on the table surface. No direct actions between the visible objects are occurring; the man is present with the objects on the table.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n1-n3.json",
+    "source_sha256": "ea3ed0c2537753cf36a4cf68efe0980caf2b31c98dc5ff9280ccc75af0b98b5f"
+  },
+  "utc": "2026-12-08T14:01:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738482,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":374,\"total_tokens\":386,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KBptehqucUZChpvwSVHFHLYvqN3R8md9\",\"timings\":{\"cache_n\":0,\"prompt_n\":374,\"prompt_ms\":96.453,\"prompt_per_token_ms\":0.2578957219251337,\"prompt_per_second\":3877.536209345484,\"predicted_n\":12,\"predicted_ms\":157.693,\"predicted_per_token_ms\":14.335727272727274,\"predicted_per_second\":69.75579131603813}}",
+  "finish_reason": "stop",
+  "seconds": 0.26500000013038516
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04758,0.32037,0.97978,0.97876]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.74218,0.0473,0.83317,0.36133]}]\nDescription: A table is covered with a white tablecloth that has a slightly ruffled, scalloped edge. On the table, there are several decorative items arranged for what appears to be a celebration, possibly a wedding or anniversary.\n\n- On the left, there is a silver candlestick holder with a cylindrical base and a flat top, standing upright.\n- In the center-left, a bottle of champagne or sparkling wine is nestled inside a clear glass bowl, which is wrapped in bright blue tissue paper. The bottle is upright and the label is partially visible.\n- In the center, there is a two-tiered glass cake stand. The top tier holds a small figurine of a bride and groom, dressed in white wedding attire, with a small white veil or decoration above them. The bottom tier is empty. The cake stand has a decorative, scalloped edge.\n- To the right of the cake stand, there is a white, circular cake stand with a decorative, lace-like edge around the base.\n- On the right, there is a tall, clear glass vase with a narrow neck and a wider base, containing a single green plant or flower stem. Next to it is another silver candlestick holder, identical in design to the one on the left.\n- Behind the table, there is a window with a green frame. The window has a dark, possibly stained glass or frosted, panel. Through the window, some greenery and possibly a tree or bush can be seen.\n\nThe objects are arranged symmetrically, with the cake stand and the champagne bottle as the central focus. The candlesticks and the vase are placed on either side. The tablecloth drapes over the table, covering the surface and the legs, which are visible at the bottom of the image. The floor is a dark red or maroon color. No people are visible in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n1-n10.json",
+    "source_sha256": "5c451983fdaf8d471d88d18e7b68f022d4b32f8794a5f22a26e5617cdea4cbd4"
+  },
+  "utc": "2026-12-08T13:54:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738092,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":535,\"total_tokens\":547,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Mq0jDW7crpCKHPmgZIxhuRv1C5rdfs3S\",\"timings\":{\"cache_n\":0,\"prompt_n\":535,\"prompt_ms\":133.571,\"prompt_per_token_ms\":0.24966542056074767,\"prompt_per_second\":4005.3604450067755,\"predicted_n\":12,\"predicted_ms\":160.187,\"predicted_per_token_ms\":14.562454545454546,\"predicted_per_second\":68.66974223875845}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

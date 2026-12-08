@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04806,0.04546,0.33222,0.95357]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.74019,0.17,1.0,0.67508]}]\nDescription: In a conference room, several people are seated around tables, engaged in a meeting or hearing.\n\n- On the left, a man in a dark suit and tie sits in a black office chair, holding a pen and looking toward the center of the room. He has a notepad on his lap and a water bottle on the table in front of him.\n- Next to him, a woman with long dark hair, wearing a black top and a scarf, sits at a table with papers and a water bottle. She is looking toward the man in the suit, as if listening or preparing to speak.\n- Behind her, a man in a white shirt and tie is seated, looking toward the woman. He appears to be listening or participating in the discussion.\n- Further back, a woman in a light-colored top is seated at a table, looking at her notes or papers. She is also looking toward the center of the room.\n- To the right, a man in a pink shirt and tie sits with his legs crossed, holding a tablet or folder. He is looking toward the center of the room, possibly listening or taking notes.\n- Next to him, a woman with short blonde hair, wearing a dark jacket, is seated and looking toward the man in the pink shirt.\n- In the foreground, the back of a man’s head is visible as he sits in a black office chair, facing the group. He is wearing a dark suit and appears to be listening or observing the meeting.\n- The tables are arranged in a semi-circle, with papers, folders, and water bottles on them. Nameplates are visible on some tables, indicating the roles of the participants.\n- The room has a door with a gold handle in the background, and the walls are plain. The floor is carpeted, and the chairs are standard office chairs with wheels.\n\nThe people appear to be in a formal meeting, possibly a hearing or a conference, with some individuals taking notes or listening attentively. There is no clear indication of who is speaking or who is being addressed, but the focus seems to be on the group as a whole.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n1-n7.json",
+    "source_sha256": "278f33b61efacb1b3eb0f4ffbc1c5ef181cc7c40fbee6caf3481af789b4aa91e"
+  },
+  "utc": "2026-12-08T13:51:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737879,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":578,\"total_tokens\":590,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-jH9KcuTg2SNcYGCItq1fWazDBPrQOzcz\",\"timings\":{\"cache_n\":0,\"prompt_n\":578,\"prompt_ms\":137.519,\"prompt_per_token_ms\":0.23792214532871972,\"prompt_per_second\":4203.055577774708,\"predicted_n\":12,\"predicted_ms\":158.728,\"predicted_per_token_ms\":14.429818181818183,\"predicted_per_second\":69.30094249281791}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

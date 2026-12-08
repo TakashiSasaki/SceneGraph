@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04718,0.28068,0.34115,0.95165]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.8164,0.046,0.95359,0.22652]}]\nDescription: This image features several people in what appears to be an outdoor or semi-outdoor setting, possibly near a building with columns or architectural features visible in the background.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least five visible individuals.\n    *   One man in the foreground, wearing a light-colored, possibly gray or beige, button-up shirt. He is facing slightly toward the viewer and appears to be holding or standing near a barrier.\n    *   A woman to the left of the man in the foreground, wearing a dark top. She is looking toward the left.\n    *   A person (possibly a man) between the woman and the man in the foreground, wearing a lighter top.\n    *   A woman in the middle background, wearing a light blue or gray top, looking toward the left.\n    *   Another person partially visible in the far background.\n*   **Foreground Object:** There is a white object in the immediate foreground, which has some visible text on it, including the words \"FRANÇAISE DES...\"\n*   **Barrier/Railing:** There is a dark railing or barrier running across the bottom of the image, separating the foreground from the background.\n\n**Relationships and Actions:**\n\n*   The man in the foreground is positioned behind or near the dark railing.\n*   The other individuals are positioned behind or around this railing, in the middle and background.\n*   No specific actions of interaction (like touching or speaking to each other) are clearly discernible between the individuals, other than them being in close proximity in the same area.\n*   The people are situated in front of a building structure visible in the background.\n\n**Summary:**\n\nThe image shows a group of people gathered near a railing in front of a building. One man in a light shirt is prominent in the foreground, near a white object with French text. The other people are grouped behind him and in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n5-n11.json",
+    "source_sha256": "6b0007d60df01377b8b6021e198c1474bc8af4f4754d69a73bdcc26e46ff7d97"
+  },
+  "utc": "2026-12-08T13:59:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738390,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":549,\"total_tokens\":561,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IZ0Oj8hxKz1ajtRf9zVA032ox7YxLPOE\",\"timings\":{\"cache_n\":0,\"prompt_n\":549,\"prompt_ms\":134.458,\"prompt_per_token_ms\":0.2449143897996357,\"prompt_per_second\":4083.059394011513,\"predicted_n\":12,\"predicted_ms\":159.075,\"predicted_per_token_ms\":14.461363636363636,\"predicted_per_second\":69.14977212006916}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

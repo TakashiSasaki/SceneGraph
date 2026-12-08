@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.88351,0.04552,0.95211,0.2169]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04747,0.05409,0.26184,0.95384]}]\nDescription: The image shows a table with several decorative items, likely for a celebration such as a wedding or party.\n\n- On the left, there is a tall, silver-colored candlestick with a black central column and a decorative base.\n- In the center, a bottle of champagne is placed inside a clear glass bowl. The bowl is wrapped in a crinkled, translucent blue fabric, which is gathered around the bottle.\n- To the right, there is a multi-tiered cake stand. The bottom tier is white with a lace-like pattern around its edge. The middle tier is clear glass, and the top tier is also clear glass, holding a small wedding cake topper. The topper features two small figurines dressed in white wedding attire, standing on a decorative base.\n- In the background, there is a framed picture or artwork, partially visible, with a dark, naturalistic scene.\n\nThere is no visible interaction or action between any of the objects. They are all stationary and arranged on a surface. No person is visible, so no one is doing anything to anyone.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n7-n9.json",
+    "source_sha256": "bdaa4de1d399cb76468d7b4f018ae971549ac80f2a391e45df07edfee67c34c5"
+  },
+  "utc": "2026-12-08T14:13:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739234,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":383,\"total_tokens\":398,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7NEQHU2wVi4Mj9uBvkbqyJJzy33reeeq\",\"timings\":{\"cache_n\":0,\"prompt_n\":383,\"prompt_ms\":120.631,\"prompt_per_token_ms\":0.3149634464751958,\"prompt_per_second\":3174.9716076298796,\"predicted_n\":15,\"predicted_ms\":262.675,\"predicted_per_token_ms\":18.7625,\"predicted_per_second\":53.29780146568954}}",
+  "finish_reason": "stop",
+  "seconds": 0.3899999996647239
+}

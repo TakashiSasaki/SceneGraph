@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04153,0.47456,0.37638]},{\"id\":\"n6\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.37664,0.62946,0.95038,0.95392]}]\nDescription: In this image, there are several visible objects.\n\nIn the background, there are people. One person is partially visible on the left, appearing to be seated and wearing a dark, patterned top. Another person is visible further back, wearing a green top. There are also some large green plants in the background.\n\nIn the foreground, there is a dark brown, flat surface, likely a table. On this table, there are several items related to a beverage service.\n\nThere is a small, clear glass or cup containing a light brown liquid, which appears to be coffee or tea. This cup is sitting on a small, white, round plate.\n\nNext to this, there is a metal container with a lid, which is silver-colored. This container is sitting on a larger, clear glass or cup-like base.\n\nIn the very front, there is a small, silver spoon resting on a larger, white, round plate. This plate is positioned in front of the glass/metal container setup.\n\nThe relationships are:\n*   The cup with the light brown liquid is resting on the small white plate.\n*   The metal container is resting on the clear glass base.\n*   The small spoon is resting on the large white plate.\n*   All these items are situated on the dark brown table surface.\n\nNo actions are explicitly shown between the objects; they are static. The people in the background are present, but their actions toward the foreground objects are not discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1172ad179f7d27c6-n1-n6.json",
+    "source_sha256": "3637e9c90aa99058e6e64b8693dcf956c5655f99b235eb4fcd02c13d6c20018f"
+  },
+  "utc": "2026-12-08T14:03:29Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738609,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":448,\"total_tokens\":460,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-YKcSakEY4hkyGKStJrk03mPnGQ82XlCE\",\"timings\":{\"cache_n\":0,\"prompt_n\":448,\"prompt_ms\":123.219,\"prompt_per_token_ms\":0.2750424107142857,\"prompt_per_second\":3635.80292000422,\"predicted_n\":12,\"predicted_ms\":175.944,\"predicted_per_token_ms\":15.99490909090909,\"predicted_per_second\":62.51989269312964}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

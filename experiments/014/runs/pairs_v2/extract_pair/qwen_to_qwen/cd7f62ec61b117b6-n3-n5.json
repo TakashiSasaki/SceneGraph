@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0476,0.16966,0.49549,0.64227]},{\"id\":\"n5\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.71694,0.0,0.99667,0.95129]}]\nDescription: The image shows a close-up of the rim of a dark, possibly black, bowl or cup. The rim has a glossy finish and reflects light, showing some water droplets or condensation. Inside the bowl, there is a light-colored, creamy substance, possibly a soup, sauce, or dessert.\n\nThe background is blurry and out of focus, suggesting a shallow depth of field. In the background, there are indistinct shapes that appear to be furniture or objects in a room, such as a chair or a table. No people or actions are visible, so no one is doing anything to anyone.\n\nThere is no indication of interaction or movement between objects. The bowl is stationary, and the background elements are static and out of focus. The image does not depict any human activity or relationships between entities.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\cd7f62ec61b117b6-n3-n5.json",
+    "source_sha256": "55ee2dac4ec08e9056881da32fca11caf0d8951e0c0d51811aafbfb67511a92d"
+  },
+  "utc": "2026-12-08T13:55:32Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738132,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":316,\"total_tokens\":328,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UMSIPekqjs5Seu1n9h8APhS6C2jykGfj\",\"timings\":{\"cache_n\":0,\"prompt_n\":316,\"prompt_ms\":88.3,\"prompt_per_token_ms\":0.27943037974683543,\"prompt_per_second\":3578.7089467723667,\"predicted_n\":12,\"predicted_ms\":166.896,\"predicted_per_token_ms\":15.172363636363634,\"predicted_per_second\":65.90930879110346}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

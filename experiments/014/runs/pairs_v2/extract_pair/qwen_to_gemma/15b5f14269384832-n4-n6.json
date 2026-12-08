@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.69098,0.0,0.84965,0.362]},{\"id\":\"n6\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.04565,0.104,0.95365,0.974]}]\nDescription: A large, dark gray Great Dane stands on a paved sidewalk, wearing a thick, silver-colored chain collar and a black leash. A woman, wearing a black top and blue jeans, stands next to the dog, holding the leash with her right hand and resting her left hand on the dog’s back. She has dark nail polish and a ring on her left ring finger. The dog is looking forward with its tongue out.\n\nIn the background, several other people are visible. One person, wearing a light blue tie-dye shirt and jeans, walks away from the camera. Another person, in a light-colored shirt, stands nearby. Further back, a man in a white shirt sits on a chair. The sidewalk is made of dark gray bricks, and there is a metal grate in the lower left corner. The scene appears to be outdoors, possibly in a city or shopping area, with some storefronts and steps visible in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\15b5f14269384832-n4-n6.json",
+    "source_sha256": "9b9f75fbac2a6c303874d654aed7a015d5ebd2ca670f44d42e7d81216aa2e1af"
+  },
+  "utc": "2026-12-08T14:07:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738822,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":347,\"total_tokens\":437,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dCFocqeiTrINm2hV6gaOxj43Dc93qtg1\",\"timings\":{\"cache_n\":0,\"prompt_n\":347,\"prompt_ms\":130.057,\"prompt_per_token_ms\":0.3748040345821325,\"prompt_per_second\":2668.06092713195,\"predicted_n\":90,\"predicted_ms\":1545.257,\"predicted_per_token_ms\":17.36243820224719,\"predicted_per_second\":57.595597366651624}}",
+  "finish_reason": "stop",
+  "seconds": 1.7029999997466803
+}

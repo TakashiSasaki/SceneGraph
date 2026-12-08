@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.0,0.045,1.0,1.0]},{\"id\":\"n2\",\"label\":\"hat\",\"bbox\":[0.19,0.045,0.837,0.32]}]\nDescription: A man is dressed as the character Charlie Chaplin. He is wearing a black bowler hat, a white shirt, a dark blue striped necktie, and a vest with a patterned front panel and a plain grey back panel. He has a mustache and a small red pin on his vest. He is smiling. The background is blurry.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\44c70f423305ccde-description.json",
+    "source_sha256": "433e7c40eeef77c55491dc060c237de933f7033f49698c2d554ce0a271f9de01"
+  },
+  "utc": "2026-12-08T14:15:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739350,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":56,\"prompt_tokens\":198,\"total_tokens\":254,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-mGgPu8AgqW2QGy7ADiBl3pFPd8mriW6N\",\"timings\":{\"cache_n\":0,\"prompt_n\":198,\"prompt_ms\":103.742,\"prompt_per_token_ms\":0.5239494949494949,\"prompt_per_second\":1908.5809026238169,\"predicted_n\":56,\"predicted_ms\":1011.643,\"predicted_per_token_ms\":18.39350909090909,\"predicted_per_second\":54.367004961236326}}",
+  "finish_reason": "stop",
+  "seconds": 1.125
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.468,0.04841,1.0,0.99796]},{\"id\":\"n3\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.12287,0.868,0.99796]}]\nDescription: In this image, two men are interacting with a bicycle in what appears to be a large, industrial-style indoor space with a metal truss ceiling.\n\nOne man, on the left, is younger, has short dark hair, and is wearing a light blue collared shirt. He is standing next to the bicycle, looking down at it.\n\nThe other man, on the right, is older, bald, and has a beard, wearing a grey t-shirt and dark shorts. He is leaning over the bicycle, actively working on it. He appears to be making adjustments or repairs to the bike's components, possibly near the pedals or crankset.\n\nThe bicycle is a dark-colored mountain or road bike, and it is the central object of focus for both men. The younger man is observing the work being done on the bike by the older man.\n\nThe relationship is one of a technician or mechanic (the older man) working on a piece of equipment (the bicycle) while another person (the younger man) observes or assists.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\ec724ef6386c46fd-n2-n3.json",
+    "source_sha256": "2d41dfd277bbbba46dfca93a0b6647c64e0be5edbd4247d2d9a0531f39099c30"
+  },
+  "utc": "2026-12-08T14:18:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739515,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":365,\"total_tokens\":380,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-UazgT4iF2nSc3cWaE6hcTLZRrVTaYJ37\",\"timings\":{\"cache_n\":0,\"prompt_n\":365,\"prompt_ms\":120.84,\"prompt_per_token_ms\":0.33106849315068493,\"prompt_per_second\":3020.523005627276,\"predicted_n\":15,\"predicted_ms\":262.862,\"predicted_per_token_ms\":18.775857142857145,\"predicted_per_second\":53.2598854151608}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

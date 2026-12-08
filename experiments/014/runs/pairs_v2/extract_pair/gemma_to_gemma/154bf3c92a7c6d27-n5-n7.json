@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04625,0.08987,0.22167,0.52759]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.67044,0.04609,0.95194,0.95337]}]\nDescription: In this image, there are several people visible in an outdoor, paved area that appears to be a street or plaza.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least five people visible, though some are partially obscured.\n    *   One person on the left is riding a bicycle. This person is wearing dark clothing, including a green top.\n    *   Two people are walking together in the center-right. One is wearing a red hooded sweatshirt, and the other is wearing a dark top.\n    *   Another person is visible to the far right, wearing a striped top (blue and white/light).\n    *   A person in the foreground, at the bottom center, is partially visible, showing only the top of their head and hair.\n*   **Bicycle:** A dark-colored bicycle is present, being ridden by the person on the left.\n*   **Background:** The background features a building with large, wooden double doors and stone or stucco walls. There is also some greenery visible on the far right.\n*   **Ground:** The ground is paved and gray.\n\n**Relationships and Actions:**\n\n*   The person on the left is **riding** the bicycle.\n*   The two people in the center-right are **walking** near each other. The person in the red hoodie appears to be walking alongside or slightly ahead of the person in the dark top.\n*   The person on the far right is **walking** in the same general direction as the central figures.\n*   The person in the foreground is **present** in the scene, but their action is unclear.\n\n**Summary of Interactions:**\n\nThe people are generally moving or standing in the same outdoor space. The cyclist is moving independently from the group of walkers. The relationship between the walkers is one of proximity, suggesting they are together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n5-n7.json",
+    "source_sha256": "aeb6531e9808af020979c9e284c2ad0aa18b7280c35d33175e7870e5522b16f5"
+  },
+  "utc": "2026-12-08T14:17:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739431,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":551,\"total_tokens\":566,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Tr0r8DxgAnF8lcN35AJsUk9nTS6jo42l\",\"timings\":{\"cache_n\":0,\"prompt_n\":551,\"prompt_ms\":157.817,\"prompt_per_token_ms\":0.2864192377495463,\"prompt_per_second\":3491.385592173213,\"predicted_n\":15,\"predicted_ms\":263.983,\"predicted_per_token_ms\":18.85592857142857,\"predicted_per_second\":53.033718080330935}}",
+  "finish_reason": "stop",
+  "seconds": 0.45399999991059303
+}

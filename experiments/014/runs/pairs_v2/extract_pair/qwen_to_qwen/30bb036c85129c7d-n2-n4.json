@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04611,0.0,0.24658,0.94841]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.89004,0.20525,0.95366,0.71839]}]\nDescription: In the image, there are two people on bicycles in what appears to be a park or outdoor area with trees and a paved path.\n\nOn the left, a person wearing a white and blue striped shirt and blue jeans is riding a pink bicycle. They are holding the handlebars and appear to be in motion, with their left foot on the pedal and right foot on the ground. They are also wearing white sneakers and have a black bag slung over their shoulder.\n\nIn the foreground, another person wearing a blue t-shirt and dark pants is bent over, leaning forward with their hands on the handlebars of a bicycle. Their face is not visible, and they appear to be in the process of riding or adjusting their bike. The bicycle is mostly obscured by the person, but the handlebars and part of the frame are visible.\n\nIn the background, there are several other people standing or sitting on the grassy area. One person is standing and appears to be holding a camera or phone. Another person is sitting on the ground, and a third person is standing nearby, wearing a long blue dress. The background is slightly out of focus, emphasizing the two cyclists in the foreground.\n\nThere is no clear indication of direct interaction or action between the two main cyclists. The person on the pink bike is riding away from the camera, while the person in the blue shirt is leaning forward, possibly preparing to ride or adjusting their position. The background figures are stationary and not interacting with the cyclists.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\30bb036c85129c7d-n2-n4.json",
+    "source_sha256": "afb6606df13faac5573f2c290abdb40998f2f3618658f53b9f0d4aaa98fcd62e"
+  },
+  "utc": "2026-12-08T13:52:27Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737947,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":452,\"total_tokens\":464,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-VnsM6rO7GeICg9FnHTTjOV5N5fpZk1ss\",\"timings\":{\"cache_n\":0,\"prompt_n\":452,\"prompt_ms\":115.17,\"prompt_per_token_ms\":0.2548008849557522,\"prompt_per_second\":3924.6331509941824,\"predicted_n\":12,\"predicted_ms\":160.479,\"predicted_per_token_ms\":14.589,\"predicted_per_second\":68.54479402289395}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.39657,1.0,1.0]},{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.548,0.04914,0.748,0.77509]}]\nDescription: In this image, there are several objects arranged on a dark, textured outdoor table.\n\n**Visible Objects:**\n\n*   **Person:** A person is visible in the upper portion of the image, wearing a white top. Only their torso, arms, and hands are clearly visible.\n*   **Glasses:** There are at least three glasses on the table:\n    *   One glass contains a light-colored, bubbly beverage (likely champagne or sparkling wine).\n    *   Another glass, positioned prominently in the foreground, is tall and contains a clear liquid and has a small, decorative item floating in it (possibly a piece of fruit or garnish).\n    *   A third glass, partially visible, is near the person's hands.\n*   **Food Items:**\n    *   A small white plate holds several small, golden-brown food items (possibly pastries or appetizers).\n    *   There are small piles of nuts or small, brown snacks in two separate clear glass bowls on the table.\n    *   In the foreground, there is a clear glass bowl filled with golden, crispy chips.\n    *   In the lower right, there is another clear glass bowl containing small, cubed, golden-brown food items.\n*   **Table:** The objects are resting on a dark, woven or textured outdoor table.\n*   **Background:** The background includes dark green foliage on the left and a light-colored structure (possibly a wall or building) on the right.\n\n**Relationships and Actions:**\n\n*   The person is positioned behind the table, and their hands are near the glasses and food items, suggesting they are interacting with or serving the items.\n*   The glasses, food bowls, and plates are all placed *on* the dark table.\n*   The person is holding or near the glasses, implying they are drinking or presenting the beverages.\n*   The food items are arranged on the plate and in the various bowls, ready to be eaten.\n\n**Who does what to whom:**\n\n*   The person is likely preparing to drink from or is currently drinking from the glasses.\n*   The person is likely presenting or sharing the food items with someone (though no other people are visible).\n\n**Uncertainties:**\n\n*   The exact nature of the beverage in the glasses is uncertain (though it appears to be sparkling wine).\n*   The exact identity of the small, decorative item in the foreground glass is uncertain.\n*   The specific relationship between the person and the food/drinks (e.g., serving, eating, hosting) is not definitively clear, only that they are present together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n2-n3.json",
+    "source_sha256": "ed6e7145355a2ccd54167b5f5a0be26c78315b2900ceada078538f33e0bbf17a"
+  },
+  "utc": "2026-12-08T14:22:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739763,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":57,\"prompt_tokens\":692,\"total_tokens\":749,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dmI25TVeCCVFbh5qj8rWcWEHqieGsMuh\",\"timings\":{\"cache_n\":0,\"prompt_n\":692,\"prompt_ms\":178.646,\"prompt_per_token_ms\":0.25815895953757223,\"prompt_per_second\":3873.5823919931045,\"predicted_n\":57,\"predicted_ms\":1052.944,\"predicted_per_token_ms\":18.80257142857143,\"predicted_per_second\":53.18421492501026}}",
+  "finish_reason": "stop",
+  "seconds": 1.25
+}

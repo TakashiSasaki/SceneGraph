@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04581,0.0,0.47091,0.49322]},{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.8479,0.72106,0.95217,0.95139]}]\nDescription: In this image, there are several visible objects.\n\nThere is a dark-colored, possibly metal, object on the left side that appears to be part of a chair or some kind of furniture, with some visible metal components.\n\nTo the right of this, there is a stack of papers or magazines, which are piled up.\n\nIn the upper right portion of the image, there is a wooden surface, possibly a table or desk, which has some items on it, including what looks like a red object.\n\nA person is visible in the lower right portion of the image. This person is wearing a bright orange or reddish top.\n\nThe person appears to be positioned near the wooden surface and the stack of papers, but their specific actions toward these objects are not entirely clear from the image alone. The person is oriented towards the right side of the frame.\n\nThe relationship between the objects is that they are situated in a space, with the furniture/metal object on the left, the papers stacked centrally/right, and the wooden surface and person occupying the right side. No direct interaction between the person and the objects can be definitively stated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\79a8e9cae9182c30-n4-n6.json",
+    "source_sha256": "fe1c5a3b24c8136cff8ab12173d285f6a5b77cf1c25ad3fe34bf046b0fac5d92"
+  },
+  "utc": "2026-12-08T14:16:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739399,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":391,\"total_tokens\":406,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wYqADdiFAOFIhRZUPeUHexMM3HO8td8W\",\"timings\":{\"cache_n\":0,\"prompt_n\":391,\"prompt_ms\":127.133,\"prompt_per_token_ms\":0.32514833759590794,\"prompt_per_second\":3075.5193380160936,\"predicted_n\":15,\"predicted_ms\":262.812,\"predicted_per_token_ms\":18.772285714285715,\"predicted_per_second\":53.27001811180616}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04823,0.04817,0.44005,0.95439]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.69029,0.04817,0.9537,0.95439]}]\nDescription: The image shows a close-up, blurry view of what appears to be a table setting, likely for a meal or event. Visible objects include:\n\n- Glassware: There are several clear drinking glasses, possibly water glasses or wine glasses, arranged on the table. They are out of focus, but their shapes and reflections are discernible.\n- A glass container: To the left, there is a tall, cylindrical glass container, possibly a water pitcher or a decorative vase, with a visible horizontal band or rim.\n- A green object: In the upper right, there is a blurred green shape, likely a leafy plant or a green decorative item, possibly a centerpiece or garnish.\n- Light reflections: The entire scene is filled with bright, circular bokeh (out-of-focus light spots), suggesting strong lighting, possibly from overhead or table lamps, reflecting off the glass surfaces.\n\nThere is no clear indication of people or their actions. No one is visible, and no actions are occurring. The objects are stationary, arranged on a surface, and the image captures them in a soft, blurred, atmospheric style.\n\nIn summary: The image shows still, out-of-focus glassware and a green object on a table, illuminated by bright lights, with no people or movement visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n8-n10.json",
+    "source_sha256": "0c12a2bc84ef890c438bdfd13d87b14b166e6da6c81b2a08736a1b7b579fa5f9"
+  },
+  "utc": "2026-12-08T14:11:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739098,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":426,\"total_tokens\":441,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Q3dXd3iFRRIgTkJIkHEiF6Rnq7Z1c93A\",\"timings\":{\"cache_n\":0,\"prompt_n\":426,\"prompt_ms\":129.234,\"prompt_per_token_ms\":0.3033661971830986,\"prompt_per_second\":3296.346162774502,\"predicted_n\":15,\"predicted_ms\":261.855,\"predicted_per_token_ms\":18.703928571428573,\"predicted_per_second\":53.46470374825762}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

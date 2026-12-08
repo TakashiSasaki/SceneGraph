@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.04541,0.62943,0.9533]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.92379,0.31618,0.95198,0.37193]}]\nDescription: In the image, a person wearing a beige t-shirt and dark pants is crouched beside a small red bicycle with white tires. The person is holding the handlebars and appears to be adjusting or working on the bike. The bicycle has a distinctive red frame, a yellow saddle, and a visible chain and gear system. The person’s left arm has a tattoo, and they are wearing white socks and dark shoes.\n\nTo the right of the person and the bike, another individual is standing, wearing camouflage pants and bright green and yellow sneakers. This person is holding the bicycle’s crankset and chainring, suggesting they are also involved in working on or inspecting the bike. Their posture indicates they are leaning over the bike, possibly assisting or examining the mechanism.\n\nIn the background, there is a traffic cone, a brown bag, and other people standing on a sidewalk. One person is partially visible wearing dark pants and shoes, and another is wearing camouflage pants and sneakers, similar to the person on the right. The scene appears to be an outdoor, urban setting, possibly a street or sidewalk, with the focus on the two people and the bicycle. The bicycle is not fully assembled or in use, as it is being worked on or adjusted.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n7-n11.json",
+    "source_sha256": "8b9e74c8db43c8cf41ade8d90cf2fb3e4e6fb39658b83010516c8b841ad376d5"
+  },
+  "utc": "2026-12-08T14:06:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738797,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":413,\"total_tokens\":428,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xt2FMwZ77vmBE75gJ8tWZeuvJ7QNMIsn\",\"timings\":{\"cache_n\":0,\"prompt_n\":413,\"prompt_ms\":132.163,\"prompt_per_token_ms\":0.32000726392251816,\"prompt_per_second\":3124.9290648668684,\"predicted_n\":15,\"predicted_ms\":271.928,\"predicted_per_token_ms\":19.42342857142857,\"predicted_per_second\":51.48421641022624}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.73946,0.04791,0.87346,0.51728]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.8028,0.95121,1.0]}]\nDescription: A cyclist in a white, blue, and orange racing suit with “FRANÇAISE DES JEUX” and “1997” logos is riding a bicycle, leaning forward in a racing posture. The cyclist wears a white helmet with “uvex” written on it and sunglasses. The bicycle has a black frame with “MAVIC” written on it and a black handlebar with “BRIO” written on it. The cyclist is wearing white gloves with “MAVIC” written on them.\n\nIn the background, there is a metal barrier separating the cyclist from a group of spectators. The spectators are standing and watching the cyclist. One man is wearing a yellow cap and a brown jacket, another is wearing a black cap and a yellow scarf, a third is wearing a gray cap and sunglasses, a fourth is wearing a black jacket, a fifth is wearing a blue jacket, and a sixth is wearing a gray jacket. The spectators are all looking toward the cyclist.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n9-n10.json",
+    "source_sha256": "110988c73162e6424f540d6a0d8e37ad6caaae585c21b2ac694d67783cf452b1"
+  },
+  "utc": "2026-12-08T13:52:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n9\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n9\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737936,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":75,\"prompt_tokens\":349,\"total_tokens\":424,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5H0XTrr9hbH2B2I733Ddc3x27X6ZTltr\",\"timings\":{\"cache_n\":0,\"prompt_n\":349,\"prompt_ms\":92.876,\"prompt_per_token_ms\":0.2661203438395416,\"prompt_per_second\":3757.6984366251777,\"predicted_n\":75,\"predicted_ms\":957.178,\"predicted_per_token_ms\":12.934837837837838,\"predicted_per_second\":77.31059426773285}}",
+  "finish_reason": "stop",
+  "seconds": 1.0619999999180436
+}

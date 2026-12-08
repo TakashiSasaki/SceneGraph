@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.047,0.04819,0.66729,0.99781]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.68411,0.09425,0.95325,0.22145]}]\nDescription: This is a black and white photograph featuring two men seated next to each other.\n\n**Visible Objects and People:**\n\n*   **Two Men:** Both men are seated.\n    *   The man on the left is wearing a light-colored, possibly tan or beige, wide-brimmed hat, a light-colored shirt, and a vest over the shirt. He appears to be looking directly at the camera.\n    *   The man on the right is wearing a darker hat and a dark vest over a lighter shirt. He has a beard and is also looking toward the camera.\n*   **Seating:** The men are sitting on what appears to be a wooden bench or structure.\n*   **Background:** The background consists of wooden siding, suggesting the exterior of a building or cabin. There are visible window frames in the background.\n*   **Other Objects:** To the far left, there is a dark, textured object that might be part of a sack or some other material, partially visible.\n\n**Relationships and Actions:**\n\n*   The two men are positioned side-by-side, sharing the bench.\n*   Both men are seated and appear to be posing for the photograph.\n*   No direct action is occurring between the two men; they are simply sitting together.\n\n**Summary:**\n\nTwo men, dressed in hats and vests, are seated side-by-side on a wooden bench in front of a wooden building. They are both looking toward the viewer.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n4-n8.json",
+    "source_sha256": "7ea921efa817c151945e37b985978c16d025fe639b7860c8c0cd716a4b8f6a52"
+  },
+  "utc": "2026-12-08T14:22:04Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739725,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":470,\"total_tokens\":485,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IxbD4BkMZmHHkfwem7Ts9k3UoNEQsopJ\",\"timings\":{\"cache_n\":0,\"prompt_n\":470,\"prompt_ms\":137.295,\"prompt_per_token_ms\":0.2921170212765957,\"prompt_per_second\":3423.285625842165,\"predicted_n\":15,\"predicted_ms\":268.184,\"predicted_per_token_ms\":19.156000000000002,\"predicted_per_second\":52.20296512841929}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

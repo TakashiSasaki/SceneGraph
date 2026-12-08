@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.77836,0.0475,0.95372,0.95416]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04623,0.09223,0.18113,0.57567]}]\nDescription: This image captures a scene that appears to be related to a sporting event, likely a race, given the presence of barriers and people in the background.\n\n**Visible Objects and Relationships:**\n\n*   **Foreground:** The most prominent object is a person in the immediate foreground, viewed from the side and slightly from above. This person is wearing a white and blue cycling helmet with the brand name \"uvex\" visible, and a white and blue cycling jersey featuring the text \"FRANÇAISE DES JEUX.\" This person appears to be a cyclist or athlete.\n*   **Midground/Background (Barriers):** There are metal barriers separating the foreground action from the background crowd.\n*   **Midground/Background (Signage):** Behind the barriers, there is a large blue sign with the word \"france\" visible in white lettering.\n*   **Background (People):** Several people are visible in the background, behind the barriers.\n    *   Some individuals are standing, observing the scene.\n    *   One person in the background is wearing a dark jacket and appears to be looking toward the foreground.\n    *   Other people are dressed in various casual or athletic clothing.\n\n**Actions and Relationships:**\n\n*   The cyclist in the foreground is positioned as if moving or pausing near the barriers.\n*   The people in the background are observing the scene, suggesting they are spectators or staff related to the event.\n*   The barriers are physically separating the cyclist from the background crowd.\n\n**Uncertainties:**\n\n*   It is uncertain what the cyclist is doing at this exact moment (e.g., resting, passing by, or actively racing).\n*   It is uncertain of the exact nature of the event, other than it involves cycling and has a French national association (\"FRANÇAISE DES JEUX\").",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n3-n6.json",
+    "source_sha256": "a98f88bcad4a5f88dce48478b2d785fbaee7cd964c84a5b680123cd463c41e0d"
+  },
+  "utc": "2026-12-08T13:59:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738383,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":528,\"total_tokens\":540,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-2cGo9ItmoGdWvEWZRtQkYkBvrN6HbJTZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":528,\"prompt_ms\":131.009,\"prompt_per_token_ms\":0.24812310606060603,\"prompt_per_second\":4030.2574632277174,\"predicted_n\":12,\"predicted_ms\":158.443,\"predicted_per_token_ms\":14.403909090909092,\"predicted_per_second\":69.42559784906875}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.59975,0.17359,0.95227,0.88252]},{\"id\":\"n3\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.01526,0.04709,0.5677,0.95413]}]\nDescription: A person wearing a white t-shirt and blue jeans is sitting on a bicycle. The bicycle has a sidecar attached to it, which is covered with a purple cushion. A light-colored dog, wearing a blue vest with a logo and a pink collar, is sitting in the sidecar. The dog is looking forward, away from the person. The bicycle has a yellow sign that says \"LAZY DOG EXPRESS\" and another sign that says \"LAZY DOG\". The person is holding the handlebars and appears to be riding the bicycle. The dog is not moving and is sitting still. The background shows a storefront with clothes hanging and a wooden table. The dog is not interacting with the person or the bicycle in any visible way. The person is not doing anything to the dog, and the dog is not doing anything to the person. The dog is simply sitting in the sidecar.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f592b26ed34432ed-n2-n3.json",
+    "source_sha256": "f1795ce7b28ef93b50199f29cf7f2e5f1bf955c2e9a873a87b351a077ebccd99"
+  },
+  "utc": "2026-12-08T14:07:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738857,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":343,\"total_tokens\":433,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-W1SErhS4hhaoSsNiiihOY5yL9Tuo642D\",\"timings\":{\"cache_n\":0,\"prompt_n\":343,\"prompt_ms\":125.099,\"prompt_per_token_ms\":0.3647201166180758,\"prompt_per_second\":2741.8284718502946,\"predicted_n\":90,\"predicted_ms\":1573.763,\"predicted_per_token_ms\":17.682730337078652,\"predicted_per_second\":56.55235254609494}}",
+  "finish_reason": "stop",
+  "seconds": 1.7190000000409782
+}

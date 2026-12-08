@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04613,0.05314,0.38339,0.80271]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.64,0.29164,0.95282,0.95036]}]\nDescription: This image is a low-resolution, somewhat grainy photograph featuring at least two people.\n\n**Visible Objects and People:**\n\n*   **Person 1 (Left):** This person is visible on the left side of the frame. They are wearing a light-colored hat (possibly straw or felt) with a brim. Their face is visible, and they appear to be looking toward the viewer or slightly off-camera.\n*   **Person 2 (Right):** This person is visible on the right side of the frame. They are also wearing a hat, which appears darker or more shadowed than the first person's hat. Only the upper portion of this person's face and hat is clearly visible.\n*   **Background:** The background consists of a structure made of horizontal wooden planks (like clapboard siding). There is a window visible in the background, featuring multiple panes.\n\n**Relationships and Actions:**\n\n*   The two people are positioned near each other, suggesting they are together in the same location.\n*   No specific actions are clearly depicted between the people. They appear to be standing or posing near the building.\n*   The people are positioned in front of the wooden building.\n\n**Summary:**\n\nThe image shows two individuals, both wearing hats, standing in front of a wooden building that has a window. It is not possible to determine any specific interactions or actions between the people with certainty due to the image quality.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n7-n8.json",
+    "source_sha256": "7dd9b664dc54b3ebb8d2749536200125ba3cf5c42f988dac1e7c7fcb66da8334"
+  },
+  "utc": "2026-12-08T14:22:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\\"subject_id\\\": \\\"n7\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n7\\\"},\\n    {\\\"subject_id\\\": \\\"n8\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n8\\\"}\\n  ]\\n}\"}}],\"created\":1796739729,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":70,\"prompt_tokens\":457,\"total_tokens\":527,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PzFoyRSp38DqqmFaBPMIumqbDiRdV39I\",\"timings\":{\"cache_n\":0,\"prompt_n\":457,\"prompt_ms\":146.123,\"prompt_per_token_ms\":0.3197439824945295,\"prompt_per_second\":3127.502172827002,\"predicted_n\":70,\"predicted_ms\":1258.376,\"predicted_per_token_ms\":18.237333333333332,\"predicted_per_second\":54.832577862260564}}",
+  "finish_reason": "stop",
+  "seconds": 1.4369999999180436
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04569,0.04914,0.30966,0.4923]},{\"id\":\"n5\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.80173,0.56975,0.95294,1.0]}]\nDescription: In the image, there are several visible objects and elements.\n\n**Objects:**\n*   A person, whose torso and arms are visible, is wearing a white, collared shirt and a black, pinstriped apron or garment over it.\n*   The person's arms are visible, and they appear to be holding or positioned near a plate of food.\n*   A plate containing food is present. The food appears to be a main course, possibly with meat and vegetables.\n*   A white cloth or napkin is draped on the table near the plate.\n*   A silver utensil (likely a fork or knife) is resting on the table near the plate.\n*   Another silver utensil (likely a knife or serving utensil) is resting below the plate.\n*   A white tablecloth covers a table surface.\n*   In the background, there is a glimpse of another table setting, including glassware and possibly other dishes.\n*   There are wooden elements visible, suggesting chairs or furniture.\n\n**Relationships and Actions:**\n*   The person is positioned behind or above the table where the food is set.\n*   The person's hands are near the plate of food, suggesting they are presenting, serving, or attending to the dish.\n*   The food is placed on the plate, which rests on the white tablecloth.\n*   The utensils are placed near the plate, ready for use.\n*   The person is interacting with the setting, likely in a service or preparation role, given the attire and the presence of the prepared food.\n\n**Who does what to whom:**\nThe person (who appears to be a server or chef) is presenting or attending to the plate of food. The food is the object being presented or served.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n4-n5.json",
+    "source_sha256": "5088082bd1763d0edcd8cacfdc73d49c498ac77387f884f0615e97c412809727"
+  },
+  "utc": "2026-12-08T14:02:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738572,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":512,\"total_tokens\":524,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-6iRLivjQnLcPYchlEJB3LWWi85vYm42O\",\"timings\":{\"cache_n\":0,\"prompt_n\":512,\"prompt_ms\":122.78,\"prompt_per_token_ms\":0.2398046875,\"prompt_per_second\":4170.060270402346,\"predicted_n\":12,\"predicted_ms\":159.623,\"predicted_per_token_ms\":14.511181818181818,\"predicted_per_second\":68.91237478308264}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

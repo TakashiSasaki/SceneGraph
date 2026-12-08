@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04622,0.04623,0.72271,0.8003]},{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.73384,0.82377,0.95397,0.95434]}]\nDescription: In this image, a man is seated at a table, and there are several objects on the table in front of him.\n\nThe man has short hair and is wearing a white, short-sleeved collared shirt. He is looking directly at the viewer. His left arm is raised, and his hand is near his face.\n\nOn the table in front of the man, there is a dark, woven surface, likely a table mat or tablecloth. On this surface, there are several items:\n*   A white plate containing some small, yellow-brown food items (possibly pastries or snacks).\n*   A glass containing a light-colored liquid, which appears to be a drink. A thin, light-colored stick or straw is positioned over this glass, extending diagonally upwards and to the right.\n*   Another glass, which is taller and contains a clear liquid with red specks or powder floating in it.\n*   To the right of the main glass, there is a white cup or mug.\n*   In the foreground, there are small piles of nuts or seeds scattered on the table.\n*   There are also some small, indistinct objects on the table near the bottom edge.\n\nThe background consists of an outdoor setting, featuring a building with an orange-colored facade and a window with a dark frame. There is also greenery, suggesting trees or bushes, visible on the left side of the image.\n\nThe man is positioned behind the table, and the objects are on the table in front of him. The man is not actively interacting with the objects in a clear, defined action, other than being near them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n1-n6.json",
+    "source_sha256": "82b851e099184bc1353ae5c7cd0073f5d91ffa496801be2f22fe387f5d7e05e6"
+  },
+  "utc": "2026-12-08T14:01:22Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738483,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":486,\"total_tokens\":498,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tSvQp2xrl4tDVijKgSRjAg0DC6a5fYVA\",\"timings\":{\"cache_n\":0,\"prompt_n\":486,\"prompt_ms\":116.935,\"prompt_per_token_ms\":0.24060699588477366,\"prompt_per_second\":4156.155128917775,\"predicted_n\":12,\"predicted_ms\":158.636,\"predicted_per_token_ms\":14.421454545454544,\"predicted_per_second\":69.34113316019062}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04565,0.0,0.54113,0.94755]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.62371,0.48069,0.95403,0.95101]}]\nDescription: The image shows a close-up, blurry view of a table setting, likely at a restaurant or event. Visible objects include:\n\n- A glass or glass-like object in the foreground, possibly a wine glass or water glass, with a blurred reflection of light.\n- A fork, partially visible at the bottom right, resting on a tablecloth or plate.\n- Green leaves, possibly from a plant or floral arrangement, in the mid-ground, slightly out of focus.\n- Bright, out-of-focus light spots (bokeh) scattered throughout the image, suggesting lights or reflections from the table setting.\n- A white plate or dish, partially visible in the lower right corner.\n\nThere is no clear indication of people or actions in the image. The objects are stationary, and no one is shown interacting with them. The image focuses on the aesthetic and blurred details of the table setting rather than specific actions or relationships between objects or people.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n7-n10.json",
+    "source_sha256": "3c9659648aa5013331d33bab05fef4ab8a5e3ecd2c9593878728489de9195c98"
+  },
+  "utc": "2026-12-08T14:11:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739096,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":356,\"total_tokens\":371,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WmPNUe1VpOG87VV9epj5Jc9YkCHiQ9F0\",\"timings\":{\"cache_n\":0,\"prompt_n\":356,\"prompt_ms\":122.249,\"prompt_per_token_ms\":0.3433960674157303,\"prompt_per_second\":2912.0892604438486,\"predicted_n\":15,\"predicted_ms\":266.448,\"predicted_per_token_ms\":19.032,\"predicted_per_second\":52.54308532997058}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

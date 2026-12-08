@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04565,0.19992,0.14589,0.77406]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84604,0.04707,0.95399,0.95301]}]\nDescription: In the image, several people are in an outdoor urban setting, likely a street or plaza with cobblestones and buildings in the background.\n\n- A man in a gray long-sleeved shirt is in the foreground, seen from behind, holding the handlebars of a bicycle. He appears to be preparing to ride or has just stopped.\n- To his left, another man wearing a green and black striped shirt and a baseball cap is sitting on a bench, smiling and looking toward the camera. He is also holding a bicycle, which is parked next to him.\n- To the left of the bench, an older man in a red jacket and dark pants is sitting on the bench, looking down or away from the camera.\n- In the middle distance, a person wearing a dark jacket and a green shirt is riding a bicycle with a basket on the front. They are moving away from the camera.\n- On the right side of the image, two people are walking away from the camera: a man in a red hoodie and dark pants, and a woman in a black jacket and blue jeans, holding hands.\n- In the background, there is a large building with stone architecture, including arched doorways and windows. A blue circular sign with a white arrow is mounted on a post near the building.\n- Several bicycles are parked or being handled by the people in the scene.\n\nThere is no clear indication of direct interaction or action between the people, except that the man in the gray shirt is handling his bicycle, and the man in the striped shirt is also with a bicycle. The person riding the bicycle in the distance is moving forward, while the two people walking are moving away from the camera. The older man on the bench is stationary.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n4-n6.json",
+    "source_sha256": "6ee79343d858790150903a298b5093e7c611064a3e6953e50828409cab904e4b"
+  },
+  "utc": "2026-12-08T13:50:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737800,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":508,\"total_tokens\":520,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WL2cTZMKxNPcAC969cy6AnzVcf9kX74B\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":122.531,\"prompt_per_token_ms\":0.24120275590551182,\"prompt_per_second\":4145.889611608491,\"predicted_n\":12,\"predicted_ms\":166.702,\"predicted_per_token_ms\":15.154727272727273,\"predicted_per_second\":65.98601096567528}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

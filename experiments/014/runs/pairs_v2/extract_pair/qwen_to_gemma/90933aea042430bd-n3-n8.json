@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04624,0.03029,0.33489,0.9532]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.73349,0.27735,0.95341,0.46226]}]\nDescription: This is a black-and-white photograph of four people, likely on a film set, in front of a wooden building.\n\n- A man with glasses and a dark, patterned shirt stands behind the others, leaning forward with his left arm resting on the shoulder of the man in the center.\n- A woman with dark hair, wearing a dark, strapless top, sits on the far left, with her left hand resting on her lap.\n- A man in the center sits, wearing a wide-brimmed hat and a light-colored jacket over a shirt. He is looking toward the camera.\n- A man on the right sits, wearing a wide-brimmed hat, a vest, and a shirt. He has a mustache and is smiling at the camera.\n\nThe man in the center is seated, and the man behind him has his arm on his shoulder. The woman on the left is seated next to him. The man on the right is seated to the right of the center man. All four are looking toward the camera. The building behind them has a wooden facade and a window.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n3-n8.json",
+    "source_sha256": "d9b13e7b9e6b15f0426d608dc19d717d49c7088d87265eb659a99afd8fbdbf29"
+  },
+  "utc": "2026-12-08T14:11:04Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739064,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":392,\"total_tokens\":407,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KylVIk24UB0Rapdco1hG0nlKcEMWvqrZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":392,\"prompt_ms\":130.896,\"prompt_per_token_ms\":0.33391836734693875,\"prompt_per_second\":2994.7439188363282,\"predicted_n\":15,\"predicted_ms\":263.73,\"predicted_per_token_ms\":18.837857142857143,\"predicted_per_second\":53.08459409244303}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

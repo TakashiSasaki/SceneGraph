@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04624,0.05211,0.9519,0.94933]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.45379,0.2179,0.6608,0.608]}]\nDescription: The image shows a decorative item, likely a centerpiece or a figurine display, with a heart-shaped base or frame.\n\nWithin this display, there are two small figures, appearing to be dolls or figurines, positioned in the center. One figure appears to be a man with a beard and a white or light-colored outfit, possibly representing Santa Claus. The other figure is smaller and has blonde hair.\n\nThe figures are surrounded by a cloud-like or fluffy white material, which is contained within the heart-shaped structure.\n\nThe overall scene suggests a festive or sentimental display, possibly related to Christmas given the appearance of one of the figures. There are also some green and light-colored foliage visible in the background, suggesting the display might be set against a backdrop of plants or greenery.\n\nNo actions are explicitly depicted; the objects are arranged in a static display.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n5-n7.json",
+    "source_sha256": "29d6f028e7065ae1861cced9c9ebf133b1400aa81f590ec3bc265bd5a3183dab"
+  },
+  "utc": "2026-12-08T14:02:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738554,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":323,\"total_tokens\":335,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qrH7Y8itSIF0mJPTWHieKRVLfKtGQlcq\",\"timings\":{\"cache_n\":0,\"prompt_n\":323,\"prompt_ms\":85.268,\"prompt_per_token_ms\":0.26398761609907123,\"prompt_per_second\":3788.056480743069,\"predicted_n\":12,\"predicted_ms\":158.945,\"predicted_per_token_ms\":14.449545454545454,\"predicted_per_second\":69.20632923338262}}",
+  "finish_reason": "stop",
+  "seconds": 0.26500000013038516
+}

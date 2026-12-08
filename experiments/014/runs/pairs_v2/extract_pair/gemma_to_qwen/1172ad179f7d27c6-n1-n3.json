@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04715,0.85571,0.95192]},{\"id\":\"n3\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.27165,0.04715,0.95079,0.47849]}]\nDescription: In this image, there are several visible objects.\n\nThere is a person whose arm and torso are visible. This person appears to be holding or near a glass containing a light brown, milky liquid. The person is wearing a dark, patterned top.\n\nIn the foreground, there is a glass filled with the light brown, milky liquid. Below this glass, there is a white plate visible.\n\nTo the right, there is a portion of a golden or light brown, textured object, possibly a cup or bowl.\n\nIn the background, there are some green leaves, suggesting foliage or plants. There are also hints of other objects in the background that are less clear.\n\n**Relationships and Actions:**\n\n*   The person is positioned near the glass of liquid. It is uncertain if the person is actively holding the glass or if it is simply placed near them.\n*   The glass of liquid is positioned in front of the person's arm.\n*   The white plate is positioned beneath the glass.\n*   The green leaves are in the background, behind the person and the objects on the table.\n\nNo specific actions between the objects are clearly depicted, other than the presence of the person in relation to the food/drink items.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1172ad179f7d27c6-n1-n3.json",
+    "source_sha256": "cf51127e5d4c88e3e301ae55d6731edbfbdcc01b3f48a96acc26847d01cf16ac"
+  },
+  "utc": "2026-12-08T14:03:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738609,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":401,\"total_tokens\":413,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KAb4MvhaOTEnlLFsLadznKmnmM8Gd78a\",\"timings\":{\"cache_n\":0,\"prompt_n\":401,\"prompt_ms\":107.766,\"prompt_per_token_ms\":0.2687431421446384,\"prompt_per_second\":3721.0251841953864,\"predicted_n\":12,\"predicted_ms\":158.625,\"predicted_per_token_ms\":14.420454545454545,\"predicted_per_second\":69.34594168636723}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

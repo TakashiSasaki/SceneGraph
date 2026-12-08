@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04646,0.04869,0.46334,0.99895]},{\"id\":\"n5\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.48213,0.29046,0.9589,0.99895]}]\nDescription: In the image, three police officers are seated indoors, each with a police dog on their lap or beside them.\n\n- The officer on the left, wearing a uniform with a badge and a patch that reads \"K-9\", is petting the head of a tan and black German Shepherd. He is looking down at the dog, and his right hand is on the dog’s head. He is also wearing a watch on his left wrist.\n\n- The officer in the center, wearing a uniform with a badge and a patch that reads \"E.O.D. K-9\", is seated with a darker, gray and black German Shepherd on his lap. He is looking forward, not at the dog, and has a pair of glasses hanging from his shirt. His left hand is resting on the dog’s back.\n\n- The third officer, partially visible on the far left, is seated with his hands on his lap, looking down at his own dog, which is not clearly visible.\n\nThe dogs are both German Shepherds, wearing harnesses with badges, and appear calm and attentive. The officers are in a room with blinds on the windows and a flag in the background. The officers are all wearing dark uniforms with patches and badges, and the setting appears to be an office or a briefing room.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\078ef1cbf61fa9fa-n2-n5.json",
+    "source_sha256": "1a2d8e0dd1ee5567c9763e3beb8c00f1aebabfccfbdc72cc000b7240de9060cd"
+  },
+  "utc": "2026-12-08T13:51:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737867,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":419,\"total_tokens\":431,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-q3k9WhDSYYvNqwxhv4stMC3NYx5TXThT\",\"timings\":{\"cache_n\":0,\"prompt_n\":419,\"prompt_ms\":105.497,\"prompt_per_token_ms\":0.25178281622911697,\"prompt_per_second\":3971.676919722836,\"predicted_n\":12,\"predicted_ms\":160.145,\"predicted_per_token_ms\":14.558636363636365,\"predicted_per_second\":68.68775172499922}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

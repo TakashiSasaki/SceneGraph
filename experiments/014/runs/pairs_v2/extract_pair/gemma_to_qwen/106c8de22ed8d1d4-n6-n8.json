@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.85214,0.67427,0.954,0.95392]},{\"id\":\"n8\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04691,0.04557,0.11124,0.16963]}]\nDescription: In the image, there are several visible objects and people.\n\n**People:**\n*   There is a person, likely a server or chef, visible from the torso up. This person is wearing a white, button-up chef-style coat and a dark, pinstriped apron or waist covering. The person's arms and hands are visible, and they appear to be standing near a table.\n\n**Objects:**\n*   There is a dining table covered with a white tablecloth.\n*   On the table, there is a plate containing a prepared dish, which appears to be a piece of cooked meat (possibly fish or poultry) served with some vegetables or sauce.\n*   Next to the plate, there is a folded white napkin.\n*   In the background, on a surface (possibly another table or counter), there are several glasses, including some stemmed glasses and what looks like a glass of water or wine.\n*   There is also a wooden chair visible in the foreground, which has a dark wood frame and a brown upholstered seat.\n\n**Relationships and Actions:**\n*   The person in the chef's attire is positioned near the dining table, suggesting they are attending to the setting or the meal.\n*   The plate of food is resting on the white tablecloth.\n*   The person's hands are near the table, but it is not clear what specific action they are performing on the food or the table. They appear to be standing near the setup.\n*   The chair is positioned near the table, ready for someone to sit in.\n\nIn summary, a person in a chef's uniform is standing near a dining table set with a plate of food, a napkin, and glasses, while a wooden chair is nearby.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n6-n8.json",
+    "source_sha256": "f09b27d5f1d0dc25f7fe351af759a39ee628f8d41d869eb9194888000b9ba67c"
+  },
+  "utc": "2026-12-08T14:02:56Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738577,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":511,\"total_tokens\":523,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-HuW63V4bqIkEGPoURsDrCttTaG6Xvw1H\",\"timings\":{\"cache_n\":0,\"prompt_n\":511,\"prompt_ms\":142.211,\"prompt_per_token_ms\":0.2782994129158513,\"prompt_per_second\":3593.2522800627235,\"predicted_n\":12,\"predicted_ms\":171.564,\"predicted_per_token_ms\":15.596727272727271,\"predicted_per_second\":64.11601501480497}}",
+  "finish_reason": "stop",
+  "seconds": 0.3440000000409782
+}

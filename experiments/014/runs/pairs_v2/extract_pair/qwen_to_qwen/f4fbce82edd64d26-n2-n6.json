@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04575,0.04708,0.29495,0.95292]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.86782,0.13241,0.95375,0.39497]}]\nDescription: In the image, a man and a woman are seated at a table, likely at a wedding reception or similar event. The man, wearing a vest and bow tie, is laughing and holding up a small object, possibly a glass or a card, in a celebratory gesture. He is also giving a thumbs-up with his other hand. The woman, to his left, is smiling and looking at him, with her hair styled in a bun and a white flower accessory. They are seated at a table with wine glasses, plates, and a large red floral arrangement in a vase. Other people are seated at the table around them, including a man to the right of the laughing man who is looking down, possibly at his own glass or plate. The background shows a wooden wall, suggesting a rustic or barn-style venue. The image is grainy and has a warm, slightly faded color tone.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n2-n6.json",
+    "source_sha256": "cac8c8bf8ea03d54de893e01a2315fd98ad5e2f6e9b0f48781dcd7c5c7f36254"
+  },
+  "utc": "2026-12-08T13:55:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738137,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":339,\"total_tokens\":351,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-2imjOc2RxoZ878pzo7gJYJLAnitkkwIC\",\"timings\":{\"cache_n\":0,\"prompt_n\":339,\"prompt_ms\":92.743,\"prompt_per_token_ms\":0.2735781710914454,\"prompt_per_second\":3655.262391770808,\"predicted_n\":12,\"predicted_ms\":158.596,\"predicted_per_token_ms\":14.417818181818182,\"predicted_per_second\":69.358621907236}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

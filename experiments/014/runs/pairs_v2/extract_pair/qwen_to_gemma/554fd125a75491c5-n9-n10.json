@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.57055,0.23156,0.9521]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.04713,0.95196,0.61702]}]\nDescription: The image shows a stack of light-colored wooden panels, likely plywood, resting on a workbench or table. The panels are stacked with their edges visible, showing multiple layers of wood. There is a small dark mark or scratch on the top surface of the topmost panel. The surface of the table is stained and shows signs of use, with some smudges and marks. In the background, a plastic bottle is partially visible, and a metal object, possibly a tool handle or part of a machine, is also visible. No people or actions are visible in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\554fd125a75491c5-n9-n10.json",
+    "source_sha256": "7f60e24d79dd6cbd03378074a765e71e63480767404f6323fa0befc338b344b6"
+  },
+  "utc": "2026-12-08T14:12:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739157,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":271,\"total_tokens\":286,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-h7Tvt96PMibfqipMf9bWq4QFYwKFvp5l\",\"timings\":{\"cache_n\":0,\"prompt_n\":271,\"prompt_ms\":117.995,\"prompt_per_token_ms\":0.4354059040590406,\"prompt_per_second\":2296.707487605407,\"predicted_n\":15,\"predicted_ms\":270.805,\"predicted_per_token_ms\":19.343214285714286,\"predicted_per_second\":51.69771606875796}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

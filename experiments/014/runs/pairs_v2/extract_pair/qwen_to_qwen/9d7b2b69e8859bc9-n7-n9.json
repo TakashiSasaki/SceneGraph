@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04633,0.0,0.82405,0.94755]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.46111,0.48069,0.95367,0.95101]}]\nDescription: The image is blurry and out of focus, making it difficult to identify specific objects with certainty. However, the visible elements appear to be a close-up of a table setting, possibly in a restaurant or café.\n\nThere are blurred shapes that resemble glassware—perhaps wine glasses or water glasses—along with what looks like a green plant or leafy garnish in the background. The lighting is bright, creating soft, glowing highlights and bokeh effects, suggesting a well-lit indoor environment.\n\nNo people or actions are visible. There is no indication of who does what to whom, as no individuals are present or identifiable in the frame.\n\nIn summary: The image shows indistinct, blurred objects on a table, including glassware and possibly a plant, with no discernible actions or interactions.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n7-n9.json",
+    "source_sha256": "e36dbc1cf6ff0a75ab348f5dc6a1dd899345e697c56b0fea742d9657efbc68cb"
+  },
+  "utc": "2026-12-08T13:53:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738026,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":315,\"total_tokens\":327,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-3yHE1Q0ur89sTT7J7rjVmbxDw4oVfwEv\",\"timings\":{\"cache_n\":0,\"prompt_n\":315,\"prompt_ms\":87.985,\"prompt_per_token_ms\":0.2793174603174603,\"prompt_per_second\":3580.15570835938,\"predicted_n\":12,\"predicted_ms\":157.89,\"predicted_per_token_ms\":14.353636363636362,\"predicted_per_second\":69.66875672936855}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

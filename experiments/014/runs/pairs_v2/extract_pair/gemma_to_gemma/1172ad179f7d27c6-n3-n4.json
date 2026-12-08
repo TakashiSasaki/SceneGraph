@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.12,0.032,0.42,0.155]},{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.29,1.0,1.0]}]\nDescription: In this image, there is a collection of objects arranged on a dark brown wooden table.\n\nThe main objects are:\n*   A silver, cylindrical metal container with a lid, which is sitting on a small, round, metallic base or saucer.\n*   A clear glass cup or small bowl, which is holding a dark liquid (likely coffee or tea). This glass is sitting on a white, round plate.\n*   A small, silver spoon resting on the white plate next to the glass.\n\nIn the background, there are several people visible, though they are out of focus. Some people are seated, and one person on the left is partially visible, appearing to be wearing a patterned top.\n\nThe relationships are:\n*   The silver metal container is resting on the small metallic base.\n*   The glass cup containing the dark liquid is resting on the white plate.\n*   The spoon is resting on the white plate, near the glass.\n\nNo actions are explicitly shown between the objects; they are stationary. The people in the background are present in the setting, but their specific actions toward the objects on the table are not discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1172ad179f7d27c6-n3-n4.json",
+    "source_sha256": "3b8182e89db0d3dd69843f4d0c8ea566da65de18f11dfd255ca501e668af2430"
+  },
+  "utc": "2026-12-08T14:25:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739949,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":376,\"total_tokens\":391,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wleEElslnk4laEbGDleP1tkgRUuViNXL\",\"timings\":{\"cache_n\":0,\"prompt_n\":376,\"prompt_ms\":130.435,\"prompt_per_token_ms\":0.3469015957446809,\"prompt_per_second\":2882.6618622302294,\"predicted_n\":15,\"predicted_ms\":263.408,\"predicted_per_token_ms\":18.814857142857143,\"predicted_per_second\":53.14948672781388}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

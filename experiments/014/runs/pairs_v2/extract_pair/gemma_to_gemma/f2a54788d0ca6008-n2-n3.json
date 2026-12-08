@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0468,0.0,0.60761,0.95115]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.69277,0.0,0.95448,0.35798]}]\nDescription: The image shows a close-up view of several objects, primarily focusing on a dark, curved chair and parts of people.\n\n**Visible Objects:**\n\n*   **Chair:** There is a dark, curved chair visible in the foreground. It has vertical slats forming its backrest.\n*   **People/Clothing:** Parts of people are visible, specifically their legs and torsos covered in clothing.\n    *   One person is wearing a white, long-sleeved shirt and dark pants. This person is seated or leaning on the chair.\n    *   Another person is visible wearing dark blue jeans.\n*   **Ground/Environment:** Some ground or outdoor elements are visible beneath and around the chair.\n\n**Relationships and Actions:**\n\n*   The person in the white shirt and dark pants appears to be seated or positioned near the dark, curved chair.\n*   The person in the dark blue jeans is positioned near the chair as well, though their exact relationship to the chair is unclear.\n*   No specific actions are clearly depicted between the people and the chair, other than the people being in proximity to it.\n\n**Summary:**\n\nThe image captures a scene where at least two people are near a dark, curved chair. One person is wearing a white shirt and dark pants, and another is wearing dark blue jeans.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n2-n3.json",
+    "source_sha256": "658a0499102ef0d95d114087e4d58ad74ab19c6788e231878d00859427c4039c"
+  },
+  "utc": "2026-12-08T14:19:47Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739587,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":428,\"total_tokens\":443,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-GH7lQ8LCv98kYOFsX8er21cxSsn1CDlI\",\"timings\":{\"cache_n\":0,\"prompt_n\":428,\"prompt_ms\":131.97,\"prompt_per_token_ms\":0.3083411214953271,\"prompt_per_second\":3243.161324543457,\"predicted_n\":15,\"predicted_ms\":264.299,\"predicted_per_token_ms\":18.8785,\"predicted_per_second\":52.97031014116588}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.2315,0.54317,1.0,1.0]},{\"id\":\"n8\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04843,0.04762,0.10878,0.16183]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person, likely a server or staff member, visible from the chest up, wearing a white, collared shirt and a black and white striped apron or waist covering. This person is positioned behind a table setting.\n*   Part of another person is visible on the far right edge of the image, mostly obscured.\n\n**Objects:**\n*   There is a dining table covered with a white tablecloth.\n*   On the table, there is a plate containing food, which appears to be a main course with some vegetables.\n*   Next to the plate, there is a folded white napkin.\n*   There are several pieces of silverware (forks and knives) on the table, some resting on the napkin and others near the plate.\n*   In the background, to the left, there are several chairs with wooden frames and upholstered seats.\n*   On a surface near the chairs in the background, there is a small dish containing food items.\n\n**Relationships and Actions:**\n*   The person in the white shirt is standing behind the table, seemingly attending to the setting or the meal.\n*   The food is placed on the plate on the table.\n*   The silverware is arranged on the table, ready for use with the food.\n*   The chairs are positioned around the dining area.\n\n**Who does what to whom:**\nThe image does not clearly show any direct action being performed by one person *to* another person. The person in the white shirt appears to be in a service role relative to the dining setting, but no specific interaction is captured.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n3-n8.json",
+    "source_sha256": "a5db4fbc5519fceb7ada5dc90c3c9bcc86cb23a595532aa017beaf83559ee1ee"
+  },
+  "utc": "2026-12-08T14:24:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739891,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":503,\"total_tokens\":518,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-372JbcJzINWj0I8ZCTfcPU3vC4YM9fXZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":503,\"prompt_ms\":145.021,\"prompt_per_token_ms\":0.2883121272365805,\"prompt_per_second\":3468.463188090001,\"predicted_n\":15,\"predicted_ms\":271.607,\"predicted_per_token_ms\":19.4005,\"predicted_per_second\":51.545063271565155}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

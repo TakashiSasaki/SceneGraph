@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.3791,0.0,0.94992,0.44463]},{\"id\":\"n11\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.63461,0.19609,0.94989]}]\nDescription: The image shows a cluttered work surface, likely a table or floor, with several items.\n\n- A stack of light-colored wooden panels is in the foreground. The top panel has a small, dark mark on it, possibly a nail or a mark from a tool. The panels appear to be plywood or similar construction wood.\n- Behind the wood, there is a clear plastic bottle, possibly a water bottle, with a label that is partially visible. The label has some text, including the word “UL” and “DISPOSABLE” or similar, suggesting it might be a disposable product.\n- To the right of the bottle, there is a metallic object, possibly a tool handle or a piece of metal rod, lying on the surface.\n- The surface itself is dirty and has visible dust, debris, and smudges, suggesting it’s a work area.\n- In the bottom right corner, there is a white, crumpled object, possibly a cloth or paper, and a black object that might be a cap or a small tool.\n\nThere is no clear indication of who is doing what to whom, as no people are visible in the image. The objects appear to be stationary, and no actions are being performed. The scene suggests a workshop or a DIY project area, but no specific actions or relationships between people and objects are evident.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\554fd125a75491c5-n2-n11.json",
+    "source_sha256": "329d8991935fc35a85adbcc7ea97fa11e044070dbbe160d1010db4241029e255"
+  },
+  "utc": "2026-12-08T13:54:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738055,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":423,\"total_tokens\":435,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-AMrCgjFLBXERpsPL23pqWJoeMZmmFPye\",\"timings\":{\"cache_n\":0,\"prompt_n\":423,\"prompt_ms\":110.684,\"prompt_per_token_ms\":0.2616643026004728,\"prompt_per_second\":3821.6905785840772,\"predicted_n\":12,\"predicted_ms\":158.782,\"predicted_per_token_ms\":14.434727272727274,\"predicted_per_second\":69.27737400964844}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

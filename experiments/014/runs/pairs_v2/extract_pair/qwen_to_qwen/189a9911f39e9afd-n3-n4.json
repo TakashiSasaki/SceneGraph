@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.0457,0.70855,0.27229,0.94513]},{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.73532,0.04825,0.95206,0.95219]}]\nDescription: The image shows a table with several decorative items, likely for a celebration such as a wedding or anniversary.\n\n- In the center is a three-tiered cake stand. The bottom tier is white with a decorative, lacy edge. The middle tier is clear glass. The top tier is also clear glass and holds a small, white, lace-covered cake topper with two small figurines (likely a bride and groom) and a heart-shaped decoration above them. The topper is adorned with white flowers and a small bow.\n\n- To the left, there is a large, clear glass bowl filled with blue tulle fabric. Inside the bowl, a bottle of champagne or sparkling wine is nestled, with its gold foil and label visible.\n\n- To the right, there is a tall, clear glass vase holding a single stem of a tall, green plant or flower. The plant has long, thin leaves and a few white flowers at the top.\n\n- In the background, there is a framed painting or picture of a forest or wooded landscape.\n\n- The items are arranged on a white tablecloth, and the overall scene suggests a festive or celebratory setting. There is no visible interaction or movement between the objects; they are all stationary and arranged for display.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n3-n4.json",
+    "source_sha256": "a4538f3880baa48ad8c775852979c09668591306a75797dfeb3052fe78054aa0"
+  },
+  "utc": "2026-12-08T13:54:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738097,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":410,\"total_tokens\":422,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-tmHXeC6n9YVYE3bCF0VohSu1r445yJNk\",\"timings\":{\"cache_n\":0,\"prompt_n\":410,\"prompt_ms\":119.948,\"prompt_per_token_ms\":0.2925560975609756,\"prompt_per_second\":3418.147864074432,\"predicted_n\":12,\"predicted_ms\":164.344,\"predicted_per_token_ms\":14.940363636363635,\"predicted_per_second\":66.93277515455387}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

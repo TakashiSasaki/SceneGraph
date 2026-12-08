@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0488,0.08073,0.54866,0.48402]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.3691,0.04566,1.0,0.95394]}]\nDescription: This image is a close-up shot featuring at least two people, likely at a social gathering or dinner, given the presence of a table in the foreground.\n\n**Visible Objects and People:**\n\n*   **Two People:** There is a person on the left and a person on the right.\n    *   The person on the left appears to be a man, wearing a light-colored, patterned or textured jacket/shirt. He is looking toward the right.\n    *   The person on the right appears to be a woman, with dark, curly hair, wearing a light-colored, possibly white or cream, sleeveless dress. She is looking toward the left.\n*   **Glass/Drinkware:** The person on the left is holding a stemmed glass containing a reddish or amber liquid.\n*   **Table Setting:** In the immediate foreground, there is a surface (a table) upon which several objects are visible:\n    *   A small, lit candle or candle holder.\n    *   A clear glass or bowl, possibly containing water or another clear substance.\n\n**Relationships and Actions:**\n\n*   The man on the left is holding the glass.\n*   The man and the woman are positioned near each other, suggesting they are interacting or in the same social setting.\n*   The woman is looking toward the man, and the man appears to be looking toward the woman.\n*   The objects on the table are situated in front of both individuals.\n\n**Summary of Interactions:**\n\nThe image captures a moment where two individuals are seated or standing near a table, with the man holding a drink and both looking toward each other. No specific actions of \"doing\" are clearly depicted beyond holding the glass and looking at one another.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n3-n4.json",
+    "source_sha256": "1a56bcdccaf62eafa5de23d99af2c601e4212601f2ca2e35ec080f9dbd88143e"
+  },
+  "utc": "2026-12-08T14:02:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738528,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":502,\"total_tokens\":514,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xgF5OzvDlrdMLtZpQSDGk63BQj6VIYPX\",\"timings\":{\"cache_n\":0,\"prompt_n\":502,\"prompt_ms\":119.231,\"prompt_per_token_ms\":0.23751195219123505,\"prompt_per_second\":4210.314431649487,\"predicted_n\":12,\"predicted_ms\":160.157,\"predicted_per_token_ms\":14.559727272727274,\"predicted_per_second\":68.68260519365371}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

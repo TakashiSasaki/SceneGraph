@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.58229,0.79853,1.0,1.0]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04895,0.04871,0.38462,0.36227]}]\nDescription: In the image, there is a white tablecloth draped over a table. On top of the table, there is a silver or metallic object that resembles a candlestick or a small decorative stand.\n\nThe table is supported by a dark-colored leg visible underneath the cloth.\n\nIn the background, there is a wall with a light green painted frame or molding. Within this frame, there is a picture or piece of art that appears to have green and brown tones.\n\nTo the right side of the image, there is a vertical object, possibly a piece of furniture or a panel, painted in a light green color.\n\nIn the foreground, at the bottom right, there is a white surface, which might be another piece of furniture or the edge of the table.\n\nThere are no visible people in the image, so no actions between people can be described.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n6-n10.json",
+    "source_sha256": "05fc396f38d5ff28dc3a80931e944c40c59ce1f3622ec5650d3a15f044ada68d"
+  },
+  "utc": "2026-12-08T14:24:32Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739873,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":330,\"total_tokens\":345,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Dmb85I9Qx2fPVU4evyg6EVMEaQ23Th7B\",\"timings\":{\"cache_n\":0,\"prompt_n\":330,\"prompt_ms\":127.171,\"prompt_per_token_ms\":0.3853666666666667,\"prompt_per_second\":2594.9312343222905,\"predicted_n\":15,\"predicted_ms\":273.757,\"predicted_per_token_ms\":19.55407142857143,\"predicted_per_second\":51.14024481565768}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

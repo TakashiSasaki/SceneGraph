@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.3348,1.0,1.0]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.55,0.04857,0.748,0.75206]}]\nDescription: The image shows a table set for a meal or drink, with a person partially visible in the background. The table is made of dark, perforated metal. In the foreground, there is a tall glass of sparkling wine, filled with bubbles and topped with a strawberry and a small round dessert. To the left of the glass, there is a glass of white wine. On the table, there are several small glass bowls containing snacks: one with potato chips, one with nuts, and one with what appears to be croutons or small fried pieces. Behind the glass of sparkling wine, there is a plate with small pastries or desserts, some of which have red toppings. The person in the background, wearing a white shirt, is seated at the table, with their arm resting on the table. The setting appears to be outdoors, with greenery visible in the background. No one is actively doing anything to anyone; the scene is static, showing a table set for a meal or drink.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n2-n11.json",
+    "source_sha256": "5b28a4c7abedfb604e313baf0588037fc01ff4c2129ffe0c797364aa3af1f097"
+  },
+  "utc": "2026-12-08T14:11:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739109,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":344,\"total_tokens\":359,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-TiYH46fdHB5ZlViIhGiw2p92Up11CXjO\",\"timings\":{\"cache_n\":0,\"prompt_n\":344,\"prompt_ms\":121.642,\"prompt_per_token_ms\":0.3536104651162791,\"prompt_per_second\":2827.970602259088,\"predicted_n\":15,\"predicted_ms\":265.777,\"predicted_per_token_ms\":18.98407142857143,\"predicted_per_second\":52.67573943569233}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

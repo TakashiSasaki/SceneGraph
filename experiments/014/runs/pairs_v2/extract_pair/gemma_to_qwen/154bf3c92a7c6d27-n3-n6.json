@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04644,0.06047,0.24475,0.95349]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.82706,0.04975,0.95325,0.91777]}]\nDescription: In this image, there are several visible objects and people.\n\n**People:**\n*   There is a person in the foreground, seen from the back, wearing a grey long-sleeved shirt. This person appears to be standing or walking.\n*   To the left, there is a person wearing a green and brown patterned shirt and a cap. This person is standing near a bicycle.\n*   Further back, in the middle ground, there are at least two other people visible near the building entrance. One is wearing a dark top and appears to be standing or walking.\n*   To the right, there is a person wearing a red hooded sweatshirt. This person is standing.\n*   In the bottom right corner, there is a partial view of another person, likely a child, with light-colored hair.\n\n**Objects:**\n*   There is a bicycle visible on the left side of the image, near the person in the green shirt.\n*   There is a large, light-colored stone or stucco building in the background, which appears to have columns and an arched doorway.\n*   The ground is paved, suggesting a street or plaza.\n\n**Relationships and Actions:**\n*   The person in the foreground is positioned closest to the viewer, facing away from the camera, and is near the bicycle.\n*   The person in the green shirt is standing near the bicycle on the left.\n*   The people in the middle ground are situated in front of the building.\n*   The person in the red sweatshirt is standing on the right side of the frame.\n*   The partial person in the bottom right is in the immediate foreground, near the ground.\n\nIt is uncertain what specific actions are being performed by all the individuals, other than standing or walking, as the image is a snapshot. The people are generally positioned in relation to each other across the paved area in front of the building.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n3-n6.json",
+    "source_sha256": "9c73c790a0a336a48a4135a6374125b6052b1fea48d6dec5e116398436de28b5"
+  },
+  "utc": "2026-12-08T13:57:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738252,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":545,\"total_tokens\":557,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gYRKGoZS2iJdTaaJEcPA3boX4AvzabFG\",\"timings\":{\"cache_n\":0,\"prompt_n\":545,\"prompt_ms\":137.01,\"prompt_per_token_ms\":0.25139449541284403,\"prompt_per_second\":3977.8118385519306,\"predicted_n\":12,\"predicted_ms\":159.539,\"predicted_per_token_ms\":14.503545454545453,\"predicted_per_second\":68.94865832178967}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

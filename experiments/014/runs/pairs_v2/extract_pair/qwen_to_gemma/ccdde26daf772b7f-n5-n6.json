@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04622,0.27555,0.95392,0.95423]},{\"id\":\"n6\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.43054,0.0456,0.56454,0.27555]}]\nDescription: This is a black-and-white photograph of two people riding horses on a grassy field.\n\nIn the foreground, a man is riding a white horse. He is wearing a dark jacket, a cap, and tall boots. He is holding the reins and appears to be in control of the horse, which is walking or trotting. The horse has a dark saddle blanket with a plaid pattern, and the rider has a small bag or pouch attached to the saddle.\n\nBehind him and slightly to the left, another man is riding a darker horse. He is also wearing a dark jacket and boots, and he is holding the reins of his horse. His horse is darker in color, possibly black or dark brown, and is also walking or trotting.\n\nThe two riders are moving in the same direction, with the man on the white horse in the foreground and the man on the darker horse behind him. The horses are both moving across the grassy field, which is the only visible background. There is no indication of any direct interaction between the two riders or their horses.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\ccdde26daf772b7f-n5-n6.json",
+    "source_sha256": "e5dc319d5e07e21f72d7017ec5da491540e02f04e50a361b126e0250986eff09"
+  },
+  "utc": "2026-12-08T14:10:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739040,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":94,\"prompt_tokens\":380,\"total_tokens\":474,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WjqztU5cKhg3Ri3VpSulURx3FnYhKnv6\",\"timings\":{\"cache_n\":0,\"prompt_n\":380,\"prompt_ms\":120.417,\"prompt_per_token_ms\":0.3168868421052632,\"prompt_per_second\":3155.7006070571433,\"predicted_n\":94,\"predicted_ms\":1678.002,\"predicted_per_token_ms\":18.043032258064514,\"predicted_per_second\":55.423056706726214}}",
+  "finish_reason": "stop",
+  "seconds": 1.8279999997466803
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04833,0.56,0.54384,1.0]},{\"id\":\"n5\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.54586,0.0,0.99899,0.26]}]\nDescription: In a room with wooden floors, two people are working on a blue bicycle.\n\nAn adult, wearing a pink shirt and a dark blue apron with a name tag that reads \"平岡\" (Hirano), is kneeling on the floor. He is adjusting or fixing the bicycle's seat, which is black and yellow. He is using his right hand to manipulate the seat post or the seat itself.\n\nA young child, wearing a white t-shirt, is also kneeling on the floor. The child is touching the bicycle's blue and white frame, near the seat area, with both hands. The child appears to be observing or assisting the adult.\n\nThe bicycle has a blue basket on the handlebars, a black saddle, and a black front wheel. The rear wheel is partially visible. The adult is wearing glasses and a watch on his left wrist.\n\nIn the background, there are shelves with newspapers, a small stool, and other items, suggesting a workshop or repair shop setting. The adult and child are both focused on the bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\79a8e9cae9182c30-n2-n5.json",
+    "source_sha256": "f96aa58e5bc1df4d5342a349bbb64a6d43d3e9315101bfb5ed8908e187eb74c3"
+  },
+  "utc": "2026-12-08T14:04:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738680,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":364,\"total_tokens\":379,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-LPksArEoYQxg26utI8tLihSNVskYQWmx\",\"timings\":{\"cache_n\":0,\"prompt_n\":364,\"prompt_ms\":144.09,\"prompt_per_token_ms\":0.3958516483516484,\"prompt_per_second\":2526.1989034631133,\"predicted_n\":15,\"predicted_ms\":278.994,\"predicted_per_token_ms\":19.92814285714286,\"predicted_per_second\":50.180290615568786}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

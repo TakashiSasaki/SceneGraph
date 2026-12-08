@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.84402,0.65954,0.95381,0.95369]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04545,0.04691,0.10092,0.13538]}]\nDescription: In this image, there are several visible objects and a person.\n\n**Objects:**\n*   A person, whose torso and arms are visible. This person is wearing a white, collared shirt with buttons and a black, striped apron or waist covering.\n*   A table covered with a white tablecloth.\n*   On the table, there is a plate containing food, which appears to be a piece of meat with some vegetables and a sauce.\n*   Next to the plate, there are two stemmed glasses, likely for wine or water.\n*   In the background, there is another table covered with a white tablecloth, on which some small items, possibly food or decorations, are visible.\n*   There are also some chairs visible, one of which the person seems to be standing near or behind.\n\n**Relationships and Actions:**\n*   The person is positioned behind or beside the table holding the plate of food.\n*   The person's hands are visible near the waist area, resting on the black, striped covering.\n*   The plate of food, the glasses, and the tablecloth are all situated on the main table.\n*   The person is not actively shown performing a specific action *to* another person in the visible frame. The person appears to be in a serving or presenting posture near the food.\n\n**Summary of Interaction:**\nThe image depicts a person, likely a server or chef, standing near a table displaying a prepared dish, suggesting the act of serving or presenting food.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n6-n9.json",
+    "source_sha256": "3692cd990503e15ea6e8dbb652244e02316f633b8c03e68712f98b37f7ed1afe"
+  },
+  "utc": "2026-12-08T14:25:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739901,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":476,\"total_tokens\":491,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ip2REScMQSCVa79EkhD23ZFzM1bep5IA\",\"timings\":{\"cache_n\":0,\"prompt_n\":476,\"prompt_ms\":142.777,\"prompt_per_token_ms\":0.2999516806722689,\"prompt_per_second\":3333.870301238995,\"predicted_n\":15,\"predicted_ms\":263.307,\"predicted_per_token_ms\":18.80764285714286,\"predicted_per_second\":53.16987394942025}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

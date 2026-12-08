@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04612,0.04717,0.22295,0.95283]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.84345,0.12687,0.95437,0.95283]}]\nDescription: This image depicts an outdoor scene, likely a paved area or street, with several people present.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   One person in the foreground, closest to the viewer, is wearing a gray long-sleeved shirt and appears to be standing or walking. This person is partially obscuring the view of others.\n    *   To the left, there is a person wearing a green and brown patterned shirt and a cap. This person is standing near a bicycle.\n    *   Further back, in the middle ground, there are at least two other people walking away from the viewer. One is wearing a dark top and light pants, and another is wearing a red top.\n    *   To the right, there are at least two more people visible, one in a dark top and another in a blue and white striped top.\n    *   In the bottom right corner, there is a small child visible, partially cropped.\n*   **Bicycle:** A bicycle is visible on the left side of the image, near the person in the patterned shirt.\n*   **Architecture/Setting:** In the background, there is a building with stone or light-colored facade, featuring arched doorways and windows. The ground is paved.\n\n**Relationships and Actions:**\n\n*   The person in the foreground (gray shirt) is positioned in front of the other individuals.\n*   The person on the left (patterned shirt) is near the bicycle.\n*   The people in the middle ground and on the right appear to be walking or standing in the paved area, moving generally away from or across the frame.\n*   No direct interactions (like touching or speaking) are clearly visible between the individuals. The people are in proximity to each other in the shared outdoor space.\n\n**Summary of Actions:**\n\nThe people are generally standing or walking in an outdoor area near a building. The person in the foreground is prominent, while others are situated around the background and sides of the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n3-n7.json",
+    "source_sha256": "21db3782d77787343d9aa352e2bb467b15cf390cc4e47040a6f71db8ae4208a0"
+  },
+  "utc": "2026-12-08T14:17:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739420,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":588,\"total_tokens\":603,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ZKef9tVshZ0y1sdeOgCn2SDlMIAQjpe7\",\"timings\":{\"cache_n\":0,\"prompt_n\":588,\"prompt_ms\":166.479,\"prompt_per_token_ms\":0.2831275510204082,\"prompt_per_second\":3531.977006108878,\"predicted_n\":15,\"predicted_ms\":269.376,\"predicted_per_token_ms\":19.241142857142854,\"predicted_per_second\":51.97196483725351}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

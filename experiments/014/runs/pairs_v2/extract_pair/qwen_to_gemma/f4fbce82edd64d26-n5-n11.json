@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.31068,0.04789,0.92508,0.30117]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04565,0.59788,0.94918,0.95248]}]\nDescription: The image is very blurry and low-resolution, making it difficult to identify specific objects with certainty.\n\nWhat can be seen:\n- A large, bright red object, possibly a flower or a piece of fabric, is prominent in the upper right.\n- To the left, there is a blurry, lighter-colored shape that might be a person or an object, but details are indistinct.\n- In the lower portion of the image, there is a dark, somewhat rectangular shape, possibly a piece of furniture or a container.\n- The background is indistinct and appears to be a mix of colors and shapes, suggesting an indoor setting.\n\nRelationships and actions:\n- It is unclear what any of the objects are doing or how they relate to each other, as the image lacks clear visual cues to establish interaction or motion.\n- No clear actions or interactions can be determined from the image.\n\nIn summary, the image contains blurry, indistinct shapes with no clear relationships or actions visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n5-n11.json",
+    "source_sha256": "5846e9ef084ba5ad7db6a0ea1bc1286d07c8279e30024c8ce5c14b8c32efbed7"
+  },
+  "utc": "2026-12-08T14:14:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739295,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":367,\"total_tokens\":382,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-On8xlgQapLH55GlR6LAVMDQLm0Y07Pxp\",\"timings\":{\"cache_n\":0,\"prompt_n\":367,\"prompt_ms\":122.162,\"prompt_per_token_ms\":0.332866485013624,\"prompt_per_second\":3004.207527709107,\"predicted_n\":15,\"predicted_ms\":264.571,\"predicted_per_token_ms\":18.897928571428572,\"predicted_per_second\":52.91585245548453}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

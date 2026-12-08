@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04673,0.67,0.24361,0.95118]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.79999,0.04889,0.95406,0.91761]}]\nDescription: This image displays a collection of decorative objects, primarily on a white surface.\n\nThe visible objects include:\n*   A small, white, cylindrical object, possibly a miniature bottle or candle, which is partially visible on the left.\n*   A fluffy, white, decorative object, resembling a small, stylized cake or cloud, which is placed on a small, round, tiered stand.\n*   A tall, clear glass vase or cylinder, positioned to the right of the tiered stand.\n*   A silver-toned, ornate, rectangular object, which appears to be a small decorative stand or holder, positioned to the far right.\n*   The objects are resting on a white surface.\n\nThe relationships between the objects are spatial; they are arranged next to each other on the surface.\n\nThere is no discernible action occurring between the objects. No person is visible, so it is impossible to say who does what to whom.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n3-n10.json",
+    "source_sha256": "1e2faa6c66bee80a6d145d410534d9682b2e14e91b644ed1d0dc9c6240201446"
+  },
+  "utc": "2026-12-08T14:02:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738551,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":345,\"total_tokens\":357,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-LoC7vfR4h1TdIyunn0oE5HNT5nfpmiYy\",\"timings\":{\"cache_n\":0,\"prompt_n\":345,\"prompt_ms\":95.058,\"prompt_per_token_ms\":0.2755304347826087,\"prompt_per_second\":3629.3631256706426,\"predicted_n\":12,\"predicted_ms\":161.216,\"predicted_per_token_ms\":14.656,\"predicted_per_second\":68.23144104803492}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

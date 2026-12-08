@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04758,0.33993,0.97978,0.97937]},{\"id\":\"n5\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.46919,0.04672,0.61074,0.18227]}]\nDescription: A table is covered with a white tablecloth that has a scalloped edge. On the table, there are several items arranged for what appears to be a wedding or celebration.\n\n- In the center, there is a white, ornate cake stand with a decorative, lace-like edge. On top of it sits a small, white wedding cake topper with two figurines (likely a bride and groom) and a decorative arch above them.\n- To the left of the cake stand, there is a clear glass bowl filled with blue tissue paper, inside which a bottle of champagne or sparkling wine is nestled.\n- To the right of the cake stand, there is a tall, clear glass vase holding a bouquet of white flowers, possibly lilies or similar.\n- On either side of the table, near the vase, are two tall, silver candlesticks with a modern, geometric design. They are standing upright on the table.\n- The table is positioned in front of a window with a green frame. Through the window, some greenery and rocks are visible, suggesting an outdoor or garden view.\n- The table itself has dark legs and is placed on a red floor. Part of a white object, possibly another table or chair, is visible in the bottom right corner.\n\nThere is no indication of any action or interaction between the objects; they are all stationary and arranged for display. No people are visible in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n1-n5.json",
+    "source_sha256": "e9ad248b22fc6aff7781aabb607ebf2bf9ff1fb42109a5bcd97e08e18ac1bad3"
+  },
+  "utc": "2026-12-08T14:13:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739211,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":451,\"total_tokens\":466,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OnUARjHWerOjMB4Ctm98XIU7sIh1melg\",\"timings\":{\"cache_n\":0,\"prompt_n\":451,\"prompt_ms\":131.528,\"prompt_per_token_ms\":0.29163636363636364,\"prompt_per_second\":3428.927680798005,\"predicted_n\":15,\"predicted_ms\":266.039,\"predicted_per_token_ms\":19.002785714285714,\"predicted_per_second\":52.623863418521346}}",
+  "finish_reason": "stop",
+  "seconds": 0.42100000008940697
+}

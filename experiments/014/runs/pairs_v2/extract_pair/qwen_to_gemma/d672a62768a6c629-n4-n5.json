@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.80233,0.08801,0.95433,0.95278]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04633,0.04762,0.28633,0.45705]}]\nDescription: A cyclist in a white, blue, and orange jersey with a “uvex” helmet is crouched low, looking forward, as if preparing to race or just finished a sprint. Behind them, a metal barrier separates the cyclist from a group of spectators. \n\nTo the left, a man in a dark jacket holds a red bag and looks toward the cyclist. Behind him, a woman with short hair and a blue jacket stands with her arms crossed. To the right, a man in a light gray jacket and jeans leans on the barrier, holding a red bag. Next to him, a young boy in a dark and white striped shirt stands with his hands on the barrier, looking forward. \n\nThe spectators are all watching the cyclist, who is the focus of the image. The cyclist is not interacting with any of them directly, but their presence and posture suggest they are in the midst of a competitive event. The barrier is a physical divider between the cyclist and the crowd. The image is slightly blurry, especially in the background, suggesting motion or a shallow depth of field.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n4-n5.json",
+    "source_sha256": "a6a61bab52bd8742da0ebb318c246045250efa6bc2e3fcca3edb536e834c50ef"
+  },
+  "utc": "2026-12-08T14:08:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738939,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":383,\"total_tokens\":398,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-80CGQLFi1KDFNWZauq8rGfXE22U5rxiP\",\"timings\":{\"cache_n\":0,\"prompt_n\":383,\"prompt_ms\":125.129,\"prompt_per_token_ms\":0.32670757180156657,\"prompt_per_second\":3060.8412118693504,\"predicted_n\":15,\"predicted_ms\":264.516,\"predicted_per_token_ms\":18.894000000000002,\"predicted_per_second\":52.92685508627077}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

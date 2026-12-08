@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.6715,0.04648,1.0,0.9544]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04786,0.04648,0.12742,0.80826]}]\nDescription: This image shows a group of people gathered in what appears to be a meeting or classroom setting.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible. Some are seated at tables, and others are standing or partially visible.\n*   **Tables:** There are several tables present, some of which are rectangular.\n*   **Chairs:** Chairs are visible around the tables.\n*   **Papers/Documents:** Some papers or documents are visible on the tables.\n*   **Bottles:** At least one clear bottle (possibly water) is visible on a table.\n\n**Relationships and Actions:**\n\n*   **Seating Arrangement:** People are seated around the tables.\n*   **Interaction:** Some people appear to be engaged in discussion or listening, as they are oriented toward each other or toward a central point (though the focus of the interaction is not entirely clear).\n*   **Specific Actions:**\n    *   One person on the left side is seated at a table with papers in front of them.\n    *   In the center-right, a man in a dark suit is seated, facing toward the left side of the image.\n    *   Other individuals are seated or standing in the background, some looking toward the center.\n\n**Summary of Relationships:**\n\nThe people are gathered in a formal or semi-formal group setting, utilizing tables and chairs for their activity. The relationships appear to be those of participants in a meeting or class.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n7-n10.json",
+    "source_sha256": "c2e952633f979ee1e5f2b29d024b08f7f6102fd00eb31263bc8a01a06fc5147c"
+  },
+  "utc": "2026-12-08T13:59:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738347,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":451,\"total_tokens\":463,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XT1ovmVqmzjwtffluq4t9Q0aCxSpVlJF\",\"timings\":{\"cache_n\":0,\"prompt_n\":451,\"prompt_ms\":130.884,\"prompt_per_token_ms\":0.29020842572062083,\"prompt_per_second\":3445.799333761194,\"predicted_n\":12,\"predicted_ms\":173.096,\"predicted_per_token_ms\":15.736,\"predicted_per_second\":63.54855109303508}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

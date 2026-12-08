@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04616,0.04891,0.33089,0.89954]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.6746,0.57549,0.95627,1.0]}]\nDescription: In a conference room, several people are seated around tables, appearing to be in a meeting or hearing. The room has gray carpeting, white tables, and black office chairs.\n\nOn the left, a man in a dark suit, light-colored pants, and a patterned tie sits with his legs crossed, holding a pen and looking at a man across the table. He is seated at a table with a nameplate that reads “Mary M. Williams, Chair, Subcommittee on the Judiciary.” He has a notebook and a water bottle on the table in front of him.\n\nAcross from him, a man in a white shirt and tie sits at a table with a nameplate that reads “Chair, Subcommittee on the Judiciary.” He is looking at the man on the left, and his hands are clasped.\n\nTo the right of the man in the white shirt, a woman with long dark hair, wearing a black top and a scarf, sits at a table with a nameplate that reads “Mary M. Williams, Chair, Subcommittee on the Judiciary.” She is looking toward the man on the left.\n\nBehind her, a woman in a white blouse sits at a table with a nameplate that reads “Chair, Subcommittee on the Judiciary.” She is looking toward the man on the left.\n\nOn the far right, a man in a pink shirt and tie sits with his legs crossed, holding a tablet. He is seated at a table with a nameplate that reads “Chair, Subcommittee on the Judiciary.” He is looking toward the man on the left.\n\nNext to him, a woman in a black suit sits at a table with a nameplate that reads “Chair, Subcommittee on the Judiciary.” She is looking toward the man on the left.\n\nIn the foreground, a man in a dark suit is seated with his back to the camera, looking toward the group. He is seated at a table with a nameplate that reads “Chair, Subcommittee on the Judiciary.” He has a notebook and a water bottle on the table in front of him.\n\nThe people are all seated around the tables, looking at each other, and appear to be engaged in a discussion or hearing. The tables are cluttered with papers, notebooks, and water bottles. The room has a door in the background, and there are no visible windows. The people are all dressed in business attire, and the room has a formal, professional atmosphere.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\78f2c3f1b0899c09-n1-n12.json",
+    "source_sha256": "b8d5bce7b871d9fb63221caacfd7bd276997b6f6625a2435357bc0a7229af3fe"
+  },
+  "utc": "2026-12-08T14:07:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738865,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":650,\"total_tokens\":665,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uaS42nPFHD7dsPsclKrWjFLIGLUCC2br\",\"timings\":{\"cache_n\":0,\"prompt_n\":650,\"prompt_ms\":185.124,\"prompt_per_token_ms\":0.2848061538461538,\"prompt_per_second\":3511.1600872928416,\"predicted_n\":15,\"predicted_ms\":275.136,\"predicted_per_token_ms\":19.65257142857143,\"predicted_per_second\":50.88392649453361}}",
+  "finish_reason": "stop",
+  "seconds": 0.48499999986961484
+}

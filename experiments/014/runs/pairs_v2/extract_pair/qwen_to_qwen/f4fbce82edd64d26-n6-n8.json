@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.05052,0.0497,0.41624,0.69474]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61738,0.32384,0.95262,0.95276]}]\nDescription: The image is very blurry and low-resolution, making it difficult to discern precise details.\n\nWhat can be observed:\n\n- There are at least two human figures, likely seated or standing close together.\n- The figure on the left appears to be wearing a bright red garment, possibly a sari or similar traditional dress, with a patterned or textured fabric. This person has dark hair and appears to be looking slightly downward or to the side.\n- The figure on the right is also wearing a red garment, possibly a similar style or a different one, and appears to be looking toward the left figure or slightly downward.\n- The two figures are in close proximity, suggesting they are interacting or sharing a space.\n- The background is indistinct and appears to be a plain, possibly indoor setting with muted colors.\n\nWhat is uncertain:\n\n- The exact nature of the interaction or relationship between the two figures is unclear.\n- The specific actions or intentions of either figure are not discernible.\n- The context (e.g., event, setting, purpose) cannot be determined from the image.\n\nIn summary: Two people in red clothing are seated or standing close together, but their specific actions or relationship is not clear due to the poor image quality.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n6-n8.json",
+    "source_sha256": "ca2a9ced185d170513215a748c0fad5d842c4d304bb504072f2aed72ddbc470e"
+  },
+  "utc": "2026-12-08T13:55:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738147,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":404,\"total_tokens\":416,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OfX54JkL1vS47VQIub7lLPdHaO6cmods\",\"timings\":{\"cache_n\":0,\"prompt_n\":404,\"prompt_ms\":106.826,\"prompt_per_token_ms\":0.2644207920792079,\"prompt_per_second\":3781.850860277461,\"predicted_n\":12,\"predicted_ms\":160.645,\"predicted_per_token_ms\":14.60409090909091,\"predicted_per_second\":68.47396433128948}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

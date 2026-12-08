@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.01754,0.01,0.90206,1.0]},{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.88702,0.288,0.95217,0.38]}]\nDescription: In the image, two people are working on a blue bicycle on a wooden floor.\n\nA child, seen from behind and wearing a white t-shirt, is holding the bicycle's handlebars with both hands. The child is looking at the bike, possibly adjusting or examining it.\n\nAn adult, wearing a pink short-sleeved shirt and dark pants, is kneeling beside the child. The adult’s right hand is on the bicycle’s seat, and their left hand is near the handlebars, suggesting they are helping the child with the bike, perhaps adjusting the seat or handlebars.\n\nThe bicycle has a blue frame, a black and yellow seat, a blue basket on the handlebars, and a black pedal. The child’s hands are on the handlebars, and the adult’s hands are on the seat and handlebars, indicating they are both interacting with the bike.\n\nIn the background, there are other items, including a metal wire basket holding newspapers or magazines, a small stool, and a storage unit with boxes. The setting appears to be a workshop or a room with tools and equipment.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\79a8e9cae9182c30-n3-n6.json",
+    "source_sha256": "4595ab1546fda36a049cc798e32547f1a686665c5bf81755b0e2736c091e86a5"
+  },
+  "utc": "2026-12-08T14:04:42Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738683,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":376,\"total_tokens\":430,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-bqTZqsWVRX334uGoVaoBUogF205FV8Ul\",\"timings\":{\"cache_n\":0,\"prompt_n\":376,\"prompt_ms\":122.125,\"prompt_per_token_ms\":0.3248005319148936,\"prompt_per_second\":3078.8126919140223,\"predicted_n\":54,\"predicted_ms\":965.085,\"predicted_per_token_ms\":18.209150943396228,\"predicted_per_second\":54.917442505064315}}",
+  "finish_reason": "stop",
+  "seconds": 1.1099999998696148
+}

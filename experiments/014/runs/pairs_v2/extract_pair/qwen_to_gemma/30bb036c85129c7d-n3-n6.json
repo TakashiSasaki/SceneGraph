@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.90345,0.04569,0.95167,0.20602]},{\"id\":\"n6\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.36315,0.82986,0.95422]}]\nDescription: In the image, two people are riding bicycles on a paved path or road, with a park-like setting in the background.\n\nThe person in the foreground is riding a pink bicycle. This person is wearing a teal t-shirt, dark-colored shorts, and bright pink sneakers. They are leaning forward over the handlebars, actively pedaling. The bicycle has a distinctive pink frame, purple rims, and a pink chainring. Attached to the rear of the bike is a small, decorative item that looks like a paper or flag with a red circle and white polka dots.\n\nBehind them, another person is riding a similar pink bicycle. This person is wearing a striped shirt and blue jeans, and is also leaning forward while pedaling. They are slightly out of focus, suggesting they are further back in the scene.\n\nIn the background, a third person is standing on the grassy area near a wooden fence, wearing dark clothing. The setting includes trees, a paved path, and a low wooden fence separating the path from the grassy area.\n\nThere is no indication of any direct interaction or conflict between the individuals; they are all moving independently on their bikes. The person in the foreground is not doing anything to the person behind them or the third person in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\30bb036c85129c7d-n3-n6.json",
+    "source_sha256": "b53cc1b7c25b7d1a6f2645951ed6a9ca348889b8e982596382734f08dc9b8a82"
+  },
+  "utc": "2026-12-08T14:09:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738976,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":126,\"prompt_tokens\":417,\"total_tokens\":543,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8uAcQeojW8uzhwcFi9dxjQimKwvRyrka\",\"timings\":{\"cache_n\":0,\"prompt_n\":417,\"prompt_ms\":152.891,\"prompt_per_token_ms\":0.3666450839328537,\"prompt_per_second\":2727.4332694534014,\"predicted_n\":126,\"predicted_ms\":2097.529,\"predicted_per_token_ms\":16.780232,\"predicted_per_second\":59.593931716796284}}",
+  "finish_reason": "stop",
+  "seconds": 2.266000000294298
+}

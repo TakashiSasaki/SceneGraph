@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04626,0.25817,0.65116,1.0]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.78078,0.04768,0.9536,0.31961]}]\nDescription: In this image, there are several people and objects visible in an outdoor setting, likely a street or paved area.\n\n**People:**\n*   There are several adults and children visible in the background.\n*   In the foreground, there is a young girl with blonde hair. She is seated on a bicycle.\n*   In the background, there are at least four adults standing. One adult is wearing a red top, another is wearing a dark top and light pants, another is wearing a striped top, and another is wearing a light top.\n*   There is also a child visible in the background near the adults.\n\n**Objects:**\n*   The most prominent object in the foreground is a light green bicycle.\n*   The girl is sitting on this bicycle.\n*   In the background, there are buildings visible, suggesting an urban or town environment.\n\n**Relationships and Actions:**\n*   The young girl is positioned on the bicycle.\n*   The adults in the background are standing near each other.\n*   No direct interaction or action between the foreground girl and the background adults is clearly depicted; they appear to be in the same general area but are not actively engaging with each other in a visible way.\n\nIn summary, a young girl is riding a light green bicycle in the foreground, while several adults and a child are standing in the background near some buildings.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n2-n9.json",
+    "source_sha256": "e42c950ecf11895bffddf4d573afa964d556bcc3c742ccd099d649cdd5b34010"
+  },
+  "utc": "2026-12-08T13:57:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n9\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738247,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":43,\"prompt_tokens\":428,\"total_tokens\":471,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XRo8C1ZTG8ngm9xkKsMJiFRTec6IQT3x\",\"timings\":{\"cache_n\":0,\"prompt_n\":428,\"prompt_ms\":108.736,\"prompt_per_token_ms\":0.25405607476635517,\"prompt_per_second\":3936.138905238375,\"predicted_n\":43,\"predicted_ms\":560.839,\"predicted_per_token_ms\":13.353309523809525,\"predicted_per_second\":74.88780202518012}}",
+  "finish_reason": "stop",
+  "seconds": 0.7030000002123415
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.05079,0.04566,0.35569,0.7866]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71236,0.15389,1.0,0.95311]}]\nDescription: The image is very blurry, making it difficult to definitively identify all objects or actions. However, based on the visible shapes and colors, here is a description:\n\n**Visible Objects:**\n\n*   There are several people visible, suggested by shapes and areas of color that resemble human figures.\n*   Some figures appear to be wearing bright colors, such as red.\n\n**Relationships and Actions:**\n\n*   The people appear to be gathered together, suggesting they are in a group setting.\n*   Due to the extreme blurriness, it is **impossible to determine** specific interactions, such as who is doing what to whom. No clear actions (like talking, touching, or moving) can be confirmed.\n\n**In summary:** The image shows a group of people in a blurry setting, but no specific actions or clear relationships can be described with certainty.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n7-n9.json",
+    "source_sha256": "3d1ed9988a52a45b1fd192de26c52e753d13539e5b08274c3b256c445a09db34"
+  },
+  "utc": "2026-12-08T14:03:23Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738604,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":327,\"total_tokens\":339,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gFm6GbXr7YJjPq4fP7FwLAfIm8haG6oj\",\"timings\":{\"cache_n\":0,\"prompt_n\":327,\"prompt_ms\":96.218,\"prompt_per_token_ms\":0.2942446483180428,\"prompt_per_second\":3398.5324991165894,\"predicted_n\":12,\"predicted_ms\":158.858,\"predicted_per_token_ms\":14.441636363636364,\"predicted_per_second\":69.24423069659696}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

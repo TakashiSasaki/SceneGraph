@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04819,0.04785,0.18803,0.62092]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.34695,0.42363,0.95082,0.94972]}]\nDescription: In this image, there are several visible objects.\n\nIn the foreground, there is a hand, which appears to be covered in blue material (perhaps a glove). This hand is holding a small, white bottle with a gold label.\n\nIn the background, there is a display featuring a white, possibly bridal-themed object, which is resting on a round, dark-colored pedestal or stand. This pedestal is situated on a larger, round, light-colored surface.\n\nThe relationship between the objects is that the hand is holding the bottle, and the display object is resting on the pedestal. There is no clear action depicted where one object is actively doing something to another; the objects are simply positioned relative to each other.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n2-n11.json",
+    "source_sha256": "d71d047c25dad11c30cc749f0afd566d5f56ea2b86034f1506cdf7dd7f6a1791"
+  },
+  "utc": "2026-12-08T14:02:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738548,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":44,\"prompt_tokens\":302,\"total_tokens\":346,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-KQ8ZBcgMIWJr4atFtYmGTcwbNuq6huiG\",\"timings\":{\"cache_n\":0,\"prompt_n\":302,\"prompt_ms\":86.333,\"prompt_per_token_ms\":0.2858708609271523,\"prompt_per_second\":3498.083004181484,\"predicted_n\":44,\"predicted_ms\":571.274,\"predicted_per_token_ms\":13.285441860465117,\"predicted_per_second\":75.2703606325511}}",
+  "finish_reason": "stop",
+  "seconds": 0.6880000000819564
+}

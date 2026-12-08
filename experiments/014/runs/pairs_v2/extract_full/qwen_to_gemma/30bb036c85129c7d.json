@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.21,0.0,0.637,0.76]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.097,0.0,0.264,0.268]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.712,0.053,0.75,0.203]},{\"id\":\"n4\",\"label\":\"person\",\"bbox\":[0.8,0.058,0.853,0.203]},{\"id\":\"n5\",\"label\":\"person\",\"bbox\":[0.769,0.128,0.799,0.203]},{\"id\":\"n6\",\"label\":\"bicycle\",\"bbox\":[0.0,0.35,0.654,0.903]},{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox\":[0.05,0.108,0.287,0.343]}]\nDescription: Two people are riding bicycles on a paved path in a park-like setting.\n\nThe person in the foreground is riding a pink bicycle. This person is wearing a teal t-shirt, dark cargo pants, and bright pink sneakers. They are leaning forward over the handlebars, gripping them with both hands, and appear to be in motion. The bicycle has a pink frame, purple rims, and a pink crankset. There are small paper decorations attached to the rear of the bike.\n\nBehind them, another person is riding a similar pink bicycle. This person is wearing a black-and-white striped shirt, blue jeans, and white sneakers. They are also leaning forward, riding the bike.\n\nIn the background, there are trees, grass, and a few other people standing or sitting on the grassy area. One person is standing near a tree, and another is sitting on the ground. The scene is outdoors during the day, with sunlight casting shadows on the ground.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\30bb036c85129c7d-description.json",
+    "source_sha256": "45e8e9f955aee7e16835257d3580235c1d976c3b02228e5a0cf304a9e0cba18b"
+  },
+  "utc": "2026-12-08T14:15:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739338,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":94,\"prompt_tokens\":503,\"total_tokens\":597,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-0D7qr5WtHPAhaZgnTHBFpn9JigEnqDaa\",\"timings\":{\"cache_n\":0,\"prompt_n\":503,\"prompt_ms\":141.127,\"prompt_per_token_ms\":0.2805705765407555,\"prompt_per_second\":3564.165609699065,\"predicted_n\":94,\"predicted_ms\":1672.512,\"predicted_per_token_ms\":17.983999999999998,\"predicted_per_second\":55.604982206405694}}",
+  "finish_reason": "stop",
+  "seconds": 1.8440000000409782
+}

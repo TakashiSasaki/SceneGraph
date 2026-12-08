@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04593,0.16084,0.95451]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.89533,0.19572,0.95216,0.41427]}]\nDescription: This image appears to be taken indoors at a social gathering or celebration, possibly a wedding reception, given the atmosphere and attire.\n\n**Visible Objects and People:**\n\n*   **People:** There are several people visible, though some are partially obscured.\n    *   On the left, a man wearing a light blue or gray suit is visible, looking toward the center of the image.\n    *   In the center, a man in a dark vest and light shirt is smiling broadly and appears to be interacting with the woman next to him.\n    *   Next to the central man is a woman with dark hair, wearing a light-colored top (possibly white or cream). She is looking toward the central man.\n    *   In the background to the right, other people are seated at tables.\n*   **Setting/Environment:**\n    *   The background features wooden walls or paneling, suggesting a rustic or barn-like venue.\n    *   There are tables set up in the foreground and middle ground.\n    *   The tables are covered with white or light-colored tablecloths.\n    *   Various items are on the tables, including glassware (like wine glasses), plates, and what looks like floral arrangements (some red flowers are visible).\n    *   There is bright light coming from the left side of the image, creating lens flare or strong highlights.\n\n**Relationships and Actions:**\n\n*   The central man and the woman next to him appear to be engaged in a positive interaction, as both are smiling. The central man seems to be gesturing or speaking toward the woman.\n*   The man on the left is observing the scene.\n*   The people in the background are seated at the tables, suggesting they are guests at the event.\n*   The objects on the tables (glasses, plates, flowers) are arranged for dining or decoration at the gathering.\n\n**Summary of Interactions:**\n\nThe central figures are interacting socially and happily. The other individuals are present as attendees at the event. No specific action is clearly depicted where one person is actively doing something *to* another person, other than social interaction (talking, smiling).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n1-n7.json",
+    "source_sha256": "460ab5d608e9be2eb91c62abc8084a026fc3d9a567ffe68b5c1ee407f3ebe3ff"
+  },
+  "utc": "2026-12-08T14:25:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739917,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":605,\"total_tokens\":620,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-q5rYK3MmNVbx9aSc5anBNa4yVJNXai1B\",\"timings\":{\"cache_n\":0,\"prompt_n\":605,\"prompt_ms\":161.729,\"prompt_per_token_ms\":0.2673206611570248,\"prompt_per_second\":3740.8257022550065,\"predicted_n\":15,\"predicted_ms\":268.122,\"predicted_per_token_ms\":19.15157142857143,\"predicted_per_second\":52.21503643863614}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

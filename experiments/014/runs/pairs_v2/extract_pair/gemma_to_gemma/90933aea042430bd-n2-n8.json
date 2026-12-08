@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04626,0.04824,0.47564,0.99776]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.79182,0.07511,0.95836,0.205]}]\nDescription: This is a black and white photograph featuring four people seated together, likely outdoors or in a rustic setting, given the wooden structure visible in the background.\n\n**Visible Objects and People:**\n\n*   **Four Individuals:** There are four people visible: three men and one woman.\n    *   **Woman:** She is seated on the left side, wearing a dark, draped garment. She is smiling and looking toward the center/right.\n    *   **Man 1 (Back Left):** This man is seated behind the woman, wearing a dark, patterned shirt. He appears to be looking forward or slightly toward the center.\n    *   **Man 2 (Center):** This man is seated prominently in the center, wearing a light-colored hat, a light-colored jacket over a lighter shirt, and light pants. He is looking forward.\n    *   **Man 3 (Right):** This man is seated on the right side, wearing a dark vest over a lighter shirt and a hat. He has a beard and is looking forward.\n*   **Seating/Structure:** The people are seated on what appears to be a wooden bench or structure. Behind them is a wooden building with visible horizontal siding and some window-like features.\n\n**Relationships and Actions:**\n\n*   The four individuals are positioned close to one another, suggesting they are together as a group.\n*   The woman is seated next to Man 1 and in front of Man 2.\n*   Man 2 is seated between the woman and Man 3.\n*   Man 3 is seated next to Man 2 on the right.\n*   No specific actions are clearly depicted where one person is actively doing something *to* another person; they are posing or sitting together. The woman is smiling, and the men are generally looking forward.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n2-n8.json",
+    "source_sha256": "d9e3358d5ce0189cc2b8258e51d6facbfb29cfd99f90017bb6a751d4960ed6fe"
+  },
+  "utc": "2026-12-08T14:22:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739720,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":544,\"total_tokens\":559,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Lcx9AcFdz1rnMIt2cexDiCufgldfleAY\",\"timings\":{\"cache_n\":0,\"prompt_n\":544,\"prompt_ms\":156.762,\"prompt_per_token_ms\":0.2881654411764706,\"prompt_per_second\":3470.2287544175247,\"predicted_n\":15,\"predicted_ms\":264.994,\"predicted_per_token_ms\":18.92814285714286,\"predicted_per_second\":52.83138486154403}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

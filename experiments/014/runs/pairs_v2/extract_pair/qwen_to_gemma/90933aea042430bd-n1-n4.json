@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04819,0.32837,0.99781]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.6144,0.04819,0.95192,0.99781]}]\nDescription: This is a black-and-white photograph of five people sitting on a wooden bench or platform outdoors, in what appears to be a Western setting with a wooden building and rocky terrain in the background.\n\nFrom left to right:\n\n- A man in a wide-brimmed hat, dark jacket, and boots sits on the left. He is smiling broadly at the camera. His hands are resting on his lap or the bench. He is not interacting with anyone directly.\n\n- A woman with long, wavy hair sits next to him. She is wearing a dark, off-the-shoulder dress and has a light-colored garment draped over her lap. She is smiling and looking toward the man on her right. Her left arm is resting on the man’s shoulder, and her right hand is on her lap or the bench.\n\n- A man stands behind the woman, partially obscured. He is wearing glasses and a dark, patterned shirt. He has his left arm around the woman’s shoulders, and his right hand is resting on her right shoulder. He is looking toward the camera with a slight smile.\n\n- A man on the far right sits with a wide-brimmed hat, a light-colored jacket, and light pants. He is smiling at the camera. His left hand is resting on his knee, and his right hand is on his thigh. He has his left arm around the woman’s shoulders, and his right arm is around the man behind her.\n\n- A fifth person is partially visible on the far right, only showing part of their body and clothing, including a striped shirt and a hat. They are not clearly interacting with anyone.\n\nThe people are seated in a group, with the woman in the center as the focal point, and the men surrounding her. The man on the far left is smiling at the camera, while the others are looking toward the camera or slightly away. There is no clear indication of any action or interaction beyond their seated positions and the physical contact between them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n1-n4.json",
+    "source_sha256": "e3b31a4adc2d60c872e7a1c682d49be282b8d29b24c7e7b0c3331906f7576ebb"
+  },
+  "utc": "2026-12-08T14:10:55Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739055,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":572,\"total_tokens\":587,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Eu13xbvPzhQPFddnYRBDjNfjTYZC9nQ0\",\"timings\":{\"cache_n\":0,\"prompt_n\":572,\"prompt_ms\":167.881,\"prompt_per_token_ms\":0.2934982517482517,\"prompt_per_second\":3407.175320614006,\"predicted_n\":15,\"predicted_ms\":262.288,\"predicted_per_token_ms\":18.734857142857145,\"predicted_per_second\":53.37644116391142}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

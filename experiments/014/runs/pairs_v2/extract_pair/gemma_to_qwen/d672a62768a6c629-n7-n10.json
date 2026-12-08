@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01654,0.04864,0.24814,0.48346]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.8063,0.95121,1.0]}]\nDescription: This image features a cyclist in action, likely during a race or training session.\n\n**Visible Objects and Relationships:**\n\n*   **Cyclist:** The central figure is a person wearing cycling gear, including a white and blue jersey with the text \"FRANÇAISE DES JEUX\" and a helmet with the brand name \"uvex.\" This person is actively riding a bicycle.\n*   **Bicycle:** The cyclist is mounted on a racing bicycle. Parts of the frame and wheels are visible.\n*   **Background People:** In the background, there are several other people standing or walking. They appear to be spectators or officials. Some are dressed in casual or athletic clothing.\n*   **Setting:** The scene appears to be outdoors, possibly on a paved street or track, with a building facade visible behind the background people.\n\n**Actions and Relationships:**\n\n*   **Cyclist's Action:** The cyclist is pedaling or moving forward on the bicycle.\n*   **Interaction:** The cyclist is the primary actor in the foreground, engaged in the activity of cycling. The background people are observers relative to the cyclist.\n\n**Uncertainties:**\n\n*   It is uncertain what the specific event is (race, training, etc.).\n*   It is uncertain what the relationship is between the cyclist and the people in the background (e.g., are they competitors, spectators, or staff?).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n7-n10.json",
+    "source_sha256": "ad79092a14a8929d76454dfbd28f346667e6c35b050d3a79d0b39036dcec6fca"
+  },
+  "utc": "2026-12-08T13:59:54Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n7\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738394,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":44,\"prompt_tokens\":434,\"total_tokens\":478,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SidSnSvlV1lx6ogl3upZt7eoLOH2yEpf\",\"timings\":{\"cache_n\":0,\"prompt_n\":434,\"prompt_ms\":115.324,\"prompt_per_token_ms\":0.2657235023041475,\"prompt_per_second\":3763.3103256910963,\"predicted_n\":44,\"predicted_ms\":577.49,\"predicted_per_token_ms\":13.43,\"predicted_per_second\":74.46016381236039}}",
+  "finish_reason": "stop",
+  "seconds": 0.7349999998696148
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04782,0.1,0.53086]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.68,0.54476,0.957,1.0]}]\nDescription: This image depicts a meeting or conference setting with several people seated around tables.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are multiple individuals present. Some are seated at tables, and others are visible in the background.\n*   **Tables:** There are several tables visible, some round and some rectangular.\n*   **Chairs:** Numerous office-style chairs are present, some occupied by people.\n*   **Documents/Papers:** Several papers, binders, and documents are visible on the tables.\n*   **Water Bottles:** At least one clear water bottle is visible on a table.\n\n**Actions and Interactions:**\n\n*   **Seating:** People are seated in chairs around the tables.\n*   **Meeting/Discussion:** The arrangement suggests a formal meeting or discussion is taking place, as people are gathered around tables with materials.\n*   **Focus:** Some individuals appear to be looking at documents on the tables.\n\n**Specific Observations (Who does what to whom):**\n\n*   In the foreground, a man in a suit is seated in an office chair, facing slightly toward the right. He appears to be participating in the meeting.\n*   To his left, another person is seated, and further back, several other people are seated at tables.\n*   The people are interacting with the environment (sitting at tables, looking at materials), but the specific nature of their interaction (e.g., who is speaking to whom) is not clearly discernible from the image alone.\n\n**Uncertainties:**\n\n*   It is uncertain what the specific topic of the meeting is.\n*   It is uncertain who is leading the discussion or what specific actions are being taken by each individual.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n8-n12.json",
+    "source_sha256": "ccc9f2662f1a9d280ead3ca3f5bf901d92ef06ea9e488ce25a30b35a2e4ef03f"
+  },
+  "utc": "2026-12-08T13:59:09Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738349,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":488,\"total_tokens\":500,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-vBMKIiicGkuaUl54v3iOQlbzXJF3cDdt\",\"timings\":{\"cache_n\":0,\"prompt_n\":488,\"prompt_ms\":113.283,\"prompt_per_token_ms\":0.2321372950819672,\"prompt_per_second\":4307.795520951952,\"predicted_n\":12,\"predicted_ms\":158.745,\"predicted_per_token_ms\":14.431363636363637,\"predicted_per_second\":69.29352105578128}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

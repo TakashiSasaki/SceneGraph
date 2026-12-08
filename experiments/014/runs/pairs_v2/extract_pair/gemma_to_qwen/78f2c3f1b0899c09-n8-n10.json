@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04719,0.29681,0.95186]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.76577,0.15458,0.9498,0.95186]}]\nDescription: In the image, there are at least two people visible in what appears to be a meeting or office setting.\n\nOne person, a man, is seated at a table. He is wearing a dark suit jacket, a light-colored shirt, and a tie with a pattern that includes red and blue. He is looking towards the right side of the image, seemingly engaged in a conversation or listening to someone off-camera. In front of him on the table, there are some papers, including one with text that appears to read \"Dr Bernard Cole Rogers III.\" There is also a glass of water on the table near him.\n\nAnother person is partially visible to the right of the man. This person is wearing a white shirt and is seated at the same table. A name card or label near this person reads \"Mary McDermott\" and \"Dr. Morton III.\"\n\nThe man is seated at a table, and the other person is seated at the same table. They appear to be participating in a meeting together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n8-n10.json",
+    "source_sha256": "34263c29985c493bf9644c748bb0f259c7095a6d6f3297e3c27cbefbad6ba6cf"
+  },
+  "utc": "2026-12-08T13:59:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738349,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":356,\"total_tokens\":368,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SovPiX3O5nAr59MEGVuCwdgeOdAA2hN9\",\"timings\":{\"cache_n\":0,\"prompt_n\":356,\"prompt_ms\":93.856,\"prompt_per_token_ms\":0.26364044943820225,\"prompt_per_second\":3793.0446641663825,\"predicted_n\":12,\"predicted_ms\":161.353,\"predicted_per_token_ms\":14.668454545454546,\"predicted_per_second\":68.17350777487867}}",
+  "finish_reason": "stop",
+  "seconds": 0.2649999996647239
+}

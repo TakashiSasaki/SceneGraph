@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.2256,0.05031,0.9424,0.95063]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.06176,0.05031,0.57376,0.95063]}]\nDescription: The image shows a close-up of a red marker with a black tip, lying on top of a yellow sticky note. The marker is positioned diagonally, with its cap pointing toward the upper left and its tip toward the lower right. The sticky note is partially visible beneath the marker, with its top edge slightly obscured by the marker’s body. The marker appears to be resting on a surface that has a white, possibly lined, background, which might be paper or a notebook page. No other objects or actions are visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n8-n12.json",
+    "source_sha256": "1c3626fdc3c827af33dedcd41b8e484b3b8cb085af831716b5f27d1208e47cd1"
+  },
+  "utc": "2026-12-08T13:49:04Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737745,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":265,\"total_tokens\":277,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-YCMGwKkcZllAW81l4Ch8Uo9R7oWxCrMs\",\"timings\":{\"cache_n\":0,\"prompt_n\":265,\"prompt_ms\":96.01,\"prompt_per_token_ms\":0.36230188679245284,\"prompt_per_second\":2760.129153213207,\"predicted_n\":12,\"predicted_ms\":169.227,\"predicted_per_token_ms\":15.384272727272728,\"predicted_per_second\":65.00144775951829}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

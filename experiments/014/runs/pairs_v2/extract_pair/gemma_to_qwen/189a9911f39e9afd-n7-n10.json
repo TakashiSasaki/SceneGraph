@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04699,0.0461,0.14446,0.21966]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.67748,0.05478,0.9516,0.95295]}]\nDescription: This image displays a collection of decorative objects, primarily glassware and a metal stand, arranged on a surface.\n\nOn the left, there is a tiered serving stand, which appears to be made of a light-colored, possibly ceramic or stone material. The top tier holds a white, lacy or ruffled object, possibly a decorative element or a small cake/food item. The stand has at least two visible tiers.\n\nIn the center, there is a tall, clear glass vase or decorative vessel. It has a slender neck and a wider base, and its surface is reflective.\n\nTo the right of the glass vase, there is a silver-toned metal object that resembles a candlestick or a small pedestal. It has a detailed, ornate base and a cylindrical upper section with a small, dark cup or holder at the top.\n\nThe objects are positioned next to each other on a flat, light-colored surface. There are no visible actions occurring between the objects; they are simply displayed together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n7-n10.json",
+    "source_sha256": "579d03afd09f38bdfa2e485660044a016fbf1e96ac0ad6bf53328cb8cc7fa38d"
+  },
+  "utc": "2026-12-08T14:02:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738558,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":359,\"total_tokens\":371,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XUIlLKhMTlu6dwBW5i3fMkZdloMajlNv\",\"timings\":{\"cache_n\":0,\"prompt_n\":359,\"prompt_ms\":99.331,\"prompt_per_token_ms\":0.2766880222841226,\"prompt_per_second\":3614.1788565503216,\"predicted_n\":12,\"predicted_ms\":157.772,\"predicted_per_token_ms\":14.34290909090909,\"predicted_per_second\":69.72086301751897}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

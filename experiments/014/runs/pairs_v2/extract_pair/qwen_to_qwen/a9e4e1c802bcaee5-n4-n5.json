@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.69721,0.70458,0.93896,0.95372]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.04546,0.95098,0.9086]}]\nDescription: The image shows a painted scene with several objects and figures.\n\n- A large, light-colored horse is standing, with a rider on its back. The horse is wearing a bridle and has a rope or reins attached to its harness. The rider is seated, with their legs and boots visible, and appears to be holding the reins. The horse is looking down and to the right.\n- Two small dogs are on the ground near the horse’s front legs. One dog is dark-colored and is in a crouching or running position, facing the horse. The other dog is lighter-colored and is standing, looking up at the horse or the rider.\n- To the right, a person is partially visible, holding a long stick or staff. Only their arm and part of their body are shown.\n- The ground is a flat, earthy surface, and the background is a plain, muted gray or brown, suggesting an outdoor setting.\n\nThe horse is being ridden by a person, and the dogs are near the horse, possibly interacting with it or the rider. The person on the right is standing nearby, holding a stick. The scene appears to be a quiet, possibly rural or outdoor setting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\a9e4e1c802bcaee5-n4-n5.json",
+    "source_sha256": "ab422ad0dde82e797dabccdc92884fac5797b1628a9d2b3861c10ce91814cd14"
+  },
+  "utc": "2026-12-08T13:51:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737908,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":102,\"prompt_tokens\":394,\"total_tokens\":496,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-98GZaKKqjpK0gVXzrHgynmcXFqXRzGXb\",\"timings\":{\"cache_n\":0,\"prompt_n\":394,\"prompt_ms\":106.356,\"prompt_per_token_ms\":0.2699390862944162,\"prompt_per_second\":3704.5394712098987,\"predicted_n\":102,\"predicted_ms\":1311.123,\"predicted_per_token_ms\":12.981415841584159,\"predicted_per_second\":77.03319978369687}}",
+  "finish_reason": "stop",
+  "seconds": 1.4220000002533197
+}

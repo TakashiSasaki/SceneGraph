@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04786,0.04547,0.20655,0.9531]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61675,0.24288,1.0,0.94588]}]\nDescription: In this image, there are several people gathered in what appears to be a meeting or classroom setting.\n\n**People:**\n*   There are at least seven visible people.\n*   On the left, there are two women seated. One woman, wearing a light-colored top, is looking towards the center of the room. Another woman next to her, wearing a darker top, is also looking towards the center.\n*   In the background, there are several other individuals. One person in the background is wearing a light-colored shirt and appears to be standing or seated slightly further back.\n*   In the foreground, there are two men. One man is seated in the immediate foreground, facing away from the viewer, with his back to the camera. Another man is seated further back, near the center-right, wearing a light-colored shirt.\n\n**Objects and Setting:**\n*   The setting includes several tables and chairs.\n*   In the foreground, there is a table with some papers and a clear bottle of water.\n*   There are several chairs visible, some occupied and some empty.\n*   In the background, there are some dark wooden or upholstered furniture pieces, possibly part of the room's decor or seating.\n\n**Relationships and Actions:**\n*   The people appear to be engaged in a group activity, possibly listening to a speaker or participating in a discussion, as many are oriented towards the center of the room.\n*   The man in the immediate foreground is seated at a table, and the woman on the left is seated near him.\n*   The man in the center-right background appears to be interacting with or positioned near the other seated individuals.\n\nIt is not entirely clear who is speaking to whom, but the overall arrangement suggests a formal or semi-formal group meeting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n3-n7.json",
+    "source_sha256": "7c46b5e758abc2b00ba82f027cd7eb2db3fe8faac10ca3d447a2cfec00ace337"
+  },
+  "utc": "2026-12-08T13:58:57Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738338,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":512,\"total_tokens\":524,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Z7LfiT2aM9GA7BFizcAnnaeEE2mC5A5a\",\"timings\":{\"cache_n\":0,\"prompt_n\":512,\"prompt_ms\":122.918,\"prompt_per_token_ms\":0.24007421875,\"prompt_per_second\":4165.378545046291,\"predicted_n\":12,\"predicted_ms\":158.223,\"predicted_per_token_ms\":14.383909090909093,\"predicted_per_second\":69.52213015806804}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

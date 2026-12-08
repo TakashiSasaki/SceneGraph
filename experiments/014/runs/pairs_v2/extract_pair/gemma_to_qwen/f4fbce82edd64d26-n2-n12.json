@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.35474,0.04812,0.95264,0.91507]},{\"id\":\"n12\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04548,0.58525,0.29289,0.95276]}]\nDescription: The image is a close-up, somewhat blurry photograph featuring at least one person, likely a woman, seated at a table.\n\n**Visible Objects and People:**\n\n*   **Person:** A person, appearing to be a woman, is visible in the center-right of the frame. She has dark hair styled with a light-colored accessory (possibly a flower or clip) near the back of her head. She is wearing a light-colored top or dress. She is looking towards the right side of the frame, with her mouth slightly open as if speaking or listening.\n*   **Glassware:** There is at least one clear glass, likely containing a beverage, positioned in front of the person.\n*   **Table Setting:** There are elements suggesting a table setting in the foreground, including what looks like a light-colored cloth or placemat.\n*   **Background:** The background consists of a textured wall, appearing to be made of brick or stone, with warm, reddish-brown tones. There is also a bright light source visible in the upper left corner, creating a lens flare or strong highlight.\n*   **Other Elements:** To the left and in the foreground, there are indistinct shapes and shadows, suggesting other people or objects at the table, though they are not clearly defined.\n\n**Relationships and Actions:**\n\n*   The person is seated at a table where the glassware and table setting are located.\n*   The person is looking towards the right, suggesting interaction with someone or something outside the immediate view of the camera.\n*   No specific actions between individuals can be definitively stated, other than the person being present and engaged in what appears to be a social setting (like a meal or gathering).\n\n**Uncertainties:**\n\n*   The exact nature of the event (e.g., dinner, meeting) is uncertain.\n*   The identity or actions of any other people present are unclear due to the blurriness and cropping.\n*   The contents of the glass are uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n2-n12.json",
+    "source_sha256": "48ae8ac84591d39120bbe52bd16eb2a1a32ab8b02f4093aabea76a642cd810cb"
+  },
+  "utc": "2026-12-08T14:03:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738593,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":563,\"total_tokens\":575,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5WjvPJkgcIrGCdDc3fL7OocUmZRtzThF\",\"timings\":{\"cache_n\":0,\"prompt_n\":563,\"prompt_ms\":143.67,\"prompt_per_token_ms\":0.25518650088809947,\"prompt_per_second\":3918.702582306675,\"predicted_n\":12,\"predicted_ms\":158.018,\"predicted_per_token_ms\":14.365272727272727,\"predicted_per_second\":69.61232264678708}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

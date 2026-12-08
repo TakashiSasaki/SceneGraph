@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.79515,0.61285,0.95287,1.0]},{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04666,0.04762,0.12151,0.18699]}]\nDescription: A chef, wearing a white chef’s coat and a black pinstriped apron, stands behind a table with a plated dish. He has his hands on his hips, with one hand resting on his apron and the other on his waist. He has tattoos on his left arm and is wearing a watch on his left wrist.\n\nOn the table in front of him is a square white plate with a dish that appears to be a piece of meat (possibly chicken or duck) with a sauce, a small red garnish (perhaps a cherry tomato), and a green herb garnish. There is a folded white napkin on the table next to the plate, along with a fork and knife. Two empty wine glasses are also on the table.\n\nIn the background, another table is visible with a dessert on it, and a person is seated at that table. The setting appears to be a restaurant, with wooden chairs and white tablecloths. The chef is standing in front of the table, suggesting he is presenting or preparing to serve the dish. There is no visible interaction between the chef and the seated person, as the seated person is not in focus and not clearly interacting with the chef.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n5-n7.json",
+    "source_sha256": "d43f95ca1c0c3079d1dceac069e8035b3cdab3b553655b7652a00eb774572bd8"
+  },
+  "utc": "2026-12-08T14:14:18Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739258,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":401,\"total_tokens\":416,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-eiN4D7elfLUe2XPr7rJz6qNUuv6IVL1X\",\"timings\":{\"cache_n\":0,\"prompt_n\":401,\"prompt_ms\":128.51,\"prompt_per_token_ms\":0.3204738154613466,\"prompt_per_second\":3120.3797369854487,\"predicted_n\":15,\"predicted_ms\":261.856,\"predicted_per_token_ms\":18.704,\"predicted_per_second\":53.464499572284005}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

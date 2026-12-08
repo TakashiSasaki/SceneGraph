@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.48233,0.0,0.95237,0.95182]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04588,0.3695,0.5562,0.64312]}]\nDescription: This image is a close-up, somewhat blurry photograph featuring several people and objects.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are at least two people visible.\n    *   One person is prominently featured on the left, whose upper body and head are visible. This person has dark hair and is wearing a dark top.\n    *   Another person is visible in the center/right, wearing light-colored pants and a dark top with a patterned or colored bag slung over the shoulder.\n*   **Objects:**\n    *   A bright orange and white traffic cone is visible in the lower center of the image.\n    *   A dog, which appears to be a reddish-brown color, is visible in the lower right foreground, positioned near the cone.\n    *   In the background, there are hints of other objects, including what might be parts of bicycles or other equipment (suggested by shapes and colors behind the central figures).\n    *   There are brick-like structures visible in the far background, suggesting an outdoor or building setting.\n\n**Actions and Interactions:**\n\n*   **Who does what to whom:**\n    *   The dog is positioned near the traffic cone and the people. It is unclear if the dog is interacting with any specific person.\n    *   The people are standing in proximity to each other and to the cone/dog. No specific actions (like touching, leading, or directing) are clearly visible between the people, the dog, or the cone.\n\n**Uncertainties:**\n\n*   The exact relationship between the people is unclear (e.g., are they friends, strangers, etc.).\n*   The dog's specific action or relationship to the cone or people is uncertain.\n*   The context of the scene (what is happening) is not clear due to the blurriness.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n3-n10.json",
+    "source_sha256": "0301525cc32633affc46f336f9747971685fccee5c72df0cd599a51514006698"
+  },
+  "utc": "2026-12-08T14:17:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739470,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":546,\"total_tokens\":561,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Dsy0Q2GnU3FoU0aBtVKnNtqZhHyeq4HE\",\"timings\":{\"cache_n\":0,\"prompt_n\":546,\"prompt_ms\":155.557,\"prompt_per_token_ms\":0.28490293040293035,\"prompt_per_second\":3509.9674074455024,\"predicted_n\":15,\"predicted_ms\":268.698,\"predicted_per_token_ms\":19.192714285714285,\"predicted_per_second\":52.10310460070414}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.61753,0.04776,0.95254,0.32646]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04864,0.64587,0.52272,0.95276]}]\nDescription: The image shows a blurry, low-resolution scene, likely indoors, with several people and objects.\n\n- In the foreground, there is a large, bright red bouquet of flowers in a clear glass vase. The vase has a dark, possibly marbled or patterned base.\n- To the left, a person with dark hair is partially visible, sitting at a table. They appear to be wearing a light-colored top or dress.\n- Behind the bouquet, another person is seated, wearing glasses and a dark top. Their face is not clearly visible.\n- To the right, a third person is partially visible, with dark hair and wearing a dark top. They are also seated.\n- The table appears to be covered with a light-colored tablecloth. In the lower left corner, a dark object, possibly a handbag or a folded item, is on the table.\n- The background is indistinct, but there are hints of other people and possibly a room interior.\n\nThe people are seated at a table, suggesting a social gathering or event. The red flowers are the most prominent object in the foreground. No specific actions are clearly visible, but the arrangement implies they are all present and seated together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f4fbce82edd64d26-n7-n11.json",
+    "source_sha256": "197384fc828bba81c9397b5fcd63eb6e55017957614b2ef678c439c9b13f1677"
+  },
+  "utc": "2026-12-08T13:55:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738149,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":401,\"total_tokens\":413,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-etdF8jsIqBPEPmIbUisUqWThQMVh85DL\",\"timings\":{\"cache_n\":0,\"prompt_n\":401,\"prompt_ms\":107.176,\"prompt_per_token_ms\":0.2672718204488778,\"prompt_per_second\":3741.5092931253266,\"predicted_n\":12,\"predicted_ms\":157.099,\"predicted_per_token_ms\":14.281727272727272,\"predicted_per_second\":70.01954181758}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

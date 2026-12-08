@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.65235,0.04309,0.95414,0.95429]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04702,0.15798,0.23891,0.6064]}]\nDescription: This image shows a group of people, some of whom appear to be athletes or involved in a sporting event, and a close-up of a person wearing a racing helmet.\n\n**Visible Objects and People:**\n\n*   **People in the background:** There are several adults standing in the background, some of whom are dressed in casual or athletic attire. They are positioned behind a barrier or railing.\n*   **The person in the foreground:** This person is wearing a white racing helmet with the logo \"uvex\" visible on it. They are also wearing a white and blue top that has the text \"FRANÇAISE DES JEUX\" printed on it. This person is positioned closest to the viewer, in the lower half of the frame.\n*   **Barriers/Railings:** There are metal barriers or railings separating the foreground action from the background group of people.\n\n**Relationships and Actions:**\n\n*   The person in the foreground (wearing the helmet) appears to be moving or positioned in the immediate foreground, possibly participating in or observing an event.\n*   The people in the background are standing behind the barriers, observing the scene or waiting.\n*   There is no clear action depicted where one person is actively doing something *to* another person. The relationship is one of separation (by the barrier) and observation (the background people watching the foreground activity).\n\n**Summary:**\n\nThe image captures a scene where an individual in racing gear is prominent in the foreground, separated from a group of onlookers standing behind a barrier in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n6.json",
+    "source_sha256": "bacef35d7ce45de778022acc81443587f4386b4a767a33ee1ad847603751000b"
+  },
+  "utc": "2026-12-08T13:59:39Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738379,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":473,\"total_tokens\":485,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dA4QimAUOszZCLAh8KD2b6JCzarXDRSU\",\"timings\":{\"cache_n\":0,\"prompt_n\":473,\"prompt_ms\":115.862,\"prompt_per_token_ms\":0.24495137420718816,\"prompt_per_second\":4082.442906216016,\"predicted_n\":12,\"predicted_ms\":157.139,\"predicted_per_token_ms\":14.285363636363638,\"predicted_per_second\":70.00171822399277}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

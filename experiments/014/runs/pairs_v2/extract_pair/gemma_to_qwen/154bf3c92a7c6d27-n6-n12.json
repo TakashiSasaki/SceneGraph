@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.54926,0.04707,0.95196,0.95301]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04876,0.36769,0.23285,0.70322]}]\nDescription: In the image, there are several visible objects and people.\n\n**People:**\n*   There is a person on a bicycle, who appears to be a child or young person, wearing a green top. This person is riding the bicycle.\n*   There is another person standing on the right side of the image, wearing a red hooded sweatshirt. This person is standing.\n*   There is a partial view of another person's head and shoulders in the foreground at the bottom of the image.\n\n**Objects:**\n*   There is a bicycle being ridden by the person in green.\n*   There is a building facade in the background, featuring large wooden doors and stone or stucco walls.\n*   There is a blue and white circular sign visible on the building facade on the left.\n\n**Relationships and Actions:**\n*   The person in green is operating the bicycle.\n*   The person in the red hoodie is standing near the bicycle and the building.\n*   The partial person in the foreground is positioned in front of the other figures.\n\nThe setting appears to be an outdoor paved area in front of a building.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n6-n12.json",
+    "source_sha256": "a1b12002cdf427c8d8e4cd65ad56a16e859f43c2fc5bb07e70998d8a5fa1d032"
+  },
+  "utc": "2026-12-08T13:57:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n12\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n12\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738267,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":104,\"prompt_tokens\":388,\"total_tokens\":492,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-WqeGcdHOChD7X1whUip21ppY8awx7IF8\",\"timings\":{\"cache_n\":0,\"prompt_n\":388,\"prompt_ms\":143.499,\"prompt_per_token_ms\":0.36984278350515465,\"prompt_per_second\":2703.8515947846327,\"predicted_n\":104,\"predicted_ms\":1331.057,\"predicted_per_token_ms\":12.922883495145632,\"predicted_per_second\":77.38211060833608}}",
+  "finish_reason": "stop",
+  "seconds": 1.5
+}

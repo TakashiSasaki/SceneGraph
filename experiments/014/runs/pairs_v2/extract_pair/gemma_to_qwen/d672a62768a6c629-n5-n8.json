@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04568,0.11382,0.77278,0.95068]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.4577,0.04627,0.95456,0.76304]}]\nDescription: This image is a photograph featuring at least two people.\n\n**Visible Objects and People:**\n\n*   **Person 1 (Foreground):** This person is closer to the camera and appears to be a man with dark hair. He is wearing a dark jacket or coat over what looks like a shirt with horizontal stripes (possibly light and dark colors). He is smiling or looking engaged.\n*   **Person 2 (Background):** This person is further back and slightly out of focus. They appear to be a person with light or reddish-brown hair. They are wearing a light blue top.\n*   **Foreground Object (Bottom):** There is a white object dominating the bottom portion of the image. It has some visible text or markings, including the letters \"FRAN\" on the right side. This object appears to be a piece of equipment or material, possibly a banner, table covering, or part of a display.\n\n**Relationships and Actions:**\n\n*   The two people are positioned relative to each other in the frame, with Person 1 in the foreground and Person 2 in the background.\n*   No specific actions are clearly depicted between the people; they appear to be present in the same setting. Person 1 is looking toward the viewer or slightly off-camera, and Person 2 is looking forward.\n*   The foreground object is situated in front of both individuals.\n\n**Summary:**\n\nThe image shows two individuals—one prominent in the foreground and one less distinct in the background—in what appears to be an indoor setting. They are positioned near a large white object in the bottom of the frame. No direct interaction or action between the people is clearly visible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n5-n8.json",
+    "source_sha256": "4878d1ed0056ab6bb97b6ce2f8991b4b996e5da09da8c2ca993fdb72594158c2"
+  },
+  "utc": "2026-12-08T13:59:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738389,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":495,\"total_tokens\":507,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gTxwBP34BEOsURWUeIyFdKF5uXVFMwAA\",\"timings\":{\"cache_n\":0,\"prompt_n\":495,\"prompt_ms\":118.002,\"prompt_per_token_ms\":0.2383878787878788,\"prompt_per_second\":4194.8441551838105,\"predicted_n\":12,\"predicted_ms\":158.605,\"predicted_per_token_ms\":14.418636363636363,\"predicted_per_second\":69.35468617004508}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

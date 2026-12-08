@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.047,0.0461,0.23508,0.95346]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.83184,0.0461,0.95258,0.10964]}]\nDescription: This image shows a group of people, likely in a public or organized setting, given the presence of what appears to be a banner or sign in the foreground.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   On the left, there is a person with dark hair wearing a light-colored top.\n    *   In the center-left, there is a person wearing a light gray or beige collared shirt and a dark cap.\n    *   In the center-right, there is a younger person (possibly a child or young adult) wearing a dark top with some red markings.\n    *   On the right, there is an adult wearing a dark top and a red apron or vest.\n    *   In the immediate foreground, there is a person whose head and shoulders are visible, wearing a white cap with black lettering (\"ex\").\n*   **Structure/Barrier:** There is a dark metal railing or barrier running across the middle ground of the image.\n*   **Banner/Sign:** In the bottom right foreground, there is a large blue surface with white text that appears to start with \"fran\".\n\n**Relationships and Actions:**\n\n*   The people are positioned near or behind the metal railing.\n*   The person in the foreground (with the white cap) is positioned closest to the viewer, looking toward the right.\n*   The other individuals are standing behind or near the railing.\n*   No specific actions between the people are clearly discernible; they appear to be standing or observing.\n*   The banner/sign is positioned in front of the people on the right side.\n\n**Summary:**\n\nThe image captures a group of people standing near a metal barrier, with a large blue banner visible in the foreground on the right. The individuals are positioned relative to each other and the barrier, but their specific interactions are not clear.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n9-n12.json",
+    "source_sha256": "db15974efb2c886643cd866e2c85648bb353249173f20ffabc6acd245e8661fb"
+  },
+  "utc": "2026-12-08T14:20:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739636,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":555,\"total_tokens\":570,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-DpoDngCMH4n3nFukNBZDwCPfdWCnhU7t\",\"timings\":{\"cache_n\":0,\"prompt_n\":555,\"prompt_ms\":154.562,\"prompt_per_token_ms\":0.2784900900900901,\"prompt_per_second\":3590.7920446163994,\"predicted_n\":15,\"predicted_ms\":264.174,\"predicted_per_token_ms\":18.869571428571426,\"predicted_per_second\":52.9953742609038}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.13133,0.05153,0.79588,0.70124]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.05064,0.55294,0.95252,0.94841]}]\nDescription: This image shows a decorative display, likely a centerpiece or part of a larger arrangement.\n\nThe visible objects include:\n*   A white, fluffy, cloud-like or tiered object, which appears to be the main focus.\n*   Two small figures, resembling dolls or figurines, positioned on top of the white object. One figure appears to be wearing a yellow/orange top, and the other is wearing a white top.\n*   A dark, curved, arch-like structure behind the white object, which has a textured or beaded edge.\n*   A light-colored, leafy or floral arrangement visible in the upper right corner.\n*   A round, gray or dark-colored base upon which the white object rests.\n*   A larger, translucent or light-colored glass or plastic pedestal/stand underneath the gray base.\n\n**Relationships and Actions:**\n\n*   The two small figures are positioned *on* the white, fluffy object.\n*   The white object is resting *on* the round, gray base.\n*   The gray base is supported *by* the larger, translucent pedestal.\n*   The dark, curved structure is positioned *behind* the white object.\n*   The floral arrangement is positioned *next to* or *behind* the main display, in the upper right area.\n\nNo specific actions are depicted where one object is actively doing something *to* another object, other than the static arrangement of the items.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n5-n11.json",
+    "source_sha256": "a45a2e47fbaf451b8324bef410d887246f9c9acfdfb17ec5fe70071be784dc56"
+  },
+  "utc": "2026-12-08T14:02:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738556,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":451,\"total_tokens\":463,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-SDSdGHr5mDGR0qTUzpLZYC3flwy76jdA\",\"timings\":{\"cache_n\":0,\"prompt_n\":451,\"prompt_ms\":122.529,\"prompt_per_token_ms\":0.2716829268292683,\"prompt_per_second\":3680.761289164198,\"predicted_n\":12,\"predicted_ms\":158.174,\"predicted_per_token_ms\":14.379454545454546,\"predicted_per_second\":69.54366710078773}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

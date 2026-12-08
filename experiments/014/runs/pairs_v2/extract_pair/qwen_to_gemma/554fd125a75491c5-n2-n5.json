@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.3791,0.0,0.94992,0.44463]},{\"id\":\"n5\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.63461,0.19609,0.94989]}]\nDescription: The image shows a cluttered work surface, likely a table or floor, with several items.\n\n- A stack of light-colored wooden panels is in the foreground. The top panel has a small, dark mark on it, possibly a nail or a mark from a tool. The panels appear to be plywood or similar construction wood.\n- Behind the wood, there is a clear plastic bottle, possibly a water bottle, with a label that is partially visible. The label has some text, including the word “UL” and “DISPOSABLE” or similar, suggesting it might be a disposable product.\n- To the right of the bottle, there is a metallic object, possibly a tool handle or a piece of metal rod, lying on the surface.\n- The surface itself is dirty and has visible dust, debris, and smudges, suggesting it’s a work area.\n- In the bottom right corner, there is a white, crumpled object, possibly a cloth or paper, and a black object that might be a cap or a small tool.\n\nThere is no clear indication of who is doing what to whom, as no people are visible in the image. The objects appear to be stationary, and no actions are being performed. The scene suggests a workshop or a DIY project area, but no specific actions or relationships between people and objects are evident.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\554fd125a75491c5-n2-n5.json",
+    "source_sha256": "4968e3ea12d446cd4d5426a33c4db131f09867d7e1351877a10c6a27b860e5c4"
+  },
+  "utc": "2026-12-08T14:12:14Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739134,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":431,\"total_tokens\":446,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-zZ1T1hO7aWZRPyChGGVbIKg0TSc70G7Z\",\"timings\":{\"cache_n\":0,\"prompt_n\":431,\"prompt_ms\":130.526,\"prompt_per_token_ms\":0.30284454756380513,\"prompt_per_second\":3302.0241178002843,\"predicted_n\":15,\"predicted_ms\":271.178,\"predicted_per_token_ms\":19.369857142857143,\"predicted_per_second\":51.626606878139086}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

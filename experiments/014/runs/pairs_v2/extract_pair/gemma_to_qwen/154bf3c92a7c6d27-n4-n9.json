@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04591,0.04547,0.12172,0.63097]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.86115,0.04547,0.95445,0.95414]}]\nDescription: This image shows a group of people outdoors, likely on a paved area or street.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   One person in the foreground, wearing a gray long-sleeved shirt, is prominently featured. This person appears to be standing or walking.\n    *   To the left, there is a person wearing a light-colored top and dark pants, who seems to be standing near some bicycles.\n    *   Further back, there are several other people standing or walking. Some are wearing casual clothing.\n    *   In the background, there are buildings visible, suggesting an urban or town setting.\n*   **Bicycles:** At least two bicycles are visible near the person on the left. They appear to be parked or being held.\n*   **Ground/Setting:** The ground is paved (asphalt or concrete). In the background, there are trees and buildings.\n\n**Relationships and Actions:**\n\n*   The person in the gray shirt is positioned centrally and is the most clearly visible subject.\n*   The person on the left is near the bicycles.\n*   The other people in the background are situated further away from the main foreground action.\n*   No specific actions of interaction (like touching, handing something to, or actively directing) are clearly discernible between the individuals. They appear to be present in the same space.\n\n**Summary of Interactions:**\n\nIt is not certain what any specific person is doing to any other person. They are all present in the same outdoor environment.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n4-n9.json",
+    "source_sha256": "d8856ead759c543f054a44438b0c01e64dcd1ac7bc4306edd2fc1f594b6e4d06"
+  },
+  "utc": "2026-12-08T13:57:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738257,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":475,\"total_tokens\":487,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1K7AC8efFvKKzuGp24M9Ru9sbwJB3Ihr\",\"timings\":{\"cache_n\":0,\"prompt_n\":475,\"prompt_ms\":118.449,\"prompt_per_token_ms\":0.24936631578947369,\"prompt_per_second\":4010.164712239023,\"predicted_n\":12,\"predicted_ms\":160.382,\"predicted_per_token_ms\":14.580181818181819,\"predicted_per_second\":68.58625032734346}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

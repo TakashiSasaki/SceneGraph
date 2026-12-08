@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.22439,0.04549,0.67851,0.6661]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.0,0.30408,0.95098,0.95424]}]\nDescription: This image depicts a scene with several visible objects and figures.\n\n**Visible Objects and Figures:**\n\n*   **A man:** This man is seated on a horse. He is wearing a hat and appears to be dressed in rustic or historical clothing. He is gesturing with his right arm extended toward the right side of the image.\n*   **A horse:** This is a light-colored horse upon which the man is riding.\n*   **A dog (small):** A small, dark-colored dog is visible on the ground in the foreground, near the horse's legs.\n*   **A dog (medium/large):** Another dog, appearing slightly larger or more substantial than the small dog, is visible near the small dog.\n*   **A partial figure (far right):** On the far right edge of the image, there is a partial view of another figure, possibly a person, holding a long stick or pole.\n\n**Relationships and Actions:**\n\n*   The **man** is **riding** the **horse**.\n*   The **man** is **gesturing** with his arm.\n*   The **dogs** are **on the ground** near the **horse**.\n*   The **partial figure** on the right is **holding** a stick or pole.\n\n**Summary of Interactions:**\n\nThe man is mounted on the horse and appears to be directing or pointing something off-frame. The dogs are accompanying the group on the ground. The relationship between the man and the dogs is not explicitly shown (e.g., whether he is leading them), but they are in close proximity to the horse.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\a9e4e1c802bcaee5-n1-n5.json",
+    "source_sha256": "3bf267fd1d82abe37056f5923cfeac98211b54542ddeabe0a5ec15f1924233f2"
+  },
+  "utc": "2026-12-08T14:19:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739577,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":54,\"prompt_tokens\":498,\"total_tokens\":552,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Etfru0ENWWrtKTngfMeLWlNwfHhfeRiq\",\"timings\":{\"cache_n\":0,\"prompt_n\":498,\"prompt_ms\":151.502,\"prompt_per_token_ms\":0.30422088353413657,\"prompt_per_second\":3287.0853190056896,\"predicted_n\":54,\"predicted_ms\":974.42,\"predicted_per_token_ms\":18.385283018867923,\"predicted_per_second\":54.391330227212094}}",
+  "finish_reason": "stop",
+  "seconds": 1.1559999999590218
+}

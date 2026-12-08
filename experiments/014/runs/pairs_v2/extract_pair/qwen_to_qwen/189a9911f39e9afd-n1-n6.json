@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04889,0.04823,0.97981,0.97026]},{\"id\":\"n6\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.88692,0.71744,1.0,1.0]}]\nDescription: The image shows a table covered with a white, two-tiered tablecloth that drapes over the table’s edges and hangs down to the floor. The tablecloth has a visible seam or edge detail along its lower hem.\n\nOn the table, there are several decorative items:\n\n- A white, ornate cake stand with a scalloped edge sits in the center.\n- To the left of the cake stand, there is a clear glass object, possibly a small vase or decorative glass, with a blue fabric or ribbon draped over it.\n- To the right of the cake stand, there is a tall, clear glass vase or container.\n- On either side of the cake stand, there are two identical silver-colored candlesticks or decorative holders, placed symmetrically.\n\nThe table is set against a plain wall, and the floor is a dark red or maroon color. The tablecloth covers the table completely, and the items are arranged on top of it. There is no indication of any human activity or interaction; the objects are stationary and arranged for display.\n\nNo one is doing anything to anyone. The objects are static and arranged for presentation.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n1-n6.json",
+    "source_sha256": "870158eb73b18663f02fb75b8e9f005874fc4c7af1ad1cbe5f47f2386122110b"
+  },
+  "utc": "2026-12-08T13:54:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738091,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":380,\"total_tokens\":392,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7sfxEpkTZ5cUamrNrad5YW6Xl5Y4ydyb\",\"timings\":{\"cache_n\":0,\"prompt_n\":380,\"prompt_ms\":97.561,\"prompt_per_token_ms\":0.2567394736842105,\"prompt_per_second\":3894.9990262502433,\"predicted_n\":12,\"predicted_ms\":165.73,\"predicted_per_token_ms\":15.066363636363635,\"predicted_per_second\":66.37301635189766}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

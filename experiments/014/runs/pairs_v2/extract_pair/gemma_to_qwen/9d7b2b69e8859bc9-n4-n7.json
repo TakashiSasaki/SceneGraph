@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.6292,0.0,0.9545,0.95172]},{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04588,0.0,0.23818,0.87654]}]\nDescription: This image is a close-up, shallow depth-of-field photograph featuring several objects, primarily related to dining or a formal setting.\n\n**Visible Objects:**\n\n*   **Wine Glasses:** There are multiple wine glasses visible. One large, prominent glass in the upper right is in sharp focus, showing reflections. Several other glasses are visible in the background and foreground, some blurred.\n*   **Table Setting/Surface:** The objects are resting on a light-colored surface, likely a tablecloth or table.\n*   **Floral Arrangement:** In the background, there is a blurred arrangement of flowers, featuring green foliage and clusters of purple/mauve flowers.\n*   **Paper/Menu:** In the lower foreground, there is a piece of paper, possibly a menu, with visible text that includes the word \"NEWFRON\" (or similar).\n*   **Other Objects (Background):** There are some indistinct, lighter-colored objects in the middle ground, possibly part of the table setting or serving ware.\n\n**Relationships and Actions:**\n\n*   The wine glasses are positioned on the table surface.\n*   The floral arrangement is situated behind the wine glasses and table setting.\n*   The paper/menu is lying on the table surface in the foreground.\n*   No specific actions are depicted where one object is actively doing something *to* another object. The objects are arranged in a static scene.\n\n**Summary:**\n\nThe image shows a collection of wine glasses, a floral arrangement, and a menu resting on a table. The wine glasses are the most clearly defined objects in the foreground and middle ground.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n4-n7.json",
+    "source_sha256": "1332c2e19db680fd0939c538c52b26bb89f0d0f17d9c9920ba746ac625c4305d"
+  },
+  "utc": "2026-12-08T14:01:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738471,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":475,\"total_tokens\":487,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-RIohVUICEtPN09cBhR2kfPjKGlhqJi3b\",\"timings\":{\"cache_n\":0,\"prompt_n\":475,\"prompt_ms\":117.294,\"prompt_per_token_ms\":0.24693473684210526,\"prompt_per_second\":4049.6530086790463,\"predicted_n\":12,\"predicted_ms\":157.816,\"predicted_per_token_ms\":14.346909090909092,\"predicted_per_second\":69.7014244436559}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

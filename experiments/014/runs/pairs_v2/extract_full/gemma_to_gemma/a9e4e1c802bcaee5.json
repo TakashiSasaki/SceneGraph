@@ -1,0 +1,81 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.168,0.272,0.508,0.692]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.708,0.436,0.935,0.899]},{\"id\":\"n3\",\"label\":\"dog\",\"bbox\":[0.435,0.827,0.685,0.947]},{\"id\":\"n4\",\"label\":\"dog\",\"bbox\":[0.522,0.783,0.703,0.91]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox\":[0.0,0.447,0.712,0.887]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox\":[0.298,0.272,0.397,0.33]}]\nDescription: In this image, there are several visible objects and figures in an outdoor setting.\n\nThere is a man riding a light-colored horse. The rider is wearing a hat and appears to be gesturing with his right arm extended toward the right side of the image. The horse is standing, and the rider is seated on its back.\n\nTo the right of the horse, there is another man standing on the ground. This man is wearing a hat and appears to be looking toward the horse and rider. He is holding a thin stick or rod in his right hand, which extends toward the ground near the horse.\n\nIn the foreground, near the ground between the horse and the standing man, there are two dogs. One dog is larger and lighter in color, and the other dog is smaller and darker in color. They are positioned on the ground.\n\nThe setting appears to be a somewhat open, earthy area under a cloudy sky.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\a9e4e1c802bcaee5-description.json",
+    "source_sha256": "9d16c886d61e86c8f27ebcc82c306d56ae8111402d336431df2cefe1d36f2159"
+  },
+  "utc": "2026-12-08T14:26:06Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\\"subject_id\\\": \\\"n1\\\", \\\"predicate\\\": \\\"riding\\\", \\\"object_id\\\": \\\"n5\\\"},\\n    {\\\"subject_id\\\": \\\"n1\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n6\\\"},\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n6\\\"},\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"holding\\\", \\\"object_id\\\": \\\"n4\\\"}\\n  ]\\n}\"}}],\"created\":1796739968,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":130,\"prompt_tokens\":467,\"total_tokens\":597,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Nba19NChqcYpiFbdQhgm7LoMjtXyvkNr\",\"timings\":{\"cache_n\":0,\"prompt_n\":467,\"prompt_ms\":104.332,\"prompt_per_token_ms\":0.22340899357601712,\"prompt_per_second\":4476.095541157076,\"predicted_n\":130,\"predicted_ms\":2174.714,\"predicted_per_token_ms\":16.8582480620155,\"predicted_per_second\":59.31814482272152}}",
+  "finish_reason": "stop",
+  "seconds": 2.3119999999180436
+}

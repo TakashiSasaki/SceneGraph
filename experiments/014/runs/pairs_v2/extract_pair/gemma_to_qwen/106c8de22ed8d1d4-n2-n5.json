@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.0,0.04852,0.3348,0.9978]},{\"id\":\"n5\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.81915,0.56052,0.95084,1.0]}]\nDescription: In this image, there are several visible objects and elements.\n\n**Objects:**\n\n*   **A person:** Only the torso, arms, and hands of a person are visible. This person is wearing a white, collared shirt and a black and white striped apron or waist covering.\n*   **A table setting:** In the foreground, there is a white tablecloth covering a table. On this table, there is a square white plate holding a serving of food (which appears to be meat and vegetables). Next to the plate are two clear drinking glasses and a knife and fork resting on the tablecloth.\n*   **Furniture (in the background):** To the left, there is a wooden chair with a brown upholstered seat. Behind the chair, there is another table covered with a white cloth, upon which some small dishes or food items are visible.\n\n**Relationships and Actions:**\n\n*   The person is positioned behind the table setting, suggesting they might be serving or preparing to serve the food.\n*   The hands of the person are visible near the waistline, resting on the apron/waist covering.\n*   The food is placed on the plate on the table.\n*   The glasses, knife, and fork are arranged on the table near the plate.\n*   The chair and the background table are situated behind the main foreground table.\n\n**Who does what to whom:**\n\n*   The image does not show any direct action being performed *by* the person *to* another visible person. The person appears to be in a service or preparation role relative to the food on the table.\n*   The person is wearing the apron, which is worn by the person themselves.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n2-n5.json",
+    "source_sha256": "138471cf4bf1f425f073e247e24d7c3bd80ab1edaa4e932363271b90e4337639"
+  },
+  "utc": "2026-12-08T14:02:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738566,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":495,\"total_tokens\":507,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-I6aUsDgjr6K4hhy99gor33wZGSdFWepd\",\"timings\":{\"cache_n\":0,\"prompt_n\":495,\"prompt_ms\":116.783,\"prompt_per_token_ms\":0.23592525252525254,\"prompt_per_second\":4238.630622607742,\"predicted_n\":12,\"predicted_ms\":158.645,\"predicted_per_token_ms\":14.422272727272729,\"predicted_per_second\":69.33719940748212}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

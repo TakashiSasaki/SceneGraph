@@ -1,0 +1,83 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.21,0.0,0.637,0.76]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.097,0.0,0.264,0.268]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.712,0.053,0.75,0.203]},{\"id\":\"n4\",\"label\":\"person\",\"bbox\":[0.8,0.058,0.853,0.203]},{\"id\":\"n5\",\"label\":\"person\",\"bbox\":[0.769,0.128,0.799,0.203]},{\"id\":\"n6\",\"label\":\"bicycle\",\"bbox\":[0.0,0.35,0.654,0.903]},{\"id\":\"n7\",\"label\":\"bicycle\",\"bbox\":[0.05,0.108,0.287,0.343]}]\nDescription: In the image, a person wearing a blue t-shirt and dark pants is standing next to a pink bicycle. The person appears to be holding or interacting with the bicycle, as their hands are near the handlebars.\n\nThe bicycle is pink and has black tires. It is resting on a paved surface.\n\nIn the background, there are several other elements:\n*   To the left, there is a wooden structure, possibly a building or fence, and a person wearing a striped shirt is visible near it, seemingly standing or walking.\n*   Further in the background, there is greenery, including trees and grass.\n*   On the right side of the background, there are a few other people visible in the distance.\n\nThe overall scene takes place outdoors on a paved path or road.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\30bb036c85129c7d-description.json",
+    "source_sha256": "919f5f3186280bcd4e9c5084e530d07d3e270b671a3df656af426930f94c7434"
+  },
+  "utc": "2026-12-08T14:26:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739972,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":56,\"prompt_tokens\":468,\"total_tokens\":524,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5Zvo7zBi7vXKlCnp0f5dHR724E7jG6b7\",\"timings\":{\"cache_n\":0,\"prompt_n\":468,\"prompt_ms\":139.478,\"prompt_per_token_ms\":0.29802991452991456,\"prompt_per_second\":3355.36787163567,\"predicted_n\":56,\"predicted_ms\":1078.969,\"predicted_per_token_ms\":19.617618181818184,\"predicted_per_second\":50.97458777777675}}",
+  "finish_reason": "stop",
+  "seconds": 1.2340000001713634
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04831,0.04787,0.7441,0.95229]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.21241,0.07313,0.95415,0.95229]}]\nDescription: In the image, there are several people visible in what appears to be an indoor setting, possibly a meeting or presentation.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four people visible.\n    *   One man, seated, wearing a light pink or salmon-colored dress shirt and dark trousers. He is looking towards the right side of the image.\n    *   One woman, seated next to the man, with blonde hair, wearing a dark top. She is looking towards the man or slightly past him.\n    *   Two other individuals are partially visible in the foreground, seen from behind, suggesting they are seated facing the main group. One has a shaved or bald head, and the other is mostly obscured.\n*   **Objects:**\n    *   A dark piece of furniture, likely a chair or sofa, on which the man and woman are seated.\n    *   A light-colored table or surface in the lower left corner.\n    *   A dark object, possibly a folder or binder, resting on the table in the lower left.\n    *   A small, light-colored object (perhaps a piece of paper or a small book) resting on the table.\n    *   The man is holding a dark object, possibly a folder or tablet, in his lap.\n\n**Relationships and Actions:**\n\n*   The man and woman are seated next to each other on the dark furniture.\n*   The man appears to be engaged in conversation or listening, as he is looking towards the right.\n*   The woman is seated beside him, also appearing attentive.\n*   The two people in the foreground are seated in front of the man and woman, facing them.\n*   No specific action of one person directly acting upon another is clearly discernible; they appear to be participating in a shared event or discussion.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n5-n6.json",
+    "source_sha256": "98174044c540df8e0b5af9fba07407c4cee38fc7d1506404399f4a2663ab5996"
+  },
+  "utc": "2026-12-08T13:59:02Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738342,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":528,\"total_tokens\":540,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xa0roNF7jkkGHCTltXJCsslXP3nno52L\",\"timings\":{\"cache_n\":0,\"prompt_n\":528,\"prompt_ms\":127.936,\"prompt_per_token_ms\":0.24230303030303033,\"prompt_per_second\":4127.0635317658825,\"predicted_n\":12,\"predicted_ms\":158.417,\"predicted_per_token_ms\":14.401545454545454,\"predicted_per_second\":69.43699224199423}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

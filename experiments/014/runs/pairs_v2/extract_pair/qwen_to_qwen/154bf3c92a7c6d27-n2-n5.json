@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04724,0.26254,0.95458,1.0]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.27408,0.04763,0.41342,0.17205]}]\nDescription: A young child with blonde hair in a braid is sitting on a light green bicycle, wearing a purple long-sleeved shirt and black pants with light blue socks. The child is looking forward, as if preparing to ride or having just stopped. The bicycle has a black front wheel and a black rear fender.\n\nTo the left, a person in a gray shirt and jeans is standing next to the child, holding the handlebars of the bicycle, possibly helping or steadying it.\n\nIn the background, a person on a bicycle is riding away from the camera. Further back, a man in a red hoodie and dark pants is walking away, holding hands with a woman in a black jacket and blue jeans. They are walking away from the camera down a paved street.\n\nThe setting is an urban street with buildings and a sidewalk visible. The scene appears to be a quiet, everyday moment on a sunny day.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n2-n5.json",
+    "source_sha256": "6e6c4b837b47a951b7c4c1438757dbc4a93a7d0bd9fd90fa475ef2321a95cb9a"
+  },
+  "utc": "2026-12-08T13:49:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737786,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":338,\"total_tokens\":350,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-g7VxHjJjCTcS14AxaviMnMOU6Bm7KUu6\",\"timings\":{\"cache_n\":0,\"prompt_n\":338,\"prompt_ms\":91.901,\"prompt_per_token_ms\":0.271896449704142,\"prompt_per_second\":3677.8707522225004,\"predicted_n\":12,\"predicted_ms\":157.696,\"predicted_per_token_ms\":14.336,\"predicted_per_second\":69.75446428571429}}",
+  "finish_reason": "stop",
+  "seconds": 0.2820000001229346
+}

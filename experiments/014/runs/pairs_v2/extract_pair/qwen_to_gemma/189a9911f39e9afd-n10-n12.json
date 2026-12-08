@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.74873,0.04829,0.95433,0.90646]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04743,0.6204,0.55456,0.95206]}]\nDescription: The image shows several decorative items arranged on a flat surface, likely a shelf or table.\n\n- On the left, there is a bright blue, somewhat rounded object, possibly a ceramic or plastic figurine or ornament, partially visible.\n- In the center, there is a three-tiered cake stand. The bottom tier is white with a decorative, lacy, pierced edge. The middle and top tiers are clear glass. The top tier holds a small wedding cake topper, which depicts a bride and groom in wedding attire, with the bride wearing a veil and the groom in a suit. The topper is placed on a small, round, silver-colored plate.\n- To the right of the cake stand, there is a tall, slender, clear glass vase with a narrow neck and a wider base. It contains a single green stem, possibly a plant or a decorative element.\n- Further to the right, there is a tall, silver-colored candlestick holder with a decorative base and a flat top for a candle. It is empty.\n\nThe objects are arranged side by side, with the cake stand in the center, the blue object to its left, the vase and candlestick to its right. There is no visible interaction or movement between any of the objects; they are all stationary and arranged for display.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n10-n12.json",
+    "source_sha256": "e0f2c05b10ff0442557235d2a73779a840cc1777dd46d119e284d26d7321b7ba"
+  },
+  "utc": "2026-12-08T14:13:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739239,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":430,\"total_tokens\":445,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-M4Ff7QITAVRX93e26cQY7EsDLfMHhgJT\",\"timings\":{\"cache_n\":0,\"prompt_n\":430,\"prompt_ms\":127.553,\"prompt_per_token_ms\":0.2966348837209302,\"prompt_per_second\":3371.14767978801,\"predicted_n\":15,\"predicted_ms\":269.298,\"predicted_per_token_ms\":19.23557142857143,\"predicted_per_second\":51.98701809890901}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

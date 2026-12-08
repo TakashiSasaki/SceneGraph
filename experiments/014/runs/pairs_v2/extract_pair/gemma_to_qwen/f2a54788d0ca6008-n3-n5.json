@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.70935,0.0,0.95371,0.40897]},{\"id\":\"n5\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.04608,0.0,0.6628,0.95108]}]\nDescription: In this image, there are several visible objects and elements:\n\n**Objects:**\n\n*   **People:** There is at least one person visible, whose torso and legs are prominent. This person is wearing a light-colored (likely white) long-sleeved shirt and dark pants.\n*   **Chairs:** There are multiple chairs visible. Some are dark-colored, and at least one prominent chair in the foreground has a dark green or teal curved backrest.\n*   **Ground/Surface:** The objects are situated on an outdoor surface, which appears to be dirt or patchy ground with some sunlight and shadows.\n\n**Relationships and Actions:**\n\n*   The person is seated in one of the chairs.\n*   The person's legs are positioned in front of the chair they are sitting on.\n*   The chairs are arranged around the area where the person is seated.\n\n**Who does what to whom:**\n\n*   The person is sitting *in* the chair. No other direct actions between the person and the chairs are clearly depicted beyond the act of sitting.\n\n**Uncertainties:**\n\n*   It is uncertain how many people there are, as only parts of one person are clearly visible.\n*   It is uncertain about the exact nature or purpose of the gathering, only that the person is seated outdoors among chairs.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n3-n5.json",
+    "source_sha256": "ce5835e4ec019e28de25fc47b148313e2ec6fde4f4fd7d44539e3fc5e2b50330"
+  },
+  "utc": "2026-12-08T13:59:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738366,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":416,\"total_tokens\":428,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-nalXGU5b8Vosejar4IFYAhhtaktf5QC6\",\"timings\":{\"cache_n\":0,\"prompt_n\":416,\"prompt_ms\":107.134,\"prompt_per_token_ms\":0.25753365384615384,\"prompt_per_second\":3882.9876603132525,\"predicted_n\":12,\"predicted_ms\":158.371,\"predicted_per_token_ms\":14.397363636363638,\"predicted_per_second\":69.45716071755561}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

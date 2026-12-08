@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.59584,0.04819,0.95375,0.99781]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04623,0.04819,0.25976,0.19294]}]\nDescription: This is a black-and-white photograph of five people posing together outdoors, likely on a set for a Western film or television show. They are seated on a wooden bench or platform in front of a rustic wooden building, possibly a saloon or barn, with a rocky or dirt background.\n\nFrom left to right:\n\n- A man in a wide-brimmed hat and dark jacket sits on the left. He is smiling broadly, looking toward the camera. He is wearing boots and has a scarf or bandana around his neck. He is seated on a wooden barrel or log, with his hands resting on his lap or the object.\n\n- A woman with long, wavy hair sits in the center. She is wearing a dark, off-the-shoulder dress with a light-colored, flowing fabric draped over her lap or legs. She is smiling and looking toward the right, at the man next to her. Her left hand is resting on her thigh, and her right hand is partially visible, possibly resting on her knee or the fabric.\n\n- A man stands behind the woman, partially obscured. He is wearing glasses and a dark, patterned shirt. He has his left arm around the woman’s shoulder, suggesting a supportive or protective gesture. He is looking toward the camera with a slight smile.\n\n- A man in a light-colored, wide-brimmed hat and a light jacket sits to the right of the woman. He is smiling and looking at the camera. He is wearing light-colored pants and boots, and his hands are resting on his lap or the bench. He has a belt and a shirt underneath his jacket.\n\n- A fifth person is partially visible on the far right, only showing part of their body, including a striped shirt and a hat. They are seated next to the man in the hat, but their face and full actions are not visible.\n\nThe people are arranged in a casual, posed group, suggesting a scene from a Western production. The man in the center is the focal point, with the others surrounding her. The man behind her has his arm around her, and the man on the far right is seated next to her. The man on the left is seated separately, and the fifth person is only partially visible. No one is actively doing anything to anyone else; they are all posing for the photo.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n4-n6.json",
+    "source_sha256": "09ab96916cca6c230f8397c89377dbd59cc7c100953df8e8a4fa3fcc8acab4c9"
+  },
+  "utc": "2026-12-08T14:11:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739069,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":644,\"total_tokens\":659,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-nd8CPM7l4g3q8qrauLlmHJ2qamtWqwwX\",\"timings\":{\"cache_n\":0,\"prompt_n\":644,\"prompt_ms\":165.889,\"prompt_per_token_ms\":0.2575916149068323,\"prompt_per_second\":3882.113943661123,\"predicted_n\":15,\"predicted_ms\":264.225,\"predicted_per_token_ms\":18.873214285714287,\"predicted_per_second\":52.98514523606774}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

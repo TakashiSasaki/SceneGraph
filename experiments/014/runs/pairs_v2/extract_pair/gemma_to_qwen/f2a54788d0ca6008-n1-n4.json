@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,0.697,0.958]},{\"id\":\"n4\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.417,0.167,1.0,0.999]}]\nDescription: In this image, a man is seated and appears to be interacting with some electronic equipment placed on a green, slatted outdoor table or bench.\n\n**Visible Objects and Relationships:**\n\n*   **Man:** A man with graying hair, wearing a red and white plaid shirt, is the central human figure. He is seated and leaning forward, focused on the equipment.\n*   **Equipment:** On the green surface in front of him, there is a piece of electronic equipment. Attached to this equipment are several black cables, some of which are coiled.\n*   **Table/Bench:** The equipment rests on a dark green, slatted outdoor piece of furniture, which has a curved backrest visible behind the man.\n*   **Background People:** In the background, there are other people visible. One person, wearing a white shirt, is seated at a dark, round table. Another person is partially visible to the right, wearing blue pants.\n\n**Actions and Interactions:**\n\n*   The man is actively engaged with the electronic equipment. His hands are positioned over the equipment, suggesting he is operating, setting up, or examining it.\n*   The relationship is one of **operator (the man) to device (the equipment)**. The man is performing an action *on* the equipment.\n\n**Uncertainties:**\n\n*   It is uncertain exactly what the man is doing with the equipment (e.g., testing it, connecting it, programming it).\n*   It is uncertain what the electronic equipment is specifically designed for.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f2a54788d0ca6008-n1-n4.json",
+    "source_sha256": "bbd75eb4ba95bf30c7c4c7770a59f88060c19d06e36975de2c34929d8b68cd52"
+  },
+  "utc": "2026-12-08T13:59:22Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738362,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":447,\"total_tokens\":459,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xOhIdJ0t4fKJERMtnJpfb2hLoZ5D2E9A\",\"timings\":{\"cache_n\":0,\"prompt_n\":447,\"prompt_ms\":107.264,\"prompt_per_token_ms\":0.2399642058165548,\"prompt_per_second\":4167.288186157519,\"predicted_n\":12,\"predicted_ms\":157.792,\"predicted_per_token_ms\":14.344727272727273,\"predicted_per_second\":69.71202595822348}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

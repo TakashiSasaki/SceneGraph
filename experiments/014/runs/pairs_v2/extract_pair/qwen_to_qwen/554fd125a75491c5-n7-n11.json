@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.04661,0.94041,0.95424]},{\"id\":\"n11\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.04661,0.94041,0.95424]}]\nDescription: The image shows a close-up of a wooden surface, likely a floor or a table, with a distinct diagonal line running from the top left to the bottom right. This line appears to be a seam or a joint, possibly where two pieces of wood meet or where a floorboard has been installed. The wood has a light, natural tone with visible grain patterns. The surface is slightly worn or dusty, and the lighting casts a soft shadow along the edge of the seam. No people, animals, or other objects are visible in the image. There is no indication of any action or interaction occurring.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\554fd125a75491c5-n7-n11.json",
+    "source_sha256": "f3bc115a05c0b3541f00d28446feb7ea7d0eb961c81e26f32dc61b5a1ef92e0a"
+  },
+  "utc": "2026-12-08T13:54:25Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738066,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":272,\"total_tokens\":284,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-4xejv4hF9zJ9H8XGqMkpMwPLAQOMU9ws\",\"timings\":{\"cache_n\":0,\"prompt_n\":272,\"prompt_ms\":80.238,\"prompt_per_token_ms\":0.29499264705882355,\"prompt_per_second\":3389.9150028664726,\"predicted_n\":12,\"predicted_ms\":158.817,\"predicted_per_token_ms\":14.437909090909091,\"predicted_per_second\":69.26210670142365}}",
+  "finish_reason": "stop",
+  "seconds": 0.26599999982863665
+}

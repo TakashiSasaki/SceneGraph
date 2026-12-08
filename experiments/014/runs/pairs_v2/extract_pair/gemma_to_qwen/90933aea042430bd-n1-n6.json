@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04819,0.95109,0.99781]},{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.27837,0.04819,0.86162,0.19294]}]\nDescription: This is a black and white photograph featuring one man seated.\n\n**Visible Objects and Relationships:**\n\n*   **Man:** The central figure is a man wearing a hat (a fedora or similar style) and a long-sleeved shirt or jacket. He is seated on what appears to be a wooden surface or bench.\n*   **Hat:** The man is wearing a dark hat on his head.\n*   **Clothing:** He is wearing a dark, long-sleeved top.\n*   **Seating Surface:** The man is sitting on a wooden structure.\n*   **Foreground:** In the immediate foreground, there is a textured, possibly rough surface, which might be ground or fabric.\n\n**Actions and Relationships:**\n\n*   **The Man:** The man is seated. He is smiling and looking directly toward the viewer (or the camera). His hands are resting in his lap or on his legs.\n*   **Interactions:** There are no visible interactions between the man and any other discernible person in the frame. The man is posing for the photograph.\n\n**Uncertainties:**\n\n*   The exact nature of the wooden surface he is sitting on is uncertain (it could be a bench, a crate, etc.).\n*   The texture of the material in the immediate foreground is uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n1-n6.json",
+    "source_sha256": "6cbe424aaca41b641c4072cddd7e637172cbbda2c6415e0a15e1b4e963424e39"
+  },
+  "utc": "2026-12-08T14:00:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738454,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":73,\"prompt_tokens\":419,\"total_tokens\":492,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-BC2W4eyshVDK829gQung0XkBzEHjGLbb\",\"timings\":{\"cache_n\":0,\"prompt_n\":419,\"prompt_ms\":103.073,\"prompt_per_token_ms\":0.2459976133651551,\"prompt_per_second\":4065.080088869054,\"predicted_n\":73,\"predicted_ms\":932.791,\"predicted_per_token_ms\":12.955430555555557,\"predicted_per_second\":77.18770871502834}}",
+  "finish_reason": "stop",
+  "seconds": 1.0619999999180436
+}

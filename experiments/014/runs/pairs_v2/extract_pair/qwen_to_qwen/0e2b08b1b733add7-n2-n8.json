@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.59086,0.0,0.952,0.95211]},{\"id\":\"n8\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.0,0.17143,0.4072]}]\nDescription: In the image, several people are gathered on a sidewalk next to a street, with bicycles and some personal items visible.\n\n- A man with dark, curly hair, wearing a beige t-shirt and dark pants, is sitting on a red bicycle. He has a black strap around his neck and a tattoo on his left arm. He is holding the handlebars of the bike, which has a yellow seat and a silver crankset. He appears to be looking at or interacting with someone nearby.\n\n- Standing to the right of the seated man is another person wearing a blue vest over a green shirt and camouflage pants. This person is holding a bicycle’s crankset and chainring in their right hand, as if they are showing or demonstrating something about the bike. They are also wearing bright green and white sneakers.\n\n- Behind the seated man, there is a group of people standing. One person, wearing a black top and shorts, is holding a black bag. Another person, wearing brown pants and a dark top, is standing next to them. A third person, wearing a green shirt and dark pants, is partially visible on the far right.\n\n- In the background, there are more bicycles. A pink bicycle is leaning against a brick wall on the left. Another bicycle with a blue frame is visible on the right.\n\n- On the sidewalk, there is a white and orange traffic cone, a brown leather bag, and a black bag lying on the ground.\n\nThe people appear to be gathered for some kind of event or activity involving bicycles, possibly a bike repair, a bike show, or a casual gathering. The seated man is on a bike, and the standing person is holding a bike part, suggesting they might be working on or demonstrating something about the bikes. No direct action is shown between the people, but their positions suggest interaction or shared focus on the bicycles.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n2-n8.json",
+    "source_sha256": "7768c09d865d6ac61789c1e075285391658363af0b681e43398711bc82df43eb"
+  },
+  "utc": "2026-12-08T13:50:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737829,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":518,\"total_tokens\":530,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-AN0d5AoXzCSYZNSroX5IRLrUrCpfYTLs\",\"timings\":{\"cache_n\":0,\"prompt_n\":518,\"prompt_ms\":134.386,\"prompt_per_token_ms\":0.2594324324324324,\"prompt_per_second\":3854.5681841858527,\"predicted_n\":12,\"predicted_ms\":160.662,\"predicted_per_token_ms\":14.605636363636364,\"predicted_per_second\":68.46671895034295}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

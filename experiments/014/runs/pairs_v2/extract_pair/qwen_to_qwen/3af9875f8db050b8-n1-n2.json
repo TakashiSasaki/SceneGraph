@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0,1.0,1.0]},{\"id\":\"n2\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.038,0.0,0.845,0.43]}]\nDescription: The image shows a man from the chest up, against a dark background. He is wearing a dark, woven hat with a wide brim and a patterned band around the crown. He also wears dark sunglasses and has a light-colored, possibly gray or white, goatee and mustache. His hair is long and light-colored, falling around his ears and shoulders.\n\nHe is wearing a dark t-shirt under an open, olive-green or brownish jacket. The jacket has a patch on the left chest that appears to say “J” or a similar letter, and there is some embroidery or writing on the left shoulder area that is partially visible.\n\nAround his neck, he wears a silver chain with a pendant that looks like a Viking-style axe or hammer (a “Mjölnir”).\n\nOver his shoulder, he is wearing a pink or reddish guitar strap, which has black stripes and small red dots along its edge. The strap is slung over his right shoulder and goes under his left arm.\n\nThere is no indication of any action or interaction between the man and other people or objects. He appears to be standing still, possibly on stage or in a dimly lit room. The lighting is focused on him, casting shadows and giving his face a reddish tint.\n\nNo one is doing anything to anyone else in the image. The man is simply present, wearing his attire.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\3af9875f8db050b8-n1-n2.json",
+    "source_sha256": "597ffd44888ff2365e4beee73f95e89266e2cc46d4bdb9cc12481b372cb60d2b"
+  },
+  "utc": "2026-12-08T13:53:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738000,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":412,\"total_tokens\":424,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-fevaANCLshxWySWpYoRs1V0SqXtl68hg\",\"timings\":{\"cache_n\":0,\"prompt_n\":412,\"prompt_ms\":112.644,\"prompt_per_token_ms\":0.2734077669902913,\"prompt_per_second\":3657.540570292248,\"predicted_n\":12,\"predicted_ms\":160.581,\"predicted_per_token_ms\":14.598272727272727,\"predicted_per_second\":68.50125481844054}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

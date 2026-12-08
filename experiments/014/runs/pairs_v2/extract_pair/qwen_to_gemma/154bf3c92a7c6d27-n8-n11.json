@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85598,0.04618,0.95404,0.80558]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0463,0.37573,0.26343,0.95173]}]\nDescription: The image shows a street scene with several people and bicycles.\n\n- A man in a grey long-sleeved shirt and blue jeans is riding a bicycle in the foreground, with his back to the camera. He is holding the handlebars and has a wire basket attached to the front.\n- To the left, another man wearing a cap and a striped shirt is sitting on a bicycle, looking toward the camera. He is smiling and appears to be waiting or resting.\n- In the middle distance, a person wearing a green shirt and dark pants is riding a bicycle with a basket on the front, moving away from the camera.\n- On the right side of the image, a group of four people is walking away from the camera. From left to right: a man in a red hoodie, a woman in a black jacket and blue jeans, a man in a blue and white striped shirt, and a woman in a white top and blue jeans, holding a black bag.\n- In the bottom right corner, the top of a child’s head with blonde hair is visible, suggesting the child is in the foreground, possibly sitting or standing.\n- In the background, there is a large stone building with arched windows and a wooden door. A blue circular sign with a white arrow is mounted on a post near the building.\n- The street is paved, and there are some green plants and trees visible on the left side of the image.\n\nThere is no clear indication of direct interaction or action between the people, except that the man in the foreground is riding his bicycle, and the man on the left is sitting on his bicycle. The group on the right is walking, and the child is in the foreground. The person in the middle distance is riding a bicycle away from the camera.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n8-n11.json",
+    "source_sha256": "b2b52a456b03eeff135392f4f6822d630736ede225a366ff9965d8a1d303a4b3"
+  },
+  "utc": "2026-12-08T14:05:48Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n8\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n8\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n11\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738750,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":96,\"prompt_tokens\":528,\"total_tokens\":624,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-J4FeyTuhHcHZCv4Whab1X9w6qzZWJFX1\",\"timings\":{\"cache_n\":0,\"prompt_n\":528,\"prompt_ms\":159.703,\"prompt_per_token_ms\":0.302467803030303,\"prompt_per_second\":3306.1370168375042,\"predicted_n\":96,\"predicted_ms\":1674.403,\"predicted_per_token_ms\":17.625294736842104,\"predicted_per_second\":56.7366398650743}}",
+  "finish_reason": "stop",
+  "seconds": 1.8599999998696148
+}

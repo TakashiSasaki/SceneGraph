@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.013,0.0,0.132,0.95175]},{\"id\":\"n8\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.93,0.40049,0.99,0.67848]}]\nDescription: In this image, there is a large, dark-colored dog in the foreground, which appears to be a mastiff or similar breed. The dog is positioned horizontally across the lower half of the frame, facing toward the right.\n\nBehind the dog, there are several people standing in what looks like an outdoor or semi-outdoor commercial area.\n\nFrom left to right, the people visible are:\n1.  A person on the far left, wearing a red t-shirt with white lettering that says \"MONTE 55\". This person is standing and facing toward the center of the image.\n2.  A person next to the first, wearing a dark top (possibly black), who is standing and facing toward the center.\n3.  A person in the middle, wearing a light blue and white patterned shirt, who is standing and facing toward the center.\n4.  A person to the right of the third, wearing a light-colored shirt (possibly white or light gray), who is standing and facing toward the center.\n5.  A person on the far right, wearing a light-colored shirt, who is seated on a low structure or bench, facing toward the left.\n\nThe dog is positioned in front of these people. A leash or line is visible extending from the dog toward the left side of the image, near the first person.\n\nThe setting includes storefronts with glass windows and entrances in the background, suggesting a shopping area. There are also some architectural elements like columns and pavement visible.\n\nIn summary, the dog is in the foreground, and several people are standing or sitting behind it in a commercial setting. The dog appears to be restrained by a line connected to the area near the people on the left.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\15b5f14269384832-n2-n8.json",
+    "source_sha256": "2d5951aa93ba26e13a93a399f4b568c8e15a2454ee6a68c6823461714c8491a0"
+  },
+  "utc": "2026-12-08T14:18:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739500,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":508,\"total_tokens\":523,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-4MgnV8k0h4cTOBu5vtqYhUnc8JB3Ol7z\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":144.041,\"prompt_per_token_ms\":0.28354527559055115,\"prompt_per_second\":3526.773626953437,\"predicted_n\":15,\"predicted_ms\":232.136,\"predicted_per_token_ms\":16.581142857142858,\"predicted_per_second\":60.30947375676328}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.83483,0.67427,0.95366,0.95392]},{\"id\":\"n7\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.0455,0.04557,0.11555,0.19696]}]\nDescription: In the image, there are several visible objects and elements.\n\n**People:**\nThere are at least two people partially visible. One person is prominently featured from the chest up, wearing a white, collared shirt with buttons and a black, pinstriped apron or vest over it. This person's arms and hands are visible, and they appear to be standing or leaning over a table. Another person is partially visible on the left side, wearing dark clothing.\n\n**Objects and Relationships:**\n*   **Table Setting:** There is a white tablecloth covering a table. On this table, there is a plate containing food, which appears to be a dish with meat and vegetables (possibly a salad or main course). Next to the plate, there is a folded white napkin. Also on the table are two clear drinking glasses.\n*   **Background Elements:** In the background, to the left, there is another table covered with a white cloth. On this background table, there are some small items, possibly food or decorative elements, arranged on a platter.\n*   **Interaction:** The person in the white shirt and black apron is positioned near the table with the food. Their hands are near the table, suggesting they might be serving, presenting, or attending to the food or the setting. The relationship between the person and the food is one of presentation or service.\n\n**Summary of Actions:**\nThe person in the white shirt and black apron is positioned near a table set with food, a napkin, and glasses. They appear to be interacting with the setting or the food. The other person's actions are not clearly discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n6-n7.json",
+    "source_sha256": "d5bb735a9442d42e20f8377bb1b7be2a4717e2e26f78f8e602d83c51183e4960"
+  },
+  "utc": "2026-12-08T14:02:56Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738576,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":493,\"total_tokens\":505,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QmAmUiGGbt40L60XtkkNTiq2tTQCTxqg\",\"timings\":{\"cache_n\":0,\"prompt_n\":493,\"prompt_ms\":112.784,\"prompt_per_token_ms\":0.22877079107505072,\"prompt_per_second\":4371.187402468435,\"predicted_n\":12,\"predicted_ms\":169.282,\"predicted_per_token_ms\":15.389272727272727,\"predicted_per_second\":64.98032868231708}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

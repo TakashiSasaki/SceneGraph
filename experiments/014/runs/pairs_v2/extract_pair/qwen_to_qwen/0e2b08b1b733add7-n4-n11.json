@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04656,0.0,0.20183,0.6597]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.91796,0.88588,0.9541,0.95186]}]\nDescription: The image shows a group of people standing on a sidewalk next to a brick wall, with bicycles and some scattered items.\n\nIn the center, a man wearing a blue vest over a green shirt and camouflage pants is standing with his hands near his chest. He is holding a bicycle part — specifically, the crankset and chainring — which is detached from a bike that is lying on the ground in front of him. He appears to be examining or working on the bike part.\n\nTo his left, a person with dark hair is partially visible, looking down. In front of them is a brown leather bag and a black jacket lying on the ground. A traffic cone is also on the ground nearby.\n\nBehind the man in the blue vest, several other people are standing. One person is wearing black leggings and a dark top, holding a black plastic bag. Another person, wearing brown pants and a black top, is standing next to them. A third person, wearing a green shirt and dark pants, is partially visible on the far right, standing near a bicycle with a light blue rim.\n\nThe bicycles are parked or leaning against the brick wall in the background. One bicycle has a light blue rim, and another is partially visible with a pink handlebar.\n\nThere is no clear evidence of any direct interaction or action between the people — they appear to be gathered around the bike, possibly for a repair or a casual gathering. The man in the blue vest is the only one actively engaged with a bike part.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n4-n11.json",
+    "source_sha256": "f8b501eb7d842bf410ee1f4f433856795c918664fed771e57c56a810dd150245"
+  },
+  "utc": "2026-12-08T13:50:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737835,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":455,\"total_tokens\":467,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-MC6aaAMszw7UBrpTnl47AKrliuwMjzCU\",\"timings\":{\"cache_n\":0,\"prompt_n\":455,\"prompt_ms\":119.532,\"prompt_per_token_ms\":0.2627076923076923,\"prompt_per_second\":3806.5120637151554,\"predicted_n\":12,\"predicted_ms\":159.333,\"predicted_per_token_ms\":14.484818181818182,\"predicted_per_second\":69.03780133431242}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

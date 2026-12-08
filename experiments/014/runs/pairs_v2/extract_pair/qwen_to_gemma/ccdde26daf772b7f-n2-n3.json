@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04671,0.04699,0.5838,0.54298]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.18725,0.31674,0.95024,0.95368]}]\nDescription: There are two men on horseback, both dressed in what appears to be 19th-century military or cavalry attire, in a black-and-white photograph.\n\nThe man in the foreground is riding a white horse. He is wearing a dark jacket, a cap, and tall boots. He is holding a pistol in his right hand, pointing it forward, and his left hand is on the reins. He is looking forward, toward the right side of the image.\n\nBehind him and to his left is another man on a dark horse. He is also wearing a dark jacket and a wide-brimmed hat. He is holding a rifle with both hands, pointing it forward and slightly upward. He is looking forward, in the same direction as the man in front.\n\nThe two men are riding side by side, with the man on the white horse slightly ahead. The horses are moving forward, as suggested by their posture and the direction they are facing. The background is a grassy field with no other visible objects or people.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\ccdde26daf772b7f-n2-n3.json",
+    "source_sha256": "1c9f40b9b3e45a281f588e741eda9c1284ea3cae77a19e43916be611b9bb15f7"
+  },
+  "utc": "2026-12-08T14:10:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n2\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n3\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n3\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739022,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":374,\"total_tokens\":464,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CNriz2Nu52Z0XDmAbLY1IUaKtC31mUJ3\",\"timings\":{\"cache_n\":0,\"prompt_n\":374,\"prompt_ms\":122.204,\"prompt_per_token_ms\":0.3267486631016043,\"prompt_per_second\":3060.456286209944,\"predicted_n\":90,\"predicted_ms\":1548.669,\"predicted_per_token_ms\":17.400775280898877,\"predicted_per_second\":57.46870377078639}}",
+  "finish_reason": "stop",
+  "seconds": 1.6880000000819564
+}

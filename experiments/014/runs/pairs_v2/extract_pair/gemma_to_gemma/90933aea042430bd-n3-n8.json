@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04624,0.03029,0.33489,0.9532]},{\"id\":\"n8\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.73349,0.27735,0.95341,0.46226]}]\nDescription: This image features a group of men gathered together.\n\n**Visible Objects and People:**\n\n*   There are at least four men visible, though some are partially obscured.\n*   The men are positioned in front of a wooden building that appears to have horizontal siding and at least one window with multiple panes.\n*   The men are dressed in various casual clothing.\n\n**Relationships and Actions:**\n\n*   The men are situated close to one another, suggesting they are together in the same location.\n*   The man on the far left is partially visible and appears to be leaning or sitting near the others.\n*   The man next to him (second from left) is looking toward the viewer.\n*   The man in the center is wearing a light-colored hat and is looking toward the viewer.\n*   The man on the right is also looking toward the viewer.\n\n**Interactions:**\n\n*   No specific actions are clearly depicted where one person is actively doing something *to* another person. They appear to be posing or gathered together.\n\n**Summary:**\n\nThe image shows a group of men standing or sitting in front of a wooden structure. They are positioned near each other, and most are looking toward the viewer.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\90933aea042430bd-n3-n8.json",
+    "source_sha256": "29a76c197c3328f9904031b51e4ee4e8ed168d4c79180d7db7434cf26f0be252"
+  },
+  "utc": "2026-12-08T14:22:02Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739722,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":417,\"total_tokens\":432,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-HaaEZY6pl8saJxmMGOp2CmxNG5rnVtnE\",\"timings\":{\"cache_n\":0,\"prompt_n\":417,\"prompt_ms\":127.642,\"prompt_per_token_ms\":0.3060959232613909,\"prompt_per_second\":3266.9497500822613,\"predicted_n\":15,\"predicted_ms\":261.883,\"predicted_per_token_ms\":18.70592857142857,\"predicted_per_second\":53.45898741040847}}",
+  "finish_reason": "stop",
+  "seconds": 0.42200000025331974
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0459,0.09772,0.3097,0.65564]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.75815,0.0461,0.95239,0.95346]}]\nDescription: The image shows a cyclist in the foreground, wearing a white helmet with the brand \"uvex\" and a logo that reads \"FRANÇAISE DES JEUNES\" on the side. The cyclist is wearing a blue, white, and red cycling jersey with the same \"FRANÇAISE DES JEUNES\" text on the chest. The cyclist is leaning forward, focused on the race, and appears to be in motion.\n\nIn the background, there are several spectators standing behind a metal barrier. From left to right:\n\n- A person in a yellow jacket is partially visible.\n- A man wearing a dark jacket and a cap is looking toward the cyclist.\n- A man in a dark jacket with a red bag slung over his shoulder is smiling and looking at the cyclist.\n- A woman with glasses and a blue jacket is standing behind the man.\n- A woman with dark hair, wearing a blue top, is holding a green cup and looking toward the cyclist.\n- A person in a light-colored jacket is partially visible on the far right.\n\nThe spectators are watching the cyclist, who is the central focus of the image. The cyclist is not interacting directly with any of the spectators, but their presence and attention suggest they are part of a public event, likely a cycling race or competition. The barrier separates the spectators from the cyclist, indicating a controlled event environment.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n6-n9.json",
+    "source_sha256": "19aa9e6780a47115fe542b1e01b0ea1f4d231ad944d6dffcd432d6d7bc022ab5"
+  },
+  "utc": "2026-12-08T14:09:08Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738949,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":449,\"total_tokens\":464,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-zFBBiYtSWcNun0vXXdHSOw3KJ8dLMmEO\",\"timings\":{\"cache_n\":0,\"prompt_n\":449,\"prompt_ms\":129.132,\"prompt_per_token_ms\":0.28759910913140313,\"prompt_per_second\":3477.0622308955176,\"predicted_n\":15,\"predicted_ms\":266.489,\"predicted_per_token_ms\":19.03492857142857,\"predicted_per_second\":52.53500144471254}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

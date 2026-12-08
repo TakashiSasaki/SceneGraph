@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.35411,0.04773,1.0,0.75881]},{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04833,0.54258,0.54384,1.0]}]\nDescription: In a room with wooden floors, a man and a young boy are working on a blue bicycle.\n\nThe man, wearing an orange shirt and dark overalls with a name tag, is kneeling on the floor. He is adjusting or fixing the bicycle's seat, which is blue and yellow. He is using his right hand to manipulate the seat.\n\nThe boy, wearing a white t-shirt, is kneeling beside the man. He is touching the bicycle's handlebars with his right hand and holding the seat with his left hand, as if helping or examining it.\n\nThe bicycle has a blue basket on the handlebars, a blue frame, and a black tire. The man is wearing glasses and a watch. The boy has short black hair.\n\nIn the background, there are shelves with papers or magazines, and other bicycles are partially visible. The man appears to be guiding or teaching the boy how to handle or fix the bicycle.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\79a8e9cae9182c30-n1-n2.json",
+    "source_sha256": "80cdaa45e0d64e8ea7516fa895aa46049e3bddd8a468a8f8b43e03d0053b6796"
+  },
+  "utc": "2026-12-08T14:04:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\\"subject_id\\\": \\\"n1\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n1\\\"},\\n    {\\\"subject_id\\\": \\\"n2\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n2\\\"}\\n  ]\\n}\"}}],\"created\":1796738675,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":70,\"prompt_tokens\":346,\"total_tokens\":416,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-7E7oDG92Os8SlgWY0BgpHhbYy4gGz2ct\",\"timings\":{\"cache_n\":0,\"prompt_n\":346,\"prompt_ms\":125.619,\"prompt_per_token_ms\":0.36306069364161847,\"prompt_per_second\":2754.3604072632324,\"predicted_n\":70,\"predicted_ms\":1218.158,\"predicted_per_token_ms\":17.654463768115942,\"predicted_per_second\":56.64289854025505}}",
+  "finish_reason": "stop",
+  "seconds": 1.3590000001713634
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04613,0.04567,0.95198,0.95299]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.45967,0.06889,0.84789,0.50647]}]\nDescription: In the image, a man with short, light-colored hair is seated at a table, wearing a light blue dress shirt and a striped tie. He is smiling and looking down at his left hand, which is resting on the table. He is wearing a ring on his left ring finger. His right hand is also on the table, near a glass of water.\n\nTo his left, a woman with blonde hair is partially visible, with her head close to his. She is wearing a ring on her left ring finger and is looking down, possibly at the table or the man’s hand.\n\nIn front of them on the table are several items: a clear glass of water, a tall glass with a green straw, a white ceramic cup, and a metal spoon. The table is covered with a white tablecloth.\n\nBehind the man, another person is seated, seen from the back, wearing a light-colored shirt. To the right, another person is partially visible, wearing a white shirt and holding a glass.\n\nThe setting appears to be a restaurant or banquet hall, with dim lighting and other people and tables in the background. The man’s posture and expression suggest he is engaged in a pleasant, possibly intimate, moment with the woman beside him.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\b053b1f12641af60-n2-n5.json",
+    "source_sha256": "d46557e92b237a6ebeb0ab588b189e0d7a6be3d50a43c59a8aeef7393fa8ca17"
+  },
+  "utc": "2026-12-08T13:54:34Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738074,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":408,\"total_tokens\":420,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-vCDwnlnH8cdTVicBCfLuBfMn6IaUq8w6\",\"timings\":{\"cache_n\":0,\"prompt_n\":408,\"prompt_ms\":108.497,\"prompt_per_token_ms\":0.2659240196078431,\"prompt_per_second\":3760.4726397964923,\"predicted_n\":12,\"predicted_ms\":158.571,\"predicted_per_token_ms\":14.415545454545454,\"predicted_per_second\":69.36955685465817}}",
+  "finish_reason": "stop",
+  "seconds": 0.29699999978765845
+}

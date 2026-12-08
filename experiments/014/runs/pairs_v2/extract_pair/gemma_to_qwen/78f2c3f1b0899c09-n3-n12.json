@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04594,0.04876,0.20819,0.64946]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.52963,0.58254,0.95361,1.0]}]\nDescription: This image depicts a meeting or classroom setting with several people present.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least seven visible people. Some are seated at tables, and others are seated in chairs facing forward.\n*   **Furniture:** There are several tables (some rectangular, some possibly round) and numerous chairs.\n*   **Materials:** There are papers, notebooks, and what appears to be a pen or writing instrument on the tables.\n\n**Relationships and Actions:**\n\n*   **Seating Arrangement:** The people are generally arranged around tables, suggesting a group discussion or presentation format.\n*   **Interaction:**\n    *   The people on the left side of the image (three women) are seated at a table. They appear to be engaged in conversation or listening.\n    *   The man in the center-right (wearing a light shirt and dark pants) is seated at a table, facing slightly toward the left side of the image.\n    *   The man in the foreground (back to the camera) is seated in a chair, facing the front of the room/table area.\n    *   Other individuals are visible in the background, seated at tables.\n*   **Activity:** Most individuals appear to be seated and attentive, suggesting they are participating in a meeting, lecture, or training session. Some have materials (papers/notebooks) in front of them, indicating they might be taking notes or reviewing documents.\n\n**Summary of Interactions:**\n\nThe people are gathered together in a formal or semi-formal setting, likely participating in a shared activity such as a meeting or class. Specific actions like \"who does what to whom\" are not clearly defined beyond general participation, as no direct, active interaction (like one person speaking directly to another in a clear manner) is definitively captured for all individuals.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n3-n12.json",
+    "source_sha256": "13c56ff890117aed598736e68df7b7e78378037437eb7f1aeef273cb5704dbce"
+  },
+  "utc": "2026-12-08T13:58:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738339,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":530,\"total_tokens\":542,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-CA0shag4HVCa8k2yzUWFkonqr1OnKZbW\",\"timings\":{\"cache_n\":0,\"prompt_n\":530,\"prompt_ms\":127.781,\"prompt_per_token_ms\":0.24109622641509434,\"prompt_per_second\":4147.72149224063,\"predicted_n\":12,\"predicted_ms\":158.408,\"predicted_per_token_ms\":14.400727272727272,\"predicted_per_second\":69.44093732639766}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

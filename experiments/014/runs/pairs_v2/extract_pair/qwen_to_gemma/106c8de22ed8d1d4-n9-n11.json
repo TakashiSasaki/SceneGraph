@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.04951,0.61246,0.23266,0.9482]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.16398,0.0501,0.95,0.84748]}]\nDescription: The image shows a close-up of a person’s lower leg and ankle, with a visible tattoo on the calf. The person is wearing a white garment, likely a chef’s coat or similar uniform, which covers the upper part of the leg. The tattoo is dark and intricate, featuring what appears to be a stylized, possibly serpentine or tentacle-like design.\n\nIn the foreground, there are several empty wine glasses and a water glass on a table. The glasses are arranged in a typical dining setting, suggesting the person may be seated at a table, perhaps in a restaurant or similar venue.\n\nThere is no visible action or interaction between the person and any other object or person. The person is stationary, and the objects are simply placed on the table. The image does not show any movement or interaction, so no one is doing anything to anyone else. The focus is on the tattooed leg and the surrounding tableware.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n9-n11.json",
+    "source_sha256": "8d43ccd25a02e72a65e78d84a2f95bf5aef6e496bb714c812c87b002a182aced"
+  },
+  "utc": "2026-12-08T14:14:27Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739267,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":349,\"total_tokens\":364,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-O4eJWI8gprj92Nt3iBBOHIwh29Dn4Hhj\",\"timings\":{\"cache_n\":0,\"prompt_n\":349,\"prompt_ms\":123.708,\"prompt_per_token_ms\":0.3544641833810888,\"prompt_per_second\":2821.159504639959,\"predicted_n\":15,\"predicted_ms\":260.498,\"predicted_per_token_ms\":18.607,\"predicted_per_second\":53.74321491911647}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

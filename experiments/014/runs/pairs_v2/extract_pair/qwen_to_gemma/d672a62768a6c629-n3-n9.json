@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.65986,0.0475,0.95272,0.95416]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04546,0.0475,0.21134,0.83373]}]\nDescription: In the foreground, a cyclist wearing a white helmet with a logo, sunglasses, and a white jersey is seen from the side, looking toward the right. The cyclist is positioned behind a metal barrier.\n\nBehind the barrier, several people are standing and watching. From left to right:\n\n- A woman with dark hair, wearing a blue jacket, is standing with her hand on the barrier.\n- A man in a grey jacket, blue cap, and jeans is leaning on the barrier with both hands, looking down.\n- A young boy in a dark shirt with red and white details is standing behind the barrier, looking forward.\n- An older man wearing a grey cap, a dark jacket, and a bright red apron is standing behind the barrier, also leaning on it with his hands.\n\nA large blue banner with the word “franc” (likely part of “France”) is visible in front of the older man. The barrier is made of metal poles and horizontal bars, and the scene appears to be outdoors, possibly at a public event or race. The people are spectators, watching the cyclist. No one is actively interacting with the cyclist, but they are all observing the event.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d672a62768a6c629-n3-n9.json",
+    "source_sha256": "60eadee5f47df89dd9fe4f3e55bdb2a1c9128fe1382bd144d5fc2dde1cdb83fc"
+  },
+  "utc": "2026-12-08T14:08:56Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738936,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":404,\"total_tokens\":419,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-HkSbm9qTgekXRmlHY0LwLt5RSulwkHLt\",\"timings\":{\"cache_n\":0,\"prompt_n\":404,\"prompt_ms\":134.308,\"prompt_per_token_ms\":0.3324455445544554,\"prompt_per_second\":3008.011436399917,\"predicted_n\":15,\"predicted_ms\":281.024,\"predicted_per_token_ms\":20.07314285714286,\"predicted_per_second\":49.81780915508996}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

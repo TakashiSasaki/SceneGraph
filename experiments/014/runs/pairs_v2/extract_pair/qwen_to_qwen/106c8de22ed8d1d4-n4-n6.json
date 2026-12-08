@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04631,0.0472,0.29359,0.5355]},{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.83975,0.63743,0.95378,0.95269]}]\nDescription: A chef, wearing a white chef’s coat and a black pinstriped apron, stands behind a white tablecloth-covered table. His hands are on his hips, and he is looking down at a plated dish in front of him. The dish is a square white plate with a piece of meat, a small red tomato, a green garnish, and a yellow sauce. Next to the plate are a fork and a knife, and a folded white napkin. Two empty wine glasses sit to the right of the plate. In the background, there is a second table with a dessert on it, and a chair with a brown cushion. The chef appears to be presenting or preparing to serve the dish.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\106c8de22ed8d1d4-n4-n6.json",
+    "source_sha256": "c0786267bfaa04d445e9cb1273314fa11641a5b6f84d6ede03c8639cd3009ee9"
+  },
+  "utc": "2026-12-08T13:55:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738119,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":301,\"total_tokens\":313,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-BVlDcexP6dY1VJq8hKm4gSFO2bp1ePPN\",\"timings\":{\"cache_n\":0,\"prompt_n\":301,\"prompt_ms\":94.76,\"prompt_per_token_ms\":0.31481727574750834,\"prompt_per_second\":3176.4457577036724,\"predicted_n\":12,\"predicted_ms\":159.694,\"predicted_per_token_ms\":14.517636363636363,\"predicted_per_second\":68.88173632071337}}",
+  "finish_reason": "stop",
+  "seconds": 0.25
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04646,0.04829,0.22346,0.9189]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.55975,0.6204,0.95269,0.95206]}]\nDescription: The image shows a wedding cake display and a bottle of champagne on a table, likely set up for a wedding reception.\n\n- On the left, there is a tall, silver-colored candlestick holder with a square base and a cylindrical stem. It is standing upright on the table.\n- In the center, a bottle of champagne is placed inside a clear glass bowl. The bowl is wrapped in a crumpled, translucent blue fabric, which is gathered around the bottle and drapes over the bowl’s rim.\n- To the right, there is a three-tiered cake stand. The bottom tier is white with a decorative, scalloped edge. The middle and top tiers are clear glass. On the top tier, there is a small wedding cake topper, which depicts a bride and groom in white wedding attire, standing on a small platform. The topper is decorated with white lace and a small green floral element.\n- The objects are arranged on a white tablecloth, with a green painted surface or wall visible behind them. The background is out of focus, but appears to be a dark, possibly painted or decorated surface.\n\nThere is no visible interaction or action between any of the objects. They are all stationary and arranged for display. No person is visible in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n9-n12.json",
+    "source_sha256": "23930cdd3978fb5892dbda01a276e7bea4c4ad1189e4fac9bf4ddd7c97e1375f"
+  },
+  "utc": "2026-12-08T13:55:09Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738109,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":417,\"total_tokens\":429,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-bTrERS4KxjtmIUCxl1hJ2BrcAn2ANbzW\",\"timings\":{\"cache_n\":0,\"prompt_n\":417,\"prompt_ms\":109.157,\"prompt_per_token_ms\":0.2617673860911271,\"prompt_per_second\":3820.1856042214426,\"predicted_n\":12,\"predicted_ms\":158.55,\"predicted_per_token_ms\":14.413636363636364,\"predicted_per_second\":69.37874487543361}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

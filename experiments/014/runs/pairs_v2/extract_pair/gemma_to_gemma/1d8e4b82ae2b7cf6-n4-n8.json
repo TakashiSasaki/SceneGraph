@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.81692,0.0,1.0,0.95081]},{\"id\":\"n8\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04801,0.47224,0.09073,0.70202]}]\nDescription: This image captures an outdoor scene, likely at a dog show or event, featuring several people and dogs.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible.\n    *   On the left, a person is partially visible, wearing a dark top.\n    *   Next to them, a person is wearing a blue and white shirt and dark pants.\n    *   In the center-right, a person is wearing a light-colored top and dark pants, holding or standing near a dog.\n    *   On the far right, a person is wearing a white top and orange/red lower garment.\n*   **Dogs:** There are at least two dogs visible.\n    *   One dog, a fluffy white breed (possibly a Samoyed or similar), is prominently in the foreground, facing slightly to the right.\n    *   Another dog, with brown and white fur, is visible near the center-right, being attended to by one of the people.\n*   **Background Elements:**\n    *   There is a dark, textured object in the background, possibly a tree trunk or large piece of equipment.\n    *   To the left, there is a table or stand with some items on it, including what looks like a sign or banner that says \"FOUNDATION.\"\n    *   There is green grass covering the ground.\n\n**Actions and Interactions:**\n\n*   The person in the center-right appears to be standing near or handling the brown and white dog.\n*   The fluffy white dog in the foreground is standing on the grass, seemingly posing or waiting.\n*   The other people are standing in proximity to each other and the dogs, suggesting they are participating in or observing the event.\n\n**Uncertainties:**\n\n*   It is uncertain what the specific activity is (e.g., judging, posing, resting).\n*   It is uncertain who is actively \"doing\" something to whom, other than the general presence of people attending to the dogs.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\1d8e4b82ae2b7cf6-n4-n8.json",
+    "source_sha256": "1e30a75d2f878152e714dbed3c7787be1ea7309a49e140fb5a5633eafa81f135"
+  },
+  "utc": "2026-12-08T14:16:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739377,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":576,\"total_tokens\":591,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xzczuz7PvzMAhyRL5oCpHzvGxHuAwXSb\",\"timings\":{\"cache_n\":0,\"prompt_n\":576,\"prompt_ms\":161.848,\"prompt_per_token_ms\":0.28098611111111116,\"prompt_per_second\":3558.894765458949,\"predicted_n\":15,\"predicted_ms\":263.167,\"predicted_per_token_ms\":18.797642857142854,\"predicted_per_second\":53.19815934368671}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

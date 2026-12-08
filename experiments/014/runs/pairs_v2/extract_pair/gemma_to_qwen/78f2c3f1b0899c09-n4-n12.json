@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0458,0.04885,0.23086,0.36436]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.46527,0.59676,0.95347,1.0]}]\nDescription: This image appears to be a scene from a meeting or presentation.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible.\n    *   In the foreground, there is a person whose back is mostly to the viewer, seated in a chair, facing a large computer monitor.\n    *   To the right of this person, there are two women seated, facing toward the center/left of the image.\n    *   To the left of the women, there is a man seated, also facing toward the center/left.\n    *   In the center-left, there is a table with a sign on it.\n*   **Furniture:** There are several chairs and at least one table visible.\n*   **Technology:** A large computer monitor is visible in the foreground, facing the seated person.\n*   **Signage:** A small sign on the table reads \"Chef Renee\" and \"Jr. Judge.\"\n\n**Actions and Relationships (Who does what to whom):**\n\n*   The people are seated in a configuration suggesting they are participating in a meeting or observing a presentation.\n*   The person in the foreground is positioned in front of the computer monitor, suggesting they might be viewing or operating it.\n*   The other individuals are seated around the area, observing or participating in the event.\n*   The sign on the table indicates that the individuals associated with that table (or the event itself) are related to \"Chef Renee\" and a \"Jr. Judge.\"\n\n**Uncertainties:**\n\n*   It is uncertain what the specific purpose of the meeting is.\n*   It is uncertain what the people are actively doing besides being seated and facing certain directions (e.g., are they listening, discussing, or presenting?).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n4-n12.json",
+    "source_sha256": "095888a70afd27bcb0120f450bf57a934ee92484603ebf0e6564e61605ea8ab0"
+  },
+  "utc": "2026-12-08T13:59:02Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738342,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":508,\"total_tokens\":520,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-HGTfdYTm1ZYBVz3dOlzjcbcHtW2eOpNb\",\"timings\":{\"cache_n\":0,\"prompt_n\":508,\"prompt_ms\":141.057,\"prompt_per_token_ms\":0.27767125984251967,\"prompt_per_second\":3601.3810020062815,\"predicted_n\":12,\"predicted_ms\":174.321,\"predicted_per_token_ms\":15.847363636363637,\"predicted_per_second\":63.10197853385421}}",
+  "finish_reason": "stop",
+  "seconds": 0.3429999998770654
+}

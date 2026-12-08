@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.46071,0.20267,0.95327,0.95429]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04592,0.04309,0.40886,0.13883]}]\nDescription: This image shows two people, an adult and a child, standing outdoors.\n\nThe adult, who appears to be a man wearing a blue cap and a light-colored, possibly gray or beige, jacket, is on the left side of the frame. He is looking downwards or slightly towards the center.\n\nThe child, who is standing to the right of the adult, is wearing a dark shirt with red and white markings. The child is looking towards the viewer or slightly off-camera.\n\nBetween the two individuals, there is a horizontal barrier or railing, which appears to be blue and white. The adult has his hands resting on this barrier. The child is also positioned near this barrier.\n\nThe relationship between the people is not explicitly stated, but they are standing near each other. No specific actions are clearly depicted between them, other than them being present in the same space near the barrier.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n4-n11.json",
+    "source_sha256": "d0df050c7ed6621b5b27617ab2af7ea7ebf7946f0f1430e8232a3bcbd46c6636"
+  },
+  "utc": "2026-12-08T14:20:20Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739621,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":347,\"total_tokens\":362,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-jhfNyfLzkklpBNDBBkVsxGjSsQRcKHcH\",\"timings\":{\"cache_n\":0,\"prompt_n\":347,\"prompt_ms\":126.673,\"prompt_per_token_ms\":0.36505187319884724,\"prompt_per_second\":2739.3367173746574,\"predicted_n\":15,\"predicted_ms\":261.503,\"predicted_per_token_ms\":18.678785714285713,\"predicted_per_second\":53.53667070741062}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04933,0.05004,0.56133,0.95388]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.69787,0.15976,0.95387,0.57771]}]\nDescription: The image is a close-up photograph featuring several people gathered together, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   There are at least four individuals visible, though some are partially obscured.\n*   The person in the foreground, on the left, is a man with dark hair, wearing a light-colored (possibly gray or beige) collared shirt. He is facing toward the right side of the image.\n*   To the right of this man, there is another person whose features are less clear.\n*   Further to the right and slightly behind, there is a person with lighter hair, possibly a woman, who is looking toward the center.\n*   On the far right, there is another person, possibly a woman, with dark hair.\n*   In the center foreground, there is a bright red object, which appears to be a piece of fabric, a flower arrangement, or perhaps food, resting on a surface.\n*   The people appear to be seated around a table, as there are hints of glassware and other items on the surface in the lower part of the image.\n\n**Relationships and Actions:**\n\n*   The people are positioned near each other, suggesting they are interacting or sharing a space (like a dinner table).\n*   The man in the foreground is looking toward the right side of the frame, in the general direction of the other people.\n*   No specific actions like \"doing\" something to another person are clearly discernible. They appear to be present in the same setting.\n\n**Uncertainties:**\n\n*   The exact nature of the bright red object is uncertain (fabric, food, etc.).\n*   The specific relationship between the individuals (friends, family, colleagues) is unknown.\n*   The precise actions of the individuals are unclear due to the close cropping and focus.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n4-n6.json",
+    "source_sha256": "8b46e317d359e00d6689fdbbdf0298fcc314b4586a337d976ad83dbf25bf519f"
+  },
+  "utc": "2026-12-08T14:25:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739929,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":548,\"total_tokens\":563,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-NgsyrblKZDcO90CxLvCYXJ9stWeXWrrp\",\"timings\":{\"cache_n\":0,\"prompt_n\":548,\"prompt_ms\":160.147,\"prompt_per_token_ms\":0.2922390510948905,\"prompt_per_second\":3421.8561696441398,\"predicted_n\":15,\"predicted_ms\":264.191,\"predicted_per_token_ms\":18.870785714285713,\"predicted_per_second\":52.991964147151116}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

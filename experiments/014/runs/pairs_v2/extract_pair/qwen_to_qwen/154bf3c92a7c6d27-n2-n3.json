@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.49427,0.29074,0.95449,1.0]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04555,0.04816,0.22635,0.32011]}]\nDescription: In a sunny, paved street with buildings in the background, several people are on bicycles.\n\nA man in a gray long-sleeved shirt and blue jeans is riding a red bicycle with a wire basket in the front. He is looking forward, away from the camera. His left foot is on the pedal, and his right foot is on the ground, as if he is about to step off or is adjusting his position.\n\nA small child with blonde hair in a braid, wearing a purple long-sleeved shirt and black pants, is riding a light green bicycle. The child is leaning forward, holding the handlebars, and appears to be riding alongside the man on the red bike. The child’s left leg is bent, and their right foot is on the pedal.\n\nBehind the man on the red bike, another person is riding a bicycle with a basket. This person is wearing a green and white striped shirt and a cap, and is looking forward.\n\nFurther down the street, a man in a red hoodie and dark pants is walking away from the camera, with his hands in his pockets.\n\nTo his right, a woman in a black jacket and blue jeans is walking, carrying a bag in her right hand.\n\nIn the far right background, a person in a dark jacket and blue jeans is walking, and next to them, a person in a dark jacket and dark pants is also walking.\n\nThe scene suggests a casual, possibly leisurely, ride or walk in a city or town. The man and child are riding side by side, while others are on or walking nearby.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n2-n3.json",
+    "source_sha256": "ace8615d71105faf32e1ec44bb662cd81fd60078611ac33c0bf24772600c68e8"
+  },
+  "utc": "2026-12-08T13:49:45Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737785,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":473,\"total_tokens\":485,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qRMwpN4zgGs0PBUtqoIeNfCiNdEdxnyd\",\"timings\":{\"cache_n\":0,\"prompt_n\":473,\"prompt_ms\":120.253,\"prompt_per_token_ms\":0.25423467230443975,\"prompt_per_second\":3933.3738035641522,\"predicted_n\":12,\"predicted_ms\":158.554,\"predicted_per_token_ms\":14.414,\"predicted_per_second\":69.37699458859441}}",
+  "finish_reason": "stop",
+  "seconds": 0.32899999991059303
+}

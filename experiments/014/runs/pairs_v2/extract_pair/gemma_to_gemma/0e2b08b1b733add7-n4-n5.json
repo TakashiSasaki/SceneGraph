@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04725,0.0,0.34873,0.87649]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.66061,0.0,0.95429,0.95161]}]\nDescription: This image is a close-up, somewhat cluttered scene featuring several people and objects.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least three visible people, though only parts of them are clearly seen.\n    *   One person on the left has dark hair and is wearing a dark top.\n    *   A person in the center is wearing a light-colored top and dark pants. This person appears to be holding or wearing a brown/tan object (possibly a bag or part of clothing) on their upper body.\n    *   A person on the right is wearing a dark top and light-colored pants (possibly khaki or tan).\n    *   Another person is partially visible in the lower right, wearing what looks like a camouflage or patterned garment.\n*   **Objects:**\n    *   A brown/tan object (possibly a bag or piece of clothing) is visible on the central person.\n    *   A red object (possibly a piece of clothing or equipment) is visible near the center-right.\n    *   A dark bag or object is visible near the center-right, next to the red object.\n    *   A white and orange cone is visible in the lower left foreground.\n    *   There are some indistinct objects in the background, including what might be parts of structures or equipment.\n    *   A dog (or part of one) is visible in the lower center, appearing to be brown and tan, near the bottom edge.\n\n**Relationships and Actions:**\n\n*   The people are positioned close to each other, suggesting they are gathered in the same area.\n*   The central person appears to be interacting with or standing near the other individuals.\n*   The cone is placed on the ground in the foreground.\n*   The dog is positioned near the bottom of the frame, close to the people.\n\n**What does who do what to whom?**\n\nThere are no clear, definitive actions visible between the people. No one is explicitly shown performing an action *to* another person. The people appear to be standing or gathered in proximity.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n4-n5.json",
+    "source_sha256": "f48d2b9b96523136f80345aeb20cd4c6bb187092c62aa9b3aae3d383032018b9"
+  },
+  "utc": "2026-12-08T14:17:51Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739472,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":595,\"total_tokens\":610,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-2COpn1IFFHI8tT368mFXj1WosaVqIsRI\",\"timings\":{\"cache_n\":0,\"prompt_n\":595,\"prompt_ms\":170.113,\"prompt_per_token_ms\":0.28590420168067227,\"prompt_per_second\":3497.675074803219,\"predicted_n\":15,\"predicted_ms\":278.659,\"predicted_per_token_ms\":19.904214285714286,\"predicted_per_second\":50.24061666768344}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

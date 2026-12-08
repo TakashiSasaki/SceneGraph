@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.80233,0.08801,0.95433,0.95278]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04633,0.04762,0.28633,0.45705]}]\nDescription: This image shows a group of people, some of whom appear to be involved in a sporting event, possibly cycling, given the presence of a cyclist in the foreground.\n\n**Visible Objects and People:**\n\n*   **Cyclist (Foreground):** A person wearing a white and blue cycling jersey and a white helmet is prominently featured in the foreground, facing toward the right. This person appears to be a cyclist.\n*   **Spectators/Other People (Background):** Several other people are visible in the background, standing behind a barrier.\n    *   On the left, there is a person wearing a dark jacket.\n    *   Next to them, there are at least two other individuals, one with lighter hair.\n    *   Further back, there are several other individuals, some wearing casual clothing.\n*   **Barrier/Fence:** A metal barrier or fence separates the foreground area (where the cyclist is) from the background area where the other people are standing.\n*   **Signage/Banner:** A blue object, possibly a banner or part of a sign, is visible on the right side, behind the barrier.\n\n**Relationships and Actions:**\n\n*   The cyclist in the foreground is positioned in front of the barrier, seemingly moving or posing near it.\n*   The other people in the background are standing behind the barrier, observing the area in front of it.\n*   The barrier separates the cyclist from the background group.\n\n**Who does what to whom:**\n\n*   The cyclist is not actively interacting with the people in the background; they are in separate areas separated by the barrier.\n*   The people in the background appear to be observing the scene, which includes the cyclist.\n\n**Uncertainties:**\n\n*   It is uncertain what the exact nature of the event is (e.g., a race, a presentation, a training session).\n*   It is uncertain what the people in the background are doing other than standing and observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n4-n5.json",
+    "source_sha256": "a8369efcec402527697c9bab7fb53d5d1319112cdbce55b8d8f00122c6b95734"
+  },
+  "utc": "2026-12-08T14:20:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739617,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":572,\"total_tokens\":587,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ozbLiLYIErmjwL8S4UYpyO4uGMTUF5G1\",\"timings\":{\"cache_n\":0,\"prompt_n\":572,\"prompt_ms\":159.521,\"prompt_per_token_ms\":0.2788828671328671,\"prompt_per_second\":3585.7347935381554,\"predicted_n\":15,\"predicted_ms\":265.25,\"predicted_per_token_ms\":18.946428571428573,\"predicted_per_second\":52.7803958529689}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

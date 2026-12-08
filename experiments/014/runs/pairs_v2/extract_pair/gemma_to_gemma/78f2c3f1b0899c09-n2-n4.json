@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.047,0.04951,0.35593,0.95036]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.5885,0.09933,0.95298,0.95036]}]\nDescription: In this image, there are four people visible, three women and one man, seated around what appears to be a table or in a meeting setting.\n\nThe man, on the left, is wearing a white collared shirt and is looking towards the center of the group. He appears to be speaking or engaged in conversation.\n\nTo the right of the man is a woman with long brown hair, who is looking towards the center or slightly to the right. She is wearing a patterned top.\n\nFurther to the right is another woman with blonde hair, who is smiling and looking towards the center of the group. She is wearing a light-colored, patterned top.\n\nOn the far right, there is a fourth person, whose features are less clear, but they are seated near a table surface on which a can of soda is visible.\n\nThe people are positioned in close proximity, suggesting they are participating in a discussion or meeting together. No specific actions of one person directly affecting another are clearly depicted, other than the general act of conversation among the group.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n2-n4.json",
+    "source_sha256": "a3ec0fce1441a826385f8de6eb57adf934356734ac065425894f1da254a324eb"
+  },
+  "utc": "2026-12-08T14:19:07Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739547,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":375,\"total_tokens\":390,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-5DaZEaET4fmQV4KYRkNF9HG3kHYWIiIY\",\"timings\":{\"cache_n\":0,\"prompt_n\":375,\"prompt_ms\":124.792,\"prompt_per_token_ms\":0.33277866666666667,\"prompt_per_second\":3005.0003205333674,\"predicted_n\":15,\"predicted_ms\":263.295,\"predicted_per_token_ms\":18.806785714285716,\"predicted_per_second\":53.172297233141535}}",
+  "finish_reason": "stop",
+  "seconds": 0.4059999999590218
+}

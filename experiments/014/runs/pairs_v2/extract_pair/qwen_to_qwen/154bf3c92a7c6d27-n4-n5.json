@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0457,0.07544,0.17081,0.95153]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.87144,0.04699,0.95421,0.67277]}]\nDescription: In the image, there are several people and bicycles in an outdoor urban setting.\n\n- A man in a red jacket is sitting on a stone bench on the left side of the image. He is facing forward, looking toward the right.\n- A woman wearing a green and white striped shirt is seated on a bicycle, positioned near the bench. She is looking toward the right, as if waiting or observing something.\n- A person in a gray long-sleeved shirt is in the foreground, partially obscuring the view. This person is riding a bicycle, and their back is mostly to the camera. The bicycle is visible behind them, with handlebars and a front wheel.\n- In the background, further to the right, another person wearing a dark green shirt is riding a bicycle away from the camera, moving down the street.\n\nThe bicycles are being ridden or are being used by the people. The man on the bench is stationary, while the other three individuals are on or moving with bicycles. The person in the gray shirt is in the foreground, and the person in the green shirt is in the background, suggesting movement away from the viewer. The woman in the striped shirt appears to be stationary on her bike, possibly waiting or preparing to move.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n4-n5.json",
+    "source_sha256": "691787cf9fa8ca0d1904d01d7ec3f8ece6f32eb3b6f54f0dc31de69691820e5c"
+  },
+  "utc": "2026-12-08T13:49:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737800,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":72,\"prompt_tokens\":408,\"total_tokens\":480,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-D2nw36qXViQ8yloO5l0OhUpAi8o8H8bw\",\"timings\":{\"cache_n\":0,\"prompt_n\":408,\"prompt_ms\":107.542,\"prompt_per_token_ms\":0.26358333333333334,\"prompt_per_second\":3793.8665823585206,\"predicted_n\":72,\"predicted_ms\":939.569,\"predicted_per_token_ms\":13.233366197183098,\"predicted_per_second\":75.56656296663684}}",
+  "finish_reason": "stop",
+  "seconds": 1.0780000002123415
+}

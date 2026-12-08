@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.95,0.04871,1.0,0.19413]},{\"id\":\"n10\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.34864,1.0,1.0]}]\nDescription: This image appears to be a photograph taken at a social gathering or event, likely a dinner or reception, given the table setting.\n\n**Visible Objects and Relationships:**\n\n*   **People:** There are several people visible, seated around a table.\n    *   On the left, a man is visible, wearing a light blue or gray shirt and a bow tie. He is facing toward the center of the image.\n    *   In the center-left, a woman is seated, wearing a light-colored top (possibly white or cream). She is looking toward the man in the center.\n    *   In the center, a man is standing or leaning over the table, smiling broadly. He is wearing a dark vest over a white shirt and a bow tie. He appears to be interacting with the people seated at the table.\n    *   To the right, several other people are visible, including a man in a light-colored jacket who is seated.\n*   **Table Setting:** There is a long table covered with a light-colored tablecloth. On the table, there are various items suggesting a meal or decoration, including:\n    *   Glasses and tableware.\n    *   A centerpiece or decoration featuring red flowers on the right side.\n    *   A small, lit candle in a pink holder in the foreground.\n    *   White cloth napkins are visible draped over the edge of the table in the foreground.\n*   **Background:** The background shows what looks like wooden paneling or a rustic wall structure.\n\n**Actions and Interactions:**\n\n*   The central man appears to be engaging with the seated guests, possibly speaking or laughing with them.\n*   The seated woman is looking toward the central man.\n*   The man on the left is seated at the table, facing the center.\n*   The overall scene suggests a social interaction among the people gathered around the table.\n\n**Uncertainties:**\n\n*   It is uncertain what the central man is specifically saying or doing, other than smiling and interacting.\n*   The exact relationship between the people (e.g., family, friends) is not discernible from the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n9-n10.json",
+    "source_sha256": "6004202a5afa07bbd5a3dfda73a265b064b1baaee7669c4a1c395fa886c37873"
+  },
+  "utc": "2026-12-08T14:25:41Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739941,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":593,\"total_tokens\":608,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-VopxbhrfXatBTHxFJX3hJokLTf38kdIK\",\"timings\":{\"cache_n\":0,\"prompt_n\":593,\"prompt_ms\":162.621,\"prompt_per_token_ms\":0.2742344013490725,\"prompt_per_second\":3646.515517676069,\"predicted_n\":15,\"predicted_ms\":266.084,\"predicted_per_token_ms\":19.006,\"predicted_per_second\":52.614963695675044}}",
+  "finish_reason": "stop",
+  "seconds": 0.4690000000409782
+}

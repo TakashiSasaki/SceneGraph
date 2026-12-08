@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.04547,0.05996,0.42388,0.95259]},{\"id\":\"n5\",\"label\":\"horse\",\"bbox_crop_xyxy\":[0.43543,0.04728,0.95393,0.81679]}]\nDescription: This is a black and white photograph featuring several horses and people.\n\n**Visible Objects and Relationships:**\n\n*   **Horses:** There are at least three horses visible.\n    *   One dark horse is being ridden by a person on the left side of the image.\n    *   One light-colored (white or gray) horse is standing prominently in the center-right.\n    *   Another horse, partially visible, is being ridden by a person on the upper right side.\n*   **People:** There are at least two people visible, both mounted on horses.\n    *   One person is riding the dark horse on the left. This person appears to be wearing some kind of uniform or riding gear.\n    *   Another person is riding the horse on the upper right. This person also appears to be wearing riding gear.\n*   **Setting:** The scene takes place outdoors on a grassy field.\n\n**Actions and Interactions:**\n\n*   The person on the left is **riding** the dark horse.\n*   The person on the upper right is **riding** the horse on the upper right.\n*   The horses are standing or moving across the grassy field.\n\nIn summary, the image depicts mounted riders on horses on a field.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\ccdde26daf772b7f-n4-n5.json",
+    "source_sha256": "c47c01a56e78fc5f35927c94eabd427ff22b6639f0751aecd4963cc9975ca501"
+  },
+  "utc": "2026-12-08T14:00:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738440,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":409,\"total_tokens\":421,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-RdbfvXdyBthCwxcdbqJucgK1eFKZeWLp\",\"timings\":{\"cache_n\":0,\"prompt_n\":409,\"prompt_ms\":122.448,\"prompt_per_token_ms\":0.2993838630806846,\"prompt_per_second\":3340.193388213773,\"predicted_n\":12,\"predicted_ms\":170.664,\"predicted_per_token_ms\":15.51490909090909,\"predicted_per_second\":64.454132095814}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

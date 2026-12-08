@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.21943,1.0,1.0]},{\"id\":\"n10\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.32,0.04802,0.4,0.40666]}]\nDescription: The image shows a close-up, shallow depth-of-field view of a formally set dining table, likely for a banquet or conference. The focus is on a place setting in the foreground.\n\nVisible objects include:\n- A white napkin, folded neatly, resting on a white plate.\n- A small, white paper card with text printed on it: “DIGITALS NEW FRONT 2012” (the text is slightly blurry but legible). This appears to be a name card or event program for a conference or event.\n- A fork, partially visible, lying next to the napkin.\n- A clear, empty tumbler glass, positioned to the right of the napkin.\n- A wine glass, standing upright, behind the tumbler glass.\n- Another wine glass, partially visible, to the right of the first wine glass.\n- In the background, there are more glasses, a water glass, and a blurred floral arrangement, suggesting a decorated table setting.\n- The table surface is white or light-colored, and the lighting is warm and soft, creating reflections on the glassware.\n\nThere is no indication of any human activity or interaction. No one is present in the image, and no one is doing anything to anyone. The objects are stationary and arranged for a formal event. The card suggests the setting is for an event called “Digital New Front 2012,” but no further context is provided about who is attending or what is happening.\n\nIn summary: The objects are arranged for a formal dining or event setting, with no active human interaction visible. The card indicates the event’s name, but no specific person or action is shown.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n1-n10.json",
+    "source_sha256": "4747429fd1eddcd647613fbe1e1cc7e53dea0753d214816a4667d6e343138a80"
+  },
+  "utc": "2026-12-08T14:11:17Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739077,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":490,\"total_tokens\":505,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-JSo8MhtEEshnBmxIfSR8N5Cz0vg6fNpC\",\"timings\":{\"cache_n\":0,\"prompt_n\":490,\"prompt_ms\":136.928,\"prompt_per_token_ms\":0.27944489795918365,\"prompt_per_second\":3578.523019397055,\"predicted_n\":15,\"predicted_ms\":262.026,\"predicted_per_token_ms\":18.71614285714286,\"predicted_per_second\":53.42981230870219}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04647,0.0,0.2677,0.76714]},{\"id\":\"n11\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.91086,0.88588,0.95353,0.95186]}]\nDescription: The image shows a group of people standing on a sidewalk next to a brick wall, with a bicycle lying on the ground in the foreground.\n\nIn the center, a man wearing a blue vest over a green shirt and camouflage pants is standing with his arms crossed. He is holding a bicycle part — specifically, the crankset and chainring — which is detached from the bike. The bike’s frame is red and is lying on the ground, with the crankset and chainring resting on the ground near his feet.\n\nTo his left, a woman in black shorts and tan leggings is standing, holding a black plastic bag. She is wearing a black top and has a brown shoulder bag slung over her shoulder. Her feet are bare, and she is standing next to a brown leather bag on the ground.\n\nTo the right of the man in the center, another person is standing, wearing a white shirt and dark pants. This person is holding a bicycle wheel — the front wheel of a bike — which is leaning against the brick wall. The wheel has a light blue rim.\n\nBehind the man in the center, another person is partially visible, wearing a black top and dark pants. This person is holding a red object, possibly a bottle or a container, and is standing next to the woman in black shorts.\n\nThe sidewalk is littered with a few items, including a white plastic cup and a black bag. The people appear to be standing still, and there is no clear indication of any active interaction or movement between them. The bicycle parts suggest that someone may have been working on or disassembling a bike, but no one is actively doing anything to anyone else in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n3-n11.json",
+    "source_sha256": "b8e5860ade908b39339e25e9b789db724801ff10edba531721549d7e394a5868"
+  },
+  "utc": "2026-12-08T14:06:18Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738778,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":502,\"total_tokens\":517,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PdV5m2AH6EFzyAt0v6Vpn4C9l7iap9HY\",\"timings\":{\"cache_n\":0,\"prompt_n\":502,\"prompt_ms\":160.252,\"prompt_per_token_ms\":0.31922709163346613,\"prompt_per_second\":3132.56620822205,\"predicted_n\":15,\"predicted_ms\":282.823,\"predicted_per_token_ms\":20.201642857142854,\"predicted_per_second\":49.50092460655605}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

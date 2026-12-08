@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.77475,0.11881,0.95325,0.95437]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04668,0.04785,0.23927,0.38669]}]\nDescription: This image shows a group of people, some of whom appear to be athletes or involved in a sporting event, and a person in the foreground.\n\n**Visible Objects and People:**\n\n*   **People in the background:** There are several adults visible in the background, standing or walking. They are dressed in casual or athletic attire. Some appear to be observing or participating in an event.\n*   **Person in the foreground:** A person is prominently featured in the lower left and center foreground. This person is wearing a white helmet with the brand name \"uvex\" visible on it, and they are wearing a dark shirt. They are looking towards the right side of the frame.\n*   **Barriers/Rails:** There are white horizontal rails or barriers running across the lower part of the image, separating the foreground person from the background.\n*   **Other objects:** There is a blue object visible on the right side, possibly part of a barrier or equipment.\n\n**Relationships and Actions:**\n\n*   The person in the foreground is positioned in front of the barriers, looking out towards the area where the other people are located.\n*   The people in the background are situated behind the barriers, relative to the foreground person.\n*   No direct action is clearly depicted between the foreground person and the background people; they appear to be in different zones of the scene.\n\n**Summary:**\n\nThe image captures a scene, likely at a sporting event, with a person wearing an \"uvex\" helmet in the foreground separated by white rails from several other people in the background.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n4-n8.json",
+    "source_sha256": "6f90b0e9c99fd2d46f08d4af2d0e8bb23855c87370e66f1332efba0e6987f2c3"
+  },
+  "utc": "2026-12-08T13:59:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738386,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":474,\"total_tokens\":486,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-fk7FLLofdOWD0zE97EZpvkCcE6MT3Wil\",\"timings\":{\"cache_n\":0,\"prompt_n\":474,\"prompt_ms\":117.181,\"prompt_per_token_ms\":0.24721729957805907,\"prompt_per_second\":4045.024364018058,\"predicted_n\":12,\"predicted_ms\":160.66,\"predicted_per_token_ms\":14.605454545454545,\"predicted_per_second\":68.46757126851736}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

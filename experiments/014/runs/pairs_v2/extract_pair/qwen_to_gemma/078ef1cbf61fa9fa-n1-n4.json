@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.0486,0.49371,0.89926]},{\"id\":\"n4\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.40229,0.3038,0.95086,0.99888]}]\nDescription: In the image, two police officers are seated indoors, with a German Shepherd dog between them.\n\nThe officer on the right, wearing a uniform with a badge and a patch, is sitting with his left hand on the dog’s head, gently petting it. He is looking down at the dog with a calm expression. The dog is sitting upright, looking forward, with its mouth open and tongue out, appearing relaxed and attentive.\n\nThe officer on the left, wearing glasses and a uniform with a badge, is seated at a desk or table, holding a clipboard and writing with a pen. He is looking down at the paper, focused on his task.\n\nThe dog is positioned between the two officers, with its body facing forward and its head slightly turned toward the officer on the right. The officer on the right is the one actively interacting with the dog by petting it, while the officer on the left is engaged in paperwork.\n\nThe setting appears to be an office or a formal room, with a flag partially visible in the background and blinds on a window. The officers are both wearing dark uniforms and black shoes. The dog is wearing a collar with a tag.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\078ef1cbf61fa9fa-n1-n4.json",
+    "source_sha256": "b37259eac206e67ffb8dbb6f80660c502e99035141c4fb8a8df4c105b9f66b2a"
+  },
+  "utc": "2026-12-08T14:07:13Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738835,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":126,\"prompt_tokens\":395,\"total_tokens\":521,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-48zGgmXbUSdvN3jwe6tMDe7SEujVDG3W\",\"timings\":{\"cache_n\":0,\"prompt_n\":395,\"prompt_ms\":132.917,\"prompt_per_token_ms\":0.3364987341772152,\"prompt_per_second\":2971.7793811175393,\"predicted_n\":126,\"predicted_ms\":2111.943,\"predicted_per_token_ms\":16.895544,\"predicted_per_second\":59.18720344251715}}",
+  "finish_reason": "stop",
+  "seconds": 2.266000000294298
+}

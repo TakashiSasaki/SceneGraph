@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.04661,0.94041,0.95424]},{\"id\":\"n11\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.0,0.04661,0.94041,0.95424]}]\nDescription: The image is very blurry, making a precise description difficult.\n\nWhat is visible appears to be a close-up of some materials, possibly wood or a similar textured surface, resting on a darker, possibly wooden or stained surface.\n\nThere is a large, light-colored, somewhat rectangular object dominating the left and center of the frame. This object has visible grain or texture.\n\nThis light-colored object is positioned on top of or next to a darker, more uniform surface.\n\n**Relationships:**\nThe light-colored object is in contact with the darker surface.\n\n**Actions:**\nNo actions are clearly discernible. Nothing is actively doing anything to anything else; the objects are simply present in relation to each other.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\554fd125a75491c5-n7-n11.json",
+    "source_sha256": "25a38a1b8a2dd07527ff1a09c0fd9061348ab089bb89d97a7f40bf89adf91dbe"
+  },
+  "utc": "2026-12-08T14:01:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738518,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":291,\"total_tokens\":303,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sAC7sLpek9FW8j8DEHM2OsrbH0vz2gOP\",\"timings\":{\"cache_n\":0,\"prompt_n\":291,\"prompt_ms\":87.837,\"prompt_per_token_ms\":0.3018453608247423,\"prompt_per_second\":3312.9546774138457,\"predicted_n\":12,\"predicted_ms\":159.651,\"predicted_per_token_ms\":14.513727272727273,\"predicted_per_second\":68.9002887548465}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

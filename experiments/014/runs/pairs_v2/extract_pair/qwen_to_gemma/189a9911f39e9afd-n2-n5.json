@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04967,0.35444,0.20812,0.94933]},{\"id\":\"n5\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.44938,0.05211,0.95352,0.94933]}]\nDescription: The image shows a small, decorative wedding cake topper and a bottle of champagne, placed on a surface that appears to be a table or countertop.\n\nThe cake topper is a figurine of a bride and groom. The bride is wearing a white dress with a veil and has her arms raised, holding a large, ornate, heart-shaped arch above her head. The groom is standing beside her, also wearing a white outfit. The topper is made of a material that looks like plastic or resin and is designed to be placed on a cake or similar dessert.\n\nThe bottle of champagne is positioned to the left of the topper. It is a standard champagne bottle with a gold foil-wrapped cork and a white label. The bottle is lying on its side, resting on a blue, textured surface, possibly a cloth or a napkin.\n\nThere is no visible interaction or action between the objects. The topper is stationary, and the bottle is lying down. The objects are simply placed next to each other on the surface. The background is blurry and indistinct, showing some greenery and possibly a wooden surface.\n\nIn summary, the objects are static and unrelated in their actions. The topper is a decorative item, and the bottle is a beverage container, both resting on a surface without any apparent interaction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\189a9911f39e9afd-n2-n5.json",
+    "source_sha256": "bc67a16b332a366e2e3bb2709f27fee6db311c662891a642117ef25dae72c84c"
+  },
+  "utc": "2026-12-08T14:13:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739215,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":423,\"total_tokens\":438,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-a5iPg3metgaogN2qaNOxrQInL2ArlshW\",\"timings\":{\"cache_n\":0,\"prompt_n\":423,\"prompt_ms\":129.767,\"prompt_per_token_ms\":0.30677777777777776,\"prompt_per_second\":3259.688518652662,\"predicted_n\":15,\"predicted_ms\":267.147,\"predicted_per_token_ms\":19.08192857142857,\"predicted_per_second\":52.40560440506538}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

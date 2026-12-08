@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.25846,0.74411,1.0]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.89316,0.04791,0.95232,0.08077]}]\nDescription: In this image, the primary focus is a cyclist in motion.\n\n**Visible Objects and Relationships:**\n\n*   **Cyclist:** A person wearing a white and blue cycling uniform with the text \"FRANÇAISE DES JEUX\" and the number \"1997\" visible on the leg. This cyclist is actively riding a bicycle.\n*   **Bicycle:** The cyclist is mounted on a racing bicycle, which is visible beneath them.\n*   **Background People (Spectators/Other Individuals):** In the background, there are several other people standing, observing, or walking. These individuals are dressed in various casual and athletic clothing.\n*   **Barrier/Fence:** There is a metal barrier or fence separating the cycling area from the background area where the other people are standing.\n*   **Signage:** A large blue sign with white text, partially visible and reading \"fran...\", is present behind the cyclist, near the barrier.\n\n**Actions and Interactions:**\n\n*   **Cyclist's Action:** The cyclist is pedaling or moving forward on the bicycle.\n*   **Relationship between Cyclist and Bicycle:** The cyclist is operating the bicycle.\n*   **Relationship between Cyclist and Background People:** The cyclist is moving past the area where the other people are standing, suggesting the cyclist is participating in an event while the others are spectators or bystanders.\n*   **Relationship between Barrier and People:** The barrier separates the cyclist's path from the area occupied by the background people.\n\n**Summary of Who Does What to Whom:**\n\nThe cyclist is riding the bicycle. The background people are standing near a barrier, observing the cyclist or the event. There is no direct interaction shown between the cyclist and the background people; the cyclist is moving past them.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n1-n12.json",
+    "source_sha256": "5e69b1f35e20f129a845256594d492959e3173992210efae2a42e0e3aff8d1a3"
+  },
+  "utc": "2026-12-08T13:59:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738378,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":513,\"total_tokens\":525,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-0oyv8pP9gqeOEh9DHWWsLW4PaXEoVsAf\",\"timings\":{\"cache_n\":0,\"prompt_n\":513,\"prompt_ms\":131.583,\"prompt_per_token_ms\":0.25649707602339183,\"prompt_per_second\":3898.6799206584437,\"predicted_n\":12,\"predicted_ms\":156.791,\"predicted_per_token_ms\":14.253727272727273,\"predicted_per_second\":70.1570880981689}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

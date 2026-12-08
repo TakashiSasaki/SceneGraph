@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.60487,0.48449,0.95271,0.95427]},{\"id\":\"n10\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04596,0.04639,0.25897,0.35781]}]\nDescription: The image shows a close-up of a tall, clear glass bottle, likely containing a beverage, with a small, round, white paper or plastic plate inside it. On the plate are several small, round, golden-brown items, possibly mini pastries or fried snacks, each topped with a small red garnish. The bottle is sitting on a dark, textured surface, possibly a table or tray.\n\nTo the left, there is a white plate with more of the same small pastries, arranged in a row. Behind the bottle, a white paper napkin is visible on the table.\n\nTo the right, there is a clear glass bowl filled with peanuts, and a spoon resting inside it. The bowl is on the same dark surface.\n\nIn the background, there is a blurred, out-of-focus area with a white object, possibly a cup or container, and a dark, patterned surface, perhaps a tablecloth or mat.\n\nThere is no indication of any human activity or interaction in the image. No one is doing anything to anyone. The objects are stationary and arranged for display or consumption.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n6-n10.json",
+    "source_sha256": "0b1fff4cb1d7fa053c34ef116ce1e8d0e30a46c8a9c8014a3460aeb266214ca6"
+  },
+  "utc": "2026-12-08T14:12:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739121,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":388,\"total_tokens\":403,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FqIDtatLsxuhrRn2FJLOJi5Mzsq8EIlr\",\"timings\":{\"cache_n\":0,\"prompt_n\":388,\"prompt_ms\":125.889,\"prompt_per_token_ms\":0.3244561855670103,\"prompt_per_second\":3082.080245295459,\"predicted_n\":15,\"predicted_ms\":285.452,\"predicted_per_token_ms\":20.38942857142857,\"predicted_per_second\":49.04502333141824}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

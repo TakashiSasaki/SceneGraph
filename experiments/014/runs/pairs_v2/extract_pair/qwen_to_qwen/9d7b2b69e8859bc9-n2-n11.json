@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04665,0.03467,0.22219,0.79394]},{\"id\":\"n11\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.75857,0.48191,0.95362,0.95343]}]\nDescription: The image shows a close-up, shallow depth-of-field shot of a table setting, likely for a meal or event. The focus is soft and blurred, with bright bokeh highlights from light sources.\n\nVisible objects include:\n- A clear glass in the foreground, possibly a water glass or a wine glass, with a faint reflection of light.\n- A white ceramic bowl or small dish, also in the foreground, slightly out of focus.\n- A fork, partially visible, resting on the table near the bowl.\n- A dark bottle, possibly wine, in the background, with a gold or metallic cap.\n- A bouquet of flowers, including green leaves and purple blossoms (possibly lilacs), in a vase or container, positioned to the right and slightly behind the bowl.\n- Other glassware and tableware are visible in the background but are blurred and indistinct.\n\nThere is no indication of any human activity or interaction. No one is shown doing anything to anyone. The objects are stationary, arranged on a table, and appear to be set for a gathering or meal. The lighting is warm and soft, suggesting an indoor, possibly evening, setting.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\9d7b2b69e8859bc9-n2-n11.json",
+    "source_sha256": "a402fb3ef6cac3bacf6aaad5e30269115fceb54d2832217534ac2e099adfa455"
+  },
+  "utc": "2026-12-08T13:53:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738016,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":393,\"total_tokens\":405,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-uVYvGqyKr17TVqbFD3AGFse2keSetoqm\",\"timings\":{\"cache_n\":0,\"prompt_n\":393,\"prompt_ms\":110.662,\"prompt_per_token_ms\":0.2815826972010178,\"prompt_per_second\":3551.354575192929,\"predicted_n\":12,\"predicted_ms\":158.864,\"predicted_per_token_ms\":14.442181818181819,\"predicted_per_second\":69.24161546983584}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

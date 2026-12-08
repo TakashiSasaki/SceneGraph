@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.54811,0.0,0.95413,0.91067]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0476,0.64004,0.11144,0.95147]}]\nDescription: The image shows a scene at an outdoor event, likely a festival or fair, with several people and objects.\n\n- In the foreground, there is a stroller with a black handle and a silver frame. The stroller has a beige or tan cover over its seat. A fluffy, light-colored dog is partially visible at the bottom of the frame, near the front of the stroller.\n- To the right, a person wearing a blue t-shirt and black shorts is standing. Their left hand is gripping the handle of the stroller. Their right hand is not visible, but their arm is extended slightly.\n- To the left, another person is partially visible, wearing a blue shirt and light-colored pants. They are holding a green bottle and a red bottle, which appear to be beverages. The bottles are placed on a surface, possibly a table or cart, which has a brown tablecloth.\n- Behind the stroller, there is a table with a brown tablecloth. On the table, there is a black container or box with the word \"HYDRATION\" visible on it. The container is illuminated from within, suggesting it might be a display or a cooler.\n- In the background, there are more people and objects, but they are blurry and not clearly identifiable. One person is wearing a red shirt, and another is wearing a dark-colored shirt.\n- The setting appears to be outdoors, with trees and other elements of a public space visible in the background.\n\nThe visible objects and people are mostly stationary, with the person in the blue shirt and black shorts standing next to the stroller, and the person on the left holding bottles. There is no clear indication of active interaction or movement between the people or objects.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n2-n12.json",
+    "source_sha256": "cae560a925cbd7b1df0b83fc6b84467662c1b7d3e126551c39b00a2e84ba9d9a"
+  },
+  "utc": "2026-12-08T13:48:53Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737733,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":503,\"total_tokens\":515,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-IyMmjY0YI6qN7wHKTaAo5dMiYSjMtkiV\",\"timings\":{\"cache_n\":0,\"prompt_n\":503,\"prompt_ms\":120.611,\"prompt_per_token_ms\":0.23978330019880717,\"prompt_per_second\":4170.432215967035,\"predicted_n\":12,\"predicted_ms\":161.829,\"predicted_per_token_ms\":14.711727272727273,\"predicted_per_second\":67.97298382860922}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

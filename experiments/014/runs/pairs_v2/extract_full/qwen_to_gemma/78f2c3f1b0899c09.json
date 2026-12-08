@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.062,0.413,0.342,0.938]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.286,0.37,0.375,0.587]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.364,0.403,0.47,0.78]},{\"id\":\"n4\",\"label\":\"person\",\"bbox\":[0.442,0.382,0.547,0.587]},{\"id\":\"n5\",\"label\":\"person\",\"bbox\":[0.628,0.364,0.84,0.722]},{\"id\":\"n6\",\"label\":\"person\",\"bbox\":[0.678,0.374,0.904,0.722]},{\"id\":\"n7\",\"label\":\"person\",\"bbox\":[0.744,0.485,1.0,0.777]},{\"id\":\"n8\",\"label\":\"chair\",\"bbox\":[0.0,0.452,0.1,0.73]},{\"id\":\"n9\",\"label\":\"chair\",\"bbox\":[0.025,0.552,0.25,0.943]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox\":[0.258,0.485,0.32,0.73]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox\":[0.43,0.508,0.518,0.71]},{\"id\":\"n12\",\"label\":\"chair\",\"bbox\":[0.68,0.738,0.957,1.0]}]\nDescription: In a conference room, several people are seated around tables, engaged in a meeting or discussion.\n\n- On the left, a man in a dark suit and patterned tie sits at a table, writing on a notepad. He is looking toward the center of the room.\n- Next to him, a man in a white shirt and tie sits facing a woman with long dark hair, who is wearing a black top and a scarf. She is looking at him, and he appears to be speaking to her.\n- Behind them, a woman in a light-colored top is seated, looking down at her own papers.\n- On the right side of the room, a man in a pink shirt and tie is seated with his legs crossed, looking at the group. Next to him, a woman in a dark top is seated, looking at him.\n- In the foreground, the back of a man in a dark suit is visible, seated in a chair facing the group.\n- The room has two large wooden doors, an exit sign above one, and a whiteboard on the right wall.\n- Each person has a nameplate on their table, though the text is not legible.\n- There are water bottles on the tables, and folders and notebooks are also present.\n- The people are seated in office chairs, and the room has a carpeted floor and white walls.\n\nNo one is clearly seen actively doing something to another person, such as giving a presentation or handing something over. The interactions appear to be conversational or collaborative.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\78f2c3f1b0899c09-description.json",
+    "source_sha256": "9bca058934549f790e750972a166f580deaa3c39581c83106b13a9c6c4417664"
+  },
+  "utc": "2026-12-08T14:15:31Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739332,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":797,\"total_tokens\":812,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-wRRklZ1soHEDArZRolRdxwrTeW0w5Or8\",\"timings\":{\"cache_n\":0,\"prompt_n\":797,\"prompt_ms\":190.198,\"prompt_per_token_ms\":0.23864240903387704,\"prompt_per_second\":4190.370035436756,\"predicted_n\":15,\"predicted_ms\":225.515,\"predicted_per_token_ms\":16.108214285714286,\"predicted_per_second\":62.08012770769128}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

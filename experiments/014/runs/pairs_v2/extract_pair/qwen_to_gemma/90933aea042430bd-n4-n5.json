@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04797,0.04819,0.65455,0.99781]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.63605,0.09425,1.0,0.99781]}]\nDescription: This is a black-and-white photograph showing three men sitting on a wooden bench outdoors, in front of a wooden building with vertical siding.\n\nThe man in the center is wearing a wide-brimmed hat, a light-colored jacket over a shirt, and light-colored trousers. He is smiling and looking toward the camera. His left arm is resting on the shoulder of the man to his right.\n\nThe man to the right is also wearing a wide-brimmed hat and a dark vest over a striped shirt. He has a mustache and is smiling. His hands are clasped together in his lap.\n\nThe third man is partially visible on the left side of the frame. Only his left arm and part of his torso are visible, and he is wearing a dark jacket. He is not interacting with the other two.\n\nThere is no visible action or interaction between the men beyond the man in the center resting his arm on the shoulder of the man to his right. The man on the left is not touching or interacting with the others. All three are seated, looking toward the camera, and appear to be posing for the photograph.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n4-n5.json",
+    "source_sha256": "0fd6a247583be4f51a2a3cd5ced5419a385cc6bba682eaa33060ba03a68087b7"
+  },
+  "utc": "2026-12-08T14:11:04Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n4\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n4\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739068,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":234,\"prompt_tokens\":395,\"total_tokens\":629,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-OLuesAsmqMwVSgC9ieJok7fInsyqiVde\",\"timings\":{\"cache_n\":0,\"prompt_n\":395,\"prompt_ms\":131.649,\"prompt_per_token_ms\":0.3332886075949367,\"prompt_per_second\":3000.4025856633925,\"predicted_n\":234,\"predicted_ms\":3805.792,\"predicted_per_token_ms\":16.333871244635194,\"predicted_per_second\":61.22247353507496}}",
+  "finish_reason": "stop",
+  "seconds": 3.9530000002123415
+}

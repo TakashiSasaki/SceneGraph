@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.54811,0.0,0.95413,0.94948]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0476,0.44787,0.11144,0.70539]}]\nDescription: The image shows a partial view of an outdoor scene, likely a public event or gathering.\n\n- Two people are visible, standing next to each other. One is on the left, wearing a blue shirt and dark pants, with a green bottle in their hand. The other is on the right, wearing a blue t-shirt and dark pants, holding a silver-handled cane or stick. Their hands are not touching, and they are standing close together.\n- In the center of the image is a baby stroller with a brown fabric cover. The stroller is positioned in front of a table covered with a brown tablecloth.\n- On the table, there is a black container or pot, and a sign that reads “INVITATION” in gold letters. The sign is mounted on a dark brown stand or frame.\n- To the left of the stroller, there are several bottles on the table: one is pink, one is orange, and one is white with a red label. The bottles are arranged in a row.\n- In the background, there are other people and objects, but they are blurry and not clearly identifiable.\n- The stroller is positioned in front of the table, and the two people are standing beside it. The person on the right is holding a cane or stick, and the person on the left is holding a green bottle.\n- The image does not show any clear interaction between the people or the objects. The people are standing still, and the stroller is stationary.\n\nThere is no clear indication of who is doing what to whom, as the image is static and the people are not engaged in any visible action. The scene appears to be a casual, possibly social gathering.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n2-n9.json",
+    "source_sha256": "48c4b1bc8bccd7f7ae6d69d5af103bd5ec2e49ebedc1f54446987dabb9c9e073"
+  },
+  "utc": "2026-12-08T14:04:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738650,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":504,\"total_tokens\":519,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Yp79h76ElH9kFZfPjksTEjdO1Af6tHnz\",\"timings\":{\"cache_n\":0,\"prompt_n\":504,\"prompt_ms\":139.309,\"prompt_per_token_ms\":0.27640674603174603,\"prompt_per_second\":3617.856707032568,\"predicted_n\":15,\"predicted_ms\":270.775,\"predicted_per_token_ms\":19.34107142857143,\"predicted_per_second\":51.703443818668646}}",
+  "finish_reason": "stop",
+  "seconds": 0.4369999999180436
+}

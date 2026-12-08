@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04543,0.04708,0.31787,0.95292]},{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.87371,0.16523,0.95357,0.39497]}]\nDescription: This image is a photograph featuring several people gathered around a table, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four visible individuals.\n    *   A woman on the left, wearing a light-colored, possibly white or cream, sleeveless top. She is looking toward the center of the group.\n    *   A man in the center, wearing a dark vest over a light-colored shirt and a bow tie. He appears to be smiling or laughing.\n    *   A man on the right, wearing a light-colored jacket or shirt. He is looking toward the center or slightly to the left.\n    *   Another person is partially visible to the far right.\n*   **Table Setting:** There is a table in the foreground covered with a light-colored cloth. On the table, there are various objects, including what appear to be plates, glassware, and possibly food items.\n\n**Relationships and Actions:**\n\n*   The people are positioned close to each other around the table, suggesting they are interacting socially.\n*   The central man appears to be gesturing or interacting with the woman on the left, as he is positioned between them and seems to be the focus of attention or conversation.\n*   The woman on the left is looking toward the central man.\n*   The man on the right is also part of the group gathered at the table.\n\n**Summary of Interactions:**\n\nThe people are gathered together at a table, engaged in a social setting. The central man appears to be interacting with the woman on the left.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n5"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n2-n5.json",
+    "source_sha256": "0b4709c555a73e07587cfcb7958db7ba5fc44eafa8eafcee039c79bca5db057a"
+  },
+  "utc": "2026-12-08T14:03:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738591,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":481,\"total_tokens\":493,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-fWogiZQ955gWWA8sBe6logkLNak5miLD\",\"timings\":{\"cache_n\":0,\"prompt_n\":481,\"prompt_ms\":121.625,\"prompt_per_token_ms\":0.25285862785862784,\"prompt_per_second\":3954.7790339157245,\"predicted_n\":12,\"predicted_ms\":157.876,\"predicted_per_token_ms\":14.352363636363636,\"predicted_per_second\":69.67493475892472}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

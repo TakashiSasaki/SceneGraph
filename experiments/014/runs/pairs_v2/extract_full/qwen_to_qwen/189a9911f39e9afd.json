@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"table\",\"bbox\":[0.058,0.552,0.98,0.986]},{\"id\":\"n2\",\"label\":\"bottle\",\"bbox\":[0.364,0.384,0.408,0.445]},{\"id\":\"n3\",\"label\":\"cup\",\"bbox\":[0.305,0.52,0.42,0.587]},{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox\":[0.655,0.333,0.765,0.589]},{\"id\":\"n5\",\"label\":\"hat\",\"bbox\":[0.475,0.353,0.615,0.445]},{\"id\":\"n6\",\"label\":\"chair\",\"bbox\":[0.888,0.867,1.0,1.0]},{\"id\":\"n7\",\"label\":\"person\",\"bbox\":[0.538,0.37,0.57,0.41]},{\"id\":\"n8\",\"label\":\"person\",\"bbox\":[0.475,0.353,0.538,0.41]},{\"id\":\"n9\",\"label\":\"bicycle\",\"bbox\":[0.148,0.372,0.248,0.582]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox\":[0.745,0.372,0.835,0.579]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox\":[0.458,0.424,0.648,0.48]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox\":[0.438,0.51,0.66,0.59]}]\nDescription: A table covered with a white tablecloth is set against a window with a green frame. On the table, there are several items:\n\n- Two tall, silver candlesticks, one on each side of the table, near the edge.\n- A clear glass vase in the center, holding a tall arrangement of white flowers, including wisteria and some green foliage.\n- A small, white, tiered cake stand with a decorative figurine (possibly a bride and groom) on top, placed on the middle tier.\n- A bottle of champagne or sparkling wine, wrapped in a blue, sheer fabric, sitting in a clear glass bowl on the left side of the table.\n- A white, round cake stand with a decorative edge, placed in front of the cake stand with the figurine.\n\nThe window behind the table shows green plants and trees outside. The table is on a red floor, and the wall is painted a light color. No people are visible in the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\189a9911f39e9afd-description.json",
+    "source_sha256": "7d72ec31942ff6ae752ea6aff35e3cf80f8c07ea0b556f7b27ce97174b5aef0a"
+  },
+  "utc": "2026-12-08T13:56:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738206,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":688,\"total_tokens\":700,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-cEOjHIqKYNCQtzRbqQjZiSVqbpJ8Qs5T\",\"timings\":{\"cache_n\":0,\"prompt_n\":688,\"prompt_ms\":173.348,\"prompt_per_token_ms\":0.2519593023255814,\"prompt_per_second\":3968.8949396589514,\"predicted_n\":12,\"predicted_ms\":157.902,\"predicted_per_token_ms\":14.354727272727272,\"predicted_per_second\":69.6634621474079}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

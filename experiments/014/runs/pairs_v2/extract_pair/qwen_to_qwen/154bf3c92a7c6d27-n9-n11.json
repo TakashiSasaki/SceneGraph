@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85247,0.04621,0.9541,0.80469]},{\"id\":\"n11\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04572,0.31279,0.24264,0.95068]}]\nDescription: In a sunlit outdoor street scene, several people are moving in different directions.\n\nOn the left, a person wearing a green and white striped shirt and sunglasses is riding a bicycle, holding the handlebars. Next to them, another person in a gray long-sleeved shirt and blue jeans is also riding a bicycle, with a wire basket in front. This person is seen from the back, and their left hand is on the handlebar.\n\nIn the center of the image, a person in a dark green shirt and dark pants is riding a bicycle away from the camera, heading toward a building with a wooden door.\n\nOn the right side of the image, a group of four people are walking away from the camera. From left to right: a man in a red hoodie and dark pants, a woman in a black top and blue jeans, a man in a blue and white striped shirt and jeans, and a woman in a white jacket and blue jeans, carrying a black shoulder bag.\n\nIn the foreground, the top of a child’s head with light-colored, messy hair is visible, suggesting the photo was taken from a low angle, possibly from the child’s perspective.\n\nThe street is paved, and there are shadows cast by trees or buildings. A small metal grate is visible on the pavement near the center-right. The background includes a building with stone or brick walls and a wooden door, and some greenery.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n9",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n9-n11.json",
+    "source_sha256": "55a45e283e5f675cd00e8e74b90ce1bd53ada6ce46864b57d3769a5849d4354b"
+  },
+  "utc": "2026-12-08T13:50:19Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737819,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":444,\"total_tokens\":456,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-ZjVKm35vBY6S8FGMwneyM5rxAoUx2cfZ\",\"timings\":{\"cache_n\":0,\"prompt_n\":444,\"prompt_ms\":108.135,\"prompt_per_token_ms\":0.24354729729729732,\"prompt_per_second\":4105.978637813844,\"predicted_n\":12,\"predicted_ms\":171.18,\"predicted_per_token_ms\":15.561818181818182,\"predicted_per_second\":64.25984343965416}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

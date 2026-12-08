@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n8\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.0,0.28818,0.94961]},{\"id\":\"n12\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.90296,0.35222,0.95099,0.54559]}]\nDescription: The image shows a street scene with several people and objects. In the foreground, a person with dark, curly hair is seen from the back, wearing a light-colored jacket. They are standing near a pink bicycle, which is parked against a brick wall. The bicycle has a black handlebar and a visible front wheel. To the right of the person with dark hair, another person is standing, wearing black shorts, brown knee-high boots, and a dark top. This person is carrying a tan or brown shoulder bag and is holding a black plastic bag in their left hand. Behind them, a third person is partially visible, wearing brown pants and a dark top, with their arm around the person in shorts. The scene appears to be outdoors, with a brick wall in the background and a bicycle parked nearby. No one is clearly doing anything to anyone else; they are simply standing in the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n8",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\0e2b08b1b733add7-n8-n12.json",
+    "source_sha256": "a48cde8634966146399a4032680ea00cfc6bdd2a9000ef805018154763f7ae50"
+  },
+  "utc": "2026-12-08T14:06:39Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738799,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":339,\"total_tokens\":354,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-it7yUzbw5HsNFV0OvFZF2z3ik183D5Dh\",\"timings\":{\"cache_n\":0,\"prompt_n\":339,\"prompt_ms\":124.197,\"prompt_per_token_ms\":0.36636283185840707,\"prompt_per_second\":2729.5345298195607,\"predicted_n\":15,\"predicted_ms\":268.943,\"predicted_per_token_ms\":19.210214285714283,\"predicted_per_second\":52.055640042685624}}",
+  "finish_reason": "stop",
+  "seconds": 0.42199999978765845
+}

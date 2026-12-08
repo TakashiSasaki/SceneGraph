@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04693,0.04825,0.60148,0.95219]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.50066,0.18596,0.95438,0.91688]}]\nDescription: The image displays a tall, clear glass vase and a smaller, silver-toned, ornate pedestal object next to it.\n\nThe glass vase is filled with green foliage, likely stems or branches, which extend vertically through the center of the vase.\n\nThe silver-toned object has a square base, a central column, and a small, cup-like top.\n\nThe two objects are positioned side-by-side on a light-colored surface.\n\nThere are no visible actions or relationships where one object is actively doing something to the other. The foliage is contained within the vase.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\189a9911f39e9afd-n4-n10.json",
+    "source_sha256": "f395ea97adf64b2101351150f157342ac8ed25b6d82e33b28ece24e571537953"
+  },
+  "utc": "2026-12-08T14:02:33Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738553,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":273,\"total_tokens\":285,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8hHTzbN7zPEXID47GUB8mgJN6bRsEIHC\",\"timings\":{\"cache_n\":0,\"prompt_n\":273,\"prompt_ms\":84.671,\"prompt_per_token_ms\":0.31015018315018317,\"prompt_per_second\":3224.244428434765,\"predicted_n\":12,\"predicted_ms\":157.677,\"predicted_per_token_ms\":14.334272727272726,\"predicted_per_second\":69.76286966393323}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

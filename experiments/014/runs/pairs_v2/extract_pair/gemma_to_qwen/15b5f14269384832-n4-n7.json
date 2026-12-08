@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04736,0.0,0.39355,0.95211]},{\"id\":\"n7\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.57682,0.44712,0.95209,0.77852]}]\nDescription: In this image, there is a large, dark-colored animal that appears to be a hippopotamus, positioned prominently in the foreground. The hippo is facing toward the viewer and has its mouth slightly open, revealing its teeth.\n\nIn the background, there are several human figures. To the left, there is a person wearing a light-colored, possibly white, short-sleeved shirt. This person is partially visible. To the right, there are at least two other people visible in an indoor setting, near what looks like a counter or bar area. One person is wearing a light-colored shirt and is standing.\n\nThe setting appears to be an indoor area, possibly a restaurant or public space, suggested by the tiled floor and the background structures.\n\nThe relationship between the objects is that the hippo is the main subject in the foreground, while the people are situated in the background within the same space. No direct interaction between the hippo and the people is clearly visible; the people appear to be in the background while the hippo is in the foreground.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\15b5f14269384832-n4-n7.json",
+    "source_sha256": "47cca204d007bb42a74c97f718e21f3993ab916fed3c22ee2eb58d31c9bca308"
+  },
+  "utc": "2026-12-08T13:58:28Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738308,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":366,\"total_tokens\":378,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-lpgFcWW0V2GEW2zNudnFc1hqwBXcqdgM\",\"timings\":{\"cache_n\":0,\"prompt_n\":366,\"prompt_ms\":94.845,\"prompt_per_token_ms\":0.25913934426229507,\"prompt_per_second\":3858.9277241815594,\"predicted_n\":12,\"predicted_ms\":158.352,\"predicted_per_token_ms\":14.395636363636363,\"predicted_per_second\":69.46549459432151}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

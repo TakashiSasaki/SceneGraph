@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04837,0.0464,0.53035,0.95259]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.92301,0.19743,1.0,0.48741]}]\nDescription: This image is a photograph of a group of people gathered around a table, likely at a social event or meal.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible, mostly seated or gathered around a table.\n    *   One man in the foreground, on the left, is smiling broadly and appears to be the central focus of the immediate foreground. He is wearing a light-colored shirt and a dark vest.\n    *   Other people are visible behind and around him, including a man to his right (viewer's right) who is looking toward the center or right.\n    *   Other faces and figures are visible further back in the scene.\n*   **Table:** A table is present in the foreground and middle ground, covered with what appears to be a tablecloth.\n*   **Tableware/Objects on Table:** Various objects are on the table, including:\n    *   Dishes or bowls (some white).\n    *   Glasses or cups.\n    *   A red object, possibly a centerpiece or decoration, is visible on the table in the middle ground.\n    *   Other indistinct items are scattered across the table surface.\n*   **Background:** The background consists of wooden paneling or walls, suggesting an indoor setting with rustic or wooden architecture.\n\n**Relationships and Actions:**\n\n*   The people are gathered *around* the table.\n*   The man in the foreground is smiling, suggesting he is interacting with or enjoying the company of the others.\n*   The people appear to be engaged in a social gathering, possibly eating or conversing, although specific actions like eating or talking are not clearly discernible for every individual.\n*   No specific action is clearly depicted where one person is actively doing something *to* another person. They are in proximity to each other.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\f4fbce82edd64d26-n3-n9.json",
+    "source_sha256": "1408b55f447b9a9a1ccce7aa201218dca5330d7ee18f6c955bf115e63cbbaa76"
+  },
+  "utc": "2026-12-08T14:03:15Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738595,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":522,\"total_tokens\":534,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-EoEfNOZeuhLi4oEgu72yaaezFRD7gJBE\",\"timings\":{\"cache_n\":0,\"prompt_n\":522,\"prompt_ms\":135.214,\"prompt_per_token_ms\":0.2590306513409962,\"prompt_per_second\":3860.546984779683,\"predicted_n\":12,\"predicted_ms\":158.473,\"predicted_per_token_ms\":14.406636363636364,\"predicted_per_second\":69.41245511853754}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

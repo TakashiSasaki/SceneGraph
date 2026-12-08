@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.45485,0.04573,0.95438,0.93192]},{\"id\":\"n4\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.04555,0.70989,0.44385,0.95297]}]\nDescription: This image depicts a scene with several visible objects and figures.\n\n**Visible Objects and Figures:**\n\n*   **A horse:** A light-colored horse is visible on the left side of the image. It appears to be standing or moving slowly.\n*   **A person:** A person, dressed in what looks like rustic or historical clothing (a light-colored top and dark breeches), is standing on the right side of the image.\n*   **A stick/pole:** The person is holding a long, thin stick or pole, which extends down toward the ground.\n*   **Dogs:** There are at least two dogs visible in the lower left portion of the image. One dog is larger and appears to be standing or walking, while another, darker dog is positioned lower and slightly in front of it.\n*   **Ground/Setting:** The scene takes place outdoors in a muted, earthy environment, suggesting a field or open ground.\n\n**Relationships and Actions:**\n\n*   The person is standing near the horse and the dogs.\n*   The person is holding the stick/pole. It is unclear exactly what the person is doing with the stick—whether they are guiding the horse, the dogs, or simply holding it.\n*   The dogs appear to be near the horse and the person. It is not explicitly clear who is controlling the dogs, but they are in proximity to the person.\n*   The horse is positioned near the person and the dogs.\n\n**Summary of Interactions:**\n\nThe image shows a person accompanied by a horse and dogs in an outdoor setting, with the person holding a stick. The specific actions of control or interaction between the person and the animals are not definitively clear from the image alone.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\a9e4e1c802bcaee5-n2-n4.json",
+    "source_sha256": "9ca40cf5bcf405beea6008a2d500d99aa9997bff626903c90ce7833363f45d0a"
+  },
+  "utc": "2026-12-08T13:59:16Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738357,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":507,\"total_tokens\":519,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-8RrXrDdBndLqRPMnSxjuwYhYlqhg7LHQ\",\"timings\":{\"cache_n\":0,\"prompt_n\":507,\"prompt_ms\":122.582,\"prompt_per_token_ms\":0.2417790927021696,\"prompt_per_second\":4136.0069178182775,\"predicted_n\":12,\"predicted_ms\":160.35,\"predicted_per_token_ms\":14.577272727272726,\"predicted_per_second\":68.59993763642032}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}

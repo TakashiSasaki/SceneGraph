@@ -1,0 +1,75 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.555,0.21,1.0,0.9]},{\"id\":\"n2\",\"label\":\"dog\",\"bbox\":[0.177,0.025,0.895,0.967]},{\"id\":\"n3\",\"label\":\"dog\",\"bbox\":[0.805,0.228,1.0,0.718]}]\nDescription: A black and tan dachshund with long ears and brown eyes is looking directly at the camera. The dog is inside a metal cage, with its head and upper body visible above the bars. A person’s right hand is holding the dog’s body, with the hand positioned on the dog’s back and side. The person is wearing a brown leather watch with a gold-colored case on their right wrist. The dog’s front paws are not visible, but its body is being held by the person. The background is blurry, but a blue object and some vertical bars are visible. The dog appears to be calm and is looking at the camera.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\47829fde84c64db7-description.json",
+    "source_sha256": "34d01057b2378bf207e7a5f771900f4d0abb4c636dfe657760b6a0881855a897"
+  },
+  "utc": "2026-12-08T13:56:10Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n2\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n1\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n1\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738171,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":73,\"prompt_tokens\":298,\"total_tokens\":371,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-qj5zgJ1Unjvm5WLAoO2SVTyIwCjdJWGo\",\"timings\":{\"cache_n\":0,\"prompt_n\":298,\"prompt_ms\":85.521,\"prompt_per_token_ms\":0.28698322147651006,\"prompt_per_second\":3484.5242688930202,\"predicted_n\":73,\"predicted_ms\":948.983,\"predicted_per_token_ms\":13.180319444444443,\"predicted_per_second\":75.87069526008369}}",
+  "finish_reason": "stop",
+  "seconds": 1.0780000002123415
+}

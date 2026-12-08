@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0467,0.04737,0.44856,0.95373]},{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.8013,0.07144,0.9546,0.53264]}]\nDescription: In this image, there are several people gathered, seemingly at a social event or dinner.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four visible people.\n    *   A woman on the left, with blonde hair, is smiling and looking towards the center of the image.\n    *   A man in the center, wearing a light blue and white striped shirt, is smiling and looking towards the woman on the left.\n    *   Another person (partially visible) is to the right of the central man, wearing a light-colored shirt.\n    *   A woman on the far right is visible, wearing a reddish/brown top.\n*   **Objects on the table:**\n    *   A glass or container holding a flame (likely a candle or small lamp) is prominent in the foreground on the left.\n    *   There are several glasses on the table in the foreground, including one filled with liquid and another empty or partially filled.\n    *   There is a small, light-colored object (possibly a napkin or small dish) on the table near the center.\n\n**Relationships and Actions:**\n\n*   The woman on the left is holding a small, dark object that appears to be a camera, and she is looking at the man in the center while smiling.\n*   The man in the center is smiling and looking towards the woman on the left.\n*   The people are positioned around a table where the objects are located.\n*   The flame in the foreground is illuminating the immediate area.\n\n**Summary of Interactions:**\n\nThe woman on the left is taking a picture (or posing while holding a camera) of the man in the center, and both appear to be engaged in a pleasant social interaction.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n3"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\b053b1f12641af60-n1-n3.json",
+    "source_sha256": "795602cd826c299f96f556e4228622183eb6f4738739fe049c340073a767027e"
+  },
+  "utc": "2026-12-08T14:23:37Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739818,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":528,\"total_tokens\":543,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XIQTOwSKMm8W3oztEf9iwEWXMppnr8FF\",\"timings\":{\"cache_n\":0,\"prompt_n\":528,\"prompt_ms\":156.763,\"prompt_per_token_ms\":0.2968996212121212,\"prompt_per_second\":3368.1417171143703,\"predicted_n\":15,\"predicted_ms\":264.435,\"predicted_per_token_ms\":18.888214285714287,\"predicted_per_second\":52.943067294420175}}",
+  "finish_reason": "stop",
+  "seconds": 0.45299999974668026
+}

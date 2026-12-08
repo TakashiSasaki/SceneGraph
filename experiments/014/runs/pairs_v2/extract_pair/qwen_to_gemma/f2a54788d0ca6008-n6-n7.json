@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04837,0.12583,0.95167,0.95024]},{\"id\":\"n7\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.34817,0.0,0.51559,0.2278]}]\nDescription: The image shows a green outdoor table with a person sitting at it. The person is wearing white shorts and sandals, and is holding a black object, possibly a phone or a small device, in their hand. On the table, there is a white cup and saucer, and a dark-colored bottle or container. The table has a metal frame and is set on a paved surface. Another person is partially visible in the foreground, wearing a red and white plaid shirt, and is seated at the table. The person in shorts appears to be looking at the object in their hand, possibly using it or preparing to use it. The cup and saucer are placed on the table, suggesting someone may be drinking or has just finished drinking. The bottle or container is also on the table, possibly for a beverage or condiment. The scene suggests a casual outdoor setting, such as a café or patio, with people enjoying their time.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\f2a54788d0ca6008-n6-n7.json",
+    "source_sha256": "e8b968a28a0b8686d1599bef113c34389fe5e237c97f95da630de23bfccb0c8e"
+  },
+  "utc": "2026-12-08T14:08:40Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738921,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":344,\"total_tokens\":359,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-9jl3nFLfyzBV4iWyhfrwIh5X2y4cfuKV\",\"timings\":{\"cache_n\":0,\"prompt_n\":344,\"prompt_ms\":121.903,\"prompt_per_token_ms\":0.35436918604651163,\"prompt_per_second\":2821.9157855015874,\"predicted_n\":15,\"predicted_ms\":267.43,\"predicted_per_token_ms\":19.10214285714286,\"predicted_per_second\":52.35014770220245}}",
+  "finish_reason": "stop",
+  "seconds": 0.39000000013038516
+}

@@ -1,0 +1,93 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.0,0.278,0.654,1.0]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.497,0.027,0.67,0.598]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.747,0.073,0.89,0.6]},{\"id\":\"n4\",\"label\":\"person\",\"bbox\":[0.658,0.127,0.734,0.598]},{\"id\":\"n5\",\"label\":\"person\",\"bbox\":[0.28,0.105,0.4,0.328]},{\"id\":\"n6\",\"label\":\"person\",\"bbox\":[0.15,0.099,0.26,0.38]},{\"id\":\"n7\",\"label\":\"person\",\"bbox\":[0.01,0.057,0.15,0.488]},{\"id\":\"n8\",\"label\":\"person\",\"bbox\":[0.348,0.087,0.43,0.278]},{\"id\":\"n9\",\"label\":\"person\",\"bbox\":[0.447,0.073,0.528,0.53]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox\":[0.0,0.808,0.575,1.0]},{\"id\":\"n11\",\"label\":\"hat\",\"bbox\":[0.594,0.027,0.65,0.087]},{\"id\":\"n12\",\"label\":\"hat\",\"bbox\":[0.785,0.073,0.837,0.105]}]\nDescription: A cyclist in a white, blue, and red racing suit with \"FRANCAISE DES JEUX\" and \"1937\" logos is leaning forward on a bicycle, gripping the handlebars. The cyclist wears a white helmet with \"uvex\" written on it and sunglasses. The bicycle has a black frame with \"MAVERICK\" visible on the down tube.\n\nIn the background, a crowd of spectators stands behind a metal barrier. One man in a grey jacket and blue cap holds a red bag. A man in a red apron stands next to a large blue banner with \"france\" written in white. A young boy in a black and red shirt stands near the barrier. Other spectators, including a man in a yellow cap and a man in a black jacket, are also watching from behind the barrier. The cyclist is in motion, focused on the race, while the spectators are stationary, observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8",
+                      "n9",
+                      "n10",
+                      "n11",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\qwen\\d672a62768a6c629-description.json",
+    "source_sha256": "69163c3738d303c16a2197272904afd628cbb2bdb98c5f828c5cf73abed0dd29"
+  },
+  "utc": "2026-12-08T13:56:32Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738192,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":666,\"total_tokens\":678,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-P2JZQo2snGvmnZLZEsPUxVxadzpBFGSG\",\"timings\":{\"cache_n\":0,\"prompt_n\":666,\"prompt_ms\":157.352,\"prompt_per_token_ms\":0.23626426426426428,\"prompt_per_second\":4232.548680665005,\"predicted_n\":12,\"predicted_ms\":158.866,\"predicted_per_token_ms\":14.442363636363638,\"predicted_per_second\":69.24074377148035}}",
+  "finish_reason": "stop",
+  "seconds": 0.375
+}

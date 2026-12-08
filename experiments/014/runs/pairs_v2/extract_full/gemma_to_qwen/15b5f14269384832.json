@@ -1,0 +1,85 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied image candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.42,0.0,0.578,0.848]},{\"id\":\"n2\",\"label\":\"person\",\"bbox\":[0.013,0.0,0.132,0.404]},{\"id\":\"n3\",\"label\":\"person\",\"bbox\":[0.542,0.0,0.658,0.218]},{\"id\":\"n4\",\"label\":\"person\",\"bbox\":[0.653,0.0,0.772,0.362]},{\"id\":\"n5\",\"label\":\"person\",\"bbox\":[0.842,0.095,0.95,0.296]},{\"id\":\"n6\",\"label\":\"dog\",\"bbox\":[0.169,0.104,0.85,0.974]},{\"id\":\"n7\",\"label\":\"chair\",\"bbox\":[0.835,0.17,0.964,0.296]},{\"id\":\"n8\",\"label\":\"table\",\"bbox\":[0.93,0.17,0.99,0.288]}]\nDescription: In this image, a large, dark-colored dog is standing on a paved outdoor area. A person, whose lower body is visible, is holding a leash attached to the dog. The person appears to be wearing blue jeans.\n\nIn the background, there are several other people. To the left, a man wearing a red shirt is visible. Further in the background, there are at least two other men standing, one wearing a light-colored shirt and another wearing a white shirt.\n\nThe setting appears to be a pedestrian walkway or plaza with brick-like paving stones. There are some building facades visible in the background, including what looks like storefronts. A metal grate is visible in the lower left corner of the image.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2",
+                      "n3",
+                      "n4",
+                      "n5",
+                      "n6",
+                      "n7",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\full_image_v2\\gemma\\15b5f14269384832-description.json",
+    "source_sha256": "e22c2dc18c86c47e2ae5469425fdf7ac961b54843c66722d5d458c230a0a8f13"
+  },
+  "utc": "2026-12-08T14:03:35Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738615,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":483,\"total_tokens\":495,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-gEtGhTTIT7AUgqlRDOBvxJu19tg0dbFK\",\"timings\":{\"cache_n\":0,\"prompt_n\":483,\"prompt_ms\":130.437,\"prompt_per_token_ms\":0.27005590062111806,\"prompt_per_second\":3702.9370500701484,\"predicted_n\":12,\"predicted_ms\":157.682,\"predicted_per_token_ms\":14.334727272727271,\"predicted_per_second\":69.76065752590658}}",
+  "finish_reason": "stop",
+  "seconds": 0.29600000008940697
+}

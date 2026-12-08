@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.66645,0.04609,0.95135,0.95337]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0471,0.28883,0.17923,0.64696]}]\nDescription: In this image, there are several people visible in an outdoor, paved area that appears to be a street or plaza.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least four people clearly visible, and possibly more partially obscured.\n    *   One person on the left is wearing a green top and dark pants, and is seated on a bicycle.\n    *   One person in the center is wearing a red hooded sweatshirt and dark pants.\n    *   One person on the right is wearing a dark top and light pants.\n    *   Another person is partially visible on the far right, wearing blue and white clothing.\n    *   There is also a person whose head and shoulders are visible in the foreground at the bottom center.\n*   **Bicycle:** A bicycle is present on the left side of the image.\n*   **Background Elements:** The background features a building with large, wooden double doors and stone or concrete architectural elements. There is also greenery visible in the upper right background.\n\n**Relationships and Actions:**\n\n*   The person on the left is **riding** the bicycle.\n*   The people in the center and on the right are standing or walking in the paved area.\n*   The person in the center (red hoodie) appears to be standing near the person on the right (dark top/light pants).\n*   The person on the far right (blue/white clothing) is positioned near the person in the dark top/light pants.\n*   The person in the foreground is positioned closest to the viewer, in front of the other figures.\n\n**Summary of Interactions:**\n\nThe people are situated in proximity to each other in a public outdoor space. The person on the left is actively engaged in cycling, while the others appear to be standing or moving around in the area. No specific direct interaction (like touching or speaking) is clearly depicted between all the individuals.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n7",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n7-n12.json",
+    "source_sha256": "f60843d8dc7e745df1511cb1d7631b339a65acddbd093dc803c82e623908483f"
+  },
+  "utc": "2026-12-08T13:57:49Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n12\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738270,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":44,\"prompt_tokens\":547,\"total_tokens\":591,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-PgWpEK1rVqUrKCfsmOvpD94VsyAaVMdx\",\"timings\":{\"cache_n\":0,\"prompt_n\":547,\"prompt_ms\":134.292,\"prompt_per_token_ms\":0.24550639853747716,\"prompt_per_second\":4073.21359425729,\"predicted_n\":44,\"predicted_ms\":573.392,\"predicted_per_token_ms\":13.334697674418607,\"predicted_per_second\":74.99232636660435}}",
+  "finish_reason": "stop",
+  "seconds": 0.7340000001713634
+}

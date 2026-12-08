@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04586,0.04762,0.20541,0.87879]},{\"id\":\"n8\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.85229,0.07089,0.95382,0.95193]}]\nDescription: This image depicts an outdoor scene, likely a street or plaza, with several people present.\n\n**Visible Objects and People:**\n\n*   **People:** There are at least seven visible people.\n    *   One person in the foreground is riding a bicycle. This person is wearing a gray long-sleeved shirt.\n    *   Another person is riding a bicycle behind the foreground rider. This person is wearing a dark top.\n    *   A person in the middle ground is walking or standing, wearing a red jacket.\n    *   A person next to the red-jacketed person is walking, wearing a dark top.\n    *   A person further to the right is walking, wearing a light-colored top.\n    *   A person in the far right foreground is partially visible, wearing a light top.\n    *   A person is seated or crouching in the immediate foreground, wearing a light top.\n*   **Bicycles:** There are at least two bicycles visible. One is being ridden by the foreground person, and another is being ridden by the person behind them.\n*   **Setting/Background:** The background features a large, light-colored building with architectural details, including arched doorways and windows. There is also a paved area or street where the people are located.\n\n**Relationships and Actions:**\n\n*   The person in the foreground is **riding** a bicycle.\n*   The person behind them is **riding** a bicycle.\n*   The people in the middle ground (in red, dark top, and light top) appear to be **walking** or standing near each other.\n*   The person in the immediate foreground is **seated or crouching** near the bicycles.\n*   The people are all situated on the paved area in front of the large building.\n\n**Summary of Interactions:**\n\nThe image shows several individuals moving or stationary in a public space, with some using bicycles and others walking. No direct, specific interactions (like touching or speaking) are clearly visible between all the individuals.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n8"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\154bf3c92a7c6d27-n3-n8.json",
+    "source_sha256": "7db8aef91cf58e021a4c8341ac08157a2f6c613e48054fe660953001d5d4a089"
+  },
+  "utc": "2026-12-08T14:17:00Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739421,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":584,\"total_tokens\":599,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pGVJCpgtrNBB0uRspVea9M2KVYYJfJN8\",\"timings\":{\"cache_n\":0,\"prompt_n\":584,\"prompt_ms\":170.019,\"prompt_per_token_ms\":0.29112842465753425,\"prompt_per_second\":3434.9102159170443,\"predicted_n\":15,\"predicted_ms\":265.237,\"predicted_per_token_ms\":18.945500000000003,\"predicted_per_second\":52.78298276635612}}",
+  "finish_reason": "stop",
+  "seconds": 0.4679999998770654
+}

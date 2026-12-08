@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04605,0.22321,0.9048,0.95446]},{\"id\":\"n12\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.86688,0.04578,0.95357,0.15984]}]\nDescription: A man is riding a red bicycle on a paved street. He is wearing a gray long-sleeved shirt, blue jeans, and brown shoes. He is seated on the bike, pedaling forward.\n\nA child, wearing a purple long-sleeved shirt and blue pants, is standing next to the bicycle, holding onto a light green handlebar extension or a child safety bar attached to the bike. The child appears to be helping or assisting the man, possibly by holding onto the bike for balance or support.\n\nIn the background, there are other people on bicycles, and a sidewalk is visible. The scene suggests a group of people, possibly including children, riding bikes together in a public area.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n10",
+                      "n12"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n10-n12.json",
+    "source_sha256": "5af38bd01e77e2cba6f9dc19f2e8326b170c239fb5ac69aa9139a3d22be61cae"
+  },
+  "utc": "2026-12-08T13:50:21Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n10\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n12\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737821,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":45,\"prompt_tokens\":302,\"total_tokens\":347,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-xgxUGXCviSHinWT52WuNg6rP082wdSds\",\"timings\":{\"cache_n\":0,\"prompt_n\":302,\"prompt_ms\":90.975,\"prompt_per_token_ms\":0.3012417218543046,\"prompt_per_second\":3319.593294861226,\"predicted_n\":45,\"predicted_ms\":582.003,\"predicted_per_token_ms\":13.22734090909091,\"predicted_per_second\":75.6009848746484}}",
+  "finish_reason": "stop",
+  "seconds": 0.6880000000819564
+}

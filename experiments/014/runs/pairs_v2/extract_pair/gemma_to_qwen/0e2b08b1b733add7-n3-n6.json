@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04655,0.0,0.30209,0.82331]},{\"id\":\"n6\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.75842,0.0,0.95373,0.95076]}]\nDescription: This image shows a group of people, some of whom appear to be involved in some kind of activity or performance, based on their attire.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   On the left, there is a person wearing dark clothing, including what looks like a jacket or top with a patterned element (possibly brown/tan).\n    *   In the center-left, there is another person wearing dark clothing.\n    *   In the center-right, there is a person wearing a bright blue top and camouflage-patterned pants. This person is holding or interacting with a large, circular, metallic object.\n    *   To the right of the person in blue, there is another person wearing a light-colored top (possibly white or light gray) and dark pants.\n    *   There are other figures partially visible in the background.\n*   **Objects:**\n    *   A large, circular, metallic object (resembling a wheel or part of machinery) is being held or manipulated by the central figure in blue.\n    *   In the background, there are some brick structures (walls) and what appears to be a paved or concrete ground surface.\n    *   There are some bags or objects on the ground near the left side.\n\n**Relationships and Actions:**\n\n*   The central figure in blue is actively holding or operating the large, circular metallic object.\n*   The other people are positioned around this central activity, observing or participating.\n*   The relationship between the people is one of proximity, suggesting they are together in the same location, possibly engaged in a shared event or activity.\n\n**Uncertainties:**\n\n*   It is uncertain what the specific activity is (e.g., a demonstration, a performance, a repair).\n*   It is uncertain what the metallic object is used for.\n*   It is uncertain of the exact relationship between the individuals (e.g., colleagues, performers, spectators).",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\0e2b08b1b733add7-n3-n6.json",
+    "source_sha256": "cdc992c9902f6e26d26d601e31835e019f4280e698623911f4c4b131d8bc3f37"
+  },
+  "utc": "2026-12-08T13:58:05Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738285,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":548,\"total_tokens\":560,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-pOmGCbA3YMOEEtghulCJ9oh92CbM57k1\",\"timings\":{\"cache_n\":0,\"prompt_n\":548,\"prompt_ms\":132.496,\"prompt_per_token_ms\":0.24178102189781023,\"prompt_per_second\":4135.973916193696,\"predicted_n\":12,\"predicted_ms\":158.9,\"predicted_per_token_ms\":14.445454545454545,\"predicted_per_second\":69.22592825676526}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

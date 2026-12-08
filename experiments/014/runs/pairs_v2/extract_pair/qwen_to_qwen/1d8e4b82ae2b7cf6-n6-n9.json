@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"dog\",\"bbox_crop_xyxy\":[0.15373,0.31267,0.9541,0.95399]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04612,0.04646,0.08816,0.20107]}]\nDescription: A large, fluffy white dog stands on green grass. The dog is wearing a blue collar and is looking to its right. Behind the dog, there is a stroller with a brown cover and black wheels. To the left of the dog, a person wearing light-colored pants and a blue shirt is standing, holding the stroller’s handle. Another person, wearing a gray shirt and dark pants, stands behind the dog, holding a leash that is attached to the dog’s collar. To the right, a third person, wearing black shorts and a white top, is partially visible, standing near a tree trunk. The scene appears to be outdoors, possibly at a park or event, with some items like bottles and a bag visible in the background. The dog is not interacting with any of the people directly, but is being held by a leash by the person in the gray shirt.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\1d8e4b82ae2b7cf6-n6-n9.json",
+    "source_sha256": "c8c9c9a294dc50e5d323aa34256e872625206ea8024593e54f8bac40cdea4f14"
+  },
+  "utc": "2026-12-08T13:49:01Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796737741,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":336,\"total_tokens\":348,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-yBwbfLIIWDgAyWwnGgW4SR64DSqjr6YR\",\"timings\":{\"cache_n\":0,\"prompt_n\":336,\"prompt_ms\":85.042,\"prompt_per_token_ms\":0.2531011904761905,\"prompt_per_second\":3950.98892312034,\"predicted_n\":12,\"predicted_ms\":158.051,\"predicted_per_token_ms\":14.368272727272727,\"predicted_per_second\":69.59778805575417}}",
+  "finish_reason": "stop",
+  "seconds": 0.2809999999590218
+}

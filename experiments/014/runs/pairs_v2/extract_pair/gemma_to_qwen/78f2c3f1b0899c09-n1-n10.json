@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04585,0.04546,0.95319,0.95357]},{\"id\":\"n10\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.68099,0.17,0.8819,0.59378]}]\nDescription: In the image, there are two men seated at a table, and several objects are visible on and around the table.\n\n**Visible Objects and Relationships:**\n\n*   **Two Men:** One man, who appears to be the focus of the image (on the left), is seated and facing toward the right. The second man is partially visible on the right side of the image, also seated at the table.\n*   **Table:** A table is present, upon which several items are placed.\n*   **Papers/Documents:** There are stacks of papers or documents on the table in front of the man on the left.\n*   **Pens/Writing Utensils:** At least one pen is visible near the papers on the table.\n*   **Mugs/Cups:** There are at least two mugs or cups on the table. One is dark (possibly black or dark brown) and is near the man on the right. Another is visible near the center of the table.\n*   **Water Bottle:** A clear plastic water bottle is visible on the table near the right side.\n*   **Chair:** The man on the left is seated in a black office-style chair with wheels.\n\n**Actions and Relationships (Who does what to whom):**\n\n*   The man on the left appears to be engaged in a discussion or meeting, as he is seated at the table with documents in front of him. He is looking toward the man on the right.\n*   The man on the right is seated opposite or adjacent to the man on the left, also participating in the setting (implied meeting/discussion).\n*   No direct actions like touching or manipulating objects between the two men are clearly visible; they are positioned relative to each other at the table.\n\n**Uncertainties:**\n\n*   The specific nature of the interaction (e.g., are they talking, listening, taking notes?) is uncertain, though the setup suggests a meeting.\n*   The exact contents of the documents are not discernible.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n1-n10.json",
+    "source_sha256": "75ac9bc6089198ecc1dde74018e04268d9fb3cc7c0dad5d8744b0f9ec7b342af"
+  },
+  "utc": "2026-12-08T13:58:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738332,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":560,\"total_tokens\":572,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-QR3ThpwkbgWrA4CJVP8CBBo3UFk6i0t8\",\"timings\":{\"cache_n\":0,\"prompt_n\":560,\"prompt_ms\":136.322,\"prompt_per_token_ms\":0.24343214285714287,\"prompt_per_second\":4107.920951863969,\"predicted_n\":12,\"predicted_ms\":158.661,\"predicted_per_token_ms\":14.423727272727273,\"predicted_per_second\":69.33020717126452}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

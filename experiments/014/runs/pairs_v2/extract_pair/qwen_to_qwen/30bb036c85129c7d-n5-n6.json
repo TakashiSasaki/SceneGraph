@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.91565,0.04696,0.95137,0.13467]},{\"id\":\"n6\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.0,0.30659,0.77872,0.95334]}]\nDescription: A person wearing a blue shirt and dark pants is riding a pink bicycle with purple rims. They are wearing bright pink sneakers and are holding the handlebars with their right hand, while their left foot is on the pedal. The bicycle has a distinctive pink frame, a black saddle, and a pink crankset. Attached to the frame is a small white paper with a red circular design.\n\nIn the background, another person is riding a similar pink bicycle, wearing jeans and a dark top. They are further back and to the left, and their bicycle has a black bag attached to the rear rack.\n\nThe scene appears to be outdoors on a paved path or road, with some grass and wooden posts visible in the background. There are also a few other people in the distant background, but they are out of focus and not clearly identifiable. No one is interacting with the main cyclist or the other cyclist; they are simply riding their bikes.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\30bb036c85129c7d-n5-n6.json",
+    "source_sha256": "6ec724529f31bdd65012904e484759d688f3a4c12bc44a18f6becdd3dbe129ad"
+  },
+  "utc": "2026-12-08T13:52:36Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"on\\\",\\n      \\\"object_id\\\": \\\"n5\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796737957,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":131,\"prompt_tokens\":342,\"total_tokens\":473,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-Z9aHvhlRy8KWE4TR7rdg84AE5Jdlapzx\",\"timings\":{\"cache_n\":0,\"prompt_n\":342,\"prompt_ms\":123.587,\"prompt_per_token_ms\":0.3613654970760234,\"prompt_per_second\":2767.281348361883,\"predicted_n\":131,\"predicted_ms\":1669.303,\"predicted_per_token_ms\":12.84079230769231,\"predicted_per_second\":77.87681445489524}}",
+  "finish_reason": "stop",
+  "seconds": 1.8119999999180436
+}

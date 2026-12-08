@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.70684,0.04309,0.95289,0.95429]},{\"id\":\"n7\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.01422,0.09096,0.21333,0.77875]}]\nDescription: This image captures a scene outdoors, likely at a sporting event, featuring several people and some equipment.\n\n**Visible Objects and People:**\n\n*   **People:** There are numerous people visible in the background and foreground.\n    *   In the background, there are several adults standing, some observing. One person in the background is wearing a light-colored shirt and appears to be looking toward the foreground. Others are dressed in casual or athletic wear.\n    *   In the foreground, there is a person wearing a white and blue athletic uniform, specifically a jersey with the text \"FRANÇAISE DES JEUX\" visible. This person is wearing a white helmet with the brand name \"uvex\" visible on the side. This person appears to be in motion or posed as if participating in an activity.\n*   **Equipment/Setting:**\n    *   There is a metal barrier or railing running across the middle ground, separating the foreground action from the background crowd.\n    *   In the background, there are buildings with multiple windows visible.\n    *   There are some objects on the ground near the railing, including what looks like a red object (possibly a bag or piece of equipment).\n\n**Relationships and Actions:**\n\n*   The person in the foreground (wearing the uniform and helmet) is positioned closest to the viewer and appears to be the central focus of the image.\n*   The other people in the background are standing and observing the scene, suggesting they are spectators or participants waiting their turn.\n*   The metal railing separates the immediate area of the foreground subject from the background crowd.\n\n**Who does what to whom:**\n\n*   The people in the background are observing the person in the foreground.\n*   The person in the foreground is engaged in an activity, possibly related to the event suggested by the uniform.\n\n**Uncertainties:**\n\n*   The exact nature of the event or the specific action being performed by the foreground subject is uncertain.\n*   The relationship between the foreground subject and the background individuals (e.g., competitor vs. spectator) is implied but not explicitly stated.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n7.json",
+    "source_sha256": "86173b8e22a6ca9fb51f58e9284dd228b4fabed25ac30849fefc1f35261c7f57"
+  },
+  "utc": "2026-12-08T13:59:39Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738379,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":581,\"total_tokens\":593,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-s75iBjEjpxB0laMQEOTMJj5kcm2YIjPL\",\"timings\":{\"cache_n\":0,\"prompt_n\":581,\"prompt_ms\":136.933,\"prompt_per_token_ms\":0.23568502581755593,\"prompt_per_second\":4242.950932207722,\"predicted_n\":12,\"predicted_ms\":161.139,\"predicted_per_token_ms\":14.649000000000001,\"predicted_per_second\":68.26404532732609}}",
+  "finish_reason": "stop",
+  "seconds": 0.32799999974668026
+}

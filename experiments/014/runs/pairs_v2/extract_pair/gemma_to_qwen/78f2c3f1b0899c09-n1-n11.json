@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0457,0.04546,0.60352,0.95357]},{\"id\":\"n11\",\"label\":\"chair\",\"bbox_crop_xyxy\":[0.77883,0.20978,0.95415,0.55919]}]\nDescription: In this image, there are five people seated around a table, and several objects on and around the table.\n\n**People:**\n*   There are five individuals: one man in the foreground on the left, and four other people seated across and to the right of him.\n*   The man in the foreground is wearing a suit jacket and is looking toward the center of the group. He appears to be holding a pen and has some papers in front of him.\n*   The other four people are seated around the table, facing each other or generally toward the center of the group.\n\n**Objects:**\n*   There is a large table where the people are gathered.\n*   On the table, there are several items:\n    *   Papers and documents are visible in front of some of the individuals.\n    *   A small, dark object (possibly a cup or container) is on the table near the center.\n    *   A clear plastic bottle of water is on the table near the right side.\n    *   There are stacks of white paper or pads on the table.\n    *   A dark object, possibly a bag or folder, is on the floor or near the edge of the table on the right.\n\n**Relationships and Actions:**\n*   The people are gathered in a meeting or discussion setting around the table.\n*   The man in the foreground appears to be participating in the discussion, as he is holding a pen and looking at the group.\n*   The other individuals are seated and engaged in the setting, suggesting they are participating in the same meeting.\n*   No specific actions of one person directly affecting another are clearly visible, other than the general act of meeting together.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n11"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\78f2c3f1b0899c09-n1-n11.json",
+    "source_sha256": "96c90e43769318ebaf1559e5e003c936bbb2563618ded47828788c0f0d5d33db"
+  },
+  "utc": "2026-12-08T13:58:52Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738333,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":500,\"total_tokens\":512,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-igloBQghd4arHLFyIIoLznbWinMjwzFN\",\"timings\":{\"cache_n\":0,\"prompt_n\":500,\"prompt_ms\":132.707,\"prompt_per_token_ms\":0.265414,\"prompt_per_second\":3767.698764948345,\"predicted_n\":12,\"predicted_ms\":161.822,\"predicted_per_token_ms\":14.71109090909091,\"predicted_per_second\":67.97592416358715}}",
+  "finish_reason": "stop",
+  "seconds": 0.3429999998770654
+}

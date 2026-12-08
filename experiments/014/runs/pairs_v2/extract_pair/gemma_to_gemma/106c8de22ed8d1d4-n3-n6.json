@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.04779,0.04857,1.0,1.0]},{\"id\":\"n6\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.75696,0.22192,0.87536,0.75811]}]\nDescription: This image displays a set table, likely for a meal.\n\n**Visible Objects:**\n\n*   A white tablecloth covers the surface on which the objects are placed.\n*   A plate containing food is centered on the table. The food appears to be a piece of meat (possibly fried or roasted) served with a green garnish (like herbs or vegetables) and some yellow/orange sauce or accompaniment.\n*   Several pieces of silverware are present:\n    *   A fork is visible to the left of the plate.\n    *   A knife is visible to the right of the plate.\n    *   A larger knife is positioned below the plate.\n    *   Another piece of silverware (possibly a spoon or another knife) is visible to the far right.\n*   Two clear drinking glasses are positioned above and to the right of the plate.\n*   A folded white cloth or napkin is visible in the upper left portion of the image, resting on the table.\n*   In the background, there is a dark, textured surface, possibly upholstery or a wall, and a piece of furniture (a chair back) is partially visible on the far left.\n\n**Relationships and Actions:**\n\n*   The food is placed *on* the plate.\n*   The silverware is arranged *around* the plate, suggesting they are ready for use.\n*   The drinking glasses are positioned *near* the plate, suggesting they are for the diners.\n*   The white cloth/napkin is resting *on* the tablecloth.\n*   The entire arrangement is situated *on* the white tablecloth.\n\n**Who does what to whom:**\n\nThere are no people visible in the image, so it is impossible to say who is doing anything to whom. The objects are arranged as if they are waiting to be used by diners.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n3-n6.json",
+    "source_sha256": "8ee4dca898fea75eb25a76687f1ade228d9822ff6f09de7246781091964b5682"
+  },
+  "utc": "2026-12-08T14:24:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739890,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":535,\"total_tokens\":550,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-m18iYfoIbLrgQhgjjOgtiSb6pdZ5tqiy\",\"timings\":{\"cache_n\":0,\"prompt_n\":535,\"prompt_ms\":155.727,\"prompt_per_token_ms\":0.2910785046728972,\"prompt_per_second\":3435.499303267898,\"predicted_n\":15,\"predicted_ms\":265.062,\"predicted_per_token_ms\":18.933,\"predicted_per_second\":52.81783129984682}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

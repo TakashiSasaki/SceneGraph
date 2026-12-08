@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n6\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.04634,0.05268,0.29188,0.94579]},{\"id\":\"n7\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.76203,0.05268,0.95455,0.94579]}]\nDescription: This is a black-and-white photograph showing four people, likely in an outdoor setting. From left to right:\n\n- A man on the far left wears a wide-brimmed hat and glasses. He is looking toward the camera.\n- A woman is positioned in the center, with her head turned slightly to her right (toward the viewer’s left). Her face is partially visible, and she appears to be looking forward or slightly down.\n- A man is behind the woman, leaning forward. He has a beard and is wearing a patterned shirt. He is smiling broadly and looking toward the camera.\n- A woman on the far right wears a light-colored, wide-brimmed hat. She is looking directly at the camera with a neutral or slightly serious expression.\n\nThe people are standing close together, suggesting they are part of a group. There is no clear indication of any action or interaction between them beyond their shared presence in the frame. The background is indistinct but appears to be an outdoor, possibly rocky or uneven surface. No one is visibly doing anything to anyone else.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n6",
+                      "n7"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\90933aea042430bd-n6-n7.json",
+    "source_sha256": "c241da1907c27e609ce0ca0928b44ab415b32adf94d910928668b010d82e945d"
+  },
+  "utc": "2026-12-08T14:11:11Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n6\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n6\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n7\\\",\\n      \\\"predicate\\\": \\\"wearing\\\",\\n      \\\"object_id\\\": \\\"n7\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796739072,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":90,\"prompt_tokens\":391,\"total_tokens\":481,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-rZEGNI0pxR6TJMvCxm7o5EHnXD9K5MPo\",\"timings\":{\"cache_n\":0,\"prompt_n\":391,\"prompt_ms\":130.885,\"prompt_per_token_ms\":0.33474424552429666,\"prompt_per_second\":2987.35531191504,\"predicted_n\":90,\"predicted_ms\":1513.435,\"predicted_per_token_ms\":17.00488764044944,\"predicted_per_second\":58.80662202208883}}",
+  "finish_reason": "stop",
+  "seconds": 1.6570000001229346
+}

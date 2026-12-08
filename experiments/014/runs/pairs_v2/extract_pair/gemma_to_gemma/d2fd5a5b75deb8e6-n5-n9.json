@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.81369,0.04614,0.95184,0.37663]},{\"id\":\"n9\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0,0.45174,0.2589,0.95247]}]\nDescription: In this image, there is a dark, textured surface, likely a table, upon which several objects are placed.\n\nThe visible objects include:\n*   A tall, clear glass containing a light-colored, bubbly liquid, which appears to be champagne or sparkling wine. This glass is positioned prominently in the center-right of the image.\n*   A small, white plate holding a few pieces of food, possibly appetizers, near the top center.\n*   A small bowl containing what looks like nuts or small snacks, located to the left of the plate.\n*   A larger, clear glass bowl filled with chips or crackers, situated in the lower left quadrant.\n*   Another clear glass bowl containing small, brownish, granular items, located to the right of the center.\n*   A small, white, rectangular object, possibly a napkin or small dish, is visible on the table surface near the center.\n*   In the background, there is a blurred area showing dark foliage on the left and a white object, possibly a lamp or piece of furniture, on the right.\n*   A person's arm and torso, wearing a white garment, are visible in the upper left portion of the image, suggesting someone is seated or standing near the table.\n\n**Relationships and Actions:**\n\n*   The food items (on the small plate and in the bowls) are resting *on* or *near* the dark table surface.\n*   The champagne glass is *on* the table surface.\n*   The person's arm is *near* the table, suggesting they are present in the scene.\n\nThere are no explicit actions depicted where one object is actively doing something *to* another object, other than the implied act of serving or placing the food and drinks on the table. The person is not shown actively interacting with the food or drinks in a clear manner.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d2fd5a5b75deb8e6-n5-n9.json",
+    "source_sha256": "486a78d45b93aece2b06fb854e7484b00ce7b23db5fdeff5d4a44b54a518ef3e"
+  },
+  "utc": "2026-12-08T14:22:59Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739779,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":547,\"total_tokens\":562,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sH87CQ0pxHg3LcWHVazOdHXyM5c2novK\",\"timings\":{\"cache_n\":0,\"prompt_n\":547,\"prompt_ms\":153.037,\"prompt_per_token_ms\":0.27977513711151736,\"prompt_per_second\":3574.2990257258048,\"predicted_n\":15,\"predicted_ms\":264.574,\"predicted_per_token_ms\":18.898142857142858,\"predicted_per_second\":52.915252443550756}}",
+  "finish_reason": "stop",
+  "seconds": 0.4380000000819564
+}

@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.0483,0.03467,0.3555,0.79394]},{\"id\":\"n9\",\"label\":\"cup\",\"bbox_crop_xyxy\":[0.62857,0.48191,0.95283,0.95343]}]\nDescription: This is a close-up, softly focused image, making it difficult to definitively identify every object.\n\n**Visible Objects:**\n\n*   **Glassware:** There are several pieces of glassware visible in the foreground and middle ground. They appear to be drinking glasses, some containing liquid.\n*   **Bottles:** At least one dark bottle is visible in the background on the left side.\n*   **Foliage/Plants:** There is greenery or foliage visible in the background, suggesting a setting with plants or decorations.\n*   **Light/Bokeh:** The image is characterized by numerous bright, out-of-focus light spots (bokeh), indicating strong lighting sources.\n\n**Relationships and Actions:**\n\n*   The glassware is positioned in the foreground, seemingly arranged on a surface.\n*   The bottles and foliage are situated behind the glassware in the background.\n*   There are no discernible actions occurring between the objects. Nothing is actively doing anything to anything else; the objects are simply arranged in a scene.\n\n**Summary:**\n\nThe image shows a collection of glassware, bottles, and foliage, illuminated by bright lights, all arranged in a soft-focus setting. No specific interactions or actions between the objects can be confirmed.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\9d7b2b69e8859bc9-n2-n9.json",
+    "source_sha256": "c6e195c808f7c6e09647c8e4e49e50750fdd84cff4c673997511e63d4eb84eb1"
+  },
+  "utc": "2026-12-08T14:22:16Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796739737,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":15,\"prompt_tokens\":415,\"total_tokens\":430,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-cjRTIbHXNc4MGtbKHekOvtywHr4IvYYz\",\"timings\":{\"cache_n\":0,\"prompt_n\":415,\"prompt_ms\":129.554,\"prompt_per_token_ms\":0.31217831325301204,\"prompt_per_second\":3203.297466693425,\"predicted_n\":15,\"predicted_ms\":263.152,\"predicted_per_token_ms\":18.79657142857143,\"predicted_per_second\":53.20119170669423}}",
+  "finish_reason": "stop",
+  "seconds": 0.4070000001229346
+}

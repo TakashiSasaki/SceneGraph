@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n2\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04824,0.04309,0.70925,0.95429]},{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.6634,0.20267,0.95379,0.95429]}]\nDescription: This image shows a group of people outdoors, possibly in a public area.\n\n**Visible Objects and People:**\n\n*   There are several people visible.\n*   One person in the center is wearing a light-colored, possibly gray or beige, button-up shirt and a blue cap. This person appears to be an adult male.\n*   To the right of the central figure, there is a younger person (a child) wearing a red and black shirt.\n*   To the left, there is another person partially visible, wearing a dark top.\n*   There is a metal barrier or railing running across the foreground.\n*   A bright red bag or object is visible near the center, behind the railing.\n*   A blue panel or section of the barrier is visible on the right.\n\n**Relationships and Actions:**\n\n*   The people are positioned near or behind the metal barrier.\n*   The central adult figure is standing near the barrier.\n*   The child is standing near the central adult figure, also near the barrier.\n*   The people are generally standing in proximity to each other.\n\n**What does who do what to whom?**\n\nThere are no clear actions depicted where one person is actively doing something to another person. The people appear to be standing or observing.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n2",
+                      "n4"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n2-n4.json",
+    "source_sha256": "43f967038e9049f3c2cb86646fb05522b252de0bd733ea3bd220e9655fb5763a"
+  },
+  "utc": "2026-12-08T13:59:38Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738378,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":413,\"total_tokens\":425,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-dloLibKGchzuktqlS4v8lPYYYNnULcTo\",\"timings\":{\"cache_n\":0,\"prompt_n\":413,\"prompt_ms\":107.541,\"prompt_per_token_ms\":0.2603898305084746,\"prompt_per_second\":3840.3957560372323,\"predicted_n\":12,\"predicted_ms\":169.692,\"predicted_per_token_ms\":15.426545454545455,\"predicted_per_second\":64.82332696886122}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

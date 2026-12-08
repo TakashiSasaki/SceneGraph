@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"wine glass\",\"bbox_crop_xyxy\":[0.04728,0.04714,0.25293,0.46776]},{\"id\":\"n6\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.62965,0.69403,0.95359,0.9522]}]\nDescription: In the foreground, there is a tall glass of sparkling water or champagne, with a straw and a strawberry floating in it. The glass is filled with bubbles and has a small, round, white plate inside it, holding several small, red, and yellow food items that look like miniature desserts or appetizers. The glass is sitting on a dark, mesh tabletop.\n\nTo the left, there is a second glass, half-filled with a pale yellow liquid, possibly white wine or a cocktail. It is on the same table, slightly behind the sparkling glass.\n\nBehind the sparkling glass, there is a white plate with three small, round, golden-brown pastries or cookies, each topped with a red garnish. The plate is on the table, and the glass of sparkling drink is in front of it.\n\nTo the right, there is a clear glass bowl filled with nuts or seeds, with a spoon resting inside it. The bowl is also on the table.\n\nIn the background, there is a blurred figure of a person, partially visible, wearing a white shirt. The person is holding the glass of pale yellow liquid, suggesting they are drinking or about to drink.\n\nThe setting appears to be an outdoor or patio table, with a warm, soft-lit background, possibly from a lamp or candle. The overall scene suggests a casual, relaxed dining or drinking occasion.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n6"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\d2fd5a5b75deb8e6-n4-n6.json",
+    "source_sha256": "198e554fde6e2a53f833ef72756ef0b8ddc0e4d4b6a45f4241cd4de39f422cf0"
+  },
+  "utc": "2026-12-08T13:53:58Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738039,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":434,\"total_tokens\":446,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-XyHWOIrLi7wRBltWuOQspfPcLSnMSgXf\",\"timings\":{\"cache_n\":0,\"prompt_n\":434,\"prompt_ms\":106.653,\"prompt_per_token_ms\":0.24574423963133643,\"prompt_per_second\":4069.271375394972,\"predicted_n\":12,\"predicted_ms\":157.517,\"predicted_per_token_ms\":14.319727272727272,\"predicted_per_second\":69.83373223207654}}",
+  "finish_reason": "stop",
+  "seconds": 0.3119999999180436
+}

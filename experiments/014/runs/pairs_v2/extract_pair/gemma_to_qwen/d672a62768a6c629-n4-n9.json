@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n4\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.71232,0.14076,0.95252,0.95312]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04546,0.04762,0.30146,0.83583]}]\nDescription: This image shows a group of people, likely in a public or event setting, with a barrier separating them from the viewer.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   On the left, a person with dark hair is visible, partially obscured.\n    *   Next to them, another person with dark hair is visible, looking toward the center.\n    *   In the center-right, a man wearing a light-colored, possibly gray or beige, collared shirt and a dark cap is standing.\n    *   To the right of the man, a younger person (possibly a child or teenager) is visible, wearing a red and black shirt.\n*   **Barrier/Railing:** A metal railing or barrier runs horizontally across the foreground, separating the people from the viewer's perspective.\n*   **Signage/Object on the Right:** To the far right, there is a vertical blue object, possibly a sign or part of a structure.\n*   **Foreground Object (Left):** In the immediate lower left foreground, there is a white object with the word \"ex\" visible, which appears to be part of a sign or branding.\n\n**Relationships and Actions:**\n\n*   The people are positioned behind the metal barrier.\n*   The man in the center appears to be standing near the barrier.\n*   The younger person on the right is standing near the man and the barrier.\n*   The people on the left are standing near each other.\n*   No specific actions are clearly depicted between the individuals; they appear to be standing or observing.\n\n**Uncertainties:**\n\n*   The exact relationship between the people (e.g., are they family, colleagues, spectators?) is uncertain.\n*   The purpose of the barrier and the blue object is uncertain.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n4",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n4-n9.json",
+    "source_sha256": "90f6f457a06586a07ca512c3e6da1b8d1fca9294ff4a3f3b39fee7a50d905fe7"
+  },
+  "utc": "2026-12-08T13:59:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738387,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":524,\"total_tokens\":536,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-MzQ62P1ob9br1WG2wxuQPJZwOCrA8Ax4\",\"timings\":{\"cache_n\":0,\"prompt_n\":524,\"prompt_ms\":133.825,\"prompt_per_token_ms\":0.2553912213740458,\"prompt_per_second\":3915.561367457501,\"predicted_n\":12,\"predicted_ms\":160.045,\"predicted_per_token_ms\":14.549545454545454,\"predicted_per_second\":68.73066949920336}}",
+  "finish_reason": "stop",
+  "seconds": 0.3130000000819564
+}

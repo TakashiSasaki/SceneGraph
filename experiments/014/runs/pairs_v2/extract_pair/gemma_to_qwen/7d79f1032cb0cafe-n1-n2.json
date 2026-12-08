@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.0,0.04849,1.0,1.0]},{\"id\":\"n2\",\"label\":\"hat\",\"bbox_crop_xyxy\":[0.0,0.04849,0.95,0.5171]}]\nDescription: In this image, there is a woman who is the main subject. She is wearing a light-colored, straw-like hat with a black band around the brim. She is also wearing glasses with thin frames. Her hair is reddish-blonde, and she is wearing a purple tank top or camisole.\n\nThe woman is positioned in the foreground, facing slightly to her left, and appears to be looking off to the side.\n\nIn the background, there are some indistinct elements, including what looks like a light-colored, possibly wooden or paneled structure, and some darker shapes that might be furniture or part of the setting.\n\nThere are no visible interactions or actions between the woman and any other discernible person or object that can be described as \"doing\" something to another. The woman is simply present in the scene.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\7d79f1032cb0cafe-n1-n2.json",
+    "source_sha256": "19d18b376da5958037701da597afd5c35966cfc8363927a72ff9230b769ac452"
+  },
+  "utc": "2026-12-08T14:00:46Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738446,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":307,\"total_tokens\":319,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-m1cMufKUpRL1URnxmKx4vv74QsD5O7qx\",\"timings\":{\"cache_n\":0,\"prompt_n\":307,\"prompt_ms\":95.184,\"prompt_per_token_ms\":0.31004560260586317,\"prompt_per_second\":3225.3319885695078,\"predicted_n\":12,\"predicted_ms\":157.377,\"predicted_per_token_ms\":14.307,\"predicted_per_second\":69.89585517578807}}",
+  "finish_reason": "stop",
+  "seconds": 0.29600000008940697
+}

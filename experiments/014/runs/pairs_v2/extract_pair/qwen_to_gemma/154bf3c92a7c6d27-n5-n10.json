@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n5\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.8392,0.04676,0.95268,0.17692]},{\"id\":\"n10\",\"label\":\"bicycle\",\"bbox_crop_xyxy\":[0.04744,0.27159,0.88406,0.95439]}]\nDescription: A man is riding a red bicycle with a front basket. He is wearing a gray long-sleeved shirt and blue jeans, and is looking forward as he pedals. His left foot is on the pedal, and his right foot is off the pedal. He is riding on a paved street.\n\nTo the right of the bicycle, a small child in a purple long-sleeved shirt and black pants is standing next to the bike, holding onto a green handlebar extension or a child safety device attached to the bike. The child’s hand is on the green bar, and their leg is bent.\n\nIn the background, another person is riding a bicycle, and a third person is walking on the sidewalk. The setting appears to be a city street with buildings and a blue sign visible in the distance. The man on the bicycle is the main subject, and the child is interacting with the bike. There is no clear indication of who is doing what to whom beyond the man riding and the child holding the bike.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n5",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\qwen\\154bf3c92a7c6d27-n5-n10.json",
+    "source_sha256": "c0a26e3e1d95e5e524350954afbba1db40df42d19ef33edebbda43a66c769c33"
+  },
+  "utc": "2026-12-08T14:05:26Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": [\\n    {\\n      \\\"subject_id\\\": \\\"n5\\\",\\n      \\\"predicate\\\": \\\"riding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    },\\n    {\\n      \\\"subject_id\\\": \\\"n10\\\",\\n      \\\"predicate\\\": \\\"holding\\\",\\n      \\\"object_id\\\": \\\"n10\\\"\\n    }\\n  ]\\n}\"}}],\"created\":1796738728,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":93,\"prompt_tokens\":369,\"total_tokens\":462,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-97PRSf1rNPsmItrLL8y3tsZQgIuY4RHc\",\"timings\":{\"cache_n\":0,\"prompt_n\":369,\"prompt_ms\":123.04,\"prompt_per_token_ms\":0.3334417344173442,\"prompt_per_second\":2999.0247074122235,\"predicted_n\":93,\"predicted_ms\":1564.085,\"predicted_per_token_ms\":17.00092391304348,\"predicted_per_second\":58.820332654555216}}",
+  "finish_reason": "stop",
+  "seconds": 1.7190000000409782
+}

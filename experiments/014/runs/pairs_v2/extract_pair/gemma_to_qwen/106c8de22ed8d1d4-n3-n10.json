@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"table\",\"bbox_crop_xyxy\":[0.13176,0.4923,1.0,1.0]},{\"id\":\"n10\",\"label\":\"bottle\",\"bbox_crop_xyxy\":[0.04766,0.04914,0.09994,0.09647]}]\nDescription: In the image, there is a person, likely a server or waiter, dressed in a white, collared shirt and a black and white striped apron or waist covering. This person is standing behind a white tablecloth, which is set up for dining.\n\nOn the table, there are several objects:\n*   A plate containing a prepared meal, which appears to have pieces of meat and vegetables, is in the center foreground.\n*   To the left of the plate, there is a folded white napkin.\n*   To the right of the plate, there are two empty wine glasses.\n*   In the background, on a separate white-clothed table, there are some glasses and what looks like a small dish with food.\n\nThe person is positioned behind the table, with their hands resting near the edge of the table, near the plate. The person is not actively performing a clear action on the food or the glasses in the immediate foreground; they are standing in a serving posture.\n\nIn summary, a person in service attire is standing behind a dining table that is set with a meal, napkins, and wine glasses.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n10"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\106c8de22ed8d1d4-n3-n10.json",
+    "source_sha256": "1547d27592c49b13ba9868e810bd9a2dd54329daef37274236b7545513d0d815"
+  },
+  "utc": "2026-12-08T14:02:50Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738571,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":379,\"total_tokens\":391,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-FxrpvXHouEGUOsVHXsAYXybOedfa1Ft4\",\"timings\":{\"cache_n\":0,\"prompt_n\":379,\"prompt_ms\":95.781,\"prompt_per_token_ms\":0.2527203166226913,\"prompt_per_second\":3956.943443898059,\"predicted_n\":12,\"predicted_ms\":157.4,\"predicted_per_token_ms\":14.30909090909091,\"predicted_per_second\":69.88564167725539}}",
+  "finish_reason": "stop",
+  "seconds": 0.29700000025331974
+}

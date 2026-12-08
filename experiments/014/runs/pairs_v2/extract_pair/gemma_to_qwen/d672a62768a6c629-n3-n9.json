@@ -1,0 +1,73 @@
+{
+  "status": "ok",
+  "prompt": "Extract directed relations supported explicitly by the description, mapped to the supplied candidate IDs. Predicates are on, holding, wearing, riding. Never infer facts absent from the description. If object identity is ambiguous or no relation is supported, return an empty edges array. Candidates: [{\"id\":\"n3\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.65986,0.0475,0.95272,0.95416]},{\"id\":\"n9\",\"label\":\"person\",\"bbox_crop_xyxy\":[0.04546,0.0475,0.21134,0.83373]}]\nDescription: This image shows a group of people, some of whom appear to be involved in an event, possibly a race or demonstration, given the presence of a barrier with a large sign.\n\n**Visible Objects and People:**\n\n*   **People:** There are several individuals visible.\n    *   In the foreground, there is a person whose head and shoulders are visible, wearing a white cap with the word \"rex\" on it. This person is facing toward the viewer.\n    *   Behind this person, there are several other individuals standing or walking.\n    *   One man in the center-left is wearing a light-colored, button-up shirt and dark pants.\n    *   To his right, a younger person is visible, wearing a dark top with some red markings.\n    *   To the right of the younger person, another man is visible, wearing a dark jacket and a red shirt/vest.\n    *   Further back, there are other figures, including one woman on the far left wearing a light-colored top.\n*   **Barriers/Fencing:** There are several horizontal metal or plastic barriers separating the foreground from the background.\n*   **Sign:** A large, blue rectangular sign is prominently displayed in the middle ground. The word \"france\" is visible in white lettering on this sign.\n*   **Background Structure:** Behind the people and barriers, there is a large, light-colored structure that resembles a building facade or a set of gates/railings.\n\n**Relationships and Actions:**\n\n*   The people are positioned behind or near the barriers.\n*   The person in the foreground (wearing the \"rex\" cap) is closest to the viewer, positioned in front of the barriers.\n*   The other people are situated further back, behind the immediate foreground barrier.\n*   The large blue sign is positioned between the people and the background structure.\n\n**Who does what to whom:**\n\nThere are no clear actions depicted where one person is actively doing something *to* another person. The people appear to be standing or moving in proximity to each other and the barriers. The people are positioned relative to the barriers and the sign.",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 4096,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n3",
+                      "n9"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "metadata": {
+    "source": "runs\\pairs_v2\\describe\\gemma\\d672a62768a6c629-n3-n9.json",
+    "source_sha256": "b59bb64d92493d98e89eb55e73defffa21f5ba8e9b8b57f9383934b2cd50157e"
+  },
+  "utc": "2026-12-08T13:59:43Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"edges\\\": []\\n}\"}}],\"created\":1796738384,\"model\":\"C:\\\\SceneGraph\\\\.local\\\\weights\\\\qwen-4b\\\\Qwen3VL-4B-Instruct-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":12,\"prompt_tokens\":589,\"total_tokens\":601,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-1jRZ29Bjcbibs7j1Eo40bRsWCtqRYUzU\",\"timings\":{\"cache_n\":0,\"prompt_n\":589,\"prompt_ms\":139.043,\"prompt_per_token_ms\":0.23606621392190155,\"prompt_per_second\":4236.099623857368,\"predicted_n\":12,\"predicted_ms\":158.071,\"predicted_per_token_ms\":14.370090909090909,\"predicted_per_second\":69.58898216624175}}",
+  "finish_reason": "stop",
+  "seconds": 0.32800000021234155
+}
