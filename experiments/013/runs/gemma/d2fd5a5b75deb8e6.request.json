@@ -1,0 +1,61 @@
+{
+  "model": "local",
+  "temperature": 0,
+  "seed": 20261208,
+  "max_tokens": 1536,
+  "cache_prompt": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "objects",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "enum": [
+                    "person",
+                    "dog",
+                    "bicycle",
+                    "horse",
+                    "chair",
+                    "table",
+                    "bottle",
+                    "cup",
+                    "wine glass",
+                    "hat"
+                  ]
+                },
+                "box_2d": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "required": [
+                "label",
+                "box_2d"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 12
+          }
+        },
+        "required": [
+          "objects"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "prompt": "Detect visible objects in this image. Only use these labels: person, dog, bicycle, horse, chair, table, bottle, cup, wine glass, hat. Return at most 12 distinct visible objects. For each provide its label and box_2d as integers [ymin,xmin,ymax,xmax] normalized to 0-1000 relative to the original image. Return an empty array if uncertain.",
+  "image_sha256": "96a18f96cfb0b8291671369f0df51f98ab345d44b8524360ed1a2bf9789dc786"
+}
