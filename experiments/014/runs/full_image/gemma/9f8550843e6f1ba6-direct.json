@@ -1,0 +1,72 @@
+{
+  "image_id": "9f8550843e6f1ba6",
+  "image_sha256": "0eb70cf4798c138fd97dd2558da8d55217bdf04eb46b0d4430eac5e4e911e772",
+  "mode": "direct",
+  "prompt": "Identify visible directed relationships between the supplied object candidates in the image. Candidate boxes are normalized xyxy in [0,1]. Use only IDs from the list. Return JSON {\"edges\":[{\"subject_id\":\"...\",\"predicate\":\"...\",\"object_id\":\"...\"}]}. Predicates: on, holding, wearing, riding. Return [] if none are visible. Avoid guessing. Candidates: [{\"id\":\"n1\",\"label\":\"person\",\"bbox\":[0.255,0.136,0.998,0.999]},{\"id\":\"n2\",\"label\":\"hat\",\"bbox\":[0.33,0.136,0.903,0.46]}]",
+  "request_settings": {
+    "model": "local",
+    "temperature": 0,
+    "seed": 20261208,
+    "max_tokens": 1536,
+    "cache_prompt": false,
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "edges",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "subject_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  },
+                  "predicate": {
+                    "type": "string",
+                    "enum": [
+                      "on",
+                      "holding",
+                      "wearing",
+                      "riding"
+                    ]
+                  },
+                  "object_id": {
+                    "type": "string",
+                    "enum": [
+                      "n1",
+                      "n2"
+                    ]
+                  }
+                },
+                "required": [
+                  "subject_id",
+                  "predicate",
+                  "object_id"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 30
+            }
+          },
+          "required": [
+            "edges"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "timestamp_utc": "2026-12-08T10:54:30Z",
+  "http_status": 200,
+  "response_text": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"edges\\\": [{\\\"subject_id\\\": \\\"n1\\\", \\\"predicate\\\": \\\"wearing\\\", \\\"object_id\\\": \\\"n2\\\"}]}\"}}],\"created\":1796727271,\"model\":\"C:\\\\LocalLLM\\\\models\\\\gemma-4-E4B-it-Q4_K_M.gguf\",\"system_fingerprint\":\"b13056-d7e1e799b\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":34,\"prompt_tokens\":425,\"total_tokens\":459,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-sqOavww2QNfx7OHXLIvyfOTYdZ4ZYd3y\",\"timings\":{\"cache_n\":0,\"prompt_n\":425,\"prompt_ms\":241.486,\"prompt_per_token_ms\":0.5682023529411765,\"prompt_per_second\":1759.9363938282136,\"predicted_n\":34,\"predicted_ms\":515.342,\"predicted_per_token_ms\":15.616424242424243,\"predicted_per_second\":64.03514559263557}}",
+  "finish_reason": "stop",
+  "seconds": 0.8119999999180436
+}
