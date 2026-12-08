@@ -1,0 +1,112 @@
+{
+  "cmd": [
+    "C:\\LocalLLM\\bin\\b12751-cuda12.4\\llama-server.exe",
+    "-m",
+    "C:\\SceneGraph\\.local\\weights\\qwen-4b\\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+    "--mmproj",
+    "C:\\SceneGraph\\.local\\weights\\qwen-4b\\mmproj-Qwen3VL-4B-Instruct-F16.gguf",
+    "-ngl",
+    "99",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "59130",
+    "--no-webui"
+  ],
+  "runtime_sha256": "8ab294c499629ac2fad233158608203ac08b05c953e109658760b9569c2182bd",
+  "model_manifest": {
+    "repo": "Qwen/Qwen3-VL-4B-Instruct-GGUF",
+    "revision": "1cd86afb9a95c410a6038ab3b40d8b578c892266",
+    "files": [
+      {
+        "name": "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+        "bytes": 2497281664,
+        "sha256": "66358cb18bb6b3b1b6675aa412c7a88ef01d228f481184d13668e5201c730a0a",
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/Qwen3VL-4B-Instruct-Q4_K_M.gguf"
+      },
+      {
+        "name": "mmproj-Qwen3VL-4B-Instruct-F16.gguf",
+        "bytes": 836180256,
+        "sha256": "256f3a43bd4205ffef48d6b92715e1e70b5b0e9aef06522584967513a9985331",
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/mmproj-Qwen3VL-4B-Instruct-F16.gguf"
+      }
+    ]
+  },
+  "schema": {
+    "type": "object",
+    "properties": {
+      "edges": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "subject_id": {
+              "type": "string",
+              "enum": [
+                "n1",
+                "n2",
+                "n3",
+                "n4",
+                "n5",
+                "n6",
+                "n7",
+                "n8",
+                "n9",
+                "n10",
+                "n11",
+                "n12"
+              ]
+            },
+            "predicate": {
+              "type": "string",
+              "enum": [
+                "on",
+                "holding",
+                "wearing",
+                "riding"
+              ]
+            },
+            "object_id": {
+              "type": "string",
+              "enum": [
+                "n1",
+                "n2",
+                "n3",
+                "n4",
+                "n5",
+                "n6",
+                "n7",
+                "n8",
+                "n9",
+                "n10",
+                "n11",
+                "n12"
+              ]
+            }
+          },
+          "required": [
+            "subject_id",
+            "predicate",
+            "object_id"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 12
+      }
+    },
+    "required": [
+      "edges"
+    ],
+    "additionalProperties": false
+  },
+  "prompt": "Identify visible relationships among the listed objects in the image. Each object is identified by its ID, class label and normalized xyxy bounding box. Only use the listed IDs; never connect an ID to itself. Return all visible relations, checking both directions. Use these exact labels: holding = a person physically holding an object with their hand; wearing = a person wearing an object on their body; riding = a person riding a bicycle or animal; on = the subject is physically on or supported by the object. Return only relations supported by the image; if no relation is visible return an empty list. Multiple labels can apply only when visibly supported. Objects: ",
+  "max_tokens": 384,
+  "temperature": 0,
+  "seed": 20261208,
+  "cache_prompt": false,
+  "input_scope": "oracle gets selected endpoint GT nodes; dino gets detector nodes only; predicate/GT group never supplied"
+}
