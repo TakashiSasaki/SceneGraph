@@ -3,7 +3,7 @@ from pathlib import Path
 import requests
 H=Path(__file__).resolve().parent; R=H.parents[1]; B=R/'experiments/003'; OUT=H/'runs/full_image'
 P=argparse.ArgumentParser();P.add_argument('--limit',type=int,default=0);P.add_argument('--smoke',action='store_true');A=P.parse_args()
-if A.smoke: OUT=H/'runs/smoke'
+if A.smoke: OUT=H/'runs/smoke_v2'
 OUT.mkdir(parents=True,exist_ok=True)
 exe=R/'.local/runtime/b13056/llama-server.exe'; pre=json.loads((H/'preflight.json').read_text(encoding='utf8'))
 def digest(p):
@@ -42,10 +42,16 @@ for name,(model,proj) in models.items():
     if path.exists():continue
     prompt=prompts[mode]+(json.dumps(nodes,separators=(',',':')) if mode=='direct' else '')
     req={'model':'local','messages':[{'role':'user','content':[{'type':'image_url','image_url':{'url':'data:image/jpeg;base64,'+base64.b64encode(img).decode()}},{'type':'text','text':prompt}]}],'temperature':0,'seed':20261208,'max_tokens':1536,'cache_prompt':False}
+    if mode=='direct':
+     edge={'type':'object','properties':{'subject_id':{'type':'string','enum':[n['id'] for n in nodes]},'predicate':{'type':'string','enum':['on','holding','wearing','riding']},'object_id':{'type':'string','enum':[n['id'] for n in nodes]}},'required':['subject_id','predicate','object_id'],'additionalProperties':False}
+     schema={'type':'object','properties':{'edges':{'type':'array','items':edge,'maxItems':30}},'required':['edges'],'additionalProperties':False}
+     req['response_format']={'type':'json_schema','json_schema':{'name':'edges','schema':schema}}
     record={'image_id':rec['id'],'image_sha256':rec['sha256'],'mode':mode,'prompt':prompt,'request_settings':{k:v for k,v in req.items() if k!='messages'},'status':'failed','timestamp_utc':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())};t=time.monotonic()
     try:
      res=requests.post(url+'/v1/chat/completions',json=req,timeout=240);record['http_status']=res.status_code;record['response_text']=res.text;res.raise_for_status();v=res.json();record['finish_reason']=v['choices'][0]['finish_reason'];record['status']='ok' if record['finish_reason']=='stop' else 'incomplete'
-    except Exception:record['error']=traceback.format_exc()
+     if mode=='direct' and record['status']=='ok':
+      output=json.loads(v['choices'][0]['message']['content']);ids={n['id'] for n in nodes};assert set(output)=={'edges'} and all(set(e)=={'subject_id','predicate','object_id'} and e['subject_id'] in ids and e['object_id'] in ids and e['predicate'] in ('on','holding','wearing','riding') for e in output['edges'])
+    except Exception:record['status']='failed';record['error']=traceback.format_exc()
     record['seconds']=time.monotonic()-t;tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf8');tmp.replace(path);print(name,rec['id'],mode,record['status'],flush=True)
  finally:
   if proc.poll() is None:
