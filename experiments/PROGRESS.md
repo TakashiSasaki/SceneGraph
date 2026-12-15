@@ -212,3 +212,16 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/016/household_frame.py score Q G
 & $p -B experiments/016/household_eval/audit.py common --conditions R1-Q R1-G --check common-r1-v1
 ~~~
+
+## 2026-12-15 14:01 JST　日用品の単体検索と位置を再集計
+
+- 016 [追加の公開実写と合成](016/MATERIALS.md)は実写33収録＋52枚、合成486枚。[第2版監査](016/coverage_plan/reports/progress-02/REPORT.md)は13:57まで。独立実写の現物台帳24場面と人手審査は未完了。
+- [日用品](016/measurements/HOUSEHOLD.md)で自由記述と一括グラフの全96要求、商品句など5検索×21品×2モデル×2方式、位置を扱う検索168条件問を照合。GemmaはR0正常23、R1正常13・不正9・打切り2。R0では商品名優先で最新画像14/15、R1では最新画像4/15、最新の物体位置まで一致1/15。Qwenは0、5、5。同一収録で別の缶を拾う例を記録。別の[回収処理](016/household_salvage/README.md)は主成績に混ぜない。テスト9件と回収側12件、表示切替2,688件を点検。生出力・採点結果は上記13:56の手順と下記で照合する。
+- 015の追加69要求中Qwen36件が正常。Gemmaは進行中。次の工程は役割の採点、倉庫の120切り出し、追加の項目順と反復対策。自動実行中は同じ処理を起動しない。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/016/household_clock.py
+& $p -B experiments/016/household_view.py d phrase solo
+node experiments/016/test_household_view.cjs household-view-d-phrase-solo-v1
+~~~

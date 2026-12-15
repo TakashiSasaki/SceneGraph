@@ -1,5 +1,6 @@
 import unittest
 from household_frame import spec,match,make_rows,analyze
+import household_clock
 
 
 def query(index):
@@ -7,6 +8,18 @@ def query(index):
 
 
 class TestFrames(unittest.TestCase):
+    def test_clock(self):
+        cases=[(0,0,True),(66,100,False),(65,100,False),(None,100,False),
+               (101,100,False),(100,100,False),(100,None,False)]
+        data=[("frame","mock",i,"z",*r) for i,r in enumerate(cases)]
+        scores,details=household_clock.summary(data)
+        self.assertEqual([d["status"] for d in details],
+                         ["exact","adjacent","stale","miss","future","wrong_target","unannotated"])
+        self.assertEqual(scores["frame/mock"]["returned"],5)
+        self.assertEqual(scores["frame/mock"]["median_absolute_ms"],1)
+        with self.assertRaises(ValueError):
+            household_clock.summary(data+data)
+
     def test_product_and_category(self):
         sugar=query(3)["text"]
         self.assertEqual(match(sugar,"product",["box of Domino sugar"]),0)
