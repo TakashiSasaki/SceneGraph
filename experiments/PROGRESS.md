@@ -430,3 +430,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [同点の比較と8試験](016/nested_ties/)では切り出しの英語質問で1位が1→3/9問、枠面積の大きい順で上位3件が2→6/9問。[周囲の語と重複除去の14試験](016/book_context/)では巻数の指定枠を拾えても隣の本の語を使う例がある。
 - [出力順序の追試](016/photo_order/)の後半。初回の検出条件は変更せず別runで比較中。
+
+## 2026-12-15 16:32 JST　出力順序の照合完了、開発40枚を開始
+
+- [本棚と倉庫](016/photo_order/)で追加56件、再利用28件の採点を終え、`.local/sgg-env/Scripts/python.exe -B experiments/016/photo_order/trial.py verify` で再現。正常68、形式不正9、打ち切り7。
+- 121/230段が終了。開発40枚の初期1,680行を登録し、Qwenから処理を開始。`Get-Content experiments/015/runs/dev40-v1/tasks.jsonl -Tail 1` と実行中の子プロセスを確認。続けてGemma、DINOの追加検出、検出採点、その後に箱内30枚のグラフ比較。
