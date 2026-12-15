@@ -365,3 +365,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [20配置の結果](016/bin_counts/holdout/RESULTS.md)は標準設定の全位置と個数の一致0→4/40枚。再計算と3,240比較を照合。[根拠の追試](016/storage_replay/prompt_trial/README.md)は40/40応答正常、対象の最終直接と別の出来事の両方を引用2→6/40。時間順の全終点はそろわず。再集計は `.local/sgg-env/Scripts/python.exe -B experiments/016/storage_replay/prompt_trial/score.py`。
 - キュー101/193段終了の時点。本棚8枚のR0・R1に着手。 `Get-Content experiments/016/runs/book-common-v1/tasks.jsonl -Tail 1`。次は倉庫6枚、箱内30枚。本棚の採点には後続の確認要求も必要。
+
+## 2026-12-15 15:25 JST　上限変更の未使用分を予約
+
+- [追加比較](016/limit_extension/README.md)は元の300件から先行24件を引いた276件に予算0を適用し、残りの打切り39件は上限延長も測る。新規315件。先行分の再計算を避け、4通りの使い方を比較。事前登録済み。キュー197段の署名と重複を点検。進行中の本棚、倉庫と再確認の後に上限変更、その次に本棚の確認と採点を先行させ、箱のグラフ比較に続く。未実施の条件を削っていない。
+- 再開前に `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3` と各実行台帳の終端を照合する。
