@@ -529,3 +529,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 [一括照会](016/perception_eval/five_score/RESULTS.md)620/620正常、2閾値1,240出力。[同じ5語](016/perception_eval/five_score/tables/search_summary.tsv)の0.30超で一括から単語別にすると、同時一致35→51/70件、1位27→29/65問。先行14表の該当行を復元照合し、全6条件・2締切の順位4,500行を保存した。[ペン診断](016/perception_eval/pen/RESULTS.md)と[裏付けに基づく順位9,500行](016/perception_eval/credible/RESULTS.md)も別途照合。終了時の主な追加規則は1位1増2減。写真群の[失敗と成功の18例](016/objects_replica/comparison/reports/cases.html)も参照。全て開発用。
 
 185/1,694段階まで完了。最初の実写コマのQwenは16/16正常、Gemmaは最初の物体一覧が打切り、分割して処理中。次は実行記録の再検証、015の40枚の関係判定と[追加前の保存](015/core_checkpoint/README.md)。証拠は `016/frame_stage/runs` と `.local/scenegraph-jobs/development-01/events.jsonl`。PID 20252→24052と引数、保存結果を照合し、停止時のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026-12-15 20:18 JST　開発40枚の関係判定を開始
+
+[016の開発台帳第5版](016/coverage_plan/reports/progress-05/REPORT.md)では61収録・238写真・合成518枚を検算。先頭コマはQwen 16処理がすべて正常、全景と局所2件とも出力。Gemma 44処理中3件は物品名が閉じないまま打ち切り、両方の最終記録が不完全。[追加の18要求](016/frame_stage/first_retry/README.md)を登録・再確認し、CPUの模擬試行検査に合格。公式Validから別に[動画25本を選定](016/perception_valid/PLAN.md)し、10本取得・復号済み。未使用の実写と質問を人が審査する最終試験は未完了。
+
+187/1,698段階が完了し、`015/runs/dev40-v1/tasks.jsonl` にQwenの関係判定13,535件が登録された。20:18:08時点で270件終了、1件は元工程が失敗、残りは処理中または予定。次はGemmaの関係判定・グラフ作成、元の要求と突合、追加前の保存。元の入力と別の25本の復号・重複検査を並行する。PID 20252→24052、子22384→22192と `.local/scenegraph-jobs/development-01/events.jsonl` を照合し、プロセス停止時のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
