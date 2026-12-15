@@ -545,3 +545,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 ## 2026-12-15 21:00 JST　作業担当の変更
 
 今後の作業は[残りの計画](REMAINING.md)の **GPT-6.3 Astra / Medium** を標準とする。実際の会話の設定は別途確認し、設定未確認の過去の処理をAstraによるものとしない。現在の推論と完了時の自動照合は同じローカルモデルとスクリプトで続ける。GOAL.md と ROADMAP.md は実験登録時の署名があるため初版の担当者表記を保持した。
+
+## 2026-12-15 23:43 JST　開発40枚の後も静止画を続行
+
+継続の指示を受け、[集計](015/still_next/README.md)を保存し、別プロセスで再照合して、成功時のみ残りに進むように変更。保存済み出力の不一致、停止印の保持と解除を含む3テストに合格。最新の実行順は1,700工程、完了187。23:42にQwen 13,535件終端（再利用1,066、前段失敗1、説明の打切り1）、Gemmaは7,926/13,534終端（再利用495）。これらは要求数であり、正解数ではない。
+
+次は同じPID 20252→24052で関係の残りと組み立て、照合、[静止画の優先計画](REMAINING.md)の計時・追加対照。証拠は `.local/scenegraph-jobs/development-01/events.jsonl` と実験015の `.local/runs/dev40-v1`。再開時は予定と実プロセスを照合し、停止中のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。

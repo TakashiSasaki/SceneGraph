@@ -103,14 +103,16 @@ def boundary(info,hold=False,release=False):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     options = cli.add_mutually_exclusive_group()
+    options.add_argument("--save",action="store_true",help="Publish and continue without a queue pause")
     options.add_argument("--handoff",action="store_true")
     options.add_argument("--release",action="store_true")
     args = cli.parse_args()
     report,tables = [read(FOLDER/(RUN+suffix)) for suffix in (".json","-tables.json")]
     check(report["run_id"]==RUN and report["planned_images"]==40,"wrong run")
     info = summary(report,tables)
-    publish(HERE/"summary.json",packed(info)+b"\n",args.handoff)
-    publish(HERE/"NEXT.md",render(info),args.handoff)
+    save = args.handoff or args.save
+    publish(HERE/"summary.json",packed(info)+b"\n",save)
+    publish(HERE/"NEXT.md",render(info),save)
     boundary(info,args.handoff,args.release)
     print("verified",info["run"],info["images"],sha(HERE/"NEXT.md"))
 
