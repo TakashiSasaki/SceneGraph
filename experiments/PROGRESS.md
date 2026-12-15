@@ -283,3 +283,14 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/016/schema_order/run_household.py verify
 & $p -B experiments/016/schema_order/remaining.py check
 ~~~
+
+## 2026-12-15 14:32 JST　反復対策の監査を修正し、600要求の再確認へ移行
+
+- 016の反復24件が正常18・打切り2・不正4で終端。旧監査がrepeat_last_n=128を再構成できず停止。実行ログ、スクリプトと計画を保持し、[専用監査](016/household_repeat_review.py)で元と合わせて36件の要求と応答を照合。設定の欠落と送信値の改変を拒否するテスト含め3件合格。[結果](016/measurements/HOUSEHOLD.md)を再計算。短い指示でQwenはグラフ3件全て正常空、反復抑制では位置5/15、辺0。
+- 旧ディスパッチャの終了を確認後、14:31:55 JSTに同一キューを1回再開。修正版で監査と再集計の正常終了を確認。日用品150候補×2視点×2モデルは600登録、Qwenから進行中。キュー157段。候補の検索、015の[正解枠での順序対照](015/gold_schema/)、016の残り21枚の順序確認へ。未実施は実写の独立評価を含む。まず自動処理のイベントと次の台帳を読む。
+
+~~~powershell
+Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3
+Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
+& .local/sgg-env/Scripts/python.exe -B experiments/016/household_repeat_review.py score
+~~~
