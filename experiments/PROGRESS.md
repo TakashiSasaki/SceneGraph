@@ -117,3 +117,9 @@
 - [出力項目順](016/measurements/ORDER.md)は新規72要求と基準24要求を別集計。派生54正常、6形式不備、12打ち切り。実写・合成の送信内容を再照合。入れ子でGemmaの両方の順序変更では収納辺13/66、物品と名称0/20。正式な原応答を上書きしない。
 - [YCB-Video](016/household_media/README.md)から物体注釈付き実写3場面各8枚・240マスクを抽出して検証。公開33収録。21問と別表現21文を固定し、[商品検索](016/measurements/HOUSEHOLD.md)・[可視枠の採点](016/household_eval/README.md)の対照を再現確認。実写の検出と検索の値は未計測、独立した現物確認と人手審査は未着。
 - GPU開発キューは100段、親19868。render-v1 D は138枚中37枚付近。次は追加54枚、ボトルの再確認、YCB-Videoの5語彙、入れ子単語別・タイル、dev8の推論。別途CPU集計を待機中。保存先は render3d_eval/reports/detectors-144-v1、同 dino-loss-144-v1、measurements/search3d-all-d-v1.json と household_eval/reports/d-v1。再開時は実行中プロセス、キュー、各要求・試行とファイルの有無を確認する。未完の推論の再開は冒頭の手順。
+
+## 2026年12月15日 12:13 JST　3D全24配置でのDと検索、実写のボトル候補の再確認
+
+- [3Dの集計](016/measurements/ALL_3D.md)。基準144枚のR2-D・低しきい値・上限12・幾何規則で7,680検索を照合。追加54枚の別角度と検出生得点648,000件も再現。名称・印・親などを与えた19,200件、部屋情報を付けた対照、質問ごとの欠落も再照合。全経路0/120問、撮影情報と机の規則で通常3/120。独立実写での成績ではない。
+- [ボトル候補](016/measurements/BOX.md)328要求を再検証、Qwen完了164、Gemma完了100・打切り64。512トークンの328件を別登録。撮影された手と物の区別を人が審査する[画面](016/bottle_review/README.md)を用意済み。
+- 102段の開発キュー。YCB-Videoの5群のうちcommonとkindsのD終了、onekind処理中。次はproducts・oneproduct、商品検索、ボトル上限変更、3D個別語・タイル、015 dev8。5群の後に016/household_eval/audit.py all --check d-v1、016/household_phrase.py rank → score、016/household_ambiguity.py household-search-phrase-v1 をCPUで待機。再開時は先に実プロセス、保存先とチェック結果を確認する。
