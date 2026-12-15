@@ -475,3 +475,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [箱内比較](016/bin_media/graph_compare/RESULTS.md)390件が終端。DINO参照30、正常200、不正21、打ち切り13、上流失敗126。写真別990件と1,950比較、初回120件の照合を再実行した。[写真・元の応答](016/bin_media/graph_compare/inspect.html)の770リンクを照合。動作の[公開動画25本](016/perception_media/gallery.html)も全17,540コマを再復号し、同じ入力のハッシュを確認した。
 - 130/1,249段が完了。次の公開写真56枚のDINOは1,120件中800件以上を処理。進行中の記録は `experiments/016/objects_transfer/.local/runs/objects-v1/tasks.jsonl`。集計と再生成の後は開封30コマのQ/G。上の再開指示を継続し、同一プロセスを二重起動しない。
+
+## 2026年12月15日 18:10 JST　収納用品の検出条件を実測
+
+- [公開56枚](016/objects_transfer/DETECTOR.md)の1,120要求が全て正常終了。生配列との再照合と集計のバイト再現成功。全1,232件のうちQ/G単独112件は別工程。主比較で127個体中52→68、不在ラベルへの候補38→37/42組。追加で[語をまとめる試験](016/objects_transfer/batches/PLAN.md)1,008件を固定して再照合し、[別配置の個数](016/bin_counts/holdout/direct/README.md)80件と共に実行列に追加。
+- 開発実行列は133/1,258段終了。開封3本の30コマのQwenから進行中。証拠は `experiments/016/nested_media/runs/nested-v1/tasks.jsonl` と `.local/scenegraph-jobs/development-01/events.jsonl`。次にQ/Gの再判定、検索結果の保存と再照合。前記の通り停止を確認した場合だけ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。

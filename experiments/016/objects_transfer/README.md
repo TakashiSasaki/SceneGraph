@@ -1,6 +1,6 @@
 # 収納用品の写真で物体検出を比較する
 
-[比較の事前登録](PLAN.md) ｜ [対象と作者・利用条件](../objects_media/README.md) ｜ [要求の台帳](registration/requests.jsonl) ｜ [採点対象](registration/predictions.jsonl)
+[DINO単体の実測](DETECTOR.md) ｜ [比較の事前登録](PLAN.md) ｜ [対象と作者・利用条件](../objects_media/README.md) ｜ [要求の台帳](registration/requests.jsonl) ｜ [採点対象](registration/predictions.jsonl)
 
 実験015で効果のあった、冠詞の省略・座標境界の補正・候補上限の変更を**別の56枚**で検証する。検出対象は10種類。画像と種類の560通りのうち、公式に存在を確認できるのが72通り、不在42通り、未確認446通り。個別の位置が付いた127枠を対象にする。公式の存在と不在に矛盾する組は0。未注釈の物への出力は誤りとしない。写真を選ぶ段階では各種類の所在と不在を使う。モデルへの入力と再集計用のラベルを別に管理する。
 
