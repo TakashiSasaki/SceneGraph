@@ -523,3 +523,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 [60枚の追試](016/objects_replica/score/README.md)は1,080/1,080要求成功、240出力を復元、元56枚と新60枚の採点と59枚での感度分析を再確認。追加で2個を拾ったが同じ写真。競合除外は7個を失った。元56枚の追試資料で全件一致の転記2箇所を訂正した。感度分析の保存後、記号を出力する際にCP932で停止したため、ログの出力をUTF-8に変更して未完分から再開。保存済み解析のハッシュは一致し、新規推論なし。別フォルダで再開時の重複防止と同じ文字の出力を検証した。
 
 現行PID 20252→24052、178/1,691段階。次は実写25本5語一括の620件、保存配列と先行14表の再照合、段階認識、015開発40枚の関係判定。動作試験には単語別ヒントの追加408件も登録した。証拠は `016/objects_replica/{record,score,sensitivity}/reports` と `.local/scenegraph-jobs/development-01/events.jsonl`。PIDと引数、最新の出力・台帳で確認し、未起動ならプロジェクト直下で `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026-12-15 20:05 JST　5語をそろえた追試と順位の検証
+
+[一括照会](016/perception_eval/five_score/RESULTS.md)620/620正常、2閾値1,240出力。[同じ5語](016/perception_eval/five_score/tables/search_summary.tsv)の0.30超で一括から単語別にすると、同時一致35→51/70件、1位27→29/65問。先行14表の該当行を復元照合し、全6条件・2締切の順位4,500行を保存した。[ペン診断](016/perception_eval/pen/RESULTS.md)と[裏付けに基づく順位9,500行](016/perception_eval/credible/RESULTS.md)も別途照合。終了時の主な追加規則は1位1増2減。写真群の[失敗と成功の18例](016/objects_replica/comparison/reports/cases.html)も参照。全て開発用。
+
+185/1,694段階まで完了。最初の実写コマのQwenは16/16正常、Gemmaは最初の物体一覧が打切り、分割して処理中。次は実行記録の再検証、015の40枚の関係判定と[追加前の保存](015/core_checkpoint/README.md)。証拠は `016/frame_stage/runs` と `.local/scenegraph-jobs/development-01/events.jsonl`。PID 20252→24052と引数、保存結果を照合し、停止時のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
