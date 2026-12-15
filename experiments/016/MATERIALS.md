@@ -51,3 +51,7 @@ uv pip install --python .local/sgg-env/Scripts/python.exe --target experiments/0
 - 小瓶を袋から取り出し、残りの入った袋だけを戻す場面では、戻した先と取り出した1本の行先を区別する。
 
 [初回比較](storage_media/RESULTS.md)の分類値は暫定のAI判断との照合だけに使う。[全場面の範囲](coverage_plan/scenes.tsv)と[測定の限界](coverage_plan/reports/v2/REPORT.md)も参照。
+
+## 追加した立体配置の合成データ
+
+[3D画像と再現手順](render3d/README.md)には8種類×3配置、3時点、全景・近景の144枚がある。[別の設問群](render3d_queries/README.md)は原文240問と同じ意味の別表現240文。倉庫と入れ子は追加の撮影視点を独立した条件とする。原本30収録、実写38枚、簡略図288枚と分けて評価する。ユーザーの指定に基づき合成で不足条件を補い、撮影の死角・モデルの検出漏れ・検索処理の不具合を切り分ける。実環境での独立した成功率は引き続き未測定。

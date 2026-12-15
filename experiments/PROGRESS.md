@@ -97,3 +97,10 @@
 - [2モデル合意](016/local_compare/reports/tum-r6-v1/REPORT.md)、[候補の絞り込み](016/pruning/RESULTS.md)、[順逆対応](016/track_compare/README.md)、[履歴と時刻の検査](016/storage_history/RESULTS.md)、[合成の補助診断](016/synthetic_ablation/RESULTS.md)を追加。AI仮注釈、合成、実際のモデル出力を区別。人手による正解判定は未了。
 - 不足場面を補う3Dは8種×3配置×3時点×2視点。試作render3d-v1は棚と箱内の位置ずれを発見して取り下げた。内壁・底・高さを全144枚で確認したrender3d-v2はCPU親10124で描画中。12/144枚にマスクと画素照合の記録あり。停止を確認してから `.local/sgg-env/Scripts/python.exe -B experiments/016/render3d/generate.py render3d-v2`。終了後は同じコマンドに --verify を追加。実物の独立撮影や人手判断と区別する。
 - 開発キューは親19868で再開。tum-local-v1 のGを実行中、次はr22の6枚、box-gap-v1を続ける。キュー70段。停止後は `.local/scenegraph-jobs/development-01/events.jsonl` とプロセス・各runの保存結果を照合し、先行処理が終了済みなら `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026-12-15 11:35 JST　実写の追加照合と3D全配置
+
+- [素材](016/MATERIALS.md)の方針を更新。公開30収録、写真38枚、015用60枚、合成図288枚に加え、3Dの8種×3配置×3時点×2視点144枚を生成。144枚全てで整合を再確認。全654個体中597個体、物品513点中456点が1画素以上投影。非表示は不在の根拠にならない。旧出力の改行欠落を検出し、個別記録とのバイト一致を確認して canonical のみを新規作成。[質問240問・別表現・画素](016/render3d_queries/README.md)と[入れ子の検索試験](016/measurements/THREE_D.md)を参照。
+- [不在ラベル監査](015/negative_audit/RESULTS.md)で旧40枚の既存負例候補50組のうち1組に正例注釈あり、49組未確定。[公開11動画の文字検索](016/video_ocr_rank/RESULTS.md)と[全景・切り出し](016/measurements/LOCAL.md)を再計算。人手審査と独立した24場面は未達。
+- render-pilot-v1 78/126、67正常・6不正・5打切り。r22の5問で個体1位は6条件全て0。台本の正しい印字・親を与えると5/5。全配置の台本対照2,400検索を2度照合、原文で個体120/120、厳格な経路105/120、集合の先頭39/48。正解を使って検索処理を診断した値。現実のモデル値と区別。倉庫と入れ子の追加撮影54枚のうち倉庫T2の18枚は完成、残り36枚は生成中。
+- 実行キュー86段。親19868で box-gap-v1 の510枚×9条件を処理中、11:34時点で2,925/4,590。次は box-temporal-full-v1、order-v1、render-v1、extra-views-v1。計画変更後の読み込みを確認。停止時はプロセス、.local/scenegraph-jobs/development-01/events.jsonl、該当runのsummaryと生出力を照合し、旧プロセス終了後に限り `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。3Dの再検証は `.local/sgg-env/Scripts/python.exe -B experiments/016/render3d/generate.py render3d-v2 --verify`。
