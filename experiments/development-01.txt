@@ -163,8 +163,12 @@ core dev40-v1 dev40 prepare Q G DX
 016/perception_eval/detect.py D
 016/perception_eval/detect.py derive --save
 016/perception_eval/detect.py derive
+016/perception_eval/last_seen/retrieve.py --save
+016/perception_eval/last_seen/retrieve.py
 016/perception_eval/location.py --save
 016/perception_eval/location.py
+016/perception_eval/last_seen/evaluate.py --save
+016/perception_eval/last_seen/evaluate.py
 016/perception_eval/action.py augmented freeze
 # Frozen second photo cohort, separate from the still-unseen 015 test
 016/objects_replica/record/replica.py D
@@ -172,6 +176,8 @@ core dev40-v1 dev40 prepare Q G DX
 016/objects_replica/record/replica.py verify
 016/objects_replica/score/score_replica.py score --save
 016/objects_replica/score/score_replica.py score
+016/objects_replica/sensitivity/profile.py --save
+016/objects_replica/sensitivity/profile.py
 # Verify partial R1 runs on the first K2 frame in both model families
 016/frame_stage/run_stage.py run ego ego_7115c084e3af k2 Q --next 1
 016/frame_stage/run_stage.py verify ego ego_7115c084e3af k2 Q --partial
@@ -244,6 +250,10 @@ requery G box-requery-v2
 016/stage_v2.py verify tum-staged-Q-v2
 016/stage_audit/collect_stage.py tum --save
 016/stage_audit/collect_stage.py tum
+016/stage_lookup/lookup.py tum-staged-Q-v2 --save
+016/stage_lookup/lookup.py tum-staged-Q-v2
+016/stage_lookup/lookup.py tum-staged-G-v2 --save
+016/stage_lookup/lookup.py tum-staged-G-v2
 extended public-tile-v1 public all tile
 recognize public-v1 public all Q G
 recognize synthetic-pilot-v1 synthetic pilot verifyQ verifyG
@@ -771,6 +781,40 @@ ego ego-k2-v1 all Q G verifyQ verifyG
 016/frame_one/assess.py ego ego_6f90e1a282fc base G --kind staged-global
 016/frame_one/assess.py ego ego_6f90e1a282fc base G --kind staged-local --save
 016/frame_one/assess.py ego ego_6f90e1a282fc base G --kind staged-local
+016/stage_lookup/frame_cases.py ego-k2-r1-staged-Q-v1 --save
+016/stage_lookup/frame_cases.py ego-k2-r1-staged-Q-v1
+016/stage_lookup/frame_cases.py ego-k2-r1-staged-G-v1 --save
+016/stage_lookup/frame_cases.py ego-k2-r1-staged-G-v1
+016/stage_lookup/frame_cases.py tum-k2-r1-staged-Q-v1 --save
+016/stage_lookup/frame_cases.py tum-k2-r1-staged-Q-v1
+016/stage_lookup/frame_cases.py tum-k2-r1-staged-G-v1 --save
+016/stage_lookup/frame_cases.py tum-k2-r1-staged-G-v1
+# Paired R5 retrieval on the same K2 frames. Registration was frozen in 016/stage_lookup.
+016/stage_lookup/lookup.py register
+016/stage_v2.py propose ego-k2-r5-Q-v2
+016/resources_check/pre_d.py ego-k2-r5-Q-v2 --reserve-gib 20 --margin 1.5
+016/stage_v2.py D ego-k2-r5-Q-v2
+016/stage_v2.py verify ego-k2-r5-Q-v2
+016/stage_lookup/lookup.py ego-k2-r5-Q-v2 --save
+016/stage_lookup/lookup.py ego-k2-r5-Q-v2
+016/stage_v2.py propose ego-k2-r5-G-v2
+016/resources_check/pre_d.py ego-k2-r5-G-v2 --reserve-gib 20 --margin 1.5
+016/stage_v2.py D ego-k2-r5-G-v2
+016/stage_v2.py verify ego-k2-r5-G-v2
+016/stage_lookup/lookup.py ego-k2-r5-G-v2 --save
+016/stage_lookup/lookup.py ego-k2-r5-G-v2
+016/stage_v2.py propose tum-k2-r5-Q-v2
+016/resources_check/pre_d.py tum-k2-r5-Q-v2 --reserve-gib 20 --margin 1.5
+016/stage_v2.py D tum-k2-r5-Q-v2
+016/stage_v2.py verify tum-k2-r5-Q-v2
+016/stage_lookup/lookup.py tum-k2-r5-Q-v2 --save
+016/stage_lookup/lookup.py tum-k2-r5-Q-v2
+016/stage_v2.py propose tum-k2-r5-G-v2
+016/resources_check/pre_d.py tum-k2-r5-G-v2 --reserve-gib 20 --margin 1.5
+016/stage_v2.py D tum-k2-r5-G-v2
+016/stage_v2.py verify tum-k2-r5-G-v2
+016/stage_lookup/lookup.py tum-k2-r5-G-v2 --save
+016/stage_lookup/lookup.py tum-k2-r5-G-v2
 016/frame_stage/run_stage.py run ego ego_7115c084e3af shuffle Q
 016/frame_stage/run_stage.py verify ego ego_7115c084e3af shuffle Q
 016/frame_one/assess.py ego ego_7115c084e3af shuffle Q --kind staged-global --save
