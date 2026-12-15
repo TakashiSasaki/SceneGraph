@@ -400,3 +400,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [全件の上限比較](016/limit_extension/README.md)で4方針の4,704検索と652対応を再計算。切り出しの読み取りは改善しても最終時刻と位置は同数。全景の結果は悪化。初回、先行、今回を含む実測687件。
 - 110段終了、本棚で再確認中。進行の参照は `Get-Content experiments/016/runs/book-common-v1/tasks.jsonl -Tail 1`。
+
+## 2026-12-15 16:02 JST　開封と取り出しの追加実写
+
+- [公開3収録](016/nested_media/README.md)を追加。計36収録・静止画122枚と合成486枚。開封3本で[30枚と12問](016/nested_media/gallery.html)を推論前に固定。締切だけで該当9問全ての時刻が合うため、主指標は時刻と収録名を伏せた3本横断。[比較計画](016/nested_lookup/)にDINO版1,248行、同条件を含む全版4,704行。模擬試験5件合格。別途[原本を1秒間隔で検索](016/nested_video/)。
+- 110/230段を完了。書籍8枚の再確認後に採点、開封30枚DINOの検出と検索、書籍・倉庫の順序、015の開発40枚へ進む。[段階別処理](016/stage_audit/)のv2採点・照合もキューに追加。監視は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 1`。

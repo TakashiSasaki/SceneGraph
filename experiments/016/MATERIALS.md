@@ -4,11 +4,12 @@
 
 ## 追加分を含む素材
 
-2026年12月15日現在、実験016で使う実写は**33収録と静止画122枚**（従来の52枚に箱内の初回30枚と別配置40枚を追加）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計486枚**。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)、[別配置40枚](bin_counts/holdout/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
+2026年12月15日現在、実験016で使う実写は**36収録と静止画122枚**（従来の52枚に箱内の初回30枚と別配置40枚を追加）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計486枚**。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)、[別配置40枚](bin_counts/holdout/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
 
 | 用途 | 数え方 | 画像や動画から確認できる範囲 |
 |---|---|---|
 | 室内・箱・手元・棚など | 下表の動画25収録＋[開閉・出し入れの5収録](storage_media/README.md) | 各収録内の時間順。頭部と両手首は視点違い |
+| 開封・箱の下段と包み | [再利用条件を確認した実写3本](nested_media/README.md)。30コマ、12問 | [端末の内箱や透明な小袋](nested_media/gallery.html)。[時刻を隠した検索](nested_lookup/)で直接写った物と親候補を区別 |
 | 卓上の多数の品 | [YCB-Video](household_media/README.md) の3系列の抜粋 | 1系列8枚。延べ120件の可視物体に位置と名前を対応させる |
 | 文字・棚・本・倉庫など | 下表の単独写真38枚＋[文字位置付き8枚](books_media/README.md)＋[倉庫6枚](rack_media/gallery.html) | 52枚。追加した写真の切り出しは新しい写真として数えない |
 | 箱の中の重なり・同型品 | [WISDOM-Real](https://sites.google.com/view/wisdom-dataset/dataset_links) 12配置×2視点と [ARMBench](https://huggingface.co/datasets/amazon/armbench-segmentation) 6枚。双方ともCC BY 4.0 | [計30枚と可視205枠](bin_media/reference/gallery.html)。視点が異なる写真で現物数を合算しない。個体の位置と画像内個数に限定 |
