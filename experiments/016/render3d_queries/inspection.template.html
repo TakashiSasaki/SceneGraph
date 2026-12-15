@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>収納経路の点検｜実験 016</title>
+<style>
+:root{font:16px/1.65 "Yu Gothic UI","Meiryo",system-ui,sans-serif;color:#17343b;background:#f4f4ef;--ink:#113945;--teal:#00685b;--line:#cbd4d0}
+*{box-sizing:border-box}body{margin:0}main,.top{width:min(1330px,94vw);margin:auto}header{background:var(--ink);color:#fff}.top{display:flex;align-items:center;gap:16px;padding-block:15px}
+.top small{margin-left:auto;color:#d3e6df}.tag{font-size:12px;letter-spacing:.11em;border:1px solid #60878a;padding:1px 8px;border-radius:5px}.top b{font-size:18px}
+.tools,.row,.tabs,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tools{padding-block:20px;justify-content:space-between}select,button{font:inherit;color:inherit;background:#fff;padding:7px 12px;min-height:42px;border:1px solid #b3c1be;cursor:pointer;border-radius:7px}button:hover,select:hover{border-color:var(--teal)}
+.tabs{border-bottom:1px solid var(--line);gap:0}.tabs button{border-radius:7px 7px 0 0;border:0;background:transparent;font-weight:600;padding:9px 18px}.tabs [aria-pressed=true]{background:#d8ebe3;box-shadow:inset 0 -3px var(--teal);color:#075046}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ca632c;outline-offset:3px}button:disabled{opacity:.5;cursor:default}a{color:var(--teal)}#pos{font-variant-numeric:tabular-nums;min-width:5em;text-align:center}
+.q{background:white;padding:20px 24px;border-left:5px solid var(--teal);border-radius:6px;margin-bottom:22px}
+.q .row{color:var(--teal);font-size:.9rem;font-weight:600}.q .row span+span{border-left:1px solid var(--line);padding-left:12px}.q .row button{font-size:.88rem;font-weight:400;margin-left:auto;min-height:auto;padding:3px 9px}
+h1{font-size:clamp(18px,2vw,24px);line-height:1.55;letter-spacing:.01em;margin:8px 0 4px;text-wrap:balance}.notice{margin:13px 0;color:#415b61;font-size:14px}
+#detail{padding:14px 20px;background:#e6eee8;overflow:auto;margin-bottom:14px;border-radius:6px;max-height:290px}#detail p{margin:3px 0}#detail p:first-child{font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}figure{background:white;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin:0}
+figcaption,.meta{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:14px}.meta{color:#49636a}.slot{position:relative;aspect-ratio:3/2;background:#e5eae8;display:flex;align-items:center;justify-content:center}
+.slot a,.slot img,.slot svg{display:block;width:100%;height:100%}.slot svg{position:absolute;inset:0;pointer-events:none}.meta code{font-size:13px}
+ul{font-size:14px;margin:0 12px 14px 22px;padding:0 0 0 12px;max-height:122px;overflow:auto}li{padding:2px}.zero{color:#9e442c}footer{margin-block:24px 42px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:#446068}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.top{flex-wrap:wrap;gap:7px}.top small{margin:0}.tools select{font-size:14px;max-width:100%}.q{padding:14px}.tabs button{padding-inline:10px}.q .row button{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><span class="tag">実験 016</span><b>収納経路の点検</b><small>合成画像　%%COUNT%% / 144 枚　　24 場面 ・ 240 問</small></div></header>
+<main>
+<div class="tools">
+<div class="row"><select aria-label="場面" id="scene"></select><select aria-label="設問" id="slot"></select></div>
+<nav><button id="previous">← 前の問</button><span id="pos"></span><button id="next">次の問 →</button></nav>
+</div>
+<div class="q">
+<div class="row"><span id="qid"></span><span id="time"></span><button id="alt">別表現を読む</button></div>
+<h1 id="question"></h1>
+</div>
+<div class="tabs" aria-label="点検方法">
+<button id="photo" aria-pressed="true">原画像</button>
+<button id="pixel" aria-pressed="false">画素の照合</button>
+<button id="code" aria-pressed="false">印字の位置</button>
+<button id="script" aria-pressed="false">台本の照合</button>
+</div>
+<div class="notice" id="hint"></div><div hidden id="detail"></div>
+<div class="grid" id="cards"></div>
+<footer>
+T0、T1、T2 は別々に撮影した設定です。間の変化は記録されていません。時刻は最初の撮影からの経過秒。画像を開くと原寸で確認できます。
+<br>表示は合成画像と正解作成用の資料です。認識モデルの出力や人による判定は含みません。
+</footer>
+</main>
+<script id="data" type="application/json">%%QUESTIONS%%</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), rows=JSON.parse($("data").textContent);
+const kinds=["品名","別名・用途","印字","当時の経路","直下の一覧","全階層の個数","最後の目視","移動","確認の限界","範囲内の不在"];
+const gate={missing_render:"この質問に必要なコマがまだ揃っていません。",unobserved_interval:"質問時刻は撮影の空白に当たります。",last_projection_only:"対象に画素が残っている最後のコマを示します。",closed_zero_pixels:"閉じた容器内の物品は両視点で0画素です。",absence_needs_review:"指定範囲の台本上の全IDに画素があります。死角は別途点検してください。",scope_has_zero_pixel_objects:"指定範囲に両視点で0画素の物があります。",missing_target_in_phases:"対象物が両視点で見えない時点があります。",transition_review:"各時点で対象に画素があります。途中の動きは不明です。",list_needs_review:"集計対象の全IDに画素があります。",list_incomplete_pixels:"集計対象に両視点で0画素の物があります。",zero_target_pixels:"対象には画素がありません。",path_incomplete_pixels:"経路上に両視点で0画素の物があります。",one_or_more_candidates_needs_review:"候補のうち少なくとも1点に画素があります。",identity_needs_review:"ラベルや特徴を判別できるか確認してください。"};
+const element=(tag,text)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;return e};
+const seconds=n=>(n/1000).toFixed(3)+" 秒";
+let current=0,alt=false,mode="photo";
+rows.filter(r=>r.slot===1).forEach(r=>$("scene").add(new Option(r.clip+"　"+r.scene+" "+r.variant,r.clip)));
+kinds.forEach((k,i)=>$("slot").add(new Option("問 "+(i+1)+"　"+k,String(i+1))));
+function figure(frame,r){
+ const fig=element("figure"), cap=element("figcaption"), picture=element("div"), note=element("div");
+ picture.className="slot";note.className="meta";
+ cap.append(element("b","T"+Math.floor(frame.t/60000)+"　"+(frame.t%60000===0?"全景":"近景")),element("span",seconds(frame.t)));
+ if(frame.ready){
+  const a=element("a"),im=element("img");
+  a.href="../../.local/render3d-v2/"+frame.id.replace(":","_")+".png";a.target="_blank";a.rel="noopener";im.alt=r.scene+"　"+seconds(frame.t);im.src=a.href;
+  a.append(im);picture.append(a)
+ }else picture.append(element("span","描画作業中"));
+ note.append(element("code",frame.id));fig.append(cap,picture,note);
+ if(mode==="pixel"&&r.marks[frame.id]){
+  const marks=r.marks[frame.id],list=element("ul");
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 960 640");
+  let n=0;
+  for(const [name,pixels,bbox] of marks){
+   const li=element("li",name+"　"+pixels.toLocaleString("ja-JP")+" 画素");
+   if(bbox){
+    n++;const [x,y,a,b]=bbox,box=document.createElementNS(ns,"rect");
+    for(const [attr,val] of Object.entries({x,y,width:a-x,height:b-y,stroke:"#39ffff","stroke-width":3,fill:"none"}))box.setAttribute(attr,val);
+    svg.append(box)
+   }else li.className="zero";
+   list.append(li)
+  }
+  note.append(element("span",n+" / "+marks.length+" 点に画素あり"));picture.append(svg);fig.append(list)
+ }
+ if(mode==="code"){
+  const list=element("ul"),rows=r.codes[frame.id]||[];
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 960 640");
+  if(!rows.length) note.append(element("span","照合する印字なし"));
+  else note.append(element("span",rows.filter(o=>o.candidate).length+" / "+rows.length+" 点に候補あり"));
+  for(const o of rows){
+   const detail=o.candidate?"候補あり　最大 "+o.nominal.toFixed(1)+" px":(o.pixels?"本体の画素あり、印字候補なし":"本体も0画素");
+   const li=element("li",o.name+"　"+detail);
+   if(!o.candidate)li.className="zero";
+   list.append(li);
+   for(const [cx,cy] of o.centers){
+    for(const [stroke,w] of [["#342a17",5],["#ffe874",3]]){
+     const ring=document.createElementNS(ns,"circle");
+     for(const [attr,val] of Object.entries({cx,cy,r:13,stroke,"stroke-width":w,fill:"none"}))ring.setAttribute(attr,val);
+     svg.append(ring)
+    }
+   }
+  }
+  picture.append(svg);if(rows.length)fig.append(list)
+ }
+ return fig;
+}
+function show(){
+ const r=rows[current];$("scene").value=r.clip;$("slot").value=String(r.slot);
+ $("qid").textContent=r.id;$("time").textContent="基準時刻　"+seconds(r.t);
+ $("pos").textContent=(current+1)+" / "+rows.length;
+ $("previous").disabled=current===0;$("next").disabled=current===rows.length-1;
+ $("question").textContent=alt?r.alternate:r.question;$("alt").textContent=alt?"原文に戻す":"別表現を読む";
+ for(const k of ["photo","script","pixel","code"])$(k).setAttribute("aria-pressed",String(k===mode));
+ $("cards").replaceChildren(...r.images.map(f=>figure(f,r)));
+ $("detail").hidden=mode==="photo";$("detail").replaceChildren();
+ if(mode==="photo")$("hint").textContent="設問で使える画像だけを時刻順に表示します。別の問へ進むと、照合欄は閉じます。";
+ if(mode==="code"){
+  $("hint").textContent="表記は台本から取得しています。画像から文字を読み取る試験は別途必要です。";
+  $("detail").append(element("p","黄色い円は、印字の想定中心付近に同じ物体の画素がある箇所です。"));
+  $("detail").append(element("p","設問の経路上にある印字を照合します。数値は文字サイズの投影値で、実際に見える文字の高さや判読の可否は分かりません。"));
+  if(r.slot===10)$("detail").append(element("p","対象区画までの印字だけを表示します。"))
+ }
+ if(mode==="script"){
+  $("hint").textContent="配置と収納経路は作成時の台本です。画像での判読は別途確認してください。";
+  for(const line of r.script)$("detail").append(element("p",line))
+ }
+ if(mode==="pixel"){
+  $("hint").textContent="水色の枠は物品に属する画素の範囲です。文字の判読や全体の見通しは保証しません。";
+  $("detail").append(element("p",gate[r.gate]));
+  if(r.last!==null)$("detail").append(element("p","対象に画素が残る最後の時刻　"+seconds(r.last)));
+  const missing=Object.entries(r.missing).map(([label,n])=>label+" "+n+"点");
+  if(missing.length)$("detail").append(element("p","指定範囲で両視点とも0画素の物（集計対象外の物も含む）　"+missing.join("、")));
+  if(r.slot===10)$("detail").append(element("p","枠が示すのは質問の対象区画です。不在の確定には全体の確認が必要です。"))
+ }
+}
+function navigate(index){
+ if(index<0||index>=rows.length)return;
+ current=index;mode="photo";alt=false;show();
+ if(location.hash.slice(1)!==rows[current].id)location.hash=rows[current].id
+}
+const choose=()=>navigate(rows.findIndex(r=>r.clip===$("scene").value&&String(r.slot)===$("slot").value));
+$("scene").onchange=choose;$("slot").onchange=choose;
+$("previous").onclick=()=>navigate(current-1);$("next").onclick=()=>navigate(current+1);
+$("alt").onclick=()=>{alt=!alt;show()};
+for(const k of ["photo","script","pixel","code"])$(k).onclick=()=>{mode=k;show()};
+window.onhashchange=()=>{const i=rows.findIndex(r=>r.id===location.hash.slice(1));if(i!==current)navigate(i)};
+current=Math.max(0,rows.findIndex(r=>r.id===location.hash.slice(1)));show();
+</script>
+</body></html>
