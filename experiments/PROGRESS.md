@@ -304,3 +304,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - Gemmaの一部が512トークンで打ち切り。起動は --reasoning off だが回答欄が空で別欄に出力がある例を実ログで確認。全600件の初回結果を維持し、[追加72件](016/measurements/HOUSEHOLD_LIMIT.md)を別試験として登録する。全景と切り出しの両方で各3群×4件、変更なし・上限増加・予算ゼロ。途中結果104件の別ディレクトリで計画72行を二度組み立て、重複0、送信0。単体試験3件と、固定枠14方式の4試験に合格。SigLIP 150枠に同率1位なし。
 - 164段のキューを再検証。再確認600件の後に商品名・投票の再集計、追加の要求登録、015正解枠160件、016グラフ21枚、追加72件、本棚と倉庫が続く。未到達を実績に含めない。再開時には `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3` と `Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1` を確認する。
+
+## 2026-12-15 14:43 JST　再集計と全コマ対照をキューに反映
+
+- [開発用再集計](015/dev_reports.py)で015の開発8枚の検出・36条件と表のバイト一致を再確認。40枚ではDX直後に検出を保存し、追加試験まで終えた後に再照合、固定条件・追加試験の二度の採点、分離監査と二要因の審査準備へ進む。40枚の推論はまだ待機中。
+- 016の箱の全570枚中、K2の60枚を除く510枚はDINOのみ済み。追加で予約済み6,120件のQwen・Gemmaと再確認を実行する段を末尾に入れた。日用品の14方式の候補と根拠にも[閲覧用の出力](016/household_vote_view.py)を追加。175段の入力で重複なし。再確認は450件終端、残り150件の時点。次は送受信照合と日本語検索。再開前の確認先は前項と同じ。
+- 再集計の確認は `.local/sgg-env/Scripts/python.exe -B experiments/015/dev_reports.py dev8-v1 core` と末尾を `detector` にしたもの。
