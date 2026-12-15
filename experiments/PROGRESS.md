@@ -415,3 +415,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [公開開封3本の全編](016/nested_video/)から1秒ごとに1,353コマ。22,291コマの時計と採用分の画素、36検索と分割対照を再現。3本目の末尾の復号警告は保存。[追加168検索](016/nested_cues/)は50文をCPUで符号化、順位と時刻を再照合。携帯ゲーム機の5時点は原画を再確認。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/nested_cues/cues.py verify`。
 - キューは110/230段完了。書籍8枚の再確認でQwen32件が終了し、Gemma処理中。
+
+## 2026-12-15 16:18 JST　本棚の単体・併用を再集計
+
+- [実測600行](016/book_graphs/README.md)を保存し `.local/sgg-env/Scripts/python.exe -B experiments/016/book_graphs/evaluate.py all` で全件照合。168処理のうち正常155、打ち切り7、形式不正6。QwenでDINOの候補を使うと文字被覆が改善、Gemmaでは悪化した。
+- 113/230段終了時点で開封映像30枚にDINOを適用中。 `Get-Content experiments/016/nested_media/runs/nested-v1/tasks.jsonl -Tail 1` で処理末尾。続けて開封の検索と本棚・倉庫の出力順序。
