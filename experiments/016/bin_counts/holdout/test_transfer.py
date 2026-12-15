@@ -4,6 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import io
+import os
+import subprocess
 import sys
 import unittest
 
@@ -14,6 +16,27 @@ from test_bin import CPUStub
 
 
 class TransferTest(unittest.TestCase):
+    def test_clean_import_and_equal_settings(self):
+        check = """
+import os,sys
+before = os.environ.get('CUDA_VISIBLE_DEVICES')
+import transfer
+cfg = transfer.planning()
+assert os.environ.get('CUDA_VISIBLE_DEVICES') == before == 'mock'
+assert not {'archive','bin_eval','freeze','torch','transfer_score'} & set(sys.modules)
+"""
+        subprocess.run([sys.executable,"-B","-X","utf8","-c",check],cwd=c.HERE,
+                       env=dict(os.environ,CUDA_VISIBLE_DEVICES="mock"),check=True)
+        previous,current = c.read(c.HERE/"plan.json"),t.planning()
+        for key in previous:
+            if key not in ("code","run"):
+                self.assertEqual(previous[key],current[key])
+        self.assertEqual({Path(k).name for k,v in current["code"].items() if previous["code"][k]!=v},
+                         {"cohort.py","transfer.py"})
+        # Scoring has imported CPU-only archive. Even a later start in this process must refuse a GPU run.
+        with patch.object(t.probe,"lock",side_effect=AssertionError("unexpected GPU lock")):
+            self.assertRaises(ValueError,t.launch,current)
+
     def test_order(self):
         train = list(range(100))
         members = c.Counter(c.member(i,v,m) for i in train for v in c.wisdom.VIEWS for m in (True,False))
@@ -54,11 +77,13 @@ class TransferTest(unittest.TestCase):
                      patch.object(t.probe,"lock",return_value=nullcontext()),\
                      patch.object(t.probe.r,"Detector",CPUStub),patch.object(t.probe.r,"monitor",lambda *_:nullcontext()),\
                      patch.object(t.probe.r,"check_model_files",return_value={}),\
-                     patch.object(t,"ASSETS",c.digest({})),redirect_stdout(io.StringIO()):
+                     patch.object(t,"ASSETS",c.digest({})),redirect_stdout(io.StringIO()),\
+                     patch.dict(sys.modules,{}),patch.dict(os.environ,CUDA_VISIBLE_DEVICES="mock"):
+                    sys.modules.pop("archive",None)
                     t.launch(cfg)
                     t.launch(cfg)
                 self.assertEqual(CPUStub.calls,10)
-                raw,_ = c.be.before(dest,cfg)
+                raw,_ = s.be.before(dest,cfg)
                 self.assertEqual([r["count"] for r in raw],[0,1,0]*2)
                 self.assertRaises(ValueError,s.apply_rules,raw[:-1],cfg)
                 self.assertRaises(ValueError,s.apply_rules,[dict(raw[0],outcome="failed")]+raw[1:],cfg)

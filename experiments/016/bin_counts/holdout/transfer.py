@@ -8,9 +8,9 @@ import bin_probe as probe
 SOURCE = "a1d74e39d0193db2fbaba13daa4ffe96fd7ce752f287b1e0332d8d0edce771f8"
 PREVIOUS_PLAN = "712c549acea56b0c030c761204d796ba8ba6562730fdeae700cd4df82e0926e7"
 ASSETS = "1f9ed8453f365c2a84e50fd2c85076c9ba7afff84413be4c3667704bb31bf7ec"
-NAME = "bin-wisdom-transfer-v1"
+NAME = "bin-wisdom-transfer-v2"
 DEST = HERE/".local/runs"/NAME
-PLAN = HERE/"plan.json"
+PLAN = HERE/"plan-v2.json"
 
 
 def validate(row):
@@ -45,6 +45,9 @@ def planning(save=False):
 
 
 def launch(cfg):
+    import os,sys
+    need("archive" not in sys.modules and os.environ.get("CUDA_VISIBLE_DEVICES") not in ("","-1"),
+         "GPU is disabled in this process")
     need(cfg==planning() and DEST==DEST.resolve(),"wrong run configuration")
     # Same locking, manifest and task execution as bin_probe.run, in a separate run directory.
     with probe.lock(ROOT/".local/scenegraph.gpu.lock"),probe.lock(DEST/"writer.lock"):

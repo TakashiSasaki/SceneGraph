@@ -7,9 +7,14 @@ import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
+MEDIA = HERE.parent.parent/"bin_media"
+LOCK = HERE.parent/"decisions-v1"
 sys.path.insert(0,str(HERE.parent))
-from freeze import (be, rules, sha, digest, need, lines, packed, read, MEDIA, LOCK, ROOT)
+sys.path.insert(0,str(MEDIA))
+import rules
+from source import sha, digest, need, lines, packed, read, ROOT
 import wisdom
+from bin_probe import CODES
 from sg_log import stream_rows
 
 PREFIX = "016|bin_counts|wisdom-followup-v1|"
@@ -78,7 +83,7 @@ def inventory():
                     prior_reference_sha256=PREVIOUS,prior_manifest_sha256=MANIFEST,
                     views=list(wisdom.VIEWS),scope="development",class_agnostic=True,
                     primary=["R2-D","full"],comparator=["R2-D","original"],
-                    policies=rules.POLICIES,source_conditions=be.CODES,paired_layouts=20)
+                    policies=rules.POLICIES,source_conditions=CODES,paired_layouts=20)
     return sampling,set(photos.values())
 
 

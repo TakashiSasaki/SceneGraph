@@ -3,10 +3,11 @@ import argparse
 from collections import Counter
 import gzip
 from pathlib import Path
-from cohort import (HERE,ROOT,COHORT,MAP,MANIFEST,be,rules,need,digest,sha,lines,packed,read,
+from cohort import (HERE,ROOT,COHORT,MAP,MANIFEST,rules,need,digest,sha,lines,packed,read,
                     fixed,stream_rows,inventory,member,wisdom)
 import transfer as t
 import freeze
+import bin_eval as be
 import evaluate_counts as scores
 import review_counts
 
@@ -14,7 +15,7 @@ DECISIONS = HERE/"decisions-v1"
 REPORT = HERE/"reports-v1"
 COHORT_HASH = "9f471700016a9669e8bc26435d9cd9c12068d43ef079a2e42ba5f8d62ca8d920"
 MAP_HASH = "48cf1e36d9b3b57576ab63dfc4ef6c2bcae2375b4f622018305f7cf30496ce0e"
-PLAN_HASH = "7dbc43e826f84bcdd745b5c23f62e2531bd9615158267f23b1e0439dabd427c4"
+PLAN_HASH = "7de51f64a6e8bfc04ea726e0a1b4fff1e88b7aa66ceb49ef7d80f862c5695b13"
 
 
 def preserve(folder,files,save):
