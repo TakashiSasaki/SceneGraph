@@ -497,3 +497,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 - 015 [V03追試](015/phrase_diagnosis/SPATIAL_RESULTS.md)2,400論理要求の再現完了。1,980実推論が全件正常、ほか420は既存結果参照・再利用。方向と述語が選択正例に一致したのは3/40。開発40枚の関係推論本体や独立の試験はこれから。
 - 016 [開封結果と前後映像](016/nested_lookup/inspect/README.md)、[合成の箱32枚](016/dense_eval/RESULTS.md)を追加。検出160とQ/G直接128が全て正常。検出の2,304集約中39件は座標無効。640件の個数制限を再集計し、6テスト成功。新規[収納用品第2セット](016/objects_replica/media/README.md)は60枚と180枠、1,080要求の照合済み。実験016の素材は公開実写61収録、単独写真238枚、合成518枚。実物の独立台帳と人手審査は引き続き未充足。
 - 開発実行列は159/1,271段終了。[出し入れ実写25収録](016/perception_eval/README.md)の検出が実行中。証拠は `experiments/016/perception_eval/.local/runs/uniform-v1/`。次に検出の採点、動作判定への補助入力の固定、第2セットの推論と再現、段階生成、開発40枚の関係判定。停止を確認しイベント・ハッシュ・実ファイル・プロセスと突合してから、未起動の場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+### 2026年12月15日 19:25 JST　開発14動画の段階別認識と検索
+
+[段階別の検索](016/stage_lookup/README.md)で全景・局所のR1とR5を同じK2 2,100枚、2モデルで比べる。R5を4実行8,400件として先に登録、R1登録28実行のK2部分8,400件と照合した。TUMの既存対照から候補12組、語句480件、I2とI4の順位240件を再現した。CPU8試験合格。R1・R5の実推論全量と全量の検索は未完了。既存の[I5](016/i5_frame/README.md)にも段階別R1の入力を追加し模擬で確認した。各R5の語句提案後、Dの前に空き容量と区画数を点検する。キューは159/1,308工程の終了を照合。追加工程を末尾側に登録したため分母が増えた。
+
+[出し入れ実写25本](016/perception_eval/README.md)はD 2,500件以上/6,200。次は採点と補助入力の固定、収納写真の別60枚、実写1枚の段階別確認、開発40枚の関係推論。生応答は `experiments/016/perception_eval/.local/runs/uniform-v1/`、起動履歴は `.local/scenegraph-jobs/development-01/events.jsonl`。PIDと子プロセス、実ファイル、実行行・スクリプトのハッシュを調べ、停止している場合だけ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。独立実写・人手審査の件数には加算しない。
