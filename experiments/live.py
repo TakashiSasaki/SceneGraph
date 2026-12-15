@@ -51,21 +51,50 @@ def pid_status(pid):
         lib.CloseHandle(handle)
 
 
-def tasks(folder):
+def count(title,group,expanding=False):
+    if not group:
+        return
+    state = Counter(t["state"] for t in group)
+    closed = [t for t in group if t["state"] not in ("planned","running")]
+    n,goal = len(closed),len(group)
+    stats = (f"現時点の終端 {n:,}  登録 {goal:,}（追加あり）" if expanding else
+             f"{n:,}/{goal:,} ({100*n/goal:.1f}%)  残り {goal-n:,}")
+    print(f"{title}  {stats}  再利用 {state['reused']:,}  正常以外 {sum(t.get('outcome')!='ok' for t in closed):,}")
+
+
+def tasks(folder,mode="core",phase=None,subset=None):
     last = None
     latest = {}
     for x in rows(folder/"tasks.jsonl"):
+        if subset is not None and x["task_id"] not in subset:
+            continue
+        if mode=="order" and x.get("meta",{}).get("phase")!=phase:
+            continue
+        if mode=="objects" and x["stage"]!=phase:
+            continue
         latest[x["task_id"]] = x
         last = x
-    for title,prefix in [("Qwen 関係","link/Q/"),("Gemma 関係","link/G/"),("グラフ","graph/")]:
-        group = [v for k,v in latest.items() if k.startswith(prefix)]
-        if not group:
-            continue
-        state = Counter(t["state"] for t in group)
-        closed = [t for t in group if t["state"] not in ("planned","running")]
-        n,goal = len(closed),len(group)
-        print(f"{title}  {n:,}/{goal:,} ({100*n/goal:.1f}%)  残り {goal-n:,}  "
-              f"再利用 {state['reused']:,}  正常以外 {sum(t.get('outcome')!='ok' for t in closed):,}")
+    if mode in ("core","budget"):
+        for title,prefix in [("Qwen 関係","link/Q/"),("Gemma 関係","link/G/"),("グラフ","graph/")]:
+            count(title,[v for k,v in latest.items() if k.startswith(prefix)],mode=="budget" and prefix!="graph/")
+    elif mode=="order":
+        for m in ("Q","G"):
+            count(phase+" "+m,[x for x in latest.values()
+                     if x["meta"]["parent"].startswith((m+"/","link/"+m+"/"))])
+    elif mode=="objects":
+        count(phase, [v for v in latest.values() if v["stage"]==phase])
+    elif mode=="subset":
+        count(folder.name, list(latest.values()))
+    elif mode=="extra":
+        marker=EXP/"015/core_checkpoint/reports"/(folder.name+"-prefix.json")
+        seq=d.read(marker.with_name(folder.name+".json"))["event_seq"] if marker.exists() else 0
+        count("追加試験の累計", [v for v in latest.values() if v["event_seq"]>seq],True)
+    else:
+        count("登録済みの処理",list(latest.values()),True)
+    if mode in ("extra","transfer"):
+        check=next(reversed(list(rows(folder/"checks.jsonl"))),None)
+        if check and "stage" in check:
+            print("直近の段階",check["stage"],check.get("event",""),stamp(check.get("utc")))
     if last:
         print("直近の要求",stamp(last["utc"]),last["task_id"],last["state"])
     if folder.joinpath("attempts.jsonl").exists():
@@ -76,9 +105,21 @@ def tasks(folder):
             if at:
                 f.readline()
             ends = [json.loads(b) for b in f if b.endswith(b"\n") and b'"event":"end"' in b]
+        if subset is not None or mode in ("order","objects"):
+            ends = [a for a in ends if a["task_id"] in latest]
         if ends:
             last = ends[-1]
             print("直近の応答",stamp(last["utc"]),last["task_id"],last["outcome"])
+
+
+def selected_images(phase):
+    folder=EXP/"016/still_storage/baseline"
+    for run in ("public-v1","render-v1","render-pilot-v1"):
+        targets={x["task"] for x in rows(folder/"units.jsonl") if x["run"]==run and not x["derived"]
+                 and x["condition"].endswith("-"+phase[-1])
+                 and x["condition"].startswith("R1-")!=phase.startswith("verify")}
+        if targets:
+            tasks(EXP/"016/runs"/run,"subset",phase,targets)
 
 
 def show():
@@ -98,19 +139,27 @@ def show():
     if "child" in e:
         print("子PID",e["child"],pid_status(e["child"]))
     if job[0] in ("core","extra"):
-        tasks(EXP/"015/runs"/job[1])
+        tasks(EXP/"015/runs"/job[1],job[0])
+    elif job[0]=="015/field_order/send_order.py":
+        tasks(ROOT/".local/field-order-v1/inference","order",job[1])
+    elif job[0]=="016/objects_transfer/record.py":
+        tasks(EXP/"016/objects_transfer/.local/runs/objects-v1","objects",job[1])
+    elif job[0]=="016/still_storage/base_runs.py" and job[1] in ("Q","G","verifyQ","verifyG"):
+        selected_images(job[1])
+    elif job[0]=="016/still_storage/routed.py" and job[1]!="check":
+        tasks(EXP/"016/still_storage/.local/runs/transfer-v1","transfer")
     elif job[0]=="budget":
         root = EXP/"015/runs"/job[2]
         if (root/"manifest.json").exists():
             n = len(d.read(root/"manifest.json")["config"]["conditions"])
             checks = list(rows(root/"checks.jsonl"))
             finished = [r for r in checks if r["event"]=="end"]
-            print("単独計時",len(finished),"/",n,"比較可能",sum(bool(r["valid_for_comparison"]) for r in finished))
+            print("単独計時",len(finished),"/",n,"有効な計測",sum(bool(r["valid_for_comparison"]) for r in finished))
             if checks:
                 cur = checks[-1]
                 print("条件",cur["stage"],cur["event"],stamp(cur["utc"]))
                 if cur["event"]=="start" and "folder" in cur:
-                    tasks(root/cur["folder"])
+                    tasks(root/cur["folder"],"budget")
     elif "log" in e and (JOBS/e["log"]).exists():
         f = JOBS/e["log"]
         print("ログ",f.name,"更新",datetime.fromtimestamp(f.stat().st_mtime,JST).strftime("%H:%M:%S JST"))
