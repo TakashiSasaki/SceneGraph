@@ -236,3 +236,15 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/015/pair_roles/probe.py score dev8-roles-v1 --verify
 & $p -B experiments/016/rack_tile_score.py score
 ~~~
+
+## 2026-12-15 14:13 JST　検索の順位と費用の診断
+
+- [再復号の順位](016/render_phrase/RESULTS.md)は既存19,200件と採点結果を再生し、一対一の競合による不一致と、先頭だけの個別点検を分離。[費用監査](016/cost_audit/README.md)は日用品1,632試行と取得時点の5群のファイルを照合。A01の後続の併用条件は未集計。
+- GPU直列は全144段。倉庫の共通600・物流一括120要求と後処理480件完了、物流個別の1,200推論と240後処理を実行中。次は結合と採点、[辺の送信順](015/pair_schema/README.md)92件を追加し、日用品の生成診断へ。倉庫の全条件比較と閲覧は出力が揃ってから照合する。
+- CPUの別処理は日用品24コマ・7条件・1,971観測から1,013切り出しを照合中。事前登録した文字422件、画像検索用短文21件。再開時は既存過程を確認し、未完のときだけ同じ run を再開する。確認先は016/runs/household-rank-solo-v1の台帳。独立素材・人手審査の達成ではない。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/016/household_rank.py solo
+& $p -B experiments/016/household_rank_score.py solo
+~~~

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>倉庫の物品を写真で照合する</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:20px clamp(12px,3vw,48px) 40px;max-width:1720px;background:#f5f6f5;color:#162b3c;font:15px/1.55 system-ui,sans-serif}
+header,.bar,.legend,.line{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}header,.line{justify-content:space-between}h1{font-size:clamp(20px,2vw,30px);margin:4px 0}h2{font-size:17px;margin:0}p{margin:6px 0}a{color:#006354;text-underline-offset:3px}
+.eyebrow{font:700 12px system-ui;letter-spacing:.15em;color:#087465}small,.note{color:#475e6e;font-size:13px}
+.bar{padding:12px 14px;border-radius:9px;border:1px solid #cedbd7;background:white;margin:15px 0;gap:10px}
+label{display:grid;gap:3px;color:#344e60;font-size:13px;min-width:100px;flex:1}
+select,button{padding:6px 9px;min-height:38px;color:#153344;border:1px solid #afc4c5;border-radius:5px;font:inherit;background:white;cursor:pointer}button[aria-pressed=true]{background:#174d4d;color:white}button:hover{box-shadow:0 0 0 2px #77bdb6}
+.legend{margin:12px 0}.key{display:inline-block;height:12px;width:19px;border:2px solid currentColor;margin-right:5px}.badge{background:#16364a;padding:5px 9px;color:white;border-radius:4px}.panels{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+article{padding:12px;background:white;border:1px solid #ccd9d9;border-radius:8px;min-width:0}article .line{margin-bottom:8px}
+.pane{max-height:68vh;overflow:auto;position:relative;background:#eef1f0;border-radius:4px}.art{position:relative}.art img{display:block;width:100%;height:auto}.art svg{position:absolute;inset:0;width:100%;height:100%}
+rect,line{vector-effect:non-scaling-stroke;fill:none;stroke-width:2.4px;filter:drop-shadow(0 1px 1px #000)}
+.big{font-size:19px;font-weight:700;margin-top:9px;font-variant-numeric:tabular-nums}
+#question{font-weight:600;font-size:17px}.foot{margin-top:18px;max-width:1000px}
+@media(max-width:900px){.panels{grid-template-columns:1fr}label{min-width:135px}.bar{padding:9px}}
+</style>
+<header><div><div class="eyebrow">実験 016　/　倉庫の公開写真　・　LOCO</div><h1>どの物を数えたか</h1></div><a href="../../rack_media/gallery.html">出典と元の写真</a></header>
+<div class="bar">
+<label>写真<select id="photo"></select></label>
+<label>質問<select id="task"></select></label>
+<label>指定する語<select id="group"></select></label>
+<label>検出しきい値<select id="level"></select></label>
+<label>分割と結合<select id="source"></select></label>
+<label>重複の除き方<select id="rule"></select></label>
+<label>採点用の名称<select id="profile"></select></label>
+</div>
+<p id="question"></p>
+<div class="line"><div class="legend">
+<span class="badge"><i class="key" style="color:#3bffce"></i>一致</span>
+<span class="badge"><i class="key" style="color:#ffb54a"></i>未対応の予測</span>
+<span class="badge"><i class="key" style="color:#ff8cce;border-style:dashed"></i>拾えなかった正解枠</span>
+</div><div class="legend">
+<button id="ref" aria-pressed="true">正解を重ねる</button><button id="zoom" aria-pressed="false">2倍で照合</button>
+</div></div>
+<div class="panels">
+<article><div class="line"><h2>全景のみ</h2><small id="n0"></small></div>
+<div class="pane" id="pane0"><div class="art" id="art0"><img id="img0" alt="分割前の倉庫写真"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" id="svg0"></svg></div></div>
+<div class="big" id="main0"></div><p id="detail0"></p><small id="foot0"></small></article>
+<article><div class="line"><h2 id="variant"></h2><small id="n1"></small></div>
+<div class="pane" id="pane1"><div class="art" id="art1"><img id="img1" alt="分割結果を戻した倉庫写真"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" id="svg1"></svg></div></div>
+<div class="big" id="main1"></div><p id="detail1"></p><small id="foot1"></small></article>
+</div>
+<section class="foot">
+<p id="shift" role="status"></p><p class="note">輪郭にカーソルを重ねると候補の出所と枠番号を確認できます。正解を隠すと予測を同じ色で示します。写真を拡大した場合は左右の表示位置が連動します。</p>
+<p class="note">ここでの個数は、公開枠の中心が画像左半分にある小型運搬容器の数です。未対応の枠には注釈対象外の物も含まれます。最下のパレットは画像内の中心の高さで決め、棚の段や現物在庫を表しません。照合には IoU 0.50 以上を使います。</p></section>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const opts={
+ photo:Object.fromEntries(Object.keys(data.photos).map(k=>[k,"倉庫写真 "+k.slice(-2)])),
+ task:{count:"左側の容器",lowest:"最下のパレット",all:"全ての位置と種類"},
+ group:{single:"物流10語を個別",logistics:"物流10語を一括",common:"共通の50語"},
+ level:{"R2-low":"0.20","R2-D":"0.30"},
+ source:{all:"全景＋4＋16分割",full_four:"全景＋16分割",full_two:"全景＋4分割",both:"4＋16分割",four:"16分割",two:"4分割",full:"全景"},
+ rule:{alias_inner:"同義語と境界除去",alias:"同義語をまとめる",name:"同じ名称だけ"},
+ profile:{expanded:"同義語を許可",standard:"基本の名称"}
+};
+const val=k=>el(k).value, flag=k=>el(k).getAttribute("aria-pressed")==="true";
+const put=(k,v)=>el(k).textContent=v;
+const svg=(name,attrs)=>{let e=document.createElementNS("http://www.w3.org/2000/svg",name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e};
+function box(layer,b,kind,caption){
+ let [x,y,r,s]=b.map(v=>1000*v);
+ const rect=svg("rect",{x,y,width:r-x,height:s-y,stroke:["#3bffce","#ffb54a","#ff8cce","#74e9ff"][kind],"stroke-dasharray":kind===2?"5 4":"none"});
+ const title=svg("title",{});title.textContent=caption;rect.append(title);layer.append(rect)
+}
+function draw(n,raw,p){
+ const obj=raw[val("profile")],q=obj.q,t=val("task"),ref=flag("ref"),layer=el("svg"+n);
+ el("img"+n).src=p.path;
+ el("art"+n).style.width=flag("zoom")?"200%":"100%";
+ layer.replaceChildren();
+ let ids=[],expected=[],relations={};
+ if(t==="count"){
+   ids=q.selected;expected=p.left;relations=q.pairs;
+   layer.append(svg("line",{x1:500,y1:0,x2:500,y2:1000,stroke:"#fff","stroke-dasharray":"9 5"}))
+ }else if(t==="lowest"){
+   ids=q.lowest?[q.lowest]:[];expected=[p.lowest];
+   if(q.lowest_ok)relations[q.lowest]=p.lowest;
+ }else{
+   ids=Object.keys(raw.nodes);expected=Object.keys(p.labels);relations=obj.pairs
+ }
+ const found=new Set(Object.values(relations));
+ if(ref)for(const id of expected)if(!found.has(id))box(layer,p.labels[id][1],2,"公開枠 "+id+" / "+p.labels[id][0]);
+ for(const id of ids){
+   const [name,b,source,old]=raw.nodes[id];
+   box(layer,b,ref?(relations[id]?0:1):3,name+" / "+id+" / "+source+" / "+old+(ref&&relations[id]?" → 公開枠 "+relations[id]:""))
+ }
+ put("n"+n,"写真全体で "+Object.keys(raw.nodes).length+" 候補");
+ put("main"+n,(t==="lowest"?(q.lowest?"位置を提示":"候補なし"):("予測 "+ids.length+" 件"))+
+     (ref?"　正解 "+expected.length+" 件":""));
+ const info=t==="lowest"?(q.lowest_ok?"位置が一致":q.available?"正しい候補があったが別の枠を選択":"位置と種類が合う候補なし"):
+     ("一致 "+found.size+" 件　未対応 "+(ids.length-found.size)+" 件　見逃し "+(expected.length-found.size)+" 件");
+ put("detail"+n,ref?info:"予測だけを表示中");
+ put("foot"+n,ref&&t==="count"&&q.exact&&!q.complete?"個数は一致しましたが、対象が異なります。":"");
+ return found
+}
+function render(){
+ const key=val("group")+"/"+val("source")+"-"+val("rule")+"-"+val("level"),cfg=data.tests[key],f=val("photo"),p=data.photos[f];
+ put("question",p.questions[{count:0,lowest:1}[val("task")]]||"公開された物体の位置と種類をいくつ復元できましたか。");
+ put("variant",opts.source[val("source")]);
+ const a=draw(0,data.results[cfg.baseline][f],p),b=draw(1,data.results[key][f],p);
+ const count=(u,v)=>Array.from(u).filter(x=>!v.has(x)).length;
+ put("shift",flag("ref")?"全景だけの場合から、新たに一致 "+count(b,a)+" 件、見失った対象 "+count(a,b)+" 件。":"");
+}
+function restore(){
+ const h=new URLSearchParams(location.hash.slice(1));
+ for(const [id,choices] of Object.entries(opts))el(id).value=Object.hasOwn(choices,h.get(id))?h.get(id):id==="photo"?"rack05":Object.keys(choices)[0];
+ render()
+}
+for(const [id,choices] of Object.entries(opts)){
+ for(const [k,v] of Object.entries(choices))el(id).add(new Option(v,k));
+ el(id).addEventListener("change",()=>{history.replaceState(null,"","#"+new URLSearchParams(Object.keys(opts).map(k=>[k,val(k)])));render()})
+}
+for(const id of ["zoom","ref"])el(id).addEventListener("click",()=>{el(id).setAttribute("aria-pressed",String(!flag(id)));render()});
+for(const i of [0,1])el("pane"+i).addEventListener("scroll",()=>{let a=el("pane"+i),b=el("pane"+(1-i));b.scrollLeft=a.scrollLeft;b.scrollTop=a.scrollTop});
+window.addEventListener("hashchange",restore);restore();
+</script>
+</html>
