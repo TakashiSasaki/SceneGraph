@@ -346,3 +346,7 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - bin-wisdom-transfer-v1 は実行器が採点側の archive.py を取り込む際、プロセス内で CUDA_VISIBLE_DEVICES が空になった。DINOの初回31件が全て「Invalid device id」で失敗、raw.npz 0件。15:10:30に転送試験の子PIDとコマンドを照合して停止した。D要求200中31失敗・1件中断（台帳runningのまま）・168件未開始。採否120件中18件は上流失敗・102件は未開始。位置や個数の評価は行わない。原記録は 016/bin_counts/holdout/.local/runs/bin-wisdom-transfer-v1 と .local/scenegraph-jobs/development-01/094-ba01998c83.log に保存。過去実行を保全し、同じ40枚に実行器を分離した別版を用いる。
 - 旧キューの終了を確認し、該当行のみ外して15:10:46に1回再開。親18768・子22596で household-limit-v1 の実推論とGPU利用を確認。実行中は `Get-Content experiments/016/runs/household-limit-v1/tasks.jsonl -Tail 1` とキュー履歴を確認し、再起動しない。
+
+## 2026-12-15 15:11 JST　修正版を再登録
+
+- 新規プロセスで bin-wisdom-transfer-v2 を読み込み、採点器・archive・torch を未読、CUDA_VISIBLE_DEVICES は読み込み後も維持、写真の入力署名が初版と同じ a1d74e39… と確認。既存推論を途中で止めず、上限の追試・採点の後に修正版を予約した。確認は `.local/sgg-env/Scripts/python.exe -B experiments/016/bin_counts/holdout/transfer.py check`。運転時は出力先末尾 v2 の attempts.jsonl を確認する。
