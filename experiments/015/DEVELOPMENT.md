@@ -36,3 +36,11 @@ Qwenの全景から切り出しへの変化は+15ポイント、画像群内で�
 .local/sgg-env/Scripts/python.exe -B experiments/015/role_probe.py run direction-v1
 .local/sgg-env/Scripts/python.exe -B experiments/015/role_probe.py score direction-v1
 ~~~
+
+## 旧画像の犬と馬の再現
+
+[同じ写真の4問い合わせ](measurements/dog-horse-v1.json)は、実行時の順番、スコア、座標、ラベルとも旧結果に一致した。犬の注釈と最も重なった枠は、複数語で「a dog a horse」、犬単独で「a dog」（IoU 0.973、スコア0.513）、馬単独で「a horse」（IoU 0.973、スコア0.451）だった。指定した語と高いスコアが揃っても、その語が表す物品を見たという保証にはならない。旧画像1枚の再現例であり、独立比較の正例・負例として加えない。
+
+~~~powershell
+.local/sgg-env/Scripts/python.exe -B experiments/015/coverage_plan/legacy.py dog-horse-v1 --report-only
+~~~

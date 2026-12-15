@@ -26,7 +26,7 @@ TUM RGB-Dの各動画の抽出列から1枚ずつ使用。QはQwen3-VL 4B、Gは
 
 ## 一人称映像で「箱」を探す
 
-[検索と再生](../.local/box-trace-v1/index.html)はEgoViz-120の1本、18.967秒までの原映像570コマのうちK2で選んだ60コマを使う。原画像と応答のハッシュ、元動画の時刻を照合した。[検出の記録](box-k2-v1-D.json)では基準で346件の物体候補を156の仮の軌跡にまとめた。しきい値を下げると578件から291軌跡に増える。真の個体数は不明。
+[検索と再生](../.local/box-trace-v2/index.html)はEgoViz-120の1本、18.967秒までの原映像570コマのうちK2で選んだ60コマを使う。原画像と応答のハッシュ、元動画の時刻を照合した。[検出の記録](box-k2-v1-D.json)では基準で346件の物体候補を156の仮の軌跡にまとめた。しきい値を下げると578件から291軌跡に増える。真の個体数は不明。
 
 「箱」の辞書には box と container を含めた。基準0.30で48コマ49枠（container 42、box 7）、0.20で51コマ60枠（52、8）。最後の該当はどちらも18.967秒。未検出は不在と区別する。狭い意味の box だけを確認したい場合は英語で box と検索する。検出条件や並びを変更し、候補の前後3秒を再生できる。1コマ前後へ移るボタンは抽出した写真列を移動する。時刻は原映像先頭基準。別の[8動画から1枚ずつ](ego-pilot-v1-D.json)ではDの候補数が基準66、低しきい値102。80質問のうちI4が候補を返したのは16問と23問。
 
@@ -36,7 +36,7 @@ TUM RGB-Dの各動画の抽出列から1枚ずつ使用。QはQwen3-VL 4B、Gは
 
 ~~~powershell
 .local/sgg-env/Scripts/python.exe -B experiments/016/process_predictions.py tum-pilot-v1 --report experiments/016/measurements/tum-pilot-v1-full.json
-.local/sgg-env/Scripts/python.exe -B experiments/016/timeline_review.py box-k2-v1 experiments/016/.local/box-trace-v1
+.local/sgg-env/Scripts/python.exe -B experiments/016/timeline_review.py box-k2-v1 experiments/016/.local/box-trace-v2
 ~~~
 
 途中の集計は各JSONの archive にある predictions.jsonl と集計当時のチェックサムを参照すること。新しい予測を加えたrunでは別名で再集計する。

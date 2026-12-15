@@ -48,3 +48,21 @@ SigLIPの入力は64トークンまで。日本語は79〜149で72文すべて�
 .local/sgg-env/Scripts/python.exe -B experiments/016/probe_segments.py score chunks-v1
 .local/sgg-env/Scripts/python.exe -B experiments/016/probe_translated_rank.py score translate-probe-v1 translation-rank-v1
 ~~~
+
+## 生成上限だけを広げた追試
+
+[128トークン版の検索画面](../.local/probe-view-v2/index.html)と[512トークン版](../.local/probe-view-long-v1/index.html)で質問を切り替え、画像と前後の録画を確認できる。1問ごとに同じ画像36枚を並べ替える。[512トークン版の集計](translation-rank-long-v1.json)は原文と別表現に各36問。各セルは1位一致 / 3位以内。
+
+|変換|原文|別表現|打ち切り件数の変化|
+|---|---:|---:|---:|
+|Qwenで英訳|20 / 29|17 / 27|3 → 3|
+|Qwenで短い検索文|25 / 32|20 / 29|0 → 0|
+|Gemmaで英訳|21 / 29|15 / 25|24 → 6|
+|Gemmaで短い検索文|23 / 31|23 / 30|9 → 0|
+
+128トークンで完了した252件は英語出力が全て一致。新たに完了した27件は全てGemma。Gemmaでの短い検索文の上昇は、打ち切られた質問の一部を検索できたことによる。上限を広げても解消しない9件がある。「これ以上長くすればよい」という判断は保留。文字どおりの翻訳を必須にせず、写っている特徴を短く表現させる方法は今回の72文で両モデルとも生成完了した。文字や個体の特定に必要な省略の有無を点検する。
+
+~~~powershell
+.local/sgg-env/Scripts/python.exe -B experiments/016/probe_translated_rank.py score translate-long-v1 translation-rank-long-v1
+.local/sgg-env/Scripts/python.exe -B experiments/016/probe_view.py translation-rank-long-v1 experiments/016/.local/probe-view-long-v1
+~~~

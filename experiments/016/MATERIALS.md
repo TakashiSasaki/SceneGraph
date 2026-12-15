@@ -41,3 +41,13 @@ uv pip install --python .local/sgg-env/Scripts/python.exe --target experiments/0
 ~~~
 
 再取得は新しい作業コピーで行う。既存の確定資料と異なる場合は元の版を残す。ほかの再現手順は[フレームと索引](PIPELINE.md)、[公開写真](public_media/README.md)、[独立候補](independent_media/README.md)を参照。
+
+## 容器の開閉・取り出しを追加点検した5収録
+
+[追加の出典と手順](storage_media/README.md)はEgoViz-120の別の収録。頭部映像5本と手首映像10本を、5件の行動の複数視点として扱う。上表と合計で30件の映像資料となる。同じ厨房と思われる映像もあり、独立した30地点とは数えない。[確認したコマ](storage_media/gallery.html)は頭部44枚と手首15枚。単コマの検出試験は頭部44枚と対応時刻を選んだ手首10枚、[15の時系列質問](storage_media/SEQUENCE_QA.md)は質問時刻以前の画像から構成する。
+
+- ふたを閉める前の細切りの中身、閉めた後に見える外側の容器、台下の収納を別々の証拠とする。
+- 複数の段ボールに白いボトルがある場面では、同じように見える別の箱や、すでに取り出したボトルと混同しないか確認する。
+- 小瓶を袋から取り出し、残りの入った袋だけを戻す場面では、戻した先と取り出した1本の行先を区別する。
+
+[初回比較](storage_media/RESULTS.md)の分類値は暫定のAI判断との照合だけに使う。[全場面の範囲](coverage_plan/scenes.tsv)と[測定の限界](coverage_plan/reports/v2/REPORT.md)も参照。

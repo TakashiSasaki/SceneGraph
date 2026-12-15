@@ -1,0 +1,33 @@
+ID	優先	根拠	判定したいこと	実装または資料	現在確認可能な範囲	未達部分	次の作業
+G01	P0	GOAL・PLAN	保存記録から日本語で所在を調べる	PIPELINE.md,history.py,bridge.py	時刻を数値で与える索引・検索と根拠復元	全地点横断、現物台帳での同一個体・経路の検証	D01
+G02	P0	GOAL・PLAN	8種類の3時点を独立した実写で検証	MATERIALS.md,independent_media/README.md	開発外の映像と補助質問、場面別の対応はscenes.tsv	開発8・独立24場面、別場所と現物、同配置の再訪・更新撮影	D01
+G03	P0	GOAL・SEARCH	未使用質問と人による独立審査	independent_media/probes/README.md,storage_media/cases.jsonl	AIの画面上の正例と確認待ちの問い	独立240問と各場面10問、許容集合、二重確認と合議	D02
+G04	P0	GOAL・METHODS	時刻と原本への復元	frames.py,evidence.py,inspect_evidence.py,timeline_review.py	相対時刻・PTSと画素照合、TUMと公開静止画の点検画面	全回答と全親子関係の監査、人が確認するまでの秒数・候補数	D03
+G05	P0	GOAL・記録	予定・試行・失敗・再開・再現	conditions.tsv,recognition.py,process_predictions.py,recompute.py	論理タスク、応答、再試行、出力固定。一部の再集計	501行から全試行と根拠への直接リンク、全条件の再集計	A01
+G06	P0	GOAL・PLAN	場面別の採用判断と失敗分析	measurements/PILOT.md,measurements/RETRIEVAL.md	開発と補助試験で部分的な回収と失敗例	現物を基準に全比較を終えた場面別推奨・精度・運用上の制限	D01
+K01	P1	METHODS §1	全景→接写→開封の追加価値	storage_media/cases.jsonl,independent_media/README.md	機会的な開封、収納、遮蔽	同配置・同一対象で三段階、通過・一時退避との対照	D01
+K02	P1	METHODS §1	K0〜K4、等枚数、全数と診断区間	frames.py,verify_synthetic.py,complement.py	抽出フラグと合成の台本実験。Egoの1本はK2以外510枚も別実行可能	実写モデルの同一区間対照、K4追跡なし、全編との区別	A02
+K03	P1	METHODS §1	単発・新番号・読取不一致の前後1秒	frames.py	外部トリガーから追加コマを選ぶ仕組み	現在の検出から自動でトリガー生成、追加効果と費用の採点	A03
+K04	P1	METHODS §1・SEARCH	短時間の露出・遮蔽・カット	verify_synthetic.py,synthetic_eval/alignment.py	1コマだけのタグと遮蔽を合成で分離	実写全編で物品と親の露出区間を別々に注釈し3時間帯へ層別	D02
+R01	P1	METHODS §2	R0・R1一括・R2・R3・R4・R6	recognition.py	16認識条件。出力と失敗はruns.tsv	一部の撮影・条件のみ。R6の合意限定は別途必要	A04
+R02	P1	METHODS §2	R1段階別・R5自由語再探索	staged.py,STAGED.md	全景と区画、同一モデルで再確認するCLI	実測・開発全体・固定語との厳密な条件合わせ	C01
+R03	P1	METHODS §2	R3・R4の同一候補で全景と局所判定	recognition.py,staged.py	全景確認。局所化はR1・R5に対応	R3・R4の既存候補と同じ枠・順序を局所処理へ渡す実装	A05
+R04	P1	METHODS §2	全景・60%タイル・例外時2段再分割・候補上限	extended.py,staged.py,recognition.py	タイル、再分割深さ、0.20/0.30、12件対照	同じ対象と画像で深さ0・1・2を別実行し改善と重複を集計	C02
+R05	P1	METHODS §2	OCR、拡大、文字・巻・番号	ocr.py,ocr_regions.py,staged.py	OCR原寸・回転・拡大、OCRを添えるVLM条件	VLMにも回転画像を直接渡す比較、複本と巻号の人手正解	A06
+R06	P1	METHODS §2	総当たりと親・左右隣接・近傍3件	staged.py,synthetic.py	既存候補と座標、台本の親子を利用可能	同じ標本で候補脱落と全ペア関係を比較する処理	A07
+R07	P1	METHODS §2	単発候補の維持と複数コマ支持	bridge.py,timeline_review.py	候補と追跡ID。検出スコアの差が残る	明示的に単発を除く対照とIDごとの救済・重複	A08
+H01	P0	METHODS §3	個体・容器・固定位置、異時点の同一性	bridge.py,synthetic_eval/alignment.py	同一クリップの独立・位置・文字付き前向き追跡	外観と親の組合せ、双方向対応、カット後の複数仮説と誤結合	A09
+H02	P0	METHODS §3	直接の親、祖先、方向と不明	history.py,bridge.py	直接の4述語、経路、循環・矛盾の保留。隣接を保持	前後奥行き、基準視点、隣接と方向による実検索	A10
+H03	P0	METHODS §3	収納・取出し・通過、容器と物品の履歴	storage_media/sequence_qa.py,storage_media/RESULTS.md,history.py	状態付き履歴の規則、頭部と手首を比べた15問のAI分類照合	自動イベント化と別々の最終目視・所在確認・移動時刻区間の保存	A11
+H04	P0	METHODS §3・4	回顧検索と期限時点で再構築する検索	frames.py,requery.py,history.py	期限再選定と時刻上限、対象動画でのI4再構築	後日同定と当時の根拠を分ける回顧処理、全キャッシュの未来混入検査	A12
+S01	P1	SEARCH	I0〜I4を同じ候補・質問で比較	bridge.py,process_predictions.py,measure.py	候補の有無・経路の有無を集計。合成の厳密採点はI4中心	場所横断、自然な同義表現、各段での厳密な所在一致	A13
+S02	P1	SEARCH	I2・I4の文字、画像、順位統合	rerank.py,rank_report.py,abstention.py	公開写真1枚内の候補順位と不在クラスの対照	複数動画の履歴を含む同一候補での再順位付け	A14
+S03	P1	SEARCH	I5前後3秒とI6全編質問時再検索	requery.py,REQUERY.md	TUM・Egoの1動画、I5の起点はR2系に限定	各R系と独立評価、見逃しの解消・悪化、再解析の時間と容量	C03
+S04	P1	SEARCH	新しい日本語文と英語文で検索	independent_media/probe_eval/README.md,probe_video_rank.py,measurements/PROBES.md,probe_view.py	36コマの登録例、言い換えと動画別の順位。追試は別枠	同じ問いを再利用した比較を未使用問題として数えない	C04
+S06	P2	SEARCH	単語辞書を広げたときの回収と誤認	box_alias.py,measurements/box-alias-v1.json	箱の追加別名に対する事後検証。公式辞書の変更なし	包装と箱の区別、未使用の別場面での有効性	D02
+S05	P1	SEARCH	検出ラベル・説明・位置履歴と対象の枠	independent_media/scene_probe/README.md	固定36枚、先行の質問と英訳を使う補助条件	認識全条件が固定されてからCPUで全順位を再現し照合	C05
+E01	P1	SEARCH評価	撮影・抽出・物体発見の分母	evaluate.py,measure.py,synthetic_eval/README.md	合成の個体区間とコマ別枠。公開写真の既存正例	現物台帳と実写区間、全見逃し・誤登録毎時、手作業の確認	D02
+E02	P1	SEARCH評価	個体・経路・時刻・根拠を同時に採点	synthetic_eval/judge.py,synthetic_eval/README.md	合成の80問。現物IDを一般の検索に使わず照合	実写で許容するID・経路・区間の集合、異なるコマにまたがる証拠	D02
+E03	P1	SEARCH評価	一覧、個数、時系列、不明と不在	synthetic_eval/diagnose.py,measurements/RETRIEVAL.md	合成の直下・再帰・最終目視・移動・不明・不在、写真の明示負例	空集合、古い所在の誤提示、時間誤差、全断定中の誤案内率	A15
+E04	P2	SEARCH評価	正解情報を段階的に置換し原因を絞る	synthetic_eval/alignment.py,synthetic_eval/diagnose.py	対応ID、表示名、親の累積修復と全台本対照	正解枠のみ、履歴のみ、質問解析のみを差し替える独立対照	A16
+E05	P2	SEARCH評価	場所別統計とペア比較	rank_report.py,synthetic_eval/diagnose.py	写真単位の再標本化、台本の対応比較	独立場所の平均、全問、場所単位の差の95%区間、深さ・露出別	D02

@@ -32,6 +32,9 @@ footer{margin-top:16px;font-size:13px}
 <form id="search"><input id="q" aria-label="品名" value="箱" placeholder="日本語か英語で品名を入力"><button class="primary">探す</button>
 <select id="choice" aria-label="検出条件"><option value="R2-D">DINO　基準 0.30</option><option value="R2-low">DINO　低しきい値 0.20</option><option value="R2-cap12">DINO　上限12件</option><option value="R2-geo">DINO　幾何規則を併記</option></select></form>
 <div id="clips"></div>
+<div class="meta"><label>「箱」の検索範囲　
+<select id="scope"><option value="base">元の検索語</option><option value="fallback">見つからないコマは package で補う</option><option value="union">すべてのコマで package も探す</option></select></label>
+<button id="example" type="button">13秒の見落としを確認</button></div>
 <div class="grid"><section class="panel">
 <figure id="photo"><img id="still" alt="検索に使った元のコマ"><div id="marks"></div></figure>
 <video id="movie" controls preload="metadata" playsinline muted hidden></video>
@@ -59,7 +62,13 @@ function current(row){return row.results[$("choice").value]}
 function query(keep=false){
  term=norm($("q").value)||"全候補";
  const names=new Set([term,...(data.aliases[term]||[])].map(norm));
- byFrame=rows.map(r=>current(r).nodes.filter(n=>term==="全候補"||names.has(norm(n.label))));
+ $("scope").disabled=term!=="箱";
+ byFrame=rows.map(r=>{
+   const all=current(r).nodes,strict=all.filter(n=>term==="全候補"||names.has(norm(n.label)));
+   const mode=$("scope").value;
+   if(term!=="箱"||mode==="base"||(mode==="fallback"&&strict.length))return strict;
+   return all.filter(n=>names.has(norm(n.label))||norm(n.label)==="package");
+ });
  found=byFrame.map((ns,i)=>({ns,i,score:Math.max(...ns.map(n=>n.score))})).filter(x=>x.ns.length);
  found.sort((a,b)=>$("sort").value==="score"?b.score-a.score:$("sort").value==="first"?a.i-b.i:b.i-a.i);
  $("matches").textContent="「"+term+"」の候補";
@@ -89,8 +98,11 @@ function show(i){
  $("marks").replaceChildren();
  for(let n of list){
    const [x,y,x2,y2]=n.bbox,box=text("div","");
+   const extra=term==="箱"&&n.label==="package";
+   if(extra)box.style.borderColor="#8ef7dc";
    Object.assign(box.style,{left:(x*100)+"%",top:(y*100)+"%",width:((x2-x)*100)+"%",height:((y2-y)*100)+"%"});
-   const label=text("b",n.label+" "+n.score.toFixed(2));if(x>.72){label.style.left="auto";label.style.right="0"}
+   const label=text("b",n.label+" "+n.score.toFixed(2));if(extra)label.style.background="#8ef7dc";
+   if(x>.72){label.style.left="auto";label.style.right="0"}
    if(y>.90){label.style.top="auto";label.style.bottom="0"}box.append(label);$("marks").append(box)
  }
  const summary=list.map(n=>n.label+"（"+n.score.toFixed(3)+"）").join("、");
@@ -103,11 +115,18 @@ function show(i){
     label(e.subject_id)+" → "+e.predicate+" → "+label(e.object_id));
    note+="　枠の重なりによる関係候補　"+(edges.length?edges.join("、")+"。実際の収納や接触は未確認です。":"なし。")
  }
+ if(term==="箱"&&list.some(n=>n.label==="package"))note+="　緑の枠は荷物（package）の候補です。箱以外の包みも含みます。";
  $("explain").textContent=note;
  [...$("ticks").children].forEach((t,j)=>t.classList.toggle("active",i===j));
  for(let t of $("results").children)t.classList.toggle("active",Number(t.dataset.idx)===i)
 }
 $("search").onsubmit=e=>{e.preventDefault();query()};
+$("scope").onchange=()=>query(true);
+$("example").hidden=data.clip!=="ego_7115c084e3af"||!rows.some(r=>r.frame===390);
+$("example").onclick=()=>{
+ $("q").value="箱";$("choice").value="R2-D";$("scope").value="fallback";
+ pos=rows.findIndex(r=>r.frame===390);query(true)
+};
 $("choice").onchange=$("sort").onchange=()=>query();
 $("back").onclick=()=>show(Math.max(0,pos-1));$("ahead").onclick=()=>show(Math.min(rows.length-1,pos+1));
 $("freeze").onclick=()=>show(pos);

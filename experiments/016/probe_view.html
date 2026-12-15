@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映像検索の検証台 ｜ 016</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#173331;font:15px/1.65 system-ui,sans-serif}
+main{max-width:1330px;margin:auto;padding:22px 28px}h1{font-size:clamp(23px,3vw,31px);margin:2px 0;font-weight:720}h2{font-size:17px;margin:0 0 8px}p{margin:6px 0}
+#eyebrow{font-size:12px;font-weight:680;color:#1c6759;letter-spacing:.13em}
+.muted,small{color:#516462;font-size:13px}.flex,header{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.panel{background:white;border:1px solid #d9e0dc;padding:15px;border-radius:12px;min-width:0}
+.grid{display:grid;grid-template-columns:minmax(230px,29%) 1fr;gap:16px;margin:18px 0}
+#filter,#method{width:100%}input,button,select{border:1px solid #becac3;background:white;border-radius:6px;color:inherit;font:inherit;padding:7px 10px;max-width:100%}
+button{cursor:pointer;font-size:14px}button:hover{border-color:#227967}button.active,button.primary{background:#19584f;color:white;border-color:#19584f}
+button:disabled{opacity:.5;cursor:default}#choices{overflow:auto;max-height:68vh}#choices button{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0}
+#choices .num{font-size:12px;opacity:.85;letter-spacing:.03em;display:block}#found{padding:5px 1px}
+#prompt{font-size:clamp(17px,2vw,21px);margin:7px 0 12px;line-height:1.55}#query{font-size:14px;background:#edf4f1;padding:5px 11px;overflow-wrap:anywhere}
+#form{display:flex;gap:5px}.method{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#method{flex:1;min-width:min(100%,280px)}#metric{font-weight:730;color:#226b5d}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+figure{margin:0;min-width:0}.frame{background:#162727;border-radius:6px;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:contain;display:block}.frame>a{width:100%;height:100%;min-height:0;position:relative;display:block}
+#marker{position:absolute;box-shadow:0 0 0 2px #101820;background:#ffc21b0d;border:3px solid #ffe384;pointer-events:none}
+#rank,#sample{font-weight:700}#rankline{display:flex;flex-wrap:wrap;gap:7px;justify-content:space-between}
+#hits{display:flex;gap:7px;overflow-x:auto;padding:0 0 7px}#hits button{min-width:100px;padding:3px;border-radius:6px;text-align:center;line-height:1.4}#hits img{display:block;aspect-ratio:1.6;width:100%;object-fit:cover;border-radius:4px}
+a{color:#135f58;text-underline-offset:3px}figcaption{margin-top:6px;font-size:13px;overflow-wrap:anywhere}
+#explain{border-left:3px solid #df9846;padding:4px 9px;margin-top:10px}#watch{display:block;margin:12px auto;width:100%;max-height:56vh}#watch[hidden],#markref[hidden],#marker[hidden]{display:none}
+#more{padding-top:5px;font-size:13px}footer{font-size:13px;line-height:1.8;margin-bottom:16px}
+@media(max-width:860px){main{padding:13px}.panel{padding:11px}.grid{grid-template-columns:1fr}#choices{max-height:150px}.split{gap:8px}}
+@media(max-width:530px){.split{grid-template-columns:1fr}#hits button{min-width:80px}}
+</style>
+<main><header><div><div id="eyebrow">実験 016　／　映像から探す</div><h1>どの場面が見つかったか</h1></div>
+<div class="muted">動画 11本　・　比較用の静止画 36枚　・　質問 36問と別表現</div></header>
+<div class="grid"><aside class="panel"><h2>登録した質問から選ぶ</h2>
+<input type="search" id="filter" placeholder="箱・本・ボトルなど" aria-label="質問文を絞り込む"><div id="found" class="muted"></div><div id="choices"></div></aside>
+<section class="panel">
+<div class="flex"><div id="form"><button id="original">原文</button><button id="para">言い換え</button></div>
+<span class="muted" id="qnum"></span></div>
+<h2 id="prompt"></h2>
+<div class="method"><select id="method" aria-label="検索条件"></select><span id="metric"></span></div>
+<p id="query"></p><div id="rankline"><span id="rank"></span><span id="sample"></span></div>
+<div class="split">
+<figure><div class="frame" id="result"></div><figcaption id="source"></figcaption></figure>
+<figure><div class="frame" id="ref"><a target="_blank" id="markref"><img id="truth" alt="登録した参照コマ"><div id="marker"></div></a></div>
+<figcaption id="refsource"></figcaption></figure></div>
+<div id="hits"></div><p class="muted" id="explain"></p><video id="watch" hidden controls muted playsinline></video><p id="more"></p>
+</section></div>
+<footer class="muted">左の質問は候補を絞り込むための一覧です。保存した順位を表示します。質問は原画像を見てAIが作成し、右の黄色い枠もAIが提案した範囲です。人による確定はまだありません。登録コマと異なる時刻にも同じ物が写ることがあります。画像と映像へのリンクは端末内の原本を開きます。原動画がブラウザで再生できない場合は原本を動画プレーヤーで開いてください。画像は公開映像から抽出し、位置を示す枠を画面上で重ねています。映像の時刻は各ファイル先頭からの経過です。</footer></main>
+<script>
+const data=/*EMBED*/{}, $=id=>document.getElementById(id), qs=data.questions.filter(q=>q.form==="text"), samples=data.frames;
+const methods={"Q-visual":"Qwen　短い英語の検索文","G-visual":"Gemma　短い英語の検索文",siglip_ja:"日本語を直接入力",siglip_en:"事前に用意した英訳","Q-literal":"Qwen　英訳","G-literal":"Gemma　英訳",literal_ja:"OCRの字面　日本語",literal_en:"OCRの字面　英訳",e5_ja:"OCRとE5　日本語",e5_en:"OCRとE5　英訳",fusion_ja:"画像とOCRの順位統合　日本語",fusion_en:"画像とOCRの順位統合　英訳",hash:"対照　画像を使わない順序"};
+const method=$("method"),player=$("watch"),norm=s=>s.normalize("NFKC").toLowerCase().trim();
+let cur=0,form="text",pos=0,selected,answer,until=Infinity;
+function el(tag,s){const n=document.createElement(tag);n.textContent=s;return n}
+function btn(s,handler){const n=el("button",s);n.onclick=handler;return n}
+function link(s,url){const a=el("a",s);a.target="_blank";a.rel="noopener";a.href=url;return a}
+function time(t){return String(Math.floor(t/60000)).padStart(2,"0")+":"+((t%60000)/1000).toFixed(3).padStart(6,"0")}
+function preview(f){
+ const m=data.clips[f.clip];player.pause();player.hidden=false;player.src=m.url;until=f.t/1000+3;
+ player.onloadedmetadata=()=>{player.currentTime=Math.max(0,f.t/1000-3);player.scrollIntoView({block:"nearest"});player.play().catch(()=>{})};
+ $("more").textContent=m.title+"　／　"+m.author;player.scrollIntoView({block:"nearest"})
+}
+function stop(){player.pause();player.hidden=true;player.onloadedmetadata=null;$("more").textContent=""}
+player.ontimeupdate=()=>{if(player.currentTime>=until){player.pause();until=Infinity}};
+player.onerror=()=>{$("more").textContent="このブラウザでは再生できません。原本リンクをお使いください。"};
+function credit(id,f){
+ const a=data.clips[f.clip],n=$(id);n.replaceChildren();
+ n.append(f.clip.toUpperCase()+"　"+time(f.t)+"　元コマ "+f.n,el("br",""),
+ btn("前後を再生",()=>preview(f))," ",link("原本",a.url)," ",link("出典",a.item)," ",link("利用条件",a.license),el("br",""),a.author)
+}
+function frameBorder(){
+ const im=$("truth"),box=$("marker"),[x,y,u,v]=selected.bbox;
+ if(!im.naturalWidth||!im.clientWidth)return;
+ const s=Math.min(im.clientWidth/im.naturalWidth,im.clientHeight/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+ Object.assign(box.style,{left:((im.clientWidth-w)/2+x*w)+"px",top:((im.clientHeight-h)/2+y*h)+"px",width:((u-x)*w)+"px",height:((v-y)*h)+"px"})
+}
+
+function selectResult(i){
+ stop();pos=i;
+ const hit=answer.order[pos],node=$("result");
+ node.replaceChildren();$("source").replaceChildren();
+ if(hit===undefined){$("rank").textContent="候補なし";const t=el("span",answer.text===null?"自動変換が未完了":"該当する語なし");t.style.color="white";node.append(t);return}
+ const f=samples[hit],im=document.createElement("img"),a=link("",f.image);im.src=f.image;im.alt="検索候補のコマ";a.append(im);node.append(a);
+ $("rank").textContent=(i+1)+" 位の候補"+(hit===selected.ref?"　登録コマと一致":"");
+ credit("source",f);
+ for(let [k,b] of [...$("hits").children].entries())b.classList.toggle("active",k===i)
+}
+function update(){
+ const id=qs[cur].id;
+ selected=data.questions.find(q=>q.id===id&&q.form===form);
+ answer=selected.options[method.value];
+ const f=samples[selected.ref],place=answer.order.indexOf(selected.ref);
+ $("prompt").textContent=selected.question;$("qnum").textContent="質問 "+(cur+1)+" / "+qs.length;
+ $("metric").textContent="1位一致　"+data.top1[form+"/"+method.value]+" / 36 問";
+ $("query").textContent=method.value==="hash"?"画像を使わない対照":answer.text===null?"生成上限に達し、検索できませんでした。":answer.text;
+ $("sample").textContent="参照例　"+(place<0?"候補外":(place+1)+" 位");
+ $("truth").onload=frameBorder;$("markref").href=$("truth").src=f.image;
+ $("explain").textContent="参照例の対象　"+selected.label+"。"+selected.caveat;
+ $("original").classList.toggle("active",form==="text");$("para").classList.toggle("active",form==="paraphrase");
+ credit("refsource",f);
+ $("hits").replaceChildren();$("hits").scrollLeft=0;
+ answer.order.forEach((index,i)=>{
+    const b=btn("",()=>selectResult(i)),img=document.createElement("img");img.src=samples[index].image;img.loading="lazy";img.alt="";
+    b.append(img,(i+1)+" 位"+(index===selected.ref?"　参照":""));$("hits").append(b)
+ });
+ selectResult(0);frameBorder();
+ for(let n of $("choices").children)n.classList.toggle("active",Number(n.dataset.index)===cur);
+}
+function filter(){
+ const words=norm($("filter").value).split(/\s+/);$("choices").replaceChildren();
+ for(let [i,q] of qs.entries()){
+    const lines=data.questions.filter(c=>c.id===q.id),txt=lines.map(c=>c.question).join(" ");
+    if(!words.every(w=>norm(txt).includes(w)))continue;
+    const b=btn("",()=>{cur=i;update()});b.dataset.index=i;b.classList.toggle("active",i===cur);
+    const l=el("span","質問 "+String(i+1).padStart(2,"0"));l.className="num";
+    b.append(l,lines.find(r=>r.form===form).question);$("choices").append(b)
+ }
+ $("found").textContent=$("choices").children.length+" 件を表示";
+}
+for(let [k,v] of Object.entries(methods)){const option=el("option",v);option.value=k;method.append(option)}
+method.onchange=update;$("filter").oninput=filter;
+$("original").onclick=()=>{form="text";filter();update()};$("para").onclick=()=>{form="paraphrase";filter();update()};
+window.addEventListener("resize",frameBorder);
+filter();update();
+</script></html>

@@ -15,22 +15,24 @@ I5はI4による区間選定の効果を見る。VLMには過去の仮回答や�
 
 ## 開発用の起動例
 
+最初の box-requery-v1 は起動記録の処理で停止した。修正後は box-requery-v2 で実施中。[DINO単独部分の記録](measurements/box-requery-v2-D.json)と照合する。以下の box-requery-fresh は新規試行用の例。既存の実行を再開するときは prepare を繰り返さず、status で確認して未完の段階から実行する。
+
 対象は EgoViz-120 の ego_7115c084e3af、質問 q03「箱を最後に見た場所」。終端は18.967秒。K2は60コマ、原動画は570コマ。この例では質問前に記録した box-k2-v1 の R2-low をI4の入力にする。まずDINOの全60コマの予測が出力されていることを確認する。別の試行には新しい実行IDを指定する。
 
 モデルを読み込まず、ファイルを変更せずに予定を確認する。
 
 ~~~powershell
-.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py prepare box-requery-v1 ego ego_7115c084e3af --source box-k2-v1 --questions q03 --dry-run
+.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py prepare box-requery-fresh ego ego_7115c084e3af --source box-k2-v1 --questions q03 --dry-run
 ~~~
 
 すべての方式を実行する場合は、次の各行を前の段階の終了後に別プロセスで実行する。prepare で予定と元のI4結果を固定し、D で質問時のDINO検出、Q と G で各モデルの確認を行う。
 
 ~~~powershell
-.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py prepare box-requery-v1 ego ego_7115c084e3af --source box-k2-v1 --questions q03
-.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py D box-requery-v1
-.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py Q box-requery-v1
-.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py G box-requery-v1
-.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py status box-requery-v1
+.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py prepare box-requery-fresh ego ego_7115c084e3af --source box-k2-v1 --questions q03
+.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py D box-requery-fresh
+.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py Q box-requery-fresh
+.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py G box-requery-fresh
+.local/sgg-env/Scripts/python.exe -B experiments/016/requery.py status box-requery-fresh
 ~~~
 
 1つの質問でDINOの追加要求は570回、VLM直接質問は各570回。DINO候補への確認は各最大570回。これにI5で選んだコマ数が各モデルに加わる。DINOで候補がないコマも、VLMを呼ばなかったことを記録する。予定コマ数と実際のモデル要求数は別集計。
