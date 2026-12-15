@@ -336,3 +336,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [順序試験](016/schema_order/README.md)の追加84件は正常77、打切り1、不正6。元を含め126件を照合し、採点と再生に成功。全24枚の6条件×4検索×21品名を再計算し、元の検索結果と一致。位置回収と品名検索は同じ傾向にならない。再生は同README末尾。
 - 015の入替80件を実行中。次に[箱内の未使用20配置](016/bin_counts/holdout/)で既存の5問い合わせ×40枚を実行する。最初の30枚で[条件を固定](016/bin_counts/README.md)。この20配置は開発用の別標本である。キュー193段。稼働時は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3` で動作とログを確認する。
+
+## 2026-12-15 15:10 JST　正解ペアの提示順×出力順
+
+- [追試80件](015/gold_cross/README.md)は全て正常終了、再照合済み。通常と逆順の両方で成功する画像は主語先にするとQwen 0→15、Gemma 1→18枚。再現は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/015/gold_cross/cross_probe.py score --verify`。
+- 箱内の別標本40枚を実行中。その後はGemmaの上限72要求、収納の時系列の根拠40要求。実写の別標本は同じ配布物内であり、独立した現物正解と分ける。
