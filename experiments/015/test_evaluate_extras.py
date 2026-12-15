@@ -160,6 +160,39 @@ class Evaluation(unittest.TestCase):
         self.assertNotIn("target_missing",absent["reasons"])
         self.assertFalse(absent["normal_empty"])
 
+    def test_saved_core_inputs_only_censor_the_view_that_needs_them(self):
+        """A stored core graph may look successful despite a recovered nested call."""
+        for code, base in [("X09-Q-full","C-TQ"), ("X10-Q-revised","A-OQ-FQ"),
+                           ("H05-Q-D-static","A-OQ-PQ"), ("T03-Q-noD","A-OQ-PQ")]:
+            tid = "graph/" + code + "/x"
+            parent = "graph/" + base + "/x"
+            tasks = {tid:dict(parent_task_ids=[parent]), parent:dict(parent_task_ids=[]),
+                     "request":dict(stage="P" if "-P" in base else "F")}
+            graph = dict(nodes=[],edges=[],failed=[],issues=[])
+            s = SimpleNamespace(tasks=tasks,core={base:True},closure=lambda keys:set(keys)|{"request"},
+                                status=lambda k,first:"ok",result=lambda k,first:graph)
+            with self.subTest(code=code):
+                self.assertEqual(ex.response_view(s,tid,"",True,{"request":"failed"}),
+                                 ("upstream_failed",None))
+                self.assertEqual(ex.response_view(s,tid,"",False,{})[0],"ok")
+                self.assertEqual(ex.response_view(s,tid,"",True,{})[0],"ok")
+        # T03 reruns P only for disputed proposals. No other P should disable the graph.
+        graph["checked"] = ["unrelated"]
+        self.assertEqual(ex.response_view(s,tid,"",True,{"request":"failed"})[0],"ok")
+        graph["checked"] = ["request"]
+        self.assertEqual(ex.response_view(s,tid,"",True,{"request":"failed"})[0],"upstream_failed")
+
+    def test_h11_controls_use_distinct_rechecks(self):
+        tid = "graph/H11-Q-S2-recheck/x"
+        parent = {"graph/A-OQ-FQ/x":"base","graph/A-D-PQ/x":"d","graph/A-OQ-PQ/x":"own"}
+        tasks = {tid:dict(parent_task_ids=list(parent)), "d":dict(stage="P"),
+                 "own":dict(stage="P"), "base":dict(stage="F")}
+        s = SimpleNamespace(tasks=tasks, core={k.split("/")[1] for k in parent},
+                            closure=lambda keys:{parent[k] for k in keys})
+        recovered = {"base","d","own"}
+        self.assertEqual(ex.recovered_core_inputs(s,tid,"",dict(checked=["d"]),recovered),["base","d"])
+        self.assertEqual(ex.recovered_core_inputs(s,tid,"own",dict(checked=["d"]),recovered),["base","own"])
+
 
 if __name__ == "__main__":
     unittest.main()

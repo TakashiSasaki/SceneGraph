@@ -59,6 +59,8 @@ class Snapshot(ee.Snapshot):
 
     def status(self,tid,first):
         if tid in self.source.tasks:
+            # Keep the parent scorer's per-edge handling. ee.score checks the
+            # dependencies of any saved graph consumed by the *specific* child view.
             return self.source.status(tid,first)
         status=super().status(tid,first)
         ref=self.local.get(tid,{}).get("external")
@@ -254,7 +256,8 @@ def evaluate(s,targets):
                     phrase=paired(phrase,"V01",weights),core_controls=dict(core))
     return dict(run_id=s.run_id,source=s.source.run_id,config_sha256=s.fp,phase=s.config["phase"],
                 inventory=status,first=view(True),selected=view(False),bootstrap=dict(seed=ec.SEED,reps=ec.REPS),
-                caveat="One designated positive per image. Detection hits mean endpoints. V03 uses the same "
+                caveat="First-attempt derivatives requiring recovered parent graph inputs are censored. "
+                       "One designated positive per image. Detection hits mean endpoints. V03 uses the same "
                        "sampled D00 pairs as V01 and V02 in the phrase table. No human precision labels. "
                        "Timing excludes server startup, storage and referenced parent calls. Not BUD3.")
 

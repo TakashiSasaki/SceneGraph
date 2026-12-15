@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像の点検</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.6 system-ui,'Yu Gothic UI',sans-serif;background:#111823;color:#eff4fa;margin:auto;padding:1rem 3vw;max-width:1600px}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:1.35rem}h2{font-size:1rem;margin:.3rem 0}
+p,small{color:#bfd1e3}main{margin:.65rem 0;display:grid;grid-template-columns:3fr 2fr;gap:1.2rem}
+section{min-width:0}.panel{height:clamp(240px,45vh,620px);display:grid;place-items:center;background:#060a11;border-radius:.65rem;overflow:hidden}
+canvas{display:block;max-width:100%;height:auto;max-height:clamp(240px,45vh,620px);object-fit:contain}
+button,input,select,.op{font:inherit;border-radius:.45rem;border:1px solid #5f7189;padding:.4rem .8rem;color:inherit;background:#202f42}
+button,.op,select,#choices label{cursor:pointer}button:hover,.op:hover{background:#365275}button:disabled{opacity:.45;cursor:auto}
+input[type=checkbox],input[type=radio]{accent-color:#62edc2}
+fieldset{margin:.85rem 0;padding:.55rem 1rem 1rem;border:1px solid #475469;border-radius:.65rem}
+#choices label{display:inline-flex;align-items:center;gap:.2rem;padding:.4rem .65rem;border:1px solid #637792;border-radius:.45rem}
+#choices label:has(input:checked){border-color:#7bf9d2;background:#164b4e}
+#note{flex:1;min-width:100px}#save{background:#86ebd0;color:#082425;border-color:transparent;font-weight:600}
+#status{margin-top:.4rem;color:#ffe299}#slot{font:1rem monospace;color:#bbcddd}nav{margin-top:1rem}footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+:focus-visible{outline:3px solid #b8eaef;outline-offset:3px}
+@media(max-width:750px){main{grid-template-columns:1fr}.panel{height:31vh}canvas{max-height:31vh}}
+</style>
+</head>
+<body>
+<header>
+  <h1>画像の点検</h1>
+  <div class="row"><strong id="progress" aria-live="polite"></strong><span id="slot"></span></div>
+</header>
+<p>黄色い枠が指すものを一つ選んでください。周囲は判断の参考に使えます。対象を見分けられないときは「判別できない」を選びます。</p>
+<nav aria-label="対象の移動">
+  <button id="prev">前へ</button>
+  <select id="jump" aria-label="表示する番号"></select>
+  <button id="next">次へ</button>
+  <button id="open">次の未記入へ</button>
+  <label><input type="checkbox" id="outline" checked> 枠を表示</label>
+</nav>
+<main>
+  <section><h2>全景</h2><div class="panel"><canvas id="scene" aria-label="全景の対象位置"></canvas></div></section>
+  <section><h2>周囲を含む拡大</h2><div class="panel"><canvas id="detail" aria-label="対象とその周囲"></canvas></div></section>
+</main>
+<fieldset id="answer" disabled><legend>判定</legend>
+  <div class="row" id="choices"></div>
+  <div class="row" style="margin-top:.65rem">
+    <label for="note">備考</label><input id="note" type="text" placeholder="任意" autocomplete="off">
+    <button id="clear">判定を外す</button>
+  </div>
+</fieldset>
+<footer>
+  <button id="save">CSVを保存</button>
+  <button id="load">保存したCSVから再開</button>
+  <input type="file" id="file" hidden accept=".csv">
+  <small>入力はこのページ内だけに残ります。閉じる前にCSVを保存してください。</small>
+</footer>
+<p id="status" role="status"></p>
+<noscript>この画面ではブラウザの JavaScript が必要です。</noscript>
+<script>
+"use strict";
+const cards=@@CARDS@@;
+const choices=@@CHOICES@@;
+const el=id=>document.getElementById(id);
+const slots=cards.map(card=>card.slot);
+let answers=new Map(slots.map(s=>[s,["",""]]));
+let cursor=0, generation=0, current=null, unsaved=false;
+
+function paint(id, source, extent, rect) {
+  const canvas=el(id), ctx=canvas.getContext("2d");
+  const [x,y,x2,y2]=extent, w=x2-x, h=y2-y;
+  // Keep the input unmodified. Zoom from native pixels before drawing the optional border.
+  const scale=Math.min(8,Math.max(1,Math.min(1600/w,1100/h)));
+  canvas.width=Math.round(w*scale);
+  canvas.height=Math.round(h*scale);
+  const sx=canvas.width/w, sy=canvas.height/h;
+  ctx.drawImage(source,x,y,w,h,0,0,canvas.width,canvas.height);
+  if(!el("outline").checked) return;
+  const [l,t,r,b]=rect;
+  const border=Math.max(3,Math.round(Math.max(canvas.width,canvas.height)/320));
+  for(const [color,thickness] of [["#0f1520",border+4],["#ffe258",border]]) {
+    ctx.lineWidth=thickness;
+    ctx.strokeStyle=color;
+    ctx.strokeRect((l-x)*sx,(t-y)*sy,(r-l)*sx,(b-t)*sy);
+  }
+}
+function render() {
+  if(!current) return;
+  const c=cards[cursor];
+  paint("scene",current,[0,0,c.width,c.height],c.rect);
+  paint("detail",current,c.zoom,c.rect);
+}
+function progress() {
+  let done=0;
+  slots.forEach((s,i)=>{
+    const filled=!!answers.get(s)[0];
+    if(filled) done++;
+    el("jump").options[i].textContent=(i+1)+" / "+cards.length+(filled?"　記入済":"　未記入");
+  });
+  el("progress").textContent="記入済 "+done+" / "+cards.length;
+  el("open").disabled=done===cards.length;
+}
+function sync() {
+  const [label,note]=answers.get(slots[cursor]);
+  for(const radio of document.querySelectorAll("#choices input")) radio.checked=radio.value===label;
+  el("note").value=note;
+  progress();
+}
+function show(i) {
+  if(i<0 || i>=cards.length) return;
+  cursor=i;
+  current=null;
+  const token=++generation, c=cards[i], img=new Image();
+  el("scene").width=el("detail").width=1;
+  el("answer").disabled=true;
+  el("status").textContent="画像を読み込んでいます";
+  el("slot").textContent=c.slot;
+  el("prev").disabled=i===0;
+  el("next").disabled=i===cards.length-1;
+  el("jump").selectedIndex=i;
+  el("outline").checked=true;
+  sync();
+  img.onerror=()=>{if(token===generation) el("status").textContent="画像を表示できません。資料一式の配置を確認してください。";};
+  img.onload=()=>{
+    if(token!==generation) return;
+    if(img.naturalWidth!==c.width || img.naturalHeight!==c.height) return img.onerror();
+    current=img;
+    render();
+    el("answer").disabled=false;
+    el("status").textContent="";
+  };
+  img.src=c.src;
+}
+function setAnswer(field,value) {
+  if(!current) return;
+  answers.get(slots[cursor])[field]=value;
+  unsaved=true;
+  progress();
+}
+function exportCSV() {
+  const quote=text=>'"'+text.replaceAll('"','""')+'"';
+  return "\uFEFFslot,label,note\r\n"+slots.map(s=>{
+    const [label,note]=answers.get(s);
+    return [s,label,quote(note)].join(",");
+  }).join("\r\n")+"\r\n";
+}
+function parseCSV(text) {
+  const lines=text.replace(/^\uFEFF/,"").replace(/\r\n/g,"\n").replace(/\n$/,"").split("\n");
+  if(lines.shift()!=="slot,label,note" || lines.length!==cards.length) throw Error("rows");
+  const data=new Map();
+  for(const line of lines) {
+    const m=/^([0-9a-f]{16}),([a-z_]*),(?:"((?:[^"]|"")*)"|([^",]*))$/.exec(line);
+    if(!m || !slots.includes(m[1]) || data.has(m[1]) || (m[2] && !Object.hasOwn(choices,m[2]))) throw Error("entry");
+    data.set(m[1],[m[2],(m[3]??m[4]).replaceAll('""','"')]);
+  }
+  return data;
+}
+for(const [value,text] of Object.entries(choices)) {
+  const label=document.createElement("label"), input=document.createElement("input");
+  input.name="judgment";
+  input.type="radio";
+  input.value=value;
+  input.onchange=()=>setAnswer(0,value);
+  label.append(input,document.createTextNode(text));
+  el("choices").append(label);
+}
+for(const s of slots) el("jump").add(new Option());
+el("note").oninput=()=>setAnswer(1,el("note").value);
+el("clear").onclick=()=>{setAnswer(0,"");sync();};
+el("prev").onclick=()=>show(cursor-1);
+el("next").onclick=()=>show(cursor+1);
+el("jump").onchange=e=>show(e.target.selectedIndex);
+el("outline").onchange=render;
+el("open").onclick=()=>{
+  for(let n=1;n<=slots.length;n++) {
+    const i=(cursor+n)%slots.length;
+    if(!answers.get(slots[i])[0]) return show(i);
+  }
+};
+el("save").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([exportCSV()],{type:"text/csv;charset=utf-8"}));
+  a.download="answers.csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  unsaved=false;
+  el("status").textContent="ダウンロード先にCSVが保存されたことを確認してください。";
+};
+el("load").onclick=()=>el("file").click();
+el("file").onchange=async e=>{
+  const f=e.target.files[0];
+  e.target.value="";
+  if(!f) return;
+  try {
+    const imported=parseCSV(await f.text());
+    if(unsaved && !confirm("現在の入力を読み込んだ内容で置き換えますか？")) return;
+    answers=imported;
+    unsaved=false;
+    show(Math.max(0,slots.findIndex(s=>!answers.get(s)[0])));
+  } catch {
+    el("status").textContent="CSVを読み込めません。対象、件数、判定欄、文字コードを確認してください。";
+  }
+};
+window.addEventListener("beforeunload",e=>{if(unsaved){e.preventDefault();e.returnValue=true;}});
+show(0);
+</script>
+</body>
+</html>

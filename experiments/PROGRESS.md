@@ -104,3 +104,10 @@
 - [不在ラベル監査](015/negative_audit/RESULTS.md)で旧40枚の既存負例候補50組のうち1組に正例注釈あり、49組未確定。[公開11動画の文字検索](016/video_ocr_rank/RESULTS.md)と[全景・切り出し](016/measurements/LOCAL.md)を再計算。人手審査と独立した24場面は未達。
 - render-pilot-v1 78/126、67正常・6不正・5打切り。r22の5問で個体1位は6条件全て0。台本の正しい印字・親を与えると5/5。全配置の台本対照2,400検索を2度照合、原文で個体120/120、厳格な経路105/120、集合の先頭39/48。正解を使って検索処理を診断した値。現実のモデル値と区別。倉庫と入れ子の追加撮影54枚のうち倉庫T2の18枚は完成、残り36枚は生成中。
 - 実行キュー86段。親19868で box-gap-v1 の510枚×9条件を処理中、11:34時点で2,925/4,590。次は box-temporal-full-v1、order-v1、render-v1、extra-views-v1。計画変更後の読み込みを確認。停止時はプロセス、.local/scenegraph-jobs/development-01/events.jsonl、該当runのsummaryと生出力を照合し、旧プロセス終了後に限り `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。3Dの再検証は `.local/sgg-env/Scripts/python.exe -B experiments/016/render3d/generate.py render3d-v2 --verify`。
+
+## 2026-12-15 11:52 JST　全コマの検出、履歴検算と追試
+
+- [中間報告と根拠へのリンク](RESULTS_IN_PROGRESS.md)。3Dは144＋54枚が完成、[追加の撮影](016/render3d_queries/RESULTS.md)による可視性と、[正しい個体と辺を与えた1,200件の診断](016/measurements/THREE_D.md)を再計算。誤った参照時刻を使った joined-v1 は棄却し、v2で全基準の一致を確認。独立実写0/24場面、0/240問。
+- [実写の箱](016/measurements/BOX.md)で box-gap-v1 のD処理4,590件正常、その他の予約6,120件は未実行。K2の60枚と合わせて570枚、通常・低閾値の14組を集計。照合は `.local/sgg-env/Scripts/python.exe -B experiments/016/replay_temporal.py box-temporal-full-v1 --full` で17ファイル一致。単発でボトルの候補が増えたが、手元に見える例を確認。[再判定](016/bottle_check.py)は41枠×8通りの328件を事前登録。終了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/bottle_report.py --publish`。[人手用資料](016/bottle_review/README.md)は未記入。
+- [モデル分離の監査](015/isolation/README.md)では smoke-v1 の単体14・併用22を再構築、dev8は基礎136件を照合。dev8の4,868要求と288グラフは未実行。[独立時の仮台帳](015/preflight/README.md)は5,360行を照合。凍結ファイルは作成せず、独立の推論は未開始。実装済みの[独立追試用実行器](015/test_extensions/README.md)を使う。BUD3は開発8枚で36条件すべてを対象に変更、--plan-only の確認済み。
+- キュー87段、親19868で order-v1 実行中（11:51時点28/72）。次は render-v1 残り138枚、extra-views-v1 全54枚、bottle-check-v1 のQとG、入れ子の単語別・タイル、dev8リンク計算。プロセス・events・各runのsummaryと直近のattemptを確認。停止時の再開は先頭の手順。order-v1 完了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/order_eval/evaluate.py --publish` 、同じCLIの --check。3Dの通常検出は[全144枚の採点](016/render3d_eval/README.md)、[DINOの脱落診断](016/render3d_eval/DINO_LOSS.md)と検索のrank、scoreへ進む。

@@ -322,6 +322,39 @@ def features(g, gt, det, code):
     return +f
 
 
+def recovered_core_inputs(s, tid, suffix, graph, recovered):
+    """Find recovered calls used by a saved core graph in this derived view.
+
+    Core graph parents are recorded in input.dependencies rather than parent_task_ids.
+    Leave their direct per-edge scoring to evaluate_core. A derivative can depend on
+    a subset of these graphs (agreement and H11 controls), or only rechecked P calls.
+    """
+    if not recovered:
+        return []
+    code = tid.split("/")[1]
+    dependent = set()
+    for key in s.tasks[tid]["parent_task_ids"]:
+        if not key.startswith("graph/") or key.split("/")[1] not in s.core:
+            continue
+        base = key.split("/")[1]
+        if code.startswith("T03-") and suffix in {"F-agree","P-agree"}:
+            if base.split("-")[-1][0] != suffix[0]:
+                continue
+        if code.startswith("H11-") and code.endswith("-recheck"):
+            # Own-box control uses the base graph and matched-model P results.
+            # The main arm uses the base graph and the checked D-box pairs.
+            if suffix == "own" and base.startswith("A-D-P"):
+                continue
+            if not suffix and "-P" in base and not base.startswith("A-D-P"):
+                continue
+        affected = recovered & s.closure([key])
+        if not suffix and "checked" in graph and code.startswith(("T03-","H11-")):
+            checked = set(graph["checked"])
+            affected = {p for p in affected if s.tasks[p]["stage"] != "P" or p in checked}
+        dependent.update(affected)
+    return sorted(dependent)
+
+
 def response_view(s, tid, suffix, first, bad):
     """Keep independent surviving calls, censor inseparable recovered inputs."""
     state = s.status(tid, first)
@@ -332,6 +365,8 @@ def response_view(s, tid, suffix, first, bad):
     g = branch(graph, suffix)
     failed = set(g.get("failed",[]))
     recovered = {t for t in bad if s.status(t,False) == "ok"}
+    if first and recovered_core_inputs(s, tid, suffix, graph, recovered):
+        return "upstream_failed", None
     if state != "ok":
         parents = s.tasks[tid]["parent_task_ids"]
         local = {t for t in parents if t in recovered}
@@ -761,7 +796,8 @@ def evaluate(folder, t02_ids=None, measurements=None):
                                  "These task times are not standalone BUD3 measurements."),
                 caveat="Single selected positives, no precision labels. All scoped images stay in the "
                        "denominator including pending and failed tasks. Recovered independent calls "
-                       "are censored on first attempts. Inseparable dependent graphs are unavailable. "
+                       "are censored on first attempts. Inseparable derivatives of recovered core "
+                       "graph inputs are unavailable, including frozen edges and adjudications. "
                        "For merged responses lacking per-edge provenance, strict issue rejection "
                        "drops the affected graph. Pending comparisons are provisional. X02 and V00 only "
                        "score endpoint coverage. Completion refers to graph and consensus tasks, "
