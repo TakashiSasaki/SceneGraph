@@ -4,7 +4,7 @@
 
 ## 追加分を含む素材
 
-2026年12月15日現在、実験016で使う実写は**33収録と静止画82枚**（従来の52枚と箱内の追加30枚）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計486枚**。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
+2026年12月15日現在、実験016で使う実写は**33収録と静止画122枚**（従来の52枚に箱内の初回30枚と別配置40枚を追加）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計486枚**。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)、[別配置40枚](bin_counts/holdout/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
 
 | 用途 | 数え方 | 画像や動画から確認できる範囲 |
 |---|---|---|
@@ -12,6 +12,7 @@
 | 卓上の多数の品 | [YCB-Video](household_media/README.md) の3系列の抜粋 | 1系列8枚。延べ120件の可視物体に位置と名前を対応させる |
 | 文字・棚・本・倉庫など | 下表の単独写真38枚＋[文字位置付き8枚](books_media/README.md)＋[倉庫6枚](rack_media/gallery.html) | 52枚。追加した写真の切り出しは新しい写真として数えない |
 | 箱の中の重なり・同型品 | [WISDOM-Real](https://sites.google.com/view/wisdom-dataset/dataset_links) 12配置×2視点と [ARMBench](https://huggingface.co/datasets/amazon/armbench-segmentation) 6枚。双方ともCC BY 4.0 | [計30枚と可視205枠](bin_media/reference/gallery.html)。視点が異なる写真で現物数を合算しない。個体の位置と画像内個数に限定 |
+| 箱内を数える規則の再確認 | WISDOM-Realの同じ公式train内で上の12配置以外の[20配置×2視点](bin_counts/holdout/README.md) | 40枚の画像。最初の選定の際に全100配置のマスクは点検済み。別の機材や場所による独立性はない |
 | 合成の全8場面 | 簡略図288枚＋[立体の配置144枚](render3d/README.md)＋[追加の視点54枚](measurements/ALL_3D.md) | 中身・階層・移動の台本から、撮影範囲の不足と認識の失敗を区別 |
 
 ## 最初に取得したもの
@@ -85,7 +86,7 @@ uv pip install --python .local/sgg-env/Scripts/python.exe --target experiments/0
 
 ## 倉庫に積まれたパレットと小型容器
 
-[LOCOの配布元](https://github.com/tum-fml/loco)がデータセットにCC0を表示している。各画像の[取得元・画像識別子](rack_media/credits.jsonl)と[取得記録](rack_media/provenance.json)を保存。3場面から6枚を追加し、時刻のある収録とは別に数えた単独写真は計52枚。6枚すべてを異なる倉庫とはみなさない。
+[LOCOの配布元](https://github.com/tum-fml/loco)がデータセットにCC0を表示している。各画像の[取得元・画像識別子](rack_media/credits.jsonl)と[取得記録](rack_media/provenance.json)を保存。3場面から6枚を追加し、時刻のある収録とは別に数えた単独写真は当時の計52枚。6枚すべてを異なる倉庫とはみなさない。
 
 - [入力](rack_media/inputs.jsonl)は写真のみ。公式の299枠はパレット89、小型容器208、金属容器2。[24問と別表現](rack_media/questions.jsonl)のうち、[12問](rack_media/derived.jsonl)は左半分にある小型容器の個数と、枠の中心が最も下にあるパレットの位置を計算する。棚の実際の段数とは異なる。
 - [残る12問](rack_media/review.jsonl)は支持関係などの確認候補。人手で確認するまでは採点保留。[点検画面](rack_media/gallery.html)には注釈を含む。中身の直接確認や、移動した同一物を特定する試験には使わない。

@@ -355,3 +355,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [Gemmaの上限対照](016/measurements/HOUSEHOLD_LIMIT.md)新規72件は正常64、打切り8（全て変更なし）。元24件を含めて再採点結果が一致。再計算は `.local/sgg-env/Scripts/python.exe -B experiments/016/household_limit_score.py`。追加の276件は未実施。全景と切り出しを別の独立例にしない。
 - 40枚でV2の実GPU動作と正常出力を確認。V1は不採用の記録として保持。次はどのコマを引用したかを調べる収納40件、本棚、倉庫と箱。確認は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3`。
+
+## 2026-12-15 15:18 JST　40枚の再計算終了
+
+- [別配置](016/bin_counts/holdout/README.md)の bin-wisdom-transfer-v2 は15:17:09に320/320件が正常終了。DINO 200要求と120件の処理結果。V1の失敗は合算しない。箱内の候補選別の採点は別に確認。実験016の[実写と合成](016/MATERIALS.md)を33収録、静止画122枚、合成486枚に更新した。重複視点と現物の独立性は別に管理する。
+- キューのスクリプト署名を突き合わせると98/193段が終了。段数は推論件数や予定実験の割合を表さない。次の根拠引用は `Get-Content experiments/016/storage_replay/prompt_trial/.local/ordered-v1/tasks.jsonl -Tail 1` で確認。
