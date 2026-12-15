@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実験015　同じ写真で2方式を照合</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1280px;background:#f3f5f6;color:#182b36;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;padding:20px}
+h1,h2,p{margin:0 0 8px}h1{font-size:22px}h2{font-size:17px}header,article{padding:16px 20px;background:white;border:1px solid #d0dde2;border-radius:10px}
+header{border-top:4px solid #125c56;margin-bottom:14px}nav,.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{margin:12px 0}
+select,button{max-width:100%;font:inherit;padding:5px 10px;border:1px solid #a9bdc7;background:white;color:inherit;border-radius:6px}button{cursor:pointer}
+button:hover{background:#e5f2f3}a{color:#075b9b}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+small,footer{color:#40535f}footer{margin-top:12px}summary{cursor:pointer;font-weight:600;margin:8px 0}
+.photo{display:block;position:relative;margin:10px auto;max-width:100%}.photo img{display:block;width:100%;height:auto}
+.box{position:absolute;border:2px dashed #ffde3b;box-shadow:0 0 1px 1px #17120088;pointer-events:none}
+.object{border-color:#69e1ff}.predicted{border-style:solid;border-width:3px}
+ul{padding-left:1.5em;margin:5px 0}li{overflow-wrap:anywhere}.tag{padding:3px 8px;border-radius:5px;font-weight:bold}
+.hit{background:#d1f7e6;color:#044d35}.miss{background:#fee9d9;color:#70320a}.hot{font-weight:bold;color:#055544}code{overflow-wrap:anywhere}
+@media(max-width:760px){main{display:block}article{margin-bottom:14px}body{padding:8px}header,article{padding:12px}}
+</style>
+<header>
+<h1>同じ写真で関係を比較する</h1>
+<small id="run"></small>
+<nav><button id="prev">← 前</button><select aria-label="写真" id="photo"></select><button id="next">次 →</button>
+<select aria-label="表示する例" id="filter"><option value="all">全画像</option><option value="gain">右で回収</option><option value="loss">右で喪失</option>
+<option value="miss">両方で未回収</option><option value="reverse">逆向きあり</option><option value="hit">両方で回収</option></select>
+<span id="count"></span></nav>
+<div class="toolbar"><label>左 <select id="left"></select></label><label>右 <select id="right"></select></label><button id="swap">左右入替</button>
+<label><input type="checkbox" checked id="ref">正例枠</label><label><input type="checkbox" checked id="pred">対応候補</label></div>
+</header>
+<h2 id="target"></h2>
+<p id="legend">黄色が主語、水色が目的語。破線は正例、実線は種類と位置が合った候補。画像を押すと原寸で開きます。</p>
+<main id="results"></main>
+<footer>各写真で事前に指定した関係1件を初回応答で照合。両向きに出した場合も正方向があれば回収に含みます。未注釈の辺の正誤は未確定です。原本のグラフには再試行後の出力を含む場合があります。</footer>
+<script type="application/json" id="evidence">__EVIDENCE__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), d=JSON.parse($("evidence").textContent);
+const root="../../", modes=["left","right"], lab={subject_absent:"主語候補なし",object_absent:"目的語候補なし",same_candidate:"同一候補",other_predicate:"別の述語",different_pair:"別の組",reverse:"逆向き",empty:"辺なし",target_not_returned:"対象なし",target_missing:"判定欠測",target_structural_issue:"形式異常あり",verification_removed:"再確認で除去",upstream_failed:"前段失敗",detection_failed:"検出失敗"};
+function el(tag,parent,text,cls){
+ const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;parent.append(node);return node;
+}
+function openFile(parent,file,name){
+ const a=el("a",parent,name);a.href=root+file;a.target="_blank";a.rel="noopener";return a
+}
+function mark(frame,b,side,pred){
+ const node=el("span",frame,undefined,"box "+side+(pred?" predicted":""));
+ Object.assign(node.style,{left:100*b[0]+"%",top:100*b[1]+"%",width:100*(b[2]-b[0])+"%",height:100*(b[3]-b[1])+"%"});
+}
+function panel(r,k){
+ const c=r.cells[k], p=r.pools[c.pool], a=el("article",$("results")), head=el("div",a,undefined,"toolbar");
+ el("strong",head,k);el("span",head,c.hit?"回収":"未回収","tag "+(c.hit?"hit":"miss"));
+ if(c.reverse)el("strong",head,"逆向きあり");if(c.hit!==c.selected)el("strong",head,c.selected?"再試行で回収":"再試行後に喪失");
+ el("small",a,(c.both?"両端あり":"両端不足")+"　"+p.nodes.length+"候補　"+c.edges.length+"辺　"+c.issues+"件の形式異常　判定欠測"+c.missing+"件");
+ const pic=openFile(a,r.image);pic.className="photo";const img=el("img",pic);img.alt=r.id;img.src=pic.href;
+ for(const [side,index,word] of [["subject",0,"主語"],["object",2,"目的語"]]){
+   if($("ref").checked)mark(pic,r.target[index].bbox,side,false);
+   const det=p[side];if($("pred").checked)for(const [uid,,b] of p.nodes)if(det.matches.includes(uid))mark(pic,b,side,true);
+   el("div",a,word+"　"+(det.matches.join("、")||"該当なし")+"　同種の最大IoU "+det.iou.toFixed(3));
+ }
+ if(c.reasons.length)el("p",a,c.reasons.map(s=>lab[s]||s).join("、"));
+ const names=Object.fromEntries(p.nodes.map(([key,label])=>[key,key+" "+label]));
+ const keyPair=([x,,z])=>(p.subject.matches.includes(x)&&p.object.matches.includes(z))||(p.subject.matches.includes(z)&&p.object.matches.includes(x));
+ const edges=(host,rows)=>{const ul=el("ul",host);for(const row of rows){const [x,y,z]=row;el("li",ul,names[x]+" → "+y+" → "+names[z],keyPair(row)?"hot":"")}};
+ const same=c.edges.filter(keyPair);el("strong",a,"指定した組への出力 "+same.length+"辺");edges(a,same);
+ function details(title){const box=el("details",a);el("summary",box,title);return box}
+ const all=details("全候補と予測辺");el("small",all,Object.values(names).join("、"));edges(all,c.edges);
+ const raw=details("元の要求・切り出し・応答を開く");
+ for(const t of c.links){
+   el("code",raw,t);const list=el("ul",raw);
+   if(!d.refs[t].length)el("li",list,"実行なし");
+   for(const [i,attempt] of d.refs[t].entries()){
+     const x=d.files[attempt], li=el("li",list,(i+1)+"回目 "+x.outcome+"　");
+     for(const [file,label] of [["input.json","要求"],["crop.jpg","切り出し"],["output.json","応答"],["response.bin","生データ"]])if(x.paths[file])openFile(li,x.paths[file],label+"　");
+   }
+ }
+}
+function render(){
+ const [a,b]=modes.map(k=>$(k).value), r=d.data.find(v=>v.id===$("photo").value);
+ $("results").replaceChildren();$("legend").hidden=!r;
+ $("next").disabled=$("prev").disabled=$("photo").length<2;
+ if(!r){$("target").textContent="この条件に該当する画像はありません。";return}
+ $("target").textContent=r.target[0].label+" → "+r.target[1]+" → "+r.target[2].label;
+ panel(r,a);panel(r,b);location.replace("#"+[r.id,a,b].join("/"));
+}
+function filter(want){
+ const mode=$("filter").value,sel=$("photo");sel.replaceChildren();
+ for(const [i,r] of d.data.entries()){
+   const [x,y]=modes.map(k=>r.cells[$(k).value]);
+   if({all:true,gain:!x.hit&&y.hit,loss:x.hit&&!y.hit,miss:!x.hit&&!y.hit,hit:x.hit&&y.hit,reverse:x.reverse||y.reverse}[mode])
+     sel.add(new Option((i+1)+"　"+r.group+"　"+r.id,r.id));
+ }
+ if([...sel.options].some(o=>o.value===want))sel.value=want;
+ $("count").textContent=sel.length+" / "+d.data.length+"枚";render();
+}
+const [id,l,r]=location.hash.slice(1).split("/");
+$("run").textContent="実験015　"+d.run+"　開発資料・自動判定　全36条件";
+for(const [key,initial,fallback] of [["left",l,"A-OG-PG"],["right",r,"A-OGD-PG"]]){
+ for(const [k,label] of Object.entries(d.methods))$(key).add(new Option(k+(label!=="-"?"　"+label:""),k));
+ $(key).value=Object.hasOwn(d.methods,initial)?initial:fallback;
+}
+for(const k of [...modes,"filter"])$(k).onchange=()=>filter($("photo").value);
+for(const k of ["photo","pred","ref"])$(k).onchange=render;
+$("swap").onclick=()=>{[$("left").value,$("right").value]=[$("right").value,$("left").value];filter($("photo").value)};
+for(const [k,delta] of [["prev",-1],["next",1]])$(k).onclick=()=>{const s=$("photo");s.selectedIndex=(s.selectedIndex+delta+s.length)%s.length;render()};
+filter(id);
+</script>
+</html>
