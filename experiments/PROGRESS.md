@@ -143,3 +143,17 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B -u -X faulthandler -c "import sys;sys.path.insert(0,'experiments/016');import torch, transformers; from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor; import cpu_detection as c;c.main()" run
 & $p -B experiments/015/readiness/check.py --live
 ~~~
+
+## 2026-12-15 12:56 JST　棚の隣接と収納先を分離
+
+- [隣接と親](016/measurements/NEIGHBORS.md)は4条件×144枚、棚・本棚の36枚について乗せ替えや見切れへの診断も実行。再生とテスト8件が一致。低しきい値の隣接209→597組は同じ647提案を対応し直した差。間の品を飛ばした50組を保留できた条件も、実写での指標とは区別する。
+- 015 dev8-v1 のQは2,434件（全景48、局所2,378、記述から抽出8）が正常。Gが進行中。組み立てまでは288グラフの人手評価を始めない。自動進行は126段、倉庫・書籍・日用品の採点と再検証も追加。[追加の組合せ比較](015/factorial/README.md)の候補と実測を区別。
+- 016のCPU2実行は倉庫の共通語彙54/54、物流10語一括30/30が完了。1語ずつの84件を処理中、次に書籍216件。GPU実行とは別記。下記は各条件が揃った後に照合。book_regions の出力はCPU2専用とGPU専用で分ける。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/016/book_regions.py rank --cpu2
+& $p -B experiments/016/book_regions.py score --cpu2
+& $p -B experiments/016/devices.py rack
+& $p -B experiments/016/devices.py book
+~~~

@@ -19,10 +19,12 @@ POLICIES=["keep","prefer","require"]
 SIDES=["all","item"]
 
 
-def frames(group,condition):
+def frames(group,condition,prefix=""):
+    require(prefix in ("","cpu2-"),"unexpected device")
     settings=book.sampling(group)
     require(read(HERE/"measurements"/("book-plan-"+group+".json"))==settings,"unscheduled group")
-    a=Archive(HERE/"runs"/book.run_id(group))
+    a=Archive(HERE/"runs"/(prefix+book.run_id(group)))
+    require(a.cfg.get("device","cuda")==("cpu" if prefix else "cuda"),"device mismatch")
     require(a.cfg["sources"]==settings["photos"] and a.cfg["queries"]==settings["queries"]
             and a.cfg["selection"]=="fixed_"+digest(settings)[:20],"mismatched photos or prompts")
     results={}
@@ -84,16 +86,20 @@ def simulate(ranks,by_group):
                     yield dict(id=row["id"],method="/".join([g,row["method"],side,policy]),ranked=current)
 
 
-def execute(check):
-    dest=HERE/".local/book-regions-v1"
+def execute(check,prefix=""):
+    require(prefix in ("","cpu2-"),"unexpected device")
+    name=prefix+"book-regions-v1"
+    dest=HERE/".local"/name
     corpus=HERE/".local/book-crops-v2"
     require(sha(corpus/"ranks.jsonl")==read(corpus/"complete.json")["rankings"],"unfrozen OCR")
     queries=questions()
-    ranked=[x for x in rows(corpus/"ranks.jsonl") if x["method"] in ("all","union")]
-    require(len(ranked)==len({(x["id"],x["method"]) for x in ranked})==48,"OCR scope")
-    groups={g+"/"+c:frames(g,c) for g in GROUPS for c in TRIALS}
+    ranked=rows(corpus/"ranks.jsonl")
+    methods=sorted({x["method"] for x in ranked})
+    require(len(methods)==11 and all(x["id"] in queries for x in ranked),"OCR record")
+    require(len(ranked)==len({(x["id"],x["method"]) for x in ranked})==264,"OCR scope")
+    groups={g+"/"+c:frames(g,c,prefix) for g in GROUPS for c in TRIALS}
     trials=list(simulate(ranked,groups))
-    require(len(trials)==len(groups)*2*3*48,"missing condition")
+    require(len(trials)==len(groups)*2*3*len(ranked),"missing condition")
     content=gzip.compress(b"".join(packed(t)+b"\n" for t in trials),mtime=0)
     plan=dict(reference=digest(groups),inputs=sha(corpus/"ranks.jsonl"),questions=sha(MEDIA/"questions.tsv"),
               code={p.name:sha(p) for p in [Path(__file__),HERE/"book_run.py",MEDIA/"score.py",MEDIA/"rank.py"]},
@@ -132,10 +138,12 @@ def execute(check):
             print(k,c,cands["/".join(k.split("/")[:2])])
     summary=dict(seal=sha(dest/"complete.json"),truth=sha(MEDIA/"truth.jsonl"),results=detail,counts=totals,
                 coverage=cands,note="Word-IoU only. Detector coverage does not identify a book or verify a title.")
-    stored(HERE/"measurements/book-regions-v1.json",packed(summary)+b"\n")
+    stored(HERE/"measurements"/(name+".json"),packed(summary)+b"\n")
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("step",choices=["rank","score"])
-    execute(p.parse_args().step=="score")
+    p.add_argument("--cpu2",action="store_true")
+    a=p.parse_args()
+    execute(a.step=="score","cpu2-" if a.cpu2 else "")
