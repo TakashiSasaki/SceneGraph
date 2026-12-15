@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>開封記録を見直す　｜　実験016</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f2;color:#162f31;font:15px/1.65 "Yu Gothic UI","Meiryo",sans-serif}
+main{max-width:1250px;margin:auto;padding:22px clamp(14px,3.4vw,46px) 48px}
+header,.line,.links{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+header b{letter-spacing:.12em;color:#25695c;font-size:13px}
+a{color:#006a62;text-underline-offset:3px;overflow-wrap:anywhere}
+h1{font-size:clamp(23px,3.5vw,34px);line-height:1.35;margin:5px 0}
+h2{font-size:17px;margin:0}
+p{margin:6px 0}
+form,article,aside{background:white;border:1px solid #d2ded9;border-radius:14px;padding:18px}
+form{display:grid;grid-template-columns:2fr 1fr;gap:14px 20px}
+label{font-size:13px;font-weight:bold;display:block}
+select{width:100%;min-width:0;display:block;border:1px solid #92ada7;border-radius:7px;background:white;color:#153e3d;padding:10px 6px;margin-top:4px;font:15px "Meiryo",sans-serif}
+button,.button{display:inline-block;cursor:pointer;font:inherit;padding:7px 13px;border:1px solid #2d7167;background:white;color:#135447;border-radius:8px;text-decoration:none}
+button:hover,.button:hover{background:#def1e8}
+button.primary{background:#12594e;color:white;border:0}
+:focus-visible{outline:3px solid #e47518;outline-offset:3px}
+#question{grid-column:1/-1}
+#hint{grid-column:1/-1;font-size:14px;color:#37534d}
+#ref{margin:12px 0 0}
+.notice{margin:14px 0;color:#764b0a;background:#ffefd0;padding:10px 14px;border-radius:9px}
+#cols{display:grid;grid-template-columns:1fr 1fr;gap:21px}
+section,form label{min-width:0}
+section>div{margin:10px 0}
+.tone{font-size:13px;color:#48635f}
+article{position:relative;overflow:hidden;margin-top:12px;overflow-wrap:anywhere}
+article.best{border-color:#86b5a7}
+article h3{margin:0 0 11px;font-weight:600;font-size:16px}
+small{font-size:13px}
+.stamp{background:#e4efeb;border-radius:6px;font-weight:600;padding:3px 6px}
+.mark{background:#f5d475;color:#513800;padding:2px 6px;border-radius:6px}
+.pic{position:relative;display:block;background:#182b2c}
+.pic img{width:100%;display:block}
+.rect{position:absolute;outline:2px solid #fedd57;box-shadow:inset 0 0 0 1px #302411,0 0 0 3px #302411;pointer-events:none}
+.pic:hover .rect{opacity:.15}
+.links{margin-top:12px;font-size:14px;gap:8px 14px}
+details{padding-top:5px}
+summary{cursor:pointer}
+details p{max-height:220px;overflow:auto;white-space:pre-wrap}
+#controls{margin:17px 0}
+footer{border-top:1px solid #b5c7c1;margin-top:30px;padding-top:18px}
+dialog{border:none;border-radius:12px;width:min(94vw,910px);background:#192d30;color:white}
+dialog::backdrop{background:#061112be}
+dialog video{width:100%;max-height:62vh;margin:8px 0;background:black}
+dialog a{color:#aff5d5}
+dialog form{padding:0;display:block;background:none;border:none;margin-left:auto}
+#status{font-weight:bold}
+@media(max-width:690px){#cols,form{grid-template-columns:1fr}main{padding-top:15px}article,aside,form{padding:12px}.line{gap:10px}#cols{gap:28px}select{font-size:14px}}
+</style>
+<main>
+<header><div><b>実験016　／　開封映像 3本・30コマ</b><h1>開封記録を見直す</h1></div><a href="../../nested_media/gallery.html">全コマと出典を見る</a></header>
+<form id="choices">
+<label id="question">探したい場面を選ぶ<select id="q"></select></label>
+<label>先頭で同点になった候補の並べ方<select id="tie">
+<option value="id">コマID順</option><option value="full_english">全景と英語の質問</option><option value="full_ja">全景と短い日本語名</option>
+<option value="full_name">全景と短い英語名</option><option value="full_wrap">包みを問う時のみ4表現を平均、他は英語の質問</option>
+</select></label>
+<label>各方式で表示する枚数<select id="max"><option>3</option><option>5</option><option>10</option><option value="30">すべて</option></select></label>
+<div id="hint">読み込み中です。表示が変わらない場合はローカルのデータファイルを確認してください。</div>
+</form>
+<div class="line" id="controls"><button type="button" id="cycle">左右を入れ替える</button><label><input type="checkbox" id="reveal"> AIが選んだ参考コマと比較する</label></div>
+<aside id="ref" hidden></aside>
+<p class="notice" id="alert">モデルが示した候補です。収納場所や個数は映像で確認してください。</p>
+<div id="cols">
+<section><label>比較する方式 A<select id="left"></select></label><div id="a" aria-live="polite"></div></section>
+<section><label>比較する方式 B<select id="right"></select></label><div id="b" aria-live="polite"></div></section>
+</div>
+<footer class="tone">
+<p>同一の30コマに対して、登録した12問の保存済み順位を表示します。動画名や締切時刻は検索に渡していません。1コマに複数の候補がある場合は最上位の物体を表示します。黄色の枠はモデルが選んだ位置で、マウスを重ねると薄くなります。</p>
+<p>Q は Qwen3-VL-4B、G は Gemma 4 E4B、D は Grounding DINO Tiny。見直し用の動画は原本から切り出した無音の抜粋です。位置は原本の動画開始からの秒数で表示します。元動画は再生環境によってダウンロードされる場合があります。</p>
+<p>出典と利用条件は<a href="../../nested_media/gallery.html">作者別の一覧</a>に記載。Samsung Saudi Arabia と phlogister は CC BY 3.0、PSRUK Team は CC0。<a href="../ALL.md">集計と評価上の注意</a></p>
+</footer>
+</main>
+<dialog id="player"><div class="line"><strong id="title"></strong><form method="dialog"><button>閉じる</button></form></div>
+<video id="vid" muted playsinline controls></video>
+<div class="line"><span id="current"></span><button type="button" id="anchor">該当時刻に戻る</button><a id="original" target="_blank" rel="noopener">配布原本を開く</a></div></dialog>
+<script src=".local/data.js"></script>
+<script src="review.js"></script>
+</html>

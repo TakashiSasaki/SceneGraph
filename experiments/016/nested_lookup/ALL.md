@@ -47,3 +47,5 @@
 ~~~powershell
 .local/sgg-env/Scripts/python.exe -B -X utf8 experiments/016/nested_lookup/compare_outputs.py
 ~~~
+
+[2方式を並べてコマと前後の動画を比較する](inspect/index.html) ｜ [質問別の使い方と再検証](inspect/README.md)
