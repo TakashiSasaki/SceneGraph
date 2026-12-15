@@ -464,3 +464,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 - [素材一覧](016/MATERIALS.md)を実写36収録・単独写真178枚、合成486枚に更新。Open Imagesの[新しい56枚](016/objects_media/README.md)を再照合。個別127枠・明示不在42組。公式の正負の矛盾0。現物確認付き独立撮影0/24、独立質問0/240は引き続き別扱い。
 - [物品検出16条件](016/objects_transfer/README.md)を登録して再照合。1,232要求・896結果、CPUテスト16件成功。開発40枚で保存したD00の生配列400件からも再計算を確認。[関係の句の追試](015/phrase_diagnosis/SPATIAL.md)は2,400件中390件再利用、2,010論理要求を計画済み。両追試ともまだ新規推論前。
 - 124/1,222段が終端。箱内の公開写真30枚でQwenの直接個数30件は出力あり、グラフは17正常・13打ち切り。Gemmaを実行中。その後に両モデルの再判定、採点、DINOの収納写真への転用、開封30コマの処理へ進む。0件と未回答の区別を確認。実行記録 `.local/scenegraph-jobs/development-01/events.jsonl` を見る。再開時のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026年12月15日 17:54 JST　実際の出し入れ・ふりと時刻締切
+
+- [Perception Test](016/perception_media/README.md)から新規25本。取得、全17,540コマの復号、抽出1,204枚と既存RGBの完全一致0、[注釈の時刻差と1本の末尾例外](016/perception_media/alignment.json)まで確認。016は合計61収録、単独写真178枚、合成486枚。独立実写・人手審査の充足数は増えない。
+- [出し入れ試験](016/perception_eval/README.md)のDINO 6,200要求と単体408要求を凍結・再照合。CPUテスト19件通過。併用408件はDINOの結果が揃ってから具体的な候補を固定。GPU未実施。[時刻締切](016/k2_deadline/README.md)で不足する177枚も復元・登録。通常K2後に追加885要求を実行。[独立60枚の準備](015/pretest/README.md)は設定・素材を照合、選定未確定。実験016の[501行の確認](016/coverage_plan/PROGRESS04.md)は17:33時点の資料。
+- 126/1,249段終了。箱内30枚の最初の120応答は[再現確認](016/bin_media/graph_compare/failures/README.md)済み。DINO由来30件を加え、Qwen再確認の処理120件中61件が正常・59件は上流失敗。Gemma再確認中。全390件が終端したら報告の保存、バイト比較、初回120件との照合へ。再開は `.local/scenegraph-jobs/development-01/events.jsonl` と実プロセスを確認後、停止時のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。

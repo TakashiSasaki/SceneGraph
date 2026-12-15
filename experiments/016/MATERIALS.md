@@ -4,12 +4,13 @@
 
 ## 追加分を含む素材
 
-2026年12月15日現在、実験016で使う実写は**36収録と静止画178枚**（従来の52枚に箱内の初回30枚、別配置40枚、収納用品56枚を追加）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計486枚**。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)、[別配置40枚](bin_counts/holdout/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
+2026年12月15日現在、実験016で使う実写は**61収録と静止画178枚**（従来の52枚に箱内の初回30枚、別配置40枚、収納用品56枚を追加）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計486枚**。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)、[別配置40枚](bin_counts/holdout/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
 
 | 用途 | 数え方 | 画像や動画から確認できる範囲 |
 |---|---|---|
 | 室内・箱・手元・棚など | 下表の動画25収録＋[開閉・出し入れの5収録](storage_media/README.md) | 各収録内の時間順。頭部と両手首は視点違い |
 | 開封・箱の下段と包み | [再利用条件を確認した実写3本](nested_media/README.md)。30コマ、12問 | [端末の内箱や透明な小袋](nested_media/gallery.html)。[時刻を隠した検索](nested_lookup/)で直接写った物と親候補を区別 |
+| 出し入れと入れるふり | [Perception Test訓練用映像25本](perception_media/README.md)。CC BY 4.0、合計17,540コマから1,204枚を抽出 | [同時に物品と入れ物を拾えるか](perception_eval/PLAN.md)と[動作・最後の出し入れ](perception_eval/ACTIONS.md)。動作ラベルを使った開発用の選定 |
 | 卓上の多数の品 | [YCB-Video](household_media/README.md) の3系列の抜粋 | 1系列8枚。延べ120件の可視物体に位置と名前を対応させる |
 | 文字・棚・本・倉庫など | 下表の単独写真38枚＋[文字位置付き8枚](books_media/README.md)＋[倉庫6枚](rack_media/gallery.html) | 52枚。追加した写真の切り出しは新しい写真として数えない |
 | 収納用品10種類 | [Open Imagesの別の56枚](objects_media/README.md)。個別127枠・明示不在42組。[画像別の出典と利用条件](objects_media/credits.jsonl) | [検出条件の比較](objects_transfer/README.md)。各写真の未注釈の種類は不明。棚と本棚は区別 |
