@@ -87,7 +87,9 @@ def dispatch(plan):
             cmd=[sys.executable,"-B","-u",str(script),*job[1:]]
             logfile=queue/(f"{index:03d}-"+key[:10]+".log")
             with logfile.open("ab") as logstream:
+                # Windows otherwise defaults to cp932 on redirected output, including tracebacks.
                 child=subprocess.Popen(cmd,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=logstream,
+                        env={**os.environ,"PYTHONIOENCODING":"utf-8"},
                         stderr=subprocess.STDOUT,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
                 log(key,"start",job=job,child=child.pid,log=logfile.name)
                 result=child.wait()

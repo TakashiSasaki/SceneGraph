@@ -517,3 +517,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 [実測](016/perception_eval/RESULTS.md)の620枚6,200要求すべて成功。4条件2,480出力、1,000検索×3順位を再照合した。単語別の同時一致51/70、最終目撃の1位29/65、3位以内42/65。70動作の画像と公開注釈を確認できる画面を生成。元の比較は候補語と渡し方が同時に変わるため、同じ5語をまとめる620件を別登録した。動作試験の補助408件は元の50語群の候補を固定済み。独立実写評価0/24、独立質問0/240、人手審査未了。
 
 第2群60枚の実写は720/1,080件以上。次は集計・感度分析、5語の対照と再採点、段階認識の検証、015の40枚の関係推論。証拠は `016/perception_eval/predictions`、`016/perception_eval/last_seen/tables`、`.local/scenegraph-jobs/development-01/events.jsonl`。実プロセスと既存の出力を照合し、停止している場合のみプロジェクト直下で `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026-12-15 19:58 JST　実写の第2群の追試と再開
+
+[60枚の追試](016/objects_replica/score/README.md)は1,080/1,080要求成功、240出力を復元、元56枚と新60枚の採点と59枚での感度分析を再確認。追加で2個を拾ったが同じ写真。競合除外は7個を失った。元56枚の追試資料で全件一致の転記2箇所を訂正した。感度分析の保存後、記号を出力する際にCP932で停止したため、ログの出力をUTF-8に変更して未完分から再開。保存済み解析のハッシュは一致し、新規推論なし。別フォルダで再開時の重複防止と同じ文字の出力を検証した。
+
+現行PID 20252→24052、178/1,691段階。次は実写25本5語一括の620件、保存配列と先行14表の再照合、段階認識、015開発40枚の関係判定。動作試験には単語別ヒントの追加408件も登録した。証拠は `016/objects_replica/{record,score,sensitivity}/reports` と `.local/scenegraph-jobs/development-01/events.jsonl`。PIDと引数、最新の出力・台帳で確認し、未起動ならプロジェクト直下で `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
