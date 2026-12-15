@@ -589,3 +589,9 @@ Gemmaは00:18:53に11,646/13,534終端。ログのファイル更新日時と最
 - [比較画面と増減例](015/still_next/CHANGES.md)を保存し、2,629試行の根拠をたどって再集計とバイト一致を確認した。開発8枚で3テスト合格、両標本の画面で左右切替、絞り込み、画像の読込、幅380pxでの表示を照合。局所環境の `.local/still-evidence/dev40-v1.html` から開ける。再照合は `.local/sgg-env/Scripts/python.exe -B experiments/015/still_next/evidence.py dev40-v1`。
 - [収納24枚で試す6方式](016/still_storage/transfer/settings.json)を規則通り固定し、`routed.py check` で288件の台帳と照合。QはB-JQ-PQ、GはB-JG-PG、Q＋GはA-OQ-FG、Q＋DはA-OQD-PQ、G＋DはB-JGD-PG、三者はA-OQD-FG。収納での6方式の結果はまだない。
 - キュー193/1,808終了。次のBUD3が00:41:33に開始、最初の2/36条件完了。計時は各方式を個別に起動して開発8枚で行い、別試行の結果を使わない。`.local/sgg-env/Scripts/python.exe -B experiments/live.py` と `.local/scenegraph-jobs/development-01/193-d876d0e979.log` で確認。計時中に同じキューを起動しない。終了後は局所DINO・各単体の詳細・併用に進む。独立60枚は追加条件と分離照合の後。
+
+## 2026-12-16 00:55 JST　向きの失敗を全予測で調べる追試を登録
+
+[開発40枚の失敗分析](015/still_next/OBSERVATIONS.md)にDINO追加で改善した組、置き換えると外した組、同じ生の回答でも方向が変わった組を掲載した。[追試の登録](015/field_order/README.md)は元の物体・入力を照合し、JSONの辺の主語を先に出す場合を比較する。全36方式の変更と、同時生成・再確認の追加対照で1,760グラフ。計27,309要求を登録、説明欠測に伴う未実行1件も含む。登録ハッシュは `ae051ff0a814f9094c803a06ed37031ab7b4e8cd43d1af29f5f79814dc8a270d`。元の応答を再生した全1,760件のグラフ一致、模擬送信、差し替え検知、欠測の扱いを含む4テスト合格。追試の推論はこれから。
+
+キューに10工程を追加し193/1,818工程終了。既存の開発40枚の追加試験の後に単体と全景判定、収納・独立60枚を優先して後半に追加のDINO、全ペアでの連携を実施する。BUD3の独立計時は00:54:55に9/36方式の計測が終了し、10番目のA-D-FGが進行中。S3の±20%に入るかは全計時の後に確定する。確認は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。
