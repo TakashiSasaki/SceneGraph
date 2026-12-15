@@ -485,3 +485,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [開封実写30枚](016/nested_lookup/ALL.md)の台帳630件が終端。523正常、17打切り、15不正、上流失敗75。全4,704順位と入力・出力・採点の3表を再現。[同点試験](016/nested_lookup/shared_ties/)960順位と[56枚の競合210条件](016/objects_transfer/competition/)の追試を照合。人手による確認は未実施。
 - [別20配置](016/bin_counts/holdout/direct/)の直接個数はQ/G全80要求が正常。採点の再現成功。証拠は当該フォルダー内の `reports/bin-wisdom-direct-v1/`。開発実行列142/1,258段まで終了。現在は収納56枚の[複数語の比較](016/objects_transfer/batches/PLAN.md)1,008要求を進行。次は同条件の再集計・重なり照合、015の位置語、016の出し入れ。停止後にログ・プロセスと保存状況を照合し、稼働していない場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026年12月15日 18:57 JST　検出の語数と合成の高密度箱
+
+- [収納用品の語数](016/objects_transfer/batches/RESULTS.md)1,008追加要求は全件正常。既存1,120件を再照合し、672集約、重なりと公開正解による再集計を検証。[書籍24問の診断](016/book_graphs/diagnosis/README.md)は既存96応答から600順位を照合。前回の[箱内の別配置](016/bin_counts/holdout/direct/RESULTS.md)の全40枚の個別記録を追加。
+- [新しい合成箱32枚](016/dense_media/README.md)を取得。20～33個体が見える24枚を含む。可視マスク695個体と非可視1個体を分け、元の画素と24種類のモデル名を照合。合成合計518枚。検出160要求・2,304集約、直接個数と種類別個数128要求の事前照合が終了し、実行列へ追加。実写の独立24場面と人手審査は引き続き未充足。
+- 実行列は148/1,266段が終了、015の[位置で選んだ物体ペア](015/phrase_diagnosis/SPATIAL.md)のDINO実測中。次はその再採点、合成の箱、出し入れ25本の順。証拠は `.local/scenegraph-jobs/development-01/events.jsonl` と各実験の台帳。停止時にプロセス・イベント・生データを照合し、未起動の場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
