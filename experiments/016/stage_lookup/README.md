@@ -29,12 +29,12 @@ $d = 'experiments/016/stage_lookup'
 & $p -B "$d/test_lookup.py" -v
 ~~~
 
-元の登録を別環境で復元するときは、台帳の作成日時を含む manifest.json のハッシュが変わる。新規IDで別試行として管理する。進行中の実行列とは重複して起動しない。登録済みの例を下に示す。
+R5の検出では同一実行内の同一JPEGの保存に[ハードリンク](../r5_storage/)を使う。検出語ごとの個別の要求と生出力はそのまま残す。元の登録を別環境で復元するときは、台帳の作成日時を含む manifest.json のハッシュが変わる。新規IDで別試行として管理する。進行中の実行列とは重複して起動しない。登録済みの例を下に示す。
 
 ~~~powershell
 & $p -B experiments/016/stage_v2.py propose ego-k2-r5-Q-v2
-& $p -B experiments/016/resources_check/pre_d.py ego-k2-r5-Q-v2 --reserve-gib 20
-& $p -B experiments/016/stage_v2.py D ego-k2-r5-Q-v2
+& $p -B experiments/016/r5_storage/check.py ego-k2-r5-Q-v2 --reserve-gib 20
+& $p -B experiments/016/r5_storage/run.py D ego-k2-r5-Q-v2
 & $p -B experiments/016/stage_v2.py verify ego-k2-r5-Q-v2
 & $p -B "$d/lookup.py" ego-k2-r5-Q-v2 --save
 & $p -B "$d/lookup.py" ego-k2-r5-Q-v2
