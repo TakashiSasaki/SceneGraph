@@ -248,3 +248,17 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/016/household_rank.py solo
 & $p -B experiments/016/household_rank_score.py solo
 ~~~
+
+## 2026-12-15 14:22 JST　倉庫全126条件と日用品7条件での検索
+
+- 016 [実写14動画の入力](016/frame_inputs/README.md)全16,862コマを復号して照合。保存2,610枚と随時復元14,252枚。K2と順不同のK4は各2,100枚、同じIDと時刻の復元を点検。全コマのモデル推論は未了。
+- [倉庫](016/measurements/RACK_WINDOWS.md)で追加DINO推論1,920＋後処理720件正常。126×6の順位と2辞書で得失1,512件を再生。全範囲の同名抑制、個別10語・低しきい値の位置と種類は42→72/299。短辺32画素未満0/58。確認画面は2回生成してバイト一致、4,536通りを単体検査。生得点に戻って確認中。
+- [日用品の検索](016/measurements/HOUSEHOLD_RANK.md)はCPU144要求成功、1,764順位表×4手法、選別追試56,448件を再生。DINO商品語の個別検出とSigLIPでの画像選別で、得点順の先頭位置15/15、新しい順で最後の位置13/15、未注釈11/48に提示。テスト10件。画像特徴の再推論ではなく保存特徴からの順位再計算。SigLIPの設定IDの警告と実入力の検査を記録。
+- 015 辺の先頭項目変更でQ48件が完了、G処理中。直列キューは149段。混合条件にも日用品の順位・選別・表示を追加。再開は冒頭の手順で、結果の確認は次を使う。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/016/household_select.py solo score
+& $p -B experiments/016/rack_window_pairs.py
+node experiments/016/test_rack_window_view.cjs
+~~~
