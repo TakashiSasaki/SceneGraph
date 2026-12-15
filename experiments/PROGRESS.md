@@ -262,3 +262,12 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/016/rack_window_pairs.py
 node experiments/016/test_rack_window_view.cjs
 ~~~
+
+## 2026-12-15 14:24 JST　関係を主語から書く条件を照合
+
+- 015 [順序だけを変えた試験](015/pair_schema/README.md)で新規92/92件が正常終了し、元と合計184応答を照合。主語先行で正答の得失はQwen16件獲得・1件喪失、Gemma12件獲得・2件喪失。後者で自己参照5辺を除外。変更前後で問題のない応答だけの場合も報告した。
+- 日用品の項目順を切り分ける18要求の追試を自動実行中。実際の台帳は 016/schema_order/.local/household-schema-v1。次に反復、日用品の候補別再検査を行う。正解枠で項目順を変えない再実行との対照も準備中。正解を使わない通常のグラフとは別。直列キューが動いている間の再実行は不要。
+
+~~~powershell
+& .local/sgg-env/Scripts/python.exe -B experiments/015/pair_schema/schema_probe.py score --verify
+~~~
