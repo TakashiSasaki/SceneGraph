@@ -194,14 +194,32 @@ core dev40-v1 dev40 linksQ linksG assemble
 015/detector_transfer/links.py dev40-v1 --verify-actual
 015/core_checkpoint/snapshot.py dev40-v1 --save
 015/core_checkpoint/snapshot.py dev40-v1
-016/frame_stage/first_retry/probe.py check
-016/frame_stage/first_retry/probe.py G
-016/frame_stage/first_retry/replay.py --save
-016/frame_stage/first_retry/replay.py
+015/still_next/report.py --handoff
+# Static-image development, after the requested planning boundary
+budget dev8-v1 budget-dev8-v1 dev8 core
+extra dev40-v1 dev40 localD
+extra dev40-v1 dev40 soloQ soloG soloAssemble
+extra dev40-v1 dev40 combineQ combineG combineAssemble
+015/dev_reports.py dev40-v1 detector
+015/dev_reports.py dev40-v1 core --save
+015/dev_reports.py dev40-v1 extras --save
+015/dev_reports.py dev40-v1 core
+015/dev_reports.py dev40-v1 extras
+015/core_checkpoint/snapshot.py dev40-v1 --verify-extended
+015/readiness/isolate.py dev40-v1 --save
+015/readiness/isolate.py dev40-v1 --check
+015/factorial/factorial.py score --blind --save dev40-01
+015/factorial/pilot/pilot.py dev40-v1 --blind --save dev40-01
+015/factorial/pilot/pilot.py dev40-v1 --blind --check dev40-01
 016/objects_transfer/record.py Q
 016/objects_transfer/record.py G
 016/objects_transfer/replay.py all --save
 016/objects_transfer/replay.py all
+# Remaining video and mixed experiments
+016/frame_stage/first_retry/probe.py check
+016/frame_stage/first_retry/probe.py G
+016/frame_stage/first_retry/replay.py --save
+016/frame_stage/first_retry/replay.py
 016/perception_eval/action.py solo Q
 016/perception_eval/action.py solo G
 016/perception_eval/action.py solo derive --save
@@ -293,27 +311,12 @@ ego ego-k2-v1 all prepare D
 016/k2_deadline/supplement.py replay tum
 016/k2_deadline/supplement.py build ego
 016/k2_deadline/supplement.py replay ego
-budget dev8-v1 budget-dev8-v1 dev8 core
 timeline box-k2-v1 ego ego_7115c084e3af K2 Q G verifyQ verifyG
 016/index_compare/compare.py box --save
 016/index_compare/compare.py box
 016/k2_rank/run_rank.py build box-vlm-v1 --source box-k2-v1
 016/k2_rank/run_rank.py replay box-vlm-v1 --original
 recognize public-v1 public all verifyQ verifyG
-extra dev40-v1 dev40 localD
-extra dev40-v1 dev40 soloQ soloG soloAssemble
-extra dev40-v1 dev40 combineQ combineG combineAssemble
-015/dev_reports.py dev40-v1 detector
-015/dev_reports.py dev40-v1 core --save
-015/dev_reports.py dev40-v1 extras --save
-015/dev_reports.py dev40-v1 core
-015/dev_reports.py dev40-v1 extras
-015/core_checkpoint/snapshot.py dev40-v1 --verify-extended
-015/readiness/isolate.py dev40-v1 --save
-015/readiness/isolate.py dev40-v1 --check
-015/factorial/factorial.py score --blind --save dev40-01
-015/factorial/pilot/pilot.py dev40-v1 --blind --save dev40-01
-015/factorial/pilot/pilot.py dev40-v1 --blind --check dev40-01
 recognize synthetic-all-v1 synthetic all Q G verifyQ verifyG
 016/render_rest.py render-v1 verifyQ verifyG
 016/extra_views.py extra-views-v1 verifyQ verifyG

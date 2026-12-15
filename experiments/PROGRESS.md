@@ -535,3 +535,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 [016の開発台帳第5版](016/coverage_plan/reports/progress-05/REPORT.md)では61収録・238写真・合成518枚を検算。先頭コマはQwen 16処理がすべて正常、全景と局所2件とも出力。Gemma 44処理中3件は物品名が閉じないまま打ち切り、両方の最終記録が不完全。[追加の18要求](016/frame_stage/first_retry/README.md)を登録・再確認し、CPUの模擬試行検査に合格。公式Validから別に[動画25本を選定](016/perception_valid/PLAN.md)し、10本取得・復号済み。未使用の実写と質問を人が審査する最終試験は未完了。
 
 187/1,698段階が完了し、`015/runs/dev40-v1/tasks.jsonl` にQwenの関係判定13,535件が登録された。20:18:08時点で270件終了、1件は元工程が失敗、残りは処理中または予定。次はGemmaの関係判定・グラフ作成、元の要求と突合、追加前の保存。元の入力と別の25本の復号・重複検査を並行する。PID 20252→24052、子22384→22192と `.local/scenegraph-jobs/development-01/events.jsonl` を照合し、プロセス停止時のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026-12-15 20:29 JST　現在の40枚の後は静止画を優先
+
+ユーザーの追加指示で、継続時は[残りの計画](REMAINING.md)を先に読む。現在の `core dev40-v1 dev40 linksQ linksG assemble` は継続。20:29にQwen 13,535件中1,483終了、13再利用、1前段失敗。Gemmaと組み立ては未着手。続けて要求照合、追加前の保存・再照合、[自動集計](015/still_next/README.md)を実行し、次のGPU処理の直前で区切る。再開後の先頭に静止画の既存19工程を移し、元の予定に削除や重複なし。総工程1,699。計画の確認中は後続の大量実行を開始しない。集計時の `paused` は意図したもの。照合に失敗した場合は `error` として扱う。
+
+[追加実写の公式検証用25本](016/perception_valid/media/README.md)の取得・復号で計86収録、写真238枚、合成518枚。新規の実写25本は18,062コマ、1,237枚の抽出で先行25本との1,489,348組の画像比較に一致・近似候補なし。検出640枚の推論は保留。[実写1枚の全60処理を点検](016/frame_stage/first_audit/README.md)し、[再分割なし・1段・2段の比較](016/frame_stage/depth/RESULTS.md)も保存。3Dの全組み合わせは設計案まで。新しい大規模な追試は追加実行していない。
