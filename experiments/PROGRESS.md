@@ -609,3 +609,11 @@ BUD3は02:37:32に36/36完了。8枚ずつ、起動・終了を含む各方式�
 H09は40枚を走査。照会の発生した29枚を合わせて209要求（Qwenの候補に対して140件、Gemmaに対して69件）、新規192件、同一入力の再利用17件が全て正常。対象となる候補がなかった画像も残す。この時点では関係の改善は未採点。ログは `.local/scenegraph-jobs/development-01/194-1fc584bfc5.log`、dev40-v1のイベント101,203まで。
 
 195/1,818工程終了。02:49:23にsoloQが始まり、X01の自由形式の先頭例でJSONの構文エラーを確認。エラーとして保存し、他のバリエーションを進めている。soloQ・soloG・soloAssembleは同じ工程。続いて併用条件に進む。`.local/sgg-env/Scripts/python.exe -B experiments/live.py`、`.local/scenegraph-jobs/development-01/195-d5d1e650b2.log`、`experiments/015/runs/dev40-v1/attempts.jsonl` で更新時刻を確認する。
+
+## 2026-12-16 06:24 JST　Qwenの単体追加試験を確認
+
+02:49:23～06:19:41、Qwenの40枚・10,960要求を処理。新規9,869、再利用1,091。正常10,874、形式不正39、打ち切り47。X12は1,314件すべて新規。Gemmaは06:19:41に開始。同じキューの工程195で継続中。終了済み工程195/1,818。画像ごとに要求数を動的に決めるため、要求の処理割合と終了画像数を区別する。
+
+[Qwenの保存応答の診断](015/plain_replay/README.md)で元の失敗を保ち、X01の出力項目名だけを統一すると、物体の取り出せた画像が0→29、両端一致が0→27、正例の関係は0→0。形式試験と元の採点は別。追加の打ち切り47件すべてで上限と連続8語の反復を確認。別条件の効果は採点後に確認する。2テスト合格、1,709件の長さの表とX01の40件の再計算が一致。
+
+次は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` でsoloGとsoloAssembleの終了を確認。`experiments/015/plain_replay/replay.py G --save` と `length.py G --save` を実行し、`--save` なしで照合する。続く併用試験の出力と単体の分離を検査する。
