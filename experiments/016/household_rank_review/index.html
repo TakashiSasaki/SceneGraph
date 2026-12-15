@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; img-src 'self' file:; style-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>日用品の検索結果を確かめる｜実験016</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="evidence.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header><div class="page">
+  <div class="top"><span>実験 016　 /　YCB-Video</span><span>開発用　・　静止画 24 枚</span></div>
+  <h1>日用品の検索結果を確かめる</h1>
+  <p>各収録の8コマで、21種類のどの品物がどこに写ったかを確認します。注釈のない組では、物品の有無を判定できません。</p>
+</div></header>
+<main class="page">
+<noscript>このページの表示にはローカルの JavaScript が必要です。</noscript>
+<section class="controls" aria-label="検索条件">
+  <label>候補を作った方法<select id="source"></select></label>
+  <label>順位の付け方<select id="method"><option value="siglip">画像順（SigLIP）</option><option value="fusion">統合順（3方式）</option></select></label>
+  <label>残す候補<select id="gate"><option value="any">全候補（any）</option><option value="photo">画像で一致（photo）</option><option value="both">画像と文で一致（both）</option></select></label>
+  <label>優先する順序<select id="mode"><option value="score">得点の高い順</option><option value="recent">新しいコマ順</option></select></label>
+</section>
+<p id="scope"></p>
+<section id="numbers" aria-label="選択条件の集計" aria-live="polite"></section>
+<div class="layout">
+<aside>
+  <h2>品物 × 収録</h2>
+  <p class="small">マスを選ぶと照合する画像が切り替わります。</p>
+  <div id="matrix"></div>
+  <p class="small">◎ 最終コマで一致　○ 以前に一致<br>× 位置違い　保留 候補なし<br>注釈外は「？」が提示あり、「—」が提示なし</p>
+</aside>
+<article aria-label="画像の照合">
+  <div id="case" aria-live="polite"></div>
+  <div id="timeline"></div>
+  <section><h3>同じ問いで絞り込みを比較</h3><div id="compare"></div></section>
+  <div class="examples"><h3>比較する例</h3>
+    <a href="#product/siglip/photo/score/y049/3/1">検出名と位置の違い</a>
+    <a href="#product/siglip/photo/recent/y049/3/1">新しい順でも最後のコマを逃す</a>
+    <a href="#product/siglip/photo/recent/y059/2/1">最後のコマで位置違い</a>
+    <a href="#gemma/fusion/any/score/y049/13/1">画像で絞ると変わるボウル</a>
+    <a href="#product/siglip/photo/score/y049/2/1">注釈外のクラッカー箱</a>
+  </div>
+</article>
+</div>
+<section class="notes">
+<h2>結果を読むときの注意</h2>
+<p>21語 × 3収録のうち、可視注釈があるのは10種類の延べ15組。枠の重なり（IoU）が0.50以上なら位置一致です。最後は、抽出した8コマのうち最後に可視注釈があるコマを指します。時刻は30 fpsからの換算値です。全編での最終時刻や現在の所在は分かりません。</p>
+<p>画像順は切り出しと英語の商品句の類似度を使います。統合順は語句の一致、E5、SigLIPの順位を合算します。画像で一致とは、各枠に対して21語の中で指定語が単独1位になること。画像と文で一致には、候補の記述と日本語名を比べるE5でも単独1位であることが必要です。得点の下限はありません。画像順と画像による絞り込みは同じ得点を使います。</p>
+<p>I2 の原質問を使用。商品名は登録リストで日本語名と英語名を直接対応させました。検出時にも商品句を与えた条件があり、自由な商品名の認識や質問文の理解を測る試験ではありません。公開注釈で選んだ標本を使った事後比較です。</p>
+</section>
+</main>
+<footer class="page"><a href="README.md">照合手順</a><a href="totals.tsv">84条件の集計</a><a href="queries.tsv">各問の根拠</a><a href="../household_media/README.md">出典と標本の選び方</a><a href="../household_media/YCB_LICENSE.txt">YCB-Video の権利表示</a></footer>
+</body></html>
