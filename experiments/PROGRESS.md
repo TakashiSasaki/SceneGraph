@@ -299,3 +299,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [倉庫](016/rack_small/)は元126条件と追加48条件を再生。小型58枠のうち、位置が合う生候補54件、元のしきい値を通過0件。0.05超・指定語と同義語で22件、左側予測837個に対して正解71個。9テストを確認。原本と別に保存。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/rack_small/audit.py`。
 - 日用品の再確認600件中Qwen 300件の応答正常、Gemma進行中。次は台帳と出力照合。保存したSigLIPを使い、同じ150枠に対するカタログ21語の最大類似度と、各視点でQwen・Gemmaとの多数決、SigLIPに1者以上が同意、両VLMが同じ商品名の時のみそれを優先する対照も測る。開発データでの追加分析とする。位置で先に対応した固定枠での名前比較と、日本語での検索成功を分ける。キューの再開先に変更なし。
+
+## 2026-12-15 14:41 JST　日用品の未回答原因の追試
+
+- Gemmaの一部が512トークンで打ち切り。起動は --reasoning off だが回答欄が空で別欄に出力がある例を実ログで確認。全600件の初回結果を維持し、[追加72件](016/measurements/HOUSEHOLD_LIMIT.md)を別試験として登録する。全景と切り出しの両方で各3群×4件、変更なし・上限増加・予算ゼロ。途中結果104件の別ディレクトリで計画72行を二度組み立て、重複0、送信0。単体試験3件と、固定枠14方式の4試験に合格。SigLIP 150枠に同率1位なし。
+- 164段のキューを再検証。再確認600件の後に商品名・投票の再集計、追加の要求登録、015正解枠160件、016グラフ21枚、追加72件、本棚と倉庫が続く。未到達を実績に含めない。再開時には `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3` と `Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1` を確認する。
