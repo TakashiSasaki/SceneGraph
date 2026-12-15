@@ -315,3 +315,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [収納の履歴検査](016/storage_replay/README.md)の表と、u05の24.1秒時点でx・yの直接確認時刻が分かれることを再現。AIの仮注釈による86時点の試験。5本の経過10問×4条件で最終観測とほか1枚の引用は初回2・事後分類1。次は画像を共通にして前後の根拠を求める対照。日用品の再確認460件以上が終端。実写独立と人手の判定不足は継続。
 - `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/016/storage_replay/run.py --query u05 x 24100000000` と同じコマンドで x を y に替えたもの。全表の照合は --query 以降を外す。
+
+## 2026-12-15 14:52 JST　箱内30枚と日用品の照合完了、015順序追試へ
+
+- [日用品の再確認](016/measurements/HOUSEHOLD_RECHECK.md)は600試行、正常553・打ち切り47。送信と応答を再生し、14方式×4条件×21問、全収録と最後の位置を再集計。再現のコマンドは同報告に記載。追加の上限72件は登録済み。
+- [実写](016/MATERIALS.md)は33収録、静止画52＋30枚、合成486枚。箱の中の写真で150回のDINOと90出力、270件の割当の再計算が完了。正しい位置と数量がそろうのは12件上限の1枚だけ。再照合は `.local/sgg-env/Scripts/python.exe -B experiments/016/bin_media/bin_eval.py both`。独立実写の現物照合は0/24。
+- [015の二要因の開発例](015/factorial/pilot/RESULTS.md)を記録。試験コードの40枚での再適用と[収納の根拠の追加40件](016/storage_replay/prompt_trial/)を含めて183段。015の正解枠160件に移行。次は採点、016残り21枚、上限、収納の順。現在位置は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3` で照合。
