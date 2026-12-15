@@ -111,3 +111,9 @@
 - [実写の箱](016/measurements/BOX.md)で box-gap-v1 のD処理4,590件正常、その他の予約6,120件は未実行。K2の60枚と合わせて570枚、通常・低閾値の14組を集計。照合は `.local/sgg-env/Scripts/python.exe -B experiments/016/replay_temporal.py box-temporal-full-v1 --full` で17ファイル一致。単発でボトルの候補が増えたが、手元に見える例を確認。[再判定](016/bottle_check.py)は41枠×8通りの328件を事前登録。終了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/bottle_report.py --publish`。[人手用資料](016/bottle_review/README.md)は未記入。
 - [モデル分離の監査](015/isolation/README.md)では smoke-v1 の単体14・併用22を再構築、dev8は基礎136件を照合。dev8の4,868要求と288グラフは未実行。[独立時の仮台帳](015/preflight/README.md)は5,360行を照合。凍結ファイルは作成せず、独立の推論は未開始。実装済みの[独立追試用実行器](015/test_extensions/README.md)を使う。BUD3は開発8枚で36条件すべてを対象に変更、--plan-only の確認済み。
 - キュー87段、親19868で order-v1 実行中（11:51時点28/72）。次は render-v1 残り138枚、extra-views-v1 全54枚、bottle-check-v1 のQとG、入れ子の単語別・タイル、dev8リンク計算。プロセス・events・各runのsummaryと直近のattemptを確認。停止時の再開は先頭の手順。order-v1 完了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/order_eval/evaluate.py --publish` 、同じCLIの --check。3Dの通常検出は[全144枚の採点](016/render3d_eval/README.md)、[DINOの脱落診断](016/render3d_eval/DINO_LOSS.md)と検索のrank、scoreへ進む。
+
+## 2026-12-15 12:01 JST　属性順完了、可視マスク付き公開実写
+
+- [出力項目順](016/measurements/ORDER.md)は新規72要求と基準24要求を別集計。派生54正常、6形式不備、12打ち切り。実写・合成の送信内容を再照合。入れ子でGemmaの両方の順序変更では収納辺13/66、物品と名称0/20。正式な原応答を上書きしない。
+- [YCB-Video](016/household_media/README.md)から物体注釈付き実写3場面各8枚・240マスクを抽出して検証。公開33収録。21問と別表現21文を固定し、[商品検索](016/measurements/HOUSEHOLD.md)・[可視枠の採点](016/household_eval/README.md)の対照を再現確認。実写の検出と検索の値は未計測、独立した現物確認と人手審査は未着。
+- GPU開発キューは100段、親19868。render-v1 D は138枚中37枚付近。次は追加54枚、ボトルの再確認、YCB-Videoの5語彙、入れ子単語別・タイル、dev8の推論。別途CPU集計を待機中。保存先は render3d_eval/reports/detectors-144-v1、同 dino-loss-144-v1、measurements/search3d-all-d-v1.json と household_eval/reports/d-v1。再開時は実行中プロセス、キュー、各要求・試行とファイルの有無を確認する。未完の推論の再開は冒頭の手順。

@@ -55,3 +55,11 @@ uv pip install --python .local/sgg-env/Scripts/python.exe --target experiments/0
 ## 追加した立体配置の合成データ
 
 [3D画像と再現手順](render3d/README.md)には8種類×3配置、3時点、全景・近景の144枚がある。[別の設問群](render3d_queries/README.md)は原文240問と同じ意味の別表現240文。倉庫と入れ子は追加の撮影視点を独立した条件とする。原本30収録、実写38枚、簡略図288枚と分けて評価する。ユーザーの指定に基づき合成で不足条件を補い、撮影の死角・モデルの検出漏れ・検索処理の不具合を切り分ける。実環境での独立した成功率は引き続き未測定。
+
+## YCB-Video の可視領域付き実写
+
+[原著者のリポジトリ](https://github.com/yuxng/YCB_Video_toolbox)と[BOPでの配布](https://huggingface.co/datasets/bop-benchmark/ycbv)から、公開データのうち3収録の24枚を追加した。[ライセンス](household_media/YCB_LICENSE.txt)と[取得記録](household_media/provenance.json)を保管した。公開実写はこれで33収録と単独写真38枚。追加分を24の独立場所として数えない。
+
+- [選定表](household_media/selection.json)の12収録のうち、箱と缶の双方があり、一部の物がほとんど隠れるものを選んだ。撮影した部屋や個体の独立性は未確認。各収録で4区間×連続2枚。連番からの換算時刻を用い、実時刻が記録されている映像とは区別する。
+- [入力](household_media/inputs.jsonl)から分離した[公開正解](household_media/truth.jsonl)には、120物体コマに対する可視領域と投影領域の二値マスク各120枚がある。画面内投影に対して見えている面積は6件が半分未満、うち2件が1割未満。投影が一部画面外の4件やマスク間で重なる画素もあり、各個体を別々に照合する。現物の持ち出しや箱の親子関係の正解を与えるデータではない。
+- [検出の5条件](household_run.py)と[日本語の設問](measurements/household-questions.json)を推論前に分離して保存。[検索の比較方法](measurements/HOUSEHOLD.md)を参照。

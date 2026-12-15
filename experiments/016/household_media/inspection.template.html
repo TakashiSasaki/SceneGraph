@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>実写の可視範囲｜実験016</title>
+<style>
+:root{font:16px/1.6 "Yu Gothic UI",Meiryo,sans-serif;color:#143841;background:#f4f5ef}*{box-sizing:border-box}body{margin:0}
+header{background:#143841;color:#fff}main,header>div{max-width:1130px;width:94%;margin:auto}
+header>div,.controls,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0}header span{margin-left:auto;font-size:14px}b{font-weight:650}
+h1{font-size:24px;margin:0}small,footer{font-size:14px}select,button{font:inherit;color:inherit;background:white;padding:6px 10px;border:1px solid #a0b7b6;border-radius:6px;cursor:pointer;max-width:100%}
+#item{min-width:200px}button:hover,select:hover{border-color:#0a706a}button:disabled{opacity:.5}a{color:#036553}
+.facts{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1px;background:#dbe2db;border:1px solid #dbe2db;border-radius:8px;overflow:hidden;margin:0 0 14px}
+.facts>div{padding:12px 18px;background:#fff}.facts strong{font-size:22px;display:block}.facts>div:nth-child(2){background:#e3f4ee}
+.grid{display:grid;gap:20px;grid-template-columns:2fr 1fr;align-items:start}.grid>div{min-width:0}
+figure{margin:0;overflow:hidden}figure>a{display:block;position:relative}img,svg{width:100%;display:block}svg{position:absolute;inset:0;pointer-events:none}
+figcaption{padding:5px 0;font-size:14px}#show{margin-left:auto}#marks{accent-color:#036553}footer{margin:16px 0;border-top:1px solid #cfdbd5;padding:14px 0}
+@media(max-width:760px){.facts,.grid{grid-template-columns:1fr}.facts>div{padding:5px 10px}.grid>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#show{margin:0}}
+</style>
+<header><div><small>実験 016</small><h1>実写の可視範囲</h1><span>YCB-Video　3場面・24枚・120件</span></div></header>
+<main>
+ <div class="controls"><select id="frame" aria-label="コマ"></select><button id="prev">← 前</button><button id="next">次 →</button>
+ <select aria-label="物体" id="item"></select><label id="show"><input type="checkbox" id="marks" checked>矩形を表示</label></div>
+ <div class="facts"><div><small>物体と画面内の画素数</small><strong id="object"></strong><small id="pixels"></small></div>
+ <div><small>画面内の可視率</small><strong id="ratio"></strong><small>可視画素 ÷ 画面内の投影</small></div>
+ <div><small>公開注釈の可視率</small><strong id="published"></strong><small id="outside"></small></div></div>
+ <div class="grid">
+ <figure><a target="_blank" rel="noopener"><img id="rgb" alt="元の写真"><svg id="overlay" viewBox="0 0 640 480"></svg></a>
+ <figcaption>水色の実線は可視部分、黄色の破線は全投影の外接矩形。クリックで原画像を開きます。</figcaption></figure>
+ <div><figure><a target="_blank" rel="noopener"><img id="visible" alt="可視マスク"></a><figcaption>可視部分のマスク</figcaption></figure>
+ <figure><a target="_blank" rel="noopener"><img id="whole" alt="全マスク"></a><figcaption>隠れた部分を含む画面内の全投影</figcaption></figure></div></div>
+ <footer>時刻は撮影開始からの概算です。BOP公開マスクは物体の姿勢・モデルと深度をもとに作られており、画素ごとの手描きや認識モデルの回答とは区別しています。<br>
+ Yu Xiang、Tanner Schmidt、Venkatraman Narayanan、Dieter Fox　PoseCNN / YCB-Video　BOP版　<a href="LICENSE.txt">MIT License と著作権表示</a></footer>
+</main>
+<script id="source" type="application/json">%%DATA%%</script>
+<script>
+const el=k=>document.getElementById(k),data=JSON.parse(el("source").textContent);
+const fmt=v=>(v*100).toFixed(2)+"%",count=v=>v.toLocaleString("ja-JP");
+const initial=location.hash.slice(1).split("/"),idx=data.findIndex(r=>r.id===initial[0]);
+data.forEach((r,i)=>el("frame").add(new Option(r.id+"　約 "+(r.ms/1000).toFixed(3)+" 秒",i)));
+function paint(){
+ const i=Number(el("frame").value),r=data[i],obj=r.objects[Number(el("item").value)];
+ el("object").textContent=obj.name;
+ el("pixels").textContent=count(obj.pixels)+" / "+count(obj.all_pixels)+" 画素";
+ el("ratio").textContent=fmt(obj.fraction);
+ el("published").textContent=fmt(obj.bop_fraction);
+ el("outside").textContent="画面外に "+count(obj.outside_frame_pixels)+" 画素";
+ for(const [field,path] of [["rgb",r.path],["visible",obj.mask],["whole",obj.full_mask]]){
+  const img=el(field);img.src=path;img.parentElement.href=path
+ }
+ el("overlay").replaceChildren();
+ if(el("marks").checked)for(const [dims,color,stroke] of [[obj.full_rect,"#ffe644","7 4"],[obj.rect,"#35ffff","none"]]){
+  if(!dims)continue;
+  const [x,y,b,c]=dims,box=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  for(const [n,v] of Object.entries({x,y,width:b-x,height:c-y,fill:"none",stroke:color,"stroke-dasharray":stroke,"stroke-width":2}))box.setAttribute(n,v);
+  el("overlay").append(box)
+ }
+ el("prev").disabled=i===0;el("next").disabled=i===data.length-1;
+}
+function show(i,key){
+ if(i<0||i>=data.length)return;
+ const r=data[i],old=key||el("item").selectedOptions[0]?.text;
+ el("frame").value=i;el("item").replaceChildren();
+ r.objects.forEach((o,j)=>el("item").add(new Option(o.name,j)));
+ const selected=r.objects.findIndex(o=>o.id===old||o.name===old);
+ el("item").value=selected<0?0:selected;paint();
+}
+el("frame").onchange=()=>show(Number(el("frame").value));
+el("item").onchange=el("marks").onchange=paint;
+el("prev").onclick=()=>show(Number(el("frame").value)-1);
+el("next").onclick=()=>show(Number(el("frame").value)+1);
+show(idx>=0?idx:10,initial[1]||"y050-o04")
+</script>
+</html>
