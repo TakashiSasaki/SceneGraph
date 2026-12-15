@@ -74,3 +74,7 @@ $d = 'experiments/015/phrase_diagnosis'
 ~~~
 
 [rank.py](rank.py)でD00を再構築し、既存のV03をraw.npzから再計算して全判定を照合。開発正例を開く前に全順位を[固定](reports/frozen.json)する。ranks.jsonl.gz 内にコマごとの枠、順位、元6組の句と割当、識別子を保存。[score.py](score.py)で初めて開発正例を読み、[従来の初回集計](../measurements/dev40-v1-detector.json)と画像別に照合する。上の手順は保存済み出力とバイト比較する。初回の作成時だけrank.pyとscore.pyにそれぞれ `--save` を付けた。開発結果を見た後の探索であり、事前に登録した元のV03や独立側の選抜は変更しない。
+
+## ペアの選び直し後の結果
+
+[選ぶ6組を変更した後の実測](SPATIAL_RESULTS.md)で、対象ペアを選択したのは3枚から22枚へ増加。方向と述語まで一致したのは3枚。同じ組に複数の関係を出した場合を別途集計した。
