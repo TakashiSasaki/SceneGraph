@@ -480,3 +480,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [公開56枚](016/objects_transfer/DETECTOR.md)の1,120要求が全て正常終了。生配列との再照合と集計のバイト再現成功。全1,232件のうちQ/G単独112件は別工程。主比較で127個体中52→68、不在ラベルへの候補38→37/42組。追加で[語をまとめる試験](016/objects_transfer/batches/PLAN.md)1,008件を固定して再照合し、[別配置の個数](016/bin_counts/holdout/direct/README.md)80件と共に実行列に追加。
 - 開発実行列は133/1,258段終了。開封3本の30コマのQwenから進行中。証拠は `experiments/016/nested_media/runs/nested-v1/tasks.jsonl` と `.local/scenegraph-jobs/development-01/events.jsonl`。次にQ/Gの再判定、検索結果の保存と再照合。前記の通り停止を確認した場合だけ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026年12月15日 18:47 JST　開封の検索と別配置の個数
+
+- [開封実写30枚](016/nested_lookup/ALL.md)の台帳630件が終端。523正常、17打切り、15不正、上流失敗75。全4,704順位と入力・出力・採点の3表を再現。[同点試験](016/nested_lookup/shared_ties/)960順位と[56枚の競合210条件](016/objects_transfer/competition/)の追試を照合。人手による確認は未実施。
+- [別20配置](016/bin_counts/holdout/direct/)の直接個数はQ/G全80要求が正常。採点の再現成功。証拠は当該フォルダー内の `reports/bin-wisdom-direct-v1/`。開発実行列142/1,258段まで終了。現在は収納56枚の[複数語の比較](016/objects_transfer/batches/PLAN.md)1,008要求を進行。次は同条件の再集計・重なり照合、015の位置語、016の出し入れ。停止後にログ・プロセスと保存状況を照合し、稼働していない場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
