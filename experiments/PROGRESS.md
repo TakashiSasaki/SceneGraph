@@ -4,12 +4,16 @@
 
 ## 現在位置
 
+[集計と例](RESULTS_IN_PROGRESS.md)と末尾の最新の時刻付き記録を参照。途中の表は記録時点の状態。現在の進捗はイベントと実ファイルを突合する。
+
+## 開始時の状態
+
 - 2026年12月15日 09:32 JST。実写素材をネットから取得し、合成データを併用。人手審査、独立した収納実写の全条件は未済。新しい状況は末尾へ追記。
 - C:\SceneGraph でGPU用実行器を使用する。監視は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3`、各 run の checks・tasks・attempts.jsonl と summary.json を実物照合。停止後の再開は `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。同じキューが生きていれば追加起動しない。次の子プロセスから保留するときは .local/scenegraph-jobs/development-01/pause を作る。
 - GPUはRTX 4070 Laptop 8188MiB、開始時0MiB、空きディスク約167GB。開始時に本実験の実行プロセスなし。旧40枚から再集計を確認。test分割から4群各15枚を確保。入力と正解の保存先は015/datasetとそのevaluation。独立推論は未実行。
 - 016の公開実写としてTUM RGB-Dの6本を取得（016/tum_sources.json）。室内・机・収納家具の撮影。現物正解や映像間の時系列は仮定しない。合成fixtureの台本を実測に含めない。
 
-## 工程表
+## 開始時の工程表
 
 | ID | 予定している範囲 | 現在 | 証拠・次の操作 |
 |---|---|---|---|
@@ -144,30 +148,19 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/015/readiness/check.py --live
 ~~~
 
-## 2026-12-15 13:48 JST　書籍の再読と進捗台帳の版を照合
+## 2026-12-15 12:56 JST　棚の隣接と収納先を分離
 
-- [全画面と切り出し](016/book_dino_read/REPORT.md)を各2,799件、2回実行。1語ずつ棚用の低閾値で全枠の再読9/24、書籍だけ7/24。全画面4/24。巻号で増分なし。画像処理の警告24件を除いた再集計も確認。位置・転写の一致数の変化は[集計](016/book_dino_read/warning-effects.json)に残した。
-- 015の進捗監査が素材指示追加によるGOAL.mdの差分を検出。旧版と[署名](015/coverage_plan/history/initial/sources.json)を保存し、署名差分がゴール文だけと確認。開発・独立の対象母集団と要求TSVが不変であることを照合。新版 pending-v2、dev8-core-01 を再照合し、coverage_plan 14件、readiness 10件のテスト合格。独立試験の凍結は行っていない。
-- 実行は日用品24枚のQwen後半。Gemmaも同じ設定で続け、失敗と空を別々に判定。進捗は静的な報告を上書きせず下記を実行。
+- [隣接と親](016/measurements/NEIGHBORS.md)は4条件×144枚、棚・本棚の36枚について乗せ替えや見切れへの診断も実行。再生とテスト8件が一致。低しきい値の隣接209→597組は同じ647提案を対応し直した差。間の品を飛ばした50組を保留できた条件も、実写での指標とは区別する。
+- 015 dev8-v1 のQは2,434件（全景48、局所2,378、記述から抽出8）が正常。Gが進行中。組み立てまでは288グラフの人手評価を始めない。自動進行は126段、倉庫・書籍・日用品の採点と再検証も追加。[追加の組合せ比較](015/factorial/README.md)の候補と実測を区別。
+- 016のCPU2実行は倉庫の共通語彙54/54、物流10語一括30/30が完了。1語ずつの84件を処理中、次に書籍216件。GPU実行とは別記。下記は各条件が揃った後に照合。book_regions の出力はCPU2専用とGPU専用で分ける。
 
 ~~~powershell
 $p = '.local/sgg-env/Scripts/python.exe'
-& $p -B experiments/015/readiness/check.py --live
-& $p -B experiments/015/readiness/check.py --check pending-v2
+& $p -B experiments/016/book_regions.py rank --cpu2
+& $p -B experiments/016/book_regions.py score --cpu2
+& $p -B experiments/016/devices.py rack
+& $p -B experiments/016/devices.py book
 ~~~
-
-## 2026-12-15 13:37 JST　CPU2の全再推論・照合終了
-
-- 016 CPU2は 216/216 要求、168/168 後処理。初期の失敗を別に保存。実写倉庫・書籍の全入力でCPUとGPUの両方の生配列を確認。[書籍](016/measurements/BOOKS.md)のDINO領域を優先する比較で、14,256件すべてでCPUとGPUの採点結果が一致。切り出しの実読取は別途照合中。
-- 015 [元の予測枠での向き](015/pair_roles/README.md)では主比較6条件×8枚を初回の生応答と照合。重複を除く対象23要求でQwenは逆4・別述語6・空2、Gemmaは逆8・別述語3・空0。別述語を逆向きに返した場合も空と区別する。正しい方向0。正解に照らして組を選ぶ追加69件は独立評価や通常処理の入力に戻さない。
-- 直列キュー139段、016の日用品24枚の説明・単体グラフを進行中。続いて単体検索・照合、015役割の追試、倉庫分割、[要求のキー順の診断](016/schema_order/README.md)、反復対策、日用品の再確認へ。キー順診断は先頭3コマ×2モデルの既存出力に対し18要求を登録。4096トークンを超えたものを正常な空出力と見なさない。
-
-## 2026-12-15 13:28 JST　開発8枚の固定36条件を完了、実写の単体処理を継続
-
-- 015 dev8-v1 の台帳 6,308/6,308 件が正常終了。うち再利用570。全288グラフ・関係4,868要求を2経路で原本から照合し、[正例の集計と比較](015/DEV8_GRAPHS.md)も再計算一致。4,868の内訳は全景96、局所4,756、文章16。QwenとGemmaで単体の物体検出にDを追加して全ペアを判定しても選択正例は0→0。[審査準備](015/readiness/.local/dev8-packet/blind/index.html)は700件、開発8枚・延べ1,335辺、審査済0件。別の生成経路と案件一覧・HTMLのバイト一致を確認。独立試験と費用比較は未了。
-- [倉庫の実写](016/rack_eval/README.md)で全3語彙×4条件×6枚のCPU・GPU各72件を再照合。GPUの1語ずつ低閾値は261候補で42/299、短辺32px未満は0/58。個数が合ったのに物が違う例は[中間報告](RESULTS_IN_PROGRESS.md)。[日用品の文字追跡](016/household_text/RESULTS.md)は1,080行・OCR4,404件を再生して照合した。長間隔で同じ語が読めた正解の両端0/885組。
-- [書籍](016/measurements/BOOKS.md)のGPUの9検出設定×11文字認識×2対象範囲×3順位処理×24問を再照合。最大4/24。CPU側は1語ずつが進行中。完了後に book_regions.py rank --cpu2 と score --cpu2、devices.py book を実施する。
-- キュー135段。現在は 016/household_run.py common Q G。冒頭でQwenの説明とグラフがともに上限4096に達した。初回グラフは完結した132辺の全てが自己参照、同じ辺が最多37件。失敗を維持し、3収録で各先頭1枚を取り、短い指示・反復抑制の24要求を追加。015の実際の候補で向きの追試69件も別登録。今の処理を二重に起動しない。ログが止まったら .local/scenegraph-jobs/development-01/events.jsonl と当該runの tasks.jsonl、attempts.jsonl、servers の進捗を突合する。
 
 ## 2026-12-15 13:04 JST　倉庫の小物を分割して再検出
 
@@ -182,16 +175,40 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/016/test_rack_tiles.py
 ~~~
 
-## 2026-12-15 12:56 JST　棚の隣接と収納先を分離
+## 2026-12-15 13:28 JST　開発8枚の固定36条件を完了、実写の単体処理を継続
 
-- [隣接と親](016/measurements/NEIGHBORS.md)は4条件×144枚、棚・本棚の36枚について乗せ替えや見切れへの診断も実行。再生とテスト8件が一致。低しきい値の隣接209→597組は同じ647提案を対応し直した差。間の品を飛ばした50組を保留できた条件も、実写での指標とは区別する。
-- 015 dev8-v1 のQは2,434件（全景48、局所2,378、記述から抽出8）が正常。Gが進行中。組み立てまでは288グラフの人手評価を始めない。自動進行は126段、倉庫・書籍・日用品の採点と再検証も追加。[追加の組合せ比較](015/factorial/README.md)の候補と実測を区別。
-- 016のCPU2実行は倉庫の共通語彙54/54、物流10語一括30/30が完了。1語ずつの84件を処理中、次に書籍216件。GPU実行とは別記。下記は各条件が揃った後に照合。book_regions の出力はCPU2専用とGPU専用で分ける。
+- 015 dev8-v1 の台帳 6,308/6,308 件が正常終了。うち再利用570。全288グラフ・関係4,868要求を2経路で原本から照合し、[正例の集計と比較](015/DEV8_GRAPHS.md)も再計算一致。4,868の内訳は全景96、局所4,756、文章16。QwenとGemmaで単体の物体検出にDを追加して全ペアを判定しても選択正例は0→0。[審査準備](015/readiness/.local/dev8-packet/blind/index.html)は700件、開発8枚・延べ1,335辺、審査済0件。別の生成経路と案件一覧・HTMLのバイト一致を確認。独立試験と費用比較は未了。
+- [倉庫の実写](016/rack_eval/README.md)で全3語彙×4条件×6枚のCPU・GPU各72件を再照合。GPUの1語ずつ低閾値は261候補で42/299、短辺32px未満は0/58。個数が合ったのに物が違う例は[中間報告](RESULTS_IN_PROGRESS.md)。[日用品の文字追跡](016/household_text/RESULTS.md)は1,080行・OCR4,404件を再生して照合した。長間隔で同じ語が読めた正解の両端0/885組。
+- [書籍](016/measurements/BOOKS.md)のGPUの9検出設定×11文字認識×2対象範囲×3順位処理×24問を再照合。最大4/24。CPU側は1語ずつが進行中。完了後に book_regions.py rank --cpu2 と score --cpu2、devices.py book を実施する。
+- キュー135段。現在は 016/household_run.py common Q G。冒頭でQwenの説明とグラフがともに上限4096に達した。初回グラフは完結した132辺の全てが自己参照、同じ辺が最多37件。失敗を維持し、3収録で各先頭1枚を取り、短い指示・反復抑制の24要求を追加。015の実際の候補で向きの追試69件も別登録。今の処理を二重に起動しない。ログが止まったら .local/scenegraph-jobs/development-01/events.jsonl と当該runの tasks.jsonl、attempts.jsonl、servers の進捗を突合する。
+
+## 2026-12-15 13:37 JST　CPU2の全再推論・照合終了
+
+- 016 CPU2は 216/216 要求、168/168 後処理。初期の失敗を別に保存。実写倉庫・書籍の全入力でCPUとGPUの両方の生配列を確認。[書籍](016/measurements/BOOKS.md)のDINO領域を優先する比較で、14,256件すべてでCPUとGPUの採点結果が一致。切り出しの実読取は別途照合中。
+- 015 [元の予測枠での向き](015/pair_roles/README.md)では主比較6条件×8枚を初回の生応答と照合。重複を除く対象23要求でQwenは逆4・別述語6・空2、Gemmaは逆8・別述語3・空0。別述語を逆向きに返した場合も空と区別する。正しい方向0。正解に照らして組を選ぶ追加69件は独立評価や通常処理の入力に戻さない。
+- 直列キュー139段、016の日用品24枚の説明・単体グラフを進行中。続いて単体検索・照合、015役割の追試、倉庫分割、[要求のキー順の診断](016/schema_order/README.md)、反復対策、日用品の再確認へ。キー順診断は先頭3コマ×2モデルの既存出力に対し18要求を登録。4096トークンを超えたものを正常な空出力と見なさない。
+
+## 2026-12-15 13:48 JST　書籍の再読と進捗台帳の版を照合
+
+- [全画面と切り出し](016/book_dino_read/REPORT.md)を各2,799件、2回実行。1語ずつ棚用の低閾値で全枠の再読9/24、書籍だけ7/24。全画面4/24。巻号で増分なし。画像処理の警告24件を除いた再集計も確認。位置・転写の一致数の変化は[集計](016/book_dino_read/warning-effects.json)に残した。
+- 015の進捗監査が素材指示追加によるGOAL.mdの差分を検出。旧版と[署名](015/coverage_plan/history/initial/sources.json)を保存し、署名差分がゴール文だけと確認。開発・独立の対象母集団と要求TSVが不変であることを照合。新版 pending-v2、dev8-core-01 を再照合し、coverage_plan 14件、readiness 10件のテスト合格。独立試験の凍結は行っていない。
+- 実行は日用品24枚のQwen後半。Gemmaも同じ設定で続け、失敗と空を別々に判定。進捗は静的な報告を上書きせず下記を実行。
 
 ~~~powershell
 $p = '.local/sgg-env/Scripts/python.exe'
-& $p -B experiments/016/book_regions.py rank --cpu2
-& $p -B experiments/016/book_regions.py score --cpu2
-& $p -B experiments/016/devices.py rack
-& $p -B experiments/016/devices.py book
+& $p -B experiments/015/readiness/check.py --live
+& $p -B experiments/015/readiness/check.py --check pending-v2
+~~~
+
+## 2026-12-15 13:56 JST　日用品の自由記述とグラフの照合
+
+- Qwen単体でR0とR1の各24枚を撮影コマ単位で再生。[応答の診断](016/measurements/household-failures-Q-v1.json)は打切り17・12件。R1は正常でも空10件、残る2枚で17枠・公開注釈との位置一致5件。最初のキーは24件全てedges。打切り12件のうち11件は読み取れた辺が全て自己参照。キー順の影響を別の試験で調べる。
+- [画像を選ぶ試験](016/measurements/household-frame-Q-v1.json)は21品×2方式×5検索で210行、各2表現一致。商品名優先の自由記述で先頭9/10問、対象収録内の最後の画像0/15。グラフの文字では5/10、5/15。位置を採点しない条件。全画像を全問に返す対照は最後15/15、注釈外の組に48/48回答。2種のテスト計8件が合格。
+- 実行中はGemma同24枚。142段のキューで単体の検索、失敗診断、位置照合のあと、015の向きの追加69要求と倉庫の分割へ続く。単体の集計が終わり次第、下記で再検査。直列のGPUは追加起動しない。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/016/household_failures.py both
+& $p -B experiments/016/household_frame.py score Q G
+& $p -B experiments/016/household_eval/audit.py common --conditions R1-Q R1-G --check common-r1-v1
 ~~~
