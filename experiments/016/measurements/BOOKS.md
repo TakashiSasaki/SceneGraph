@@ -55,6 +55,19 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/016/book_consensus.py score
 ~~~
 
+## CPUでの照合
+
+DINOの各問い合わせを[異なる装置でやり直した記録](devices-book-v1.json)。同じ8枚・同じ120要求。各装置の推論、入出力のハッシュ、再生成した枠を照合した。棚用語彙一括は通常の閾値でCPU 40枠、GPU 39枠、低閾値では59枠と57枠。1語ずつ、低閾値では両者465枠で同じラベルかつIoU 0.95以上の独立な組が465。位置や信頼度の完全な数値一致はない。
+
+[CPUの順位試験](cpu2-book-regions-v1.json)とGPUの順位試験で14,256件の質問ごとの採点は全て同じだった。上位以外の順序や文字どおりの検出値が同一という意味ではない。既存のOCR語を並べ替えた条件に限る。
+
+~~~powershell
+& $p -B experiments/016/book_regions.py rank --cpu2
+& $p -B experiments/016/book_regions.py score --cpu2
+& $p -B experiments/016/devices.py book
+& $p -B experiments/016/devices.py rack
+~~~
+
 既存の順位を維持し、両回の原本がある実行端末では book_replay.py で照合する。初回の実行器は履歴 b063fc14 にあり、当時の採点器のハッシュは保管してある。新規の作業コピーでは初回と同じ採点器を復元できるとは限らない。現行版の再集計には初回の出力は不要。
 
 ## 文字を読む前に見つけた本やケースを検索順位に使う
