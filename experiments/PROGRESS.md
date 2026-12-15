@@ -271,3 +271,15 @@ node experiments/016/test_rack_window_view.cjs
 ~~~powershell
 & .local/sgg-env/Scripts/python.exe -B experiments/015/pair_schema/schema_probe.py score --verify
 ~~~
+
+## 2026-12-15 14:29 JST　収録を指定しない検索と物体の出力順
+
+- 016 [3収録をまとめた検索](016/measurements/HOUSEHOLD_RANK.md)は10,584件の再生と3テスト合格。検索対象10品で1位の位置が合ったのはDINO商品語＋SigLIP画像選別で10品、該当収録の集合と各先頭枠まで合ったのは7品。元の収録別条件での5,292件も[別のコード](016/household_rank_review/README.md)で照合。
+- [日用品の出力順](016/schema_order/README.md)は元の6件に追加18要求のうち正常15・不正2・打切り1。残り21枚の2条件×2モデルは84件登録と設定再生まで。キュー155段のうち現在は日用品3枚の反復対策を実行中。次は候補150件×2視点×両モデルの再確認と検索、次に出力順の追加84件。要求と応答の保存先は016/schema_order/.local/household-schema-rest-v1。現在のキューと次の実行を突合してから再開する。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/016/household_global.py solo score
+& $p -B experiments/016/schema_order/run_household.py verify
+& $p -B experiments/016/schema_order/remaining.py check
+~~~
