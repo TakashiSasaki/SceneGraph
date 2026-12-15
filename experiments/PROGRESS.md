@@ -425,3 +425,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [DINO開封資料](016/nested_lookup/README.md)の270処理と1,248行を照合。通常条件183枠、包装3問の先頭が各25コマ同点。低閾値で314枠に増やしても位置・時刻は絞れなかった。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/nested_lookup/rank.py d score`。
 - 117/230段終了。進行中は `Get-Content experiments/016/photo_order/.local/photo-order-v1/tasks.jsonl -Tail 1`、56要求の後に採点と照合がある。
+
+## 2026-12-15 16:30 JST　開封画像の同点と書籍の隣接語を再検証
+
+- [同点の比較と8試験](016/nested_ties/)では切り出しの英語質問で1位が1→3/9問、枠面積の大きい順で上位3件が2→6/9問。[周囲の語と重複除去の14試験](016/book_context/)では巻数の指定枠を拾えても隣の本の語を使う例がある。
+- [出力順序の追試](016/photo_order/)の後半。初回の検出条件は変更せず別runで比較中。
