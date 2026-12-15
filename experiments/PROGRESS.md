@@ -452,3 +452,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [関係判定の予定](015/detector_transfer/README.md)を展開。27,069件中1件は上流の記述打ち切りで要求を送れない見込み。残る27,068件の相異なる入力は24,936件。開発8枚では4,868件の要求と実記録が一致した。40枚は未照合。
 - 121/1,211段終了。D00 40枚の処理完了、D01〜D08・V03は先頭12枚の処理終了。組み立て後の `experiments/015/detector_transfer/links.py dev40-v1 --verify-actual` を追加。実行列にあるため並列に起動しない。
+
+## 2026年12月15日 17:22 JST　開発40枚の検出を再現、箱内写真を処理中
+
+- [015 D00〜D08とV03の検出結果](015/DEV40_DETECTOR.md)。5,040回推論、80再利用、400集約。該当条件の初回結果を保存し、元の台帳から再現。公表不在の整合性と、8枚・残り32枚の内訳を再照合。境界の事後診断は[別表](015/detector_transfer/BOUNDARY.md)。1,440グラフの関係判定は未実施。
+- 123/1,211段が終了し、箱内30枚のQwenによる個数・グラフ一括生成を実行中。`Get-Content experiments/016/bin_media/graph_compare/.local/runs/bin-graphs-v1/tasks.jsonl -Tail 1` とディスパッチャのログを確認する。同じ実行列でGemma、両方の再判定、採点と再照合へ進む。
+- 追試の準備中。既存のD08の同位置再検出、V03のペア選択を診断し、015の独立60枚とは別に、新規の収納系公開写真で境界補正と冠詞の変更を検証する。
