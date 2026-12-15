@@ -1,0 +1,121 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>映像から物品を探す ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#142f36;font:15px/1.55 system-ui,sans-serif}
+main{max-width:1300px;margin:auto;padding:26px}header,.row,.meta{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+h1{font-weight:700;font-size:clamp(20px,3vw,29px);line-height:1.4;margin:3px 0}h2{font-size:18px;margin:0}
+.tag{color:#236b60;font-size:13px;font-weight:650;letter-spacing:.09em}
+form{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0 10px}
+button,select,input{border:1px solid #bfc9c3;background:white;font:inherit;color:inherit;border-radius:7px;padding:8px 13px}
+button{cursor:pointer;font-weight:620}button:hover{border-color:#107462}button.primary,button.active{background:#14554c;color:white;border-color:#14554c}
+input{flex:1;min-width:150px}select{min-width:200px}a{color:#135d64;text-underline-offset:3px}
+p{margin:6px 0 14px}.muted,small{color:#4d6367}#clips{display:flex;gap:6px;flex-wrap:wrap}#clips button{padding:3px 11px;font-size:14px;border-radius:30px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;margin-top:20px;align-items:start}
+.panel{background:#fff;border:1px solid #d7deda;border-radius:12px;padding:16px}
+#results{display:flex;flex-direction:column;max-height:54vh;overflow:auto;gap:6px;margin-top:12px}
+#results button{display:grid;grid-template-columns:74px 1fr;gap:12px;text-align:left;align-items:center;font-weight:500;padding:6px}
+#results img{width:74px;aspect-ratio:1.6;object-fit:cover;border-radius:4px}
+#results b{font-variant-numeric:tabular-nums}#results span{font-size:13px;overflow-wrap:anywhere}
+figure{position:relative;margin:0 0 10px;background:#192421;border-radius:9px;overflow:hidden;aspect-ratio:1.6}
+#still,video{width:100%;display:block;object-fit:contain}video[hidden],figure[hidden]{display:none}
+#marks{position:absolute;inset:0}#marks div{position:absolute;border:3px solid #fff490;box-shadow:0 0 0 1px #0007}
+#marks b{position:absolute;top:0;left:0;color:#231f12;background:#fff490;font-size:13px;font-weight:650;white-space:nowrap;padding:0 4px}
+.meta{font-size:14px;margin:8px 0}.row button{font-size:14px}#cursor{font-weight:700;font-variant-numeric:tabular-nums}
+#ticks{display:flex;align-items:end;gap:2px;width:100%;height:46px;margin:14px 0 0}
+#ticks button{padding:0;flex:1;min-width:2px;border:0;background:#bfcdc7;border-radius:3px}#ticks .hit{background:#328276}
+#ticks .active{background:#c75225;outline:1px solid #c75225}
+#explain{padding:10px 12px;background:#edf4f2;border-radius:6px;font-size:14px;margin:13px 0 0}
+footer{margin-top:16px;font-size:13px}
+@media(max-width:850px){main{padding:13px}.grid{grid-template-columns:1fr;gap:10px}.panel{padding:11px}#results{max-height:340px}#marks b{font-size:10px}}
+</style><main>
+<header><div><div class="tag">実験016　／　公開実写の点検</div><h1>映像から物品を探す</h1></div><span id="duration"></span></header>
+<form id="search"><input id="q" aria-label="品名" value="箱" placeholder="日本語か英語で品名を入力"><button class="primary">探す</button>
+<select id="choice" aria-label="検出条件"><option value="R2-D">DINO　基準 0.30</option><option value="R2-low">DINO　低しきい値 0.20</option><option value="R2-cap12">DINO　上限12件</option><option value="R2-geo">DINO　幾何規則を併記</option></select></form>
+<div id="clips"></div>
+<div class="grid"><section class="panel">
+<figure id="photo"><img id="still" alt="検索に使った元のコマ"><div id="marks"></div></figure>
+<video id="movie" controls preload="metadata" playsinline muted hidden></video>
+<div class="row"><span id="cursor"></span><div><button id="back">前のコマ</button> <button id="ahead">次のコマ</button></div></div>
+<div id="ticks" aria-label="時刻順の検出状況"></div>
+<div class="meta muted"><span>撮影開始</span><span>緑は候補あり　橙は表示中</span><span>終了</span></div>
+<div class="row"><button id="play" class="primary">前後3秒を再生</button><button id="freeze">静止画と枠に戻る</button><a id="original" target="_blank">原寸画像</a> <a id="raw" target="_blank">検出の記録</a></div>
+<p id="explain"></p></section>
+<aside class="panel"><h2 id="matches"></h2><p id="summary" class="muted"></p>
+<select id="sort" aria-label="並び順"><option value="last">最後に映った候補から</option><option value="first">古い候補から</option><option value="score">スコアが高い順</option></select><div id="results"></div>
+</aside></div>
+<footer class="muted">枠はモデルの検出候補です。同じ物が複数のコマに写るため、コマ数は物品数を示しません。検出されない場合も不在とは判定しません。時刻はこの映像の先頭からの経過です。
+<br><span id="credit"></span>　<a id="videoRef">元の左目映像</a> ・ <a id="manifest">出典と加工内容</a></footer>
+</main><script>
+const data=/*DATA*/{}, $=id=>document.getElementById(id),rows=data.rows,video=$("movie"),sec=t=>(t/1000).toFixed(3)+" 秒";
+let pos=0,found=[],byFrame=[],finish=Infinity,term="";
+const norm=s=>s.normalize("NFKC").trim().toLowerCase();
+$("duration").textContent=sec(rows.at(-1).t)+"　|　"+rows.length+" コマ";
+$("videoRef").href=video.src=data.video;$("manifest").href=data.refs;
+$("credit").textContent=data.credit+"　"+data.license+"　頭部カメラの左目映像を抽出";
+function text(tag,v){let n=document.createElement(tag);n.textContent=v;return n}
+function button(s,cb){let n=text("button",s);n.type="button";n.onclick=cb;return n}
+for(let s of ["箱","棚","本","台車","袋","ボトル","全候補"]){$("clips").append(button(s,()=>{$("q").value=s;query()}))}
+function current(row){return row.results[$("choice").value]}
+function query(keep=false){
+ term=norm($("q").value)||"全候補";
+ const names=new Set([term,...(data.aliases[term]||[])].map(norm));
+ byFrame=rows.map(r=>current(r).nodes.filter(n=>term==="全候補"||names.has(norm(n.label))));
+ found=byFrame.map((ns,i)=>({ns,i,score:Math.max(...ns.map(n=>n.score))})).filter(x=>x.ns.length);
+ found.sort((a,b)=>$("sort").value==="score"?b.score-a.score:$("sort").value==="first"?a.i-b.i:b.i-a.i);
+ $("matches").textContent="「"+term+"」の候補";
+ $("summary").textContent=found.length?rows.length+" コマ中 "+found.length+" コマで検出":"該当候補はありません。映像中の不在は未確認です。";
+ $("results").replaceChildren();$("ticks").replaceChildren();
+
+ for(const {i,ns,score} of found){
+   const entry=button("",()=>show(i));entry.dataset.idx=i;
+   const img=document.createElement("img");img.loading="lazy";img.src=rows[i].image;img.alt="";
+   const desc=text("span","");desc.append(text("b",sec(rows[i].t)),document.createElement("br"),
+     [...new Set(ns.map(n=>n.label))].join("・")+"　"+score.toFixed(2));
+   entry.append(img,desc);$("results").append(entry)
+ }
+ rows.forEach((row,i)=>{
+   const t=button("",()=>show(i)),n=byFrame[i].length;t.title=sec(row.t)+"　"+n+" 枠";
+   t.setAttribute("aria-label",t.title);t.style.height=n?Math.min(44,24+n*5)+"px":"12px";
+   if(n)t.className="hit";$("ticks").append(t)
+ });
+ show(keep?pos:(found[0]?.i??0))
+}
+function show(i){
+ pos=i;video.pause();finish=Infinity;video.hidden=true;$("photo").hidden=false;
+ const r=rows[i],record=current(r),list=byFrame[i],im=$("still");
+ $("back").disabled=i===0;$("ahead").disabled=i===rows.length-1;
+ $("cursor").textContent=sec(r.t)+"　元コマ "+r.frame+"　／　抽出 "+(i+1)+" 件目";
+ $("raw").href=record.src;$("original").href=im.src=r.image;
+ $("marks").replaceChildren();
+ for(let n of list){
+   const [x,y,x2,y2]=n.bbox,box=text("div","");
+   Object.assign(box.style,{left:(x*100)+"%",top:(y*100)+"%",width:((x2-x)*100)+"%",height:((y2-y)*100)+"%"});
+   const label=text("b",n.label+" "+n.score.toFixed(2));if(x>.72){label.style.left="auto";label.style.right="0"}
+   if(y>.90){label.style.top="auto";label.style.bottom="0"}box.append(label);$("marks").append(box)
+ }
+ const summary=list.map(n=>n.label+"（"+n.score.toFixed(3)+"）").join("、");
+ let note=record.status!=="ok"?"処理を確認できません。":list.length?
+   "検出候補　"+summary+"。数値は検出スコアです。個体と収納先は未確認です。":
+   "このコマには該当する検出枠がありません。物品の有無は不明です。";
+ if($("choice").value==="R2-geo"&&list.length){
+   const ids=new Set(list.map(n=>n.id)),label=id=>record.nodes.find(n=>n.id===id)?.label||id;
+   const edges=record.edges.filter(e=>ids.has(e.subject_id)||ids.has(e.object_id)).map(e=>
+    label(e.subject_id)+" → "+e.predicate+" → "+label(e.object_id));
+   note+="　枠の重なりによる関係候補　"+(edges.length?edges.join("、")+"。実際の収納や接触は未確認です。":"なし。")
+ }
+ $("explain").textContent=note;
+ [...$("ticks").children].forEach((t,j)=>t.classList.toggle("active",i===j));
+ for(let t of $("results").children)t.classList.toggle("active",Number(t.dataset.idx)===i)
+}
+$("search").onsubmit=e=>{e.preventDefault();query()};
+$("choice").onchange=$("sort").onchange=()=>query();
+$("back").onclick=()=>show(Math.max(0,pos-1));$("ahead").onclick=()=>show(Math.min(rows.length-1,pos+1));
+$("freeze").onclick=()=>show(pos);
+$("play").onclick=async()=>{
+   const s=rows[pos].t/1000;finish=s+3;$("photo").hidden=true;video.hidden=false;
+   try{video.currentTime=Math.max(0,s-3);await video.play()}
+   catch(e){show(pos);$("explain").textContent="再生できません。下の「元の左目映像」から原本を開けます。"}
+};
+video.ontimeupdate=()=>{if(video.currentTime>=finish){video.pause();finish=Infinity}};
+query();
+</script></main></html>

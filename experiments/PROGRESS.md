@@ -67,3 +67,18 @@
 - 016 synthetic-pilot-v1 は09:55:06から親12520がQ/Gを実行。09:58:16時点80試行（79正常、1打切り、88未実行）。次は tum-pilot-v1 のverifyQ/G。公開動画計25本のうち開発14本、独立候補11本。[素材と条件](016/MATERIALS.md)を参照。EgoVizの915枚はPNGと元画素を照合済み。
 - 公開OCR 190件、TUMの全画面30件は正常。TUMの検出領域87件に対する12方向のOCRは1,044件正常（960試行、84再利用）。`experiments/016/ocr_regions.py tum-crop-v1 tum-pilot-v1`。初回の本ではGがOpenCVを読めたが、OCRでは同じ文字列の一致なし。[点検ページ](016/.local/review-v1/index.html)で44画面を確認可能。分割した一人称映像は本ページに含めない。
 - 公開38枚の追加順位付けは public-rank-v1 でSentencePiece不足を検出し、依存を隔離導入。別run public-rank-v2を `.local/sgg-env/Scripts/python.exe -B experiments/016/rerank.py public-rank-v2 public-v1 R2-D R2-low R2-geo R2-cap12` で実行中。実行条件を分け、元の推論を変更しない。
+
+### 2026-12-15 10:14 JST
+
+- 015 blank-v1 全45件正常。[保存値](015/measurements/blank-v1.json)。単色3枚×10語の単語別DINOは0.30で29/30要求が枠を返した。Q/G物体列挙と同時生成は0件。自然画像の誤検出率への外挿を禁止。gold-dev40-v1 は待機。
+- 016 synthetic-pilot-v1 のDと単独Q/Gは104試行中100正常、Qの打切り2、形式不備各1、検証64件未実施。[DINOと単体](016/measurements/synthetic-pilot-v1-base.json)。public-rank-v2 は82件正常、再計算照合済み。[検索結果](016/measurements/RETRIEVAL.md)。
+- box-k2-v1 のDは10:10:07終了。60コマ540件正常、残り720件。R2の4条件240応答の元記録から照合。[時刻と枠](016/.local/box-trace-v1/index.html)は `.local/sgg-env/Scripts/python.exe -B experiments/016/timeline_review.py box-k2-v1 experiments/016/.local/box-trace-v1` を2回実行して一致。「箱」は基準48/60コマ、低しきい値51/60。box-requery-v1 は準備2件を完了、時刻制限18.967秒で追加3,150件を展開。[再検索](016/REQUERY.md)。
+- 016 の実写補助比較では登録済み36問と別表現36文、9方式の648順位列を CPU で生成。順位ハッシュ 5519c0d1c17cdc1de029b52883639170d41cb27e0f79d26ceaee0c12537c830c。別プロセス `.local/sgg-env/Scripts/python.exe -B experiments/016/independent_media/probe_eval/score.py probe-v1` で照合。人手確認は0、機材と現物を確認した24場面には含めない。
+- development-01 の親5136は tum-pilot-v1 のverifyG実行中。直近95試行、上流不成立11、未実施20。次は ego-pilot-v1 のD、gold-dev40-v1。[予定](development-01.txt)と `.local/scenegraph-jobs/development-01/events.jsonl`、子プロセスの終了と各 summary.json を照合してから `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。同じ処理の重複起動禁止。
+
+### 2026年12月15日 10:29 JST
+
+- 015 [2物体固定の診断](015/DEVELOPMENT.md)は160/160正常。正しい方向の回収は0～6/40、逆転9～18。追加の方向対照480要求を登録。CPUテストは015が52件、016が13件、補助検索8件と追加検出11件は別に成功。
+- 016 [TUM6枚の検証](016/measurements/PILOT.md)は終了。126件中97正常、8失敗、依存失敗21。Ego初回8枚は72/168。登録済み[実写補助試験](016/measurements/PROBES.md)の9条件、[分割](016/measurements/chunks-v1.json)、[自動変換](016/measurements/translation-rank-v1.json)の128トークン比較を実施。translate-probe-v1 は288件中252正常、36打切り。10:14の5519c0…は complete.json のハッシュ。順位列自体は3aedc4dce2a0907f0e01562bc770811d306f0651c6c86ca4c676d41070e441e5。実写補助試験は人手審査0件。
+- CPU親11496、子13012は11本から毎秒1枚を符号化中。停止を確認した場合の続きは `.local/sgg-env/Scripts/python.exe -B experiments/016/probe_video_index.py video-index-v1`。各12枚を保存し時刻と画素を照合して再利用。ログは `.local/scenegraph-jobs/video-index-v1.log`。公開資料を5収録追加。016/storage_mediaの頭部44枚と手首10枚を照合し、GPUキューへ追加。
+- GPUのscene-v1 はDが324/324正常、全756件中432未実施。box-requery-v1 は起動記録のsys未読込でD開始前に停止。旧設定は凍結、修正版は box-requery-v2 として起動。10:28:48 Dが125/570、I5・I6合計残3,025。キューは1段ずつ予定を再読込。次は storage-v1、translate-long-v1、direction-v1。再開は親6656と実子の終了・ログ・重複なしを確かめて `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。実行中に追加計算が可能でも、GPUは多重起動しない。
