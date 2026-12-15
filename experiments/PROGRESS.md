@@ -410,3 +410,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [検索画面](016/finder/.local/index.html)と[再構築・検索コマンド](016/finder/)を作成。3,349行、画像161枚、映像21ファイル。AI仮履歴は明示選択に限定。2回目の再構築は全バイト一致、13試験とNodeで7例・130参照を検査。実ブラウザーの表示・映像再生は未確認。
 - 110/230段完了。本棚再確認はGemmaへ進行。キューの次は書籍採点と開封動画の検出。
+
+## 2026-12-15 16:14 JST　全編検索で包みと印刷の混同を確認
+
+- [公開開封3本の全編](016/nested_video/)から1秒ごとに1,353コマ。22,291コマの時計と採用分の画素、36検索と分割対照を再現。3本目の末尾の復号警告は保存。[追加168検索](016/nested_cues/)は50文をCPUで符号化、順位と時刻を再照合。携帯ゲーム機の5時点は原画を再確認。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/nested_cues/cues.py verify`。
+- キューは110/230段完了。書籍8枚の再確認でQwen32件が終了し、Gemma処理中。
