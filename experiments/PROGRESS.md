@@ -294,3 +294,8 @@ Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3
 Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 & .local/sgg-env/Scripts/python.exe -B experiments/016/household_repeat_review.py score
 ~~~
+
+## 2026-12-15 14:36 JST　倉庫6枚の小型枠、日用品の追加対照
+
+- [倉庫](016/rack_small/)は元126条件と追加48条件を再生。小型58枠のうち、位置が合う生候補54件、元のしきい値を通過0件。0.05超・指定語と同義語で22件、左側予測837個に対して正解71個。9テストを確認。原本と別に保存。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/rack_small/audit.py`。
+- 日用品の再確認600件中Qwen 300件の応答正常、Gemma進行中。次は台帳と出力照合。保存したSigLIPを使い、同じ150枠に対するカタログ21語の最大類似度と、各視点でQwen・Gemmaとの多数決、SigLIPに1者以上が同意、両VLMが同じ商品名の時のみそれを優先する対照も測る。開発データでの追加分析とする。位置で先に対応した固定枠での名前比較と、日本語での検索成功を分ける。キューの再開先に変更なし。
