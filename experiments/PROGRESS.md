@@ -310,3 +310,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 - [開発用再集計](015/dev_reports.py)で015の開発8枚の検出・36条件と表のバイト一致を再確認。40枚ではDX直後に検出を保存し、追加試験まで終えた後に再照合、固定条件・追加試験の二度の採点、分離監査と二要因の審査準備へ進む。40枚の推論はまだ待機中。
 - 016の箱の全570枚中、K2の60枚を除く510枚はDINOのみ済み。追加で予約済み6,120件のQwen・Gemmaと再確認を実行する段を末尾に入れた。日用品の14方式の候補と根拠にも[閲覧用の出力](016/household_vote_view.py)を追加。175段の入力で重複なし。再確認は450件終端、残り150件の時点。次は送受信照合と日本語検索。再開前の確認先は前項と同じ。
 - 再集計の確認は `.local/sgg-env/Scripts/python.exe -B experiments/015/dev_reports.py dev8-v1 core` と末尾を `detector` にしたもの。
+
+## 2026-12-15 14:44 JST　取り出し後の過去検索
+
+- [収納の履歴検査](016/storage_replay/README.md)の表と、u05の24.1秒時点でx・yの直接確認時刻が分かれることを再現。AIの仮注釈による86時点の試験。5本の経過10問×4条件で最終観測とほか1枚の引用は初回2・事後分類1。次は画像を共通にして前後の根拠を求める対照。日用品の再確認460件以上が終端。実写独立と人手の判定不足は継続。
+- `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/016/storage_replay/run.py --query u05 x 24100000000` と同じコマンドで x を y に替えたもの。全表の照合は --query 以降を外す。
