@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>箱内の個体と注釈 | ZereData v1.2 · 実験016</title>
+<link rel="stylesheet" href="screen.css">
+<script defer src="inspect.js"></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M2 9 16 2 30 9 16 16ZM2 9v14l14 7 14-7V9M16 16v14M9 5.5l14 7"/>
+    </svg>
+    <span>実験 016　/　ZereData v1.2</span>
+    <nav><a href="#gallery">全32場面</a><a href="#guide">表示と出典</a></nav>
+  </div>
+  <h1>箱内の個体と注釈</h1>
+  <p class="sub">合成画像 32 枚　·　可視 695 個体　·　可視枠の差 7 件　·　非可視 1 件</p>
+</header>
+<main>
+  <section aria-label="枠の差と非可視">
+    <h2>枠に差がある個体と非可視の個体</h2>
+    <div class="issues">@@ISSUES@@</div>
+  </section>
+  <noscript>個体ごとの表示にはJavaScriptが必要です。下の一覧から原画を直接開けます。</noscript>
+  <section id="viewer" hidden aria-label="個体を照合">
+    <div class="tools">
+      <div class="group">
+        <a id="prev" aria-label="前の場面">‹</a>
+        <label>場面 <select id="scene"></select></label>
+        <a id="next" aria-label="次の場面">›</a>
+      </div>
+      <div class="group">
+        <button id="fit" aria-pressed="true">全景</button>
+        <button id="zoom" aria-pressed="false">個体を拡大</button>
+        <a id="raw" target="_blank" rel="noopener">原画 ↗</a>
+      </div>
+    </div>
+    <div class="workspace">
+      <div class="left">
+        <div id="frame">
+          <img id="rgb" alt="">
+          <svg id="layer" aria-hidden="true" width="100%" height="100%" viewBox="0 0 1280 720">
+            <rect id="bop" vector-effect="non-scaling-stroke"></rect>
+            <rect id="coco" vector-effect="non-scaling-stroke"></rect>
+          </svg>
+          <div id="missing" hidden>ローカルの原画を開けません。README の照合手順を確認してください。</div>
+        </div>
+        <div class="legend">
+          <label><input id="showBop" type="checkbox" checked><i></i>BOP 可視マスク由来</label>
+          <label><input id="showCoco" type="checkbox" checked><i></i>COCO</label>
+          <span id="scale"></span>
+        </div>
+        <section id="detail" aria-live="polite">
+          <h2><span id="name"></span><em id="state"></em></h2>
+          <p id="info"></p>
+          <dl>
+            <dt>BOP の xywh</dt><dd id="bopXY"></dd>
+            <dt>COCO の xywh</dt><dd id="cocoXY"></dd>
+            <dt>可視枠の端点</dt><dd id="edges"></dd>
+            <dt>端の差</dt><dd id="delta"></dd>
+          </dl>
+        </section>
+      </div>
+      <aside>
+        <h2 id="count"></h2>
+        <div class="row headings"><span>番号</span><span>種類</span><span>可視率</span><span>判定</span></div>
+        <div id="objects" aria-label="個体を切り替え"></div>
+      </aside>
+    </div>
+    <p id="key"></p>
+  </section>
+  <section id="gallery">
+    <h2>全32場面</h2>
+    <p>非可視を含む個体数で分類。画像を選ぶと上の検査画面に移ります。各場面の「原画」で元のPNGを開けます。</p>
+    @@GALLERY@@
+  </section>
+  <section id="guide">
+    <h2>表示と出典</h2>
+    <ul>
+      <li>番号は各場面の0始まりの個体番号です。同型の物はモデル番号が同じでも別々に選択できます。可視率は配布された BOP の visib_fract です。</li>
+      <li>「枠差」は可視個体の BOP と COCO の保存値 xywh が異なる場合です。元の値をそのまま表示します。この資料の可視枠は両方とも左上と最終画素の差として比較し、描画では幅と高さに1を加えます。端点は左、上、右、下の順で右端と下端を含みません。端の差は COCO から BOP を引いた画素数です。</li>
+      <li>「非可視」は可視画素が0の個体です。可視枠はなく、COCO の小数の xywh を参考用にそのまま破線で示します。実際に見える位置と解釈しないでください。</li>
+      <li>元画像は変更していません。箱内の合成画像を選び、日本語の索引と、個体ごとに切り替えられる注釈の重ね表示を追加しました。ここに認識モデルの予測は含みません。</li>
+    </ul>
+    <p><a href="https://huggingface.co/datasets/zeredata/bin-picking">ZereData Bin Picking Dataset v1.2</a>　Umit Kavala　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <p><a href="../inputs.jsonl">入力</a>　<a href="../reference.jsonl">参照注釈</a>　<a href="../provenance.json">取得記録</a>　<a href="README.md">ローカル検査手順</a></p>
+  </section>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+</body>
+</html>
