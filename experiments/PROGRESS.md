@@ -350,3 +350,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 ## 2026-12-15 15:11 JST　修正版を再登録
 
 - 新規プロセスで bin-wisdom-transfer-v2 を読み込み、採点器・archive・torch を未読、CUDA_VISIBLE_DEVICES は読み込み後も維持、写真の入力署名が初版と同じ a1d74e39… と確認。既存推論を途中で止めず、上限の追試・採点の後に修正版を予約した。確認は `.local/sgg-env/Scripts/python.exe -B experiments/016/bin_counts/holdout/transfer.py check`。運転時は出力先末尾 v2 の attempts.jsonl を確認する。
+
+## 2026-12-15 15:17 JST　上限対照を照合し、別配置で再開
+
+- [Gemmaの上限対照](016/measurements/HOUSEHOLD_LIMIT.md)新規72件は正常64、打切り8（全て変更なし）。元24件を含めて再採点結果が一致。再計算は `.local/sgg-env/Scripts/python.exe -B experiments/016/household_limit_score.py`。追加の276件は未実施。全景と切り出しを別の独立例にしない。
+- 40枚でV2の実GPU動作と正常出力を確認。V1は不採用の記録として保持。次はどのコマを引用したかを調べる収納40件、本棚、倉庫と箱。確認は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3`。
