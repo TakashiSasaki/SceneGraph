@@ -395,3 +395,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [修正記録と再現](016/STAGED.md)。015用の12件固定語検査が016の物品列挙にかかる不整合を確認。送信バイトと016の判定条件は不変のまま受信処理を分離。試験4件合格、旧runは推論各0のまま保存。新規にQ/G各36行登録。キューの未着手分14行をv2へ更新し、計217段。
 - 109段完了時点で追加315件が全件正常終端。保存した4方針の[採点](016/limit_extension/reports/)の再照合中。続いて書籍8枚。
+
+## 2026-12-15 15:58 JST　Gemmaの追加315件を集計・再現
+
+- [全件の上限比較](016/limit_extension/README.md)で4方針の4,704検索と652対応を再計算。切り出しの読み取りは改善しても最終時刻と位置は同数。全景の結果は悪化。初回、先行、今回を含む実測687件。
+- 110段終了、本棚で再確認中。進行の参照は `Get-Content experiments/016/runs/book-common-v1/tasks.jsonl -Tail 1`。
