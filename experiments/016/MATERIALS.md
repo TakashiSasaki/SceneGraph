@@ -63,3 +63,17 @@ uv pip install --python .local/sgg-env/Scripts/python.exe --target experiments/0
 - [選定表](household_media/selection.json)の12収録のうち、箱と缶の双方があり、一部の物がほとんど隠れるものを選んだ。撮影した部屋や個体の独立性は未確認。各収録で4区間×連続2枚。連番からの換算時刻を用い、実時刻が記録されている映像とは区別する。
 - [入力](household_media/inputs.jsonl)から分離した[公開正解](household_media/truth.jsonl)には、120物体コマに対する可視領域と投影領域の二値マスク各120枚がある。画面内投影に対して見えている面積は6件が半分未満、うち2件が1割未満。投影が一部画面外の4件やマスク間で重なる画素もあり、各個体を別々に照合する。現物の持ち出しや箱の親子関係の正解を与えるデータではない。
 - [検出の5条件](household_run.py)と[日本語の設問](measurements/household-questions.json)を推論前に分離して保存。[検索の比較方法](measurements/HOUSEHOLD.md)を参照。
+
+## 文字位置付きの棚・書籍・ケース
+
+[Open Imagesの写真](https://storage.googleapis.com/openimages/web/download_v7.html)から撮影者の異なる8枚を追加した。実験016の単独写真は従来の38枚と合計46枚。[各写真の配布元と作者](books_media/README.md)にCC BY 2.0の表示と出典を記録した。文字位置・転写は[TextOCR v0.1](https://textvqa.org/textocr/dataset/)のCC BY 4.0の注釈。[画像と日本語24問の点検](books_media/gallery.html)には対象位置が含まれる。認識前は[画像の台帳](books_media/inputs.jsonl)だけを入力にする。
+
+- 8枚の公開注釈は878箇所。判読可能な567語の位置・文字と、巻号などの質問に対応する24語の位置を別々に評価。正しい写真の検索と、その中の正しい位置を分ける。文字の枠だけから本全体の枠や棚の中の経路を正解にしない。
+- [初回の文字認識](books_media/README.md)に続き、英語を指定する処理、分割して読み取る処理、共通語彙と棚用の9語を使う[記録方法](book_run.py)を比較する。元の8件に時間の前後関係は付けない。
+
+## 倉庫に積まれたパレットと小型容器
+
+[LOCOの配布元](https://github.com/tum-fml/loco)がデータセットにCC0を表示している。各画像の[取得元・画像識別子](rack_media/credits.jsonl)と[取得記録](rack_media/provenance.json)を保存。3場面から6枚を追加し、時刻のある収録とは別に数えた単独写真は計52枚。6枚すべてを異なる倉庫とはみなさない。
+
+- [入力](rack_media/inputs.jsonl)は写真のみ。公式の299枠はパレット89、小型容器208、金属容器2。[24問と別表現](rack_media/questions.jsonl)のうち、[12問](rack_media/derived.jsonl)は左半分にある小型容器の個数と、枠の中心が最も下にあるパレットの位置を計算する。棚の実際の段数とは異なる。
+- [残る12問](rack_media/review.jsonl)は支持関係などの確認候補。人手で確認するまでは採点保留。[点検画面](rack_media/gallery.html)には注釈を含む。中身の直接確認や、移動した同一物を特定する試験には使わない。

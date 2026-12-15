@@ -2,7 +2,8 @@
 from pathlib import Path
 import os
 import argparse
-import io
+import time
+from datetime import datetime,timezone
 import sys
 import gzip
 import json
@@ -20,7 +21,7 @@ from common import rows,questions
 import rank
 import score
 
-OUT=HERE/".local/book-crops-v1"
+OUT=HERE/".local/book-crops-v2"
 FAMILIES=[("jp3","jpn+eng",3,11,False),("en2","eng",2,11,False),("en3","eng",3,11,False),
           ("block","eng",3,6,False),("tile","eng",3,11,True)]
 ANGLES=[0,90,270]
@@ -57,6 +58,14 @@ def restore(tsv,meta):
         out.append({"pass":meta["family"],"image":meta["image"],"index":meta["ordinal"]*100000+i,
                     "bbox":bbox,"raw":row["raw"],"conf":row["conf"],"source":meta["name"]})
     return out
+
+
+def log(meta,event,**more):
+    stamp=datetime.now(timezone.utc).isoformat()
+    with (OUT/"attempts.jsonl").open("ab") as stream:
+        stream.write(packed(dict(utc=stamp,request=meta["name"],event=event,**more))+b"\n")
+        stream.flush()
+        os.fsync(stream.fileno())
 
 
 def passes(run):
@@ -96,15 +105,24 @@ def passes(run):
                 piece=piece.transpose(Image.Transpose.ROTATE_90 if meta["angle"]==90 else Image.Transpose.ROTATE_270)
             piece=piece.resize(meta["processed"],Image.Resampling.LANCZOS)
             require(digest(piece.tobytes())==meta["sha256"],"pixel drift")
-            with ocr.t.PyTessBaseAPI(path=str(ocr.DIR),lang=meta["language"],psm=meta["psm"]) as api:
-                api.SetImage(piece)
-                api.Recognize()
-                text=api.GetTSVText(0)
-            stored(path,text.encode("utf-8"))
+            log(meta,"start",pixels=meta["sha256"])
+            start=time.perf_counter()
+            try:
+                with ocr.t.PyTessBaseAPI(path=str(ocr.DIR),lang=meta["language"],psm=meta["psm"]) as api:
+                    api.SetImage(piece)
+                    api.Recognize()
+                    text=api.GetTSVText(0)
+                stored(path,text.encode("utf-8"))
+            except Exception as exc:
+                log(meta,"error",reason=repr(exc),seconds=time.perf_counter()-start)
+                raise
+            log(meta,"end",tsv=sha(path),seconds=time.perf_counter()-start)
         complete[path.name]=sha(path)
         words.extend(restore(path.read_bytes().decode("utf-8"),meta))
         if len(complete)%24==0:
             print("OCR",len(complete),len(words),flush=True)
+    ends={r["request"]+".tsv":r["tsv"] for r in rows(OUT/"attempts.jsonl") if r["event"]=="end"}
+    require(ends==complete,"incomplete receipts")
     return words,complete
 
 
@@ -145,7 +163,9 @@ def execute(step):
     require(all(details[k]==v for k,v in base["words"].items()),"word scoring drift")
     summary=dict(seal=digest(seal),truth=sha(MEDIA/"truth.jsonl"),annotation=sha(MEDIA/"words.jsonl"),
                  words=details,results=decisions,total=totals)
-    stored(HERE/"measurements/book-crops-v1.json",packed(summary)+b"\n")
+    summary["timings"]=sha(OUT/"attempts.jsonl")
+    summary["scorer"]=sha(MEDIA/"score.py")
+    stored(HERE/"measurements/book-crops-v2.json",packed(summary)+b"\n")
     for k,t in totals.items():
         print(k,t,details[k]["total"])
 

@@ -130,3 +130,16 @@
 - [ボトル上限変更](016/measurements/BOX.md)で512の328要求のうち327完了・1打ち切り。64と512で共に完了した264組はすべて回答同じ。選択・原応答・時間を再検証した。3Dの[名称の選び方](016/render_tracks/LEXICAL.md)では先頭が同一の枠でも全候補の対応で指標が動く。先頭単独の照合を追加。
 - [016の進捗監査](016/coverage_plan/reports/progress-01/REPORT.md)は12:15時点。開発270行中72行に該当出力。独立24場面、独立質問240問の達成は0。追加の[前後再検索の起点](016/i5_bridge/README.md)は720組中51組で候補を固定。1コマしかない起点をK2完了とみなさない。
 - 108段キューで3Dの1語ずつ・タイル、次に015 dev8-v1の関係判定。拡張3Dの照合は `016/render3d_eval/variants.py --family extended --runs render-single-v1 render-tile-v1 --require-complete --save extended-r22-v1`、保存済みなら `--check extended-r22-v1`。その後YCBのQ/G単体と同じ150領域の全景・局所を追加。household-recheck-v1は全600要求登録、Dで候補だけまとめた対照は採点・再現済。I5の縮小版362件もキューに追加。進行中なら二重に起動しない。
+
+## 2026-12-15 12:47 JST　単語、倉庫、入れ子の検証
+
+- [実写8枚の棚・書籍](016/measurements/BOOKS.md)。追加のOCRは192/192処理を2回。初回の採点器変更で停止した履歴を保持。2回目はTSVと全264順位が元の出力に一致。追加168順位も照合。単語の位置検索は最大4/24。正解位置の切り出しを使った[9,216回の診断](016/books_oracle/README.md)とは分ける。倉庫は[LOCOの6枚](016/rack_media/README.md)で公式299枠、算出質問12問と人手用の候補12問を別に準備。合計は33収録と単独写真52枚。
+- [3Dの一覧の再採点](016/measurements/set-order-v1.json)は9,956項目を再生。検索1位と時刻順の取り違えによる差142件はすべて正解情報などを与える診断。学習モデルによる一覧の完全一致は0/48のまま。今後は render_set_order.assess を使用。[r22の追加7条件](016/render3d_eval/reports/extended-r22-v1/REPORT.md)完了・照合済。
+- 015 dev8 はQの関係工程中。GPU直列キューは116段、Q→G→組立後に evaluate_core、isolation/replay、readiness/isolate、readiness/review_edges、review_human の順。既存の dev8-v1.json、dev8-packet 等がある場合は保存し直さず照合。次は本棚・倉庫のD、日用品の単体と候補の再確認など。起動中は二重起動しない。
+- CPUとの数値比較用に、本棚と倉庫を計216推論＋168後処理で別登録。初回 cpu- はCUDAが見えたため検査で停止。cpu2- の初回は読込中の異常終了を記録。下記の順で読み込むと同じ台帳の中断箇所から進んだ。最初の物体検出は再試行成功。生データは 016/runs/cpu2-*/raw。GPU本試験とは混ぜない。PIDと更新日時を確認して中断時だけ再開する。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B -u -X faulthandler -c "import sys;sys.path.insert(0,'experiments/016');import torch, transformers; from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor; import cpu_detection as c;c.main()" run
+& $p -B experiments/015/readiness/check.py --live
+~~~

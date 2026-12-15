@@ -1,0 +1,65 @@
+"""Recognition on independent still photographs, without LOCO labels or search targets."""
+from pathlib import Path
+import argparse
+from unittest.mock import patch
+from PIL import Image
+import recognition as r
+from recognition import HERE,ROOT,sha,digest,read,stream_rows,packed
+from render_search import stored,require
+
+MEDIA=HERE/"rack_media"
+WORDS=["pallet","wooden pallet","box","plastic crate","bin","small load carrier","stillage","wire cage","shelf","rack"]
+GROUPS={"common":list(r.VOCAB),"logistics":[". ".join(WORDS)+"."],"single":[x+"." for x in WORDS]}
+D=["R2-D","R2-geo","R2-low","R2-cap12"]
+CONDITIONS={"common":list(r.CONDITIONS),"logistics":D,"single":D}
+
+
+def inputs():
+    require(sha(MEDIA/"inputs.jsonl")=="c927a039ef9b716d4c14b73cfa266af069e89726afba180b2d79b5bcade6ef3a","manifest")
+    rows=list(stream_rows(MEDIA/"inputs.jsonl"))
+    for item in rows:
+        require(set(item)=={"id","path","clip_id","frame_id","t_ms","time_s","sha256"},"unexpected inputs")
+        path=(ROOT/item["path"]).resolve()
+        require(path.parent==ROOT/".local/data/rack016/rgb" and sha(path)==item["sha256"],"photo change")
+        with Image.open(path) as image:
+            image.verify()
+    require(len(rows)==len({r["sha256"] for r in rows})==len({r["id"] for r in rows})==6,"wrong photo set")
+    return rows
+
+
+def run_id(group):
+    return "rack-"+group+"-v1"
+
+
+def sampling(group):
+    return dict(dataset="LOCO development",photos=inputs(),queries=GROUPS[group],group=group,
+                conditions=CONDITIONS[group],source=sha(MEDIA/"inputs.jsonl"),code=sha(Path(__file__)))
+
+
+def run(group,steps):
+    cfg=sampling(group)
+    key=digest(cfg)
+    print(group,key,len(cfg["photos"])*(len(cfg["queries"])+len(cfg["conditions"])))
+    target=HERE/"measurements"/("rack-plan-"+group+".json")
+    if not steps:
+        stored(target,packed(cfg)+b"\n")
+        return
+    require(read(target)==cfg and (group=="common" or set(steps)<={"prepare","D"}),"unsupported plan")
+    args=argparse.Namespace(dataset="racks",selection="fixed_"+key[:20],run=run_id(group),stages=steps)
+    with patch.object(r,"sources",lambda dataset,selection:cfg["photos"]),patch.object(r,"VOCAB",cfg["queries"]),\
+         patch.object(r,"CONDITIONS",cfg["conditions"]):
+        r.run(args)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("group",choices=[*GROUPS,"all"])
+    p.add_argument("step",nargs="*")
+    a=p.parse_args()
+    require(set(a.step)<={"prepare","D","Q","G","verifyQ","verifyG"},"step")
+    if a.group=="all":
+        require(set(a.step)<={"prepare","D"},"detector only")
+        for g in GROUPS:
+            run(g,a.step)
+    else:
+        run(a.group,a.step)
