@@ -581,3 +581,11 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 [収納向けの適用手順](016/still_storage/TRANSFER.md)を実装。開発40枚の結果を読む前に6系統の規則、候補が不足したときだけ追加で切り出す条件との対応、採点を固定した。テストは両VLM各7方式、三者、同じ処理の再開、前段欠測、選択規則を含む4件合格。開発キューに既存の336出力照合後の8工程を追加し総数1,808。手法の選定と288件の実行はまだ行っていない。
 
 Gemmaは00:18:53に11,646/13,534終端。ログのファイル更新日時と最新の処理時刻は異なることがある。`experiments/live.py` で直近の応答を確認。40枚完了時は `.local/sgg-env/Scripts/python.exe -B experiments/016/still_storage/routed.py freeze` を実施し、`check` で再度照合してから選定台帳を保存する。
+
+## 2026-12-16 00:43 JST　開発40枚の固定36方式を再照合
+
+- 00:35:29にGemmaの関係判定13,534件が全て正常終了。新規12,468件、同じ要求の再利用1,066件。Qwenは13,535件中、新規の正常12,467件と再利用1,066件。記述の打切りによる後段欠測1件、記述からの抽出の打切り1件。00:37:46にグラフ1,440件の処理が終了。組立1,439件、前段欠測1件で、組立済みのうち1件も抽出が欠測。双方とも未回収として残した。D08の形式異常3件は別の検出診断。
+- 00:41:33までに[固定36方式](015/core_checkpoint/reports/dev40-v1-tables.md)の保存・再照合と[次の比較の判定](015/still_next/NEXT.md)が完了。各写真に1つ指定した関係の回収は単体の最多がQwen 7、Gemma 5、Qwen検出＋Gemma全景一括とQwen検出＋DINO追加＋Qwen全ペアが各9。全5,140辺の適合率は人手審査前で不明。36方式のどれかで回収した画像は23/40、全てが外した画像は17。再試行の前後で正例の回収数は変わらない。
+- [比較画面と増減例](015/still_next/CHANGES.md)を保存し、2,629試行の根拠をたどって再集計とバイト一致を確認した。開発8枚で3テスト合格、両標本の画面で左右切替、絞り込み、画像の読込、幅380pxでの表示を照合。局所環境の `.local/still-evidence/dev40-v1.html` から開ける。再照合は `.local/sgg-env/Scripts/python.exe -B experiments/015/still_next/evidence.py dev40-v1`。
+- [収納24枚で試す6方式](016/still_storage/transfer/settings.json)を規則通り固定し、`routed.py check` で288件の台帳と照合。QはB-JQ-PQ、GはB-JG-PG、Q＋GはA-OQ-FG、Q＋DはA-OQD-PQ、G＋DはB-JGD-PG、三者はA-OQD-FG。収納での6方式の結果はまだない。
+- キュー193/1,808終了。次のBUD3が00:41:33に開始、最初の2/36条件完了。計時は各方式を個別に起動して開発8枚で行い、別試行の結果を使わない。`.local/sgg-env/Scripts/python.exe -B experiments/live.py` と `.local/scenegraph-jobs/development-01/193-d876d0e979.log` で確認。計時中に同じキューを起動しない。終了後は局所DINO・各単体の詳細・併用に進む。独立60枚は追加条件と分離照合の後。
