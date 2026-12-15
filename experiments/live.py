@@ -1,0 +1,123 @@
+"""Print a read-only progress snapshot from committed rows even within a long image or model stage."""
+from collections import Counter
+from datetime import datetime,timezone,timedelta
+import json
+import os
+from pathlib import Path
+import sys
+
+import dispatch as d
+
+ROOT = d.ROOT
+EXP = Path(__file__).resolve().parent
+QUEUE = EXP/"development-01.txt"
+JOBS = ROOT/".local/scenegraph-jobs"/QUEUE.stem
+JST = timezone(timedelta(hours=9))
+
+
+def rows(file):
+    if file.exists():
+        with file.open("rb") as f:
+            for raw in f:
+                if raw.endswith(b"\n"):
+                    yield json.loads(raw)
+
+
+def stamp(utc):
+    if not utc:
+        return "?"
+    return datetime.fromisoformat(utc).astimezone(JST).strftime("%m/%d %H:%M:%S")
+
+
+def pid_status(pid):
+    if not pid or os.name!="nt":
+        return "?"
+    import ctypes as c
+    from ctypes import wintypes as w
+    lib = c.WinDLL("kernel32",use_last_error=True)
+    lib.OpenProcess.argtypes = (w.DWORD,w.BOOL,w.DWORD)
+    lib.OpenProcess.restype = w.HANDLE
+    lib.GetExitCodeProcess.argtypes = (w.HANDLE,c.POINTER(w.DWORD))
+    lib.CloseHandle.argtypes = (w.HANDLE,)
+    handle = lib.OpenProcess(0x1000,False,pid)
+    if not handle:
+        return "終了" if c.get_last_error()==87 else "未確認"
+    try:
+        code = w.DWORD()
+        if lib.GetExitCodeProcess(handle,c.byref(code)):
+            return "稼働" if code.value==259 else "終了"
+        return "未確認"
+    finally:
+        lib.CloseHandle(handle)
+
+
+def tasks(folder):
+    last = None
+    latest = {}
+    for x in rows(folder/"tasks.jsonl"):
+        latest[x["task_id"]] = x
+        last = x
+    for title,prefix in [("Qwen 関係","link/Q/"),("Gemma 関係","link/G/"),("グラフ","graph/")]:
+        group = [v for k,v in latest.items() if k.startswith(prefix)]
+        if not group:
+            continue
+        state = Counter(t["state"] for t in group)
+        closed = [t for t in group if t["state"] not in ("planned","running")]
+        n,goal = len(closed),len(group)
+        print(f"{title}  {n:,}/{goal:,} ({100*n/goal:.1f}%)  残り {goal-n:,}  "
+              f"再利用 {state['reused']:,}  正常以外 {sum(t.get('outcome')!='ok' for t in closed):,}")
+    if last:
+        print("直近の要求",stamp(last["utc"]),last["task_id"],last["state"])
+    if folder.joinpath("attempts.jsonl").exists():
+        # Read a bounded tail and ignore a partially written final line.
+        with (folder/"attempts.jsonl").open("rb") as f:
+            at = max(0,os.fstat(f.fileno()).st_size-128*1024)
+            f.seek(at)
+            if at:
+                f.readline()
+            ends = [json.loads(b) for b in f if b.endswith(b"\n") and b'"event":"end"' in b]
+        if ends:
+            last = ends[-1]
+            print("直近の応答",stamp(last["utc"]),last["task_id"],last["outcome"])
+
+
+def show():
+    plan = d.read_plan(QUEUE)
+    events = list(rows(JOBS/"events.jsonl"))
+    e = events[-1]
+    done = {k["key"] for k in events if k["event"]=="done"}
+    pending = [j for j in plan if d.digest([j,d.sha(d.target(j[0]))]) not in done]
+    print(datetime.now(JST).strftime("%Y/%m/%d %H:%M:%S JST"),"  工程完了",len(plan)-len(pending),"/",len(plan))
+    print("キュー",e["event"],"PID",e["pid"],pid_status(e["pid"]),"  開始・更新",stamp(e["utc"]))
+    if (JOBS/"pause").exists():
+        print("停止印あり")
+    job = e.get("job",[])
+    if not job:
+        return
+    print("工程"," ".join(job))
+    if "child" in e:
+        print("子PID",e["child"],pid_status(e["child"]))
+    if job[0] in ("core","extra"):
+        tasks(EXP/"015/runs"/job[1])
+    elif job[0]=="budget":
+        root = EXP/"015/runs"/job[2]
+        if (root/"manifest.json").exists():
+            n = len(d.read(root/"manifest.json")["config"]["conditions"])
+            checks = list(rows(root/"checks.jsonl"))
+            finished = [r for r in checks if r["event"]=="end"]
+            print("単独計時",len(finished),"/",n,"比較可能",sum(bool(r["valid_for_comparison"]) for r in finished))
+            if checks:
+                cur = checks[-1]
+                print("条件",cur["stage"],cur["event"],stamp(cur["utc"]))
+                if cur["event"]=="start" and "folder" in cur:
+                    tasks(root/cur["folder"])
+    elif "log" in e and (JOBS/e["log"]).exists():
+        f = JOBS/e["log"]
+        print("ログ",f.name,"更新",datetime.fromtimestamp(f.stat().st_mtime,JST).strftime("%H:%M:%S JST"))
+    if pending:
+        print("次の未完了工程"," ".join(pending[1 if pending[0]==job and e["event"]=="start" and len(pending)>1 else 0]))
+
+
+if __name__=="__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    show()
