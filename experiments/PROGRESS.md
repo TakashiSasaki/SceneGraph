@@ -503,3 +503,11 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 [段階別の検索](016/stage_lookup/README.md)で全景・局所のR1とR5を同じK2 2,100枚、2モデルで比べる。R5を4実行8,400件として先に登録、R1登録28実行のK2部分8,400件と照合した。TUMの既存対照から候補12組、語句480件、I2とI4の順位240件を再現した。CPU8試験合格。R1・R5の実推論全量と全量の検索は未完了。既存の[I5](016/i5_frame/README.md)にも段階別R1の入力を追加し模擬で確認した。各R5の語句提案後、Dの前に空き容量と区画数を点検する。キューは159/1,308工程の終了を照合。追加工程を末尾側に登録したため分母が増えた。
 
 [出し入れ実写25本](016/perception_eval/README.md)はD 2,500件以上/6,200。次は採点と補助入力の固定、収納写真の別60枚、実写1枚の段階別確認、開発40枚の関係推論。生応答は `experiments/016/perception_eval/.local/runs/uniform-v1/`、起動履歴は `.local/scenegraph-jobs/development-01/events.jsonl`。PIDと子プロセス、実ファイル、実行行・スクリプトのハッシュを調べ、停止している場合だけ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。独立実写・人手審査の件数には加算しない。
+
+### 2026年12月15日 19:43 JST　R2とR4のコマ選択を同じ14収録で比較
+
+[箱の570コマ](016/frame_mix/README.md)でDINOの2,850生配列と1,140記録を照合。60枚で7問、570枚で8問に候補を提示。追加は既存のQwen・Gemmaがボトルの有無をともに否定した17.767秒の枠。794件の幾何辺を付加しても提示数は変化なし。[016の追加写真と015の評価の照合](015/source_overlap/reports/REPORT.md)で作者一致の1枚を検出し、[全件と除外後の感度分析](016/objects_replica/sensitivity/README.md)を追試の後に追加した。原採点は変更していない。
+
+14動画の[コマごとのDINO](016/frame_dino/README.md)と[R4](016/frame_mix/plan/summary.json)を登録。DINO新規81,760要求、R4のK2外・再実行は全景一括とグループ全景・局所で101,172レコードを予定。現状は既存の再生とCPU試験で、全数の推論はこれから。キューは159/1,679工程終了。分母が増えたのはこれらの登録と[最終目撃](016/perception_eval/last_seen/PLAN.md)、[根拠確認](016/perception_eval/inspect/README.md)の追加。R5はD前に実際の区画・語数に基づき容量を再確認し、同じ実行内の同一切り出しのみ物理領域を共有する。保存量は[仮定別の試算](016/resources_check/README.md)に追加工程全ての費用を含まない。
+
+次は実写25本の検出（5,450/6,200以上）を完了、最終目撃の順位固定、照合、採点と画像点検、第2セット60枚、段階認識、015開発40枚の関係判定。証拠は `experiments/016/perception_eval/.local/runs/uniform-v1/` と `.local/scenegraph-jobs/development-01/events.jsonl`。再開は起動中のプロセス・ハッシュ・保存記録を照合後、停止している場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
