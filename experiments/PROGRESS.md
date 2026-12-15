@@ -326,3 +326,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [gold-schema-v1](015/gold_schema/README.md)の新規160/160件が正常、元80件を含む240応答と集計を再照合した。再送では変動0/80。主語先で正解Q6→16、G3→20。両方とも新たな逆向きが2件。物体の提示順が影響する可能性があり、方向診断の入替え条件に同じ変更を加えるための準備へ。再現は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/015/gold_schema/gold_probe.py score --verify`。
 - 016の残り21枚×両モデル×2条件を実行中。進み具合は `Get-Content experiments/016/schema_order/.local/household-schema-rest-v1/tasks.jsonl -Tail 1`。上限変更の72件・根拠の40件・本棚などが後続。
+
+## 2026-12-15 15:02 JST　2種類の提示順と箱内のカウントを追加
+
+- 016の順序変更84要求中57件が終端。次は照合後に[015で両物体を入れ替えた80件](015/gold_cross/PROTOCOL.md)、016の上限72件、収納根拠40件。未実施は到達時に台帳を突き合わせる。
+- 追加の箱内写真30枚で[直接の個数とグラフ](016/bin_media/graph_compare/)を比較する計画390行を展開。DINO代表30行は前計算を照合して再利用。Q/G単独と再判定の上限360要求を本棚・倉庫の先行試験の後に実行。合計192段を確認。再開時は最新イベントと稼働中プロセスを確認し、既存処理が残る間は再起動しない。
