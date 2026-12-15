@@ -341,3 +341,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [追試80件](015/gold_cross/README.md)は全て正常終了、再照合済み。通常と逆順の両方で成功する画像は主語先にするとQwen 0→15、Gemma 1→18枚。再現は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/015/gold_cross/cross_probe.py score --verify`。
 - 箱内の別標本40枚を実行中。その後はGemmaの上限72要求、収納の時系列の根拠40要求。実写の別標本は同じ配布物内であり、独立した現物正解と分ける。
+
+## 2026-12-15 15:11 JST　箱内40枚の初回を隔離し、別の試験を再開
+
+- bin-wisdom-transfer-v1 は実行器が採点側の archive.py を取り込む際、プロセス内で CUDA_VISIBLE_DEVICES が空になった。DINOの初回31件が全て「Invalid device id」で失敗、raw.npz 0件。15:10:30に転送試験の子PIDとコマンドを照合して停止した。D要求200中31失敗・1件中断（台帳runningのまま）・168件未開始。採否120件中18件は上流失敗・102件は未開始。位置や個数の評価は行わない。原記録は 016/bin_counts/holdout/.local/runs/bin-wisdom-transfer-v1 と .local/scenegraph-jobs/development-01/094-ba01998c83.log に保存。過去実行を保全し、同じ40枚に実行器を分離した別版を用いる。
+- 旧キューの終了を確認し、該当行のみ外して15:10:46に1回再開。親18768・子22596で household-limit-v1 の実推論とGPU利用を確認。実行中は `Get-Content experiments/016/runs/household-limit-v1/tasks.jsonl -Tail 1` とキュー履歴を確認し、再起動しない。
