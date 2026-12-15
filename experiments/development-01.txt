@@ -18,17 +18,26 @@ requery D box-requery-v2
 016/storage_media/sequence_qa.py storage-qa-v1 prepare Q G
 016/probe_long.py translate-long-v1 Q G
 016/storage_media/sequence_followup.py storage-qa-v2 prepare Q G
-direction run direction-v1
+# direction-v1 480 complete. Read-only reanalysis after correcting artifact key handling.
 016/text_orientation.py region-read-v1 Q G
+016/local_compare/run.py prepare tum-pilot-v1 tum-local-v1
+016/local_compare/run.py execute tum-local-v1 Q G
+016/local_compare/run.py report tum-local-v1 --out experiments/016/measurements/tum-local-v1.json
+016/render_input.py render-pilot-v1 pilot prepare D
+016/render_input.py render-pilot-v1 pilot Q G
 016/complement.py box-gap-v1 prepare D
+016/temporal_probe.py box-temporal-full-v1 --full
 extended public-single-v1 public all single
 timeline box-anchor-v1 ego ego_7115c084e3af anchor prepare Q G D
 core dev8-v1 dev8 linksQ linksG assemble
+016/render_input.py render-pilot-v1 pilot verifyQ verifyG
+016/render_input.py render-v1 rest prepare D
 recognize synthetic-all-v1 synthetic all prepare D
 scene scene-v1 Q G
 016/storage_run.py storage-v1 Q G
 scene scene-v1 verifyQ verifyG
 016/storage_run.py storage-v1 verifyQ verifyG
+016/render_input.py render-v1 rest Q G
 extended tum-repeat-v1 tum pilot repeat
 ego ego-pilot-v1 pilot Q G
 requery Q box-requery-v2
@@ -57,5 +66,6 @@ extra dev40-v1 dev40 localD
 extra dev40-v1 dev40 soloQ soloG soloAssemble
 extra dev40-v1 dev40 combineQ combineG combineAssemble
 recognize synthetic-all-v1 synthetic all Q G verifyQ verifyG
+016/render_input.py render-v1 rest verifyQ verifyG
 recognize tum-k2-v1 tum all Q G verifyQ verifyG
 ego ego-k2-v1 all Q G verifyQ verifyG

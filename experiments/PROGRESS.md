@@ -89,3 +89,11 @@
 - 016 [30件の公開映像資料](016/MATERIALS.md)。storage-v1 は486/1134、[15問の初回](016/storage_media/RESULTS.md)60件と[追試](016/storage_media/FOLLOWUP_RESULTS.md)120件を照合。box-requery-v2 のDは570/570終了、QとGの2,580件は未実施。[箱の呼び方と時刻](016/measurements/BOX.md)と[動画の表示](016/.local/box-trace-v2/index.html)を追加。K2未選択の510枚はbox-gap-v1の入力まで検査。OCRは9領域×4条件36件と追加180件を実行。
 - [補助検索](016/measurements/PROBES.md)の512トークン設定と[閲覧ページ](016/.local/probe-view-long-v1/index.html)を追加。11本の毎秒索引3,089枚を作成。video-search-v1 と video-search-long-v1 の各432列を保存・再計算。再集計は `.local/sgg-env/Scripts/python.exe -B experiments/016/probe_video_rank.py score video-search-long-v1 --translations translation-rank-long-v1`。全可視区間の評価は未済。
 - 016 [対象範囲](016/coverage_plan/reports/v2/REPORT.md)、[合成の失敗分析](016/synthetic_eval/)に別表。現物照合済みの独立撮影0/24、独立質問0/240。GPU親6656の開発キューは direction-v1、次は region-read-v1 と box-gap-v1。再開は `.local/scenegraph-jobs/development-01/events.jsonl`、各runのsummary.json、現存プロセスを照合し、停止していれば `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+### 2026年12月15日 11:12 JST
+
+- 015の direction-v1 は追加480/480正常、元160件と照合。F/Pの読込漏れで推論後に自動集計が停止し、保存物を[専用の読込処理](015/role_replay.py)で2回再集計した。[方向の結果](015/DEVELOPMENT.md)。主語の説明でGemmaの切り出しは正例3→17、Qwenは6→3。再実行は `.local/sgg-env/Scripts/python.exe -B experiments/015/role_replay.py`。推論済みの段階は再投入しない。
+- 016 [毎秒の映像検索](016/measurements/VIDEO.md)を再採点し[432の順位と時刻を再生するページ](016/.local/video-view-v1/index.html)を作成。ブラウザーからのローカル閲覧は未確認。[文字の位置を与えた180件](016/measurements/READING.md)の再計算一致。動画のOCRは親16300がvideo-ocr-v1を処理中、11:12時点で2,585/3,089。標準エラーにTesseract内部の矩形エラーがあり、値を要点検。
+- [2モデル合意](016/local_compare/reports/tum-r6-v1/REPORT.md)、[候補の絞り込み](016/pruning/RESULTS.md)、[順逆対応](016/track_compare/README.md)、[履歴と時刻の検査](016/storage_history/RESULTS.md)、[合成の補助診断](016/synthetic_ablation/RESULTS.md)を追加。AI仮注釈、合成、実際のモデル出力を区別。人手による正解判定は未了。
+- 不足場面を補う3Dは8種×3配置×3時点×2視点。試作render3d-v1は棚と箱内の位置ずれを発見して取り下げた。内壁・底・高さを全144枚で確認したrender3d-v2はCPU親10124で描画中。12/144枚にマスクと画素照合の記録あり。停止を確認してから `.local/sgg-env/Scripts/python.exe -B experiments/016/render3d/generate.py render3d-v2`。終了後は同じコマンドに --verify を追加。実物の独立撮影や人手判断と区別する。
+- 開発キューは親19868で再開。tum-local-v1 のGを実行中、次はr22の6枚、box-gap-v1を続ける。キュー70段。停止後は `.local/scenegraph-jobs/development-01/events.jsonl` とプロセス・各runの保存結果を照合し、先行処理が終了済みなら `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。

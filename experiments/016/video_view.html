@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11本の映像から探す ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#163830;font:15px/1.55 system-ui,sans-serif}
+main{max-width:1370px;margin:auto;padding:20px 28px}h1{font-size:clamp(22px,3vw,31px);margin:3px 0}h2{font-size:18px;margin:0 0 8px}
+small,.sub{font-size:13px;color:#53645f}b.eyebrow{color:#146756;letter-spacing:.14em;font-size:12px}
+select,button{border:1px solid #b6c8c1;border-radius:8px;background:white;font:inherit;color:inherit;padding:7px;cursor:pointer;max-width:100%}
+label{display:flex;align-items:center;gap:7px}label:has(select){font-size:13px}.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+section{border:1px solid #d5dfd8;background:white;border-radius:14px;padding:15px;min-width:0;margin-top:14px}
+#question{width:100%;margin:6px 0 10px}#input{font-size:14px;color:#165b50;margin-top:10px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:15px}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:78vh;overflow:auto;padding:3px}
+#results button{text-align:left;padding:7px;line-height:1.6;font-size:14px}
+img,video{display:block;width:100%;object-fit:contain;background:#122722;border-radius:6px;aspect-ratio:16/9}
+#results button[aria-pressed=true]{outline:3px solid #157563;background:#eaf7f2}button:hover{background:#eaf7f2}a{color:#10594b}
+#credit{font-size:12px;margin:6px 0 15px;overflow-wrap:anywhere}
+#still{width:42%;flex:none}#info{flex:1;min-width:140px}#seek{margin-top:8px}#message{margin:8px 0;color:#9c3c19}#metric{font-variant-numeric:tabular-nums}
+#timeline{height:46px;position:relative;margin-top:8px;background:#eaf0ec;border-radius:7px}
+#timeline button{position:absolute;width:20px;height:29px;top:8px;transform:translateX(-50%);padding:0;background:#c8e6da;font-weight:bold;font-size:13px}
+#timeline button.active{background:#135e50;color:white;z-index:1}
+@media(max-width:760px){main{padding:12px}.grid{display:flex;flex-direction:column-reverse;gap:0}#results{max-height:none}#still{width:100%}section{padding:12px}}
+</style>
+<main>
+<b class="eyebrow">SCENEGRAPH　/　016　映像検索</b>
+<h1>映像のどこに写っていたか</h1>
+<div class="sub">公開動画11本 ・ 毎秒1枚 ・ 3,089枚の順位を再現　｜　AIが指定した1時点との距離を表示。ほかの時刻にも写っている可能性があります。</div>
+<section><label for="question"><b>検証用の質問</b></label><select id="question"></select>
+<div class="line"><label>表現<select id="form"><option value="text">原文</option><option value="paraphrase">別表現</option></select></label>
+<label>検索文<select id="method"><option value="Q-visual">Qwenで特徴を短く記述</option><option value="G-visual">Gemmaで特徴を短く記述</option><option value="siglip_ja">日本語のまま</option><option value="siglip_en">事前に用意した英訳</option><option value="Q-literal">Qwenで英訳</option><option value="G-literal">Gemmaで英訳</option></select></label>
+<label><input id="thin" type="checkbox">同じ動画の前後3秒を重複除去</label></div>
+<div id="input"></div></section>
+<div class="grid">
+<section><h2>検索した場面　<span class="sub" id="metric"></span></h2><div id="results"></div></section>
+<section><h2 id="title"></h2><video controls muted playsinline preload="metadata" id="movie"></video>
+<div class="line" id="seek"><button id="play">3秒前から再生</button><button id="stop">候補時刻に戻る</button><span class="sub" id="clock"></span></div>
+<div id="timeline"></div><small>同じ動画の上位候補を時間順に表示。数字は検索順位です。</small>
+<div id="message" role="status"></div><div id="credit"></div>
+<hr><h2>照合用の場面　<span id="reference" class="sub"></span></h2>
+<div class="line"><img id="still" alt="照合用に選んだ映像のコマ"><div id="info"></div></div>
+<button id="target">照合用の時刻を開く</button>
+</section></div>
+<p class="sub">時刻は動画先頭基準。スコアは画像と検索文の類似度です。物品の存在確率や経路の確かさを表しません。画像は検索結果の表示用に縮小しました。出典とライセンスは動画ごとに表示します。</p></main>
+<script>
+const data=/*EMBED*/{}, $=s=>document.getElementById(s), el=t=>document.createElement(t), v=$('movie'), select=$('question')
+let row,method,order,selected,clip,moment,until=null
+const secs=t=>(t/1000).toFixed(3)+'秒', seq=data.cases.filter(q=>q.form==='text').map(q=>q.id)
+function drawOptions(){
+ const id=select.value;select.replaceChildren()
+ seq.forEach((key,i)=>{const a=data.cases.find(q=>q.form===$('form').value&&q.id===key)
+ select.add(new Option(String(i+1).padStart(2,'0')+'　'+a.question,key))})
+ if(id)select.value=id
+}
+function drawTime(){
+ $('timeline').replaceChildren()
+ if(!v.duration||!Number.isFinite(v.duration))return
+ order.forEach((key,i)=>{const [c,t]=data.frames[key];if(c!==clip)return
+ const b=el('button');b.textContent=i+1;b.title=secs(t);b.style.left='calc('+100*t/(1000*v.duration)+'% + '+(12-24*t/(1000*v.duration))+'px)'
+ if(selected===key)b.className='active'
+ b.onclick=()=>openTime(key);$('timeline').append(b)})
+}
+function openTime(key){
+ const ref=key===null;selected=key;until=null;v.pause()
+ const [c,t]=ref?[row.clip,row.t]:data.frames[key],source=data.videos[c]
+ moment=t/1000;$('title').textContent=(ref?'照合用':(order.indexOf(key)+1)+'位')+'　'+c+'　'+secs(t)
+ const credit=$('credit');credit.replaceChildren()
+ for(const [text,href] of [[source.title,source.item],['ライセンス',source.license]]){
+ const a=el('a');a.href=href;a.textContent=text;a.target='_blank';a.rel='noopener';credit.append(a,'　')}
+ credit.append(String(source.author))
+ $('message').textContent='';v.poster=ref?row.image:data.thumbs+key+'.jpg'
+ if(clip!==c){clip=c;v.src=source.url;v.load()}else if(v.readyState>0)v.currentTime=moment
+ Array.from($('results').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(key===order[i])))
+ drawTime()
+}
+v.onloadedmetadata=()=>{v.currentTime=moment;drawTime()}
+v.ontimeupdate=()=>{$('clock').textContent=v.currentTime.toFixed(2)+' 秒';if(until!==null&&v.currentTime>=until){v.pause();until=null}}
+v.onerror=()=>{$('message').textContent='動画を再生できません。元ファイルとブラウザーの形式対応を確認してください。'}
+$('play').onclick=()=>{until=moment+3;v.currentTime=Math.max(0,moment-3);v.play().catch(()=>{$('message').textContent='再生ボタンから再試行してください。'})}
+$('stop').onclick=()=>{v.pause();until=null;v.currentTime=moment}
+$('target').onclick=()=>openTime(null)
+function render(){
+ row=data.cases.find(q=>q.id===select.value&&q.form===$('form').value)
+ method=row.options[$('method').value];order=method.top[$('thin').checked?'3000':'0']
+ $('input').textContent=method.text||'検索文の生成が完了しませんでした。'
+ $('metric').textContent=method.rank?'照合時刻±1秒で最初の一致は除去前の'+method.rank+'位':'候補なし'
+ $('reference').textContent=row.clip+'　'+secs(row.t);$('still').src=row.image
+ $('info').textContent=row.hint+' '+row.caveat
+ const list=$('results');list.replaceChildren();list.scrollTop=0
+ order.forEach((key,i)=>{const [c,t,n]=data.frames[key],b=el('button'),pic=el('img'),note=el('small')
+ pic.src=data.thumbs+key+'.jpg';pic.alt=c+' の'+n+'番のコマ'
+ note.textContent=(c!==row.clip?'別の動画':'時刻差 '+secs(Math.abs(row.t-t)))+'　類似度 '+method.scores[key]
+ b.append(pic,(i+1)+'位　'+c+'　'+secs(t),el('br'),note);b.onclick=()=>openTime(key);list.append(b)})
+ openTime(order.length?order[0]:null)
+}
+$('form').onchange=()=>{drawOptions();render()};select.onchange=$('method').onchange=$('thin').onchange=render;drawOptions();render()
+</script></html>
