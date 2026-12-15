@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日用品を探す ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4ef;color:#19302d;font:15px/1.6 "Yu Gothic UI","Meiryo",sans-serif}
+main{max-width:1260px;margin:auto;padding:32px clamp(12px,3vw,38px)}
+h1,h2,p{margin:0 0 .5em}h1{letter-spacing:.03em;font-size:clamp(24px,3.5vw,38px)}
+h2{font-size:21px;margin-top:22px}a{color:#065b5b;text-underline-offset:3px}
+small{font-size:13px;color:#50645e}header{border-bottom:1px solid #b6c3bb;margin-bottom:20px}
+.controls{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px}
+label{font-size:14px;font-weight:600}select{font:inherit;border:1px solid #a3b4aa;border-radius:6px;background:#fff;color:inherit;width:100%;padding:10px 6px;margin:4px 0}
+#status{margin:16px 0 6px;padding:12px 15px;border-left:5px solid #2e7867;background:#e0ede3;font-weight:600}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{background:white;border:1px solid #cbd5ce;border-radius:10px;overflow:hidden;box-shadow:0 2px 4px #28483309}
+.info{padding:10px 14px}article b{color:#034d43}article p{margin:2px 0 5px;overflow-wrap:anywhere}
+.frame{position:relative;aspect-ratio:4/3;display:block;background:#e8edeb}
+img{position:absolute;width:100%;height:100%}.rect{position:absolute;outline:3px solid #ffe329;box-shadow:0 0 0 4px #171104}
+.ref{outline:2px dashed #35ffff;box-shadow:none}.plain .ref{display:none}
+.warn{color:#8a3d15}.ok{color:#145545}
+figure{margin:0}footer{margin-top:28px;padding-top:12px;border-top:1px solid #b6c3bb}
+@media(max-width:800px){section,.controls{grid-template-columns:1fr}.controls{gap:4px}main{max-width:600px}}
+</style>
+<main>
+<header><small>実験016　／　YCB-Video　　3収録・24コマ　　公開注釈との比較</small>
+<h1>日用品を探す</h1>
+<p>どの映像に写っていましたか。検索候補と、収録ごとの最後の候補を見比べられます。</p></header>
+<div class="controls">
+<label>探す物<select id="q"></select></label>
+<label>語彙と認識条件<select id="method"></select></label>
+<label>検索方法<select id="mode"></select></label>
+</div>
+<p id="status" role="status"></p>
+<label><input type="checkbox" id="gt" checked> 公開注釈の枠を水色の破線で重ねる</label>
+<p><small>黄色が検索候補です。写真を開くと元画像、下のリンクから対象の可視マスクと近接コマを確認できます。</small></p>
+<h2>上位3件</h2><section id="top"></section>
+<h2>各収録で最後に見つかった候補</h2>
+<p>時刻は各収録の先頭から。抽出した各8枚で比べています。別の収録の秒数は比較できません。</p>
+<section id="last"></section>
+<footer><small>正解枠との重なりはIoU 0.5以上を一致とします。別の物の可視マスクの方がよく重なる場合は注意を表示します。未注釈や候補なしから不在を断定できません。時刻は30 fps換算です。<br>
+<a href="../../measurements/HOUSEHOLD.md">比較条件と集計</a>　<a href="../../household_media/YCB_LICENSE.txt">YCB-Videoの出典と利用条件</a></small></footer>
+</main>
+<script>
+"use strict";
+const d=/*RESULTS*/;
+const by=id=>document.getElementById(id);
+const media="../../../../.local/data/household016/";
+function tag(kind,text,cls) {
+ const x=document.createElement(kind);
+ if(text!==undefined) x.textContent=text;
+ if(cls)x.className=cls;
+ return x;
+}
+function options(id,entries) {
+ for(const [v,t] of entries)by(id).add(new Option(t,v));
+}
+const names={common:"共通50語",kinds:"一般名13語",onekind:"一般名を1語ずつ",products:"商品名21語",oneproduct:"商品名を1語ずつ"};
+options("q",d.names.map((t,i)=>[String(i+1),t+" ／ "+d.aliases[i]]));
+options("method",d.methods.map(x=>[x,names[x.split("/")[0]]+"　"+x.split("/")[1]]));
+options("mode",[["category","一般名で探す"],["product","商品名が必須"],["prefer","商品名を優先"],["adjacent","隣のコマの支持も必要"]]);
+function rect(a,cls="") {
+ const r=tag("span",undefined,"rect "+cls);
+ const [x,y,u,v]=a;
+ Object.assign(r.style,{left:x*100+"%",top:y*100+"%",width:(u-x)*100+"%",height:(v-y)*100+"%"});
+ return r;
+}
+function link(t,url,cls) {
+ const a=tag("a",t,cls);
+ a.href=url;a.target="_blank";a.rel="noopener";
+ return a;
+}
+const sec=t=>(t/1000).toFixed(3)+"秒";
+function card(title,h,q,record) {
+ const panel=tag("article"), info=tag("div",undefined,"info");
+ panel.append(info);
+ info.append(tag("b",title+(h?"　"+sec(d.frames[h.frame].time):"")));
+ if(record) {
+   const state=record.expected==null?"この収録の注釈なし":record.found?"最後の時刻と枠が一致":"注釈上の最後は"+sec(record.expected);
+   info.append(tag("p",state,record.found?"ok":"warn"));
+ }
+ if(!h){info.append(tag("p","候補なし"));return panel;}
+ const f=d.frames[h.frame],o=f.objects.find(obj=>obj.id===q);
+ const a=link(undefined,media+"rgb/"+f.file,"frame");
+ const img=tag("img");
+ img.src=media+"rgb/"+f.file;img.alt=h.frame+"の候補 "+h.type;
+ a.append(img,rect(h.box));
+ if(o)a.append(rect(o.bbox,"ref"));
+ panel.append(a);
+ const b=tag("div",undefined,"info");
+ b.append(tag("p",h.type+(h.text?"　"+h.text:"")+"　"+(h.specific?"商品名一致":"一般名候補")));
+ if(o) {
+   b.append(tag("p","注釈枠との重なり "+h.iou.toFixed(3)+"　可視率 "+(100*o.fraction).toFixed(1)+"%",h.iou>=.5?"ok":"warn"));
+   if(h.iou>=.5 && h.lead===false)b.append(tag("p","注意　他の物のマスクとの重なりが同等以上","warn"));
+ } else b.append(tag("p","この画像に対象の注釈なし","warn"));
+ const ref=o||f.objects.find(v=>v.key===h.other)||f.objects[0];
+ b.append(link(h.frame+"　マスクを確認",media+"inspection.html#"+h.frame+"/"+ref.key));
+ b.append(tag("p",h.key+"　候補得点 "+h.score.toFixed(3)));
+ panel.append(b);return panel;
+}
+function paint(){
+ const q=Number(by("q").value), key=by("method").value+"/"+by("mode").value+"/"+q;
+ const r=d.results[key];
+ const mark=!r.eligible?"対象の公開注釈なし":r.top[0]?.iou>=.5?"先頭の枠が一致":r.top.some(h=>h.iou>=.5)?"上位3件に一致あり":"上位3件に一致なし";
+ by("status").textContent=d.names[q-1]+"　候補 "+r.count+" 件　"+mark;
+ by("top").replaceChildren(...(r.top.length?r.top.map((h,i)=>card((i+1)+"位　"+d.frames[h.frame].clip,h,q)):[tag("p","この条件では候補を返せませんでした。")]));
+ by("last").replaceChildren(...r.last.map(v=>card(v.clip,v.hit,q,v)));
+ document.body.classList.toggle("plain",!by("gt").checked);
+}
+function load(){
+ const fields=new URLSearchParams(location.hash.slice(1));
+ for(const [k,v] of [["q","4"],["mode","prefer"],["method",d.methods.includes("products/R2-D")?"products/R2-D":d.methods[0]]]){
+  const elt=by(k);elt.value=fields.get(k)||v;if(!elt.value)elt.value=v;
+ }
+ paint();
+}
+for(const id of ["q","mode","method"])by(id).addEventListener("change",()=>{
+ location.hash=new URLSearchParams(["q","mode","method"].map(k=>[k,by(k).value])).toString();
+ paint();
+});
+by("gt").addEventListener("change",paint);
+window.addEventListener("hashchange",load);
+load();
+</script>
+</html>

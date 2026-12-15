@@ -2,6 +2,8 @@
 import argparse
 from importlib.metadata import version
 from types import SimpleNamespace
+from collections import Counter,defaultdict
+from household_run import sources as frames
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
@@ -55,14 +57,22 @@ def run(score):
     plan=dict(code=sha(Path(__file__)),base=digest(recorded),versions={k:version(k) for k in
               ["torch","numpy","transformers","tokenizers"]},inputs={p.name:sha(p) for p in
               sorted(WEIGHTS.iterdir()) if p.suffix in (".json",".txt")})
-    preserve(DEST/"decode-plan.json",packed(plan)+b"\n")
+    preserve(DEST/"decode-plan-v2.json",packed(plan)+b"\n")
     with patch.object(stages,"read_group",adapter):
         trial.run(score)
-    require(len(sources)==len({(s["image"],s["prompt"]) for s in sources})==(13+21)*24,"single term coverage")
+    expected=Counter((f["sha256"],p) for f in frames() for g in ("onekind","oneproduct") for p in trial.PROMPTS[g])
+    actual=defaultdict(list)
+    for item in sources:
+        actual[(item["image"],item["prompt"])].append(item)
+    require(Counter({k:len(v) for k,v in actual.items()})==expected and len(sources)==816,"single term coverage")
+    repeat=[v for v in actual.values() if len(v)>1]
+    require(len(repeat)==144 and all(len(v)==2 for v in repeat),"wrong overlaps")
+    duplicates=dict(pairs=len(repeat),different_labels=sum(v[0]["labels"]!=v[1]["labels"] for v in repeat),
+                    distinct=len(actual))
     blob=b"".join(packed(s)+b"\n" for s in sources)
     preserve(DEST/"decode.jsonl",blob)
     preserve(HERE/"measurements/household-phrase-decode.json",packed(dict(plan=plan,hash=digest(blob),
-             single_inputs=len(sources),rows=sum(len(r["labels"]) for r in sources)))+b"\n")
+             single_inputs=len(sources),repeat=duplicates,rows=sum(len(r["labels"]) for r in sources)))+b"\n")
     print(len(sources),digest(blob))
 
 

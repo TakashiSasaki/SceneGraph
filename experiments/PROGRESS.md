@@ -123,3 +123,10 @@
 - [3Dの集計](016/measurements/ALL_3D.md)。基準144枚のR2-D・低しきい値・上限12・幾何規則で7,680検索を照合。追加54枚の別角度と検出生得点648,000件も再現。名称・印・親などを与えた19,200件、部屋情報を付けた対照、質問ごとの欠落も再照合。全経路0/120問、撮影情報と机の規則で通常3/120。独立実写での成績ではない。
 - [ボトル候補](016/measurements/BOX.md)328要求を再検証、Qwen完了164、Gemma完了100・打切り64。512トークンの328件を別登録。撮影された手と物の区別を人が審査する[画面](016/bottle_review/README.md)を用意済み。
 - 102段の開発キュー。YCB-Videoの5群のうちcommonとkindsのD終了、onekind処理中。次はproducts・oneproduct、商品検索、ボトル上限変更、3D個別語・タイル、015 dev8。5群の後に016/household_eval/audit.py all --check d-v1、016/household_phrase.py rank → score、016/household_ambiguity.py household-search-phrase-v1 をCPUで待機。再開時は先に実プロセス、保存先とチェック結果を確認する。
+
+## 2026年12月15日 12:26 JST　商品名の比較、出力上限、採点方法
+
+- [YCBの24枚](016/measurements/HOUSEHOLD.md)で5語彙のD処理1,536要求が完了。5群×3条件と生得点再処理3条件の2,520順位を再現、[画面](016/.local/household-view-d-phrase-v1/index.html)は全選択肢と112参照を単体試験。1語で省略される文字閾値は household_decode.py で復号。一般名と商品名に共通の6語を2群で測った144組は復号一致。再生は同資料の手順。全8コマの同一性は[追跡の比較](016/household_tracks/RESULTS.md)を参照。
+- [ボトル上限変更](016/measurements/BOX.md)で512の328要求のうち327完了・1打ち切り。64と512で共に完了した264組はすべて回答同じ。選択・原応答・時間を再検証した。3Dの[名称の選び方](016/render_tracks/LEXICAL.md)では先頭が同一の枠でも全候補の対応で指標が動く。先頭単独の照合を追加。
+- [016の進捗監査](016/coverage_plan/reports/progress-01/REPORT.md)は12:15時点。開発270行中72行に該当出力。独立24場面、独立質問240問の達成は0。追加の[前後再検索の起点](016/i5_bridge/README.md)は720組中51組で候補を固定。1コマしかない起点をK2完了とみなさない。
+- 108段キューで3Dの1語ずつ・タイル、次に015 dev8-v1の関係判定。拡張3Dの照合は `016/render3d_eval/variants.py --family extended --runs render-single-v1 render-tile-v1 --require-complete --save extended-r22-v1`、保存済みなら `--check extended-r22-v1`。その後YCBのQ/G単体と同じ150領域の全景・局所を追加。household-recheck-v1は全600要求登録、Dで候補だけまとめた対照は採点・再現済。I5の縮小版362件もキューに追加。進行中なら二重に起動しない。
