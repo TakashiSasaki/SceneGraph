@@ -1,0 +1,42 @@
+# 開発用の静止画と出典
+
+Open ImagesはCVDF配布のJPEG、Wikimedia Commonsは記載した原本または配布サムネイルをそのまま利用。各IDは元の作品ページを指す。
+
+- [407f17aef1998eae](https://www.flickr.com/photos/pandemia/448456607)　Vetrina di libri　Luca Conti　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [caa59ce4f210e906](https://www.flickr.com/photos/organised/8831035)　colour coded books　Shay Moradi　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [a09ff3a4b88d6f97](https://www.flickr.com/photos/mellis/2373450535)　Last day in Davis square　David Mellis　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [316f70c3032cd5ef](https://www.flickr.com/photos/jennycu/14773666497)　longchamp　jencu　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [8ff164d554186670](https://www.flickr.com/photos/37589005@N04/8276215260)　IMG_5210　andy muir　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [560df95288a192ac](https://www.flickr.com/photos/tokyofoodcast/465026592)　Sakaya kurihara　tokyofoodcast　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [4d50416ae9b368c1](https://www.flickr.com/photos/nicknich4/377278556)　IMG_0738.JPG　Nick Nichols　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [6be461921a2b69f1](https://www.flickr.com/photos/teclasorg/8263655843)　Adventskalender (Calendario de Adviento)　Daniel Sancho　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [3ba1c115542c0e4d](https://www.flickr.com/photos/kevinmeyers/5579672720/)　Pictures from the move　Kevin Meyers　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [9c54662ca0b0074f](https://www.flickr.com/photos/mediummaria/10617121794)　217498_10151467897564132_1215029725_n　maria persson　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [403251bc562cd579](https://www.flickr.com/photos/43584526@N06/15470779241)　received yesterday... #loveexpression #lovesurprise #sweetlove #sweetsurprise #celebratelove #maecaroni this is for my #coffeebreaklikenoother ;)　Mae Catherine Melchor　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [fcfbd8e754fea64f](https://www.flickr.com/photos/virtualcourtney/3922945112)　2009 09 14_1356　Courtney Gibbons　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [2ebea253f54ba55f](https://www.flickr.com/photos/waferboard/5484406664/)　Main Kitchen North East　waferboard　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [05042cfa44abe4f6](https://www.flickr.com/photos/homesower/8394124620)　UDLL-handicap-accessible-kitchen-sink　Joffre Essley　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [56e803d5e8c580e0](https://www.flickr.com/photos/vinzcha/3856950504)　kindergarten　charlie vinz　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [f7e5307116d5c3a7](https://www.flickr.com/photos/goksanozman/9107913106)　20130417_-46　Goksan Ozman　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [e4de4f4143491a9d](https://www.flickr.com/photos/betsyweber/4913332173)　Gnomedex 2010 - knitting in the audience　Betsy Weber　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [46b3ee69cede9f7c](https://www.flickr.com/photos/workshop/7195722208)　&quot;The 2nd nikoniko gakkai beta&quot; was held : 11 May 2012 at Sunday Issue, Shibuya　Takumi Suidu　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [b7640a870db80373](https://www.flickr.com/photos/berkleevalenciamusictech/15726198876)　Emtech rehearsal　berklee valencia　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [6261fb5e6bc208be](https://www.flickr.com/photos/80358908@N06/7447096844)　Photo anrt 25.06 038　anrt2　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [1f5cf6e96f0e0690](https://www.flickr.com/photos/cesarcardoso/6818950291)　Exposição Game On - CCBB/DF　Cesar Cardoso　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [cc88f9ee18c943d7](https://www.flickr.com/photos/epicfireworks/6975407501)　Chinese Converse Store Footwear Section - Epic Fireworks China Trip 2012　Epic Fireworks　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [25d2f50cc91acc29](https://www.flickr.com/photos/ufv/8631917839)　UFV residence - closet　University of the Fraser Valley　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [18853abb4c860a27](https://www.flickr.com/photos/glenbowman/13155722684)　What do my parents actually eat?#cupboardsfull #flour #custard #notreats!　Glen Bowman　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [be3cd81ec4038c22](https://www.flickr.com/photos/133269554@N06/17677199666)　IMG_9016-539　Jochen Koenemann　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [9afab31afacbba12](https://www.flickr.com/photos/smemon/4951453299)　wardrobe revamp　Sean MacEntee　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [8da3d7c3edb36065](https://www.flickr.com/photos/peterhess/9308532259)　Grid and Grain // #millwork #cabinet #kitchen　Peter Alfred Hess　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [e78393874387b718](https://www.flickr.com/photos/scottfeldstein/83154753)　office　scott feldstein　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [f96dde85da8199f3](https://www.flickr.com/photos/minijoegreen/8214973257)　Table service　lns1122　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [eb816b440550f451](https://www.flickr.com/photos/blakeimeson/2383629452)　Black Walnut Jewelry Box　Blake Imeson　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [cd3101fc619e97c1](https://www.flickr.com/photos/steelcityhobbies/236259844)　Team Losi Warehouse　SteelCityHobbies　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)　CVDF JPEG
+- [wm9436500](https://commons.wikimedia.org/wiki/File:Modern_warehouse_with_pallet_rack_storage_system.jpg)　Modern warehouse with pallet rack storage system.jpg　Axisadman　[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)　Commons 1280px thumbnail
+- [wm12172994](https://commons.wikimedia.org/wiki/File:Bookshelves_with_manga_in_Tokio.jpg)　Bookshelves with manga in Tokio.jpg　Luis Villa del Campo　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0)　Commons 1280px thumbnail
+- [wm72563072](https://commons.wikimedia.org/wiki/File:Blue_plastic_storage_organizer_boxes_for_screws.jpg)　Blue plastic storage organizer boxes for screws.jpg　Michal Klajban　[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)　Commons 1280px thumbnail
+- [wm79893511](https://commons.wikimedia.org/wiki/File:Assorted_beads_in_a_box_23June2019_arp.jpg)　Assorted beads in a box 23June2019 arp.jpg　Myself (Adrian Pingstone).　Public domain　Original JPEG
+- [wm106783997](https://commons.wikimedia.org/wiki/File:Dornbirn-wire_ferrules-01ASD.jpg)　Dornbirn-wire ferrules-01ASD.jpg　Asurnipal　[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)　Commons 1280px thumbnail
+- [wm169630575](https://commons.wikimedia.org/wiki/File:Silverware_organizer.jpg)　Silverware organizer.jpg　Xzpq　[CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en)　Commons 1280px thumbnail
+- [wm195963620](https://commons.wikimedia.org/wiki/File:Shelves_stocked_with_boxes_and_carts_in_a_spacious_warehouse_environment_during_daylight_hours.jpg)　Shelves stocked with boxes and carts in a spacious warehouse environment during daylight hours.jpg　Shixart1985　[CC BY 2.0](https://creativecommons.org/licenses/by/2.0)　Commons 1280px thumbnail

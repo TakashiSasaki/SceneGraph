@@ -1,0 +1,19 @@
+{
+  "id": "public-text-v1",
+  "status": "exploratory development after observing public-v1. No confirmatory claims.",
+  "source_run": "public-v1",
+  "dataset": "public",
+  "selection": "all",
+  "inputs": "38 stills, five prompts per image, same saved raw.npz logits, box coordinates and input token IDs",
+  "algorithm": "Re-decode on CPU with original processor. Use score > box and token probability > text. Exact single vocabulary label, class-wise NMS IoU 0.50, unlimited candidates. No geometric edges.",
+  "validation": "Check raw file hashes, prompt, image ID, all retained raw indices, decoded labels at 0.15 and 0.25, pixel coordinates within 0.0002 and score within 0.000001. Preserve original numeric rounding. At text=0.25 require identical output nodes including scores, IDs and raw indices and identical merge traces for all 38 images at each box threshold.",
+  "metrics": ["score-pass count", "blank label", "non-vocabulary label", "pre-NMS", "retained candidates", "image-wise differences", "label counts", "position-only and named coverage IoU >= 0.50", "positive query top-1/3 candidate overlap"],
+  "conditions": [
+    {"name":"R2-b20-t25","box":0.20,"text":0.25,"reference":"R2-low"},
+    {"name":"R2-b20-t20","box":0.20,"text":0.20},
+    {"name":"R2-b20-t15","box":0.20,"text":0.15},
+    {"name":"R2-b30-t25","box":0.30,"text":0.25,"reference":"R2-D"},
+    {"name":"R2-b30-t20","box":0.30,"text":0.20},
+    {"name":"R2-b30-t15","box":0.30,"text":0.15}
+  ]
+}

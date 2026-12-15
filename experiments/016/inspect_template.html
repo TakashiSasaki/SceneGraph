@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>収納記録の点検｜実験016</title>
+<style>
+:root{font-family:"Yu Gothic UI",Meiryo,sans-serif;color:#183238;background:#f1f3f1;line-height:1.55;font-size:15px}
+*{box-sizing:border-box}body{max-width:1480px;margin:auto;padding:0 3vw 4rem}h1,h2,p{margin:0}
+header{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;padding:1.2rem 0}
+h1{font-size:1.65rem;letter-spacing:.05em}h2{font-size:1.06rem}
+small,.sub,.fine{font-size:.85rem;color:#52666c}.sub{margin:.2rem 0 .5rem}
+a{color:#08665c;text-decoration-thickness:1px;text-underline-offset:.18em}
+button,select,input{font:inherit;border:1px solid #b6c6c9;background:white;color:inherit;border-radius:6px;padding:.34rem .65rem;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:#e0f3ee;color:#005950;border-color:#128b77}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #148b7d}
+.panel{background:#fff;border:1px solid #dbe3df;border-radius:12px;padding:1rem;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.spread{justify-content:space-between}.filters{margin-bottom:1rem}label{font-size:.87rem;display:flex;gap:.4rem;align-items:center}
+label select{font-size:1rem;max-width:min(360px,80vw)}#timeline{margin-top:.75rem;border-top:1px solid #e2e9e3;padding-top:.75rem}
+#slider{width:min(360px,35vw);accent-color:#13695f}.tag{display:inline-block;padding:.15rem .52rem;border-radius:4px;font-weight:600;font-size:.82rem;background:#e7edf0;color:#44535b}
+.obs{background:#dff4ed;color:#075d47}.infer{background:#ffefd2;color:#885300}.conflict{background:#ffdfd9;color:#942b17}
+.unknown{background:#edf0f4;color:#4e5a66}.overlap{background:#eee8fb;color:#6f3887}
+.card{display:flex;flex-direction:column;gap:.65rem;align-self:start}
+.card select{width:100%;font-weight:600}.status{min-height:3em}
+.visual{position:relative;background:#13292b;line-height:0;border-radius:7px;overflow:hidden;display:grid;place-items:center}
+.visual svg{width:100%;max-height:48vh;display:block}.visual img{max-width:100%;max-height:48vh}
+.caption{white-space:pre-wrap;overflow-wrap:anywhere;max-height:12rem;overflow:auto;line-height:1.6;background:#f5f8f6;padding:.8rem;border-radius:6px}
+.warning{line-height:1.5;background:#fff6ee;border:1px solid #e7dcca;border-radius:6px;text-align:left;width:100%;font-size:.9rem;margin:.2rem 0}
+.fine{font-variant-numeric:tabular-nums}.hits,.nodes,.warnings{max-height:12rem;overflow:auto;scrollbar-gutter:stable}
+.hits button,.nodes button{font-size:.86rem;margin:.12rem .25rem .12rem 0}
+.rels{margin-top:.5rem;max-height:10rem;overflow:auto}
+.rels button{display:block;width:100%;text-align:left;margin:.2rem 0;font-size:.89rem}
+details>summary{font-weight:600;font-size:.94rem}
+#methods{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.7rem}
+#methods button{font-size:.83rem}#methods b{display:block;font-weight:600}
+#pair{margin:1rem 0}#pair button{font-size:.9rem;margin:.3rem .3rem .2rem 0}#source{margin-top:1rem;overflow-wrap:anywhere}
+#source p{margin:0 0 .42rem}#summary{max-width:48rem;text-align:right}
+#errors{font-weight:bold;color:#942b17}
+@media(max-width:820px){.grid{grid-template-columns:1fr}header{display:block}#summary{text-align:left;margin-top:.6rem}
+.card{gap:.45rem}.panel{padding:.75rem}#slider{width:100%}.visual svg{max-height:44vh}}
+</style>
+</head>
+<body>
+<header><div><small>実験 016　｜　開発用データ</small><h1>収納記録の点検</h1></div><div id="summary" class="fine"></div></header>
+<main>
+<section class="panel filters" aria-label="検索条件">
+<div class="row spread"><div class="row"><label>場面<select id="scene"></select></label>
+<button id="prev" aria-label="一つ前の画面">←</button><button id="next" aria-label="次の画面">→</button>
+<label>検索<select id="query"></select></label></div><button id="problem">親が複数ある例を開く</button></div>
+<div id="timeline"></div>
+<details style="margin-top:.65rem"><summary>全条件の検索件数と失敗を比較</summary>
+<p class="sub">条件を選ぶと右側に表示します。件数は検索候補の数です。未入力の条件は一覧に含みません。</p><div id="methods"></div></details>
+</section>
+<p id="errors" role="alert"></p>
+<div class="grid"><section id="A" class="panel card" aria-label="左の条件"></section>
+<section id="B" class="panel card" aria-label="右の条件"></section></div>
+<section id="pair" class="panel"></section>
+<section id="source" class="panel fine"></section>
+</main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict";
+const {scenes,checks}=JSON.parse(document.getElementById("data").textContent);
+const el=id=>document.getElementById(id);
+const esc=x=>String(x??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+const sec=t=>(t/1000).toFixed(3)+" 秒";
+const tag=(kind,t)=>'<span class="tag '+kind+'">'+esc(t)+'</span>';
+const link=(src,title)=>'<a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">'+esc(title)+'</a>';
+const named={
+"R0-Q":"Qwen　自由記述","R0-G":"Gemma　自由記述","R1-Q":"Qwen　物品と関係","R1-G":"Gemma　物品と関係",
+"R2-D":"Grounding DINO　枠 .30 ／ 単語 .25","R2-low":"Grounding DINO　枠 .20 ／ 単語 .25",
+"R2-geo":"Grounding DINO　幾何による収納先推定","R2-cap12":"Grounding DINO　最大12件",
+"R0-ocr-native":"OCR　原寸","R0-ocr-large":"OCR　拡大","R0-ocr-left":"OCR　左回転","R0-ocr-right":"OCR　右回転","R0-ocr-vertical":"OCR　縦書き"};
+const relation={inside:"の中",on:"の上",part_of:"の一部",located_in:"に位置",left_of:"の左",next_to:"の隣",held_by:"が保持"};
+const states={unknown:"不明",ambiguous:"同順位あり",confirmed:"索引内で単独候補",caption_only:"記述に一致",unsupported:"検索対象外"};
+const fail={truncated:"生成上限で中断",invalid:"形式不正",failed:"処理失敗",upstream_failed:"先行処理の失敗"};
+const mode={A:"R1-G",B:"R2-low"},mark={A:null,B:null};
+let scene=0,query=0,cursor=-1;
+const current=()=>scenes[scene];
+const method=side=>current().methods[mode[side]];
+const label=k=>k+"　"+(named[k]||k.replace(/^R2-b(\d+)-t(\d+)$/,"再デコード　枠 .$1 ／ 単語 .$2"));
+function resetFocus(){mark.A=mark.B=null;cursor=-1}
+function options(choices,active){return choices.map(([k,n])=>'<option value="'+esc(k)+'" '+(k===active?'selected':'')+'>'+esc(n)+'</option>').join("")}
+function pick(i){
+ scene=(i+scenes.length)%scenes.length;
+ const s=current(),keys=Object.keys(s.methods);
+ if(!keys.includes(mode.A))mode.A=s.methods["R1-G"]?"R1-G":"R2-D";
+ if(!keys.includes(mode.B))mode.B=s.methods["R2-b20-t20"]?"R2-b20-t20":"R2-low";
+ if(mode.A===mode.B && keys.length>1)mode.B=keys.find(k=>k!==mode.A);
+ resetFocus();paint()
+}
+function selectSide(side,name){mode[side]=name;mark[side]=null;cursor=-1;paint()}
+function focusIds(side,ids){cursor=-1;mark[side]=ids;paint()}
+function selected(side){
+ const m=method(side),hit=m.results[query].entries[0];
+ return mark[side]??(hit?hit.ids:[]);
+}
+function timeline(){
+ const s=current(),video=s.nearby.length>0,t=cursor<0?s.ms:s.nearby[cursor].ms,uri=s.original+(video?"#t="+(t/1000).toFixed(3):"");
+ const frame=cursor<0?s.src:s.nearby[cursor].src;
+ let html='<div class="row spread"><div>'+esc(s.fid)+'　'+(video?'撮影 '+sec(s.ms)+'　質問の基準 '+sec(s.questions[query].at_ms):'公開写真・撮影時刻不明')+
+ '</div><div>'+link(uri,video?"原映像の該当時刻":"原本を開く")+'　'+link(frame,"枠なしで拡大")+'</div></div>';
+ if(video){
+  const ix=cursor<0?s.nearby.findIndex(x=>x.ms===s.ms):cursor;
+  html+='<div class="row" style="margin:.6rem 0"><button id="back">前のコマ</button><input id="slider" aria-label="周辺のコマ" type="range" min="0" max="'+(s.nearby.length-1)+'" value="'+ix+'"><button id="forward">次のコマ</button><button id="home">根拠のコマへ</button> <b>'+sec(t)+'</b>　'+(cursor<0?tag("obs","検索の根拠"):tag("infer","周辺コマ・このコマの推論なし"))+'</div>';
+  html+='<p class="fine">各動画で独立した時刻です。左右ともK2で選んだコマを送れます。AVIの再生や時刻指定に非対応のブラウザーでは、原本を動画プレーヤーで開き表示時刻へ移動してください。</p>';
+ }
+ el("timeline").innerHTML=html;
+ if(video){
+  const go=i=>{i=Math.max(0,Math.min(i,s.nearby.length-1));cursor=s.nearby[i].ms===s.ms?-1:i;paint()};
+  el("back").onclick=()=>go(+el("slider").value-1);
+  el("forward").onclick=()=>go(+el("slider").value+1);
+  el("home").onclick=()=>{cursor=-1;paint()};el("slider").onchange=e=>go(+e.target.value);
+ }
+}
+function diagram(s,m,ids){
+ const [w,h]=s.size;
+ const img=cursor<0?s.src:s.nearby[cursor].src;
+ let out='<svg role="img" aria-label="根拠のコマと候補枠" viewBox="0 0 '+w+' '+h+'"><image href="'+esc(img)+'" width="'+w+'" height="'+h+'"/>';
+ if(cursor<0) for(let i=ids.length-1;i>=0;i--){
+  const n=m.nodes.find(o=>o.id===ids[i]);if(!n)continue;
+  const [l,t,r,b]=n.bbox,sw=w*.005,fs=w*.024;
+  const ink=i===0?"#f8ed43":"#25f1e4";
+  const x=Math.min(l*w,w-fs*3.8),y=Math.max(t*h,fs*1.25);
+  out+='<rect x="'+l*w+'" y="'+t*h+'" width="'+(r-l)*w+'" height="'+(b-t)*h+'" fill="none" stroke="#001e27" stroke-width="'+sw*1.65+'"/>'+
+       '<rect x="'+l*w+'" y="'+t*h+'" width="'+(r-l)*w+'" height="'+(b-t)*h+'" fill="none" stroke="'+ink+'" stroke-width="'+sw+'"/>'+
+       '<rect x="'+x+'" y="'+(y-1.25*fs)+'" width="'+(3.6*fs)+'" height="'+(1.25*fs)+'" fill="'+ink+'"/>'+
+       '<text x="'+(x+fs*.2)+'" y="'+(y-fs*.24)+'" font-size="'+fs+'" fill="#07202a" font-weight="700">'+esc(n.id)+'</text>';
+ }
+ return '<div class="visual">'+out+'</svg></div>';
+}
+
+function nodeName(m,id){
+ if(id==="caption")return "文字列";
+ const n=m.nodes.find(x=>x.id===id);
+ return id+" "+(n?n.label:"");
+}
+function card(side){
+ const s=current(),m=method(side),ids=selected(side),result=m.results[query];
+ const ocr=m.condition.startsWith("R0-ocr"),caption=m.level===0;
+ const warn=m.flags.filter(x=>x.code!=="overlap"),duplicates=m.flags.filter(x=>x.code==="overlap");
+ const usable=m.status==="ok";
+ const description=!usable?tag("unknown","不明")+" "+esc(fail[m.status]||m.status)+"　検索対象外":
+ tag("obs","観測")+" "+(ocr?"OCRの読取候補 "+m.nodes.length+"語":caption?"モデルの自由記述":"検出 "+m.nodes.length+"件")+
+ (m.edges.length?"　"+tag("infer",m.condition==="R2-geo"?"推定・幾何規則":"推定・生成した関係")+" "+m.edges.length+"件":"");
+ const hitLabel=result.entries.length?(caption?"記述に一致":result.entries.length+"候補　"+(states[result.state]||"")):"一致する候補なし";
+ let html='<select aria-label="'+(side==="A"?"左":"右")+'の条件">'+options(Object.keys(s.methods).map(k=>[k,label(k)]),mode[side])+'</select>'+
+ '<div class="status"><div>'+description+'</div><div class="fine">'+(usable?"I"+m.level+"　"+esc(hitLabel):esc(m.error))+'</div></div>';
+ html+=diagram(s,m,ids);
+ if(cursor>=0){
+  html+='<div class="sub">周辺コマを表示中です。根拠のコマに戻ると回答と枠を確認できます。</div>'
+ }else{
+  const controls=[];
+  function button(text,ids,cls=""){
+   const num=controls.push(ids)-1;
+   return '<button data-pick="'+num+'" class="'+cls+'" aria-pressed="'+(JSON.stringify(ids)===JSON.stringify(selected(side)))+'">'+esc(text)+'</button>';
+  }
+  const flag=x=>button((x.code==="conflict"?"矛盾　":x.code==="overlap"?"要確認　":"不明　")+x.reason+"　"+x.ids.join(" / "),x.ids,"warning");
+  if(warn.length)html+='<div class="warnings">'+warn.map(flag).join("")+'</div>';
+  if(ids.length && ids[0]!=="caption")html+='<p class="fine">黄　'+esc(nodeName(m,ids[0]))+(ids.length>1?'　水色　'+esc(ids.slice(1).map(k=>nodeName(m,k)).join("、")):"")+'</p>';
+  if(usable && caption)html+='<div class="caption">'+esc(m.text||"読み取れた文字なし")+'</div>';
+  if(result.entries.length && !caption)html+='<div><h2>検索した候補と経路</h2><div class="hits">'+result.entries.map((x,i)=>
+    button((i+1)+"　"+x.ids.map(id=>nodeName(m,id)).reverse().join(" → ")+(x.issues.length?"　保留":""),x.ids)).join("")+'</div></div>';
+  if(m.edges.length)html+='<div><h2>出力された関係</h2><div class="rels">'+m.edges.map(e=>{
+    const a=e.subject_id,b=e.object_id,bad=warn.some(x=>x.code==="conflict"&&x.ids[0]===a);
+    return button((bad?"矛盾　":"推定　")+nodeName(m,a)+" → "+nodeName(m,b)+" "+(relation[e.predicate]||e.predicate),[a,b],bad?"conflict":"");
+  }).join("")+'</div></div>';
+  if(m.nodes.length){
+   const sfx=x=>x.ocr!=null?"　読み取り値 "+x.ocr.toFixed(1):x.score!=null?"　"+x.score.toFixed(3):"";
+   html+='<details '+(m.nodes.length<18?"open":"")+'><summary>'+(ocr?"読取位置":"物品の枠")+'　'+m.nodes.length+'件</summary>'+
+    '<div class="nodes">'+button("枠を隠す",[])+m.nodes.map(x=>button(nodeName(m,x.id)+sfx(x),[x.id])).join("")+'</div></details>';
+  }
+  if(duplicates.length)html+='<details><summary>同一性の要確認　'+duplicates.length+'組</summary><div class="warnings">'+duplicates.map(flag).join("")+'</div></details>';
+  el(side).picks=controls;
+ }
+ html+='<div class="fine">'+(m.source?link(m.source,"原回答を開く"):"原回答なし")+'　'+esc(m.run)+'　'+(m.checked?"保存検索と一致":"今回の再検索")+'</div>';
+ el(side).innerHTML=html;
+ el(side).querySelector("select").onchange=e=>selectSide(side,e.target.value);
+ el(side).querySelectorAll("[data-pick]").forEach(btn=>btn.onclick=()=>focusIds(side,el(side).picks[+btn.dataset.pick]));
+}
+function overlap(a,b){
+ const w=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0])),h=Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1]));
+ const area=x=>(x[2]-x[0])*(x[3]-x[1]);return w*h/(area(a)+area(b)-w*h)
+}
+function pairs(){
+ const a=method("A"),b=method("B"),src=selected("A")[0],node=a.nodes.find(x=>x.id===src);
+ let html='<h2>左右の候補は同じ物品か</h2>';
+ if(cursor>=0||!node||a.level===0||b.level===0){
+  html+='<p class="sub">両側で物品の枠がある条件を選び、左の枠を指定すると、同じ位置にある右の候補を確認できます。</p>';
+ }else{
+  const list=b.nodes.map(n=>[n.id,overlap(node.bbox,n.bbox)]).filter(r=>r[1]>=.5).sort((a,b)=>b[1]-a[1]);
+  html+='<p class="sub">左の '+esc(nodeName(a,src))+' とIoU 0.50以上で重なる右の枠は'+list.length+'件です。押すと右に表示します。IDの番号は条件ごとに独立しています。</p>';
+  html+=list.map(([id,score])=>'<button data-other="'+esc(id)+'">'+esc(nodeName(b,id))+'　IoU '+score.toFixed(2)+'</button>').join("");
+ }
+ el("pair").innerHTML=html;
+ el("pair").querySelectorAll("[data-other]").forEach(btn=>btn.onclick=()=>focusIds("B",[btn.dataset.other]));
+}
+function paint(){
+ const s=current(),c=s.credit;
+ el("scene").value=scene;
+ el("query").innerHTML=options(s.questions.map((q,i)=>[i,q.text]),query);
+ timeline();card("A");card("B");pairs();
+ el("methods").innerHTML=Object.values(s.methods).map(m=>{
+  const text=m.status==="ok"?m.results[query].entries.length+"候補":(fail[m.status]||m.status);
+  return '<button data-condition="'+esc(m.condition)+'"><b>'+esc(m.condition)+'</b>'+esc(text)+(m.flags.some(f=>f.code==="conflict")?"・矛盾":"")+'</button>';
+ }).join("");
+ el("methods").querySelectorAll("[data-condition]").forEach(btn=>btn.onclick=()=>selectSide("B",btn.dataset.condition));
+ el("source").innerHTML='<p>'+tag("obs","観測")+' は画像に対するモデル出力、'+tag("infer","推定")+' はモデルや幾何規則による関係です。'+tag("conflict","矛盾")+' は単一の親に決められない出力、'+tag("unknown","不明")+' は情報不足や失敗などを示します。</p>'+
+ '<p>検索には最終的な記述や検出結果を使います。空欄、同順位、矛盾、候補なしから物品の不在を判断することはできません。重なる枠や同じ名称だけでは同じ個体と断定できません。OCRの数値は読取器のスコアです。</p>'+
+ '<p>'+link(c.page,c.title)+'　'+esc(c.author)+'　'+link(c.license_url,c.license)+'　原本からのコマ抽出・候補枠の重ね表示。</p>'+
+ '<details><summary>根拠の識別情報</summary>入力 SHA-256　'+esc(s.input_hash)+'<br>'+["A","B"].map(k=>esc(method(k).task)+"　"+esc(method(k).source_hash)).join("<br>")+'</details>';
+}
+function problem(){
+ const i=scenes.findIndex(s=>s.methods["R1-G"]?.flags.some(x=>x.code==="conflict"&&x.ids.length>3));
+ if(i<0)return;
+ mode.A="R1-G";mode.B="R2-low";query=2;pick(i);
+ mark.A=method("A").flags.find(f=>f.code==="conflict").ids;
+ paint()
+}
+el("scene").innerHTML=options(scenes.map((s,i)=>[i,(i+1)+"　"+(s.dataset==="tum"?"TUM":"公開写真")+"　"+s.cid]),scene);
+el("scene").onchange=e=>pick(+e.target.value);
+el("query").onchange=e=>{query=+e.target.value;resetFocus();paint()};
+el("prev").onclick=()=>pick(scene-1);el("next").onclick=()=>pick(scene+1);
+el("problem").onclick=problem;
+el("summary").textContent=checks.frames+"画面　／　原回答 "+checks.raw_verified+"件を照合　／　構造上の矛盾 "+checks.conflict+"件　／　処理失敗・中断 "+checks.not_usable+"件";
+window.addEventListener("error",e=>{el("errors").textContent=e.message||"表示に失敗しました。ローカルの画像とファイルを確認してください。"},true);
+if(scenes.some(s=>s.methods["R1-G"]?.flags.some(x=>x.code==="conflict"&&x.ids.length>3)))problem();else pick(0)
+</script></body></html>

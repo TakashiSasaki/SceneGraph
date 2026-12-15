@@ -1,0 +1,43 @@
+# 収納記録の実験素材と検証範囲
+
+実験016は、公開実写と合成写真の成績を別に集計する。実写には撮影者が作った現物台帳がない。物体の映り方、見える範囲の収納関係、根拠コマへの復元を調べる。後から物が取り出されたか、閉じた箱に何個残ったかを映像だけで確定できない場合は不明とする。
+
+## 取得したもの
+
+| 使い道 | 原本 | コマや標本 | 根拠と利用条件 |
+|---|---|---|---|
+| 開発・室内と机、戸棚 | TUM RGB-D 6本 | 8,903コマ、共通入力K2は1,185枚 | [原本一覧](tum_sources.json)・[照合結果](tum_checks.json)。J. Sturmほか、IROS 2012、[配布元](https://cvg.cit.tum.de/data/datasets/rgbd-dataset)、CC BY 4.0 |
+| 開発・箱、袋、棚の入替えや移動 | EgoViz-120 8本、8グループ | 7,959コマ、K2は915枚 | Humaid、[配布元](https://huggingface.co/datasets/humaidtech/EgoViz-120)、CC BY 4.0。[原本の識別子・保存値](ego_attribution.json)と[左目映像](ego_sources.json) |
+| 開発・本の文字、仕切り、棚、倉庫 | Open Images validation 31枚とWikimedia Commons 7枚 | 単独写真38枚。原注釈がある30枚から、集合などを除いた626正例枠 | [写真一覧](public_media/gallery.html)・[写真別クレジット](public_media/ATTRIBUTION.md)。異なる写真間の移動は判断しない |
+| 開発外の評価候補 | Internet Archiveの11本、9撮影者グループ | 86,237コマを読み出し、36時点を点検 | [各原本と撮影の限界](independent_media/README.md)・[各ファイルの利用条件](independent_media/attribution.jsonl)。編集、遮蔽、重複場所に注意 |
+| 合成の機能試験 | 8場面×3時点×各12枚 | 288枚、台本による観測6,048件、質問80問 | [生成器](synthetic.py)・[検証](synthetic_checks.json)。同じ台本から生成した観測によるテストと、画像からモデルが予測した結果を分ける |
+
+合計は公開動画25本、公開写真38枚、合成写真288枚。動画から抽出したフレームを独立した撮影回に加算しない。実験015の[Open Images testの60枚](../015/dataset/README.md)は別用途。公開素材の利用条件と作者表示は各ファイルの資料に従い、配布前には写真・映像・派生物ごとに確認する。
+
+## 8場面で使える証拠
+
+| 場面 | 使える実写の例 | 追加検証が必要な点 |
+|---|---|---|
+| 棚 | EgoVizの箱を載せる映像、公開の部品棚 | 同じ段の手前と奥、物を置いたまま隠れた場合 |
+| 多数の物が入った箱 | 仕切り箱の静止画、開封映像 | 下層も含む現物数、出し入れ前後の再識別 |
+| 部屋 | TUMのオフィス | 全ての場所を一周したか、別視点の同一物 |
+| 雑多な机 | TUMの机とEgoVizの清掃 | ケーブルの交差と重なり、紙の下の物 |
+| 本棚 | 日本語の背表紙、洋書の巻号、書店 | 同一作品の別巻・複本の同一性と全冊数 |
+| 倉庫 | 公開倉庫写真、電子機器倉庫の動画 | 番地と可動コンテナの対応、閉じたコンテナの内容 |
+| 複数の箱 | 部品箱の写真、仕分け映像 | 箱ごとの空・満と一時取り出し、ふたの交換 |
+| 入れ子 | 外箱、内箱、ケース、ページのポケット | 全経路の同時成立、外箱だけを移した後の中身 |
+
+実写の更新時点を別の場所の撮影で埋めない。現物台帳と独立した質問のある24場面・240問については、撮影回、元映像、前後の対応、判定者を確定してから評価する。合成データの80問で同じ正答率を主張しない。
+
+## 元映像から復元する
+
+C:\SceneGraph の専用Pythonで実行する。原本は .local/data に置く。EgoVizは全データの一括取得を避け、選んだ8本のMCAPだけを取得した。選定時のメタデータ、動作ラベル、字幕付きプレビュー、別視点のセンサーは画像推論に渡さない。H.264ストリームを再圧縮せずMP4に移し、カメラ時刻の原値と公開ファイル内の相対時刻を対応させた。コマごとに元の時刻とデコード結果を照合し、K2のPNGを元映像と画素単位で比較する。
+
+~~~powershell
+uv pip install --python .local/sgg-env/Scripts/python.exe --target experiments/016/.local/video --only-binary :all: av==19.1.0
+uv pip install --python .local/sgg-env/Scripts/python.exe --target experiments/016/.local/mcap mcap==1.7.0 mcap-protobuf-support==0.6.0 protobuf==7.37.0
+.local/sgg-env/Scripts/python.exe -B experiments/016/ego_media.py
+.local/sgg-env/Scripts/python.exe -B experiments/016/ego_video.py
+~~~
+
+再取得は新しい作業コピーで行う。既存の確定資料と異なる場合は元の版を残す。ほかの再現手順は[フレームと索引](PIPELINE.md)、[公開写真](public_media/README.md)、[独立候補](independent_media/README.md)を参照。
