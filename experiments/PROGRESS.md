@@ -405,3 +405,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [公開3収録](016/nested_media/README.md)を追加。計36収録・静止画122枚と合成486枚。開封3本で[30枚と12問](016/nested_media/gallery.html)を推論前に固定。締切だけで該当9問全ての時刻が合うため、主指標は時刻と収録名を伏せた3本横断。[比較計画](016/nested_lookup/)にDINO版1,248行、同条件を含む全版4,704行。模擬試験5件合格。別途[原本を1秒間隔で検索](016/nested_video/)。
 - 110/230段を完了。書籍8枚の再確認後に採点、開封30枚DINOの検出と検索、書籍・倉庫の順序、015の開発40枚へ進む。[段階別処理](016/stage_audit/)のv2採点・照合もキューに追加。監視は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 1`。
+
+## 2026-12-15 16:09 JST　日本語で根拠候補を見直す
+
+- [検索画面](016/finder/.local/index.html)と[再構築・検索コマンド](016/finder/)を作成。3,349行、画像161枚、映像21ファイル。AI仮履歴は明示選択に限定。2回目の再構築は全バイト一致、13試験とNodeで7例・130参照を検査。実ブラウザーの表示・映像再生は未確認。
+- 110/230段完了。本棚再確認はGemmaへ進行。キューの次は書籍採点と開封動画の検出。

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>記録をさがす ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.6 system-ui,"Yu Gothic UI",sans-serif;margin:0;background:#f5f5ef;color:#183834}
+main,header{max-width:1320px;margin:auto;padding:20px 4%}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cad7cf}
+header strong{letter-spacing:.06em} header span,.meta{font-size:13px;color:#466760}
+h1{font-size:clamp(24px,3.6vw,40px);margin:6px 0 2px;letter-spacing:.05em}
+h2,h3,p{margin:0 0 9px} h2{font-size:18px} h3{font-size:19px}
+input,select,button{min-width:0;font:inherit;border:1px solid #b2c5bb;background:#fff;color:#14382f;border-radius:9px;padding:9px 11px}
+button{cursor:pointer}button:hover{border-color:#057265;background:#e7f3ed}a{color:#005c52;text-underline-offset:3px}
+#search{display:flex;gap:8px;margin:17px 0 10px}#q{flex:auto;font-size:18px;padding:13px}
+.primary{background:#095c50;color:white;padding:10px 27px}.primary:hover{background:#003e35}
+#examples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:17px}#examples button{font-size:13px;padding:5px 10px;border-radius:30px}
+#filters{display:grid;grid-template-columns:1fr 1.3fr 1.4fr .68fr;gap:12px}
+label{font-size:13px;color:#42635d}select,#time{display:block;width:100%;font-size:14px;margin-top:4px}
+#status{margin:17px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#info{color:#425e54;font-size:14px;max-width:82ch}#info.warn{border-left:4px solid #bc661e;padding-left:12px;color:#773f10}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:18px;margin:17px 0}
+article{border:1px solid #d2dcd4;background:white;border-radius:13px;overflow:hidden;overflow-wrap:anywhere}
+.image{display:grid;background:#152724;place-items:center;height:240px}
+.image svg{width:100%;height:100%}.image:hover{background:#09201d}
+.body{padding:15px}.meta{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.tag{background:#edf4ee;border-radius:6px;padding:3px 7px;margin-right:6px}
+.pale{color:#40605a;font-size:13px;margin-top:9px}
+.links{display:flex;flex-wrap:wrap;font-size:14px;gap:13px;margin-top:8px}
+.aside{background:#fff1d7;color:#724913;padding:10px;border-radius:7px;margin-top:10px}
+#more{display:block;margin:16px auto}#more[hidden]{display:none}
+#total{font-weight:700}footer{padding:19px 0;border-top:1px solid #c6d5cb;font-size:14px}
+@media(max-width:760px){#filters{grid-template-columns:1fr 1fr}header{font-size:13px}.primary{padding:9px 18px}.image{height:218px}}
+</style>
+<header><strong>収納記録　/　016</strong><span>開発試験　・　端末内の資料</span></header>
+<main>
+<h1>記録をさがす</h1>
+<p id="help">見直したい物の名前、本の文字、箱の配置番号を入力してください。</p>
+<div id="search"><input id="q" type="search" placeholder="品名や文字を入力" aria-label="探す物"><button id="go" class="primary">検索</button></div>
+<div id="examples"></div>
+<section id="filters">
+<label>資料<select id="family"></select></label>
+<label>収録・写真<select id="clip"></select></label>
+<label>方式<select id="model"></select></label>
+<label>この時刻まで（秒）<input type="number" min="0" step="0.001" id="time" disabled></label>
+</section>
+<div id="status"><span id="total" role="status"></span><label><input id="latest" type="checkbox"> 各収録・方式・名称の最後だけ</label></div>
+<p id="info"></p><section id="cards"></section><button id="more">続きを表示</button>
+<footer>同じ物が複数の枠や別の撮影時刻に現れます。件数は在庫数を表しません。<br>
+<a href="../../MATERIALS.md">資料と利用条件</a>　<a href="../../../RESULTS_IN_PROGRESS.md">比較の詳細</a></footer>
+</main>
+<script>
+/*QUERY_SOURCE*/
+const ROOT=/*ROOT_PATH*/;
+const rows=/*SEARCH_ROWS*/;
+const get=id=>document.getElementById(id);
+const make=(tag,props={},parent=null)=>{
+  const obj=document.createElement(tag);
+  Object.assign(obj,props); if(parent)parent.appendChild(obj);return obj;
+};
+const makeSvg=(name,props,parent)=>{
+  const node=document.createElementNS("http://www.w3.org/2000/svg",name);
+  for(const [k,v] of Object.entries(props))node.setAttribute(k,String(v));
+  parent.appendChild(node);return node;
+};
+const source=p=>ROOT+p.split("/").map(encodeURIComponent).join("/");
+const stamp=t=>(t/1000).toFixed(3)+" 秒";
+const link=(el,text,href)=>make("a",{textContent:text,href,target:"_blank",rel:"noopener"},el);
+function options(id,values,caption) {
+  const el=get(id), old=el.value;el.replaceChildren();
+  make("option",{value:"",textContent:caption},el);
+  for(const v of [...new Set(values)].sort())make("option",{value:v,textContent:v},el);
+  if(values.includes(old))el.value=old;
+}
+function filters(){
+  const family=get("family").value;
+  const pool=rows.filter(r=>family?r.family===family:r.family!=="仮の収納履歴");
+  options("clip",pool.map(r=>r.clip),"すべての収録・写真");
+  const selected=pool.filter(r=>!get("clip").value||r.clip===get("clip").value);
+  options("model",selected.map(r=>r.model),"すべての方式");
+  get("time").disabled=!get("clip").value||!selected.some(r=>r.t!=null);
+  if(get("time").disabled)get("time").value="";
+}
+function draw(r){
+  const card=make("article",{},get("cards"));
+  const a=link(card,"",source(r.path));a.className="image";a.setAttribute("aria-label",r.label+"の元画像");
+  const svg=makeSvg("svg",{"aria-hidden":true},a);
+  const pic=new Image();
+  pic.onload=()=>{
+    const w=pic.naturalWidth,h=pic.naturalHeight;
+    svg.setAttribute("viewBox","0 0 "+w+" "+h);
+    makeSvg("image",{width:w,height:h,href:pic.src},svg);
+    for(const [x,y,u,v] of r.boxes)for(const [color,s] of [["#0b251f",4],["#ffdd4c",2]])
+      makeSvg("rect",{x:x*w,y:y*h,width:(u-x)*w,height:(v-y)*h,stroke:color,"stroke-width":s,
+        fill:"none","vector-effect":"non-scaling-stroke"},svg);
+  };
+  pic.onerror=()=>{a.textContent="画像が見つかりません。保存場所を確認してください。"};
+  pic.src=source(r.path);
+  const body=make("div",{className:"body"},card);
+  const meta=make("div",{className:"meta"},body);
+  make("span",{textContent:r.family+" · "+r.clip},meta);
+  if(r.t!=null)make("strong",{textContent:stamp(r.t)},meta);
+  make("h3",{textContent:r.label},body);
+  if(r.route.length)make("p",{textContent:(r.at!=null?"仮の目視時点　":"親の候補　")+r.route.join(" → ")},body);
+  make("span",{className:"tag",textContent:r.model},body);
+  make("p",{className:"pale",textContent:r.note},body);
+  if(r.lead){
+    const lead=make("div",{className:"aside"},body);
+    make("p",{textContent:"親容器からの推定　"+r.lead.place+" · "+stamp(r.lead.t)},lead);
+    link(lead,"親を見た画像",source(r.lead.path));
+    make("span",{textContent:"　中身は未確認"},lead);
+  }
+  const refs=make("div",{className:"links"},body);
+  link(refs,"元画像",source(r.path));
+  if(r.video)link(refs,"映像の該当時刻",source(r.video)+"#t="+(r.play_ms/1000).toFixed(6));
+  link(refs,"記録データ",source(r.evidence));
+  make("div",{className:"pale",textContent:r.frame+(r.at!=null?" · 照会時点 "+stamp(r.at):"")},body);
+}
+let matches=[],visible=0;
+function more(){
+  const next=matches.slice(visible,visible+9);
+  for(const r of next)draw(r);
+  visible+=next.length;
+  get("more").hidden=visible>=matches.length;
+}
+function render(){
+  const family=get("family").value;
+  get("cards").replaceChildren();visible=0;
+  const opts={family,clip:get("clip").value,model:get("model").value,seconds:get("time").value,last:get("latest").checked};
+  let message="",warn=false;
+  try {
+    matches=searchEvidence(rows,get("q").value,opts);
+    if(!matches.length)message="該当する候補はありません。映像に存在しなかったとは判断できません。";
+    else if(family==="仮の収納履歴"){
+      message="AIが仮に付けた履歴です。物を直接見た時点と、後で親容器だけが動いた場合の推定を分けています。人による確認はまだです。";warn=true;
+    } else if(family==="本棚")message="文字認識の候補です。数字は別の本、価格や広告にも現れます。写真上の位置を確認してください。";
+    else if(family==="箱の個数")message="枠数を参考表示します。重複、見逃し、別視点があるため、足し合わせて在庫数にはできません。";
+    else if(/の中身|の直下/.test(get("q").value))message="直接の親として記録された候補です。座標からの推定や支持関係を含み、収納済みの全品や現在の中身は確定できません。";
+    else message="同じ収録内の新しい候補から表示します。別の収録の時計は比較できません。映像リンクは再生形式に対応したアプリで確認してください。";
+  } catch(e){matches=[];message=e.message;warn=true;}
+  get("info").textContent=message;get("info").className=warn?"warn":"";
+  get("total").textContent=matches.length+" 件の候補　/　"+new Set(matches.map(r=>r.path)).size+" 枚";
+  more();
+}
+function setExample(q,f="",clip="",last=false){
+  get("q").value=q;get("family").value=f;get("clip").value="";get("model").value="";
+  get("time").value="";get("latest").checked=last;
+  filters();get("clip").value=clip;filters();render();
+}
+options("family",rows.map(r=>r.family),"すべての認識結果");
+const examples=[["電動ドリル","電動ドリル","日用品","",true],["箱の最終候補","箱","室内・手元","ego_7115c084e3af",true],
+  ["本の文字","MEMORY","本棚"],["第2巻","第2巻","本棚"],["箱の個数","配置371 高解像度","箱の個数"],
+  ["小瓶の出し入れ（仮）","小瓶","仮の収納履歴","u05"],["全条件をリセット",""]];
+for(const [title,...args] of examples)make("button",{textContent:title,onclick:()=>setExample(...args)},get("examples"));
+get("q").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)render()};
+get("go").onclick=render;get("more").onclick=more;
+get("family").onchange=()=>{get("clip").value="";get("model").value="";get("time").value="";get("latest").checked=false;filters();render()};
+get("clip").onchange=()=>{get("time").value="";filters();render()};
+for(const k of ["model","time","latest"])get(k).onchange=render;
+setExample("電動ドリル","日用品","",true);
+</script>
+</html>
