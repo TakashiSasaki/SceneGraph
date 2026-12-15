@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest import mock
 
 HERE=Path(__file__).resolve().parent
 spec=importlib.util.spec_from_file_location('fetch',HERE/'fetch.py')
@@ -85,6 +86,18 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError): self.runfetch()
         self.ids.write_text('../video_12\n')
         with self.assertRaises(ValueError): self.runfetch()
+    def test_temporary_receipt_lock_is_retried(self):
+        original=fetch.os.replace
+        blocked=[False]
+        def replace(src,dst):
+            if str(dst).endswith('receipt.json') and not blocked[0]:
+                blocked[0]=True
+                raise PermissionError('temporarily locked')
+            return original(src,dst)
+        with mock.patch.object(fetch.os,'replace',side_effect=replace), mock.patch.object(fetch.time,'sleep'):
+            self.runfetch()
+        self.assertTrue(blocked[0])
+        self.runfetch(check=True)
 
 
 if __name__=='__main__':unittest.main()

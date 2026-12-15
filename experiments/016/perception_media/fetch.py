@@ -6,6 +6,7 @@ import os
 import re
 import struct
 import tempfile
+import time
 import urllib.request
 import zipfile
 import zlib
@@ -156,7 +157,13 @@ def fetch(ids_path=IDS, videos=VIDEOS, receipt=RECEIPT, *, check=False, url=URL,
                 receipt.parent.mkdir(parents=True,exist_ok=True)
                 temp=receipt.with_name(receipt.name+'.tmp')
                 temp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-                os.replace(temp,receipt)
+                for attempt in range(20):
+                    try:
+                        os.replace(temp,receipt)
+                        break
+                    except PermissionError:
+                        if attempt == 19: raise
+                        time.sleep(0.25)
             print(('verified ' if check else 'saved/verified ')+video_id,flush=True)
     if check:
         if not previous: raise ValueError('receipt missing')
