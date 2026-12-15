@@ -380,3 +380,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [倉庫の採点](016/rack_eval/reports/gpu-graphs/REPORT.md)を保存し `.local/sgg-env/Scripts/python.exe -B experiments/016/rack_eval/evaluate.py gpu --graphs` で再照合。共通条件は正常88、打切り8、不正3、上流失敗27。共通のDINOから再確認しても位置5件で変化なし。位置と左側の数量の完全一致0。倉庫の上流失敗を空の認識の成功に含めない。
 - 全体のスクリプトを照合し106/201段が終了。日用品の上限315件は `Get-Content experiments/016/limit_extension/.local/limit-extension-v1/tasks.jsonl -Tail 1`。上限の後は本棚再確認・採点と本棚倉庫の順序比較、開発40枚の候補へ進む。
+
+## 2026-12-15 15:53 JST　同一コマでI0〜I4の違いを照合
+
+- [日本語検索の比較](016/index_compare/README.md)でTUM 6枚、EgoViz 8枚、同データ内の箱60枚を使い、108索引・3,960行の全順位と生出力を再検証。5試験合格。I1〜I3で元の最終時刻質問を答えた扱いにせず、候補の検索と分離。
+- 後続のEgoViz、箱、TUM全編、EgoViz全編でQ/G終了後に保存と照合を追加。209段中106段が終端。日用品の上限延長39件は全て正常。残り276件の推論予算をゼロにした条件が進行中。前節と同じ台帳で追跡。
