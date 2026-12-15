@@ -603,3 +603,9 @@ BUD3は02:37:32に36/36完了。8枚ずつ、起動・終了を含む各方式�
 独立側はQwenの標準A-OQ-PQ（133.7秒）とB-JG-PQ（115.1秒）、Gemmaの標準A-OG-PG（100.8秒）とA-OGD-FG（82.5秒）・A-OQD-FG（87.8秒）の5方式を再計時する。方式ごと1回の計測であり、温度、キャッシュ、並行するCPU処理の影響は未分離。独立試験完了後の比較は `timing_report.py test --save` と引数の `--save` を除く再照合。
 
 キュー194/1,818終了。局所DINO（H09）の工程が02:37:33に起動し、元runの保存ファイルを再確認中。次はX01～X12、併用条件へ進む。実行確認は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` と `.local/scenegraph-jobs/development-01/194-1fc584bfc5.log`。独立側は追加条件・分離検査・2要因の集計後に `experiments/015/independent/launch_plan.py freeze` を実行する。
+
+## 2026-12-16 02:50 JST　局所DINO終了、単体追加試験へ
+
+H09は40枚を走査。照会の発生した29枚を合わせて209要求（Qwenの候補に対して140件、Gemmaに対して69件）、新規192件、同一入力の再利用17件が全て正常。対象となる候補がなかった画像も残す。この時点では関係の改善は未採点。ログは `.local/scenegraph-jobs/development-01/194-1fc584bfc5.log`、dev40-v1のイベント101,203まで。
+
+195/1,818工程終了。02:49:23にsoloQが始まり、X01の自由形式の先頭例でJSONの構文エラーを確認。エラーとして保存し、他のバリエーションを進めている。soloQ・soloG・soloAssembleは同じ工程。続いて併用条件に進む。`.local/sgg-env/Scripts/python.exe -B experiments/live.py`、`.local/scenegraph-jobs/development-01/195-d5d1e650b2.log`、`experiments/015/runs/dev40-v1/attempts.jsonl` で更新時刻を確認する。
