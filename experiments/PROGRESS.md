@@ -360,3 +360,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [別配置](016/bin_counts/holdout/README.md)の bin-wisdom-transfer-v2 は15:17:09に320/320件が正常終了。DINO 200要求と120件の処理結果。V1の失敗は合算しない。箱内の候補選別の採点は別に確認。実験016の[実写と合成](016/MATERIALS.md)を33収録、静止画122枚、合成486枚に更新した。重複視点と現物の独立性は別に管理する。
 - キューのスクリプト署名を突き合わせると98/193段が終了。段数は推論件数や予定実験の割合を表さない。次の根拠引用は `Get-Content experiments/016/storage_replay/prompt_trial/.local/ordered-v1/tasks.jsonl -Tail 1` で確認。
+
+## 2026-12-15 15:20 JST　追加の箱内と収納の根拠を再照合
+
+- [20配置の結果](016/bin_counts/holdout/RESULTS.md)は標準設定の全位置と個数の一致0→4/40枚。再計算と3,240比較を照合。[根拠の追試](016/storage_replay/prompt_trial/README.md)は40/40応答正常、対象の最終直接と別の出来事の両方を引用2→6/40。時間順の全終点はそろわず。再集計は `.local/sgg-env/Scripts/python.exe -B experiments/016/storage_replay/prompt_trial/score.py`。
+- キュー101/193段終了の時点。本棚8枚のR0・R1に着手。 `Get-Content experiments/016/runs/book-common-v1/tasks.jsonl -Tail 1`。次は倉庫6枚、箱内30枚。本棚の採点には後続の確認要求も必要。
