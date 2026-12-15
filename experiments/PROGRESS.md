@@ -375,3 +375,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [進捗03](016/coverage_plan/PROGRESS03.md)は15:32時点の71台帳と追加の写真を照合。開発270行中、指定工程の出力が一部でもあるのは72、補助だけ78、該当実験未確認104、残り16は台本・撮影不足・登録のみ・未接続。実写独立の231行は未確認。進度の百分率はこの件数から求めない。
 - book-common-v1 は104/168終端、DINO関係72と単体32。Qwenの自由文8枚中7枚打切り、グラフ8枚の応答は正常空。Gemmaの各8件は正常、計106ノード108辺（正解数ではない）。倉庫の単体と再確認が進行中。`Get-Content experiments/016/runs/rack-common-v1/tasks.jsonl -Tail 1` で確認。両方の親が確定してから同じ写真で[順序追試](016/photo_order/)を行う。201段のキューで重複なし。後続の015開発40枚の候補生成と検出採点は、箱30枚のグラフ比較より先に移動。
+
+## 2026-12-15 15:46 JST　倉庫の単体と再確認が終端
+
+- [倉庫の採点](016/rack_eval/reports/gpu-graphs/REPORT.md)を保存し `.local/sgg-env/Scripts/python.exe -B experiments/016/rack_eval/evaluate.py gpu --graphs` で再照合。共通条件は正常88、打切り8、不正3、上流失敗27。共通のDINOから再確認しても位置5件で変化なし。位置と左側の数量の完全一致0。倉庫の上流失敗を空の認識の成功に含めない。
+- 全体のスクリプトを照合し106/201段が終了。日用品の上限315件は `Get-Content experiments/016/limit_extension/.local/limit-extension-v1/tasks.jsonl -Tail 1`。上限の後は本棚再確認・採点と本棚倉庫の順序比較、開発40枚の候補へ進む。
