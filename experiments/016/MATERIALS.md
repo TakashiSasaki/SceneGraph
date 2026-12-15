@@ -4,7 +4,7 @@
 
 ## 追加分を含む素材
 
-2026年12月15日現在、実験016で使う実写は**61収録と静止画178枚**（従来の52枚に箱内の初回30枚、別配置40枚、収納用品56枚を追加）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計518枚**（自作486枚、公開32枚）。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)、[別配置40枚](bin_counts/holdout/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
+2026年12月15日現在、実験016で使う実写は**61収録と静止画238枚**（従来の52枚に箱内の初回30枚、別配置40枚、収納用品56枚と別選定60枚を追加）。別の収録に同じ部屋・物品が含まれる可能性がある。合成は**計518枚**（自作486枚、公開32枚）。どちらも現物の確認記録を持つ独立試験の24場面には含めない。[追加前52枚の照合](coverage_plan/reports/progress-02/REPORT.md)、[追加30枚の資料](bin_media/)、[別配置40枚](bin_counts/holdout/)と[結果](../RESULTS_IN_PROGRESS.md)で、推論・採点・未確認を区別している。
 
 | 用途 | 数え方 | 画像や動画から確認できる範囲 |
 |---|---|---|
@@ -16,6 +16,7 @@
 | 収納用品10種類 | [Open Imagesの別の56枚](objects_media/README.md)。個別127枠・明示不在42組。[画像別の出典と利用条件](objects_media/credits.jsonl) | [検出条件の比較](objects_transfer/README.md)。各写真の未注釈の種類は不明。棚と本棚は区別 |
 | 箱の中の重なり・同型品 | [WISDOM-Real](https://sites.google.com/view/wisdom-dataset/dataset_links) 12配置×2視点と [ARMBench](https://huggingface.co/datasets/amazon/armbench-segmentation) 6枚。双方ともCC BY 4.0 | [計30枚と可視205枠](bin_media/reference/gallery.html)。視点が異なる写真で現物数を合算しない。個体の位置と画像内個数に限定 |
 | 箱内を数える規則の再確認 | WISDOM-Realの同じ公式train内で上の12配置以外の[20配置×2視点](bin_counts/holdout/README.md) | 40枚の画像。最初の選定の際に全100配置のマスクは点検済み。別の機材や場所による独立性はない |
+| 収納用品の照会方法の検証 | [Open Images 第2セット60枚](objects_replica/media/README.md)。CC BY 2.0 | 公式180枠・不在40組。未確認488組。元の56枚で考えた[補完と除外規則](objects_replica/score/PLAN.md)を別写真で検証。015の独立60枚とは別 |
 | 合成の箱と同型品 | [ZereData 32枚](dense_media/README.md) CC BY 4.0。うち24枚は可視20～33点 | 可視695件と非可視1件を分離。単独画像で位置と個数を検証 |
 | 合成の全8場面 | 簡略図288枚＋[立体の配置144枚](render3d/README.md)＋[追加の視点54枚](measurements/ALL_3D.md) | 中身・階層・移動の台本から、撮影範囲の不足と認識の失敗を区別 |
 

@@ -491,3 +491,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 - [収納用品の語数](016/objects_transfer/batches/RESULTS.md)1,008追加要求は全件正常。既存1,120件を再照合し、672集約、重なりと公開正解による再集計を検証。[書籍24問の診断](016/book_graphs/diagnosis/README.md)は既存96応答から600順位を照合。前回の[箱内の別配置](016/bin_counts/holdout/direct/RESULTS.md)の全40枚の個別記録を追加。
 - [新しい合成箱32枚](016/dense_media/README.md)を取得。20～33個体が見える24枚を含む。可視マスク695個体と非可視1個体を分け、元の画素と24種類のモデル名を照合。合成合計518枚。検出160要求・2,304集約、直接個数と種類別個数128要求の事前照合が終了し、実行列へ追加。実写の独立24場面と人手審査は引き続き未充足。
 - 実行列は148/1,266段が終了、015の[位置で選んだ物体ペア](015/phrase_diagnosis/SPATIAL.md)のDINO実測中。次はその再採点、合成の箱、出し入れ25本の順。証拠は `.local/scenegraph-jobs/development-01/events.jsonl` と各実験の台帳。停止時にプロセス・イベント・生データを照合し、未起動の場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026年12月15日 19:12 JST　句の選択と多数の物体の検出
+
+- 015 [V03追試](015/phrase_diagnosis/SPATIAL_RESULTS.md)2,400論理要求の再現完了。1,980実推論が全件正常、ほか420は既存結果参照・再利用。方向と述語が選択正例に一致したのは3/40。開発40枚の関係推論本体や独立の試験はこれから。
+- 016 [開封結果と前後映像](016/nested_lookup/inspect/README.md)、[合成の箱32枚](016/dense_eval/RESULTS.md)を追加。検出160とQ/G直接128が全て正常。検出の2,304集約中39件は座標無効。640件の個数制限を再集計し、6テスト成功。新規[収納用品第2セット](016/objects_replica/media/README.md)は60枚と180枠、1,080要求の照合済み。実験016の素材は公開実写61収録、単独写真238枚、合成518枚。実物の独立台帳と人手審査は引き続き未充足。
+- 開発実行列は159/1,271段終了。[出し入れ実写25収録](016/perception_eval/README.md)の検出が実行中。証拠は `experiments/016/perception_eval/.local/runs/uniform-v1/`。次に検出の採点、動作判定への補助入力の固定、第2セットの推論と再現、段階生成、開発40枚の関係判定。停止を確認しイベント・ハッシュ・実ファイル・プロセスと突合してから、未起動の場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
