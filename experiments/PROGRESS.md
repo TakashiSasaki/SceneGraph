@@ -225,3 +225,14 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/016/household_view.py d phrase solo
 node experiments/016/test_household_view.cjs household-view-d-phrase-solo-v1
 ~~~
+
+## 2026-12-15 14:04 JST　予測枠を使った向きの追試69件を完了
+
+- 015 [元23要求と3つの変更](015/pair_roles/README.md)を生応答から再現。打切り・再試行なし。役割説明でGemmaは指定正例0→7/11、Qwenは0→0/12。A・Bの交換だけならGemmaは2/11、Qwenは4/12。元の順に役割を説明したGemmaの1件で自己参照を除いた。正例に対応する7枚の追加診断。
+- 016 倉庫の全1,920推論と720後処理を台帳へ展開し、共通語彙から開始。完了後は自動で結合・全景との照合、項目順と反復の検査へ移る。次のコマンドは照合用。倉庫の再集計はキューで同じ段階を終了後に行う。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/015/pair_roles/probe.py score dev8-roles-v1 --verify
+& $p -B experiments/016/rack_tile_score.py score
+~~~
