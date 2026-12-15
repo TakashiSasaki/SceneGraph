@@ -420,3 +420,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [実測600行](016/book_graphs/README.md)を保存し `.local/sgg-env/Scripts/python.exe -B experiments/016/book_graphs/evaluate.py all` で全件照合。168処理のうち正常155、打ち切り7、形式不正6。QwenでDINOの候補を使うと文字被覆が改善、Gemmaでは悪化した。
 - 113/230段終了時点で開封映像30枚にDINOを適用中。 `Get-Content experiments/016/nested_media/runs/nested-v1/tasks.jsonl -Tail 1` で処理末尾。続けて開封の検索と本棚・倉庫の出力順序。
+
+## 2026-12-15 16:20 JST　開封30コマのDINOと検索
+
+- [DINO開封資料](016/nested_lookup/README.md)の270処理と1,248行を照合。通常条件183枠、包装3問の先頭が各25コマ同点。低閾値で314枠に増やしても位置・時刻は絞れなかった。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/nested_lookup/rank.py d score`。
+- 117/230段終了。進行中は `Get-Content experiments/016/photo_order/.local/photo-order-v1/tasks.jsonl -Tail 1`、56要求の後に採点と照合がある。
