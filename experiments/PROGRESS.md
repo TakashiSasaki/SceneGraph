@@ -435,3 +435,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 
 - [本棚と倉庫](016/photo_order/)で追加56件、再利用28件の採点を終え、`.local/sgg-env/Scripts/python.exe -B experiments/016/photo_order/trial.py verify` で再現。正常68、形式不正9、打ち切り7。
 - 121/230段が終了。開発40枚の初期1,680行を登録し、Qwenから処理を開始。`Get-Content experiments/015/runs/dev40-v1/tasks.jsonl -Tail 1` と実行中の子プロセスを確認。続けてGemma、DINOの追加検出、検出採点、その後に箱内30枚のグラフ比較。
+
+## 2026年12月15日 16:49 JST　開発40枚の初回生成終了、DINO検出中
+
+- 015 dev40-v1でQwenは物体40/40、一括40/40、自由記述39/40正常・1件打ち切り、Gemmaは全120件正常。D00からDXを実行中。121/230段完了。終了時にキューが検出測定を自動保存。続いて箱内30枚の比較へ進む。経過は `Get-Content experiments/015/runs/dev40-v1/tasks.jsonl -Tail 1` で照合。
+- [旧8枚と残り32枚の比較](015/detector_transfer/)と[不在の照合](015/negative_audit/current/)は開発8枚で再現済み。DINO完了後に `experiments/015/detector_transfer/compare.py --save`、同じコマンドの引数なし、`experiments/015/negative_audit/current/compare.py dev40-v1 --save` と `--check` を実行する。
+- [実写の抽出別の比較](016/frame_one/)は36条件149,424行を登録。DINOの1動画で6抽出の全件を照合し、異ラベル競合の360回答を再現。追加のVLM計算は未実施。[履歴検索504通り](016/history_extension/)は保存結果の照合まで終了。独立審査は別。
