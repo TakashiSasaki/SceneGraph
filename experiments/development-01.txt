@@ -134,6 +134,12 @@ core dev40-v1 dev40 prepare Q G DX
 016/nested_lookup/rank.py all rank --save
 016/nested_lookup/rank.py all score --save
 016/nested_lookup/rank.py all score
+# Verify partial R1 runs on the first K2 frame in both model families
+016/frame_stage/run_stage.py run ego ego_7115c084e3af k2 Q --next 1
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af k2 Q --partial
+016/frame_stage/run_stage.py run ego ego_7115c084e3af k2 G --next 1
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af k2 G --partial
+core dev40-v1 dev40 linksQ linksG assemble
 extended public-single-v1 public all single
 timeline box-anchor-v1 ego ego_7115c084e3af anchor prepare Q G D
 016/render_input.py render-pilot-v1 pilot verifyQ verifyG
@@ -201,7 +207,6 @@ timeline box-k2-v1 ego ego_7115c084e3af K2 Q G verifyQ verifyG
 016/k2_rank/run_rank.py build box-vlm-v1 --source box-k2-v1
 016/k2_rank/run_rank.py replay box-vlm-v1 --original
 recognize public-v1 public all verifyQ verifyG
-core dev40-v1 dev40 linksQ linksG assemble
 extra dev40-v1 dev40 localD
 extra dev40-v1 dev40 soloQ soloG soloAssemble
 extra dev40-v1 dev40 combineQ combineG combineAssemble
@@ -230,3 +235,980 @@ ego ego-k2-v1 all Q G verifyQ verifyG
 016/k2_rank/run_rank.py build ego-all-vlm-v1 --source ego-k2-v1 --require-full
 016/k2_rank/run_rank.py replay ego-all-vlm-v1 --original
 016/complement.py box-gap-v1 Q G verifyQ verifyG
+# Frame schedules registered under 016/frame_one and 016/frame_stage
+016/frame_one/assess.py ego ego_7115c084e3af base Q --save
+016/frame_one/assess.py ego ego_7115c084e3af base Q
+016/frame_one/assess.py ego ego_7115c084e3af base G --save
+016/frame_one/assess.py ego ego_7115c084e3af base G
+016/frame_one/assess.py tum freiburg1_desk base Q --save
+016/frame_one/assess.py tum freiburg1_desk base Q
+016/frame_one/assess.py tum freiburg1_desk base G --save
+016/frame_one/assess.py tum freiburg1_desk base G
+016/frame_one/assess.py tum freiburg1_desk2 base Q --save
+016/frame_one/assess.py tum freiburg1_desk2 base Q
+016/frame_one/assess.py tum freiburg1_desk2 base G --save
+016/frame_one/assess.py tum freiburg1_desk2 base G
+016/frame_one/assess.py tum freiburg2_desk base Q --save
+016/frame_one/assess.py tum freiburg2_desk base Q
+016/frame_one/assess.py tum freiburg2_desk base G --save
+016/frame_one/assess.py tum freiburg2_desk base G
+016/frame_one/assess.py tum freiburg3_long_office_household base Q --save
+016/frame_one/assess.py tum freiburg3_long_office_household base Q
+016/frame_one/assess.py tum freiburg3_long_office_household base G --save
+016/frame_one/assess.py tum freiburg3_long_office_household base G
+016/frame_one/assess.py tum freiburg3_cabinet base Q --save
+016/frame_one/assess.py tum freiburg3_cabinet base Q
+016/frame_one/assess.py tum freiburg3_cabinet base G --save
+016/frame_one/assess.py tum freiburg3_cabinet base G
+016/frame_one/assess.py tum freiburg3_cabinet_validation base Q --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation base Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation base G --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation base G
+016/frame_one/assess.py ego ego_98db41049fc1 base Q --save
+016/frame_one/assess.py ego ego_98db41049fc1 base Q
+016/frame_one/assess.py ego ego_98db41049fc1 base G --save
+016/frame_one/assess.py ego ego_98db41049fc1 base G
+016/frame_one/assess.py ego ego_f537360837b8 base Q --save
+016/frame_one/assess.py ego ego_f537360837b8 base Q
+016/frame_one/assess.py ego ego_f537360837b8 base G --save
+016/frame_one/assess.py ego ego_f537360837b8 base G
+016/frame_one/assess.py ego ego_3c98e43f3b38 base Q --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 base Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 base G --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 base G
+016/frame_one/assess.py ego ego_548ffd5a1110 base Q --save
+016/frame_one/assess.py ego ego_548ffd5a1110 base Q
+016/frame_one/assess.py ego ego_548ffd5a1110 base G --save
+016/frame_one/assess.py ego ego_548ffd5a1110 base G
+016/frame_one/assess.py ego ego_5bfeca930b5b base Q --save
+016/frame_one/assess.py ego ego_5bfeca930b5b base Q
+016/frame_one/assess.py ego ego_5bfeca930b5b base G --save
+016/frame_one/assess.py ego ego_5bfeca930b5b base G
+016/frame_one/assess.py ego ego_f050810aa8ba base Q --save
+016/frame_one/assess.py ego ego_f050810aa8ba base Q
+016/frame_one/assess.py ego ego_f050810aa8ba base G --save
+016/frame_one/assess.py ego ego_f050810aa8ba base G
+016/frame_one/assess.py ego ego_6f90e1a282fc base Q --save
+016/frame_one/assess.py ego ego_6f90e1a282fc base Q
+016/frame_one/assess.py ego ego_6f90e1a282fc base G --save
+016/frame_one/assess.py ego ego_6f90e1a282fc base G
+016/frame_one/run_one.py run ego ego_7115c084e3af shuffle Q
+016/frame_one/assess.py ego ego_7115c084e3af shuffle Q --save
+016/frame_one/assess.py ego ego_7115c084e3af shuffle Q
+016/frame_one/run_one.py run ego ego_7115c084e3af shuffle G
+016/frame_one/assess.py ego ego_7115c084e3af shuffle G --save
+016/frame_one/assess.py ego ego_7115c084e3af shuffle G
+016/frame_one/run_one.py run tum freiburg1_desk shuffle Q
+016/frame_one/assess.py tum freiburg1_desk shuffle Q --save
+016/frame_one/assess.py tum freiburg1_desk shuffle Q
+016/frame_one/run_one.py run tum freiburg1_desk shuffle G
+016/frame_one/assess.py tum freiburg1_desk shuffle G --save
+016/frame_one/assess.py tum freiburg1_desk shuffle G
+016/frame_one/run_one.py run tum freiburg1_desk2 shuffle Q
+016/frame_one/assess.py tum freiburg1_desk2 shuffle Q --save
+016/frame_one/assess.py tum freiburg1_desk2 shuffle Q
+016/frame_one/run_one.py run tum freiburg1_desk2 shuffle G
+016/frame_one/assess.py tum freiburg1_desk2 shuffle G --save
+016/frame_one/assess.py tum freiburg1_desk2 shuffle G
+016/frame_one/run_one.py run tum freiburg2_desk shuffle Q
+016/frame_one/assess.py tum freiburg2_desk shuffle Q --save
+016/frame_one/assess.py tum freiburg2_desk shuffle Q
+016/frame_one/run_one.py run tum freiburg2_desk shuffle G
+016/frame_one/assess.py tum freiburg2_desk shuffle G --save
+016/frame_one/assess.py tum freiburg2_desk shuffle G
+016/frame_one/run_one.py run tum freiburg3_long_office_household shuffle Q
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle Q --save
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle Q
+016/frame_one/run_one.py run tum freiburg3_long_office_household shuffle G
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle G --save
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle G
+016/frame_one/run_one.py run tum freiburg3_cabinet shuffle Q
+016/frame_one/assess.py tum freiburg3_cabinet shuffle Q --save
+016/frame_one/assess.py tum freiburg3_cabinet shuffle Q
+016/frame_one/run_one.py run tum freiburg3_cabinet shuffle G
+016/frame_one/assess.py tum freiburg3_cabinet shuffle G --save
+016/frame_one/assess.py tum freiburg3_cabinet shuffle G
+016/frame_one/run_one.py run tum freiburg3_cabinet_validation shuffle Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle Q --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle Q
+016/frame_one/run_one.py run tum freiburg3_cabinet_validation shuffle G
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle G --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle G
+016/frame_one/run_one.py run ego ego_98db41049fc1 shuffle Q
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle Q --save
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle Q
+016/frame_one/run_one.py run ego ego_98db41049fc1 shuffle G
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle G --save
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle G
+016/frame_one/run_one.py run ego ego_f537360837b8 shuffle Q
+016/frame_one/assess.py ego ego_f537360837b8 shuffle Q --save
+016/frame_one/assess.py ego ego_f537360837b8 shuffle Q
+016/frame_one/run_one.py run ego ego_f537360837b8 shuffle G
+016/frame_one/assess.py ego ego_f537360837b8 shuffle G --save
+016/frame_one/assess.py ego ego_f537360837b8 shuffle G
+016/frame_one/run_one.py run ego ego_3c98e43f3b38 shuffle Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle Q --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle Q
+016/frame_one/run_one.py run ego ego_3c98e43f3b38 shuffle G
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle G --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle G
+016/frame_one/run_one.py run ego ego_548ffd5a1110 shuffle Q
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle Q --save
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle Q
+016/frame_one/run_one.py run ego ego_548ffd5a1110 shuffle G
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle G --save
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle G
+016/frame_one/run_one.py run ego ego_5bfeca930b5b shuffle Q
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle Q --save
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle Q
+016/frame_one/run_one.py run ego ego_5bfeca930b5b shuffle G
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle G --save
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle G
+016/frame_one/run_one.py run ego ego_f050810aa8ba shuffle Q
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle Q --save
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle Q
+016/frame_one/run_one.py run ego ego_f050810aa8ba shuffle G
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle G --save
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle G
+016/frame_one/run_one.py run ego ego_6f90e1a282fc shuffle Q
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle Q --save
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle Q
+016/frame_one/run_one.py run ego ego_6f90e1a282fc shuffle G
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle G --save
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle G
+016/frame_one/assess.py ego ego_7115c084e3af equal Q --save
+016/frame_one/assess.py ego ego_7115c084e3af equal Q
+016/frame_one/assess.py ego ego_7115c084e3af equal G --save
+016/frame_one/assess.py ego ego_7115c084e3af equal G
+016/frame_one/run_one.py run tum freiburg1_desk equal Q
+016/frame_one/assess.py tum freiburg1_desk equal Q --save
+016/frame_one/assess.py tum freiburg1_desk equal Q
+016/frame_one/run_one.py run tum freiburg1_desk equal G
+016/frame_one/assess.py tum freiburg1_desk equal G --save
+016/frame_one/assess.py tum freiburg1_desk equal G
+016/frame_one/run_one.py run tum freiburg1_desk2 equal Q
+016/frame_one/assess.py tum freiburg1_desk2 equal Q --save
+016/frame_one/assess.py tum freiburg1_desk2 equal Q
+016/frame_one/run_one.py run tum freiburg1_desk2 equal G
+016/frame_one/assess.py tum freiburg1_desk2 equal G --save
+016/frame_one/assess.py tum freiburg1_desk2 equal G
+016/frame_one/run_one.py run tum freiburg2_desk equal Q
+016/frame_one/assess.py tum freiburg2_desk equal Q --save
+016/frame_one/assess.py tum freiburg2_desk equal Q
+016/frame_one/run_one.py run tum freiburg2_desk equal G
+016/frame_one/assess.py tum freiburg2_desk equal G --save
+016/frame_one/assess.py tum freiburg2_desk equal G
+016/frame_one/run_one.py run tum freiburg3_long_office_household equal Q
+016/frame_one/assess.py tum freiburg3_long_office_household equal Q --save
+016/frame_one/assess.py tum freiburg3_long_office_household equal Q
+016/frame_one/run_one.py run tum freiburg3_long_office_household equal G
+016/frame_one/assess.py tum freiburg3_long_office_household equal G --save
+016/frame_one/assess.py tum freiburg3_long_office_household equal G
+016/frame_one/run_one.py run tum freiburg3_cabinet equal Q
+016/frame_one/assess.py tum freiburg3_cabinet equal Q --save
+016/frame_one/assess.py tum freiburg3_cabinet equal Q
+016/frame_one/run_one.py run tum freiburg3_cabinet equal G
+016/frame_one/assess.py tum freiburg3_cabinet equal G --save
+016/frame_one/assess.py tum freiburg3_cabinet equal G
+016/frame_one/run_one.py run tum freiburg3_cabinet_validation equal Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal Q --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal Q
+016/frame_one/run_one.py run tum freiburg3_cabinet_validation equal G
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal G --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal G
+016/frame_one/run_one.py run ego ego_98db41049fc1 equal Q
+016/frame_one/assess.py ego ego_98db41049fc1 equal Q --save
+016/frame_one/assess.py ego ego_98db41049fc1 equal Q
+016/frame_one/run_one.py run ego ego_98db41049fc1 equal G
+016/frame_one/assess.py ego ego_98db41049fc1 equal G --save
+016/frame_one/assess.py ego ego_98db41049fc1 equal G
+016/frame_one/run_one.py run ego ego_f537360837b8 equal Q
+016/frame_one/assess.py ego ego_f537360837b8 equal Q --save
+016/frame_one/assess.py ego ego_f537360837b8 equal Q
+016/frame_one/run_one.py run ego ego_f537360837b8 equal G
+016/frame_one/assess.py ego ego_f537360837b8 equal G --save
+016/frame_one/assess.py ego ego_f537360837b8 equal G
+016/frame_one/run_one.py run ego ego_3c98e43f3b38 equal Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal Q --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal Q
+016/frame_one/run_one.py run ego ego_3c98e43f3b38 equal G
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal G --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal G
+016/frame_one/run_one.py run ego ego_548ffd5a1110 equal Q
+016/frame_one/assess.py ego ego_548ffd5a1110 equal Q --save
+016/frame_one/assess.py ego ego_548ffd5a1110 equal Q
+016/frame_one/run_one.py run ego ego_548ffd5a1110 equal G
+016/frame_one/assess.py ego ego_548ffd5a1110 equal G --save
+016/frame_one/assess.py ego ego_548ffd5a1110 equal G
+016/frame_one/run_one.py run ego ego_5bfeca930b5b equal Q
+016/frame_one/assess.py ego ego_5bfeca930b5b equal Q --save
+016/frame_one/assess.py ego ego_5bfeca930b5b equal Q
+016/frame_one/run_one.py run ego ego_5bfeca930b5b equal G
+016/frame_one/assess.py ego ego_5bfeca930b5b equal G --save
+016/frame_one/assess.py ego ego_5bfeca930b5b equal G
+016/frame_one/run_one.py run ego ego_f050810aa8ba equal Q
+016/frame_one/assess.py ego ego_f050810aa8ba equal Q --save
+016/frame_one/assess.py ego ego_f050810aa8ba equal Q
+016/frame_one/run_one.py run ego ego_f050810aa8ba equal G
+016/frame_one/assess.py ego ego_f050810aa8ba equal G --save
+016/frame_one/assess.py ego ego_f050810aa8ba equal G
+016/frame_one/run_one.py run ego ego_6f90e1a282fc equal Q
+016/frame_one/assess.py ego ego_6f90e1a282fc equal Q --save
+016/frame_one/assess.py ego ego_6f90e1a282fc equal Q
+016/frame_one/run_one.py run ego ego_6f90e1a282fc equal G
+016/frame_one/assess.py ego ego_6f90e1a282fc equal G --save
+016/frame_one/assess.py ego ego_6f90e1a282fc equal G
+016/frame_one/assess.py ego ego_7115c084e3af all Q --save
+016/frame_one/assess.py ego ego_7115c084e3af all Q
+016/frame_one/assess.py ego ego_7115c084e3af all G --save
+016/frame_one/assess.py ego ego_7115c084e3af all G
+016/frame_one/run_one.py run tum freiburg1_desk rest Q
+016/frame_one/assess.py tum freiburg1_desk all Q --save
+016/frame_one/assess.py tum freiburg1_desk all Q
+016/frame_one/run_one.py run tum freiburg1_desk rest G
+016/frame_one/assess.py tum freiburg1_desk all G --save
+016/frame_one/assess.py tum freiburg1_desk all G
+016/frame_one/run_one.py run tum freiburg1_desk2 rest Q
+016/frame_one/assess.py tum freiburg1_desk2 all Q --save
+016/frame_one/assess.py tum freiburg1_desk2 all Q
+016/frame_one/run_one.py run tum freiburg1_desk2 rest G
+016/frame_one/assess.py tum freiburg1_desk2 all G --save
+016/frame_one/assess.py tum freiburg1_desk2 all G
+016/frame_one/run_one.py run tum freiburg2_desk rest Q
+016/frame_one/assess.py tum freiburg2_desk all Q --save
+016/frame_one/assess.py tum freiburg2_desk all Q
+016/frame_one/run_one.py run tum freiburg2_desk rest G
+016/frame_one/assess.py tum freiburg2_desk all G --save
+016/frame_one/assess.py tum freiburg2_desk all G
+016/frame_one/run_one.py run tum freiburg3_long_office_household rest Q
+016/frame_one/assess.py tum freiburg3_long_office_household all Q --save
+016/frame_one/assess.py tum freiburg3_long_office_household all Q
+016/frame_one/run_one.py run tum freiburg3_long_office_household rest G
+016/frame_one/assess.py tum freiburg3_long_office_household all G --save
+016/frame_one/assess.py tum freiburg3_long_office_household all G
+016/frame_one/run_one.py run tum freiburg3_cabinet rest Q
+016/frame_one/assess.py tum freiburg3_cabinet all Q --save
+016/frame_one/assess.py tum freiburg3_cabinet all Q
+016/frame_one/run_one.py run tum freiburg3_cabinet rest G
+016/frame_one/assess.py tum freiburg3_cabinet all G --save
+016/frame_one/assess.py tum freiburg3_cabinet all G
+016/frame_one/run_one.py run tum freiburg3_cabinet_validation rest Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation all Q --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation all Q
+016/frame_one/run_one.py run tum freiburg3_cabinet_validation rest G
+016/frame_one/assess.py tum freiburg3_cabinet_validation all G --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation all G
+016/frame_one/run_one.py run ego ego_98db41049fc1 rest Q
+016/frame_one/assess.py ego ego_98db41049fc1 all Q --save
+016/frame_one/assess.py ego ego_98db41049fc1 all Q
+016/frame_one/run_one.py run ego ego_98db41049fc1 rest G
+016/frame_one/assess.py ego ego_98db41049fc1 all G --save
+016/frame_one/assess.py ego ego_98db41049fc1 all G
+016/frame_one/run_one.py run ego ego_f537360837b8 rest Q
+016/frame_one/assess.py ego ego_f537360837b8 all Q --save
+016/frame_one/assess.py ego ego_f537360837b8 all Q
+016/frame_one/run_one.py run ego ego_f537360837b8 rest G
+016/frame_one/assess.py ego ego_f537360837b8 all G --save
+016/frame_one/assess.py ego ego_f537360837b8 all G
+016/frame_one/run_one.py run ego ego_3c98e43f3b38 rest Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 all Q --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 all Q
+016/frame_one/run_one.py run ego ego_3c98e43f3b38 rest G
+016/frame_one/assess.py ego ego_3c98e43f3b38 all G --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 all G
+016/frame_one/run_one.py run ego ego_548ffd5a1110 rest Q
+016/frame_one/assess.py ego ego_548ffd5a1110 all Q --save
+016/frame_one/assess.py ego ego_548ffd5a1110 all Q
+016/frame_one/run_one.py run ego ego_548ffd5a1110 rest G
+016/frame_one/assess.py ego ego_548ffd5a1110 all G --save
+016/frame_one/assess.py ego ego_548ffd5a1110 all G
+016/frame_one/run_one.py run ego ego_5bfeca930b5b rest Q
+016/frame_one/assess.py ego ego_5bfeca930b5b all Q --save
+016/frame_one/assess.py ego ego_5bfeca930b5b all Q
+016/frame_one/run_one.py run ego ego_5bfeca930b5b rest G
+016/frame_one/assess.py ego ego_5bfeca930b5b all G --save
+016/frame_one/assess.py ego ego_5bfeca930b5b all G
+016/frame_one/run_one.py run ego ego_f050810aa8ba rest Q
+016/frame_one/assess.py ego ego_f050810aa8ba all Q --save
+016/frame_one/assess.py ego ego_f050810aa8ba all Q
+016/frame_one/run_one.py run ego ego_f050810aa8ba rest G
+016/frame_one/assess.py ego ego_f050810aa8ba all G --save
+016/frame_one/assess.py ego ego_f050810aa8ba all G
+016/frame_one/run_one.py run ego ego_6f90e1a282fc rest Q
+016/frame_one/assess.py ego ego_6f90e1a282fc all Q --save
+016/frame_one/assess.py ego ego_6f90e1a282fc all Q
+016/frame_one/run_one.py run ego ego_6f90e1a282fc rest G
+016/frame_one/assess.py ego ego_6f90e1a282fc all G --save
+016/frame_one/assess.py ego ego_6f90e1a282fc all G
+016/frame_stage/run_stage.py run ego ego_7115c084e3af k2 Q
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af k2 Q
+016/frame_one/assess.py ego ego_7115c084e3af base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af base Q --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_7115c084e3af k2 G
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af k2 G
+016/frame_one/assess.py ego ego_7115c084e3af base G --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af base G --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af base G --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af base G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk k2 Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk k2 Q
+016/frame_one/assess.py tum freiburg1_desk base Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk base Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk base Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk base Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk k2 G
+016/frame_stage/run_stage.py verify tum freiburg1_desk k2 G
+016/frame_one/assess.py tum freiburg1_desk base G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk base G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk base G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk base G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 k2 Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 k2 Q
+016/frame_one/assess.py tum freiburg1_desk2 base Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 base Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 base Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 base Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 k2 G
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 k2 G
+016/frame_one/assess.py tum freiburg1_desk2 base G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 base G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 base G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 base G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk k2 Q
+016/frame_stage/run_stage.py verify tum freiburg2_desk k2 Q
+016/frame_one/assess.py tum freiburg2_desk base Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk base Q --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk base Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk base Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk k2 G
+016/frame_stage/run_stage.py verify tum freiburg2_desk k2 G
+016/frame_one/assess.py tum freiburg2_desk base G --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk base G --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk base G --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk base G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household k2 Q
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household k2 Q
+016/frame_one/assess.py tum freiburg3_long_office_household base Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household base Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household base Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household base Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household k2 G
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household k2 G
+016/frame_one/assess.py tum freiburg3_long_office_household base G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household base G --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household base G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household base G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet k2 Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet k2 Q
+016/frame_one/assess.py tum freiburg3_cabinet base Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet base Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet base Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet base Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet k2 G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet k2 G
+016/frame_one/assess.py tum freiburg3_cabinet base G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet base G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet base G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet base G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation k2 Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation k2 Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation base Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation base Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation base Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation base Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation k2 G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation k2 G
+016/frame_one/assess.py tum freiburg3_cabinet_validation base G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation base G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation base G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 k2 Q
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 k2 Q
+016/frame_one/assess.py ego ego_98db41049fc1 base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 base Q --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 k2 G
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 k2 G
+016/frame_one/assess.py ego ego_98db41049fc1 base G --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 base G --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 base G --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 k2 Q
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 k2 Q
+016/frame_one/assess.py ego ego_f537360837b8 base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 base Q --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 k2 G
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 k2 G
+016/frame_one/assess.py ego ego_f537360837b8 base G --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 base G --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 base G --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 k2 Q
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 k2 Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 base Q --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 k2 G
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 k2 G
+016/frame_one/assess.py ego ego_3c98e43f3b38 base G --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 base G --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 base G --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 k2 Q
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 k2 Q
+016/frame_one/assess.py ego ego_548ffd5a1110 base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 base Q --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 k2 G
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 k2 G
+016/frame_one/assess.py ego ego_548ffd5a1110 base G --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 base G --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 base G --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b k2 Q
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b k2 Q
+016/frame_one/assess.py ego ego_5bfeca930b5b base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b base Q --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b k2 G
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b k2 G
+016/frame_one/assess.py ego ego_5bfeca930b5b base G --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b base G --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b base G --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba k2 Q
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba k2 Q
+016/frame_one/assess.py ego ego_f050810aa8ba base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba base Q --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba k2 G
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba k2 G
+016/frame_one/assess.py ego ego_f050810aa8ba base G --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba base G --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba base G --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc k2 Q
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc k2 Q
+016/frame_one/assess.py ego ego_6f90e1a282fc base Q --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc base Q --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc base Q --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc base Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc k2 G
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc k2 G
+016/frame_one/assess.py ego ego_6f90e1a282fc base G --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc base G --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc base G --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc base G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_7115c084e3af shuffle Q
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af shuffle Q
+016/frame_one/assess.py ego ego_7115c084e3af shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_7115c084e3af shuffle G
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af shuffle G
+016/frame_one/assess.py ego ego_7115c084e3af shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af shuffle G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk shuffle Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk shuffle Q
+016/frame_one/assess.py tum freiburg1_desk shuffle Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk shuffle Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk shuffle Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk shuffle G
+016/frame_stage/run_stage.py verify tum freiburg1_desk shuffle G
+016/frame_one/assess.py tum freiburg1_desk shuffle G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk shuffle G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk shuffle G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk shuffle G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 shuffle Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 shuffle Q
+016/frame_one/assess.py tum freiburg1_desk2 shuffle Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 shuffle Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 shuffle Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 shuffle G
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 shuffle G
+016/frame_one/assess.py tum freiburg1_desk2 shuffle G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 shuffle G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 shuffle G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 shuffle G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk shuffle Q
+016/frame_stage/run_stage.py verify tum freiburg2_desk shuffle Q
+016/frame_one/assess.py tum freiburg2_desk shuffle Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk shuffle Q --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk shuffle Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk shuffle G
+016/frame_stage/run_stage.py verify tum freiburg2_desk shuffle G
+016/frame_one/assess.py tum freiburg2_desk shuffle G --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk shuffle G --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk shuffle G --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk shuffle G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household shuffle Q
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household shuffle Q
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household shuffle G
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household shuffle G
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle G --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household shuffle G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet shuffle Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet shuffle Q
+016/frame_one/assess.py tum freiburg3_cabinet shuffle Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet shuffle Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet shuffle Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet shuffle G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet shuffle G
+016/frame_one/assess.py tum freiburg3_cabinet shuffle G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet shuffle G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet shuffle G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet shuffle G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation shuffle Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation shuffle Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation shuffle G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation shuffle G
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 shuffle Q
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 shuffle Q
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 shuffle G
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 shuffle G
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 shuffle Q
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 shuffle Q
+016/frame_one/assess.py ego ego_f537360837b8 shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 shuffle G
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 shuffle G
+016/frame_one/assess.py ego ego_f537360837b8 shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 shuffle Q
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 shuffle Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 shuffle G
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 shuffle G
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 shuffle Q
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 shuffle Q
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 shuffle G
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 shuffle G
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b shuffle Q
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b shuffle Q
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b shuffle G
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b shuffle G
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba shuffle Q
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba shuffle Q
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba shuffle G
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba shuffle G
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc shuffle Q
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc shuffle Q
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle Q --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle Q --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle Q --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc shuffle G
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc shuffle G
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle G --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle G --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle G --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc shuffle G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_7115c084e3af equal Q
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af equal Q
+016/frame_one/assess.py ego ego_7115c084e3af equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af equal Q --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_7115c084e3af equal G
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af equal G
+016/frame_one/assess.py ego ego_7115c084e3af equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af equal G --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af equal G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk equal Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk equal Q
+016/frame_one/assess.py tum freiburg1_desk equal Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk equal Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk equal Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk equal Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk equal G
+016/frame_stage/run_stage.py verify tum freiburg1_desk equal G
+016/frame_one/assess.py tum freiburg1_desk equal G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk equal G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk equal G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk equal G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 equal Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 equal Q
+016/frame_one/assess.py tum freiburg1_desk2 equal Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 equal Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 equal Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 equal Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 equal G
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 equal G
+016/frame_one/assess.py tum freiburg1_desk2 equal G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 equal G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 equal G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 equal G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk equal Q
+016/frame_stage/run_stage.py verify tum freiburg2_desk equal Q
+016/frame_one/assess.py tum freiburg2_desk equal Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk equal Q --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk equal Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk equal Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk equal G
+016/frame_stage/run_stage.py verify tum freiburg2_desk equal G
+016/frame_one/assess.py tum freiburg2_desk equal G --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk equal G --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk equal G --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk equal G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household equal Q
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household equal Q
+016/frame_one/assess.py tum freiburg3_long_office_household equal Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household equal Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household equal Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household equal Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household equal G
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household equal G
+016/frame_one/assess.py tum freiburg3_long_office_household equal G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household equal G --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household equal G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household equal G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet equal Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet equal Q
+016/frame_one/assess.py tum freiburg3_cabinet equal Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet equal Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet equal Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet equal Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet equal G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet equal G
+016/frame_one/assess.py tum freiburg3_cabinet equal G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet equal G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet equal G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet equal G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation equal Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation equal Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation equal G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation equal G
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 equal Q
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 equal Q
+016/frame_one/assess.py ego ego_98db41049fc1 equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 equal Q --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 equal G
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 equal G
+016/frame_one/assess.py ego ego_98db41049fc1 equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 equal G --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 equal Q
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 equal Q
+016/frame_one/assess.py ego ego_f537360837b8 equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 equal Q --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 equal G
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 equal G
+016/frame_one/assess.py ego ego_f537360837b8 equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 equal G --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 equal Q
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 equal Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal Q --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 equal G
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 equal G
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal G --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 equal Q
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 equal Q
+016/frame_one/assess.py ego ego_548ffd5a1110 equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 equal Q --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 equal G
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 equal G
+016/frame_one/assess.py ego ego_548ffd5a1110 equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 equal G --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b equal Q
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b equal Q
+016/frame_one/assess.py ego ego_5bfeca930b5b equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b equal Q --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b equal G
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b equal G
+016/frame_one/assess.py ego ego_5bfeca930b5b equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b equal G --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba equal Q
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba equal Q
+016/frame_one/assess.py ego ego_f050810aa8ba equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba equal Q --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba equal G
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba equal G
+016/frame_one/assess.py ego ego_f050810aa8ba equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba equal G --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc equal Q
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc equal Q
+016/frame_one/assess.py ego ego_6f90e1a282fc equal Q --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc equal Q --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc equal Q --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc equal Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc equal G
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc equal G
+016/frame_one/assess.py ego ego_6f90e1a282fc equal G --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc equal G --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc equal G --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc equal G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_7115c084e3af rest Q
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af rest Q
+016/frame_one/assess.py ego ego_7115c084e3af all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af all Q --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_7115c084e3af rest G
+016/frame_stage/run_stage.py verify ego ego_7115c084e3af rest G
+016/frame_one/assess.py ego ego_7115c084e3af all G --kind staged-global --save
+016/frame_one/assess.py ego ego_7115c084e3af all G --kind staged-global
+016/frame_one/assess.py ego ego_7115c084e3af all G --kind staged-local --save
+016/frame_one/assess.py ego ego_7115c084e3af all G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk rest Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk rest Q
+016/frame_one/assess.py tum freiburg1_desk all Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk all Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk all Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk all Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk rest G
+016/frame_stage/run_stage.py verify tum freiburg1_desk rest G
+016/frame_one/assess.py tum freiburg1_desk all G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk all G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk all G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk all G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 rest Q
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 rest Q
+016/frame_one/assess.py tum freiburg1_desk2 all Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 all Q --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 all Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 all Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg1_desk2 rest G
+016/frame_stage/run_stage.py verify tum freiburg1_desk2 rest G
+016/frame_one/assess.py tum freiburg1_desk2 all G --kind staged-global --save
+016/frame_one/assess.py tum freiburg1_desk2 all G --kind staged-global
+016/frame_one/assess.py tum freiburg1_desk2 all G --kind staged-local --save
+016/frame_one/assess.py tum freiburg1_desk2 all G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk rest Q
+016/frame_stage/run_stage.py verify tum freiburg2_desk rest Q
+016/frame_one/assess.py tum freiburg2_desk all Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk all Q --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk all Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk all Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg2_desk rest G
+016/frame_stage/run_stage.py verify tum freiburg2_desk rest G
+016/frame_one/assess.py tum freiburg2_desk all G --kind staged-global --save
+016/frame_one/assess.py tum freiburg2_desk all G --kind staged-global
+016/frame_one/assess.py tum freiburg2_desk all G --kind staged-local --save
+016/frame_one/assess.py tum freiburg2_desk all G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household rest Q
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household rest Q
+016/frame_one/assess.py tum freiburg3_long_office_household all Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household all Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household all Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household all Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_long_office_household rest G
+016/frame_stage/run_stage.py verify tum freiburg3_long_office_household rest G
+016/frame_one/assess.py tum freiburg3_long_office_household all G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_long_office_household all G --kind staged-global
+016/frame_one/assess.py tum freiburg3_long_office_household all G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_long_office_household all G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet rest Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet rest Q
+016/frame_one/assess.py tum freiburg3_cabinet all Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet all Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet all Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet all Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet rest G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet rest G
+016/frame_one/assess.py tum freiburg3_cabinet all G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet all G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet all G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet all G --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation rest Q
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation rest Q
+016/frame_one/assess.py tum freiburg3_cabinet_validation all Q --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation all Q --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation all Q --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation all Q --kind staged-local
+016/frame_stage/run_stage.py run tum freiburg3_cabinet_validation rest G
+016/frame_stage/run_stage.py verify tum freiburg3_cabinet_validation rest G
+016/frame_one/assess.py tum freiburg3_cabinet_validation all G --kind staged-global --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation all G --kind staged-global
+016/frame_one/assess.py tum freiburg3_cabinet_validation all G --kind staged-local --save
+016/frame_one/assess.py tum freiburg3_cabinet_validation all G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 rest Q
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 rest Q
+016/frame_one/assess.py ego ego_98db41049fc1 all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 all Q --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_98db41049fc1 rest G
+016/frame_stage/run_stage.py verify ego ego_98db41049fc1 rest G
+016/frame_one/assess.py ego ego_98db41049fc1 all G --kind staged-global --save
+016/frame_one/assess.py ego ego_98db41049fc1 all G --kind staged-global
+016/frame_one/assess.py ego ego_98db41049fc1 all G --kind staged-local --save
+016/frame_one/assess.py ego ego_98db41049fc1 all G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 rest Q
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 rest Q
+016/frame_one/assess.py ego ego_f537360837b8 all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 all Q --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f537360837b8 rest G
+016/frame_stage/run_stage.py verify ego ego_f537360837b8 rest G
+016/frame_one/assess.py ego ego_f537360837b8 all G --kind staged-global --save
+016/frame_one/assess.py ego ego_f537360837b8 all G --kind staged-global
+016/frame_one/assess.py ego ego_f537360837b8 all G --kind staged-local --save
+016/frame_one/assess.py ego ego_f537360837b8 all G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 rest Q
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 rest Q
+016/frame_one/assess.py ego ego_3c98e43f3b38 all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 all Q --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_3c98e43f3b38 rest G
+016/frame_stage/run_stage.py verify ego ego_3c98e43f3b38 rest G
+016/frame_one/assess.py ego ego_3c98e43f3b38 all G --kind staged-global --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 all G --kind staged-global
+016/frame_one/assess.py ego ego_3c98e43f3b38 all G --kind staged-local --save
+016/frame_one/assess.py ego ego_3c98e43f3b38 all G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 rest Q
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 rest Q
+016/frame_one/assess.py ego ego_548ffd5a1110 all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 all Q --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_548ffd5a1110 rest G
+016/frame_stage/run_stage.py verify ego ego_548ffd5a1110 rest G
+016/frame_one/assess.py ego ego_548ffd5a1110 all G --kind staged-global --save
+016/frame_one/assess.py ego ego_548ffd5a1110 all G --kind staged-global
+016/frame_one/assess.py ego ego_548ffd5a1110 all G --kind staged-local --save
+016/frame_one/assess.py ego ego_548ffd5a1110 all G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b rest Q
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b rest Q
+016/frame_one/assess.py ego ego_5bfeca930b5b all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b all Q --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_5bfeca930b5b rest G
+016/frame_stage/run_stage.py verify ego ego_5bfeca930b5b rest G
+016/frame_one/assess.py ego ego_5bfeca930b5b all G --kind staged-global --save
+016/frame_one/assess.py ego ego_5bfeca930b5b all G --kind staged-global
+016/frame_one/assess.py ego ego_5bfeca930b5b all G --kind staged-local --save
+016/frame_one/assess.py ego ego_5bfeca930b5b all G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba rest Q
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba rest Q
+016/frame_one/assess.py ego ego_f050810aa8ba all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba all Q --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_f050810aa8ba rest G
+016/frame_stage/run_stage.py verify ego ego_f050810aa8ba rest G
+016/frame_one/assess.py ego ego_f050810aa8ba all G --kind staged-global --save
+016/frame_one/assess.py ego ego_f050810aa8ba all G --kind staged-global
+016/frame_one/assess.py ego ego_f050810aa8ba all G --kind staged-local --save
+016/frame_one/assess.py ego ego_f050810aa8ba all G --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc rest Q
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc rest Q
+016/frame_one/assess.py ego ego_6f90e1a282fc all Q --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc all Q --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc all Q --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc all Q --kind staged-local
+016/frame_stage/run_stage.py run ego ego_6f90e1a282fc rest G
+016/frame_stage/run_stage.py verify ego ego_6f90e1a282fc rest G
+016/frame_one/assess.py ego ego_6f90e1a282fc all G --kind staged-global --save
+016/frame_one/assess.py ego ego_6f90e1a282fc all G --kind staged-global
+016/frame_one/assess.py ego ego_6f90e1a282fc all G --kind staged-local --save
+016/frame_one/assess.py ego ego_6f90e1a282fc all G --kind staged-local

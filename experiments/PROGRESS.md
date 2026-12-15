@@ -441,3 +441,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 - 015 dev40-v1でQwenは物体40/40、一括40/40、自由記述39/40正常・1件打ち切り、Gemmaは全120件正常。D00からDXを実行中。121/230段完了。終了時にキューが検出測定を自動保存。続いて箱内30枚の比較へ進む。経過は `Get-Content experiments/015/runs/dev40-v1/tasks.jsonl -Tail 1` で照合。
 - [旧8枚と残り32枚の比較](015/detector_transfer/)と[不在の照合](015/negative_audit/current/)は開発8枚で再現済み。DINO完了後に `experiments/015/detector_transfer/compare.py --save`、同じコマンドの引数なし、`experiments/015/negative_audit/current/compare.py dev40-v1 --save` と `--check` を実行する。
 - [実写の抽出別の比較](016/frame_one/)は36条件149,424行を登録。DINOの1動画で6抽出の全件を照合し、異ラベル競合の360回答を再現。追加のVLM計算は未実施。[履歴検索504通り](016/history_extension/)は保存結果の照合まで終了。独立審査は別。
+
+## 2026年12月15日 16:53 JST　実写14本の一括・段階生成を実行列に接続
+
+- [追加980段の照合](016/frame_one/schedule_jobs.py)と `experiments/015/readiness/check.py --live` で依存関係を確認。実行列は121/1,210段終了。追加のうち784段は検査、集計、再照合。追加予定数と処理済み件数を分け、段数の比から残り時間を換算しない。
+- 015開発40枚はD00まで完了し、D01〜D08とV03を処理中。物体のみの一回生成から両端を回収した画像はQwen 30、Gemma 22、D00 28、D00追加でQwen 34、Gemma 32。関係判定は未着手。
+- 実行中の処理・箱内30枚・開封30コマの順は変更なし。その直後に箱のK2の先頭1枚で段階生成の試行を照合し、開発40枚の関係判定を先に行うよう順序を変更した。追加試験と独立試験の選定は別工程。最後に残りの実写の抽出別比較へ進む。二重起動しない。
