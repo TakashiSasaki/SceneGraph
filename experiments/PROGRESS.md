@@ -470,3 +470,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 - [Perception Test](016/perception_media/README.md)から新規25本。取得、全17,540コマの復号、抽出1,204枚と既存RGBの完全一致0、[注釈の時刻差と1本の末尾例外](016/perception_media/alignment.json)まで確認。016は合計61収録、単独写真178枚、合成486枚。独立実写・人手審査の充足数は増えない。
 - [出し入れ試験](016/perception_eval/README.md)のDINO 6,200要求と単体408要求を凍結・再照合。CPUテスト19件通過。併用408件はDINOの結果が揃ってから具体的な候補を固定。GPU未実施。[時刻締切](016/k2_deadline/README.md)で不足する177枚も復元・登録。通常K2後に追加885要求を実行。[独立60枚の準備](015/pretest/README.md)は設定・素材を照合、選定未確定。実験016の[501行の確認](016/coverage_plan/PROGRESS04.md)は17:33時点の資料。
 - 126/1,249段終了。箱内30枚の最初の120応答は[再現確認](016/bin_media/graph_compare/failures/README.md)済み。DINO由来30件を加え、Qwen再確認の処理120件中61件が正常・59件は上流失敗。Gemma再確認中。全390件が終端したら報告の保存、バイト比較、初回120件との照合へ。再開は `.local/scenegraph-jobs/development-01/events.jsonl` と実プロセスを確認後、停止時のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026年12月15日 18:03 JST　箱内30枚のグラフと候補の再検証
+
+- [箱内比較](016/bin_media/graph_compare/RESULTS.md)390件が終端。DINO参照30、正常200、不正21、打ち切り13、上流失敗126。写真別990件と1,950比較、初回120件の照合を再実行した。[写真・元の応答](016/bin_media/graph_compare/inspect.html)の770リンクを照合。動作の[公開動画25本](016/perception_media/gallery.html)も全17,540コマを再復号し、同じ入力のハッシュを確認した。
+- 130/1,249段が完了。次の公開写真56枚のDINOは1,120件中800件以上を処理。進行中の記録は `experiments/016/objects_transfer/.local/runs/objects-v1/tasks.jsonl`。集計と再生成の後は開封30コマのQ/G。上の再開指示を継続し、同一プロセスを二重起動しない。
