@@ -1,4 +1,4 @@
-"""C02 未実行の設計案。登録・実行・検証を保留中。キュー用の文字列は未実装の入口を指す。"""
+"""C02: independently run each depth and tile setting. Pair thresholds on identical raw detections."""
 from dataclasses import dataclass
 import csv
 import io
@@ -115,5 +115,11 @@ def check_reference(trial, rows):
 
 
 def queue():
-    return "".join(f"016/scope_grid/grid.py {phase} {x.name}\n"
-                   for x in NEW for phase in ("propose", "D", "verify", "replay")).encode()
+    jobs = ["016/scope_grid/grid.py check"]
+    for x in TRIALS:
+        phases = (["propose", "D", "verify"] if x.threshold == 20 else ["project", "verify"])
+        if not x.reused:
+            jobs.extend(f"016/scope_grid/grid.py {phase} {x.name}" for phase in phases)
+        jobs.append(f"016/scope_grid/score.py {x.name} --save")
+    jobs.extend(["016/scope_grid/score.py all --save", "016/scope_grid/score.py all"])
+    return ("\n".join(jobs)+"\n").encode()
