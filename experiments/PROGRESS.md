@@ -321,3 +321,8 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 - [日用品の再確認](016/measurements/HOUSEHOLD_RECHECK.md)は600試行、正常553・打ち切り47。送信と応答を再生し、14方式×4条件×21問、全収録と最後の位置を再集計。再現のコマンドは同報告に記載。追加の上限72件は登録済み。
 - [実写](016/MATERIALS.md)は33収録、静止画52＋30枚、合成486枚。箱の中の写真で150回のDINOと90出力、270件の割当の再計算が完了。正しい位置と数量がそろうのは12件上限の1枚だけ。再照合は `.local/sgg-env/Scripts/python.exe -B experiments/016/bin_media/bin_eval.py both`。独立実写の現物照合は0/24。
 - [015の二要因の開発例](015/factorial/pilot/RESULTS.md)を記録。試験コードの40枚での再適用と[収納の根拠の追加40件](016/storage_replay/prompt_trial/)を含めて183段。015の正解枠160件に移行。次は採点、016残り21枚、上限、収納の順。現在位置は `Get-Content .local/scenegraph-jobs/development-01/events.jsonl -Tail 3` で照合。
+
+## 2026-12-15 14:56 JST　015正解ペアの出力順
+
+- [gold-schema-v1](015/gold_schema/README.md)の新規160/160件が正常、元80件を含む240応答と集計を再照合した。再送では変動0/80。主語先で正解Q6→16、G3→20。両方とも新たな逆向きが2件。物体の提示順が影響する可能性があり、方向診断の入替え条件に同じ変更を加えるための準備へ。再現は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/015/gold_schema/gold_probe.py score --verify`。
+- 016の残り21枚×両モデル×2条件を実行中。進み具合は `Get-Content experiments/016/schema_order/.local/household-schema-rest-v1/tasks.jsonl -Tail 1`。上限変更の72件・根拠の40件・本棚などが後続。
