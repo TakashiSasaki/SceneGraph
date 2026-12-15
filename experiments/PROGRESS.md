@@ -511,3 +511,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 14動画の[コマごとのDINO](016/frame_dino/README.md)と[R4](016/frame_mix/plan/summary.json)を登録。DINO新規81,760要求、R4のK2外・再実行は全景一括とグループ全景・局所で101,172レコードを予定。現状は既存の再生とCPU試験で、全数の推論はこれから。キューは159/1,679工程終了。分母が増えたのはこれらの登録と[最終目撃](016/perception_eval/last_seen/PLAN.md)、[根拠確認](016/perception_eval/inspect/README.md)の追加。R5はD前に実際の区画・語数に基づき容量を再確認し、同じ実行内の同一切り出しのみ物理領域を共有する。保存量は[仮定別の試算](016/resources_check/README.md)に追加工程全ての費用を含まない。
 
 次は実写25本の検出（5,450/6,200以上）を完了、最終目撃の順位固定、照合、採点と画像点検、第2セット60枚、段階認識、015開発40枚の関係判定。証拠は `experiments/016/perception_eval/.local/runs/uniform-v1/` と `.local/scenegraph-jobs/development-01/events.jsonl`。再開は起動中のプロセス・ハッシュ・保存記録を照合後、停止している場合のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026-12-15 19:54 JST　実写25動画の初回検出と最終目撃
+
+[実測](016/perception_eval/RESULTS.md)の620枚6,200要求すべて成功。4条件2,480出力、1,000検索×3順位を再照合した。単語別の同時一致51/70、最終目撃の1位29/65、3位以内42/65。70動作の画像と公開注釈を確認できる画面を生成。元の比較は候補語と渡し方が同時に変わるため、同じ5語をまとめる620件を別登録した。動作試験の補助408件は元の50語群の候補を固定済み。独立実写評価0/24、独立質問0/240、人手審査未了。
+
+第2群60枚の実写は720/1,080件以上。次は集計・感度分析、5語の対照と再採点、段階認識の検証、015の40枚の関係推論。証拠は `016/perception_eval/predictions`、`016/perception_eval/last_seen/tables`、`.local/scenegraph-jobs/development-01/events.jsonl`。実プロセスと既存の出力を照合し、停止している場合のみプロジェクト直下で `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
