@@ -551,3 +551,9 @@ Get-Content experiments/016/runs/household-recheck-v1/tasks.jsonl -Tail 1
 継続の指示を受け、[集計](015/still_next/README.md)を保存し、別プロセスで再照合して、成功時のみ残りに進むように変更。保存済み出力の不一致、停止印の保持と解除を含む3テストに合格。最新の実行順は1,700工程、完了187。23:42にQwen 13,535件終端（再利用1,066、前段失敗1、説明の打切り1）、Gemmaは7,926/13,534終端（再利用495）。これらは要求数であり、正解数ではない。
 
 次は同じPID 20252→24052で関係の残りと組み立て、照合、[静止画の優先計画](REMAINING.md)の計時・追加対照。証拠は `.local/scenegraph-jobs/development-01/events.jsonl` と`experiments/015/runs/dev40-v1`。再開時は予定と実プロセスを照合し、停止中のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
+
+## 2026-12-15 23:58 JST　収納静止画24枚を固定、DINOの96件を再検証
+
+[静止画8場面](016/still_storage/README.md)は実写16・合成8、[採点・審査用](016/still_storage/gallery.html)の132実写枠と191合成枠、所在等24問・一覧10問・不明2問を固定。実写は公式位置80件、追加仮枠52件で、人手確認は0。DINOの元配列120件から[96出力を照合](016/still_storage/reports/detector/REPORT.md)。0.30→0.20で公式位置15→27/80、合成の厳密な直接関係は1→1/183。候補増と収納先の一致は別。テスト7件が通過した。
+
+[既存336件の照合表](016/still_storage/baseline/units.jsonl)の未終端178件を優先する11工程を、既存の静止画19工程の直後に追加。開発キュー187/1,711完了。23:57に015のQwenは13,535件終端、Gemmaは9,251/13,534件終端。次は残りと組み立て、保存結果の検証、計時。再開時は `.local/scenegraph-jobs/development-01/events.jsonl` と実プロセス、`experiments/015/runs/dev40-v1` を突合して、停止中のみ `.local/sgg-env/Scripts/python.exe -B -u experiments/dispatch.py experiments/development-01.txt`。
