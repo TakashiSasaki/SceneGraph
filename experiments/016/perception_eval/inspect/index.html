@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>出し入れの映像照合 ｜ Perception Test</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src=".local/evidence.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div><div class="eyebrow">SCENE GRAPH　 /　 016　　 PERCEPTION TEST</div>
+        <h1>出し入れの映像照合</h1>
+        <p>開発用の25動画で、同じコマに写った二つの物を Grounding DINO Tiny が拾えたかを調べます。</p>
+      </div>
+      <a href="#guide">判定の見方と出典 ↓</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="empty" class="panel">
+      <h2>比較データを読み込めませんでした</h2>
+      <p>このページはローカルの動画と採点結果を参照します。
+        <a href="README.md">準備手順</a>を確認してください。元の映像は<a href="../../perception_media/gallery.html">動画一覧</a>からも開けます。</p>
+    </section>
+    <div id="app" hidden>
+      <section id="metrics" aria-label="全70動作の同時検出"></section>
+      <div class="layout">
+        <aside class="panel">
+          <div class="filters">
+            <div class="line"><h2>動作を選ぶ</h2><span id="count" class="quiet" role="status"></span></div>
+            <div class="filterGrid">
+              <label>公開動作<select id="verb">
+                <option value="">すべて</option><option value="put">入れる</option>
+                <option value="take">取り出す</option><option value="pretend">入れるふり</option>
+              </select></label>
+              <label>物の組<select id="pair"></select></label>
+              <label>検出条件<select id="arm"></select></label>
+              <label>対応結果<select id="outcome">
+                <option value="">すべて</option><option value="both">同時に発見</option>
+                <option value="one">片方だけ</option><option value="split">別のコマで発見</option>
+                <option value="none">両方とも未対応</option><option value="no">機会なし</option>
+                <option value="failed">処理失敗</option><option value="geometry">幾何の inside あり</option>
+              </select></label>
+            </div>
+            <label>動画ID・動作番号<input id="search" type="search" placeholder="例　3680 / 2"></label>
+            <div class="line"><label class="inline"><input type="checkbox" id="diff">同時検出に差がある動作</label>
+              <button type="button" id="clear">解除</button></div>
+            <p class="small">右の4印は上の条件順。● 同時　◐ 片方　◇ 別々　× 未対応　– 機会なし　! 失敗</p>
+          </div>
+          <nav id="list" aria-label="対象動作"></nav>
+        </aside>
+        <div id="report">
+          <section id="detail" class="panel"></section>
+          <section id="compare" aria-label="静止画の比較">
+            <div class="toolbar">
+              <h2>同じ時点の枠</h2>
+              <label class="inline"><input id="gt" type="checkbox" checked><i class="swatch ref"></i>公開枠</label>
+              <label class="inline"><input id="det" type="checkbox" checked><i class="swatch pred"></i>検出枠</label>
+              <select id="scope" aria-label="表示する枠の範囲">
+                <option value="types">参加者と同じ種類</option><option value="pair">参加2個体と対応枠</option>
+                <option value="all">全候補と対象5種の公開枠</option>
+              </select>
+            </div>
+            <div id="panels"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+    <section class="panel guide" id="guide">
+      <h2>判定の見方</h2>
+      <p>対象は公開注釈で選んだ訓練用動画です。30コマごとと最終コマの計620枚を検出に使いました。70動作中68動作には、同じ標本コマに参加2個体の公開枠があります。標本外の画像は動きを見るための参考です。未注釈の時点で物の不在は判断できません。</p>
+      <p>同じ名称で矩形の重なり（IoU）が0.50以上なら、一対一の対応数を最大にし、次にIoUの合計を最大にします。公開IDはコマごとの採点に使います。未対応の候補には未注釈の物もあり、誤検出とは断定できません。表示する枠を切り替えても採点は変わりません。</p>
+      <p>「同時」は動作中に同じ標本コマで両方に対応した場合です。「片方」「別々」も両者に注釈のあるコマに限ります。処理失敗は主集計の分母に残します。50語を10語ずつ送る条件と、対象5語を1語ずつ送る条件では語彙も異なります。各閾値はスコアがその値を超える場合に適用します。</p>
+      <p><b>inside は画面上の位置からの推定です。</b>物の枠の中心を含む、より大きな容器のうち面積が最小のものを選びます。入れた、取り出した、入れるふりをしたという動作名は公開注釈に由来します。収納状態や動作後の所在は判定していません。</p>
+      <p><a href="../SCORING.md">採点条件</a>　<a href="../../perception_media/gallery.html">元動画25本</a>　<a href="../../perception_media/CREDITS.md">動画別の出典</a>　<a href="README.md">再現手順</a></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/google-deepmind/perception_test">Perception Test</a>　Copyright 2022 DeepMind Technologies Limited.　
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    <p><a href="https://storage.googleapis.com/dm-perception-test/zip_data/train_videos.zip">訓練用の動画ZIP</a>からMP4を抜き出し、一部をJPEGに変換しました。
+      <a href="https://storage.googleapis.com/dm-perception-test/zip_data/train_annotations.zip">公開注釈ZIP</a>から動作と枠を選び、表示名を日本語にし、検出枠と重ねています。</p>
+  </footer>
+</body>
+</html>
