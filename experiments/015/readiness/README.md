@@ -1,5 +1,9 @@
 # 015 独立60枚に進む前の確認
 
+2026年12月15日 13時47分 JST の[実行記録](reports/dev8-core-01/status.json)では開発8枚の288グラフが完了し、全て[照合済み](../DEV8_GRAPHS.md)。審査対象は700件。現在の[登録案](reports/pending-v2/registration.json)の署名は[素材方針の変更](../coverage_plan/README.md)を反映。初版から試験対象と項目は変わっていない。
+
+## 最初の確認時点
+
 2026年12月15日 12時31分 JST の点検。今回の成果物は[登録案と照合記録](reports/pending-v1/registration.json)。新たな独立推論、人手判定、追試の選定、凍結ファイルの作成、GPUキューの変更は行っていない。
 
 ## 先に実施すること
@@ -30,7 +34,7 @@
 $py = '.local/sgg-env/Scripts/python.exe'
 $dir = 'experiments/015/readiness'
 & $py -B "$dir/test_readiness.py"
-& $py -B "$dir/check.py" --check pending-v1
+& $py -B "$dir/check.py" --check pending-v2
 & $py -B "$dir/check.py" --live
 & $py -B "$dir/isolate.py" smoke-v1
 & $py -B "$dir/review_edges.py" prepare smoke-v1

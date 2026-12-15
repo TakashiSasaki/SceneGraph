@@ -144,6 +144,18 @@ $p = '.local/sgg-env/Scripts/python.exe'
 & $p -B experiments/015/readiness/check.py --live
 ~~~
 
+## 2026-12-15 13:48 JST　書籍の再読と進捗台帳の版を照合
+
+- [全画面と切り出し](016/book_dino_read/REPORT.md)を各2,799件、2回実行。1語ずつ棚用の低閾値で全枠の再読9/24、書籍だけ7/24。全画面4/24。巻号で増分なし。画像処理の警告24件を除いた再集計も確認。位置・転写の一致数の変化は[集計](016/book_dino_read/warning-effects.json)に残した。
+- 015の進捗監査が素材指示追加によるGOAL.mdの差分を検出。旧版と[署名](015/coverage_plan/history/initial/sources.json)を保存し、署名差分がゴール文だけと確認。開発・独立の対象母集団と要求TSVが不変であることを照合。新版 pending-v2、dev8-core-01 を再照合し、coverage_plan 14件、readiness 10件のテスト合格。独立試験の凍結は行っていない。
+- 実行は日用品24枚のQwen後半。Gemmaも同じ設定で続け、失敗と空を別々に判定。進捗は静的な報告を上書きせず下記を実行。
+
+~~~powershell
+$p = '.local/sgg-env/Scripts/python.exe'
+& $p -B experiments/015/readiness/check.py --live
+& $p -B experiments/015/readiness/check.py --check pending-v2
+~~~
+
 ## 2026-12-15 13:37 JST　CPU2の全再推論・照合終了
 
 - 016 CPU2は 216/216 要求、168/168 後処理。初期の失敗を別に保存。実写倉庫・書籍の全入力でCPUとGPUの両方の生配列を確認。[書籍](016/measurements/BOOKS.md)のDINO領域を優先する比較で、14,256件すべてでCPUとGPUの採点結果が一致。切り出しの実読取は別途照合中。
