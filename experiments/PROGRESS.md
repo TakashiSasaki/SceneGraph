@@ -755,3 +755,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 19:03:11に245/1,854工程。Qwenの168件に全て終了記録あり。order 54正常（1枚に物体）・2打切り、list と enum が各47正常（20枚に物体）・9打切り。全56枚で list と enum の回答テキストが完全一致。list 打切り9件の完結した物体633件のうち、位置と名前が有効な603件で同じ写真内の同名・同一座標の重複が537件。[CPUだけの事後診断](016/objects_transfer/inventory/diagnosis/PROTOCOL.md)の5テスト合格。正式な採点では失敗のまま。次は採点完了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/inventory/diagnosis/analyze.py --save` を実行し、保存後は --save を外して照合。
 
 19:06:31、同じPID 4088で245-4f2381c9d1.log、Gemmaは27/168件終了。再開前に `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認する。
+
+### 2026年12月16日 19:39 JST　公開56枚の物体名と出力順の比較を完了
+
+19:34:41にGemmaの168件、19:36:27に[新規336件と元112件の採点・再計算](016/objects_transfer/inventory/README.md)が完了。試行の応答・入力ハッシュと全対照が一致。[打ち切りの診断](016/objects_transfer/inventory/diagnosis/reports/receipt.json)も2回一致。10種類の名称指定はQwen 0→29個、Gemmaは物体を先にして6→32個、さらに指定して46個。文法制限で対象の増加なし。DINO＋Gemmaの物品先行・自由列挙は84/127、明示不在にも37/42組。1枚の本の写真で+10個が集中した。証拠例は比較報告に記載。
+
+19:36:28から015独立試験の事前登録の照合、248/1,854工程終了、PID 4088、248-24110191d7.log。署名検査の次は test-v1 の初期化と物体検出。起動状況の照合は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。
