@@ -827,3 +827,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [015結果](015/RESULTS.md)に独立比較と未実施を集約。[親・追加の結合後](015/replication/reports/checked-v3/receipt.json)は717行中632測定、35一部欠損、20選外、8審査待ち、22個別確認。再実行 `.local/sgg-env/Scripts/python.exe -B experiments/015/replication/reconcile.py join --audit checked-v3` で保存結果と一致した。[タイルの事後検証](015/replication/TILE_REPLAY.md)で1,080件を再現。D07で失った5枚はタイル境界の逸脱で全体が無効。不正な枠だけを除外すると同じ12枠では全景の57枚と一致。元の点数は維持。replicationの19テストに合格。
 
 266/1,854工程終了。PID 4088、render-stage-G-v2の2枚目で領域の追加分割を継続。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は同じ実行のD、verifyとQでの比較。分割後に得られる情報と打ち切りによる損失を記録し、[段階別採点](016/stage_audit/README.md)と突合する。
+
+### 2026年12月17日 05:45 JST　収納の質問別比較と分割処理の点検
+
+[24問を写真で確認](016/still_storage/search/inspect/index.html)。42方式・1,008グラフ、表示4通り計4,032件の採点と枠を照合。2画面幅で24枚の表示と候補切替を確認。[8場面別の表](016/still_storage/search/inspect/README.md)で上位3件までに対象を拾った方式が1つ以上あるのは実写11/16問、指定区間の一致はp08、p11、p13の3問。合成は0/8。主語先行の12方式は今後の比較。
+
+266/1,854工程終了。PID 4088のrender-stage-G-v2は3枚目。[提案段階の診断](016/stage_audit/BRANCH_COST.md)で完了した最初の2枚を再生。物品列挙124件中51件が最初の品名の反復で上限到達。深さ0→1→2で位置10→16→16/28、コード3→3→4。欠損のある途中の検出も検査した値で、正式な採点と分ける。12テストに合格。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は提案6枚の完了後 `.local/sgg-env/Scripts/python.exe -B experiments/016/stage_audit/branch_cost.py G --save`、保存なしで照合、Qも同様。

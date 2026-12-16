@@ -41,3 +41,7 @@ $d = 'experiments/016/still_storage/search'
 ~~~
 
 主語先行の元結果が保存・照合されてから末尾の current を subject に替える。各表の初回保存時だけ `--save` を付ける。
+
+## 画像に重ねて確認する
+
+[24問の比較画面](inspect/index.html)で、候補と照合したい物を切り替えられる。[8場面の取り逃しと使い方](inspect/README.md)に全方式で一度も回収できなかった問を記録した。

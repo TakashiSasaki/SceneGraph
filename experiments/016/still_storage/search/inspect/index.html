@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:">
+<title>収納写真の検索結果を見比べる</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><div class="wrap top"><div><strong>収納写真の検索結果</strong><span id="meta">実験016</span></div>
+<nav><a href="#comparison">方式を比較</a><a href="../../gallery.html" target="_blank">注釈を見る ↗</a></nav></div></header>
+<main class="wrap">
+<noscript>このページはローカルファイルだけで動作します。JavaScriptを有効にしてください。</noscript>
+<div id="error" role="alert" hidden></div>
+<section class="picker">
+<label>場面と質問<select id="question"></select></label>
+<div class="steps"><button id="prev" type="button" aria-label="前の質問">←</button><button id="next" type="button" aria-label="次の質問">→</button></div>
+<label>グラフの作成方法<select id="method"></select></label>
+<label>候補の表示<select id="policy">
+<option value="top1">先頭の1件</option><option value="top3" selected>上位3件まで</option>
+<option value="single_route">経路が1件だけのとき</option><option value="hint">先頭で色・コードも照合</option>
+</select></label>
+</section>
+<div class="heading"><span id="kind"></span><span id="scene"></span><span id="photoId"></span></div>
+<h1 id="title">保存データの読み込み中</h1>
+<div class="columns">
+<section class="photo card">
+<div class="pic" id="canvas">
+<img id="source" alt=""><svg aria-hidden="true" id="overlay"></svg>
+</div>
+<div class="tools">
+<label><input id="draw" type="checkbox" checked> 予測枠</label>
+<label><input id="truth" type="checkbox"> 参照枠（破線）</label>
+<a id="original" target="_blank">元画像 ↗</a><a id="credit" target="_blank">出典 ↗</a>
+</div>
+</section>
+<section class="inspect card">
+<div><h2 id="count"></h2><p id="summary"></p></div>
+<div id="ranks" aria-live="polite"></div>
+<div id="evidence"></div>
+<div id="reference"><h3>照合する区間</h3><span id="path"></span><p id="caveat"></p></div>
+</section>
+</div>
+<section id="comparison" class="card">
+<div class="row"><div><h2>同じ質問をほかの方式で探す</h2><p id="desc"></p></div>
+<label class="filter"><input id="only" type="checkbox"> 対象が候補に入った方式だけ</label></div>
+<div class="scroll"><table><thead><tr><th>方式を選択</th><th>画像処理</th><th>表示数</th><th>対象</th><th>経路</th><th id="matchLabel">区間一致</th><th id="reviewLabel">要確認</th></tr></thead>
+<tbody id="compare"></tbody></table></div>
+<p id="empty" hidden>対象を含む方式がありません。</p>
+</section>
+<footer>
+<p>8場面の開発用写真を使った比較です。実写16枚には仮注釈を含み、合成8枚では全経路を調べています。語彙の追加は参照を見た後の診断です。写真に写っていない在庫や、現時点の所在は判定しません。</p>
+<details><summary>照合用の識別情報</summary><pre id="ids"></pre></details>
+</footer></main>
+<script src="viewer.js"></script>
+<script src="current.js"></script>
+<script src="start.js"></script>
+</body></html>
