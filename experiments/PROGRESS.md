@@ -843,3 +843,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 ### 2026年12月17日 06:36 JST　Gemmaの提案6枚を再集計
 
 267/1,854工程終了。06:34:41にPID 4088がrender-stage-G-v2のDに移行。[物品列挙](016/stage_audit/BRANCH_COST.md)は229件中136正常、93打ち切り。打ち切りは品名の反復で全件上限到達。深さ0・1・2の位置一致は29・40・42/72、種類一致6・6・6。途中枠の診断で、5枚の不完全状態は維持。提案の再計算は保存時と同一。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次にDの検出数とverifyの関係・再確認・読取を点検し、Qでの再計算後に両モデルの段階別採点へ進む。
+
+### 2026年12月17日 08:01 JST　Gemmaの確認まで完了、Qwenへ交代
+
+269/1,854工程終了。DINOの327照会が正常終了し、07:55:47にGemmaの最終記録36件が確定。正常7件（関係1件、文字6件）、不完全29件。[関係の部分利用](016/stage_audit/PARTIAL_GRAPHS.md)は関係216件・再確認72件の入出力を照合。関係の93件は品名空欄のみ74、ID重複のみ10、両方9。不正な物品だけを除いて残すと併用・局所で位置一致が12→53/72、正しい収納関係は0/66のまま。再計算一致、16テスト合格。
+
+PID 4088、render-stage-Q-v2の提案3/6枚終了。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次はQ提案完了後に `experiments/016/stage_audit/branch_cost.py Q --save`、verify完了後に `partial_graphs.py Q --save`。それぞれ保存なしで再検証し、キューの正式採点結果と分けて記録する。
