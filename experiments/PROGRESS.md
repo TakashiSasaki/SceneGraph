@@ -855,3 +855,9 @@ PID 4088、render-stage-Q-v2の提案3/6枚終了。監視は `.local/sgg-env/Sc
 270/1,854工程終了。Qwenの[物品列挙](016/stage_audit/BRANCH_COST.md)は72要求がすべて正常、位置66/72・種類15/72・コード10/72。分割を追加しても一致数は増えなかった。[Gemmaで両端を提示できた組](016/stage_audit/PARENT_CONTEXT.md)は単体11/66、DINO併用4/66。併用は位置が両端で一致した62組のうち58組で、固定対応のIDが同じ要求に入らなかった。面積上位の補助でも箱内の同時提示は2/44のまま。どちらも保存時と再計算が一致、関連20テスト合格。
 
 PID 4088、render-stage-Q-v2のDが3/6枚終了。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次はverify後に `experiments/016/stage_audit/partial_graphs.py Q --save`、次いで `parent_context.py Q --save` を同じPythonで実行し、保存なしで再照合。自動採点と追試の台帳は別。
+
+### 2026年12月17日 08:19 JST　DINO照会が終了、補助枠の効果を他の23配置で確認
+
+271/1,854工程終了。PID 4088、08:17:02からrender-stage-Q-v2のverify。2,363件のDINO照会はすべて正常、統合後は延べ5,215候補。単体18組、併用438組で関係を判定中。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次に同じPythonで `experiments/016/stage_audit/` の `partial_graphs.py Q --save`、`parent_context.py Q --save`、`layouts.py Q --save` を順に実行し保存なしで検査する。自動キューの `collect_stage.py` は手動で二重起動しない。
+
+[候補の提示順](016/stage_audit/LAYOUTS.md)はGemma・DINOで親子の同時提示4→35/66、箱内2→26/44。正解数の改善とは区別する。[別の23配置](016/stage_audit/OTHER_LAYOUTS.md)では種類を使えるDINOの従来方式を置き換えても通常閾値で394→380組、低閾値で567→571組。全体に共通の変更は採らない。別の23配置で検出の元台帳・採点と414件を突合、再計算一致。関連29テスト合格。

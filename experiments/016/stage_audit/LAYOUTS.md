@@ -35,3 +35,5 @@
 ## 再現
 
 リポジトリ直下で `.local/sgg-env/Scripts/python.exe -B experiments/016/stage_audit/layouts.py G`。先に `parent_context.py` の検査を済ませる。初回保存だけ `--save`。同じ台帳・入力・親子候補と一致することを検査し、組別のID、組の数、対応件数、増減を全て再集計する。
+
+[別の23配置・138枚の結果](OTHER_LAYOUTS.md)では、従来の補助に使える種類があるとき、左から並べて囲う枠を補っても一貫した改善はなかった。低閾値で箱内の25組増に対し、棚や机などの上は21組減った。
