@@ -743,3 +743,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [追試](016/still_storage/subject_order/PROTOCOL.md)の元の4,829判定で288グラフを再構成し、保存結果と一致。元の向きと全反転の576採点、同じ主語・目的語での再集計、模擬通信・破損検知など5テストと進行表示10テストも合格。[入力の重複](016/still_storage/subject_order/INPUTS.md)は出力との対応を維持し、別の物品IDに同じモデルと本文を使う148組895件の回答のばらつきも確認する。独立評価の18工程（248～265）に変更なし。追試の5工程は277～281に設定。新しい推論は未着手。実行後の再検査は `.local/sgg-env/Scripts/python.exe -B experiments/016/still_storage/subject_order/score.py`。
 
 244/1,854工程が終了。PID 4088に変更なし。Qwen物体抽出の追試は18:52:36に59/168、うち13打ち切り。次のGemma、採点、独立検査は同じキュー。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`、手動で同時起動しない。
+
+### 2026年12月16日 18:58 JST　開発と独立の同一基準での集計
+
+[開発40枚](015/replication/DEVELOPMENT.md)の全36条件、4群、共通8枚、87対、初回・採用後で再集計。全体の10,000回の画像再抽出と元の比較集計が一致し、5テストに合格。新しくモデルを呼んでいない。主比較で増減が逆になった帽子の1枚で4要求の原文と役割を確認した。独立60枚は追加試験の照合まで終えた後、`.local/sgg-env/Scripts/python.exe -B experiments/015/replication/summarize.py test --save`、続けて --save を外して比較表を確認する。開発と独立の母集団は別扱い。
+
+18:58:01に244/1,854工程、PID 4088。Qwen物体追試110/168、17打ち切り。物体名を列挙・制限する2条件でそれぞれ11件に候補が出た。ここでは正誤未集計。次はGemma。再開時は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で現況を確認する。
