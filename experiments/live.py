@@ -104,6 +104,30 @@ def extra_status(folder, e):
                 print(stage,"今回のログで処理終了を確認した画像",str(done)+"/"+str(total))
 
 
+def core_stage(folder):
+    check=next(reversed(list(rows(folder/"checks.jsonl"))),None)
+    if not check or not check.get("stage"):
+        return None,None
+    name=check["stage"]
+    print("直近の段階",name,check.get("event",""),stamp(check.get("utc")))
+    if check.get("event")!="start" or name not in ("linksQ","linksG"):
+        return None,None
+    # graphs.infer snapshots after registering every image, before opening its model.
+    summary=folder/"summary.json"
+    t=d.read(summary).get("utc") if summary.is_file() else None
+    expanding=not t or datetime.fromisoformat(t)<datetime.fromisoformat(check["utc"])
+    if expanding:
+        print("関係判定の要求を登録中。登録終了まで合計は未確定です。")
+    return "link/"+name[-1]+"/",expanding
+
+
+def link_images(group):
+    ids={x["unit_id"] for x in group if x.get("unit_id")}
+    pending={x["unit_id"] for x in group if x.get("unit_id") and x["state"] in ("planned","running")}
+    if ids:
+        print(f"  全判定が終了した対象画像 {len(ids-pending)}/{len(ids)}枚（前段の欠測を含む）")
+
+
 def tasks(folder,mode="core",phase=None,subset=None):
     last = None
     latest = {}
@@ -118,12 +142,17 @@ def tasks(folder,mode="core",phase=None,subset=None):
             continue
         latest[x["task_id"]] = x
         last = x
+    active,expanding=None,None
     if mode=="core":
+        active,expanding=core_stage(folder)
         for label,prefix in (("Qwen 画像・記述","Q/"),("Gemma 画像・記述","G/"),("DINO 照会・集計","D00/")):
             count(label,[v for k,v in latest.items() if k.startswith(prefix)])
     if mode in ("core","budget"):
         for title,prefix in [("Qwen 関係","link/Q/"),("Gemma 関係","link/G/"),("グラフ","graph/")]:
-            count(title,[v for k,v in latest.items() if k.startswith(prefix)],mode=="budget" and prefix!="graph/")
+            group=[v for k,v in latest.items() if k.startswith(prefix)]
+            count(title,group,(mode=="budget" and prefix!="graph/") or (prefix==active and expanding))
+            if prefix==active and not expanding:
+                link_images(group)
     elif mode in ("order","crop"):
         cfg = d.read(folder/"manifest.json")["config"] if (folder/"manifest.json").exists() else {}
         for m in ("Q","G"):
@@ -158,9 +187,13 @@ def tasks(folder,mode="core",phase=None,subset=None):
         marker=EXP/"015/core_checkpoint/reports"/(folder.name+"-prefix.json")
         seq=d.read(marker.with_name(folder.name+".json"))["event_seq"] if marker.exists() else 0
         count("追加試験の累計", [v for v in latest.values() if v["event_seq"]>seq],True)
+    elif mode=="scoped":
+        planned={x["task_id"] for x in rows(folder/"inventory.jsonl")}
+        count("追加試験の出力",[v for k,v in latest.items() if k in planned],expected=len(planned) or None)
+        count("出力以外の処理",[v for k,v in latest.items() if k not in planned],True)
     else:
         count("登録済みの処理",list(latest.values()),True)
-    if mode in ("extra","transfer"):
+    if mode in ("extra","transfer","scoped"):
         check=next(reversed(list(rows(folder/"checks.jsonl"))),None)
         if check and "stage" in check:
             print("直近の段階",check["stage"],check.get("event",""),stamp(check.get("utc")))
@@ -212,7 +245,7 @@ def show():
             extra_status(EXP/"015/runs"/job[1],e)
         tasks(EXP/"015/runs"/job[1],job[0])
     elif job[0]=="015/test_extensions/run.py" and job[1]=="run":
-        tasks(EXP/"015/runs"/job[3],"transfer")
+        tasks(EXP/"015/runs"/job[3],"scoped")
     elif job[0]=="015/field_order/send_order.py":
         tasks(ROOT/".local/field-order-v1/inference","order",job[1])
     elif job[:2]==["015/crop_order/run.py","infer"]:

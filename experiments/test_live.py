@@ -9,9 +9,17 @@ import live
 
 
 class LiveTest(unittest.TestCase):
-    def render(self, rows, mode, phase=None, subset=None, config=None, predictions=()):
+    def render(self, rows, mode, phase=None, subset=None, config=None, predictions=(),
+               stage=None, snapshot=None, inventory=()):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
+            if stage:
+                record=dict(utc="2026-12-15T15:00:00+00:00",stage=stage,event="start")
+                (folder/"checks.jsonl").write_text(json.dumps(record)+"\n")
+            if snapshot:
+                (folder/"summary.json").write_text(json.dumps(dict(utc=snapshot)))
+            if inventory:
+                (folder/"inventory.jsonl").write_text("".join(json.dumps(dict(task_id=k))+"\n" for k in inventory))
             if config is not None:
                 (folder/"manifest.json").write_text(json.dumps({"config":config}))
             if predictions:
@@ -78,6 +86,29 @@ class LiveTest(unittest.TestCase):
                            ("Q/joint/a","G/objects/b","D00/b/0","D00/b","link/G/P/b")],"core")
         for part in ("Qwen 画像・記述  1/1","Gemma 画像・記述  1/1","DINO 照会・集計  2/2","Gemma 関係  1/1"):
             self.assertIn(part,result)
+
+    def test_link_registration_is_not_a_stable_total(self):
+        rows=[dict(task_id="link/G/P/1",state="planned",unit_id="img")]
+        for stamp in (None,"2026-12-15T14:59:59+00:00"):
+            result=self.render(rows,"core",stage="linksG",snapshot=stamp)
+            self.assertIn("合計は未確定",result)
+            self.assertIn("登録 1（追加あり）",result)
+            self.assertNotIn("残り",result)
+            self.assertNotIn("対象画像",result)
+
+    def test_distinct_finished_images_after_registration(self):
+        rows=[dict(task_id=f"link/Q/P/{j}",state=v,unit_id=k) for j,(k,v) in
+              enumerate([("a","finished"),("b","finished"),("b","running"),("a","reused")])]
+        result=self.render(rows,"core",stage="linksQ",snapshot="2026-12-15T15:00:01+00:00")
+        self.assertIn("3/4 (75.0%)",result)
+        self.assertIn("対象画像 1/2枚",result)
+        self.assertNotIn("未確定",result)
+
+    def test_scoped_inventory_counts_only_output_keys(self):
+        result=self.render([dict(task_id="graph/1",state="finished"),
+                            dict(task_id="call/2",state="finished")],"scoped",inventory=["graph/1","graph/2"])
+        self.assertIn("追加試験の出力  終端 1/2",result)
+        self.assertIn("出力以外の処理  現時点の終端 1",result)
 
     def test_inventory_limits_to_current_model_and_distinguishes_empty(self):
         cfg=dict(arms=["order","list"],sources=[{},{}])
