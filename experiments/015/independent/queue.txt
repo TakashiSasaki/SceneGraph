@@ -1,0 +1,16 @@
+015/independent/launch_plan.py check
+core test-v1 test prepare Q G D
+core test-v1 test linksQ linksG assemble
+015/readiness/isolate.py test-v1 --save
+015/readiness/isolate.py test-v1 --check
+015/test_extensions/run.py preview test
+015/test_extensions/run.py run test-v1 test-extra-v1 prepare D
+015/test_extensions/run.py run test-v1 test-extra-v1 Q G assemble --resume
+015/test_extensions/score.py test-extra-v1 --audit-only
+015/evaluate_core.py test-v1 --out experiments/015/measurements/test-v1.json
+015/core_tables.py test-v1 --save
+015/core_tables.py test-v1
+015/test_extensions/score.py test-extra-v1 --out experiments/015/measurements/test-extra-v1.json
+015/test_extensions/score.py test-extra-v1 --check experiments/015/measurements/test-extra-v1.json
+015/readiness/review_edges.py prepare test-v1 --child test-extra-v1 --save test-v1-packet
+budget test-v1 budget-test-v1 test --development budget-dev8-v1
