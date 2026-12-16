@@ -1,8 +1,8 @@
-# 015　二要因の組合せを開発8枚で再生する
+# 015　二要因の組合せを開発8枚と40枚で再生する
 
-[実測と限界](RESULTS.md) ｜ [12枠の対応表](reports/dev8-01/cells.tsv) ｜ [同じ画像での増減](reports/dev8-01/contrasts.tsv) ｜ [再生記録](reports/dev8-01/summary.json)
+[開発40枚の実測と限界](DEV40.md) ｜ [開発8枚の実測と限界](RESULTS.md) ｜ [12枠の対応表](reports/dev8-02/cells.tsv) ｜ [同じ画像での増減](reports/dev8-02/contrasts.tsv) ｜ [再生記録](reports/dev8-02/summary.json)
 
-対象は [開発40枚の選定計画](../README.md) に先立つ探索。実際に保存した8枚の初回出力を使い、どの組合せをCPUだけで検証できるか、どの変更で対象関係を失うかを確認する。モデル呼び出しは0件。評価用の独立画像、正解枠診断の応答、方向を変更した別試験の応答は使わない。
+[開発40枚の選定計画](../README.md) に先立ち、実際に保存した初回出力を使い、どの組合せをCPUだけで検証できるか、どの変更で対象関係を失うかを確認する。モデル呼び出しは0件。評価用の独立画像、正解枠診断の応答、方向を変更した別試験の応答は使わない。
 
 ## 元の12行との関係
 
@@ -35,13 +35,13 @@ PowerShellでリポジトリのルートから実行する。出力先はこの�
 $p = '.local/sgg-env/Scripts/python.exe'
 $d = 'experiments/015/factorial/pilot'
 & $p -B -X utf8 "$d/test_pilot.py" -v
-& $p -B -X utf8 "$d/pilot.py" dev8-v1 --check dev8-01
+& $p -B -X utf8 "$d/pilot.py" dev8-v1 --check dev8-02
 ~~~
 
-開発8枚の匿名審査票も生成・照合済み。ローカルの `.local/blind/dev8-01/index.html` と同じ場所の画像だけが審査者向け。条件や元の採点が載る報告を同時に示さない。--blind を付けた再照合にはそのローカルの資料が必要。別の作業コピーでは新規の名前で生成する。
+開発8枚の匿名審査票も生成・照合済み。ローカルの `.local/blind/dev8-02/index.html` と同じ場所の画像だけが審査者向け。条件や元の採点が載る報告を同時に示さない。--blind を付けた再照合にはそのローカルの資料が必要。別の作業コピーでは新規の名前で生成する。
 
 ~~~powershell
-& $p -B -X utf8 "$d/pilot.py" dev8-v1 --blind --check dev8-01
+& $p -B -X utf8 "$d/pilot.py" dev8-v1 --blind --check dev8-02
 & $p -B -X utf8 "$d/pilot.py" dev8-v1 --blind --save dev8-recheck
 ~~~
 
@@ -51,7 +51,9 @@ $d = 'experiments/015/factorial/pilot'
 & $p -B -X utf8 "$d/pilot.py" dev8-v1 --reviewer '審査者ID' --review '審査結果.jsonl' --save dev8-reviewed
 ~~~
 
-開発40枚での再生は dev40-v1 の36条件が全て終わってから実行する。H05等の追加試験で同じ画像の初回応答を確認できれば利用する。開発8枚の過去の出力を足さず、40枚のrunを画像IDで旧8枚と残り32枚にも分ける。40枚の入力区分はCPUテスト済み。40枚の実モデル出力は今回未取得。
+開発40枚では dev40-v1 の36条件と追加試験の終了後に、同じ画像の初回応答を照合した。開発8枚の過去の出力を足さず、40枚の実行を画像IDで旧8枚と残り32枚にも分ける。
+
+組み合わせ条件で、同じラベル・枠の候補に別IDが付く場合があった。推論の入力が完全に同じ場合は保存時に1件の要求を共有する。再生時は元の要求と対応するグラフをたどり、画像・要求内容・候補の出所・両端それぞれのラベルと枠が同じと確認できた場合に限りIDの対応を記録する。候補の削除や推論のやり直しは行わない。開発8枚の旧記録 `dev8-01` も保持。検査コードの変更後に `dev8-02` で再生し、検査コードのハッシュを除き集計資料と匿名審査票のバイト一致を確認した。
 
 ~~~powershell
 & $p -B -X utf8 "$d/pilot.py" dev40-v1 --blind --save dev40-01

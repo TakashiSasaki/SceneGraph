@@ -32,6 +32,27 @@ def observed(*edges, labels=LABELS, candidates=()):
 
 
 class TestAudit(unittest.TestCase):
+    def test_saved_pair_can_remap_an_exact_duplicate(self):
+        before={"A":"OQ/n1","B":"D/n1"}
+        after={"A":"OQ/n4","B":"D/n1"}
+        task=dict(task_id="p",meta=dict(display=before,rect=[1,2,30,40]))
+        saved=dict(nodes=NODES,requests=[dict(task_id="p",display=before)])
+        target=[dict(NODES[0],uid="OQ/n4"),NODES[1]]
+        meta=dict(task["meta"],display=after)
+        proof=ev.alias_proof(task,meta,target,saved)
+        self.assertEqual(proof["remap"],after)
+        self.assertEqual(proof["display"],before)
+        self.assertEqual(set(proof["identities"]),{"A","B"})
+        for patch in (dict(label="hat"),dict(origin="OG"),dict(bbox=[0,0,.400001,.9])):
+            with self.assertRaises(ValueError):
+                ev.alias_proof(task,meta,[dict(target[0],**patch),target[1]],saved)
+        with self.assertRaises(ValueError):
+            ev.alias_proof(task,dict(meta,rect=[1,2,31,40]),target,saved)
+        with self.assertRaises(ValueError):
+            ev.alias_proof(task,meta,target,dict(saved,requests=[]))
+        with self.assertRaises(ValueError):
+            ev.alias_proof(task,dict(meta,display={"A":"D/n1","B":"OQ/n4"}),target,saved)
+
     def test_original_design_and_shared_variants(self):
         plans,eligible = pilot.design()
         self.assertEqual((len(plans),len(eligible)),(94,359))

@@ -234,6 +234,29 @@ def candidate_recipes(plans):
     return recipes
 
 
+def alias_proof(task, meta, group, saved):
+    """Confirm exact duplicates hidden by the content-addressed combination request."""
+    before, after = task["meta"], meta
+    require({k:v for k,v in before.items() if k!="display"} ==
+            {k:v for k,v in after.items() if k!="display"}, "different pair crop")
+    original, current = before["display"], after["display"]
+    require(set(original)==set(current)=={"A","B"} and len(set(original.values()))==2
+            and len(set(current.values()))==2 and saved is not None, "invalid alias display")
+    require(any(r["task_id"]==task["task_id"] and r["display"]==original
+                for r in saved.get("requests",[])), "unbound original pair")
+    stored={n["uid"]:n for n in saved["nodes"]}
+    target={n["uid"]:n for n in group}
+    require(len(stored)==len(saved["nodes"]) and len(target)==len(group)==2 and
+            set(target)==set(current.values()) and set(original.values())<=stored.keys(), "alias candidate mismatch")
+    identities={}
+    for key in ("A","B"):
+        a,b=stored[original[key]],target[current[key]]
+        fields=("origin","label","bbox")
+        require(all(a[field]==b[field] for field in fields),"different source, name or box")
+        identities[key]=digest([a[field] for field in fields])
+    return dict(display=original,remap=current,identities=identities)
+
+
 def existing_pair(s, ident, raw, m, group, bank):
     """Require the identical scoped prompt, candidate fingerprint, display, crop and first result."""
     spec, image, meta = graphs.scoped_request(m,ident,raw,group,"P",None)
@@ -249,9 +272,15 @@ def existing_pair(s, ident, raw, m, group, bank):
                display_sha256=digest(meta),crop_sha256=digest(image),status=status)
     if status == "ok":
         task = s.tasks[tid]
-        require(task["request_sha256"] == fingerprint and task["meta"] == meta
+        require(task["request_sha256"] == fingerprint
                 and task["stage"] == "P" and task["unit_id"] == ident
                 and s.load(tid,request=True) == spec, "pair binding mismatch "+tid)
+        if task["meta"] != meta:
+            require(tid == extra and s.run_id == "dev40-v1" and task["task_id"]==tid,
+                    "unexpected non-combination remap "+tid)
+            owner = "graph/"+task["condition_id"]+"/"+ident
+            require(s.status(owner, True)=="ok", "no first-pass evidence for "+owner)
+            ref["alias"] = dict(owner=owner,**alias_proof(task,meta,group,s.result(owner,True)))
         response = s.result(tid,True)
         require(response is not None, "first response unavailable "+tid)
         bank[tid] = response
@@ -289,9 +318,11 @@ def candidate_subsets(s, store, ident, raw, pools, recipes):
         state = ("failed_first" if any(r["status"] not in ec.PENDING for r in bad)
                  else "await_pair" if bad else "ok")
         graph = combo._decode(None,jobs,nodes,bank) if not bad else None
+        aliases=[dict(task=t["task"],**t["alias"]) for t in refs if "alias" in t]
         store[code] = result(code,"cpu_pair_subset",parent_ids,graph,state=state,changes=list(changes),
                              node_sha256=digest(nodes),nodes=len(nodes),pairs=len(pairs),missing=len(bad),
-                             evidence_sha256=digest(refs),checked=[t for t,_ in jobs])
+                             evidence_sha256=digest(refs),checked=[t for t,_ in jobs],
+                             **({"aliases":aliases} if aliases else {}))
         if graph and code == f"H03-{m}-iou80":
             baseline = store[f"A-O{m}D-P{m}"]["graph"]
             if baseline:
