@@ -711,3 +711,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [14語と幾何規則の追加診断](016/still_storage/vocabulary/PROTOCOL.md)を事前に384照会・384グラフに展開。5テスト、元の96グラフ、登録の再読み込みを確認。構成SHA-256 `af5c5eae868081a00f16c5f3065c101b351b0dd1c1179a9158cb5794322419c0`。現在のキューに4工程を入れ、既存の14方式の再計算後に実行する。開発画像を見た後の追加比較。015の独立試験の18工程の署名・順序と重複なしを再確認（インデックス243～260）。
 
 217/1,844工程終了。公開56枚のGemmaは50件中正常24、不正18、打ち切り8。従来のDINO冠詞付き上限12の2件の不正を含め、正式結果の分母を維持して[欠測診断](016/objects_transfer/recovery/PROTOCOL.md)でも別集計する。8テスト合格。次に `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/recovery/evaluate.py --save` と引数なしで照合。進行中のPID 4088と台帳は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認。
+
+### 2026年12月16日 17:00 JST　収納用品の公開56枚を完了
+
+16:57:39までに[16条件×56枚の896件](016/objects_transfer/RESULTS.md)と1,232試行の再計算一致を確認。Qwen 56件は生の物体・辺が全て空。Gemmaは27正常、空名を含む不正19、上限打ち切り10。正式な全個体の一致はQwen 0、Gemma 6、調整後DINO 68、同DINOとGemma 43。両方が動いた27枚では同DINOと和集合の差0。正常・不正・打切りを区別した30条件の再集計と9テストも照合した。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/replay.py all` と `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/recovery/evaluate.py`。正常・誤案内候補を含む具体例の応答IDとIoUを報告に記載。
+
+223/1,844工程終了。収納24枚の未実行分を処理中。 `.local/scenegraph-jobs/development-01/223-ca43bf8b74.log` では17:00:47にpublic-v1のQwen 10/10、render-v1 6/7。次は同じ写真のGemma、照合2モデル、全336グラフ再計算。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で行う。

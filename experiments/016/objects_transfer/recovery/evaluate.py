@@ -20,6 +20,20 @@ OFFICIAL = HERE.parent / "reports/all"
 OUT = HERE / "reports"
 
 
+def repetition(text):
+    """Shortest repeated suffix with at least one letter and three copies. A flag, not a cause."""
+    text = text.rstrip()
+    for n in range(1,min(512,len(text)//3)+1):
+        chunk = text[-n:]
+        if not any(c.isalpha() for c in chunk) or not text.endswith(chunk*3):
+            continue
+        copies = 3
+        while text.endswith(chunk*(copies+1)):
+            copies += 1
+        return {"suffix_chars":n,"copies":copies}
+    return {"suffix_chars":0,"copies":0}
+
+
 def individual(model, data):
     rows = data["nodes"]
     unique = Counter(x["id"] for x in rows if isinstance(x, dict) and isinstance(x.get("id"), str))
@@ -202,6 +216,7 @@ def process():
             positions[ident].update(groups)
             audits.append(dict(id=ident,model=model,attempt=rec["attempt"],outcome=rec["outcome"],
                                complete_json=int(completed),reason=obj.get("error",obj["finish_reason"]),
+                               seconds=rec["seconds"],finish=obj["finish_reason"],**repetition(obj["text"]),
                                tokens=obj["usage"]["completion_tokens"],original=len(obj.get("data",{}).get("nodes",[])),
                                retained=len(items),named=len(groups[model+".named"]),typed=len(changed[model+".valid"]["nodes"]),
                                **{k:issues[k] for k in "bad_id duplicate bad_string invalid empty outside unfinished json_error".split()}))

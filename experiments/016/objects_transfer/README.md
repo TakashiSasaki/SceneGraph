@@ -1,4 +1,5 @@
 # 収納用品の写真で物体検出を比較する
+[56枚のQwen・Gemma・DINOの比較結果と欠測分析](RESULTS.md)
 
 [DINO単体の実測](DETECTOR.md) ｜ [比較の事前登録](PLAN.md) ｜ [対象と作者・利用条件](../objects_media/README.md) ｜ [要求の台帳](registration/requests.jsonl) ｜ [採点対象](registration/predictions.jsonl)
 

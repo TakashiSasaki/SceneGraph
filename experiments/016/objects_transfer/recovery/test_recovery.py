@@ -12,6 +12,11 @@ def detector(key="d1", label="book"):
 
 
 class TestReplay(unittest.TestCase):
+    def test_repeated_tail_is_only_a_length_diagnostic(self):
+        self.assertEqual({"suffix_chars":4,"copies":7},e.repetition("hat:"+"tan_"*7+"  "))
+        self.assertEqual(0,e.repetition("1_"*30)["copies"])
+        self.assertEqual(0,e.repetition("book book")["copies"])
+
     def test_failed_detector_is_not_an_empty_success(self):
         items,_ = e.individual("Q",dict(nodes=[node("n1")]))
         origin = {"Q":dict(status="ok",nodes=items)}
