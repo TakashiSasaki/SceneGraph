@@ -737,3 +737,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 18:38:08までに[再探索あり・なしの全288グラフ](016/still_storage/TRANSFER_RESULTS.md)を生の応答から再計算して一致。188正常、100前段失敗。4,829件の関係判定は全件形式上正常。見落とし確認43件のうち9件で切り直した。計144対で予測物体は延べ46増、参照の枠と種類と辺は増減なし。全12方式とも所在24問の指定経路、一覧10問で全物品の正解0件。[逆向きの生の記録](016/still_storage/direction/reports/transfer/raw_edges.tsv)を復号前まで照合。実写Q+Dの19件は5枚に集中し、全て逆向き。合成Q+G+Dの一致1件は両向きだった。報告の末尾5コマンドで再現する。
 
 244/1,849工程完了。18:38:23から56枚の追加試験でQwenを使用。PID 4088、244-4fbecc3d12.log。18:42:24時点、3条件各12件まで終了。次は同じ3条件のGemma、再集計と検査、それから独立60枚の署名検査。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。実行中なら重ねて開始しない。
+
+### 2026年12月16日 18:53 JST　収納の逆方向を切り分ける追試を登録
+
+[追試](016/still_storage/subject_order/PROTOCOL.md)の元の4,829判定で288グラフを再構成し、保存結果と一致。元の向きと全反転の576採点、同じ主語・目的語での再集計、模擬通信・破損検知など5テストと進行表示10テストも合格。[入力の重複](016/still_storage/subject_order/INPUTS.md)は出力との対応を維持し、別の物品IDに同じモデルと本文を使う148組895件の回答のばらつきも確認する。独立評価の18工程（248～265）に変更なし。追試の5工程は277～281に設定。新しい推論は未着手。実行後の再検査は `.local/sgg-env/Scripts/python.exe -B experiments/016/still_storage/subject_order/score.py`。
+
+244/1,854工程が終了。PID 4088に変更なし。Qwen物体抽出の追試は18:52:36に59/168、うち13打ち切り。次のGemma、採点、独立検査は同じキュー。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`、手動で同時起動しない。

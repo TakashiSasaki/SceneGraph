@@ -227,6 +227,8 @@ def show():
         selected_images(job[1])
     elif job[0]=="016/still_storage/routed.py" and job[1]!="check":
         tasks(EXP/"016/still_storage/.local/runs/transfer-v1","transfer")
+    elif job[0]=="016/still_storage/subject_order/infer.py" and job[1] in ("Q","G"):
+        tasks(EXP/"016/still_storage/.local/runs/subject-v1")
     elif job[0]=="budget":
         root = EXP/"015/runs"/job[2]
         if (root/"manifest.json").exists():
