@@ -849,3 +849,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 269/1,854工程終了。DINOの327照会が正常終了し、07:55:47にGemmaの最終記録36件が確定。正常7件（関係1件、文字6件）、不完全29件。[関係の部分利用](016/stage_audit/PARTIAL_GRAPHS.md)は関係216件・再確認72件の入出力を照合。関係の93件は品名空欄のみ74、ID重複のみ10、両方9。不正な物品だけを除いて残すと併用・局所で位置一致が12→53/72、正しい収納関係は0/66のまま。再計算一致、16テスト合格。
 
 PID 4088、render-stage-Q-v2の提案3/6枚終了。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次はQ提案完了後に `experiments/016/stage_audit/branch_cost.py Q --save`、verify完了後に `partial_graphs.py Q --save`。それぞれ保存なしで再検証し、キューの正式採点結果と分けて記録する。
+
+### 2026年12月17日 08:11 JST　Qwenの列挙とGemmaの関係判定の入力を再計算
+
+270/1,854工程終了。Qwenの[物品列挙](016/stage_audit/BRANCH_COST.md)は72要求がすべて正常、位置66/72・種類15/72・コード10/72。分割を追加しても一致数は増えなかった。[Gemmaで両端を提示できた組](016/stage_audit/PARENT_CONTEXT.md)は単体11/66、DINO併用4/66。併用は位置が両端で一致した62組のうち58組で、固定対応のIDが同じ要求に入らなかった。面積上位の補助でも箱内の同時提示は2/44のまま。どちらも保存時と再計算が一致、関連20テスト合格。
+
+PID 4088、render-stage-Q-v2のDが3/6枚終了。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次はverify後に `experiments/016/stage_audit/partial_graphs.py Q --save`、次いで `parent_context.py Q --save` を同じPythonで実行し、保存なしで再照合。自動採点と追試の台帳は別。
