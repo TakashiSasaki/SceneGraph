@@ -2,6 +2,8 @@
 
 2026年12月17日、開発中。[静止画を優先した残りの実験](REMAINING.md) ｜ [ゴール文](GOAL.md) ｜ [計画](ROADMAP.md) ｜ [進捗と再開方法](PROGRESS.md) ｜ [素材一覧と出典](016/MATERIALS.md)
 
+[8場面の判断と次の撮り方](CONCLUSIONS.md) ｜ [015の実行結果](015/RESULTS.md) ｜ [016の開発結果](016/RESULTS.md) ｜ [日本語で根拠映像を開く](016/finder/.local/play.html) ｜ [同じ写真で方式を比較する](016/still_storage/search/inspect/index.html)
+
 ## 静止画でどこまで分かるか
 
 **独立60枚でDINOを加えると物体は見つけやすくなり、関係の改善は限られた。** [実験015の結果](015/replication/INDEPENDENT.md)で、両端を検出できた写真はQwenが52→57枚、Gemmaが48→58枚。指定した関係の一致は14→14枚と6→7枚で、Gemmaの増加分には逆向きも出ていた。36方式ではGemmaの同時生成候補とDINOを合わせてQwenが判定する構成が最多の17枚。うち4枚は逆向きも併記した。各画像で確認したのは指定した1正例。全予測の適合率は人手審査を待つ。

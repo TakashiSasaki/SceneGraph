@@ -833,3 +833,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [24問を写真で確認](016/still_storage/search/inspect/index.html)。42方式・1,008グラフ、表示4通り計4,032件の採点と枠を照合。2画面幅で24枚の表示と候補切替を確認。[8場面別の表](016/still_storage/search/inspect/README.md)で上位3件までに対象を拾った方式が1つ以上あるのは実写11/16問、指定区間の一致はp08、p11、p13の3問。合成は0/8。主語先行の12方式は今後の比較。
 
 266/1,854工程終了。PID 4088のrender-stage-G-v2は3枚目。[提案段階の診断](016/stage_audit/BRANCH_COST.md)で完了した最初の2枚を再生。物品列挙124件中51件が最初の品名の反復で上限到達。深さ0→1→2で位置10→16→16/28、コード3→3→4。欠損のある途中の検出も検査した値で、正式な採点と分ける。12テストに合格。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は提案6枚の完了後 `.local/sgg-env/Scripts/python.exe -B experiments/016/stage_audit/branch_cost.py G --save`、保存なしで照合、Qも同様。
+
+### 2026年12月17日 05:57 JST　検索結果から根拠映像への到達を検査
+
+[検索画面](016/finder/.local/play.html)と[検証手順](016/finder/playback/README.md)。旧カタログ3,349行は再構築一致。親を追う33参照を含め、動画23本で109か所の元のコマと記録画像を画素単位で照合。27か所は丸めでコマ開始前を指定していたため該当区間の中点を使用。AVI 6本には確認用の無音抜粋を追加。2回の再構築で同一ハッシュ。Chromeで7操作例、1,338リンク、181画像、109か所の読込と再生位置を確認。識別・関係の精度は別に評価。[016の開発結果](016/RESULTS.md)と[8場面別の課題](CONCLUSIONS.md)に未確認事項を併記した。
+
+266/1,854工程終了。PID 4088、render-stage-G-v2の提案3枚終了、4枚目で物品列挙中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次にDへ進んだ時点で `.local/sgg-env/Scripts/python.exe -B experiments/016/stage_audit/branch_cost.py G --save` と読み取り照合。
