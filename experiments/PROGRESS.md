@@ -761,3 +761,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 19:34:41にGemmaの168件、19:36:27に[新規336件と元112件の採点・再計算](016/objects_transfer/inventory/README.md)が完了。試行の応答・入力ハッシュと全対照が一致。[打ち切りの診断](016/objects_transfer/inventory/diagnosis/reports/receipt.json)も2回一致。10種類の名称指定はQwen 0→29個、Gemmaは物体を先にして6→32個、さらに指定して46個。文法制限で対象の増加なし。DINO＋Gemmaの物品先行・自由列挙は84/127、明示不在にも37/42組。1枚の本の写真で+10個が集中した。証拠例は比較報告に記載。
 
 19:36:28から015独立試験の事前登録の照合、248/1,854工程終了、PID 4088、248-24110191d7.log。署名検査の次は test-v1 の初期化と物体検出。起動状況の照合は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。
+
+### 2026年12月16日 19:45 JST　独立60枚の実行を開始、公開56枚の得点と語数の比較を再現
+
+19:39:47に独立側の登録 `ba91ac09bc2e01b32bee9f354dfee37ca1da37a2f31cef84c81faad69f9ed9d1` の再照合を通過し test-v1 で360件の画像要求と2,160グラフを登録。249/1,854工程完了。19:45:12、PID 4088の249-a9fa0d14f9.log、Qwenの80/180終了。次にGemma、DINO、linksQ・linksG。進行は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認し、実行中に独立の採点・再選定はしない。
+
+[公開56枚だけの併用166条件](016/objects_transfer/inventory/fusion/README.md)は全9,296件を固定後に採点、24対照、5テスト、保存結果の再計算が一致。追加推論なし。2語ずつのDINOにGemmaを加えると一致81/127個、明示不在32/42組。1語ずつのDINO単独から+16・−3個と不在出力5組減。1枚ずつ除いても+3～15個、不在4～5組減。最良の方式を独立側で選定した結果とは扱わない。
