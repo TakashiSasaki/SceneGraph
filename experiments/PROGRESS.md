@@ -767,3 +767,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 19:39:47に独立側の登録 `ba91ac09bc2e01b32bee9f354dfee37ca1da37a2f31cef84c81faad69f9ed9d1` の再照合を通過し test-v1 で360件の画像要求と2,160グラフを登録。249/1,854工程完了。19:45:12、PID 4088の249-a9fa0d14f9.log、Qwenの80/180終了。次にGemma、DINO、linksQ・linksG。進行は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認し、実行中に独立の採点・再選定はしない。
 
 [公開56枚だけの併用166条件](016/objects_transfer/inventory/fusion/README.md)は全9,296件を固定後に採点、24対照、5テスト、保存結果の再計算が一致。追加推論なし。2語ずつのDINOにGemmaを加えると一致81/127個、明示不在32/42組。1語ずつのDINO単独から+16・−3個と不在出力5組減。1枚ずつ除いても+3～15個、不在4～5組減。最良の方式を独立側で選定した結果とは扱わない。
+
+### 2026年12月16日 20:16 JST　独立側の画像処理終了と追加条件の照合方法
+
+20:09:39までに初期処理1,020件の開始・終了が一致。Qwenの記述4件の打切り、Gemmaの共同生成1件の不正、他は正常（DINO照会600・後処理60）。判定時にこの5件を取り除かない。250/1,854工程終了。PID 4088、250-ee3ec74818.log の関係判定は20:15:52現在Qwen 269/18,958件、前段欠測4件。次は同じ工程のGemmaと2,160グラフの構成。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`、進行中は重ねて起動しない。
+
+[追加条件の照合](015/replication/RECONCILE.md)を登録表で検証した。追加2,180出力は台帳の51行・2,940件に対応。T02の16行は未選定。従来の集計だけで子実行を未実施とみなさない。再集計・対応付けのテスト10件に合格。子の採点後に `replication/summarize.py test` と `replication/reconcile.py extra`、計時後に coverage_plan/audit.py で checked-v3 を作り reconcile.py join へ。独立側の採点はまだ。
