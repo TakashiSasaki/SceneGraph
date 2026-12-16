@@ -785,3 +785,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 02:18:03にGemmaの関係判定18,957件が全て正常で終了（新規17,607件、再利用1,350件。ペア18,538・全景359・記述抽出60）。02:20:22に独立60枚×36方式の組み立て終了。正常保存2,150件。Qwenの記述打ち切り4枚から4件、Gemmaの同時生成の異常1枚から6件が欠測。いずれも採点の分母に残す。test-v1の41,095タスクは開始・終了38,381件ずつ、再利用2,700件、前段失敗14件。実行待ち・実行中なし。これは正答数ではない。
 
 251/1,854工程終了。PID 4088、251-a1e3b752e0.logで `015/readiness/isolate.py test-v1 --save` が稼働中。次は --check、追加条件2,180出力、採点。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。台帳と実プロセスを照合し、稼働中の二重起動を避ける。[追加の再集計](015/replication/EXTENSIONS.md)を用意し、模擬データを含む15テストが通過。測定結果の採点後に `015/replication/summarize.py test` と `015/replication/extension_tables.py`、専用計時の終了後に [親子の照合](015/replication/RECONCILE.md)へ。
+
+### 2026年12月17日 02:42 JST　単体と連携の分離検査を再現
+
+02:41:35に [検査結果](015/readiness/reports/test-v1-120571/summary.json)の保存と再計算が終了。単体14方式×60枚で、依存先・要求・組み直した結果が832件一致、1件は一部欠損を含め一致（C-TQの928b86e101653b45）、前段失敗7件。保存した833件で他モデルの混入は検出されなかった。連携22方式×60枚で1,317件一致、前段失敗3件。[方式別の全記録](015/readiness/reports/test-v1-120571/conditions.tsv)。120,571イベントから41,081タスクを再照合。前段失敗は生成成功として扱わない。
+
+254/1,854工程終了。02:41:37に追加実行test-extra-v1のprepare Dが開始（PID 4088）。次はQ・G・組み立て、採点と人手審査用の準備、専用計時。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。追加の初期化後に再開する際は `--resume` を使い、既存の保存結果を上書きしない。
