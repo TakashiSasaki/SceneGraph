@@ -689,3 +689,11 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [実写56枚の名称試験](016/objects_transfer/batches/names/README.md)は1,008要求の保存配列と旧8条件を照合し、4方式で1,792出力、3閾値で5,376件を検証した。確認前に定めた冠詞なし10語一括で、2位までの名前の併記により公開個体38→45/127、明示不在への出力13→15/42組。重なる公開枠をまとめた3通りでも一致数は同じ。2つの集計を再実行して一致、3テスト合格。元画像と照合した2例は報告に記載した。モデルの新規呼び出し0件。
 
 15:41:23に項目順mainのQwen 2,754/3,590。うち2,292新規正常、461再利用、1件は事前登録の前段欠測。キュー稼働中、209/1,840工程のまま。次はGemmaへの切替、mainの再集計、候補順の追試。`.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認する。
+
+## 2026-12-16 16:25 JST　静止画で主語を先に出す追試のmainを再照合
+
+15:51:05にQwenが3,590件、16:19:13にGemmaが1,359件終了。合計4,949要求中4,372件は新規で初回正常、576件を再利用、Qwen記述欠測1件は前段失敗。22方式に追加8変形、1,200グラフを16:21:52までに再計算して一致。補足の公開正例も初回と採用後で計2,400件を組み立て、4つの近接注釈の閾値で再計算し、保存との一致を確認した。
+
+[主語の順序の実測](015/field_order/OBSERVATIONS.md)でQwen列挙後の全ペア正解6→16/40、Gemma 1→11/40。元の全辺を反転しただけなら7/40と10/40。補足で[72正例](015/order_check/reports/main/summary.tsv)でも8→23、1→19。新たな回収と喪失の生の応答を1組ずつ照合した。再現は `.local/sgg-env/Scripts/python.exe -B experiments/015/field_order/results.py main` と `.local/sgg-env/Scripts/python.exe -B experiments/015/order_check/score.py main`。dinoとrelayの項目順は後続。
+
+213/1,840工程終了。16:22:30にH05の提示順を揃えた試験が始まり16:25:01にQwen 269/740、異常なし。ログ `.local/scenegraph-jobs/development-01/213-d3e91e0224.log` と `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認。終了後に同じ補足集計のcrop、公開56枚のVLMと収納24枚の比較へ進む。
