@@ -749,3 +749,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [開発40枚](015/replication/DEVELOPMENT.md)の全36条件、4群、共通8枚、87対、初回・採用後で再集計。全体の10,000回の画像再抽出と元の比較集計が一致し、5テストに合格。新しくモデルを呼んでいない。主比較で増減が逆になった帽子の1枚で4要求の原文と役割を確認した。独立60枚は追加試験の照合まで終えた後、`.local/sgg-env/Scripts/python.exe -B experiments/015/replication/summarize.py test --save`、続けて --save を外して比較表を確認する。開発と独立の母集団は別扱い。
 
 18:58:01に244/1,854工程、PID 4088。Qwen物体追試110/168、17打ち切り。物体名を列挙・制限する2条件でそれぞれ11件に候補が出た。ここでは正誤未集計。次はGemma。再開時は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で現況を確認する。
+
+### 2026年12月16日 19:06 JST　物体名の条件のQwenが終了
+
+19:03:11に245/1,854工程。Qwenの168件に全て終了記録あり。order 54正常（1枚に物体）・2打切り、list と enum が各47正常（20枚に物体）・9打切り。全56枚で list と enum の回答テキストが完全一致。list 打切り9件の完結した物体633件のうち、位置と名前が有効な603件で同じ写真内の同名・同一座標の重複が537件。[CPUだけの事後診断](016/objects_transfer/inventory/diagnosis/PROTOCOL.md)の5テスト合格。正式な採点では失敗のまま。次は採点完了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/inventory/diagnosis/analyze.py --save` を実行し、保存後は --save を外して照合。
+
+19:06:31、同じPID 4088で245-4f2381c9d1.log、Gemmaは27/168件終了。再開前に `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認する。
