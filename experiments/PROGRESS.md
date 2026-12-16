@@ -663,3 +663,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [開発40枚の二要因比較](015/factorial/pilot/DEV40.md)で5,360行中5,181行を初回保存結果から再現。仮の12条件で指定正例を少なくとも1回得たのは14枚。保留179行の内訳は未登録ペア113行、前段の欠測64行、初回打ち切り2行。H05再切り出しの不足は0。出力22,092辺から3,646件の匿名審査資料を作成し、正式な12行の選定は独立した人の判断待ち。保存と再検算は一致。再現コマンドは `.local/sgg-env/Scripts/python.exe -B experiments/015/factorial/pilot/pilot.py dev40-v1 --blind --check dev40-01`。
 
 209/1,822工程が完了。15:07:20、同じキューで項目順の追試が開始。状況は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` と `.local/scenegraph-jobs/development-01/209-36d1d22319.log`、`.local/field-order-v1/inference` で確認する。次に項目順・候補順と収納画像の比較を進め、独立60枚の固定ファイルと投入順を照合する。
+
+## 2026-12-16 15:15 JST　独立60枚の設定を固定
+
+[事前の規則](015/independent/PROTOCOL.md)に従い、`launch_plan.py freeze` と `check` で同じ [登録](015/dataset/evaluation/freeze.json)（SHA-256 `ba91ac09bc2e01b32bee9f354dfee37ca1da37a2f31cef84c81faad69f9ed9d1`）を確認した。開発の保存量11,126,718,298バイト、照合時の空き110.68GiB。独立側のrunが未作成であること、実行中のキューが1本であることを確認。固定36方式×60枚と登録した追加2,180出力、全60枚の主比較と共通20枚の追加審査、BUD3の5方式が対象。D07、H05とT03は人手審査前の既定の追試。開発側で優位と認定していない。
+
+[16工程](015/independent/queue.txt)を版管理してから、計時の保存・照合を加えた18工程を収納の静止画の直後に1度だけ追加。工程番号はログの0始まりで239～256。209/1,840完了。現在は項目順の追試でQwenの500要求が正常に終了。キュー再起動は不要。照合には `.local/sgg-env/Scripts/python.exe -B experiments/015/independent/launch_plan.py check`、状況の確認には `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。監視表示は項目の登録途中と完了を区別し、切り出しの候補順も両モデルに分けた。7テストに合格。
