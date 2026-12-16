@@ -631,3 +631,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [118集計と候補順の診断](015/solo_tables/README.md)。先に保存した単体の集計と8,160件の要求・応答を照合し、再計算と4テストが合格。方向別に問うと正例を含む画像はQwen 16、Gemma 18だが、同時に逆も出したものを除くと0、1。方向の選択問題では表示されたBからAが正解の例でQwen 0/12、Gemma 0/5。候補が選ばれる割合、両方向の混在、順序を分けて判断する。
 
 工程196の併用に入る前の台帳の検査中。プロセスの読み込みが増えており二重起動しない。併用後に `experiments/015/summary_solo.py` と `experiments/015/choice_audit.py` を引数なしで正式な集計と照合する。
+
+## 2026-12-16 10:05 JST　併用推論に移行、H09の座標を再計算
+
+09:56:11に保存結果の照合を経てcombineQの推論開始。局所DINO 209要求のうち23件で枠の境界超過、元画像14枚。H09の規則でQwen 10枚、Gemma 7枚の方式入力が不正となる見込み。[局所の境界診断](015/detector_transfer/H09.md)は同じ保存出力から再生成して一致、3テスト合格。事後補正で元のVLMより両端回収が増えたのはGemma 1枚。元の採点と別扱い。
+
+進行は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`（開始記録前の表示、モデル別の処理終了画像数を追加し5テスト合格）。併用後は単体2表の再計算と `experiments/015/detector_transfer/local_boundary.py --check-graphs` を実行し、全80件を照合する。
