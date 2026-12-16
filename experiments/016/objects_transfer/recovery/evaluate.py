@@ -109,7 +109,8 @@ def variants(model, origin, items, completed):
     trace = {}
     for d in r.MAIN:
         det = origin[d]
-        require(det["status"]=="ok", "unavailable detector "+d)
+        require(det["status"]=="ok" or (det["status"]=="invalid" and not det["nodes"]),
+                "unexpected detector failure "+d)
         k = model+"+"+d
         out[d] = det
         out[k] = origin[k]
@@ -118,7 +119,7 @@ def variants(model, origin, items, completed):
         out[k+".valid"] = r.add(valid, det) if completed else det
         for tag in ("position","agreement"):
             part, evidence = anchored(items, det["nodes"], tag=="agreement")
-            out[k+"."+tag] = r.add(valid, part)
+            out[k+"."+tag] = r.add(valid, part if det["status"]=="ok" else det)
             trace[k+"."+tag] = evidence
     return out, trace
 

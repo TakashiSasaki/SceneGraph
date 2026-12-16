@@ -12,6 +12,20 @@ def detector(key="d1", label="book"):
 
 
 class TestReplay(unittest.TestCase):
+    def test_failed_detector_is_not_an_empty_success(self):
+        items,_ = e.individual("Q",dict(nodes=[node("n1")]))
+        origin = {"Q":dict(status="ok",nodes=items)}
+        for d in e.r.MAIN:
+            origin[d] = dict(status="invalid",nodes=[])
+            origin["Q+"+d] = dict(status="upstream_failed",nodes=[])
+        arms,_ = e.variants("Q",origin,items,True)
+        for d in e.r.MAIN:
+            self.assertEqual(items,arms["Q+"+d+".backup"]["nodes"])
+            for suffix in ("fallback","valid","position","agreement"):
+                out = arms["Q+"+d+"."+suffix]
+                self.assertEqual("upstream_failed",out["status"])
+                self.assertFalse(out["nodes"])
+
     def test_empty_is_location_only_and_box_order_is_model_specific(self):
         raw = dict(nodes=[node("n1"," "),node("n2","notebook"),node("n3","BOOKS")])
         g,issues = e.individual("G",raw)

@@ -703,3 +703,11 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [H05の追試](015/crop_order/README.md)の全3,580ペアを照合し、順序が変わる1,088件は1,059回の正常な推論と29件の再利用。16:33:46に集計で静的対照を読み落とし `KeyError`（214-b7e15f9c7a.log）。採点時にS3とH05の10条件×40枚をID・状態まで検査する処理に直し、重複実行がないことを確認して16:34:51に再開。推論をやり直さず16:35:08に一致。4テストと[公開注釈での追加集計](015/order_check/reports/crop/summary.tsv)も照合。元の提示順に戻してDINO枠を使うとQwen 3→9/40、Gemma 5→2/40。保持と着用で変わった2例を応答とJPEGまで確認した。再現は `.local/sgg-env/Scripts/python.exe -B experiments/015/crop_order/results.py` と `.local/sgg-env/Scripts/python.exe -B experiments/015/order_check/score.py crop`。
 
 217/1,840工程終了。公開写真56枚のQwenが全て正常、Gemmaは16:39:38に10枚中4正常・5不正・1打切り。先頭2件は空ラベル、3件目は4,096トークンに達した。自動再試行で上書きしない。ログ `.local/scenegraph-jobs/development-01/217-23c1b954cc.log`、確認 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は `experiments/016/objects_transfer/replay.py all` の照合、収納24枚。
+
+### 2026年12月16日 16:54 JST　収納の語彙・関係と欠測の追加診断
+
+[収納24枚の必要な枠](016/still_storage/coverage/README.md)で、既存DINO 4条件のどれかで物品と最初の関係相手の位置が一致したのは11/24、種類まで一致3/24、質問の関係一致0/24。実写9問と合成の部屋までの経路全8問に語彙が不足していた。`.local/sgg-env/Scripts/python.exe -B experiments/016/still_storage/coverage/bounds.py detector` の再計算、6テストに合格。all、transferはそれぞれの正式比較後に行う。
+
+[14語と幾何規則の追加診断](016/still_storage/vocabulary/PROTOCOL.md)を事前に384照会・384グラフに展開。5テスト、元の96グラフ、登録の再読み込みを確認。構成SHA-256 `af5c5eae868081a00f16c5f3065c101b351b0dd1c1179a9158cb5794322419c0`。現在のキューに4工程を入れ、既存の14方式の再計算後に実行する。開発画像を見た後の追加比較。015の独立試験の18工程の署名・順序と重複なしを再確認（インデックス243～260）。
+
+217/1,844工程終了。公開56枚のGemmaは50件中正常24、不正18、打ち切り8。従来のDINO冠詞付き上限12の2件の不正を含め、正式結果の分母を維持して[欠測診断](016/objects_transfer/recovery/PROTOCOL.md)でも別集計する。8テスト合格。次に `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/recovery/evaluate.py --save` と引数なしで照合。進行中のPID 4088と台帳は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認。
