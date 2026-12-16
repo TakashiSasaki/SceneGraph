@@ -731,3 +731,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [追加14語のDINO](016/still_storage/vocabulary/README.md)は新たな384照会が全て正常。元の96対照と384グラフ、864比較を再現。0.30で追加の位置規則を使うと、実写では元の50語で2区間が一致、7語ずつ追加で3区間が一致し10区間は要確認。合成の追加回収8件は部屋だけで、所在の正解は0。収納24枚の再現手順は両報告末尾に記載。追加語の証拠SHA-256 `76090c016b737d68cb8934295fa58a70a5adb4aece3111802838f7d9e529f13d`。
 
 236/1,849工程完了。17:31:31から015の方式の転用と再探索の288グラフに着手。PID 4088、ログ236-19dc451469.log。17:34:20時点のsourcesQは追加登録前の72要求中49件終端。次は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`、転用結果の正式照合後に `visibility/detail.py transfer`、`coverage/bounds.py transfer`、`direction/reverse.py transfer` で各 `--save` と引数なし照合を行う。
+
+### 2026年12月16日 18:42 JST　収納の転用12方式を完了
+
+18:38:08までに[再探索あり・なしの全288グラフ](016/still_storage/TRANSFER_RESULTS.md)を生の応答から再計算して一致。188正常、100前段失敗。4,829件の関係判定は全件形式上正常。見落とし確認43件のうち9件で切り直した。計144対で予測物体は延べ46増、参照の枠と種類と辺は増減なし。全12方式とも所在24問の指定経路、一覧10問で全物品の正解0件。[逆向きの生の記録](016/still_storage/direction/reports/transfer/raw_edges.tsv)を復号前まで照合。実写Q+Dの19件は5枚に集中し、全て逆向き。合成Q+G+Dの一致1件は両向きだった。報告の末尾5コマンドで再現する。
+
+244/1,849工程完了。18:38:23から56枚の追加試験でQwenを使用。PID 4088、244-4fbecc3d12.log。18:42:24時点、3条件各12件まで終了。次は同じ3条件のGemma、再集計と検査、それから独立60枚の署名検査。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。実行中なら重ねて開始しない。

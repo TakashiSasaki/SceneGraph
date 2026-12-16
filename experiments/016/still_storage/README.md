@@ -52,6 +52,7 @@ $d = 'experiments/016/still_storage'
 開始時に158/336件は処理済み（128正常、上流失敗22、打切り4、無効4）。残り178件は元の実行public-v1、render-v1、render-pilot-v1に既に登録済み。選定した画像だけを先に処理し、未選定の画像、R0、既存の結果は保持する。通常の後続キューでは終わった要求を飛ばす。再現する場合は `test_panel.py -v`、`base_runs.py check` の後に `replay_base.py detector`、`compare.py detector`。元キューでQ、G、verifyQ、verifyGが完了した後に `replay_base.py all`、`compare.py all`。初回は集計の2本だけ `--save` を付けて保存し、外してバイト照合。
 
 ## 追加の収納比較
+[実測と方向の検査](TRANSFER_RESULTS.md)で、12方式の検出・直接関係・経路・再探索を比較した。
 
 [開発40枚の方式を適用する規則](TRANSFER.md)に、単体2系統・両VLM・DINO補完2系統・三者連携の各1方式と、候補不足時にだけ再探索する対照を定めた。元の14条件と別に、24枚で288件を計画している。
 
