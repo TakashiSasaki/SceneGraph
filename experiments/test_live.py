@@ -9,9 +9,11 @@ import live
 
 
 class LiveTest(unittest.TestCase):
-    def render(self, rows, mode, phase=None, subset=None):
+    def render(self, rows, mode, phase=None, subset=None, config=None):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
+            if config is not None:
+                (folder/"manifest.json").write_text(json.dumps({"config":config}))
             for name in ("tasks","attempts"):
                 payload = bytearray()
                 for r in rows:
@@ -44,6 +46,21 @@ class LiveTest(unittest.TestCase):
             result = self.render(rows,mode,"Q",subset)
             self.assertIn("1/1",result)
             self.assertNotIn("old",result)
+
+    def test_partial_registration_uses_signed_totals(self):
+        cfg={"by_group":{"main/Q/F":1,"main/Q/P":5,"main/G/F":2,"dino/Q/P":8}}
+        result=self.render([dict(task_id="a",state="finished",meta=dict(parent="link/Q/F/im",phase="main"))],
+                           "order","main",config=cfg)
+        self.assertIn("main Q  終端 1/6  登録 1/6",result)
+        self.assertIn("main G  終端 0/2  登録 0/2",result)
+        self.assertNotIn("100.0%",result)
+
+    def test_crop_counts_changed_orders_by_model_once(self):
+        rows=[dict(task_id="H05-Q-D-recrop/i/a+b",state=s) for s in ("planned","finished")]
+        rows.append(dict(task_id="H05-G-mean-recrop/i/a+c",state="running"))
+        result=self.render(rows,"crop",config={"changed_pairs":{"Q":1,"G":2}})
+        self.assertIn("候補順 Q  1/1 (100.0%)",result)
+        self.assertIn("候補順 G  終端 0/2  登録 1/2",result)
 
     def test_partial_duplicate_and_unrelated_lines(self):
         with TemporaryDirectory() as tmp:

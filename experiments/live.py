@@ -51,14 +51,18 @@ def pid_status(pid):
         lib.CloseHandle(handle)
 
 
-def count(title,group,expanding=False):
-    if not group:
+def count(title,group,expanding=False,expected=None):
+    if not group and not expected:
         return
     state = Counter(t["state"] for t in group)
     closed = [t for t in group if t["state"] not in ("planned","running")]
     n,goal = len(closed),len(group)
-    stats = (f"現時点の終端 {n:,}  登録 {goal:,}（追加あり）" if expanding else
-             f"{n:,}/{goal:,} ({100*n/goal:.1f}%)  残り {goal-n:,}")
+    if expected is not None and goal!=expected:
+        stats=f"終端 {n:,}/{expected:,}  登録 {goal:,}/{expected:,}" + ("（登録中）" if goal<expected else "（件数要確認）")
+    elif expanding:
+        stats=f"現時点の終端 {n:,}  登録 {goal:,}（追加あり）"
+    else:
+        stats=f"{n:,}/{goal:,} ({100*n/goal:.1f}%)  残り {goal-n:,}"
     print(f"{title}  {stats}  再利用 {state['reused']:,}  正常以外 {sum(t.get('outcome')!='ok' for t in closed):,}")
 
 
@@ -113,10 +117,16 @@ def tasks(folder,mode="core",phase=None,subset=None):
     if mode in ("core","budget"):
         for title,prefix in [("Qwen 関係","link/Q/"),("Gemma 関係","link/G/"),("グラフ","graph/")]:
             count(title,[v for k,v in latest.items() if k.startswith(prefix)],mode=="budget" and prefix!="graph/")
-    elif mode=="order":
+    elif mode in ("order","crop"):
+        cfg = d.read(folder/"manifest.json")["config"] if (folder/"manifest.json").exists() else {}
         for m in ("Q","G"):
-            count(phase+" "+m,[x for x in latest.values()
-                     if x["meta"]["parent"].startswith((m+"/","link/"+m+"/"))])
+            if mode=="order":
+                expected=sum(n for key,n in cfg.get("by_group",{}).items() if key.startswith(phase+"/"+m+"/"))
+                count(phase+" "+m,[x for x in latest.values()
+                         if x["meta"]["parent"].startswith((m+"/","link/"+m+"/"))],expected=expected or None)
+            else:
+                count("候補順 "+m,[x for k,x in latest.items() if k.startswith("H05-"+m+"-")],
+                      expected=cfg.get("changed_pairs",{}).get(m))
     elif mode=="objects":
         count(phase, [v for v in latest.values() if v["stage"]==phase])
     elif mode=="subset":
@@ -182,6 +192,8 @@ def show():
         tasks(EXP/"015/runs"/job[3],"transfer")
     elif job[0]=="015/field_order/send_order.py":
         tasks(ROOT/".local/field-order-v1/inference","order",job[1])
+    elif job[:2]==["015/crop_order/run.py","infer"]:
+        tasks(ROOT/".local/crop-order-v1/inference","crop")
     elif job[0]=="016/objects_transfer/record.py":
         tasks(EXP/"016/objects_transfer/.local/runs/objects-v1","objects",job[1])
     elif job[0]=="016/still_storage/base_runs.py" and job[1] in ("Q","G","verifyQ","verifyG"):
