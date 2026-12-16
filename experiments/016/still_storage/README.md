@@ -57,3 +57,5 @@ $d = 'experiments/016/still_storage'
 ## どこで見逃したか
 
 [大きさ・遮蔽・読み取りの確認方法](visibility/README.md) ｜ [DINOと本棚の分析](visibility/DETECTOR.md) ｜ [同じカメラで計測した全218個](visibility/pixels.tsv)
+
+[必要な物品と容器の枠がそろった質問](coverage/README.md)では、関係の作成以前の制約と、位置・種類がそろってからの失敗を区別する。
