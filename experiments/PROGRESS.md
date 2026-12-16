@@ -821,3 +821,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [独立60枚の追加正例と負例候補](015/replication/public_audit/README.md)を4,860件のグラフと分岐で照合。98正例でQ＋D→Q、G同時生成＋D→Qともに22件。逆方向も出す例を除くと21件と16件。関係候補83件のうち画像1504029bef1d4819の別述語候補が公式の正例と完全に一致。残り82件は未判定。審査範囲の種類200組で公式に不在を確認できたのは2組。再計算3段階と6テストに合格。子実行の[台帳](015/replication/reports/extra/receipt.json)も再計算一致。親監査の終了後にjoinを実施。
 
 稼働中は266/1,854工程終了。PID 4088。Gemmaが合成r22の品名を反復して上限に達する例があり、追加分割は規定通り継続。04:52:35時点で物体列挙24件中12件打ち切り、処理中1件。段階毎の完了画像、照会の累計、出力の欠損を `.local/sgg-env/Scripts/python.exe -B experiments/live.py` に表示するようにした。表示用16テストに合格。現在はpropose、次は同じ実行のDとverify。推論処理には変更なし。
+
+### 2026年12月17日 05:31 JST　015の台帳再照合と独立結果の集約
+
+[015結果](015/RESULTS.md)に独立比較と未実施を集約。[親・追加の結合後](015/replication/reports/checked-v3/receipt.json)は717行中632測定、35一部欠損、20選外、8審査待ち、22個別確認。再実行 `.local/sgg-env/Scripts/python.exe -B experiments/015/replication/reconcile.py join --audit checked-v3` で保存結果と一致した。[タイルの事後検証](015/replication/TILE_REPLAY.md)で1,080件を再現。D07で失った5枚はタイル境界の逸脱で全体が無効。不正な枠だけを除外すると同じ12枠では全景の57枚と一致。元の点数は維持。replicationの19テストに合格。
+
+266/1,854工程終了。PID 4088、render-stage-G-v2の2枚目で領域の追加分割を継続。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は同じ実行のD、verifyとQでの比較。分割後に得られる情報と打ち切りによる損失を記録し、[段階別採点](016/stage_audit/README.md)と突合する。
