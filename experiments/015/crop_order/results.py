@@ -55,10 +55,26 @@ def child(cfg,tickets):
     return out,Counter(t["state"] for t in tasks.values()),sum(map(len,hist.values()))
 
 
+def scoring_parents(images,rows):
+    """The static H05 control is needed only at scoring time, alongside S3 and the recrop."""
+    codes={f"A-O{m}-P{m}" for m in "QG"}
+    for m in "QG":
+        for how in c.MODES:
+            key=c.code(m,how)
+            codes.update((key,key.replace("-recrop","-static")))
+    wanted={f"graph/{k}/{ident}" for k in codes for ident in images}
+    found={r["task_id"]:r for r in rows if r["task_id"] in wanted}
+    check(len(wanted)==10*len(images) and found.keys()==wanted,"incomplete S3/H05 controls")
+    for tid,row in found.items():
+        check(row["state"] in ("finished","reused") and row["outcome"]=="ok" and
+              tid==f"graph/{row['condition_id']}/{row['unit_id']}", "invalid control "+tid)
+    return found
+
+
 def calculate():
     cfg,tickets=c.load()
     replies,states,count=child(cfg,tickets)
-    src=c.load_parents()
+    src=scoring_parents(cfg["images"],stream_rows(c.SOURCE/"tasks.jsonl"))
     gt={t["id"]:t for t in stream_rows(c.EXP/"dataset/evaluation/dev40-annotations.jsonl")}
     check(set(gt)==set(cfg["images"]),"different cohort")
     core=read(c.EXP/"measurements/dev40-v1.json")

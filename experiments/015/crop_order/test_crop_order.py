@@ -14,6 +14,21 @@ class CropOrderTest(unittest.TestCase):
         self.prompt="Check. Candidates: "+run.packed(pair).decode()
         self.req=dict(prompt=self.prompt,schema={"answer":["A","B"]},image_sha256=run.digest(b"crop"))
 
+    def test_score_needs_both_static_and_recropped_graphs(self):
+        codes=["A-OQ-PQ","A-OG-PG"]+[
+            f"H05-{m}-{rule}-{mode}" for m in "QG" for rule in ("D","mean")
+            for mode in ("static","recrop")]
+        rows=[dict(task_id="graph/"+k+"/test",condition_id=k,unit_id="test",
+                   state="finished",outcome="ok") for k in codes]
+        result=results.scoring_parents(["test"],[dict(rows[2],state="planned"),*rows])
+        self.assertEqual(len(result),10)
+        self.assertEqual(result["graph/H05-Q-D-static/test"]["state"],"finished")
+        for invalid in ([r for r in rows if "-static" not in r["task_id"]],
+                        [*rows,dict(rows[2],state="running")],
+                        [*rows,dict(rows[2],unit_id="other")]):
+            with self.assertRaises(ValueError):
+                results.scoring_parents(["test"],invalid)
+
     def test_keeps_schema_and_box_identity(self):
         r=run.swapped(self.req)
         p=json.loads(r["prompt"].split("Candidates: ")[1])

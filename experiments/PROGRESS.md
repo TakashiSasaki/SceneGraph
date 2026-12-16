@@ -697,3 +697,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [主語の順序の実測](015/field_order/OBSERVATIONS.md)でQwen列挙後の全ペア正解6→16/40、Gemma 1→11/40。元の全辺を反転しただけなら7/40と10/40。補足で[72正例](015/order_check/reports/main/summary.tsv)でも8→23、1→19。新たな回収と喪失の生の応答を1組ずつ照合した。再現は `.local/sgg-env/Scripts/python.exe -B experiments/015/field_order/results.py main` と `.local/sgg-env/Scripts/python.exe -B experiments/015/order_check/score.py main`。dinoとrelayの項目順は後続。
 
 213/1,840工程終了。16:22:30にH05の提示順を揃えた試験が始まり16:25:01にQwen 269/740、異常なし。ログ `.local/scenegraph-jobs/development-01/213-d3e91e0224.log` と `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で確認。終了後に同じ補足集計のcrop、公開56枚のVLMと収納24枚の比較へ進む。
+
+### 2026年12月16日 16:39 JST　切り出しと候補順の分離
+
+[H05の追試](015/crop_order/README.md)の全3,580ペアを照合し、順序が変わる1,088件は1,059回の正常な推論と29件の再利用。16:33:46に集計で静的対照を読み落とし `KeyError`（214-b7e15f9c7a.log）。採点時にS3とH05の10条件×40枚をID・状態まで検査する処理に直し、重複実行がないことを確認して16:34:51に再開。推論をやり直さず16:35:08に一致。4テストと[公開注釈での追加集計](015/order_check/reports/crop/summary.tsv)も照合。元の提示順に戻してDINO枠を使うとQwen 3→9/40、Gemma 5→2/40。保持と着用で変わった2例を応答とJPEGまで確認した。再現は `.local/sgg-env/Scripts/python.exe -B experiments/015/crop_order/results.py` と `.local/sgg-env/Scripts/python.exe -B experiments/015/order_check/score.py crop`。
+
+217/1,840工程終了。公開写真56枚のQwenが全て正常、Gemmaは16:39:38に10枚中4正常・5不正・1打切り。先頭2件は空ラベル、3件目は4,096トークンに達した。自動再試行で上書きしない。ログ `.local/scenegraph-jobs/development-01/217-23c1b954cc.log`、確認 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は `experiments/016/objects_transfer/replay.py all` の照合、収納24枚。
