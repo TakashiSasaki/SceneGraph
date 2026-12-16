@@ -669,3 +669,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [事前の規則](015/independent/PROTOCOL.md)に従い、`launch_plan.py freeze` と `check` で同じ [登録](015/dataset/evaluation/freeze.json)（SHA-256 `ba91ac09bc2e01b32bee9f354dfee37ca1da37a2f31cef84c81faad69f9ed9d1`）を確認した。開発の保存量11,126,718,298バイト、照合時の空き110.68GiB。独立側のrunが未作成であること、実行中のキューが1本であることを確認。固定36方式×60枚と登録した追加2,180出力、全60枚の主比較と共通20枚の追加審査、BUD3の5方式が対象。D07、H05とT03は人手審査前の既定の追試。開発側で優位と認定していない。
 
 [16工程](015/independent/queue.txt)を版管理してから、計時の保存・照合を加えた18工程を収納の静止画の直後に1度だけ追加。工程番号はログの0始まりで239～256。209/1,840完了。現在は項目順の追試でQwenの500要求が正常に終了。キュー再起動は不要。照合には `.local/sgg-env/Scripts/python.exe -B experiments/015/independent/launch_plan.py check`、状況の確認には `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。監視表示は項目の登録途中と完了を区別し、切り出しの候補順も両モデルに分けた。7テストに合格。
+
+## 2026-12-16 15:28 JST　収納24枚の遮蔽・大きさ別の再計算
+
+[合成8場面の画素](016/still_storage/visibility/pixels.tsv)をBlender CPUで測定。全景の全画素で元の物品番号に一致、218個中可視191個、全遮蔽27個。元の認識器には渡さない。[DINO 96出力](016/still_storage/visibility/DETECTOR.md)の位置照合を3閾値で再生。IoU 0.50は元の全回答と一致し、288行と1,292物体の集計・再現を検証、5テスト合格。0.20に下げると小物119個の位置一致が17→54に増えても名称込みは2件のまま。本棚では45冊全ての位置が合っても名称一致は0。次は元のDINO配列から語句の得点と選択時の損失を照合する。
+
+209/1,840工程の位置で項目順のmainが進行中。Qwen 1,500件時点で1,499正常、1件は登録段階で判明していた元の記述欠測。再開時に `.local/sgg-env/Scripts/python.exe -B experiments/live.py` を確認。対応する正式集計が終わった順に `experiments/015/order_check/score.py`（main、crop、dino、relay）と `experiments/016/still_storage/visibility/detail.py`（all、transfer）を各段階で `--save` と引数なしで再生する。前者は同じ画像の保存した元出力同士で384集計・3,840件の差が0、4テスト合格。

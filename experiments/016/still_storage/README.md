@@ -53,3 +53,7 @@ $d = 'experiments/016/still_storage'
 ## 追加の収納比較
 
 [開発40枚の方式を適用する規則](TRANSFER.md)に、単体2系統・両VLM・DINO補完2系統・三者連携の各1方式と、候補不足時にだけ再探索する対照を定めた。元の14条件と別に、24枚で288件を計画している。
+
+## どこで見逃したか
+
+[大きさ・遮蔽・読み取りの確認方法](visibility/README.md) ｜ [DINOと本棚の分析](visibility/DETECTOR.md) ｜ [同じカメラで計測した全218個](visibility/pixels.tsv)
