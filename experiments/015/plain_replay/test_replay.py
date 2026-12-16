@@ -1,9 +1,32 @@
 import json
 import unittest
 import replay
+from fence import unwrap
+from partial import adapt, partial
 
 
 class Aliases(unittest.TestCase):
+    def test_reject_ambiguous_nodes_and_preserve_edges(self):
+        n = dict(label="person",id="n1",bbox=[0,0,992,980])
+        plate = dict(nodes=[n,n,dict(n,id="n3")],edges=[dict(source="n1",target="n3",pred="on")])
+        data, removed = partial("G",adapt(plate))
+        self.assertEqual(len(removed),2)
+        self.assertEqual([x["id"] for x in data["nodes"]],["n3"])
+        self.assertEqual(data["edges"][0]["subject_id"],"n1")
+        self.assertEqual(data["edges"][0]["object_id"],"n3")
+        decoded = replay.parse("G",json.dumps(data),"strict","ok")
+        self.assertFalse(decoded["edges"])
+        self.assertEqual(decoded["issues"][0]["reason"],"unknown")
+
+    def test_only_one_outer_wrapper(self):
+        data = '{"nodes": [], "edges": []}'
+        code = "`"*3
+        wrapped = code+"json\r\n"+data+"\r\n"+code
+        self.assertEqual(unwrap(wrapped),data)
+        for unknown in [data,wrapped[:-1],wrapped+wrapped,wrapped+" extra", "comment\n"+wrapped,
+                        wrapped.replace("json","python")]:
+            self.assertEqual(unwrap(unknown),unknown)
+
     def test_aliases_keep_axes_and_direction(self):
         raw = {"nodes":[{"type":"person", "id":"n1", "bbox":[0,100,500,900]},
                         {"type":"hat", "id":"n2", "bbox":[50,200,220,450]}],
