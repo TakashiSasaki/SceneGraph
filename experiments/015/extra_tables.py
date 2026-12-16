@@ -54,7 +54,7 @@ def pair(left,right,c):
                 unidirectional_lost=len(forward1-forward2) if relation else "-",
                 edge_delta=c["edge_delta"] if relation else "-",
                 delta_pp=round(100*c["delta"],4),ci95_low_pp=round(100*lo,4),ci95_high_pp=round(100*hi,4),
-                gain_ids=" ".join(sorted(gain)),loss_ids=" ".join(sorted(loss)))
+                gain_ids=" ".join(sorted(gain)) or "-",loss_ids=" ".join(sorted(loss)) or "-")
 
 
 def row_for(k,xs,stat):
