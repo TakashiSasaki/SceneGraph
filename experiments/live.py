@@ -128,6 +128,36 @@ def link_images(group):
         print(f"  全判定が終了した対象画像 {len(ids-pending)}/{len(ids)}枚（前段の欠測を含む）")
 
 
+def staged_status(folder, latest, phase):
+    """Use the same per-image completion markers as 016/staged.pending."""
+    if not (folder/"manifest.json").exists():
+        print("段階別の入力を準備中")
+        return
+    cfg = d.read(folder/"manifest.json")["config"]
+    images = [s["id"] for s in cfg["sources"]]
+    conditions = cfg["conditions"]
+    def done(key, image, record=False):
+        t = latest.get(key+"/"+image,{})
+        return t.get("state") in ("finished","reused") and (
+            t.get("stage")=="record" if record else t.get("outcome")=="ok")
+    def ready(image):
+        if phase=="propose":
+            return done("proposed",image)
+        if phase in ("D","project"):
+            return done("r5-pool",image)
+        return bool(conditions) and all(done(k,image,True) for k in conditions)
+    pending = [i for i in images if not ready(i)]
+    print(f"段階別 {phase}  工程を終えた画像 {len(images)-len(pending)}/{len(images)}",
+          "次の未完了 "+pending[0] if pending else "全画像が終端")
+    if phase=="verify":
+        count("最終記録",[latest[k+'/'+i] for k in conditions for i in images if k+'/'+i in latest],
+              expected=len(images)*len(conditions))
+    for k,title in (("zones","区画"),("objects","物品列挙"),("names","照会語"),("grounding","DINO"),
+                    ("relationships","関係"),("review","再確認"),("read","文字")):
+        for_stage = [x for x in latest.values() if x["stage"]==k]
+        count(title+"（累計）",for_stage,True)
+
+
 def tasks(folder,mode="core",phase=None,subset=None):
     last = None
     latest = {}
@@ -187,13 +217,15 @@ def tasks(folder,mode="core",phase=None,subset=None):
         marker=EXP/"015/core_checkpoint/reports"/(folder.name+"-prefix.json")
         seq=d.read(marker.with_name(folder.name+".json"))["event_seq"] if marker.exists() else 0
         count("追加試験の累計", [v for v in latest.values() if v["event_seq"]>seq],True)
+    elif mode=="staged":
+        staged_status(folder,latest,phase)
     elif mode=="scoped":
         planned={x["task_id"] for x in rows(folder/"inventory.jsonl")}
         count("追加試験の出力",[v for k,v in latest.items() if k in planned],expected=len(planned) or None)
         count("出力以外の処理",[v for k,v in latest.items() if k not in planned],True)
     else:
         count("登録済みの処理",list(latest.values()),True)
-    if mode in ("extra","transfer","scoped"):
+    if mode in ("extra","transfer","scoped","staged"):
         check=next(reversed(list(rows(folder/"checks.jsonl"))),None)
         if check and "stage" in check:
             print("直近の段階",check["stage"],check.get("event",""),stamp(check.get("utc")))
@@ -262,6 +294,9 @@ def show():
         tasks(EXP/"016/still_storage/.local/runs/transfer-v1","transfer")
     elif job[0]=="016/still_storage/subject_order/infer.py" and job[1] in ("Q","G"):
         tasks(EXP/"016/still_storage/.local/runs/subject-v1")
+    elif (job[0] in ("016/stage_v2.py","016/scope_grid/grid.py") and len(job)==3 and
+          job[1] in ("propose","D","verify","project") and Path(job[2]).name==job[2]):
+        tasks(EXP/"016/runs"/job[2],"staged",job[1])
     elif job[0]=="budget":
         root = EXP/"015/runs"/job[2]
         if (root/"manifest.json").exists():

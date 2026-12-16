@@ -27,13 +27,45 @@ class LiveTest(unittest.TestCase):
             for name in ("tasks","attempts"):
                 payload = bytearray()
                 for r in rows:
-                    rec = dict(utc="2026-12-15T15:00:00+00:00",event="end",outcome="ok",**r)
+                    rec = dict(utc="2026-12-15T15:00:00+00:00",event="end",outcome="ok") | r
                     payload.extend(json.dumps(rec,separators=(",",":")).encode()+b"\n")
                 (folder/(name+".jsonl")).write_bytes(payload+b'{"incomplete":')
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
                 live.tasks(folder,mode,phase,subset)
             return output.getvalue()
+
+    def test_staged_proposals(self):
+        cfg=dict(sources=[{"id":"a"},{"id":"b"}],conditions=["R1","R5"])
+        data=[dict(task_id="proposed/a",stage="marker",state="finished"),
+              dict(task_id="objects/0/b",stage="objects",state="finished",outcome="truncated"),
+              dict(task_id="objects/0.1/b",stage="objects",state="running")]
+        result=self.render(data,"staged","propose",config=cfg)
+        self.assertIn("工程を終えた画像 1/2",result)
+        self.assertIn("次の未完了 b",result)
+        self.assertIn("truncated=1",result)
+        self.assertIn("登録 2（追加あり）",result)
+        self.assertNotIn("最終記録",result)
+
+    def test_staged_records(self):
+        cfg=dict(sources=[{"id":"a"},{"id":"b"}],conditions=["R1","R5"])
+        data=[dict(task_id="R1/a",stage="record",state="finished",outcome="incomplete"),
+              dict(task_id="R5/a",stage="record",state="finished"),
+              dict(task_id="R1/b",stage="record",state="running")]
+        result=self.render(data,"staged","verify",config=cfg)
+        self.assertIn("工程を終えた画像 1/2",result)
+        self.assertIn("終端 2/4",result)
+        self.assertIn("incomplete=1",result)
+        self.assertIn("次の未完了 b",result)
+
+    def test_staged_invalid_pool(self):
+        data=[dict(task_id="r5-pool/a",stage="pool",state="finished",outcome="invalid"),
+              dict(task_id="r5-pool/b",stage="pool",state="reused")]
+        cfg=dict(sources=[{"id":"a"},{"id":"b"}],conditions=["R5"])
+        result=self.render(data,"staged","D",config=cfg)
+        self.assertIn("次の未完了 a",result)
+        self.assertIn("工程を終えた画像 1/2",result)
+        self.assertIn("入力を準備中",self.render([],"staged","propose"))
 
     def test_latest_event_and_first_unfinished_image(self):
         result = self.render([dict(task_id="link/G/P/1",state=s) for s in ("planned","running","finished")]

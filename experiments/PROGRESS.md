@@ -815,3 +815,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [独立計時](015/timing/test.md)は5方式で3,261.9秒。通常と再計時で生成できた299グラフが完全一致、同じ1件は両側で生成できず、B-JG-PQを有効な時間比較から除外。Gemmaが同じIDを複数の物体に使用したことを原応答で確認。[再現例と失敗の記録](015/replication/INDEPENDENT.md)。独立の審査資料の9,758辺、4,638事例、60枚、対応表を照合。独立人手審査は未実施。
 
 266/1,854工程終了。PID 4088、04:36:29に016のrender-stage-G-v2のproposeへ移行。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。015は親のchecked-v3監査と追加分2,180出力の照合を別々に実行中。両方の保存を確認してから `015/replication/reconcile.py join --audit checked-v3 --save` と --saveなしの再検証。追加の公開正例と負例候補の監査は主比較と区別する。
+
+### 2026年12月17日 04:53 JST　負例候補と公開注釈の追加照合
+
+[独立60枚の追加正例と負例候補](015/replication/public_audit/README.md)を4,860件のグラフと分岐で照合。98正例でQ＋D→Q、G同時生成＋D→Qともに22件。逆方向も出す例を除くと21件と16件。関係候補83件のうち画像1504029bef1d4819の別述語候補が公式の正例と完全に一致。残り82件は未判定。審査範囲の種類200組で公式に不在を確認できたのは2組。再計算3段階と6テストに合格。子実行の[台帳](015/replication/reports/extra/receipt.json)も再計算一致。親監査の終了後にjoinを実施。
+
+稼働中は266/1,854工程終了。PID 4088。Gemmaが合成r22の品名を反復して上限に達する例があり、追加分割は規定通り継続。04:52:35時点で物体列挙24件中12件打ち切り、処理中1件。段階毎の完了画像、照会の累計、出力の欠損を `.local/sgg-env/Scripts/python.exe -B experiments/live.py` に表示するようにした。表示用16テストに合格。現在はpropose、次は同じ実行のDとverify。推論処理には変更なし。
