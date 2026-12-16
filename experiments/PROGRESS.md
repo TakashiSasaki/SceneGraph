@@ -723,3 +723,11 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [56枚の追試](016/objects_transfer/inventory/PROTOCOL.md)は、当初の両モデル112件を再利用し、物体と主語を先に出す順序、10語を明記、出力名もその10語に限定の3段階。全写真に同一の10語を使う。336件を `experiments/016/objects_transfer/inventory/plan` で固定し、読み戻し一致（構成 `db5865fd776dc8d4695ddb6b00608482a286a17eaaf997b7947326e7f6453ade`）。模擬応答で本文の一致・改変検出と再送防止等5テストに合格。親の正常・不正・打切りと5対照の45行・840画像行も再現した。実推論はまだ。新しい5工程は収納24枚の全比較の後。これに続く独立18工程（インデックス248～265）は固定した順序、署名と一致。
 
 224/1,849工程終了。PID 4088、224-a8c1ece782.log。17:06:32現在、収納24枚のGemmaは今回追加する17枚のうち5枚処理済み、1正常・4無効または打切り。再開時は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` とキューの最終行で実行有無を照合。次は既定のverifyQ、verifyG、replay_base、compareと追加診断。
+
+### 2026年12月16日 17:34 JST　収納静止画の基本比較とDINO追加語の再現
+
+17:28:25に[基本14方式](016/still_storage/BASE_RESULTS.md)の336グラフが再現。191正常、17不正、15打ち切り、113前段失敗。指定経路0/24、一覧0/10。大きさ・遮蔽の検査と必要な枠の検査は各3つのIoU、方向診断は4通り×336出力で一致。p11の机上4物品の逆向きをQwen・Gemma両方の生応答で確認。正解を見ずに全辺を反転してもR3の指定区間は両モデルとも実写1/16、合成0/8。
+
+[追加14語のDINO](016/still_storage/vocabulary/README.md)は新たな384照会が全て正常。元の96対照と384グラフ、864比較を再現。0.30で追加の位置規則を使うと、実写では元の50語で2区間が一致、7語ずつ追加で3区間が一致し10区間は要確認。合成の追加回収8件は部屋だけで、所在の正解は0。収納24枚の再現手順は両報告末尾に記載。追加語の証拠SHA-256 `76090c016b737d68cb8934295fa58a70a5adb4aece3111802838f7d9e529f13d`。
+
+236/1,849工程完了。17:31:31から015の方式の転用と再探索の288グラフに着手。PID 4088、ログ236-19dc451469.log。17:34:20時点のsourcesQは追加登録前の72要求中49件終端。次は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`、転用結果の正式照合後に `visibility/detail.py transfer`、`coverage/bounds.py transfer`、`direction/reverse.py transfer` で各 `--save` と引数なし照合を行う。
