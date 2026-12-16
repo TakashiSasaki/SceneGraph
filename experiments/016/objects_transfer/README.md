@@ -36,3 +36,5 @@ $d = 'experiments/016/objects_transfer'
 ## 結果の確認方法
 
 保存先は `reports/detector` と `reports/all`。summary.tsv の iou=0.50、scope=all を最初に見る。matched は位置が付いた個体が見つかった数。complete は個別枠がある画像でその全てが拾えた枚数で、余分な出力を許す。absent_emitted は不在と判明している画像・種類の組で候補を1個以上出した組数。ok は空の正常応答も含む。比較の両方が成功した場合だけに限定した表も出す。pairs.tsv と paired_images.tsv.gz で条件間の増減、matches.tsv.gz と absent.tsv で元の枠と対応関係、records.jsonl.gz と attempts.jsonl.gz で出力と試行の元ファイルをたどれる。
+
+[初回で空・空欄が多かった原因を調べる追加比較](inventory/PROTOCOL.md)では、同じ画像のまま物体と関係の項目順、探す物の明示、文法での品名の制約を分けて比較する。元の実行とは別管理。

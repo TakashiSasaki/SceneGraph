@@ -717,3 +717,9 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 16:57:39までに[16条件×56枚の896件](016/objects_transfer/RESULTS.md)と1,232試行の再計算一致を確認。Qwen 56件は生の物体・辺が全て空。Gemmaは27正常、空名を含む不正19、上限打ち切り10。正式な全個体の一致はQwen 0、Gemma 6、調整後DINO 68、同DINOとGemma 43。両方が動いた27枚では同DINOと和集合の差0。正常・不正・打切りを区別した30条件の再集計と9テストも照合した。再現は `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/replay.py all` と `.local/sgg-env/Scripts/python.exe -B experiments/016/objects_transfer/recovery/evaluate.py`。正常・誤案内候補を含む具体例の応答IDとIoUを報告に記載。
 
 223/1,844工程終了。収納24枚の未実行分を処理中。 `.local/scenegraph-jobs/development-01/223-ca43bf8b74.log` では17:00:47にpublic-v1のQwen 10/10、render-v1 6/7。次は同じ写真のGemma、照合2モデル、全336グラフ再計算。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` で行う。
+
+### 2026年12月16日 17:06 JST　空回答と空欄に対する段階的な追試を登録
+
+[56枚の追試](016/objects_transfer/inventory/PROTOCOL.md)は、当初の両モデル112件を再利用し、物体と主語を先に出す順序、10語を明記、出力名もその10語に限定の3段階。全写真に同一の10語を使う。336件を `experiments/016/objects_transfer/inventory/plan` で固定し、読み戻し一致（構成 `db5865fd776dc8d4695ddb6b00608482a286a17eaaf997b7947326e7f6453ade`）。模擬応答で本文の一致・改変検出と再送防止等5テストに合格。親の正常・不正・打切りと5対照の45行・840画像行も再現した。実推論はまだ。新しい5工程は収納24枚の全比較の後。これに続く独立18工程（インデックス248～265）は固定した順序、署名と一致。
+
+224/1,849工程終了。PID 4088、224-a8c1ece782.log。17:06:32現在、収納24枚のGemmaは今回追加する17枚のうち5枚処理済み、1正常・4無効または打切り。再開時は `.local/sgg-env/Scripts/python.exe -B experiments/live.py` とキューの最終行で実行有無を照合。次は既定のverifyQ、verifyG、replay_base、compareと追加診断。
