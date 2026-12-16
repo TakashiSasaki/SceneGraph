@@ -62,6 +62,42 @@ def count(title,group,expanding=False):
     print(f"{title}  {stats}  再利用 {state['reused']:,}  正常以外 {sum(t.get('outcome')!='ok' for t in closed):,}")
 
 
+def image_counts(folder, log, stages):
+    """Count only complete, per-image log messages for the active invocation."""
+    manifest=folder/"manifest.json"
+    if not (log.is_file() and manifest.is_file()):
+        return {}
+    ids={r["id"] for r in d.read(manifest)["config"]["sources"]}
+    marked={s:set() for s in stages if s in ("soloQ","soloG","combineQ","combineG")}
+    with log.open("rb") as f:
+        for raw in f:
+            if not raw.endswith(b"\n"):
+                continue
+            tokens=raw.decode("utf-8","replace").split()
+            if tokens[:2]==["Solo","inference"] and len(tokens)==5:
+                stage="solo"+tokens[2]
+            elif tokens[:1]==["Combinations"] and len(tokens)==4:
+                stage="combine"+tokens[1]
+            else:
+                continue
+            if stage in marked and tokens[-2] in ids and tokens[-1].isdigit():
+                marked[stage].add(tokens[-2])
+    return {s:(len(done),len(ids)) for s,done in marked.items()}
+
+
+def extra_status(folder, e):
+    stage_list=e["job"][3:]
+    checks=[r for r in rows(folder/"checks.jsonl") if r.get("stage") in stage_list and
+            datetime.fromisoformat(r["utc"])>=datetime.fromisoformat(e["utc"])]
+    if not checks and e["event"]=="start":
+        print("今回の段階は開始記録前。台帳の読み込み・保存結果の照合中は、直近の要求に前工程が表示されます。")
+    if "log" in e:
+        counts=image_counts(folder,JOBS/e["log"],stage_list)
+        for stage,(done,total) in counts.items():
+            if done or any(r["stage"]==stage for r in checks):
+                print(stage,"今回のログで処理終了を確認した画像",str(done)+"/"+str(total))
+
+
 def tasks(folder,mode="core",phase=None,subset=None):
     last = None
     latest = {}
@@ -139,7 +175,11 @@ def show():
     if "child" in e:
         print("子PID",e["child"],pid_status(e["child"]))
     if job[0] in ("core","extra"):
+        if job[0]=="extra":
+            extra_status(EXP/"015/runs"/job[1],e)
         tasks(EXP/"015/runs"/job[1],job[0])
+    elif job[0]=="015/test_extensions/run.py" and job[1]=="run":
+        tasks(EXP/"015/runs"/job[3],"transfer")
     elif job[0]=="015/field_order/send_order.py":
         tasks(ROOT/".local/field-order-v1/inference","order",job[1])
     elif job[0]=="016/objects_transfer/record.py":

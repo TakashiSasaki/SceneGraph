@@ -45,6 +45,26 @@ class LiveTest(unittest.TestCase):
             self.assertIn("1/1",result)
             self.assertNotIn("old",result)
 
+    def test_partial_duplicate_and_unrelated_lines(self):
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            (p/"manifest.json").write_text(json.dumps(dict(config=dict(sources=[dict(id=i) for i in "ab"]))))
+            (p/"log").write_bytes(b"Combinations Q a 30\nCombinations Q a 30\nCombinations G c 29\n"
+                                  b"Solo inference G a 34\r\nCombinations Q b 30")
+            self.assertEqual(live.image_counts(p,p/"log",["combineQ","combineG","soloG","soloAssemble"]),
+                             {"combineQ":(1,2),"combineG":(0,2),"soloG":(1,2)})
+
+    def test_previous_check_is_not_new_invocation(self):
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            event=dict(job=["extra","dev","dev","combineG"],utc="2026-12-16T00:00:00+00:00",event="start")
+            for dt,expected in (("2026-12-15T23:59:59+00:00",True),("2026-12-16T00:00:09+00:00",False)):
+                (p/"checks.jsonl").write_text(json.dumps(dict(stage="combineG",utc=dt))+"\n")
+                output=io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    live.extra_status(p,event)
+                self.assertEqual("開始記録前" in output.getvalue(),expected)
+
 
 if __name__=="__main__":
     unittest.main()
