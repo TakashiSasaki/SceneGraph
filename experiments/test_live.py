@@ -9,11 +9,13 @@ import live
 
 
 class LiveTest(unittest.TestCase):
-    def render(self, rows, mode, phase=None, subset=None, config=None):
+    def render(self, rows, mode, phase=None, subset=None, config=None, predictions=()):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
             if config is not None:
                 (folder/"manifest.json").write_text(json.dumps({"config":config}))
+            if predictions:
+                (folder/"predictions.jsonl").write_text("".join(json.dumps(r)+"\n" for r in predictions))
             for name in ("tasks","attempts"):
                 payload = bytearray()
                 for r in rows:
@@ -70,6 +72,27 @@ class LiveTest(unittest.TestCase):
                                   b"Solo inference G a 34\r\nCombinations Q b 30")
             self.assertEqual(live.image_counts(p,p/"log",["combineQ","combineG","soloG","soloAssemble"]),
                              {"combineQ":(1,2),"combineG":(0,2),"soloG":(1,2)})
+
+    def test_core_source_counts_are_distinct_from_links_and_graphs(self):
+        result=self.render([dict(task_id=k,state="finished") for k in
+                           ("Q/joint/a","G/objects/b","D00/b/0","D00/b","link/G/P/b")],"core")
+        for part in ("Qwen 画像・記述  1/1","Gemma 画像・記述  1/1","DINO 照会・集計  2/2","Gemma 関係  1/1"):
+            self.assertIn(part,result)
+
+    def test_inventory_limits_to_current_model_and_distinguishes_empty(self):
+        cfg=dict(arms=["order","list"],sources=[{},{}])
+        ids=["Q-order/i","Q-list/i","G-order/i"]
+        result=self.render([dict(task_id=k,state="finished") for k in ids],"inventory","Q",config=cfg,
+                           predictions=[dict(task_id=k,nodes=[],outcome="ok") for k in ids[:1]])
+        self.assertIn("Q-order  終端 1/2",result)
+        self.assertIn("うち物体なし 1",result)
+        self.assertNotIn("G-order",result)
+
+    def test_vocabulary_registered_totals(self):
+        cfg=dict(sources=[{},{}],queries={"group":["a. b."],"one":["a.","b."]})
+        result=self.render([dict(task_id="group/a/0",state="finished")],"vocabulary",config=cfg)
+        self.assertIn("追加語 group  終端 1/2",result)
+        self.assertIn("追加語 one  終端 0/4",result)
 
     def test_previous_check_is_not_new_invocation(self):
         with TemporaryDirectory() as tmp:

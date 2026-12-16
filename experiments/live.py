@@ -63,7 +63,9 @@ def count(title,group,expanding=False,expected=None):
         stats=f"現時点の終端 {n:,}  登録 {goal:,}（追加あり）"
     else:
         stats=f"{n:,}/{goal:,} ({100*n/goal:.1f}%)  残り {goal-n:,}"
-    print(f"{title}  {stats}  再利用 {state['reused']:,}  正常以外 {sum(t.get('outcome')!='ok' for t in closed):,}")
+    outcomes=Counter(t.get("outcome") or t["state"] for t in closed if t.get("outcome")!="ok")
+    detail="  "+" ".join(f"{k}={v}" for k,v in sorted(outcomes.items())) if outcomes else ""
+    print(f"{title}  {stats}  再利用 {state['reused']:,}  正常以外 {sum(outcomes.values()):,}{detail}")
 
 
 def image_counts(folder, log, stages):
@@ -112,8 +114,13 @@ def tasks(folder,mode="core",phase=None,subset=None):
             continue
         if mode=="objects" and x["stage"]!=phase:
             continue
+        if mode=="inventory" and not x["task_id"].startswith(phase+"-"):
+            continue
         latest[x["task_id"]] = x
         last = x
+    if mode=="core":
+        for label,prefix in (("Qwen 画像・記述","Q/"),("Gemma 画像・記述","G/"),("DINO 照会・集計","D00/")):
+            count(label,[v for k,v in latest.items() if k.startswith(prefix)])
     if mode in ("core","budget"):
         for title,prefix in [("Qwen 関係","link/Q/"),("Gemma 関係","link/G/"),("グラフ","graph/")]:
             count(title,[v for k,v in latest.items() if k.startswith(prefix)],mode=="budget" and prefix!="graph/")
@@ -129,8 +136,24 @@ def tasks(folder,mode="core",phase=None,subset=None):
                       expected=cfg.get("changed_pairs",{}).get(m))
     elif mode=="objects":
         count(phase, [v for v in latest.values() if v["stage"]==phase])
+    elif mode in ("inventory","vocabulary"):
+        cfg=d.read(folder/"manifest.json")["config"] if (folder/"manifest.json").exists() else {}
+        n=len(cfg.get("sources",[]))
+        if mode=="inventory":
+            by={r["task_id"]:r for r in rows(folder/"predictions.jsonl") if r["task_id"] in latest}
+            for arm in cfg.get("arms",[]):
+                key=phase+"-"+arm
+                records=[v for k,v in latest.items() if k.startswith(key+"/")]
+                count(key,records,expected=n or None)
+                normal=[by[k] for k in by if k.startswith(key+"/") and by[k]["outcome"]=="ok"]
+                if normal:
+                    print("  保存済み正常グラフ",len(normal),"うち物体なし",sum(not r["nodes"] for r in normal))
+        else:
+            for key,queries in cfg.get("queries",{}).items():
+                count("追加語 "+key,[v for k,v in latest.items() if k.startswith(key+"/")],
+                      expected=n*len(queries) or None)
     elif mode=="subset":
-        count(folder.name, list(latest.values()))
+        count(folder.name, list(latest.values()),expected=len(subset) if subset else None)
     elif mode=="extra":
         marker=EXP/"015/core_checkpoint/reports"/(folder.name+"-prefix.json")
         seq=d.read(marker.with_name(folder.name+".json"))["event_seq"] if marker.exists() else 0
@@ -151,7 +174,7 @@ def tasks(folder,mode="core",phase=None,subset=None):
             if at:
                 f.readline()
             ends = [json.loads(b) for b in f if b.endswith(b"\n") and b'"event":"end"' in b]
-        if subset is not None or mode in ("order","objects"):
+        if subset is not None or mode in ("order","objects","inventory"):
             ends = [a for a in ends if a["task_id"] in latest]
         if ends:
             last = ends[-1]
@@ -196,6 +219,10 @@ def show():
         tasks(ROOT/".local/crop-order-v1/inference","crop")
     elif job[0]=="016/objects_transfer/record.py":
         tasks(EXP/"016/objects_transfer/.local/runs/objects-v1","objects",job[1])
+    elif job[0]=="016/objects_transfer/inventory/infer.py" and job[1] in ("Q","G"):
+        tasks(EXP/"016/objects_transfer/inventory/.local/objects-inventory-v1","inventory",job[1])
+    elif job[:2]==["016/still_storage/vocabulary/detect.py","D"]:
+        tasks(EXP/"016/still_storage/.local/runs/missing-v1","vocabulary")
     elif job[0]=="016/still_storage/base_runs.py" and job[1] in ("Q","G","verifyQ","verifyG"):
         selected_images(job[1])
     elif job[0]=="016/still_storage/routed.py" and job[1]!="check":
