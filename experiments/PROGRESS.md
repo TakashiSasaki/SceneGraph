@@ -797,3 +797,21 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [開発静止画での事後検索](016/still_storage/search/README.md)。1,008グラフ×4表示の4,032件を照合。Q+D/plainは実写16問で対象の表示5→7問、指定経路はともに0問。語彙診断fixed-30-relationsは指定区間一致3問を維持しつつ、経路を示せる候補が1件だけなら要確認12→2件。ただし16問中11問で表示0件。合成は全方式で0/8。語彙診断384グラフと元応答を再照合し、p03の誤案内をQwenの原応答まで確認。主語先行試験が終了したら `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/016/still_storage/search/search_saved.py subject --save` で残り1,152件も集計し、--saveなしで再確認。
 
 254/1,854工程終了。02:49:51のtest-extra-v1は出力30/2,180件、出力以外の終端1,396件。PID 4088でDINOの照会を処理中。監視と再開手順は直前の記録を参照。
+
+### 2026年12月17日 03:33 JST　登録した独立の追加出力が確定
+
+03:01:31にDINOの全照会3,600件（新規3,555件・再利用45件）と後処理80件、03:18:25にQwen、03:32:59にGemma、03:33:25にグラフの組み立てが終了。test-extra-v1は2,180/2,180出力（2,100グラフ＋80件）、ペア5,616・全景419を含む全11,815タスクが正常終了。新規11,770件は開始・終了が一致。実行の正常終了と関係の正解を区別。親側の生成失敗10件は残る。
+
+256/1,854工程終了。PID 4088。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次の順序は追加の監査、親と子の採点、照合、審査用の準備、計時。各段階を別途重ねて実行しない。採点がそろい次第 [固定条件の比較](015/replication/README.md)と[追加比較](015/replication/EXTENSIONS.md)の保存・再集計へ。原記録は `experiments/015/runs/test-extra-v1`、実行ログは254-042bc2e3f7.logと255-41b7a4af1e.log。
+
+### 2026年12月17日 03:40 JST　独立60枚の採点と再集計が一致
+
+[固定36方式・追加対照の結果](015/replication/INDEPENDENT.md)。DINOの追加で両端検出はQwen 52→57、Gemma 48→58。関係一致は14→14、6→7枚。逆向き併記を除くと14→13、6→6枚。固定36方式最多はGemma同時生成＋DINOをQwenが判定する17枚、正方向だけは13枚。DINOとラベル規則の36枚は741辺を出した上での回収。画像ごとに指定された1正例だけの集計。人手の適合率は未確定。
+
+固定の比較87対と追加100対を初回・採用試行で再集計し、一致を確認。03:36:41に元採点の照合終了。続いて独立の審査資料を作成。263/1,854工程終了。PID 4088でbudget-test-v1の5方式を単独計時中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。重い再計算は計時後に実施。次は計時の保存再計算、[追加実行との突合](015/replication/RECONCILE.md)、[段階別の合成画像比較](016/stage_audit/README.md)。
+
+### 2026年12月17日 04:39 JST　専用計時と審査資料の照合、016へ移行
+
+[独立計時](015/timing/test.md)は5方式で3,261.9秒。通常と再計時で生成できた299グラフが完全一致、同じ1件は両側で生成できず、B-JG-PQを有効な時間比較から除外。Gemmaが同じIDを複数の物体に使用したことを原応答で確認。[再現例と失敗の記録](015/replication/INDEPENDENT.md)。独立の審査資料の9,758辺、4,638事例、60枚、対応表を照合。独立人手審査は未実施。
+
+266/1,854工程終了。PID 4088、04:36:29に016のrender-stage-G-v2のproposeへ移行。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。015は親のchecked-v3監査と追加分2,180出力の照合を別々に実行中。両方の保存を確認してから `015/replication/reconcile.py join --audit checked-v3 --save` と --saveなしの再検証。追加の公開正例と負例候補の監査は主比較と区別する。
