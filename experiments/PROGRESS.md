@@ -839,3 +839,7 @@ Gemmaで[形式と長さの再照合](015/plain_replay/README.md)を実施。X01
 [検索画面](016/finder/.local/play.html)と[検証手順](016/finder/playback/README.md)。旧カタログ3,349行は再構築一致。親を追う33参照を含め、動画23本で109か所の元のコマと記録画像を画素単位で照合。27か所は丸めでコマ開始前を指定していたため該当区間の中点を使用。AVI 6本には確認用の無音抜粋を追加。2回の再構築で同一ハッシュ。Chromeで7操作例、1,338リンク、181画像、109か所の読込と再生位置を確認。識別・関係の精度は別に評価。[016の開発結果](016/RESULTS.md)と[8場面別の課題](CONCLUSIONS.md)に未確認事項を併記した。
 
 266/1,854工程終了。PID 4088、render-stage-G-v2の提案3枚終了、4枚目で物品列挙中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次にDへ進んだ時点で `.local/sgg-env/Scripts/python.exe -B experiments/016/stage_audit/branch_cost.py G --save` と読み取り照合。
+
+### 2026年12月17日 06:36 JST　Gemmaの提案6枚を再集計
+
+267/1,854工程終了。06:34:41にPID 4088がrender-stage-G-v2のDに移行。[物品列挙](016/stage_audit/BRANCH_COST.md)は229件中136正常、93打ち切り。打ち切りは品名の反復で全件上限到達。深さ0・1・2の位置一致は29・40・42/72、種類一致6・6・6。途中枠の診断で、5枚の不完全状態は維持。提案の再計算は保存時と同一。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次にDの検出数とverifyの関係・再確認・読取を点検し、Qでの再計算後に両モデルの段階別採点へ進む。
