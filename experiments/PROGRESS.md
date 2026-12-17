@@ -901,3 +901,9 @@ PID 15856、278/1,854工程終了。Qwen 2,396/4,078正常。Gemmaは次。監�
 [検索画面](016/still_storage/search/inspect/index.html)を54方式に更新。主語先の1,152件を再計算し、全5,184件をChromeの2画面幅で確認。実写16問のうち、方式のどれかで上位3件に対象があったのは11問、経路は4問。規則、主語先、検索、画面の計29テスト合格。
 
 PID 15856、284/1,854工程終了。C02の `scope-grid-Q-t0-d0-b20-v1` で6枚の提案完了、DINO実行中。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。最初の採点後に `.local/sgg-env/Scripts/python.exe -B experiments/016/scope_grid/checkpoint.py scope-grid-Q-t0-d0-b20-v1 --save`、同じコマンドの保存なしで再照合する。
+
+### 2026年12月17日 13:59 JST　重なる机の扱いを追試
+
+[p10を発端にした重複統合](016/still_storage/resolve/duplicates/RESULTS.md)は864グラフ×17通り、14,688件。入口から再採点しハッシュ `2f218bd5efd1ed1d28e471b87f60b84f03fc0d82809d66b20ca64f59e5d601b2` が一致。5テスト合格。3モデル併用で重なる机をまとめると実写の一致3→4問。増えたのはIDの扱いが変わった1枚のみ。種類と位置が合う参照物の喪失は0、辺を引き継がなければ正解した関係を失う例あり。
+
+開発キューはPID 15856、285/1,854工程終了。C02最初の6枚のDINO照会471件正常、関係判定中。6/24出力のうち4件は分割上限に達したため不完全。採点後に前項のcheckpointで未完了の原因と候補・親の対応を再照合する。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。
