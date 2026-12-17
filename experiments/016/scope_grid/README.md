@@ -1,6 +1,6 @@
 # C02　同じ入れ子収納で画像の切り分け方を変える
 
-[条件72行](registration/design.tsv) ・ [全432出力](registration/units.tsv) ・ [各実行の設定ハッシュ](registration/settings.json) ・ [実行順](registration/queue.txt)
+[測定した条件の結果](RESULTS.md) ・ [条件72行](registration/design.tsv) ・ [全432出力](registration/units.tsv) ・ [各実行の設定ハッシュ](registration/settings.json) ・ [実行順](registration/queue.txt)
 
 [実験016](../PLAN.md)の開発比較。1配置の入れ子収納 r22 の3時点、各2視点。6枚を毎回1枚ずつ認識し、時系列、在庫、正解の語、質問を渡さない。この6枚で写る物体は延べ72件。同じ物が複数回写り、6つの異なる場所での試験には含めない。
 
