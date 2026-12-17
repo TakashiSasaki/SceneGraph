@@ -875,3 +875,9 @@ PID 15856、11:21:49から `015/field_order/send_order.py dino`。Qwen 195/3,757
 [合成144枚・延べ306入力の比較](016/stage_audit/SUPPRESSION.md)を再計算し、全ファイルのハッシュが一致。41テスト合格。開発用の多段収納6枚では、IoU 0.75でQwen照会の5,215枠が387枠、Gemma照会の837枠が184枠になり、位置一致は維持。Gemma照会・容器語の規則は164辺中41辺一致、両端の種類も一致は9辺。別の23配置では同じ処理で親となる容器などの対応が失われる。
 
 PID 15856、274/1,854工程終了。dinoのQwenは955/3,757、うち63再利用、正常以外0。Gemmaは次。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。出力順のdinoの保存と再集計が済んだら `.local/sgg-env/Scripts/python.exe -B experiments/015/order_check/score.py dino --save` と保存なしの再照合。
+
+### 2026年12月17日 12:51 JST　DINO候補で関係の生成順を変更、収納24枚で追試中
+
+278/1,854工程終了。[DINOの4方式](015/order_check/DINO.md)は7,301要求中7,202件が新規、99件再利用。前段も含めた9,091参照、8,869実試行、160グラフの保存と照合が完了。Gemmaが列挙した物体にDINOを足した場合、主語を先に生成すると指定正例の一致が2→19/40。両方1辺だけ返したペアで意味が逆になったのはQwen 249/320、Gemma 476/520。追加公開注釈・値の並び・単体との差の再計算一致。関連8テスト合格。
+
+PID 15856。収納写真の `016/still_storage/subject_order/infer.py Q` が566/4,078正常、Gemmaは次。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は元の生成、単純反転、主語先の864グラフと質問の根拠を照合。キューの採点終了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/still_storage/search/search_saved.py subject --save` と保存なしの再計算を行う。

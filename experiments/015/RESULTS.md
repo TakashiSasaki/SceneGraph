@@ -20,6 +20,10 @@
 - [Dの分割検出の事後検証](replication/TILE_REPLAY.md)で、全景から失った5枚はすべて座標の逸脱で無効と確認した。不正な枠だけを落とせば同じ12枠で52→57枚に戻る。24枠に増やして58枚になるが、全景24枠の約4.2倍の候補ペアが生じる。
 - [追加比較](replication/INDEPENDENT.md)ではD枠での再切り出しはQが14→11、Gが6→7。全景で意見が割れたペアだけを再判定するT03にDを加えるとQ由来の候補で4→7、G由来で3→6。点数は方式を選ぶための補助資料で、実際の収納先を言い当てた件数には換算できない。
 
+## 生成順を変えた開発用の追試
+
+[40枚で主語を先に書く比較](order_check/DINO.md)。DINOの候補で全ペアを調べると、指定した関係の一致はQwenで5→13、Gemmaで6→14。各モデルが列挙した物体にDINOを加える場合はQwenで9→18、Gemmaで2→19。Gemmaで主語を先に書く単体から補完に変えると、正解が8枚増え出力辺も272件増えた。逆転によって正解を失う場合もあり、新しい独立資料に対する成績は未確定。
+
 ## 実行・再現性・費用
 
 [主比較87対](replication/reports/test/contrasts.tsv) ｜ [追加100対](replication/reports/extensions/comparisons.tsv) ｜ [開発の追加方式](extra_tables/README.md) ｜ [単体各7方式](solo_tables/README.md) ｜ [単体の隔離](isolation/README.md) ｜ [単色・正解枠対照](DEVELOPMENT.md) ｜ [不在の点検](negative_audit/RESULTS.md)
