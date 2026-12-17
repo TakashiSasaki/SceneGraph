@@ -24,7 +24,7 @@ class EvidenceTests(unittest.TestCase):
         cls.old = fixed(Sources())
 
     def test_only_intended_transitions(self):
-        expected = {"all-sampled", "parent+adjacent+nearest3"}
+        expected = {"all-sampled", "parent+adjacent+nearest3", "appearance+text+parent"}
         for n in range(1, 13):
             if 2 <= n <= 4:
                 expected.add({2: "subdivide1", 3: "subdivide2", 4: "tile"}[n])
@@ -52,6 +52,12 @@ class EvidenceTests(unittest.TestCase):
     def test_tampered_evidence(self):
         for path, fn in (("progress-05/ledger.tsv", fixed),
                          ("storage/reports/photos.jsonl.gz", storage_pairs),
+                         ("context/raw/replay.jsonl.gz", fixed),
+                         ("context/predictions/links.jsonl.gz", fixed),
+                         ("directions/totals.tsv", fixed),
+                         ("context/query/reports/summary.tsv", fixed),
+                         ("reappear/predictions/ranks.jsonl.gz", fixed),
+                         ("across/reports/summary.tsv", fixed),
                          ("b20-v1/objects.jsonl.gz", lambda src: grid(src, 1)),
                          ("b30-v1/events.jsonl.gz", lambda src: grid(src, 1)),
                          ("Q-t0-d0/photos.tsv", lambda src: grid(src, 1))):

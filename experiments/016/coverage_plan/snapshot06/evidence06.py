@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "snapshot05"))
-from assets05 import Sources, check
+from assets05 import Sources, check, sha
 
 C02 = Path("scope_grid")
 A07 = Path("pruning/storage")
@@ -63,7 +63,110 @@ def fixed(src):
     geometry = receipt(src, STORE / "resolve/reports/receipt.json", "hashes", 4)
     dup = receipt(src, STORE / "resolve/duplicates/reports/proof.json", "hashes", 3)
     check((geometry["cases"], dup["graphs"]), (4608, 14688), "derived controls")
+    track_and_search(src)
     return old
+
+
+def track_and_search(src):
+    d = Path("render_tracks/context")
+    reports = d.parent / "reports"
+    base = receipt(src, d / "registration.json", "files", 3)
+    check((base["requests"], base["images"], base["detections"]), (3282, 144, 5427), "A09 inputs")
+    detectors = ("all-d-v1", "all-low-v1")
+    modes = ("text", "appearance", "parent", "combined")
+    text = ("off", "scene", "crop", "both")
+    plan = src.lines(d / "conditions.jsonl")
+    keys = [(x["detector"], x["ocr"], x["mode"]) for x in plan]
+    check(sorted(keys), sorted(itertools.product(detectors, text, modes)), "A09 conditions")
+    for name in detectors:
+        check(sha(src.read(reports / name / "blind.json").rstrip(b"\n")), base["archives"][name], name)
+    raw = d / "raw"
+    original = src.json(raw / "receipt.json")
+    check(original["config"], sha(src.read(d / "registration.json").rstrip(b"\n")), "A09 OCR settings")
+    native = receipt(src, raw / "native.json", "files", 1)
+    src.pin(raw / "receipt.json", native["source"])
+    src.pin(d / "check_native.py", native["script"])
+    check((native["success"], native["same"], native["diagnostics"]), (3282,3282,4), "OCR replay")
+    log = src.lines(raw / "attempts.jsonl", original["journal"])
+    ids = [x["id"] for x in archive(src, d / "requests.jsonl.gz")]
+    check((len(set(ids)),len(ids),original["requests"],original["attempts"]), (3282,)*4, "OCR counts")
+    check([(x["id"],x["state"]) for x in log], list(itertools.product(ids, ("start","ok"))), "attempts")
+    observed = archive(src, raw / "replay.jsonl.gz")
+    check([x["id"] for x in observed], ids, "OCR order")
+    for x,y in zip(observed,log[1::2],strict=True):
+        check((x["same"],x["status"],x["output"]),(True,True,y["result_hash"]),x["id"])
+    warnings = {x["id"] for x in observed if x["stderr"]}
+    check((len(warnings),warnings),(4,{x["id"] for x in native["affected"] if x["words"]==0}),"OCR warnings")
+    pred = receipt(src, d / "predictions/proof.json", "files", 2)
+    src.pin(raw / "receipt.json", pred["ocr"])
+    src.pin(d / "associate_marks.py",pred["script"])
+    features = archive(src, d / "predictions/features.jsonl.gz")
+    all_marks = [m for x in features for m in x["observed"].values()]
+    check((len(features),len(all_marks),sum(bool(set(m["requests"]) & warnings) for m in all_marks)),
+          (48,5427,8),"OCR references")
+    check(any(a["request"] in warnings for m in all_marks for a in m["alternatives"]),False,"OCR conflict")
+    result = receipt(src, d / "reports/receipt.json", "files", 6)
+    src.pin(d / "predictions/proof.json", result["prediction"])
+    for path, h in result["labels"].items():
+        src.pin(reports / path,h)
+    check((base["conditions"], pred["cells"], result["cells"], result["compared"]), (32,768,32,280),"A09 totals")
+    decisions = archive(src,d / "reports/evidence.jsonl.gz")
+    tally = Counter()
+    actual = Counter()
+    for record in decisions:
+        k = tuple(record[v] for v in ("detector","ocr","mode"))
+        actual[k+(record["clip"],)] += 1
+        for r in record["transitions"]:
+            tally[k+(r["window"],)] += 1
+    check(actual,Counter(k+(f"r{i:02}",) for k in keys for i in range(1,25)),"all 24 clips")
+    check(tally,{k+(win,):n for k in keys for win,n in (("short",852),("long",834))},"A09 visibility")
+
+    direction = receipt(src,d / "reports/directions/proof.json","files",2)
+    src.pin(d / "reports/receipt.json",direction["source"])
+    src.pin(d / "directions.py",direction["scripts"][0])
+    cells = src.table(d / "reports/directions/totals.tsv")
+    check((len(cells),direction["cells"],direction["cases"]), (96,96,2304), "directions")
+    check(Counter((row["detector"],row["ocr"],row["mode"],row["direction"]) for row in cells),
+          Counter(k+(side,) for k in keys for side in ("forward","reverse","mutual")), "direction coverage")
+    for row in cells:
+        check(sum(int(row[k]) for k in ("split_pairs","retained","mixed_pairs")),int(row["short_pairs"]),
+              "short-term identity accounting")
+
+    query = d / "query"
+    plan = src.json(query / "plan.json")
+    for path,h in {**base["code"],**plan["scripts"]}.items():
+        src.pin(Path(path).relative_to("experiments/016"), h)
+    src.pin(query / "plan.tsv.gz",plan["roster"])
+    rank = receipt(src,query / "ranks/receipt.json","files",2)
+    src.pin(query / "plan.json",rank["plan"])
+    src.pin(raw / "receipt.json",rank["ocr"])
+    summary = receipt(src,query / "reports/receipt.json","files",3)
+    src.pin(query / "ranks/receipt.json",summary["rank"])
+    head = receipt(src,query / "reports/single/proof.json","files",2)
+    src.pin(query / "reports/receipt.json",head["parent"])
+    check((plan["requests"],rank["tasks"],rank["controls"],summary["rows"],head["cases"]),
+          (30720,30720,7680,30720,15360),"time-filtered queries")
+    move = d / "reappear"
+    spec = src.json(move / "plan.json")
+    src.pin(d / "predictions/proof.json",spec["features"])
+    src.pin(d / "registration.json",spec["inputs"])
+    src.pin(move / "plan.tsv",spec["plan"])
+    ranks = receipt(src,move / "predictions/proof.json","files",2)
+    src.pin(move / "plan.json",ranks["roster"])
+    src.pin(d / "predictions/features.jsonl.gz",ranks["source"])
+    score = receipt(src, move / "reports/receipt.json","files",4)
+    src.pin(move / "predictions/proof.json",score["predictions"])
+    src.pin(d / "reports/receipt.json",score["source"])
+    check((spec["conditions"],spec["jobs"],ranks["tasks"],score["image_pairs"]),(72,1728,1728,20736),"reappearance")
+    tags = src.table(move / "reports/transitions.tsv")
+    check(Counter((x["tag"],x["visible"]) for x in tags if x["tag"] in ("all","moved")),
+          {("all","834"):72,("moved","119"):72},"movement counts")
+
+    cross = receipt(src,STORE / "search/across/reports/receipt.json","files",5)
+    for path,h in cross["inputs"].items():
+        src.pin(STORE / path, h)
+    check((cross["index"],cross["outcomes"]["ok"],cross["targets"],cross["searches"]),
+          (1296,951,46656,42768),"cross-picture coverage")
 
 
 def storage_pairs(src):

@@ -9,7 +9,11 @@ FULL = "開発出力あり"
 
 
 def ledger(prior, number):
-    updated = {}
+    updated = {
+        "development/track/-/-/appearance+text+parent/-/-": (
+            "補助試験のみ", "A09", "同じ合成24配置。2しきい値と4種類の読取、外観と親の有無。実写の同一性を除く",
+            "render_tracks/context/reports/evidence.jsonl.gz")
+    }
     for name in ("all-sampled", "parent+adjacent+nearest3"):
         updated[f"development/pairs/-/-/{name}/-/-"] = (
             "補助試験のみ", "A07", "収納24枚の固定候補。2生成順で照合。開閉前後の追跡を除く",
@@ -68,6 +72,12 @@ def report(rows, stats, sources):
 同じ写真24枚、8経路、2種類の生成順、組を選ぶ8方法で3,072件を照合し、全ペア・親と左右と近傍3の2行を更新した。各生成順の全組で4,778要求、絞り込み後は1,669要求。各方法の192件中、前段失敗100、候補なし32、1〜20個37、21個以上23。開閉をまたぐ同一性は別途必要。
 
 [主語先での判定](../../../../still_storage/subject_order/RESULTS.md)の4,829応答と比較した864グラフ、[検索](../../../../still_storage/search/)の54方式×24問×4規則、[幾何による選別](../../../../still_storage/resolve/RESULTS.md)の4,608件、[重複統合](../../../../still_storage/resolve/duplicates/RESULTS.md)の14,688件は同じ素材の分析。検索の元の動画条件に振り替えない。
+
+[全写真を横断した検索](../../../../still_storage/search/across/README.md)では1,296グラフ、46,656対象、同一の問いをまとめた42,768検索を検算した。独立した写真や動画検索の条件は増やさない。
+
+## [A09　外観・文字・親による同一性](../../../../render_tracks/context/RESULTS.md)
+
+同じ24配置144コマで32条件、計768試行。各条件の近接852組、異時点834組の記録を確認。文字読取3,282回と再実行が一致した。領域外の表示が出た4件から採用された文字はない。該当する追跡1行だけを更新した。[時点を指定した検索](../../../../render_tracks/context/query/RESULTS.md)30,720件と[移動の追試](../../../../render_tracks/context/reappear/RESULTS.md)72条件×24配置×12組も同じ合成データの分析。
 
 ## [C02　範囲と深さ](../../../../scope_grid/RESULTS.md)
 
