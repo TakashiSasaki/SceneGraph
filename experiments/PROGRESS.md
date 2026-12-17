@@ -893,3 +893,11 @@ PID 15856。収納写真の `016/still_storage/subject_order/infer.py Q` が566/
 [物品と収納先の規則](016/still_storage/resolve/PROTOCOL.md)は24枚×12方式×16通りの4,608グラフを推論の追加なしで調べる。登録と再読込のハッシュは `fb3f7c25696c70a5e79fb988aa315ea6c04d3d973172b8fd99674bfeccfdf8f9`。直接関係の正解が複数の親に埋もれる場合と、検索候補を正しく選べても経路がつながらない場合を分ける。元の288グラフを再現。規則10テスト、主語先の追試と生出力の照合9テスト合格。
 
 PID 15856、278/1,854工程終了。Qwen 2,396/4,078正常。Gemmaは次。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。両モデルの採点が完了後、保存と照合を `experiments/016/still_storage` の `subject_order/effects.py`、`resolve/evaluate.py`、`search/search_saved.py subject`、`search/inspect/build.py subject` の順で実施する。初回保存時だけ `--save` を付ける。
+
+### 2026年12月17日 13:54 JST　主語先の追試を完了、C02開始
+
+[収納24枚の再生成](016/still_storage/subject_order/RESULTS.md)はQwen 4,078件、Gemma 751件の全4,829件が初回正常。元・全反転・主語先の864グラフで採点のSHA-256は `beead257f921fe426982861fc8e8b327d25b2e625d70cb5395c77f035a92ad72` と一致。各288件中、前段で失敗した100件を維持。Qwen＋DINOの実写で両端の合った19本に対し直接の関係0→19→18本、先頭の物品から指定区間0→2→2問。3モデル全景で0→3→3問。[親候補を絞る4,608件](016/still_storage/resolve/RESULTS.md)も再計算一致。位置規則と併用すると両方式で実写3問一致し残り13問は保留。合成は0/8問。位置規則のみの対照も同じ3問に一致した。
+
+[検索画面](016/still_storage/search/inspect/index.html)を54方式に更新。主語先の1,152件を再計算し、全5,184件をChromeの2画面幅で確認。実写16問のうち、方式のどれかで上位3件に対象があったのは11問、経路は4問。規則、主語先、検索、画面の計29テスト合格。
+
+PID 15856、284/1,854工程終了。C02の `scope-grid-Q-t0-d0-b20-v1` で6枚の提案完了、DINO実行中。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。最初の採点後に `.local/sgg-env/Scripts/python.exe -B experiments/016/scope_grid/checkpoint.py scope-grid-Q-t0-d0-b20-v1 --save`、同じコマンドの保存なしで再照合する。

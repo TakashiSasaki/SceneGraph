@@ -1,5 +1,5 @@
 # 1枚の写真から収納場所と個数を復元する
-[基本14方式の結果と方向の診断](BASE_RESULTS.md) ｜ [DINOの語彙と関係を追加した結果](vocabulary/README.md)
+[主語先の追試](subject_order/RESULTS.md) ｜ [親の絞り込み](resolve/RESULTS.md) ｜ [54方式の比較画面](search/inspect/index.html) ｜ [基本14方式の結果と方向の診断](BASE_RESULTS.md) ｜ [DINOの語彙と関係を追加した結果](vocabulary/README.md)
 
 [24枚の点検画面](gallery.html) ・ [実写の審査票](review.tsv) ・ [固定した質問](evaluation/queries.jsonl) ・ [各画像の作者・出典への対応](panel/catalog.jsonl) ・ [実験全体](../../REMAINING.md)
 

@@ -78,6 +78,12 @@ window.addEventListener("load",function(){
     check(!$("ranks").children.length&&imageOkay(),"abstain")
     $("question").value="p03";$("method").value="transfer/Q+D/plain";$("policy").value="top1";update()
     check($("evidence").textContent.includes("異なる経路"),"wrong route")
+    if(Object.hasOwn(data.methods,"subject/Q+G+D/plain")){
+      for(const [q,key] of [["p05","指定区間が一致"],["p11","指定区間が一致"],["p10","判定には確認が必要"],["p15","異なる経路"]]){
+        $("method").value="subject/Q+G+D/plain";$("question").value=q;update()
+        check($("evidence").textContent.includes(key),"subject-order "+q)
+      }
+    }
     $("method").value="all/R1-G";$("question").value="p01";update()
     check($("summary").textContent.includes("打ち切り"),"failure")
     check(document.documentElement.scrollWidth<=window.innerWidth,"scroll")
