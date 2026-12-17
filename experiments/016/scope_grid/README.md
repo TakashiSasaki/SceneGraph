@@ -14,3 +14,24 @@
 ## 再現
 
 リポジトリ直下から `.local/sgg-env/Scripts/python.exe -B experiments/016/scope_grid/test_grid.py -v` で一時台帳の試験。次に同じ場所の `grid.py check` で登録を照合する。開発キューが既存の2実行と照合を終えた後に、上記の順で実行する。各条件の `score.py 実行名 --save` が終わってから、`score.py all --save` と `score.py all` で全ファイルを再確認する。新しい環境で入力、親とモデルを用意して初回登録するときだけ `grid.py freeze` を実行する。
+
+## 完了した実行から経路の欠け方を確認する
+
+新しい推論を待つ間に、[中間集計](checkpoint.py)で採点まで終わった実行だけを独立に再計算する。各実行の `reports/実行名/receipt.json` が必要。台帳・生データ・登録済み集計と照合した後、`checkpoints/実行名/` に画像別の `objects.jsonl.gz`、6枚分の `summary.tsv`、ハッシュの `proof.json` を保存する。全72条件完了時の `score.py all` も実施する。
+
+- 位置は可視マスクの外接枠にIoU 0.50以上で1対1対応。種類を要求するときは、同じ種類の中で改めて1対1対応させる。[C01の位置を固定してから名称を見る表](../stage_audit/RENDER_RESULTS.md)とは割り当てが異なる。複数の枠が重なる場面では数値が変わる。
+- `pool_box` は関係判定前、`generated_box` は途中までの生成を含む判定後、`position_matches` は完成した出力だけから得た位置の一致。各段階で対応を計算し直す。分母はいずれも72。途中出力の位置が多くても成功とはしない。候補の不足と関係判定の未完了は併発し得る。
+- 66本の直接の親子を、未完了、両端の位置不足、両端の種類不足、向きを変えても該当の辺なし、逆向きだけ、一致に分ける。両端の種類が一致する対応を優先。正逆が両方ある場合も、登録済みの `hits` は一致。位置だけの関係は `box_edges` で別集計。
+- さらに「物品→内箱→外箱」のように `inside` が連続する32区間で、各段の親が一意で逆向きの同じ関係も出していない場合だけ `two_box`（位置）と `two_typed`（位置と種類）に加算。正解の端点が見えている区間に限る。部屋までの全経路や時系列の正解は別試験。
+
+~~~powershell
+$py = '.local/sgg-env/Scripts/python.exe'
+$d = 'experiments/016/scope_grid'
+& $py -B "$d/test_checkpoint.py"
+& $py -B "$d/checkpoint.py" status
+# status が ready for replay と表示した実行名を指定
+& $py -B "$d/checkpoint.py" scope-grid-Q-t0-d0-b20-v1 --save
+& $py -B "$d/checkpoint.py" scope-grid-Q-t0-d0-b20-v1
+~~~
+
+`status` は保存済みの台帳と集計のハッシュで確認する。各実行の再計算は生の応答まで再検証する。

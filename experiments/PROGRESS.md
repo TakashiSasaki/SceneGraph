@@ -881,3 +881,9 @@ PID 15856、274/1,854工程終了。dinoのQwenは955/3,757、うち63再利用�
 278/1,854工程終了。[DINOの4方式](015/order_check/DINO.md)は7,301要求中7,202件が新規、99件再利用。前段も含めた9,091参照、8,869実試行、160グラフの保存と照合が完了。Gemmaが列挙した物体にDINOを足した場合、主語を先に生成すると指定正例の一致が2→19/40。両方1辺だけ返したペアで意味が逆になったのはQwen 249/320、Gemma 476/520。追加公開注釈・値の並び・単体との差の再計算一致。関連8テスト合格。
 
 PID 15856。収納写真の `016/still_storage/subject_order/infer.py Q` が566/4,078正常、Gemmaは次。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次は元の生成、単純反転、主語先の864グラフと質問の根拠を照合。キューの採点終了後に `.local/sgg-env/Scripts/python.exe -B experiments/016/still_storage/search/search_saved.py subject --save` と保存なしの再計算を行う。
+
+### 2026年12月17日 13:00 JST　多段収納の採点を事前確認
+
+[切り分け比較C02](016/scope_grid/README.md)の24実行・72条件・432出力の登録と、再利用する2実行の4,791処理を照合。対象の48出力を再計算し、完了10、未完38。C02の新規実行はまだ始めていない。各段の親が1つで逆向きの同一関係がない2段の入れ子32区間も追えるようにした。登録の4テストと追加6テスト合格。
+
+開発キューは278/1,854工程終了。PID 15856で収納24枚の主語先のQwenが1,464/4,078正常。Gemmaの後に採点と照合を行う。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。C02の個別採点後は `.local/sgg-env/Scripts/python.exe -B experiments/016/scope_grid/checkpoint.py status` で検証待ちの実行を確認。
