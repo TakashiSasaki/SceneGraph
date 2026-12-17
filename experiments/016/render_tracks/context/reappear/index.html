@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>移動した物を見つけ直せるか｜実験016</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f6f5;color:#1c3236;font:16px/1.55 system-ui,"Yu Gothic UI",sans-serif;margin:0 auto;max-width:1240px;padding:24px}
+h1{font-size:clamp(24px,3vw,32px);margin:.1em 0 .25em}h2{font-size:18px;margin:8px 0}
+small,footer{color:#42565b;font-size:14px}
+nav,header,section,div.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+nav{margin:18px 0}section{align-items:stretch}figure{margin:0;flex:1;min-width:0}
+select,button{font:inherit;max-width:100%;border:1px solid #9db1b0;border-radius:6px;padding:7px;background:white;color:inherit}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#005e5b;color:white}
+a{color:#00675f}img{width:100%;display:block}div.pic{position:relative;background:#d9dedf}svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+figcaption{overflow-wrap:anywhere;margin:4px 0 9px;font-size:14px}
+#status{font-weight:600;color:#005e5b}#status.warn{color:#91440c}
+main,article{background:white;border:1px solid #d0dcd9;padding:16px;border-radius:10px;margin:10px 0}
+footer{margin:18px 0}#methods button{text-align:left;flex:1;min-width:170px}#methods span{font-size:14px;display:block}
+#count{font-variant-numeric:tabular-nums}
+@media(max-width:730px){body{padding:12px}section{display:block}#methods button{min-width:130px;font-size:14px}nav{gap:6px}}
+</style>
+</head>
+<body>
+<small>実験016　／　合成24配置　／　Grounding DINO Tiny　0.20</small>
+<h1>移動した物を見つけ直せるか</h1>
+<div>移動119組のうち、移動前後で検出したのは56組。色の分布で照合すると18組が先頭、33組が上位3件に入りました。</div>
+<nav>
+<select id="filter" aria-label="絞り込み">
+<option value="all">移動した全組</option><option value="win">色分布で先頭に改善</option>
+<option value="loss">色分布で先頭から脱落</option><option value="missing">片方以上が未検出</option>
+<option value="change">直接の親が変化</option><option value="gap">閉じた容器から再出現</option>
+</select>
+<select id="item" aria-label="対象と時点"></select>
+<button id="prev">前へ</button><span id="count"></span><button id="next">次へ</button>
+</nav>
+<div class="bar" id="methods" aria-label="照合方法"></div>
+<main>
+<header><h2 id="title"></h2><label><input id="truth" type="checkbox" checked>正解位置を白い点線で表示</label></header>
+<section id="photos"></section>
+<div id="status" role="status"></div>
+</main>
+<article><strong>移動後の候補を確認</strong><div id="candidates" class="bar"></div></article>
+<footer>青い枠は移動前の検出、橙色の枠は選択した候補です。白い点線は正解マスクから取った可視範囲です。順位の判定は保存済みの位置対応に基づきます。名称と親の表示は正解台帳から取得し、順位の計算には使っていません。画像を押すと原寸で開きます。<br>
+<a href="RESULTS.md">比較結果</a>　<a href="reports/transitions.tsv">72条件の集計</a>　<a href="reports/proposals.tsv">別個体への誤接続</a></footer>
+<script src="move-data.js"></script>
+<script src="viewer.js"></script>
+</body></html>
