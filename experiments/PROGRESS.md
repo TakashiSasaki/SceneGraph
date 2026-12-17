@@ -887,3 +887,9 @@ PID 15856。収納写真の `016/still_storage/subject_order/infer.py Q` が566/
 [切り分け比較C02](016/scope_grid/README.md)の24実行・72条件・432出力の登録と、再利用する2実行の4,791処理を照合。対象の48出力を再計算し、完了10、未完38。C02の新規実行はまだ始めていない。各段の親が1つで逆向きの同一関係がない2段の入れ子32区間も追えるようにした。登録の4テストと追加6テスト合格。
 
 開発キューは278/1,854工程終了。PID 15856で収納24枚の主語先のQwenが1,464/4,078正常。Gemmaの後に採点と照合を行う。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。C02の個別採点後は `.local/sgg-env/Scripts/python.exe -B experiments/016/scope_grid/checkpoint.py status` で検証待ちの実行を確認。
+
+### 2026年12月17日 13:08 JST　収納先を1件に絞る対照を追加登録
+
+[物品と収納先の規則](016/still_storage/resolve/PROTOCOL.md)は24枚×12方式×16通りの4,608グラフを推論の追加なしで調べる。登録と再読込のハッシュは `fb3f7c25696c70a5e79fb988aa315ea6c04d3d973172b8fd99674bfeccfdf8f9`。直接関係の正解が複数の親に埋もれる場合と、検索候補を正しく選べても経路がつながらない場合を分ける。元の288グラフを再現。規則10テスト、主語先の追試と生出力の照合9テスト合格。
+
+PID 15856、278/1,854工程終了。Qwen 2,396/4,078正常。Gemmaは次。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。両モデルの採点が完了後、保存と照合を `experiments/016/still_storage` の `subject_order/effects.py`、`resolve/evaluate.py`、`search/search_saved.py subject`、`search/inspect/build.py subject` の順で実施する。初回保存時だけ `--save` を付ける。
