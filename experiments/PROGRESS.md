@@ -869,3 +869,9 @@ PID 4088、render-stage-Q-v2のDが3/6枚終了。監視 `.local/sgg-env/Scripts
 Qwenは関係976要求中883正常、61形式不正、32打ち切り。再確認36正常。最終記録は正常18/36（グラフ9件、文字9件）。Gemmaは7/36。全6画像の直接親子66組でQwen単体の局所判定は再確認前2、後1、DINO併用は最終0。Qwenの併用の関係に10,175.5秒を要した。候補5,215枠の固定対応で両端があった65組は全て同じ要求で選べず、重複枠の別対応を許すと36組は同時に見えた。
 
 PID 15856、11:21:49から `015/field_order/send_order.py dino`。Qwen 195/3,757件、Gemma 0/3,544件の時点。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次はdinoの出力順の結果を保存・再計算した後に元の候補順と照合。自動で続く収納24枚のsubject_orderとscope_gridは手動で重ねて起動しない。
+
+### 2026年12月17日 11:33 JST　候補の重複をまとめる追加のCPU検証
+
+[合成144枚・延べ306入力の比較](016/stage_audit/SUPPRESSION.md)を再計算し、全ファイルのハッシュが一致。41テスト合格。開発用の多段収納6枚では、IoU 0.75でQwen照会の5,215枠が387枠、Gemma照会の837枠が184枠になり、位置一致は維持。Gemma照会・容器語の規則は164辺中41辺一致、両端の種類も一致は9辺。別の23配置では同じ処理で親となる容器などの対応が失われる。
+
+PID 15856、274/1,854工程終了。dinoのQwenは955/3,757、うち63再利用、正常以外0。Gemmaは次。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。出力順のdinoの保存と再集計が済んだら `.local/sgg-env/Scripts/python.exe -B experiments/015/order_check/score.py dino --save` と保存なしの再照合。
