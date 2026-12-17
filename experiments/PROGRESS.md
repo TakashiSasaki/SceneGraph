@@ -973,3 +973,9 @@ A09[方向別96行](016/render_tracks/context/reports/directions/totals.tsv)・[
 関係判定前はQwen単体470枠で位置69・種類47/72件。四隅を見せない同深さより種類の一致が6件増えたのは全て箱。中身の物品は位置18/20件、種類4/20件。DINO併用は9,113枠で位置71・種類41/72件。物品の位置20/20件で種類が合ったのはボトル1件。途中の生成で物品から直接の正しい収納関係はどちらの方式にもなかった。
 
 PID 15856、306/1,854終了。0.30を同じ保存済みDINO出力から再構成し、関係を判定中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。採点完了後は `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t1-d0-b30-v1 --save`、`grid_pairs.py Q 1 0 --save`、`by_object.py Q 1 0 --save` と保存指定なしの再計算。
+
+### 2026年12月18日 04:58 JST　四隅を加え再分割しないQwenで両しきい値を検証
+
+[初期タイルの対比較](016/scope_grid/RESULTS.md)で8,373件を再現し、78組の比較と[容器・物品別](016/scope_grid/OBJECT_RESULTS.md)の432件を検算。C02は8/24実行、24/72条件、144/432グラフで完成28。今回の全36グラフが未完成。0.30にするとDINO併用の関係判定が1,524→932件、候補の位置71・種類41件は同じで物品の種類は1/20件のまま。列挙の上限と判定のID重複・繰り返しを別に数えた。
+
+PID 15856 は308/1,854終了、四隅ありで再分割1段のQwenを実行中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次の採点後に `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t1-d1-b20-v1 --save` と保存指定なしで照合。0.30の後に同じ確認と `grid_pairs.py Q 1 1`、`by_object.py Q 1 1`。両方とも初回のみ保存指定。
