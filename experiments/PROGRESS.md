@@ -951,3 +951,11 @@ A09の[24配置×32条件](016/render_tracks/context/RESULTS.md)を検算。全3
 A09[方向別96行](016/render_tracks/context/reports/directions/totals.tsv)・[個体別2,304件](016/render_tracks/context/reports/directions/instances.jsonl.gz)を再生成した。外観と親を使い0.20で近接する2枚を追うと、文字なしで391/403組、文字ありで393/403組が分離。物品・容器に別IDが混入した軌跡は2→0本。全32条件で方向による集計の差なし。異時点の候補を確定履歴に加えていないことを検査。
 
 [台帳照合の第6版](016/coverage_plan/snapshot06/README.md)にA09と全写真横断の保存結果を追加。全6テスト合格。正式保存は初期タイルなしの3組が揃ってから。PID 15856で299/1,854終了、2段0.30の関係判定を継続。監視・再計算は17:56の項。
+
+### 2026年12月17日 19:30 JST　Qwenの初期タイルなしを再集計
+
+[C02の再分割2段](016/scope_grid/RESULTS.md)でしきい値0.30の578記録を原出力と照合し、初期タイルなしの6実行18条件を検算。1段から2段で単体は同じ1枚が完成し、全景で種類一致18→25、局所で18→24件。DINO併用の候補の一致は位置71・種類41件のまま。完成28/108グラフ、種類込みの正しい直接関係・2段連続の包含は0。
+
+[第6版・最初の3組](016/coverage_plan/reports/progress-06/03/REPORT.md)は212ファイルと501条件を確認し同じハッシュで再計算。保存済みの出力を確認できた開発行は72→77/270、独立231行は保留。再現は `experiments/016/coverage_plan/snapshot06/audit06.py replay --blocks 3`。静止画の範囲・深さの検証と動画のK2照合を区別。
+
+キューは301/1,854終了。PID 15856、Qwen初期タイルあり・再分割なし0.20を進行中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次の採点後は `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t1-d0-b20-v1 --save` と再計算。0.30も同様に検証し `grid_pairs.py Q 1 0 --save`。6組終了後に `audit06.py create --blocks 6` と再計算。
