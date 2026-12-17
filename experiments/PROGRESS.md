@@ -959,3 +959,9 @@ A09[方向別96行](016/render_tracks/context/reports/directions/totals.tsv)・[
 [第6版・最初の3組](016/coverage_plan/reports/progress-06/03/REPORT.md)は212ファイルと501条件を確認し同じハッシュで再計算。保存済みの出力を確認できた開発行は72→77/270、独立231行は保留。再現は `experiments/016/coverage_plan/snapshot06/audit06.py replay --blocks 3`。静止画の範囲・深さの検証と動画のK2照合を区別。
 
 キューは301/1,854終了。PID 15856、Qwen初期タイルあり・再分割なし0.20を進行中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次の採点後は `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t1-d0-b20-v1 --save` と再計算。0.30も同様に検証し `grid_pairs.py Q 1 0 --save`。6組終了後に `audit06.py create --blocks 6` と再計算。
+
+### 2026年12月17日 19:36 JST　位置の一致と中身の名前を分けた診断
+
+[Qwen・初期タイルなしの18条件](016/scope_grid/OBJECT_RESULTS.md)で、6枚×条件ごとに72対象を候補・生成・完成の各段階で照合。DINO併用1段以上の候補は物品の位置20/20件、種類を先に限定すると1/20件、位置だけで先に対応してから種類を見ると0/20件。単体の2段の完成分で種類まで合った物品2件は同じボトルの2回の観測。診断4テストが合格し、3組で再計算が一致。
+
+キューは301/1,854終了、初期タイルあり・再分割なしの提案が進行中。次の操作は19:30の項に加え、両しきい値を照合した後に `experiments/016/scope_grid/by_object.py Q 1 0 --save` と保存指定なしの比較。
