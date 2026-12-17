@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:">
+<title>24枚の収納写真から探す</title>
+<link rel="stylesheet" href="catalog.css">
+</head><body>
+<header><div class="wrap row"><b>実験 016　/　収納記録</b><a href="../inspect/index.html">1枚ずつ見る ↗</a></div></header>
+<main class="wrap">
+<h1>24枚の収納写真から探す</h1>
+<p class="sub">同じ物が別の場所にも写っているとき、何番目に見つかるか。保存済みのグラフを使った開発試験です。</p>
+<section class="bar" aria-label="検索条件">
+<div class="wide">
+<label>探したい物を選ぶ<select id="query"></select></label>
+<label>グラフの作成方法<select id="method"></select></label>
+</div>
+<div class="narrow">
+<label>手がかり<select id="cue"><option value="parsed">固定の指定</option><option value="color">位置と色を併用</option><option value="strict">指定の色・文字が必須</option></select></label>
+<label>表示件数<select id="count"><option value="1">1件</option><option value="3" selected>3件</option><option value="10">10件</option></select></label>
+<div class="choices"><label><input type="checkbox" id="boxes" checked>枠を表示</label>
+<label><input type="checkbox" id="truth">参照と照合</label></div>
+</div>
+</section>
+<div class="row order" role="group" aria-label="候補の並べ方">
+<button data-order="plain">通常の順</button><button data-order="spread">写真を分散</button><button data-order="linked">経路を優先</button>
+</div>
+<p id="explain"></p>
+<div class="row output" aria-live="polite"><h2 id="headline">検索結果を読み込んでいます</h2><span id="counts"></span></div>
+<p id="warning" role="alert" hidden></p>
+<section id="evidence" hidden aria-label="参照物と照合した結果"></section>
+<section id="cards" aria-label="順位と根拠画像"></section>
+<footer>
+<b>読み方</b>
+<p>青緑の実線が候補の物品、黄色の破線が経路上の相手です。写真を押すと原寸、参照と照合すると指定対象の順位と1枚ごとの検証画面を開けます。候補なしの場合も物品の不在は確定しません。</p>
+<p>Q は Qwen、G は Gemma、D は Grounding DINO Tiny です。主語先は関係を判定する際に物品側から答えます。plain は追加探索なし、recover は見逃しの追加探索ありです。追加語の診断では、参照を見た後に語彙を増やしました。</p>
+<p>全24枚の中を、固定の20種類の質問で検索します。同じ問いに複数の参照物があるため、対象は計24個です。実写は注釈のある区間だけを比較し、仮の参照を含みます。未確認の案内には別の正解もあり得ます。</p>
+<details><summary>記録と集計</summary><p id="proof"></p><a href="reports/summary.tsv">範囲や手がかりを変えた集計表</a> · <a href="README.md">検証結果と再現手順</a></details>
+</footer>
+</main>
+<script src="catalog-data.js"></script><script src="catalog-view.js"></script>
+</body></html>
