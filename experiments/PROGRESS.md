@@ -931,3 +931,9 @@ PID 15856、295/1,854工程終了、しきい値0.30の関係を実行中。`.lo
 [全24枚の検索画面](016/still_storage/search/across/index.html)・[結果と再現コマンド](016/still_storage/search/across/README.md)・[登録と試行の照合](016/still_storage/search/across/reports/receipt.json)。54方式の1,296グラフのうち正常951、失敗345を含めて計画46,656対象、同一質問をまとめた42,768検索を再計算し保存結果と一致。重複するP7ボトルは5対象。実写16問のQwen＋DINO→Gemma主語先の経路一致は写真指定で3、全24枚で2、経路優先で3。全体検索で残る要確認は22→26件。仮参照との照合。合成8件は検索前の個体の対応が0。9テスト・画面用出力の再現・Chromeの2画面幅で24原本と表示切替を確認。
 
 PID 15856 は295/1,854終了。C02の0.30の関係判定は17:21に131件が終端、次の要求が実行中。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`、次の再計算は17:01の項。501行との[照合手順](016/coverage_plan/snapshot06/README.md)のテスト6件が合格。両しきい値の照合が3組揃ったら `audit06.py create --blocks 3` と `replay --blocks 3`。
+
+### 2026年12月17日 17:56 JST　初期タイルなしの1段を両しきい値で照合
+
+静止画C02の[1段の対比較](016/scope_grid/RESULTS.md)を保存・再計算した。DINOのしきい値を0.20→0.30にしても候補の位置71/72件・種類41/72件を維持。併用時の関係判定554→314件、完成1→2/12グラフ、種類まで合う直接関係0/66本。単体の2条件も含む計36グラフで完成9・未完成27。2段0.20は[既存実行の照合](016/scope_grid/checkpoints/render-stage-Q-v2/)で全3,681件から対象4条件を確認。照合済み5/24実行、16/72条件、96/432グラフ。
+
+キューはPID 15856、299/1,854工程が終了し、Qwenの2段0.30の関係判定中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。採点後は `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t0-d2-b30-v1 --save` と `grid_pairs.py Q 0 2 --save` を実行して保存指定なしでも照合。次は501行の台帳照合（3組）と初期タイルあり。
