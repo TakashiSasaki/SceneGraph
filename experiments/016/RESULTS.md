@@ -22,6 +22,8 @@
 
 ## 収納関係を判定する前の絞り込み
 
+[多段収納の6枚を段階ごとに比較](stage_audit/RENDER_RESULTS.md)。単体のQwenは物品列挙で位置66/72、名称15/72。局所での関係一致は再確認前2/66、再確認後1/66。GemmaとQwenの両方で、DINO併用の最終グラフに正しい直接の関係は残らなかった。
+
 [入れ子の合成1配置](stage_audit/PARENT_CONTEXT.md)ではGemma→DINO→Gemmaで位置が両端で一致した62組のうち、実際の最初の関係判定で同じ要求に入ったのは4組。補助に使う種類情報がない。[並べ替えと囲う枠の補助](stage_audit/LAYOUTS.md)で35組まで同時に提示できる計算になるが、辺の正答は別に測る必要がある。
 
 [別の23配置・138枚](stage_audit/OTHER_LAYOUTS.md)で種類情報があるDINO候補を使うと、この案は通常閾値で394→380組、低閾値で567→571組。低閾値では箱内が25組増えて上に載る物は21組減った。両端位置がそろったのは低閾値でも643/2,339組で、対応する名前も一致したのは19組。単に並べ替えても本棚などの候補不足は解消できない。
@@ -41,6 +43,6 @@
 
 ## 残る試験
 
-[記録時点の501行の監査](coverage_plan/reports/progress-05/REPORT.md)と[現在の進捗](../PROGRESS.md)を併読する。元の501行、実際に呼ぶ処理、画像や質問の数は異なる。開発試験は[段階ごとの出力](stage_audit/README.md)、[分割処理](stage_audit/BRANCH_COST.md)、[関係の出力順](still_storage/subject_order/PROTOCOL.md)、[撮影範囲の変更](scope_grid/README.md)と動画の残りを追跡中。
+[記録時点の501行の監査](coverage_plan/reports/progress-05/REPORT.md)と[現在の進捗](../PROGRESS.md)を併読する。元の501行、実際に呼ぶ処理、画像や質問の数は異なる。合成の[段階別比較](stage_audit/RENDER_RESULTS.md)は再照合済み。開発試験は[関係の出力順](still_storage/subject_order/PROTOCOL.md)、[撮影範囲の変更](scope_grid/README.md)と動画の残りを追跡中。
 
 [独立評価](PLAN.md)に必要な8場面各3配置での3時点の実写、物品と容器の台帳、未使用の240問、独立した審査がそろっていない。公開実写や合成だけで独立231条件の合格、検出95%、所在・時刻Top 1の90%、誤案内2%以下を宣言できない。目標値は[計画時の仮の目安](../ROADMAP.md)。

@@ -861,3 +861,11 @@ PID 4088、render-stage-Q-v2のDが3/6枚終了。監視 `.local/sgg-env/Scripts
 271/1,854工程終了。PID 4088、08:17:02からrender-stage-Q-v2のverify。2,363件のDINO照会はすべて正常、統合後は延べ5,215候補。単体18組、併用438組で関係を判定中。監視 `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次に同じPythonで `experiments/016/stage_audit/` の `partial_graphs.py Q --save`、`parent_context.py Q --save`、`layouts.py Q --save`、`relation_splits.py Q --save` を順に実行し保存なしで検査する。自動キューの `collect_stage.py` は手動で二重起動しない。
 
 [候補の提示順](016/stage_audit/LAYOUTS.md)はGemma・DINOで親子の同時提示4→35/66、箱内2→26/44。正解数の改善とは区別する。[別の23配置](016/stage_audit/OTHER_LAYOUTS.md)では種類を使えるDINOの従来方式を置き換えても通常閾値で394→380組、低閾値で567→571組。全体に共通の変更は採らない。別の23配置で検出の元台帳・採点と414件を突合、再計算一致。関連29テスト合格。
+
+### 2026年12月17日 11:26 JST　合成C01の推論・採点・再照合が終了
+
+274/1,854工程終了。Qwenのverifyは11:17:21に終了。11:18:14、集計で別処理から取得した最終グラフが集計対象に入らずKeyError。停止前の[署名](016/stage_audit/reports/before-final-fix/render/audit.json)と既存3ファイルを保全。[修正](016/stage_audit/RENDER_RESULTS.md)後、11:19:48に失敗した工程から再開。11:20の保存と11:21の再集計で150行・4,791件の記録が一致。両モデルとも部分採用、同時提示、並べ替え、再分割の記録が再計算と一致。35テスト合格。対象モデルの再実行はなし。
+
+Qwenは関係976要求中883正常、61形式不正、32打ち切り。再確認36正常。最終記録は正常18/36（グラフ9件、文字9件）。Gemmaは7/36。全6画像の直接親子66組でQwen単体の局所判定は再確認前2、後1、DINO併用は最終0。Qwenの併用の関係に10,175.5秒を要した。候補5,215枠の固定対応で両端があった65組は全て同じ要求で選べず、重複枠の別対応を許すと36組は同時に見えた。
+
+PID 15856、11:21:49から `015/field_order/send_order.py dino`。Qwen 195/3,757件、Gemma 0/3,544件の時点。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次はdinoの出力順の結果を保存・再計算した後に元の候補順と照合。自動で続く収納24枚のsubject_orderとscope_gridは手動で重ねて起動しない。

@@ -64,12 +64,15 @@ def render_score(rows,proof):
                     and result["run"]==row["run_id"],"different final prediction")
         else:
             result = variants.score(unit,row)
+        # The final staged graphs come from the independent variant scorer, not the branch above.
+        if row["level"]!="reading":
             graphs[c].append(result)
         result.update(meta=unit["meta"],condition=c,run=row["run_id"],source_ref=row["source_ref"],task=row["task_id"])
         details.append(result)
     summary = {k:render.summarize(v) for k,v in graphs.items()}
     if original:
-        require(all(v==summary[k] for k,v in baseline["results"].items())
+        require(set(baseline["results"])=={r["condition"] for r in rows if r["level"]=="final"}
+                and all(v==summary.get(k) for k,v in baseline["results"].items())
                 and baseline["reading"]==text,"different final summary")
     evidence = {}
     for name,methods in (("pilot-q-g-d-v1",BASELINE),("extended-r22-v1",[SINGLE])):
