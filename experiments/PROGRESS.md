@@ -991,3 +991,9 @@ PID 15856、310/1,854終了。Qwen初期タイルあり・再分割1段、0.20�
 [13,311記録](016/scope_grid/reports/scope-grid-Q-t1-d1-b20-v1/)と[24グラフ](016/scope_grid/checkpoints/scope-grid-Q-t1-d1-b20-v1/)を再生成して照合。C02は9/24実行、28/72条件、168/432グラフを照合済み。今回の関係判定は初回2,836＋追加170＝3,006件。うち形式不正196、打ち切り85。単体で画像末尾03と05の全景と局所が完成し、完成分で種類まで合った11件は両方式とも全て箱。0.20併用は候補の位置71/72、種類41/72、うち物品の種類は1/20件、最終12グラフは未完成だった。
 
 PID 15856、313/1,854終了。しきい値0.30で9,762件のDINO出力を再利用し、10,095枠、初回1,688組の関係判定中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。採点完了後に `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t1-d1-b30-v1 --save`、`grid_pairs.py Q 1 1 --save`、`by_object.py Q 1 1 --save` と保存指定なしでも照合する。
+
+### 2026年12月18日 23:28 JST　Qwen初期タイルあり・1段・0.30と計画の再点検
+
+[1,862記録](016/scope_grid/reports/scope-grid-Q-t1-d1-b30-v1/)を再計算し、[比較114対](016/scope_grid/pairs/Q-t1-d1/)と[延べ432対象](016/scope_grid/objects/Q-t1-d1/)を照合。10/24実行、30/72条件、180/432グラフの採点が一致し、完成は32/180。直近の6条件の4完成はいずれも単体で、物品の種類と位置の一致は0。併用の関係判定は0.20の2,896件から0.30の1,826件に減ったが、どちらも完成0/12。[結果](016/scope_grid/RESULTS.md)。第6版監査の `preview --blocks 5` は248ファイル、開発出力あり78/270、独立231行は全て保留。
+
+PID 15856で316/1,854工程が終了。2段のDINO実行中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次に0.20の採点完了後、同じPythonで `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t1-d2-b20-v1 --save` と保存指定なしで突合。0.30終了後も同様に照合し、`grid_pairs.py Q 1 2`、`by_object.py Q 1 2` と `experiments/016/coverage_plan/snapshot06/audit06.py create --blocks 6`、`replay --blocks 6` へ進む。
