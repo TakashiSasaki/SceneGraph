@@ -52,3 +52,7 @@
 [記録時点の501行の監査](coverage_plan/reports/progress-05/REPORT.md)と[現在の進捗](../PROGRESS.md)を併読する。元の501行、実際に呼ぶ処理、画像や質問の数は異なる。合成の[段階別比較](stage_audit/RENDER_RESULTS.md)は再照合済み。[関係の出力順](still_storage/subject_order/RESULTS.md)も再採点が一致した。現在は[画像の分割範囲と深さ](scope_grid/RESULTS.md)と動画の残りを追跡中。
 
 [独立評価](PLAN.md)に必要な8場面各3配置での3時点の実写、物品と容器の台帳、未使用の240問、独立した審査がそろっていない。公開実写や合成だけで独立231条件の合格、検出95%、所在・時刻Top 1の90%、誤案内2%以下を宣言できない。目標値は[計画時の仮の目安](../ROADMAP.md)。
+
+## 12月19日の再撮影と静止画の追試
+
+[合成160枚の再訪・移動・入替](revisit/RESULTS.md)と[名前の選び方](revisit/labels/RESULTS.md)を検証。0.20で各写真の候補数をそろえると物品は257→505/2,436。[実写16枚を含む比較](revisit/labels/photos/RESULTS.md)で、物品の種類と位置が合った件数の増加は仮注釈の部分に集中した。[移動後の100件](revisit/labels/continuity/RESULTS.md)では、全景と近景のどちらかで対象を指せた場合でも、移動先の経路まで一致するものはなかった。元の条件の独立評価には加算しない。

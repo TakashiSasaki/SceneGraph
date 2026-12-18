@@ -2,7 +2,8 @@
 import csv
 import unittest
 
-from evaluate_tracks import HERE, evidence as e, read, sha, rows
+from evaluate_tracks import HERE, evidence as e, read, sha
+import combine_views as cv
 
 
 def frame(ts=700):
@@ -53,11 +54,46 @@ class History(unittest.TestCase):
         self.assertEqual((z["n"],z["no_start"],z["answered"]),(1,1,0))
         self.assertEqual(r["state"],"no_start")
 
+    def test_two_views_support_a_path(self):
+        before=frame(0)
+        after=frame()
+        before["meta"]["frame_id"]="before"
+        after["meta"]["frame_id"]="after"
+        sol=dict(tracks={"before.a":"x","before.b":"y","after.b2":"y","after.d":"z"})
+        labels={("before","a"):"a",("before","b"):"b",("after","b2"):"b",("after","d"):"c"}
+        edges={("relations","before"):{"a":{("inside","b")}},
+               ("relations","after"):{"b2":{("on","d")}}}
+        route,proof=cv.merged([before,after],sol,edges)
+        path,verbs,status=e.trace("x",route)
+        self.assertEqual((path,status),(["x","y","z"],"returned"))
+        self.assertEqual(cv.validate(path,verbs,proof,"a",after,labels)[:2],(True,True))
+        labels["after","b2"]="different"
+        self.assertEqual(cv.validate(path,verbs,proof,"a",after,labels)[:2],(True,False))
+        sol["tracks"]["after.alt"]="x"
+        edges["relations","after"]["alt"]={("on","d")}
+        new,_=cv.merged([before,after],sol,edges)
+        self.assertEqual(e.trace("x",new)[-1],"ambiguous")
+
+    def test_newest_repeated_fact(self):
+        before=frame(0)
+        after=frame()
+        before["meta"]["frame_id"]="p"
+        after["meta"]["frame_id"]="q"
+        links=dict(tracks={"p.a":"x","p.b":"y","q.a":"x","q.b":"y"})
+        edges={("relations",f):{"a":{("on","b")}} for f in ("p","q")}
+        _,proof=cv.merged([before,after],links,edges)
+        self.assertEqual(proof["x","on","y"],["q","a","b"])
+
     def test_archives(self):
         proof=read(HERE/"source.json")
         self.assertEqual((proof["tasks"],proof["prefixes"],proof["reused_results"]),(3888,9072,432))
         for k,v in read(HERE/"assessment.json")["results"].items():
             self.assertEqual(sha(HERE/k),v)
+        extra=read(HERE/"views.json")
+        self.assertEqual(extra["queries"],386208)
+        self.assertEqual(extra["input"],sha(HERE/"assessment.json"))
+        for name,h in extra["outputs"].items():
+            self.assertEqual(sha(HERE/name),h)
         with (HERE/"last.tsv").open(encoding="utf8") as f:
             entries=[r for r in csv.DictReader(f,delimiter="\t") if r["role"]==r["scene"]==r["change"]=="all"]
         self.assertEqual(len(entries),162)
