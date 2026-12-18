@@ -3,6 +3,10 @@ import argparse
 from pathlib import Path
 import sys
 
+if __name__ == "__main__" and sys.argv[1:] == ["run"]:
+    from rv_cpu import prepare
+    prepare()
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import cpu_detection as cpu
@@ -44,7 +48,7 @@ def sampling(group):
     require(len(r.VOCAB) == 5 and all(q.count(".") == 10 for q in r.VOCAB), "changed vocabulary")
     return dict(run="cpu2-"+run_id(group), split="synthetic_development", photos=rows,
                 conditions=D, queries=r.VOCAB, weights=sha(cpu.ASSETS),
-                proof=digest(proof), script=sha(Path(__file__)),
+                proof=digest(proof), script=sha(Path(__file__)), startup=sha(HERE/"rv_cpu.py"),
                 detection_tasks=800, record_tasks=640)
 
 
