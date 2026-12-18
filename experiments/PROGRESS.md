@@ -1033,3 +1033,9 @@ GPUキューは既存のPID 15856で317/1,854工程終了。C02はQwen、初期�
 00:21にCPU版 `016/runs/cpu2-revisit-v1` で30/800要求、24/640グラフが正常。読込失敗1回の後に推論が2回停止したが、両方とも中断記録を保持して再試行に成功。PID 11048が続行。停止を確認した場合だけ `.local/sgg-env/Scripts/python.exe -B -X utf8 -u -X faulthandler experiments/016/revisit/start_cpu.py detect`。終了後は同じコマンドの引数を `score --save`、`score` とし、続けて `track_infer.py`、`track_score.py` をそれぞれ初回は `--save`、次は指定なしで実行する。事前登録と実験結果を区別する。
 
 GPUは既存PID 15856、317/1,854工程済み。00:20にQwenの初回219/5,618組、再分割追加6件の終了を確認。
+
+### 2026年12月19日 00:30 JST　開発8枚の人手時間の準備
+
+[旧014の3方式と015のGemma単体・DINO補完](015/review_timing/README.md)の審査票を準備。5方式322件の出所を231項目に整理。014生出力の自己参照77件と、015で既に除外した35件を区別。6テストが合格。実画面はブラウザのローカルファイル制限で未確認。人の判定・秒数は未取得。独立60枚の4,638件とは別に扱う。再検証は `.local/sgg-env/Scripts/python.exe -B experiments/015/review_timing/make_packet.py`。
+
+00:29時点でGPUはQwen初回259/5,618組、再分割追加8件まで終了。CPUはPID 11048、85/800検出と68/640後処理が正常。起動方法を変えた後は9分を越えて継続。再開は00:21の項を参照。
