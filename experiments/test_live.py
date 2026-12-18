@@ -35,6 +35,36 @@ class LiveTest(unittest.TestCase):
                 live.tasks(folder,mode,phase,subset)
             return output.getvalue()
 
+    def test_initial_groups(self):
+        cfg=dict(sources=[{"id":"a"},{"id":"b"}],batch=2,modes=["r5-global","r5-local"])
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            latest={}
+            for i,im in enumerate(("a","b")):
+                tid=str(i)*32
+                p=folder/"raw"/tid[:2]/tid/"output.json"
+                p.parent.mkdir(parents=True)
+                p.write_text(json.dumps({"result":{"nodes":[{}]*(3 if not i else 0)}}))
+                latest["r5-pool/"+im]=dict(stage="pool",state="finished",outcome="ok",selected_attempt_id=tid)
+            for group,status in (("0","finished"),("0.0","finished"),("0.1","running"),("1","planned")):
+                latest["r5-global/relationships/"+group+"/a"]=dict(stage="relationships",state=status,
+                                                                    outcome="truncated")
+            latest["r5-global/review/0/a"]=dict(stage="review",state="finished")
+            def render():
+                out=io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    live.initial_groups(folder,cfg,latest)
+                return out.getvalue()
+            self.assertIn("初回判定 1/4組 (25.0%)",render())
+            self.assertIn("追加判定 1件終了",render())
+            latest["r5-local/relationships/2/a"]=dict(stage="relationships",state="finished")
+            self.assertEqual(render(),"")
+            del latest["r5-local/relationships/2/a"]
+            p.write_text("{")
+            self.assertEqual(render(),"")
+            del latest["r5-pool/b"]
+            self.assertEqual(render(),"")
+
     def test_staged_proposals(self):
         cfg=dict(sources=[{"id":"a"},{"id":"b"}],conditions=["R1","R5"])
         data=[dict(task_id="proposed/a",stage="marker",state="finished"),

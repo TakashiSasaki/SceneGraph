@@ -128,6 +128,59 @@ def link_images(group):
         print(f"  全判定が終了した対象画像 {len(ids-pending)}/{len(ids)}枚（前段の欠測を含む）")
 
 
+def initial_groups(folder, cfg, latest):
+    """Count first calls from fixed pools; split calls are not known in advance."""
+    batch=cfg.get("batch")
+    modes=cfg.get("modes",[])
+    if not isinstance(batch,int) or batch<1 or not modes:
+        return
+    if not set(modes)<={"r1-global","r1-local","r5-global","r5-local","reading","ocr-reading"}:
+        return
+    limits={}
+    for prefix in ("r1","r5"):
+        relevant=[m for m in modes if m.startswith(prefix+"-")]
+        if not relevant:
+            continue
+        for src in cfg["sources"]:
+            key=src["id"]
+            pool=latest.get(prefix+"-pool/"+key,{})
+            attempt=pool.get("selected_attempt_id","")
+            if (pool.get("state")!="finished" or pool.get("outcome")!="ok" or
+                    not isinstance(attempt,str) or len(attempt)!=32 or
+                    any(c not in "0123456789abcdef" for c in attempt)):
+                return
+            try:
+                nodes=d.read(folder/"raw"/attempt[:2]/attempt/"output.json")["result"]["nodes"]
+            except (OSError, ValueError, KeyError, TypeError):
+                return
+            if not isinstance(nodes,list):
+                return
+            for mode in relevant:
+                limits[mode,key]=(len(nodes)+batch-1)//batch
+    total=sum(limits.values())
+    if not total:
+        return
+    base=extra=0
+    for k,t in latest.items():
+        if t["stage"]!="relationships":
+            continue
+        parts=k.split("/")
+        if len(parts)!=4 or parts[1]!="relationships":
+            return
+        mode,_,number,image=parts
+        indices=number.split(".")
+        if not indices[0].isdecimal() or int(indices[0])>=limits.get((mode,image),0):
+            return
+        if t.get("state") not in ("finished","reused"):
+            continue
+        if len(indices)>1:
+            extra+=1
+        else:
+            base+=1
+    print(f"  関係の初回判定 {base:,}/{total:,}組 ({100*base/total:.1f}%)  残り {total-base:,}組"
+          f"  再分割の追加判定 {extra:,}件終了（失敗を含む、再確認は別）")
+
+
 def staged_status(folder, latest, phase):
     """Use the same per-image completion markers as 016/staged.pending."""
     if not (folder/"manifest.json").exists():
@@ -156,6 +209,8 @@ def staged_status(folder, latest, phase):
                     ("relationships","関係"),("review","再確認"),("read","文字")):
         for_stage = [x for x in latest.values() if x["stage"]==k]
         count(title+"（累計）",for_stage,True)
+        if phase=="verify" and k=="relationships":
+            initial_groups(folder,cfg,latest)
 
 
 def tasks(folder,mode="core",phase=None,subset=None):
