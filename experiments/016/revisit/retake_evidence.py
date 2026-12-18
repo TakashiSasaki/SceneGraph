@@ -140,14 +140,43 @@ def summary(arc):
     attempts = list(arc.rows("attempts"))
     starts = {a["attempt_id"]:a for a in attempts if a["event"]=="start"}
     require(len(attempts)==2*len(starts) and starts.keys()==arc.ends.keys(), "open attempt")
+    previous = {}
+    failures = []
     for aid,a in starts.items():
-        require(all(arc.ends[aid][k]==a[k] for k in ("task_id","request_sha256","attempt_no")),
+        end = arc.ends[aid]
+        tid = a["task_id"]
+        require(all(end[k]==a[k] for k in ("task_id","request_sha256","attempt_no","retry_of")),
                 "different attempt "+aid)
-    require(len(arc.verified)==1440, "not all tasks verified")
+        prior = previous.get(tid)
+        require(a["retry_of"]==prior and
+                (not prior or (arc.ends[prior]["retryable"] and arc.ends[prior]["outcome"]!="ok"))
+                and a["attempt_no"]==(1 if not prior else starts[prior]["attempt_no"]+1)
+                and a["request_sha256"]==arc.tasks[tid]["request_sha256"],"wrong retry "+tid)
+        previous[tid]=aid
+        if end["outcome"]=="ok":
+            require(aid==arc.tasks[tid]["selected_attempt_id"],"unselected success "+tid)
+            continue
+        origin=arc.folder/"raw"/aid[:2]/aid
+        for artifact in end["output_artifact_ids"]:
+            rec=arc.art[artifact]
+            raw=(arc.folder/rec["path"]).resolve()
+            require(raw.parent==origin and rec["attempt_id"]==aid and rec["task_id"]==tid
+                    and digest([aid,rec["path"]])==artifact and sha(raw)==rec["sha256"]
+                    and raw.stat().st_size==rec["size"],"failed attempt artifact "+tid)
+        req=read(origin/"input.json")
+        out=read(origin/"output.json")
+        require(req==arc.evidence(tid)[0] and digest([arc.fp,req])==out["request_sha256"]==a["request_sha256"]
+                and out["outcome"]==end["outcome"] and out["duration_s"]==end["duration_s"],
+                "different failed request "+tid)
+        failures.append(dict(task=tid,attempt=aid,outcome=end["outcome"],began=a["utc"],
+                             recorded=end["utc"],duration_s=end["duration_s"],ref=end["log_ref"],
+                             selected=arc.tasks[tid]["selected_attempt_id"]))
+    require(len(arc.verified)==1440 and all(arc.tasks[t]["selected_attempt_id"]==a for t,a in previous.items()),
+            "not all tasks verified")
     return dict(files=arc.pin, config=arc.fp, plan=sha(SCHEDULE), records=len(arc.pred),
                 states=Counter(t["state"] for t in arc.tasks.values()),
                 attempts=Counter(e["outcome"] for e in arc.ends.values()),
-                retries=sum(a["attempt_no"]>1 for a in starts.values()),
+                retries=sum(a["attempt_no"]>1 for a in starts.values()),failures=failures,
                 events={name:sha(RUN/(name+".jsonl")) for name in ("model","checks")})
 
 
