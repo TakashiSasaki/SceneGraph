@@ -997,3 +997,9 @@ PID 15856、313/1,854終了。しきい値0.30で9,762件のDINO出力を再利�
 [1,862記録](016/scope_grid/reports/scope-grid-Q-t1-d1-b30-v1/)を再計算し、[比較114対](016/scope_grid/pairs/Q-t1-d1/)と[延べ432対象](016/scope_grid/objects/Q-t1-d1/)を照合。10/24実行、30/72条件、180/432グラフの採点が一致し、完成は32/180。直近の6条件の4完成はいずれも単体で、物品の種類と位置の一致は0。併用の関係判定は0.20の2,896件から0.30の1,826件に減ったが、どちらも完成0/12。[結果](016/scope_grid/RESULTS.md)。第6版監査の `preview --blocks 5` は248ファイル、開発出力あり78/270、独立231行は全て保留。
 
 PID 15856で316/1,854工程が終了。2段のDINO実行中。監視は `.local/sgg-env/Scripts/python.exe -B experiments/live.py`。次に0.20の採点完了後、同じPythonで `experiments/016/scope_grid/checkpoint.py scope-grid-Q-t1-d2-b20-v1 --save` と保存指定なしで突合。0.30終了後も同様に照合し、`grid_pairs.py Q 1 2`、`by_object.py Q 1 2` と `experiments/016/coverage_plan/snapshot06/audit06.py create --blocks 6`、`replay --blocks 6` へ進む。
+
+### 2026年12月18日 23:34 JST　実験計画の照合と2段の関係判定開始
+
+[計画と実績の差](PLAN_REVIEW.md)を保存し、[簡略版](REMAINING.md)にI6全編再探索を明記。015・016の事前登録とキューは変更なし。`.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/plan_check.py` で015固定36条件の初回と採用試行、追加対照込み717行、016の元501行、C02の登録81工程とキューの順序、終了までの時間と両しきい値検証済み5組を照合。照合用6テスト、進捗用17テストが合格。R5の語数確定時に容量を再点検する。
+
+PID 15856、317/1,854終了。初期タイルあり・深さ2・0.20は6枚のDINO 20,085件が全件正常、先行の照会語は330件中1件が形式不正。子PID 21684が関係判定の初回5,618組と必要な追加判定を実行。現在の操作と次の採点は23:28の項を参照。
