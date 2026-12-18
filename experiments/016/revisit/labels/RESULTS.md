@@ -49,3 +49,5 @@ $py = '.local/sgg-env/Scripts/python.exe'
 & $py -B -X utf8 experiments/016/revisit/labels/assess.py check
 & $py -B -X utf8 experiments/016/revisit/labels/test_labels.py
 ```
+
+[同じ18条件を実写16枚と合成8枚に適用した結果](photos/RESULTS.md)では、収納先を決める規則を2通りにし、先頭の候補が同点で入れ替わる影響も調べた。
