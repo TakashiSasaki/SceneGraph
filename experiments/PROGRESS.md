@@ -1163,3 +1163,9 @@ A04の[静止画の合意比較](016/still_storage/agreement/RESULTS.md)で原�
 [24グラフ](016/scope_grid/RESULTS.md)と654工程、[空欄の検証](016/scope_grid/response_check/empty/RESULTS.md)、[反復の検出](016/scope_grid/prefix/RESULTS.md)を再計算した。1件完成、23件未完成、正しい直接関係0。空欄を候補名で補うと種類は62→96件、物品0のまま、辺も復元すると複数親159→284件。05:27:20にDINOの327照会を使い直して0.30の関係98組へ。PID 15856、327/1,854工程。
 
 監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。次は0.30の採点終了後、04:32、04:39、05:00、05:13の再開手順を実行名 `scope-grid-G-t0-d0-b30-v1`、累計実行2・組数1で実施。
+
+### 2026年12月20日 05:49 JST　Gemma初回の対比較
+
+[0段の対比較](016/scope_grid/RESULTS.md)・[空欄](016/scope_grid/response_check/empty/RESULTS.md)・[候補配置](016/scope_grid/grouping/RESULTS.md)を再計算。0.30は0.20と比べ関係判定に要した時間が約34%減。両方とも同じ1枚の局所だけ完成、物品の種類一致0。両しきい値7組の照合は42/72条件、252/432グラフ、完成40件。284ファイル・62,442工程記録を検算。関連58テストに合格。
+
+329/1,854工程、PID 15856。05:47:54からGemma初期タイルなし・1段の提案。監視 `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。05:28の手順で `scope-grid-G-t0-d1-b20-v1` と0.30の判定・採点後に照合。実行数3・4、組名G-t0-d1、Gemma累計2組、台帳は `audit06.py preview --blocks 8`。
