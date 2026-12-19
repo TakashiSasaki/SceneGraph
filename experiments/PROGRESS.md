@@ -1193,3 +1193,9 @@ A04の[静止画の合意比較](016/still_storage/agreement/RESULTS.md)で原�
 [結果](016/scope_grid/RESULTS.md)と計画を再照合し、C02で54/72条件、324/432グラフ、完成44、正しい直接・2段とも0。320ファイル確認、関連75テスト合格。[入力の繰り返し](016/scope_grid/repeated_inputs/RESULTS.md)はGemma側6実行で処理時間の46.6%。正常分は全体の15.7%。公式の処理や独立再試行を省略しない。
 
 340/1,854工程、PID 15856。08:23:34からGemmaの初期タイルあり0段0.20。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。終了後は05:28の手順で `scope-grid-G-t1-d0-b20-v1` を検算し、応答と空欄の集計はGemma累計7実行。次に0.30を照合し、G-t1-d0の対比較、Gemma4組、台帳10組を確認。
+
+### 2026年12月20日 08:34 JST　C02で物体の遮蔽と位置誤差を確認
+
+[遮蔽と品名](016/scope_grid/visibility/RESULTS.md)で108件の投影を保存し、全景が元マスクと完全一致。物品は可視20件、隠れた22件。初めの9組で候補162件、最終324件、参照延べ5,832件を3水準で照合。元の物体別表とも324行が一致。7テスト合格。0.50→0.30で中身の種類一致が増える候補集合はなかった。
+
+340/1,854、PID 15856。実行中の初期タイルあり0段は08:27の手順で継続。C02全12組の照合完了後に `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/016/scope_grid/visibility/overlap.py 12 --save` と保存なしで検算する。
