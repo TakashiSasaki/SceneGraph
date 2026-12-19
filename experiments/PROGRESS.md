@@ -1187,3 +1187,9 @@ A04の[静止画の合意比較](016/still_storage/agreement/RESULTS.md)で原�
 [対比較](016/scope_grid/RESULTS.md)で48/72条件、288/432グラフ、完成42、302ファイル確認。[既存の0.20](016/scope_grid/checkpoints/render-stage-G-v2/summary.tsv)を再生した分も含めると17実行、52条件、312グラフ、完成43、直接関係0。[計画照合](plan_check.py)に個別の検算と合計を追加。8テスト合格。`checkpoint.py status` でも52条件と一致。
 
 338/1,854工程、PID 15856、08:03:21からGemmaの2段・0.30。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。終了後は05:28・07:50に記載の手順で `scope-grid-G-t0-d2-b30-v1`、累計6実行、G-t0-d2、Gemmaの3組目、台帳の9組目。次の初期タイルあり0段の処理を重ねて起動しない。
+
+### 2026年12月20日 08:27 JST　Gemmaの初期タイルなし6実行を照合
+
+[結果](016/scope_grid/RESULTS.md)と計画を再照合し、C02で54/72条件、324/432グラフ、完成44、正しい直接・2段とも0。320ファイル確認、関連75テスト合格。[入力の繰り返し](016/scope_grid/repeated_inputs/RESULTS.md)はGemma側6実行で処理時間の46.6%。正常分は全体の15.7%。公式の処理や独立再試行を省略しない。
+
+340/1,854工程、PID 15856。08:23:34からGemmaの初期タイルあり0段0.20。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。終了後は05:28の手順で `scope-grid-G-t1-d0-b20-v1` を検算し、応答と空欄の集計はGemma累計7実行。次に0.30を照合し、G-t1-d0の対比較、Gemma4組、台帳10組を確認。

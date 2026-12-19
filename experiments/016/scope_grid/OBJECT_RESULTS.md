@@ -68,3 +68,5 @@
 [0.20の候補](checkpoints/scope-grid-G-t0-d1-b20-v1/objects.jsonl.gz)。単体で0段から1段にすると中身の位置が0→6/20件、種類は0のまま。箱と机の種類はそれぞれ6→7、2→2件。併用では中身の位置17/20、種類0を維持。末尾04の単体再確認では[全景](../runs/scope-grid-G-t0-d1-b20-v1/raw/be/bee86a97c4694356b5cc3f43152fdd82/output.json)で n19 → inside → n17、[局所](../runs/scope-grid-G-t0-d1-b20-v1/raw/dc/dc3d7167990647ecb2025e59323a4ba0/output.json)で複数の親。0段と同じ箱である。
 
 1段の0.30も完成は末尾01の局所だけ。種類は6件全て箱。[2段の0.20](checkpoints/render-stage-G-v2/objects.jsonl.gz)では単体で中身の位置7/20、種類0。0・1・2段で物体全体の位置は29→40→42件、種類8→9→9件。DINO併用の中身の位置は17/20件、種類は0。
+
+[2段の0.30](checkpoints/scope-grid-G-t0-d2-b30-v1/summary.tsv)も0.20と同じく、完成した1グラフで位置が合う12件のうち種類まで合う6件は箱であった。初期タイルなしでは分割の深さやDINOの検出しきい値を変えても、位置と種類のそろった中身は見つけられなかった。
