@@ -45,3 +45,7 @@ $dir = 'experiments/016/revisit/labels/photos'
 & $py -B -X utf8 "$dir/sensitivity.py" check
 & $py -B -X utf8 "$dir/test_photos.py"
 ```
+
+### 12月20日の追加比較
+
+[50語の名前の選び方と不足14語を組み合わせた144方式](expanded/RESULTS.md)を追加。公開実写の所在の指定区間は最大5/16、先頭の同点順によらないのは3/16。対象写真と照会語を事後に選んだ探索的な結果である。
