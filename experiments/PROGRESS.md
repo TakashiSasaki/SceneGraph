@@ -1157,3 +1157,9 @@ A04の[静止画の合意比較](016/still_storage/agreement/RESULTS.md)で原�
 [入力の品名を使い直す4条件](016/scope_grid/response_check/empty/RESULTS.md)について5テスト合格。Qwenの初期タイルなし0段の0.20では、照合した144件のグラフと一致が全て保存済み対照と同じ。Gemmaは05:12:32時点で関係判定93/164組、44件の形式不正のうち41件に空欄。324/1,854工程、PID 15856を継続。
 
 04:32・04:39・05:00の再現手順に加えて、各実行の採点・応答検査後に `experiments/016/scope_grid/response_check/empty/empty_labels.py scope-grid-G-t0-d0-b20-v1` と同じフォルダーの `summarize_empty.py 1` を実行名・実行数に合わせ、初回 `--save` とその後の保存なしで検算する。
+
+### 2026年12月20日 05:28 JST　Gemma最初の0.20を照合
+
+[24グラフ](016/scope_grid/RESULTS.md)と654工程、[空欄の検証](016/scope_grid/response_check/empty/RESULTS.md)、[反復の検出](016/scope_grid/prefix/RESULTS.md)を再計算した。1件完成、23件未完成、正しい直接関係0。空欄を候補名で補うと種類は62→96件、物品0のまま、辺も復元すると複数親159→284件。05:27:20にDINOの327照会を使い直して0.30の関係98組へ。PID 15856、327/1,854工程。
+
+監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。次は0.30の採点終了後、04:32、04:39、05:00、05:13の再開手順を実行名 `scope-grid-G-t0-d0-b30-v1`、累計実行2・組数1で実施。
