@@ -11,6 +11,7 @@ from live import EXP, JOBS, QUEUE, rows, d
 
 sys.path.insert(0, str(EXP / "016/coverage_plan/snapshot06"))
 import audit06
+import evidence06
 
 STILL = EXP / "015"
 VIDEO = EXP / "016"
@@ -124,6 +125,64 @@ def grid_blocks(root):
     return found
 
 
+def score_totals(design, paired, read_one):
+    """Add verified checkpoints outside paired blocks, without counting any run twice."""
+    keys = [(v["run_id"], v["mode"]) for v in design]
+    require(len(set(keys)) == len(keys), "duplicate C02 mode")
+    groups = {}
+    for row in design:
+        block = "{model}-t{tiles}-d{max_depth}".format(**row)
+        groups.setdefault(block, {}).setdefault(row["run_id"], []).append(row)
+    blocks = {v["block"]: v for v in paired}
+    require(len(blocks) == len(paired) and blocks.keys() <= groups.keys(), "unexpected paired block")
+    all_runs = [r for g in groups.values() for r in g]
+    require(len(set(all_runs)) == len(all_runs), "run shared between grid blocks")
+    totals = Counter()
+    for k, group in groups.items():
+        if k in blocks:
+            p = blocks[k]
+            size = sum(int(x["frames"]) for batch in group.values() for x in batch)
+            require(size == int(p["graphs"]), "unexpected paired size")
+            totals.update(graphs=size, ok=int(p["ok"]), hits=int(p["hits"]), paths=int(p["paths"]),
+                          conditions=sum(map(len, group.values())))
+            continue
+        for run, batch in group.items():
+            data = read_one(run, batch)
+            if data is None:
+                continue
+            require([x["mode"] for x in data] == [x["mode"] for x in batch], "missing checkpoint modes")
+            for x, dsg in zip(data, batch, strict=True):
+                require(x["run_id"] == run and int(x["images"]) == int(dsg["frames"])
+                        and 0 <= int(x["ok"]) <= int(x["images"]), "bad checkpoint totals")
+                totals.update(graphs=int(x["images"]), ok=int(x["ok"]), hits=int(x["hits"]),
+                              paths=int(x["two_typed"]), conditions=1, unpaired=1)
+    return totals
+
+
+def checkpoint_totals(paired):
+    # The frozen pair audit already replays both sides of each completed block.
+    src = audit06.Sources()
+    reg = evidence06.C02 / "registration"
+    settings = evidence06.receipt(src, reg / "settings.json", "files", 3)
+    design = src.table(reg / "design.tsv")
+
+    def read_one(run, batch):
+        folder = evidence06.C02 / "checkpoints" / run
+        if not (VIDEO / folder / "proof.json").is_file():
+            return None
+        raw = src.table(folder / "summary.tsv")
+        selected = {(r["run_id"], r["mode"]): {k: r[k] for k in
+                    ("run_id", "model", "mode", "condition", "tiles", "max_depth", "box",
+                     "images", "ok", "hits", "two_typed")} for r in raw}
+        evidence06.run_proof(src, run, batch, settings, selected)
+        return raw
+
+    counts = score_totals(design, paired, read_one)
+    print(f"C02  単独で照合した分を含む採点 {counts['conditions']}/72条件  "
+          f"{counts['graphs']}/432グラフ  完成 {counts['ok']}  直接 {counts['hits']}  "
+          f"2段 {counts['paths']}  対比較待ち {counts['unpaired']}条件")
+
+
 def development(subset):
     blocks = grid_blocks(GRID)
     report = audit06.collect(len(blocks))
@@ -148,6 +207,7 @@ def development(subset):
     total = [sum(int(x[k]) for x in summary) for k in ("graphs", "ok", "tasks")]
     print(f"C02  両しきい値照合 {6*len(blocks)}/72条件  採点 {total[0]}/432  完成 {total[1]}"
           f"  工程記録 {total[2]}  照合元 {len(table(report['sources.tsv']))}ファイル")
+    checkpoint_totals(summary)
 
 
 if __name__ == "__main__":

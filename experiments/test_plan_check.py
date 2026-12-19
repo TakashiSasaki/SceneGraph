@@ -45,6 +45,35 @@ class PlanTests(unittest.TestCase):
         for ids in ({"q"}, {"b", "other"}):
             self.assertEqual(p.block_time(data, ids), "記録不足")
 
+    def test_unpaired_checkpoint(self):
+        rows = [dict(model="Q", run_id=f"r{n}", tiles="0", max_depth=str(n//2), frames="6",
+                     mode=f"mode{i}") for n in range(4) for i in range(2)]
+        paired = [dict(block="Q-t0-d0", graphs="24", ok="5", hits="3", paths="1")]
+        queried = []
+
+        def verify(name, cells):
+            queried.append(name)
+            if name == "r3":
+                return None  # no checkpoint yet
+            return [dict(x, images="6", ok="1", hits="2", two_typed="0") for x in cells]
+
+        stats = p.score_totals(rows, paired, verify)
+        self.assertEqual(queried, ["r2", "r3"])
+        self.assertEqual(dict(stats), dict(graphs=36, ok=7, hits=7, paths=1, conditions=6, unpaired=2))
+        paired.append(dict(block="Q-t0-d1", graphs="24", ok="2", hits="4", paths="0"))
+        counts = p.score_totals(rows, paired, lambda *_: self.fail("double counted a pair"))
+        self.assertEqual((counts["graphs"], counts["conditions"], counts["unpaired"]), (48, 8, 0))
+
+    def test_checkpoint_gaps_and_bad_sizes(self):
+        row = dict(model="G", run_id="test", mode="global", tiles="0", max_depth="1", frames="6")
+        for trials in ([], [dict(row, images="3", ok="1")], [dict(row, images="6", ok="7")]):
+            with self.assertRaises(ValueError):
+                p.score_totals([row], [], lambda *_: trials)
+        with self.assertRaises(ValueError):
+            p.score_totals([row, row], [], lambda *_: None)
+        with self.assertRaises(ValueError):
+            p.score_totals([row], [dict(block="G-t0-d1", graphs="2")], lambda *_: None)
+
     def test_gap(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
