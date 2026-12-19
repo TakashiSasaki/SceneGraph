@@ -9,6 +9,40 @@ import live
 
 
 class LiveTest(unittest.TestCase):
+    def gpu_report(self, readings, event="start"):
+        with TemporaryDirectory() as tmp:
+            now=live.datetime.fromisoformat("2026-12-19T11:30:00+00:00")
+            def at(age):
+                return (now-live.timedelta(seconds=age)).isoformat()
+            check=dict(event=event,utc=at(600),stage="verify")
+            payload=[json.dumps(dict(stage=stage,utc=at(age),values=values,
+                                     fields=["MiB","percent","C"]))+"\n"
+                     for age,stage,values in readings]
+            (Path(tmp)/"gpu.jsonl").write_text("".join(payload)+'{"utc":')
+            output=io.StringIO()
+            with contextlib.redirect_stdout(output):
+                live.gpu_status(Path(tmp),check,now)
+            return output.getvalue()
+
+    def test_gpu_window_and_invocation(self):
+        result=self.gpu_report([(601,"verify","7, 10, 86"),(500,"D","0, 0, 86"),
+                                (400,"verify","0, 0, 75"),(300,"verify","5, 90, 76"),
+                                (5,"verify","5, 96, 71"),(2,"verify","N/A, 99, 80")])
+        self.assertIn("測定平均 62.0%（3回）",result)
+        self.assertIn("直近5分 93.0%（2回）",result)
+        self.assertIn("最高76℃  最終測定5秒前",result)
+        self.assertIn("除外1件",result)
+        self.assertNotIn("更新を要確認",result)
+
+    def test_gpu_stale_or_missing(self):
+        readings=[(306,"verify","5041, 94, 75")]
+        result=self.gpu_report(readings)
+        self.assertIn("直近5分 測定なし",result)
+        self.assertIn("更新を要確認",result)
+        self.assertEqual("",self.gpu_report(readings,"end"))
+        self.assertEqual("",self.gpu_report([]))
+        self.assertIn("有効な測定なし",self.gpu_report([(1,"verify","5041, 101, 72")]))
+
     def render(self, rows, mode, phase=None, subset=None, config=None, predictions=(),
                stage=None, snapshot=None, inventory=()):
         with TemporaryDirectory() as tmp:

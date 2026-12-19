@@ -29,6 +29,44 @@ def stamp(utc):
     return datetime.fromisoformat(utc).astimezone(JST).strftime("%m/%d %H:%M:%S")
 
 
+def gpu_status(folder,check,now=None):
+    """Summarize device samples from this invocation only, never infer load from requests."""
+    if check.get("event")!="start" or not check.get("utc"):
+        return
+    start=datetime.fromisoformat(check["utc"])
+    now=now or datetime.now(JST)
+    samples=[]
+    skipped=0
+    for r in rows(folder/"gpu.jsonl"):
+        if r.get("stage")!=check["stage"]:
+            continue
+        try:
+            when=datetime.fromisoformat(r["utc"])
+            if not start<=when<=now:
+                continue
+            if r.get("fields")!=["MiB","percent","C"]:
+                raise ValueError
+            memory,load,temp=map(int,r["values"].split(","))
+            if memory<0 or not 0<=load<=100:
+                raise ValueError
+        except (KeyError,ValueError,TypeError,AttributeError):
+            skipped+=1
+            continue
+        samples.append((when,load,temp))
+    if not samples:
+        if skipped:
+            print(f"GPU 有効な測定なし（除外{skipped:,}件）")
+        return
+    recent=[u for t,u,_ in samples if now-t<=timedelta(minutes=5)]
+    last=max(t for t,_,_ in samples)
+    age=(now-last).total_seconds()
+    mean=sum(u for _,u,_ in samples)/len(samples)
+    window=f"{sum(recent)/len(recent):.1f}%（{len(recent)}回）" if recent else "測定なし"
+    print(f"GPU {check['stage']} 測定平均 {mean:.1f}%（{len(samples):,}回）  直近5分 {window}"
+          f"  最高{max(c for _,_,c in samples)}℃  最終測定{age:.0f}秒前"
+          +("（更新を要確認）" if age>30 else "")+(f"  除外{skipped:,}件" if skipped else ""))
+
+
 def pid_status(pid):
     if not pid or os.name!="nt":
         return "?"
@@ -284,6 +322,8 @@ def tasks(folder,mode="core",phase=None,subset=None):
         check=next(reversed(list(rows(folder/"checks.jsonl"))),None)
         if check and "stage" in check:
             print("直近の段階",check["stage"],check.get("event",""),stamp(check.get("utc")))
+            if mode!="staged" or check["stage"]==phase:
+                gpu_status(folder,check)
     if last:
         print("直近の要求",stamp(last["utc"]),last["task_id"],last["state"])
     if folder.joinpath("attempts.jsonl").exists():
