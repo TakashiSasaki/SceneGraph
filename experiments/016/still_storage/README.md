@@ -61,3 +61,5 @@ $d = 'experiments/016/still_storage'
 [大きさ・遮蔽・読み取りの確認方法](visibility/README.md) ｜ [DINOと本棚の分析](visibility/DETECTOR.md) ｜ [同じカメラで計測した全218個](visibility/pixels.tsv)
 
 [必要な物品と容器の枠がそろった質問](coverage/README.md)では、関係の作成以前の制約と、位置・種類がそろってからの失敗を区別する。
+
+[同じ候補に対するQwenとGemmaの合意](agreement/RESULTS.md)では、DINOの枠から両モデルが同じ支持関係を逆向きに答えた例と、品名の一致を求めると机が消えた例を確認した。
