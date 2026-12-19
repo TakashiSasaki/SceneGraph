@@ -1115,3 +1115,9 @@ PID 15856、320/1,854、0.30の初回1,121/3,452組、追加42件終了。次は
 ### 2026年12月20日 02:44 JST　Qwen初期タイルあり・2段・0.30の最終画像
 
 320/1,854工程。PID 15856、子7260、Qwen 5060。12月19日17:19から起動1回のまま。初回2,952/3,452組、追加126件終了。終了した3,078件中、形式不正175、打切り63。先の5枚10グラフは部分出力、残る6枚目の全景を実行中。GPU約5秒ごとの6,670回の平均92.3%。次は採点後に12月19日17:24・17:28の手順と20:55の起動照合を実施し、Gemmaの初期タイルなし0段を確認する。
+
+### 2026年12月20日 04:32 JST　入れ子のQwen全6組を再計算、Gemma開始
+
+04:16に0.30の判定終了、04:24に採点、04:30に再計算・入力照合まで終了。[3,634記録](016/scope_grid/reports/scope-grid-Q-t1-d2-b30-v1/)のうち関係判定3,598、形式不正195、打ち切り73。採点した12件は全て部分出力。[6組の台帳](016/coverage_plan/reports/progress-06/06/REPORT.md)は266ファイル、61,654記録で再現。C02全体で12/24実行、36/72条件、216/432グラフ。完成は単体30、併用の0.20で3、0.30で5の計38件。直接関係の正解0。[入力に親がなかった例](016/scope_grid/OPPORTUNITY_RESULTS.md)と[重複IDの追試](016/scope_grid/response_check/RESULTS.md)を照合。Qwenの新規16段階で起動計74.35秒、段階の合計211,084.69秒。関連49テストに合格。
+
+322/1,854工程。PID 15856、04:24:57にGemma初期タイルなし、0段の0.20へ移行。起動5.157秒。物品名を繰り返して4,096トークンで[打ち切られた例](016/runs/scope-grid-G-t0-d0-b20-v1/raw/31/31db133a988c450f868fa0091b1abbf6/output.json)あり。04:31:53に2枚目。次は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py` で確認し、採点後に `experiments/016/scope_grid/` の `checkpoint.py scope-grid-G-t0-d0-b20-v1` と `response_check/evaluate_response.py scope-grid-G-t0-d0-b20-v1` を初回 `--save`、続いて引数から保存指定を外して再計算。0.30も同じ手順後、`grid_pairs.py G 0 0`、`by_object.py G 0 0`、`opportunity.py G 0 0`、`alternate_ids.py G 0 0`、`response_check/compare.py G 2` で保存・再現、`experiments/016/coverage_plan/snapshot06/audit06.py preview --blocks 7` で確認。

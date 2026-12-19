@@ -56,3 +56,7 @@
 ## 12月19日の再撮影と静止画の追試
 
 [合成160枚の再訪・移動・入替](revisit/RESULTS.md)と[名前の選び方](revisit/labels/RESULTS.md)を検証。0.20で各写真の候補数をそろえると物品は257→505/2,436。[実写16枚を含む比較](revisit/labels/photos/RESULTS.md)で、物品の種類と位置が合った件数の増加は仮注釈の部分に集中した。[移動後の100件](revisit/labels/continuity/RESULTS.md)では、全景と近景のどちらかで対象を指せた場合でも、移動先の経路まで一致するものはなかった。元の条件の独立評価には加算しない。
+
+### 12月20日　合成の入れ子1配置でQwenの範囲・深さ・しきい値を照合
+
+[36条件、216グラフ](scope_grid/RESULTS.md)の完成は単体30/72、DINO併用0.20で3/72、0.30で5/72。直接の親との向き・種類・位置すべてが合う関係は0。[判定時の入力](scope_grid/OPPORTUNITY_RESULTS.md)と[重複IDの扱い](scope_grid/response_check/RESULTS.md)を別に確認。[第6版の6組時点](coverage_plan/reports/progress-06/06/REPORT.md)で開発270条件中78条件に該当する出力があり、独立231条件は実写と現物照合が不足している。
