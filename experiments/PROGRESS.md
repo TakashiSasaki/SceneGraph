@@ -1121,3 +1121,9 @@ PID 15856、320/1,854、0.30の初回1,121/3,452組、追加42件終了。次は
 04:16に0.30の判定終了、04:24に採点、04:30に再計算・入力照合まで終了。[3,634記録](016/scope_grid/reports/scope-grid-Q-t1-d2-b30-v1/)のうち関係判定3,598、形式不正195、打ち切り73。採点した12件は全て部分出力。[6組の台帳](016/coverage_plan/reports/progress-06/06/REPORT.md)は266ファイル、61,654記録で再現。C02全体で12/24実行、36/72条件、216/432グラフ。完成は単体30、併用の0.20で3、0.30で5の計38件。直接関係の正解0。[入力に親がなかった例](016/scope_grid/OPPORTUNITY_RESULTS.md)と[重複IDの追試](016/scope_grid/response_check/RESULTS.md)を照合。Qwenの新規16段階で起動計74.35秒、段階の合計211,084.69秒。関連49テストに合格。
 
 322/1,854工程。PID 15856、04:24:57にGemma初期タイルなし、0段の0.20へ移行。起動5.157秒。物品名を繰り返して4,096トークンで[打ち切られた例](016/runs/scope-grid-G-t0-d0-b20-v1/raw/31/31db133a988c450f868fa0091b1abbf6/output.json)あり。04:31:53に2枚目。次は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py` で確認し、採点後に `experiments/016/scope_grid/` の `checkpoint.py scope-grid-G-t0-d0-b20-v1` と `response_check/evaluate_response.py scope-grid-G-t0-d0-b20-v1` を初回 `--save`、続いて引数から保存指定を外して再計算。0.30も同じ手順後、`grid_pairs.py G 0 0`、`by_object.py G 0 0`、`opportunity.py G 0 0`、`alternate_ids.py G 0 0`、`response_check/compare.py G 2` で保存・再現、`experiments/016/coverage_plan/snapshot06/audit06.py preview --blocks 7` で確認。
+
+### 2026年12月20日 04:39 JST　親箱を一緒に渡す候補順を追加比較
+
+[主対象の並べ方5通りと補助2通り](016/scope_grid/grouping/RESULTS.md)。Qwen側1,080件と親子11,880件を再計算して確認。初回の判定回数を維持し、0.30併用で物品と親を同時に入力できる場合が0→5件に増えたが、全て同じ写真・ボトルだった。上限3枠の補助を使うため実行時間や精度は未測定。最初の集計は列名の重複で保存前に停止。旧台帳を残し列名を直して全条件の一致を検査、6テスト合格。
+
+Gemmaは322/1,854、2枚の候補を列挙し3枚目に進んだ。04:32の手順に加えて、各組の別ID照合後に `experiments/016/scope_grid/grouping/evaluate_groups.py G-t0-d0` と `summarize_groups.py G 1` を保存、再計算する。次の組は該当する組名と先頭からの組数を使う。
