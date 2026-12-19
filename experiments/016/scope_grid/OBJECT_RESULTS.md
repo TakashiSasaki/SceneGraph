@@ -62,3 +62,7 @@
 [末尾04](../.local/render3d-v2/r22_00000004.png)の単体で未完の途中出力を見ると、内箱n19から外箱n17への inside は[全景の再確認](../runs/scope-grid-G-t0-d0-b20-v1/raw/28/282b55f509ca44d193bb330e5df4f908/output.json)と[局所の再確認](../runs/scope-grid-G-t0-d0-b20-v1/raw/1a/1aefa8fc5f98429a8ae04b612212f978/output.json)にあった。局所ではn15とn16も親に指定。正解を含むだけでは案内先を一つに決められない。
 
 0.30も[同じ写真の局所](checkpoints/scope-grid-G-t0-d0-b30-v1/objects.jsonl.gz)が完成し、最終候補は123→79件。位置12件・種類6件・物品の種類0件は変わらず、誤った別の親が1件あった。両しきい値の候補で種類の条件を付けて対応を取り直すと、箱はともに40件。位置だけで先に対応させ、後から種類も合うものを数えると11→13件。
+
+## Gemma　初期タイルなし・1段
+
+[0.20の候補](checkpoints/scope-grid-G-t0-d1-b20-v1/objects.jsonl.gz)。単体で0段から1段にすると中身の位置が0→6/20件、種類は0のまま。箱と机の種類はそれぞれ6→7、2→2件。併用では中身の位置17/20、種類0を維持。末尾04の単体再確認では[全景](../runs/scope-grid-G-t0-d1-b20-v1/raw/be/bee86a97c4694356b5cc3f43152fdd82/output.json)で n19 → inside → n17、[局所](../runs/scope-grid-G-t0-d1-b20-v1/raw/dc/dc3d7167990647ecb2025e59323a4ba0/output.json)で複数の親。0段と同じ箱である。
