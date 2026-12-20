@@ -72,3 +72,9 @@
 [2段の0.30](checkpoints/scope-grid-G-t0-d2-b30-v1/summary.tsv)も0.20と同じく、完成した1グラフで位置が合う12件のうち種類まで合う6件は箱であった。初期タイルなしでは分割の深さやDINOの検出しきい値を変えても、位置と種類のそろった中身は見つけられなかった。
 
 [同じ6枚の遮蔽率・位置・品名の内訳](visibility/RESULTS.md)。初めの9組で位置のIoUを0.50から0.30に緩めても、各候補集合の中身の種類一致数は増えなかった。
+
+## Gemma　初期タイルあり・0段
+
+[0.20の候補](checkpoints/scope-grid-G-t1-d0-b20-v1/objects.jsonl.gz)で、単体の物品は位置6/20、種類0件。DINO併用は初期タイルを加えると候補837→12,196件、位置17→20/20、種類0→1/20件。全体の位置71/72、種類43/72で、箱40・机2・ボトル1。物品数の回収と箱の回収は分けて見る。
+
+[末尾01の候補](../runs/scope-grid-G-t1-d0-b20-v1/raw/9c/9cc49412fc3e4a5b91e8c1f3dd0ee982/output.json)3,692件にはボトルn147と、種類を限定して対応付けた直接の親箱n395があった。ボトルを判定した[全景](../runs/scope-grid-G-t1-d0-b20-v1/raw/6a/6a3faf3a64cd4c8bac582edd2afebd1b/input.json)と[局所](../runs/scope-grid-G-t1-d0-b20-v1/raw/aa/aab1fbd0793a4570a276f8115fa578aa/input.json)のどちらの要求にもn395はなかった。[局所の途中グラフ](../runs/scope-grid-G-t1-d0-b20-v1/raw/bc/bccd0e24792b43f5bbc72af6a2cb618c/output.json)ではボトルから6つの別IDに対して `on` が出ており、正しい内箱への `inside` は残っていない。
