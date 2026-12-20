@@ -78,3 +78,5 @@
 [0.20の候補](checkpoints/scope-grid-G-t1-d0-b20-v1/objects.jsonl.gz)で、単体の物品は位置6/20、種類0件。DINO併用は初期タイルを加えると候補837→12,196件、位置17→20/20、種類0→1/20件。全体の位置71/72、種類43/72で、箱40・机2・ボトル1。物品数の回収と箱の回収は分けて見る。
 
 [末尾01の候補](../runs/scope-grid-G-t1-d0-b20-v1/raw/9c/9cc49412fc3e4a5b91e8c1f3dd0ee982/output.json)3,692件にはボトルn147と、種類を限定して対応付けた直接の親箱n395があった。ボトルを判定した[全景](../runs/scope-grid-G-t1-d0-b20-v1/raw/6a/6a3faf3a64cd4c8bac582edd2afebd1b/input.json)と[局所](../runs/scope-grid-G-t1-d0-b20-v1/raw/aa/aab1fbd0793a4570a276f8115fa578aa/input.json)のどちらの要求にもn395はなかった。[局所の途中グラフ](../runs/scope-grid-G-t1-d0-b20-v1/raw/bc/bccd0e24792b43f5bbc72af6a2cb618c/output.json)ではボトルから6つの別IDに対して `on` が出ており、正しい内箱への `inside` は残っていない。
+
+[0.30の候補](objects/G-t1-d0/summary.tsv)は全体で位置70/72、種類43/72。中身の位置が0.20の20件から19件に減った。失ったのは[末尾05の右端の缶s0](pairs/G-t1-d0/photos.tsv)。[0.20で位置だけ合ったn1143](../runs/scope-grid-G-t1-d0-b20-v1/raw/48/4894119021a041f1933c7b590a5307a8/output.json)の得点は0.20091、候補名は `base`。ボトル1件だけ種類が一致する点は変わらなかった。

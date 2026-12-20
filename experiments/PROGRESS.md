@@ -1217,3 +1217,9 @@ A04の[静止画の合意比較](016/still_storage/agreement/RESULTS.md)で原�
 [結果と未完理由](016/scope_grid/RESULTS.md)、[ボトルと親箱の入力](016/scope_grid/OBJECT_RESULTS.md)を確認。検算済みは19/24実行、58/72条件、348/432グラフ、完成44、正しい直接と2段0。初回関係2,098件中735件は形式不正、1件は打ち切り。併用の物品の位置20/20、種類1/20。正しい箱のIDがボトルの判定入力になかった。
 
 345/1,854工程、PID 15856。0.30はDINO照会5,354件を全て再利用し、18:23から関係1,290組。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。終了後は05:28の手順で `scope-grid-G-t1-d0-b30-v1`、Gemma累計8実行、G-t1-d0、Gemma4組、台帳10組。次は初期タイルあり1段。全12組の追加は08:34と08:36も参照。
+
+### 2026年12月20日 23:16 JST　初期タイルあり0段、全6条件を確認
+
+[しきい値対比較](016/scope_grid/RESULTS.md)で60/72条件、360/432件、完成44、直接と2段の正解は0。73,713件の処理記録、338ファイルを検算。0.30では初回関係の合計時間が併用で37.9%減少した一方で[缶の位置を1件喪失](016/scope_grid/OBJECT_RESULTS.md)。[同じ要求に入った親子](016/scope_grid/OPPORTUNITY_RESULTS.md)でボトルの親を選択できず。
+
+347/1,854工程、PID 15856。23:13:38から `scope-grid-G-t1-d1-b20-v1` の候補作成。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。05:28の再生・検算手順でGemma累計9実行。0.30終了後にG-t1-d1、Gemma5組、台帳11組。全12組の追加検算は08:34・08:36・07:50も参照。
