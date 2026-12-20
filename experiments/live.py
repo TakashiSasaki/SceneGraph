@@ -2,6 +2,7 @@
 from collections import Counter
 from datetime import datetime,timezone,timedelta
 import json
+import math
 import os
 from pathlib import Path
 import sys
@@ -61,10 +62,93 @@ def gpu_status(folder,check,now=None):
     last=max(t for t,_,_ in samples)
     age=(now-last).total_seconds()
     mean=sum(u for _,u,_ in samples)/len(samples)
+    zero=sum(u==0 for _,u,_ in samples)
     window=f"{sum(recent)/len(recent):.1f}%（{len(recent)}回）" if recent else "測定なし"
     print(f"GPU {check['stage']} 測定平均 {mean:.1f}%（{len(samples):,}回）  直近5分 {window}"
-          f"  最高{max(c for _,_,c in samples)}℃  最終測定{age:.0f}秒前"
+          f"  0%の測定 {zero:,}/{len(samples):,}回  最高{max(c for _,_,c in samples)}℃  最終測定{age:.0f}秒前"
           +("（更新を要確認）" if age>30 else "")+(f"  除外{skipped:,}件" if skipped else ""))
+
+
+def server_status(folder,check,now=None):
+    """Report observed starts and ready times in the current invocation only."""
+    if check.get("event")!="start" or not check.get("utc"):
+        return
+    now=now or datetime.now(JST)
+    start=datetime.fromisoformat(check["utc"])
+    launched=0
+    seconds=[]
+    for path in sorted((folder/"servers").glob("*/start.json")):
+        try:
+            when=datetime.fromisoformat(d.read(path)["utc"])
+            if not start<=when<=now:
+                continue
+            launched+=1
+            ready=d.read(path.with_name("ready.json"))
+            elapsed=float(ready["seconds"])
+            if (when<=datetime.fromisoformat(ready["utc"])<=now and
+                    math.isfinite(elapsed) and elapsed>=0):
+                seconds.append(elapsed)
+        except (OSError,ValueError,TypeError,KeyError):
+            continue
+    if launched:
+        evidence=f"受付まで計{sum(seconds):.2f}秒" if seconds else "受付記録なし"
+        print(f"現段階のサーバー起動 {launched}回  受付記録 {len(seconds)}/{launched}  {evidence}")
+
+
+def relationship_time(folder, remaining, latest, now=None):
+    """Estimate only the initial passes. Separate means by mode, never extrapolate unmeasured modes."""
+    pending={k:v for k,v in remaining.items() if v>0}
+    path=folder/"attempts.jsonl"
+    if not pending or not path.exists():
+        return
+    check=next(reversed(list(rows(folder/"checks.jsonl"))),{})
+    if check.get("stage")!="verify" or check.get("event")!="start" or not check.get("utc"):
+        return
+    start=datetime.fromisoformat(check["utc"])
+    now=now or datetime.now(JST)
+    # A bounded sample of selected attempts, including invalid and truncated answers.
+    with path.open("rb") as f:
+        pos=max(0,os.fstat(f.fileno()).st_size-4*1024*1024)
+        f.seek(pos)
+        if pos:
+            f.readline()
+        lines=f.readlines()
+    measured={k:[] for k in pending}
+    seen=set()
+    newest=None
+    for raw in reversed(lines):
+        if not raw.endswith(b"\n") or b"/relationships/" not in raw:
+            continue
+        a=json.loads(raw)
+        task=a.get("task_id","")
+        parts=task.split("/")
+        if (len(parts)!=4 or parts[0] not in pending or parts[1]!="relationships" or
+                not parts[2].isdecimal() or a.get("event")!="end" or task in seen):
+            continue
+        selected=latest.get(task,{})
+        if (selected.get("state")!="finished" or not a.get("attempt_id") or
+                selected.get("selected_attempt_id")!=a["attempt_id"]):
+            continue
+        try:
+            when=datetime.fromisoformat(a["utc"])
+            duration=float(a["duration_s"])
+            if not start<=when<=now or not math.isfinite(duration) or duration<=0:
+                continue
+        except (ValueError,TypeError,KeyError):
+            continue
+        group=measured[parts[0]]
+        if len(group)>=100:
+            continue
+        seen.add(task)
+        group.append(duration)
+        newest=max(when,newest) if newest else when
+        if all(len(v)>=100 for v in measured.values()):
+            break
+    if (not newest or now-newest>timedelta(minutes=5) or any(len(v)<20 for v in measured.values())):
+        return
+    estimate=sum(pending[k]*sum(v)/len(v) for k,v in measured.items())
+    print(f"  初回判定の残り処理時間の目安 約{math.ceil(estimate/60):,}分"
+          f"（方式別に直近計{len(seen)}組、再分割・再確認・採点を除く）")
 
 
 def pid_status(pid):
@@ -199,6 +283,9 @@ def initial_groups(folder, cfg, latest):
     if not total:
         return
     base=extra=0
+    remaining=Counter()
+    for (mode,_),n in limits.items():
+        remaining[mode]+=n
     for k,t in latest.items():
         if t["stage"]!="relationships":
             continue
@@ -215,8 +302,10 @@ def initial_groups(folder, cfg, latest):
             extra+=1
         else:
             base+=1
+            remaining[mode]-=1
     print(f"  関係の初回判定 {base:,}/{total:,}組 ({100*base/total:.1f}%)  残り {total-base:,}組"
           f"  再分割の追加判定 {extra:,}件終了（失敗を含む、再確認は別）")
+    relationship_time(folder,remaining,latest)
 
 
 def staged_status(folder, latest, phase):
@@ -324,6 +413,8 @@ def tasks(folder,mode="core",phase=None,subset=None):
             print("直近の段階",check["stage"],check.get("event",""),stamp(check.get("utc")))
             if mode!="staged" or check["stage"]==phase:
                 gpu_status(folder,check)
+                if mode=="staged":
+                    server_status(folder,check)
     if last:
         print("直近の要求",stamp(last["utc"]),last["task_id"],last["state"])
     if folder.joinpath("attempts.jsonl").exists():

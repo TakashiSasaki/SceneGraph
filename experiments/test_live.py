@@ -29,6 +29,7 @@ class LiveTest(unittest.TestCase):
                                 (400,"verify","0, 0, 75"),(300,"verify","5, 90, 76"),
                                 (5,"verify","5, 96, 71"),(2,"verify","N/A, 99, 80")])
         self.assertIn("測定平均 62.0%（3回）",result)
+        self.assertIn("0%の測定 1/3回",result)
         self.assertIn("直近5分 93.0%（2回）",result)
         self.assertIn("最高76℃  最終測定5秒前",result)
         self.assertIn("除外1件",result)
@@ -68,6 +69,64 @@ class LiveTest(unittest.TestCase):
             with contextlib.redirect_stdout(output):
                 live.tasks(folder,mode,phase,subset)
             return output.getvalue()
+
+    def test_current_server_start_and_readiness(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            now=live.datetime.now(live.JST)
+            at=lambda age: (now-live.timedelta(seconds=age)).isoformat()
+            for name,age in [("first",200),("current",50),("new",3)]:
+                path=root/"servers"/name
+                path.mkdir(parents=True)
+                (path/"start.json").write_text(json.dumps(dict(utc=at(age))))
+                if age>5:
+                    (path/"ready.json").write_text(json.dumps(dict(seconds=5.2,utc=at(age-5))))
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out):
+                live.server_status(root,dict(event="start",utc=at(100)),now)
+                live.server_status(root,dict(event="end",utc=at(5)),now)
+            self.assertIn("起動 2回  受付記録 1/2  受付まで計5.20秒",out.getvalue())
+            self.assertEqual(out.getvalue().count("起動"),1)
+
+    def test_measured_initial_passes_only(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            now=live.datetime.now(live.JST)
+            at=lambda age: (now-live.timedelta(seconds=age)).isoformat()
+            stage=dict(event="start",stage="verify",utc=at(2000))
+            (root/"checks.jsonl").write_text(json.dumps(stage)+"\n")
+            records=[]
+            latest={}
+            def add(mode,n,age,duration,chosen=True):
+                key=f"{mode}/relationships/{n}/a"
+                records.append(dict(event="end",utc=at(age),task_id=key,attempt_id=key,duration_s=duration,
+                                    outcome="invalid" if n==1 else "ok"))
+                latest[key]=dict(state="finished",selected_attempt_id=key if chosen else "different")
+            for j in range(20):
+                add("r1-local",j,500-j,5)
+                add("r5-local",j,50-j,10)
+            # No extrapolation from a retry, sub-pass, unfinished line or earlier invocation.
+            add("r5-local","2.1",2,3600)
+            add("r5-local",21,1,3600,False)
+            add("r5-local",22,2100,3600)
+            records.append(records[0])
+            def report(remaining,when=now):
+                (root/"attempts.jsonl").write_text("".join(json.dumps(r)+"\n" for r in records)+'{"event":')
+                out=io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    live.relationship_time(root,remaining,latest,when)
+                return out.getvalue()
+            self.assertIn("約2分",report({"r1-local":4,"r5-local":10}))
+            self.assertIn("直近計40組",report({"r1-local":4,"r5-local":10}))
+            self.assertEqual("",report({"r1-local":1}))
+            self.assertEqual("",report({"r1-global":1,"r5-local":100}))
+            self.assertEqual("",report({"r5-local":0}))
+            self.assertEqual("",report({"r5-local":10},now+live.timedelta(minutes=6)))
+            for j in range(100):
+                add("r5-local",100+j,10,12)
+            result=report({"r5-local":100})
+            self.assertIn("約20分",result)
+            self.assertIn("直近計100組",result)
 
     def test_initial_groups(self):
         cfg=dict(sources=[{"id":"a"},{"id":"b"}],batch=2,modes=["r5-global","r5-local"])
