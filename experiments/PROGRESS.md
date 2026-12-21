@@ -1223,3 +1223,9 @@ A04の[静止画の合意比較](016/still_storage/agreement/RESULTS.md)で原�
 [しきい値対比較](016/scope_grid/RESULTS.md)で60/72条件、360/432件、完成44、直接と2段の正解は0。73,713件の処理記録、338ファイルを検算。0.30では初回関係の合計時間が併用で37.9%減少した一方で[缶の位置を1件喪失](016/scope_grid/OBJECT_RESULTS.md)。[同じ要求に入った親子](016/scope_grid/OPPORTUNITY_RESULTS.md)でボトルの親を選択できず。
 
 347/1,854工程、PID 15856。23:13:38から `scope-grid-G-t1-d1-b20-v1` の候補作成。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。05:28の再生・検算手順でGemma累計9実行。0.30終了後にG-t1-d1、Gemma5組、台帳11組。全12組の追加検算は08:34・08:36・07:50も参照。
+
+### 2026年12月21日 09:58 JST　初回判定の経過と候補数を減らす比較
+
+349/1,854工程、PID 15856。初期タイルあり1段のGemmaで物品列挙417件、DINO照会13,497件が終了。09:51に関係初回1,349/5,160件。暫定の候補は併用30,171件。位置20件、種類2件は同じボトルの別時点。最終結果は未確定。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。次の再生と検算は前日の23:16の通り。
+
+[候補の整理](016/scope_grid/dedup/RESULTS.md)で480/576件を照合し、9テスト合格。種類別に1件で初回判定の組数はQwen側で91.8%、Gemma側で80.6%減る試算。実際の登録済み推論には適用していない。11・12組の両しきい値検算後は同じフォルダーの `make_graphs.py 11` と `evaluate.py 11` を順に初回 `--save` 付きと保存なしで照合し、12組も同様に進める。
