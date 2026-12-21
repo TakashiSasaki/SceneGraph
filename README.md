@@ -1,10 +1,40 @@
 # シーングラフ実験
 
-複数のモデルを組み合わせる前の事前実験を記録するリポジトリです。実験の目的、条件、実行過程、結果、解釈を残し、後から再現・分析できるようにします。
+写真や動画から物品と収納先を記録し、「いつ、どこに、何があったか」を日本語で探すための実験です。Qwen、Gemma、Grounding DINOを単独または組み合わせて検証しています。
+
+## 経緯と結果の見つけ方
+
+|調べたいこと|記録|
+|---|---|
+|いつ何を試し、どこで失敗したか|[時系列の進捗と再開手順](experiments/PROGRESS.md)。最新の記録は末尾|
+|何が分かり、何が未確認か|[中間報告](experiments/RESULTS_IN_PROGRESS.md)と[8場面別の判断](experiments/CONCLUSIONS.md)|
+|静止画での物体と関係の検出|[015の結果](experiments/015/RESULTS.md)、[36方式の条件表](experiments/015/conditions.tsv)、[独立60枚の自動採点](experiments/015/replication/INDEPENDENT.md)|
+|収納経路と時刻の検索|[016の結果](experiments/016/RESULTS.md)、[条件表](experiments/016/conditions.tsv)、[素材と出典](experiments/016/MATERIALS.md)|
+|多段収納でどこから物品を見失うか|[切り出し方の比較](experiments/016/scope_grid/RESULTS.md)、[物品別の照合](experiments/016/scope_grid/OBJECT_RESULTS.md)、[親箱を選べたか](experiments/016/scope_grid/OPPORTUNITY_RESULTS.md)|
+|今後の比較と完了条件|[残りの実験](experiments/REMAINING.md)と[計画の点検](experiments/PLAN_REVIEW.md)|
+
+初期の実験は `experiments/001/` から `experiments/014/` の各フォルダーに保存しています。[014の最終集計](experiments/014/RESULTS_v2.md)も参照できます。
 
 ## 連続撮影から過去の所在を探す実験
 
 [統合実験計画](experiments/ROADMAP.md)から、[015のモデル比較](experiments/015/PLAN.md)と[016の収納・検索評価](experiments/016/PLAN.md)を参照できます。実行を引き継ぐときは[ゴール文](experiments/GOAL.md)と[進捗・再開地点](experiments/PROGRESS.md)を確認してください。
+
+## 実行記録とGitの範囲
+
+報告書、実験計画、コード、検算した集計表や判定記録を実験の区切りごとにコミットしています。例えば、入れ子収納は[実行別の採点](experiments/016/scope_grid/reports/)、[検算](experiments/016/scope_grid/checkpoints/)、[しきい値ごとの比較](experiments/016/scope_grid/pairs/)の順に確認できます。
+
+[Gitの対象外](.gitignore)の記録もこのPCにあります。次のファイルはGitの履歴だけでは復元できません。
+
+- `experiments/015/runs/<実行ID>/`、`experiments/016/runs/<実行ID>/` に各実行の詳細を保存しています。例は `015/runs/dev40-v1` と `016/runs/scope-grid-G-t1-d0-b20-v1`。各実行の `tasks.jsonl` から `task_id` を選び、`attempts.jsonl` で試行を特定し、`artifacts.jsonl` の `attempt_id` と `path` で入力や生応答をたどれます。パスの基準は実行フォルダーです。
+- `.local/scenegraph-jobs/development-01/events.jsonl` に工程の開始・終了・エラーとログ名を保存します。[実行予定表](experiments/development-01.txt)とも照合できます。入力画像、モデル、試験固有の大きなデータは各実験の手順を参照してください。
+
+直近のコミット、実行中の工程、保存済みの比較の範囲はリポジトリ直下で確認できます。次のコマンドは実験を起動しません。
+
+~~~powershell
+git log -5 --oneline -- experiments
+.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py
+.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/plan_check.py
+~~~
 
 ## 記録方法
 
