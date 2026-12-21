@@ -6,7 +6,7 @@
 
 **まず1枚、36方式を確かめるには[生応答の復元手順](reproduce/ARCHIVES.md)を使ってください。** 画像とモデルの応答からグラフを組み直し、1,019件の処理記録を照合します。実験データの取得量は約35 MiBで、GPUやモデルの重みは不要です。
 
-[追試の手順](reproduce/README.md)から始められます。Gitに含めた[生応答と検出配列の例](reproduce/examples/)の復元や、[収納写真24枚を横断する検索](reproduce/storage.py)の検算もできます。保存した予測を使うと、静止画100枚の36方式と入れ子収納の採点をCPUで再現できます。画像から試し直す場合は[モデルを配布元から取得](reproduce/models.py)し、[CPUでの推論](reproduce/cpu_probe.py)または[GPUでの新規試行](reproduce/infer.py)を実行できます。
+[追試の手順](reproduce/README.md)から始められます。Gitに含めた[生応答と検出配列の例](reproduce/examples/)の復元や、[収納写真24枚を横断する検索](reproduce/storage.py)の検算もできます。保存した予測を使うと、静止画100枚の36方式と入れ子収納の採点をCPUで再現できます。画像から試し直す場合は[モデルを配布元から取得](reproduce/models.py)し、[短いCPU推論](reproduce/cpu_probe.py)、[CPUで36方式を試す手順](reproduce/CPU.md)、[GPUでの新規試行](reproduce/infer.py)を利用できます。
 
 ## 経緯と結果の見つけ方
 

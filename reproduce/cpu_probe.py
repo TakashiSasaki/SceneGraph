@@ -20,42 +20,12 @@ import graphs as g
 
 def detect(raw, directory, threads):
     """D00: one CPU pass per prompt, followed by the unchanged ten-class selector."""
-    import io
-    import numpy as np
-    from PIL import Image
-    import torch
-    from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
-    torch.set_num_threads(threads)
-    proc = AutoProcessor.from_pretrained(d.WEIGHTS,local_files_only=True)
-    model = AutoModelForZeroShotObjectDetection.from_pretrained(d.WEIGHTS,local_files_only=True).eval().cpu()
-    with Image.open(io.BytesIO(raw)) as source:
-        image = source.convert("RGB")
+    from cpu_dino import CpuDetector
+    model = CpuDetector(threads)
     records = []
     directory.mkdir(parents=True, exist_ok=False)
     for i,query in enumerate(d.QUERIES):
-        begin = time.monotonic()
-        inputs = proc(images=image,text=query,return_tensors="pt")
-        offsets = proc.tokenizer(query,return_offsets_mapping=True)
-        if offsets["input_ids"] != inputs.input_ids[0].tolist():
-            raise ValueError("different token spans")
-        with torch.inference_mode():
-            out = model(**inputs)
-        probs = out.logits[0].sigmoid().amax(dim=-1)
-        indices = (probs > 0.20).nonzero(as_tuple=True)[0].tolist()
-        native = proc.post_process_grounded_object_detection(
-            out,inputs.input_ids,threshold=.20,text_threshold=.25,
-            target_sizes=[(image.height,image.width)])[0]
-        rows = [dict(index=idx,score=score,xyxy=box,decoded={"0.25":label}) for idx,score,box,label in
-                zip(indices,native["scores"].tolist(),native["boxes"].tolist(),native["text_labels"],strict=True)]
-        arrays = dict(logits=out.logits[0].detach().numpy(),pred_boxes=out.pred_boxes[0].detach().numpy(),
-                      query=np.asarray(query),image_sha256=np.asarray(digest(raw)),image_size_wh=np.asarray(image.size),
-                      offset_mapping=np.asarray(offsets["offset_mapping"]))
-        for name in ("input_ids","attention_mask","token_type_ids"):
-            if name in inputs:
-                arrays[name] = inputs[name][0].numpy()
-        key = d._save_arrays(directory/f"{i}.npz",arrays)
-        record = dict(query=query,rows=rows,min_box_threshold=.2,width=image.width,height=image.height,
-                      image_sha256=digest(raw),raw_sha256=key,seconds=time.monotonic()-begin)
+        record = model.predict(raw,query,directory/f"{i}.npz")
         records.append(record)
         write(directory/f"{i}.json",record)
     result = d.baseline(records)
@@ -65,8 +35,8 @@ def detect(raw, directory, threads):
 
 
 @contextmanager
-def server(model, directory, threads):
-    instance = v.Server(model,directory)
+def server(model, directory, threads, factory=v.Server):
+    instance = factory(model,directory)
     # The original GPU transport timeout can be too short for CPU image encoding.
     post = instance.client.post
     instance.client.post = lambda *args, **kw: post(*args, **{**kw,"timeout":3600})
@@ -79,11 +49,12 @@ def server(model, directory, threads):
            "-ngl","0","--no-mmproj-offload","--reasoning","off",
            "-t",str(threads),"-tb",str(threads),"-c","8192","-np","1",
            "--host","127.0.0.1","--port",str(port),"--no-webui"]
-    write(instance.folder/"start.json",dict(cmd=cmd,device="cpu"))
+    started = time.monotonic()
     with (instance.folder/"server.log").open("xb") as log:
         proc = subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,
                                 creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         try:
+            write(instance.folder/"start.json",dict(cmd=cmd,device="cpu",pid=proc.pid,utc=v.utc()))
             for _ in range(360):
                 if proc.poll() is not None:
                     raise RuntimeError(f"startup failed: {instance.folder}/server.log")
@@ -100,6 +71,7 @@ def server(model, directory, threads):
             write(instance.folder/"props.json",props)
             if props["default_generation_settings"]["n_ctx"]!=8192 or props["total_slots"]!=1:
                 raise ValueError("slot settings")
+            write(instance.folder/"ready.json",dict(seconds=time.monotonic()-started,utc=v.utc()))
             yield instance
         finally:
             instance.client.close()
@@ -110,7 +82,7 @@ def server(model, directory, threads):
                 except subprocess.TimeoutExpired:
                     proc.kill()
                     proc.wait()
-            write(instance.folder/"stop.json",dict(exit=proc.returncode))
+            write(instance.folder/"stop.json",dict(exit=proc.returncode,utc=v.utc()))
 
 
 def call(service,dest,spec,raw,stage):
@@ -173,7 +145,9 @@ def run(a):
     folder = ROOT/".local"/"cpu-probe"/uuid.uuid4().hex
     folder.mkdir(parents=True)
     write(folder/"run.json",dict(device="cpu",image=sample,models=sorted(selected),threads=a.threads,
-                                source=digest(Path(__file__).read_bytes()),started=v.utc()))
+                                source=digest(Path(__file__).read_bytes()),
+                                detector_source=digest(Path(__file__).with_name("cpu_dino.py").read_bytes()),
+                                started=v.utc()))
     print("trial",folder,flush=True)
     found = {}
     if "D" in selected:
