@@ -11,6 +11,7 @@
 |追加した記録|リリース|復元する名前|手順|
 |---|---|---|---|
 |静止画1枚、36方式のCPU再推論|[evidence-cpu-20261221](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-cpu-20261221)|`smoke cpu-first36`|[GPU試行との差を確認](results/CPU.md)|
+|物体候補と質問を固定した関係判定966件|[evidence-fixed-20261221](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-fixed-20261221)|`smoke cpu-fixed36`|[固定候補のグラフを組み直す](results/CPU.md#物体候補画像と質問文を固定した追試)|
 
 ## 最初に1枚を試す
 
