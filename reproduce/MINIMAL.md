@@ -20,7 +20,7 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse.txt | git sparse-check
 git rev-parse HEAD
 ~~~
 
-計測したGitのパック容量は約4 MiBです。通常の浅いクローンでは約455 MiBでした。これは `git count-objects -vH` の値で、通信量や展開後の容量とは異なります。実験の追加で変わります。最後の行で表示されたコミットを追試の記録に残してください。
+CPUの追試を収録した版（`evidence-fixed-20261221`）のGitのパック容量は約4 MiBです。その後に合成画像と判定記録を約1 MiB追加しました。通常の浅いクローンでは約455 MiBでした。これは `git count-objects -vH` の値で、通信量や展開後の容量とは異なります。実験の追加で変わります。最後の行で表示されたコミットを追試の記録に残してください。
 
 初回のCPU比較2試行までを固定するには、最初の行の `--branch master` を `--branch evidence-fixed-20261221` に替えてください。[写真からの検出と関係だけをやり直した場合の比較](results/CPU.md)は手順2の環境だけでも再計算できます。
 
@@ -36,6 +36,16 @@ $p = ".\.venv\Scripts\python.exe"
 `py` がない場合は、Python 3.12の実行ファイルで `-m venv .venv` を実行してください。
 
 `1440 matched records` と `2160 matched records` が静止画の開発40枚と独立60枚です。出力の最後に入れ子収納 `C02` の検算数、処理が最後まで通った件数、正しい向きで指定の関係を取り出せた数が出ます。未完成も分母に残します。数値の意味は[採点の説明](README.md)を参照してください。
+
+### 収納先を記録できなかった一例
+
+`master` または `evidence-g11-20-20261222` 以降では、[P7ボトルと箱S2](cases/box/README.md)の例もこの環境で確認できます。画像、全候補、関係判定の入力と生応答はGitに含めています。
+
+~~~powershell
+& $p -B -X utf8 reproduce/storage_case.py
+~~~
+
+全候補の中にボトルと親箱があっても、関係判定で両方を提示しなければ収納先を記録できない事例です。
 
 ## 3　写真、検出配列、指示、生応答まで確かめる
 
@@ -68,7 +78,7 @@ smoke-v1 matched 36 graphs, 1019 checked tasks, evidence 2a917877383339895df1518
 
 ## 5 入れ子収納の応答と失敗も検算する
 
-手順1の `--branch master` を使って手順3まで進めた環境を使います。CPU用の過去のタグには追加の取得リストが入っていません。コードと照合用の記録を追加で取得します。通常のクローンでは最初の行を省略します。軽量クローンなら最初の行は一度で済みます。
+手順1で `--branch master` または入れ子収納のリリースタグを指定して手順3まで進めます。CPU用の過去のタグには追加の取得リストが入っていません。コードと照合用の記録を追加で取得します。通常のクローンでは最初の行を省略します。軽量クローンなら最初の行は一度で済みます。
 
 ~~~powershell
 Get-Content -Encoding ascii -LiteralPath reproduce/sparse-grid.txt | git sparse-checkout add --stdin
