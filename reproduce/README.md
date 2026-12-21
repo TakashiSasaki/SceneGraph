@@ -27,3 +27,49 @@ macOSやLinuxでは、仮想環境を `python3.12 -m venv .venv` で作成し、
 [書き出しコード](export_graphs.py)は015で元の試行台帳から採用された候補集合と各方式の辺を取り出します。016は推論の最終出力を元の順序で格納し、解凍した内容のSHA-256を採点時の記録と照合します。再利用した2実行に含まれるOCR等は[登録した範囲](../experiments/016/scope_grid/registration/units.tsv)に従って除外します。参照物体は可視マスクを用いて抽出しています。
 
 ここでの一致は、**保存した予測から得点を再現できたこと**を示します。モデルの推論をもう一度行った場合の一致、動画の追跡、実物の所在の正しさ、人手審査の完了を表すものではありません。
+
+## 元の写真からCPUで推論し直す
+
+以下は Windows x64、Python 3.12 用です。リポジトリ直下で実行します。最小の例では、Gitに含めた[実験003の写真](../experiments/003/images.jsonl)を1枚、[元の重みと同じ8ファイル](../experiments/001/results/dino-smoke/model.json)を約0.64 GiB使います。初回はPyTorchなどのダウンロードもあります。
+
+~~~powershell
+py -3.12 -m venv .venv
+$p = ".\.venv\Scripts\python.exe"
+& $p -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
+& $p -m pip install -r reproduce/inference.txt
+& $p -B -X utf8 reproduce/models.py D
+& $p -B -X utf8 reproduce/cpu_probe.py D --threads 3
+~~~
+
+Qwen3-VL-4B-Instruct と Gemma 4 E4B の単独推論、DINOが検出した物体間の関係判定も実行できます。Qwen本体と画像用プロジェクターが計約3.10 GiB、Gemmaが計約5.56 GiBです。両方を使用する場合も1モデルずつ実行します。
+
+~~~powershell
+& $p -B -X utf8 reproduce/models.py Q G cpu
+& $p -B -X utf8 reproduce/models.py D Q G cpu --verify
+& $p -B -X utf8 reproduce/cpu_probe.py D Q G --threads 4
+~~~
+
+- Qwenだけなら取得は `Q cpu`、推論は `Q`。Gemmaだけなら取得は `G cpu`、推論は `G`。併用条件は推論に `D Q` または `D G` を指定します。DINOが2個以上の候補を出したときだけ、併用条件の関係判定を呼び出します。
+- [取得用コード](models.py)は[Qwen](../experiments/001/results/qwen-4b/model.json)、[Gemma](../experiments/013/model.json)、Grounding DINO Tiny の配布元と固定した版を使用します。llama.cpp b13056のCPU版は[実行ファイル別](cpu-files.json)にも検証します。取得途中は `.partial` に保存し、再実行時に再開を試みます。検証に失敗した既存ファイルを上書きしません。モデル等にはそれぞれの配布元の条件が適用されます。
+- [実行コード](cpu_probe.py)は[元の指示と構造化出力](../experiments/015/vision.py)、[候補集合からの関係判定](../experiments/015/graphs.py)、[D00の候補選択](../experiments/015/detector.py)を呼び出します。CPU版は画像符号化用の待ち時間を延長します。ローカルサーバーは空いているループバックポートにだけ開き、実行後に終了します。
+- 出力先は `.local/cpu-probe/<新規ID>/` です。画像ID・SHA-256、入力、応答バイト列、サーバー設定とログ、DINOの生配列、評価前の `predictions.json` を保存します。続いて `comparison.json` に元のGPU実行と今回の物体数・関係数・指定した両端と向きの評価を記録します。DINO単独は物体検出までです。
+- 既定の写真は `1d8e4b82ae2b7cf6` です。検証時のCPU実行ではDINO 12物体、Qwen単独12物体、Gemma単独5物体を検出しました。単独と併用の4方式とも出力した関係は0件でした。以前のGPU実行と件数は同じでも、Qwenのラベル列やGemmaの参照物体との一致数に差がありました。ハードウェア、計算精度、実行順によって推論結果は変わり得ます。
+- 関係も確認しやすい例は `--image 86463a5a7dcb1a69` です。元の開発用40枚でGemma単独とDINO＋Gemmaが指定の関係をともに出した画像を、動作説明のため採点後に選びました。精度の推定には40枚と独立60枚の全件を使います。
+
+## 015の全36方式を別のGPU試行として実行する
+
+Windows x64、NVIDIA GPU、`nvidia-smi`、Gitを使います。GPU用は別の仮想環境にします。CPU診断で取得済みの重みを共用できます。b13056のCUDA 12.4用バイナリと同梱ライブラリも[SHA-256](runtime-files.json)で照合します。
+
+~~~powershell
+py -3.12 -m venv .local/gpu-venv
+$gpu = ".\.local\gpu-venv\Scripts\python.exe"
+& $gpu -m pip install --index-url https://download.pytorch.org/whl/cu124 torch==2.6.0+cu124 torchvision==0.21.0+cu124
+& $gpu -m pip install -r reproduce/inference.txt -r reproduce/replay.txt
+& $gpu -B -X utf8 reproduce/models.py D Q G runtime
+& $gpu -B -X utf8 reproduce/infer.py 015 first --phase smoke --prepare-only
+& $gpu -B -X utf8 reproduce/infer.py 015 first --phase smoke
+~~~
+
+[実行入口](infer.py)は実験に使ったPC固有のモデルパスをクローン内の検証済みファイルに差し替えます。元の[実験コード](../experiments/015/run_core.py)と同じ実行順を使用し、DINOの処理後にプロセスを分けてGPUメモリを解放します。この例では `experiments/015/runs/repeat-first/` に記録し、完了後 `repeat-score.json` を作ります。過去の採点ファイルは更新しません。
+
+`--prepare-only` は入力の照合と試行の登録までです。推論時は他のGPUジョブの終了後に実行してください。再開は同じ引数、別条件ややり直しは別のラベルを使います。`--phase dev8` は開発8枚、`--phase dev40` は40枚です。1枚でも全組み合わせは多数のペア判定を伴います。推論中の上限到達なども記録されます。Windows上で確認した範囲は、CPUでの実推論とGPU用の設定・入力登録までです。公開用の新しい入口からGPUで全試行を完走した結果は未確認です。

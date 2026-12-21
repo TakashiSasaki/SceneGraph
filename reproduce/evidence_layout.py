@@ -1,0 +1,48 @@
+"""Reviewed run and image directories outside the main 015 / 016 run trees."""
+EXTRA = {
+    "015-controls": """
+        015/gold_cross/.local/runs/gold-cross-v1
+        015/gold_schema/.local/runs/gold-schema-v1
+        015/pair_roles/.local/runs/dev8-roles-v1
+        015/pair_schema/.local/runs/dev8-schema-v1
+        015/phrase_diagnosis/.local/runs/spatial-v1
+    """.split(),
+    "016-bin-video": """
+        016/bin_media/.local/runs/bin-armbench-v1
+        016/bin_media/.local/runs/bin-wisdom-v1
+        016/i5_bridge/.local/runs/i5-tum-q03-v1
+        016/k2_deadline/.local/runs/cut-ego-7115c084e3af-1-causal
+        016/k2_deadline/.local/runs/cut-ego-7115c084e3af-1-control
+        016/k2_deadline/.local/runs/cut-ego-7115c084e3af-3-causal
+        016/k2_deadline/.local/runs/cut-ego-7115c084e3af-3-control
+        016/k2_rank/.local/runs/box-v1
+        016/k2_rank/.local/runs/causal-v1
+        016/k2_rank/.local/runs/ego-v1
+        016/k2_rank/.local/runs/prefix-v1
+        016/k2_rank/.local/runs/tum-v1
+        016/objects_transfer/.local/runs/objects-v1
+        016/perception_eval/.local/runs/uniform-v1
+        016/storage_media/.local/runs/storage-qa-v1
+        016/storage_media/.local/runs/storage-qa-v2
+        016/independent_media/scene_probe/runs/scene-v1
+    """.split(),
+    "016-still-storage": """
+        016/still_storage/.local/runs/missing-v1
+        016/still_storage/.local/runs/subject-v1
+        016/still_storage/.local/runs/transfer-v1
+    """.split(),
+}
+
+PROBES = ("chunks-v1", "probe-v1", "translation-rank-long-v1", "translation-rank-v1",
+          "video-index-v1", "video-ocr-v1", "video-search-long-v1", "video-search-v1")
+PROBE_ROOT = "016/independent_media/probe_eval/runs/"
+ALLOWED = (
+    "experiments/015/runs/", "experiments/016/runs/", "experiments/015/dataset/images/",
+    "experiments/016/.local/render3d-v2/", "experiments/016/objects_media/.local/images/",
+    "experiments/016/bin_counts/holdout/.local/rgb/",
+    ".local/data/scene016/", ".local/data/books016/", ".local/data/rack016/rgb/",
+    ".local/data/bin016/rgb/", ".local/replay-logs/", ".local/crop-order-v1/",
+    ".local/field-order-v1/",
+    *("experiments/"+p+"/" for group in EXTRA.values() for p in group),
+    *("experiments/"+PROBE_ROOT+p+"/" for p in PROBES),
+)

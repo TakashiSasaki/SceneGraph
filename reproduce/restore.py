@@ -1,0 +1,204 @@
+"""Fetch exactly the requested replay data, validate digests and install without overwriting runs."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PureWindowsPath
+import re
+import shutil
+import tempfile
+import time
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+from zipfile import ZipFile
+from evidence_layout import ALLOWED
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+CACHE = ROOT / ".local" / "downloads"
+BASE = "https://github.com/TakashiSasaki/SceneGraph/releases/download"
+CHUNK = 1024 * 1024
+
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def sha(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def valid(path, size, expected):
+    return path.is_file() and (size is None or path.stat().st_size == size) and sha(path) == expected
+
+
+def fetch(url, target, size, expected, offline=False):
+    """Resume interrupted HTTPS downloads. Do not accept changed files or silent fallback versions."""
+    require(url.startswith("https://") and re.fullmatch("[0-9a-f]{64}", expected), "bad download metadata")
+    require(not target.is_symlink(), f"symlink at {target}")
+    if target.exists():
+        require(valid(target,size,expected), f"checksum or size mismatch, inspect existing {target}")
+        return target
+    if offline:
+        raise FileNotFoundError(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temp = target.with_suffix(target.suffix+".partial")
+    require(not temp.is_symlink(), f"symlink at {temp}")
+    for i in range(4):
+        offset = temp.stat().st_size if temp.is_file() else 0
+        if size is not None and offset == size:
+            break
+        require(size is None or offset < size, f"oversized partial file {temp}")
+        headers = {"Accept-Encoding":"identity", "User-Agent":"SceneGraph-reproduction"}
+        if offset:
+            headers["Range"] = f"bytes={offset}-"
+        try:
+            with urlopen(Request(url,headers=headers), timeout=120) as source:
+                require(source.url.startswith("https://"), "non-HTTPS redirect")
+                if source.status == 206:
+                    require(source.headers.get("Content-Range","").startswith(f"bytes {offset}-"), "wrong HTTP range")
+                elif source.status == 200:
+                    offset = 0
+                else:
+                    raise ValueError("unexpected HTTP response")
+                with temp.open("ab" if offset else "wb") as dest:
+                    while data := source.read(CHUNK):
+                        if size is not None and dest.tell()+len(data)>size:
+                            raise ValueError(f"larger than pinned file {target.name}")
+                        dest.write(data)
+            if size is None or temp.stat().st_size == size:
+                break
+        except (OSError, URLError) as exc:
+            if i == 3 or isinstance(exc, HTTPError) and exc.code in (401,403,404,416):
+                raise
+            time.sleep(2 ** i)
+    require(valid(temp,size,expected), f"download does not match pinned sha256: {temp}")
+    require(not target.exists(), f"concurrent download: {target}")
+    temp.rename(target)
+    return target
+
+
+def destination(root, name):
+    # Never use ZIP member paths for extraction. Only vetted logical paths are accepted.
+    require(isinstance(name,str) and name.startswith(ALLOWED) and
+            not any(c in name for c in ("\\",":","\0")), f"bad release path: {name!r}")
+    parts = name.split("/")
+    require(all(p not in ("", ".", "..") and (not p.startswith(".") or p==".local") and
+                p.rstrip(". ")==p and not PureWindowsPath(p).is_reserved() for p in parts), "unsafe path "+name)
+    path = root.joinpath(*parts)
+    require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
+    require(path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
+            ".jpg",".exr",".log",".md",".py"}, "unexpected file type "+name)
+    if path.suffix.lower() in {".py",".md"}:
+        require("recipe" in parts and "runs" in parts, "unexpected source file "+name)
+    return path
+
+
+def verify_index(root, z, meta):
+    rows = json.loads(z.read("index.json"))
+    require(len(rows)==meta["files"] and sum(r[2] for r in rows)==meta["expanded"], "bad index size")
+    keys, names = set(), set()
+    entries = []
+    for rel, key, size in rows:
+        require(re.fullmatch(r"[a-f0-9]{64}", key) and isinstance(size,int) and size>=0, "invalid blob")
+        require(rel.casefold() not in names, "duplicate logical file "+rel)
+        names.add(rel.casefold())
+        blob = "sha256/"+key
+        require(z.getinfo(blob).file_size == size, "size differs "+rel)
+        keys.add(blob)
+        entries.append((destination(root,rel),key,size))
+    require(len(keys)==meta["unique"] and len(z.namelist())==len(keys)+1 and
+            set(z.namelist())==keys|{"index.json"}, "unexpected ZIP entries")
+    return entries
+
+
+def restore(archive, meta, root, verify=False, link=False):
+    require(valid(archive,meta["bytes"],meta["sha256"]), f"unverified archive {archive}")
+    seen = {}
+    written = 0
+    with ZipFile(archive) as z:
+        entries = verify_index(root, z, meta)
+        for path, key, size in entries:
+            if path.exists() or verify:
+                require(valid(path,size,key), f"missing or changed: {path}")
+            else:
+                path.parent.mkdir(parents=True,exist_ok=True)
+                if link and key in seen:
+                    os.link(seen[key],path)
+                else:
+                    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as tmp:
+                        temp = Path(tmp.name)
+                        try:
+                            h = hashlib.sha256()
+                            with z.open("sha256/"+key) as data:
+                                while buf := data.read(CHUNK):
+                                    h.update(buf)
+                                    tmp.write(buf)
+                            require(tmp.tell()==size and h.hexdigest()==key, f"invalid payload {path}")
+                            tmp.close()
+                            # Same-directory exclusive creation; never overwrite an older run.
+                            if os.name=="nt":
+                                temp.rename(path)
+                            else:
+                                os.link(temp,path)
+                        finally:
+                            tmp.close()
+                            temp.unlink(missing_ok=True)
+                written += 1
+            seen.setdefault(key,path)
+    return written
+
+
+def catalog():
+    return json.loads((HERE/"assets.json").read_bytes())
+
+
+def resolve(data, identifiers):
+    names = []
+    for ident in identifiers:
+        for k in data["groups"].get(ident,[ident]):
+            require(k in data["files"], f"unknown package {k}")
+            if k not in names:
+                names.append(k)
+    return names
+
+
+def install(data, names, cache=CACHE, offline=False, verify=False, download_only=False, link=False):
+    for name in resolve(data,names):
+        meta = data["files"][name]
+        print(name, f"{meta['bytes']/2**20:.1f} MiB",flush=True)
+        archive = cache/(name+".zip")
+        url = f"{BASE}/{meta['release']}/{archive.name}"
+        fetch(url,archive,meta["bytes"],meta["sha256"],offline)
+        if not download_only:
+            written = restore(archive,meta,ROOT,verify,link)
+            print("  verified",meta["files"],"created",written,flush=True)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("packages",nargs="*")
+    cli.add_argument("--cache",type=Path,default=CACHE)
+    cli.add_argument("--offline",action="store_true")
+    cli.add_argument("--link",action="store_true",help="Hard-link identical immutable files within each ZIP")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--verify",action="store_true",help="Check installed files without restoring missing ones")
+    mode.add_argument("--download-only",action="store_true")
+    mode.add_argument("--list",action="store_true")
+    args = cli.parse_args()
+    data = catalog()
+    if not args.packages or args.list:
+        for key in [*data["groups"],*data["files"]]:
+            names = resolve(data,[key])
+            size,raw = [sum(data["files"][n][field] for n in names)/2**20 for field in ("bytes","expanded")]
+            print(f"{key:<41} download {size:8.1f} MiB   expanded {raw:8.1f} MiB")
+        return
+    install(data,args.packages,args.cache,args.offline,args.verify,args.download_only,args.link)
+
+
+if __name__ == "__main__":
+    main()

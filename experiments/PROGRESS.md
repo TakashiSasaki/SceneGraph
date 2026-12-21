@@ -1249,3 +1249,7 @@ A04の[静止画の合意比較](016/still_storage/agreement/RESULTS.md)で原�
 進行中の `experiments/016/runs/scope-grid-G-t1-d1-b20-v1/artifacts.jsonl` で15:10:47 JSTまでの先頭65,619行を照合。入力JSON 16,984件、出力JSON 16,984件、生応答3,421件、切り出し14,733件、検出配列13,497件で、ファイルの欠落・サイズやSHA-256の不一致は0。台帳の先頭37,702,617バイトのSHA-256は `a7b8917b918e68bd1a5754ec5260f0c9eeb7cb00207d56a4ab6f981251966e31`。追記分、未登録のファイル、回答の正誤、バックアップの有無はこの照合に含めない。
 
 349/1,854工程。PID 15856、15:11時点の初回関係判定は2,806/5,160件、3/6枚終了。監視は `.local/sgg-env/Scripts/python.exe -B -X utf8 experiments/live.py`。採点後の照合は10:12、09:58と前日の23:16の通り。
+
+### 2026年12月21日 17:01 JST　公開版からの追試を検証
+
+GitHubの[公開先](https://github.com/TakashiSasaki/SceneGraph)を認証なしで別フォルダーに取得。別のPython環境で[予測からの採点](../reproduce/README.md)を実行し、015開発40枚と独立60枚の36方式、016の入れ子収納360グラフ、合計3,960件が一致した。実験の作業ツリーと別のクローンで、配布元からQwen・Gemmaと各プロジェクター、Grounding DINO Tiny、llama.cpp b13056を取得してハッシュを照合。元画像1枚でCPU推論を実行し、Qwen単独12物体、Gemma単独5物体、DINO単独12物体、2併用を含む4方式で関係0件。GPUで得た結果とは物体名や参照物体に対応した数に差がある。元の設定で新規試行の準備まで行い、実行中のGPUキューは継続。
