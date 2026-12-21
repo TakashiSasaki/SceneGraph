@@ -2,8 +2,10 @@
 from hashlib import sha256
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -69,7 +71,14 @@ class Archive(unittest.TestCase):
         try:
             (self.root/"experiments").symlink_to(outside,target_is_directory=True)
         except OSError:
-            self.skipTest("symlink creation unavailable")
+            if os.name!="nt":
+                raise
+            # Windows without Developer Mode can still create an NTFS junction.
+            subprocess.run(["powershell.exe","-NoProfile","-NonInteractive","-Command",
+                            "$ErrorActionPreference='Stop'\n"
+                            "$null=New-Item -ItemType Junction -Path 'experiments' -Target 'outside'"],
+                           cwd=self.root,check=True,creationflags=subprocess.CREATE_NO_WINDOW)
+            self.assertTrue((self.root/"experiments").is_junction())
         with self.assertRaises(ValueError):
             restore.destination(self.root,PREFIX+"out.json")
 

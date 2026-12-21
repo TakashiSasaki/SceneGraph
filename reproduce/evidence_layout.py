@@ -1,5 +1,16 @@
 """Reviewed run and image directories outside the main 015 / 016 run trees."""
 EXTRA = {
+    "016-replications": """
+        016/bin_counts/holdout/.local/runs/bin-wisdom-transfer-v1
+        016/bin_counts/holdout/.local/runs/bin-wisdom-transfer-v2
+        016/bin_counts/holdout/direct/.local/runs/bin-wisdom-direct-v1
+        016/bin_media/graph_compare/.local/runs/bin-graphs-v1
+        016/dense_eval/detector/.local/runs/dense-d-v1
+        016/dense_eval/direct/.local/runs/dense-direct-v1
+        016/objects_replica/record/.local/runs/objects-replica-v1
+        016/objects_transfer/batches/.local/runs/groups-v1
+        016/perception_eval/five/.local/runs/five-v1
+    """.split(),
     "015-controls": """
         015/gold_cross/.local/runs/gold-cross-v1
         015/gold_schema/.local/runs/gold-schema-v1
@@ -38,9 +49,12 @@ PROBES = ("chunks-v1", "probe-v1", "translation-rank-long-v1", "translation-rank
 PROBE_ROOT = "016/independent_media/probe_eval/runs/"
 ALLOWED = (
     "experiments/015/runs/", "experiments/016/runs/", "experiments/015/dataset/images/",
+    "experiments/016/storage_media/.local/frames/", "experiments/016/storage_media/.local/thumbs/",
+    "experiments/016/storage_history/.local/", "experiments/016/perception_media/.local/frames/",
     "experiments/016/.local/render3d-v2/", "experiments/016/objects_media/.local/images/",
     "experiments/016/bin_counts/holdout/.local/rgb/",
-    ".local/data/scene016/", ".local/data/books016/", ".local/data/rack016/rgb/",
+    ".local/data/perception016/videos/", ".local/data/scene016/", ".local/data/books016/", ".local/data/rack016/rgb/",
+    "experiments/016/objects_replica/media/.local/images/", ".local/data/dense016/images/",
     ".local/data/bin016/rgb/", ".local/replay-logs/", ".local/crop-order-v1/",
     ".local/field-order-v1/",
     *("experiments/"+p+"/" for group in EXTRA.values() for p in group),

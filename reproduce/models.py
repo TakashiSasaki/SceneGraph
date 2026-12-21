@@ -21,8 +21,11 @@ def read(path):
 
 def models():
     q = read(EX/"001/results/qwen-4b/model.json")
+    q2 = read(EX/"001/results/qwen-2b/model.json")
     g = read(EX/"013/model.json")
     d = read(EX/"001/results/dino-smoke/model.json")
+    for a in q2["files"]:
+        yield "Q2", WEIGHTS/"qwen-2b"/a["name"], a
     for a in q["files"]:
         yield "Q", WEIGHTS/"qwen-4b"/a["name"], a
     # Match the original parent directory name in run_core.check_model_files().
@@ -82,10 +85,10 @@ def setup(groups, offline):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("groups", nargs="+",choices=["Q","G","D","runtime","cpu","all"])
+    p.add_argument("groups", nargs="+",choices=["Q","Q2","G","D","runtime","cpu","all"])
     p.add_argument("--verify",action="store_true",help="Only check installed assets")
     a = p.parse_args()
-    setup(["D","Q","G","runtime","cpu"] if "all" in a.groups else a.groups, a.verify)
+    setup(["D","Q","Q2","G","runtime","cpu"] if "all" in a.groups else a.groups, a.verify)
     print("verified", *a.groups)
 
 

@@ -92,7 +92,9 @@ def destination(root, name):
     path = root.joinpath(*parts)
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
     require(path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
-            ".jpg",".exr",".log",".md",".py"}, "unexpected file type "+name)
+            ".jpg",".exr",".log",".md",".py",".mp4"}, "unexpected file type "+name)
+    if path.suffix.lower()==".mp4":
+        require(re.fullmatch(r"\.local/data/perception016/videos/video_[0-9]+\.mp4",name),"unexpected recording")
     if path.suffix.lower() in {".py",".md"}:
         require("recipe" in parts and "runs" in parts, "unexpected source file "+name)
     return path

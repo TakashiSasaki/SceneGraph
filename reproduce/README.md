@@ -1,5 +1,9 @@
 # 公開版の追試
 
+**[過去の画像、検出配列、生応答、実行ログの復元と動画の検算](ARCHIVES.md)** ｜ [必要なファイルのサイズ・SHA-256](assets.json) ｜ [出典と加工内容](RELEASE.md)
+
+このページではGitだけで試せる再採点、2枚の推論例、CPUとGPUでモデルを動かす手順を説明します。実験用PCのフォルダーや認証情報は必要ありません。
+
 ## 予測した物体と関係をCPUで採点し直す
 
 Gitに含めた[予測グラフ](graphs/)から検出した物体、関係、向きを採点し、1件ごとに[015の記録](../experiments/015/measurements/)と[016の記録](../experiments/016/scope_grid/reports/)に照合します。Python 3.12で実行します。依存ライブラリの導入後、この検算はオフラインで動作します。GPU、モデル、元の実験を実行したPCのフォルダーは不要です。
@@ -30,9 +34,10 @@ macOSやLinuxでは、仮想環境を `python3.12 -m venv .venv` で作成し、
 
 ## 生の応答から2枚の例を再現する
 
-最初の手順の仮想環境で次を実行します。追加ダウンロードは不要です。
+最初の手順の仮想環境に、検出枠を選別するためのCPU版PyTorchとtorchvisionを追加します。モデルの重みと追加の実験データは不要です。
 
 ~~~powershell
+.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
 .venv\Scripts\python.exe -B -X utf8 reproduce/examples.py
 ~~~
 
@@ -105,3 +110,25 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 ~~~powershell
 .venv\Scripts\python.exe -B -X utf8 reproduce/early.py
 ~~~
+
+## 014の候補ペア、015の独立60枚、016の入れ子収納を別試行として推論する
+
+上のGPU用仮想環境とモデル、[復元手順](ARCHIVES.md)を用意し、各試験を個別に選びます。保存先のラベルを使い回さず、同じ試行の再開にだけ同じラベルを使います。
+
+~~~powershell
+& $gpu -B -X utf8 reproduce/repeat014.py pairs-check --prepare-only
+& $gpu -B -X utf8 reproduce/repeat014.py pair-one --smoke
+& $gpu -B -X utf8 reproduce/repeat014.py pairs-all
+
+& $gpu -B -X utf8 reproduce/restore.py test-images
+& $gpu -B -X utf8 reproduce/infer.py 015 holdout --phase test
+
+& $gpu -B -X utf8 reproduce/restore.py render render-r22
+& $gpu -B -X utf8 reproduce/infer.py 016 nested --model Q --tiles 0 --depth 0 --prepare-only
+& $gpu -B -X utf8 reproduce/infer.py 016 nested --model Q --tiles 0 --depth 0
+~~~
+
+- [014](repeat014.py)は004のQwenの候補集合を固定した比較です。全体版は40枚、1,102ペアで、元の指示と上限4,096トークンを使います。Gemmaのパスを調整した試行別コード、入力と出力は `.local/repeat-014-<ラベル>/` に分離します。小さな試行では先頭1枚・1ペアだけを使います。初期比較で使った[Qwenの2B版](../experiments/001/results/qwen-2b/model.json)は `reproduce/models.py Q2` で別に取得できます。
+- 015の `test` は[独立60枚](../experiments/015/dataset/README.md)です。新規推論では、元の実行の応答を復元する必要はありません。
+- 016は[1配置6枚の比較](../experiments/016/scope_grid/RESULTS.md)です。`--model Q` または `G`、初期タイルの有無は `--tiles 1` または `0`、再分割の深さは `--depth 0`、`1`、`2` です。0.20で領域と候補を決め、同じ検出値から0.30に残る候補を再構築して関係を判定します。出力先は `experiments/016/runs/repeat-<ラベル>-b20/` と `-b30/` です。
+- 確認範囲は014の入力・コードの準備、015と016の登録、保存された検出値から016のしきい値を変更した際の6枚分の候補集合と採点の一致までです。上の長時間のGPU推論は新しい実行入口から完走させていません。

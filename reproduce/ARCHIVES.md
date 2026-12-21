@@ -1,0 +1,112 @@
+# 保存した推論を生の応答から追試する
+
+[この時点のリリース](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)と[照合値・ファイル数](assets.json)を組にして配布しています。推論を実行せずに[集計を再現する方法](README.md)と、モデルをダウンロードして[新しく推論する方法](infer.py)もあります。
+
+## 最初に1枚を試す
+
+Windows x64、Python 3.12、Gitを使用します。実験を実行したPCのデータやGitHubへのログインは不要です。GitHubのソースコードZIPには配布用の大容量ファイルが入らないため、必要な組を指定します。後の追加実験と区別するには次のようにタグを指定します。
+
+~~~powershell
+git clone --depth 1 --branch evidence-20261221 https://github.com/TakashiSasaki/SceneGraph.git SceneGraph-replay
+cd SceneGraph-replay
+py -3.12 -m venv .venv
+$p = ".\.venv\Scripts\python.exe"
+& $p -m pip install -r reproduce/replay.txt
+& $p -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
+& $p -B -X utf8 reproduce/restore.py smoke
+& $p -B -X utf8 reproduce/audit_replay.py 015-raw smoke-v1
+~~~
+
+`py` が見つからない場合は、インストール済みのPython 3.12の実行ファイルで `-m venv .venv` を実行できます。
+
+初回は別途Pythonライブラリを取得します。CPU版のPyTorchとtorchvisionはDINOの重複検出枠を除く処理に使います。モデルの重みやGPUは不要です。1枚分の実験データは約34.6 MiBです。画像、問い合わせ、選択した応答と検出配列から36グラフを組み直し、**1,019件の処理記録**を検算します。末尾の `evidence` は `2a917877383339895df15182ec8aaf1e3c35a508b87f9502f2340688b67789c5` です。過去のコマンドに出てくる実行機の絶対パスは照合用の文字列です。検算でその場所のサーバーや重みを開く処理はありません。
+
+## 必要な分だけ選ぶ
+
+`restore.py --list` で全てのグループと個々のZIPについて、取得量と展開サイズを確認できます。以下は上の環境を用意してから、目的ごとに独立して実行できます。複数のグループが同じZIPを使用しても、検査済みのキャッシュを再利用します。
+
+|目的|取得名|ダウンロード概算|
+|---|---|---:|
+|015の採点結果全体を再集計。実行ログと採用した物体・辺を含む| `015-scores` |199 MiB|
+|015の生応答と切り出し。1枚、開発8枚、開発40枚、独立60枚| `smoke`、`dev8`、`dev40`、`test` |35、208、1,906、1,384 MiB|
+|015の上記4試行と追加・対照・処理時間の測定| `015-all` |4,655 MiB|
+|016の実写静止画238枚と公開合成32枚| `photos` |115 MiB|
+|収納の実写16枚・自作合成8枚に使う画像、参照情報、検出等の元データ| `storage-base` |3,480 MiB|
+|上記に別の関係判定と出力順の比較を加える| `storage` |4,354 MiB|
+|入れ子収納のしきい値2通りを1組だけ検算| `grid-sample` |192 MiB|
+|入れ子収納の検算済み20実行。モデル別は `grid-Q`、`grid-G` | `grid-all` |2,272 MiB|
+|収納の実写5本に使ったコマ、時刻と応答の再構築| `history` |1,259 MiB|
+|Perception Testの選定した25本、別途抽出した1,204枚| `016-perception-video`、`016-perception-frames` |278、398 MiB|
+|完了したサーバーのログと実行順、014のログ| `logs` |22 MiB|
+|このリリースの60ファイル全て| `all` |12,049 MiB|
+
+### 015の4試行で算出した報告を照合
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py 015-scores
+& $p -B -X utf8 reproduce/audit_replay.py 015 smoke-v1 dev8-v1 dev40-v1 test-v1
+~~~
+
+[元の集計コード](../experiments/015/evaluate_core.py)で[保存済みの報告](../experiments/015/measurements/)の項目全体を照合します。これで開発用と独立用の物体・関係・未完了数・方向・コストなどを確認できます。HTTPの応答からの検査は次の手順です。
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py dev8
+& $p -B -X utf8 reproduce/audit_replay.py 015-raw dev8-v1
+~~~
+
+8枚では288グラフ、5,292件の処理記録が対象です。40枚と60枚では、上の2行を組にしたまま `dev8` を `dev40` または `test` に置き換えます。大きな試行は展開ファイルが多く、時間とメモリを使います。追加試験 `test-extra` や別の順序での出力は36方式の採点に含めません。
+
+### 016の静止画で物品と収納先を照合
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py storage-base
+& $p -B -X utf8 experiments/016/still_storage/panel.py
+& $p -B -X utf8 experiments/016/still_storage/targets.py
+& $p -B -X utf8 reproduce/audit_replay.py storage-base
+& $p -B -X utf8 experiments/016/still_storage/labels/replay.py
+& $p -B -X utf8 reproduce/storage.py
+~~~
+
+[8場面、各3枚](../experiments/016/still_storage/README.md)で元の画像、物体枠、参照した場所と問いを照合します。基本14方式は336グラフです。[候補名の診断](../experiments/016/still_storage/labels/README.md)は保存した120件のDINO照会を使います。検索は追加方式を含めて54方式です。次の手順で、残りの40方式についても元データとの一致を確認できます。
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py storage
+& $p -B -X utf8 reproduce/audit_replay.py storage-transfer
+& $p -B -X utf8 experiments/016/still_storage/vocabulary/score.py
+& $p -B -X utf8 reproduce/audit_replay.py storage-subject
+~~~
+
+- [開発40枚から転用した12方式](../experiments/016/still_storage/TRANSFER_RESULTS.md)は5,265件の処理記録と288グラフを照合します。前段で失敗した100グラフも含みます。
+- [DINOの語彙と関係を変えた16方式](../experiments/016/still_storage/vocabulary/README.md)は検出記録から384グラフを再構築します。
+- [主語を先に生成した12方式](../experiments/016/still_storage/subject_order/RESULTS.md)は4,829件の応答を照合します。元の予測とその向きを反転した対照も含めて864グラフを比較し、主語を先にした288グラフを検索の比較に加えます。
+
+### 016の入れ子収納でしきい値を比較
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py grid-sample
+& $p -B -X utf8 reproduce/audit_replay.py 016 grid-sample
+~~~
+
+Qwen・初期分割なし・再分割なし。0.20の24件と0.30の12件について、元の応答、検出候補の選択、関係と採点を[実験時の照合記録](../experiments/016/scope_grid/reports/)に結び付けます。0.30では0.20で実測した候補のうち対象になるものを再利用します。`grid-sample` を両方の行で `grid-Q`、`grid-G`、`grid-all` に変更できます。登録は24実行・72条件・432グラフで、タグ作成時に採点済みの20実行・60条件・360グラフを配布しました。実験時の未完了も保持します。
+
+### 動画の時刻と探索結果を照合
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py history
+& $p -B -X utf8 experiments/016/storage_history/run.py --verify
+& $p -B -X utf8 reproduce/restore.py 016-perception-video
+& $p -B -X utf8 reproduce/video.py
+~~~
+
+前半は[収納の履歴](../experiments/016/storage_history/README.md)で5本から選んだ59コマを使い、指定した時刻より後の情報が入らないように再構築します。DINOの216件とモデルに渡した画像パネル180件を照合します。後半は[Perception Testの比較](../experiments/016/perception_eval/five_score/RESULTS.md)です。Gitに入れた[時刻と注釈](video-inputs.json.gz)を各原本の照合値で確認し、25本のMP4、17,540フレーム、保存した予測から検索の順位と評価を復元します。注釈側の1フレームのずれは[既知の例外](../experiments/016/perception_media/frame_exceptions.json)に限定します。推論への入力画像も調べる場合は `016-perception-frames` を追加取得してください。
+
+## 保存形式と復旧
+
+- 初期設定は `.local/downloads/` にZIPを保存し、台帳通りに実験ごとのフォルダーへ復元します。ZIPの `index.json` には各ファイルの相対パス、SHA-256、サイズを保存し、同じ内容は `sha256/` 配下に一度だけ格納します。通常のZIP解凍だけでは元の構成になりません。
+- 全取得時はZIPが約11.77 GiB、展開後の論理サイズは約31.63 GiBです。合計1,009,493パスのファイル管理領域、Git、Python環境、重みの領域も別に必要です。読み取り専用の検算では `--link` で同一ZIP内の重複をハードリンクにできます。同じ内容へのリンク先も変わるため、編集する用途には通常の展開を使ってください。
+- `--download-only` は取得のみ、`--cache D:\SG-cache` は保存先変更です。再実行で既存ファイルを照合し、ハッシュが異なる場合は停止します。`--offline --verify` はZIPと展開先の両方をローカルで検査します。既存の実験と衝突したら、別のクローンを使うと両者を保てます。
+- 生データの読み方は[記録仕様](../experiments/015/RECORDS.md)を参照してください。試行IDから `tasks.jsonl`、`attempts.jsonl`、`artifacts.jsonl` の順にたどると、要求、切り出し、検出配列、生応答を特定できます。中断・失敗した試行で全てのファイルがそろうとは限りません。
+- `logs` では実験時のサーバーが終了したことを記録している185本のログと、349工程までの実行台帳・ログを復元します。後者は実行中の制御ファイルと分けて `.local/replay-logs/development-01-through-349/` に置きます。014の実行ログも同じ場所です。起動制御用のPIDファイル、認証情報、モデル本体、原本の全動画や全ての作業用キャッシュは含みません。
+- ZIPの生成処理は[build_evidence.py](build_evidence.py)、台帳の生成処理は[make_catalog.py](make_catalog.py)です。これらは元の実験環境を持つ配布側のためのコードです。追試では `restore.py` を使います。
+
+素材の作者・出典・利用条件と加工内容は[配布内容](RELEASE.md)を確認してください。

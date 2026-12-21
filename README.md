@@ -4,6 +4,8 @@
 
 ## 公開版で追試する
 
+**まず1枚、36方式を確かめるには[生応答の復元手順](reproduce/ARCHIVES.md)を使ってください。** 画像とモデルの応答からグラフを組み直し、1,019件の処理記録を照合します。実験データの取得量は約35 MiBで、GPUやモデルの重みは不要です。
+
 [追試の手順](reproduce/README.md)から始められます。Gitに含めた[生応答と検出配列の例](reproduce/examples/)の復元や、[収納写真24枚を横断する検索](reproduce/storage.py)の検算もできます。保存した予測を使うと、静止画100枚の36方式と入れ子収納の採点をCPUで再現できます。画像から試し直す場合は[モデルを配布元から取得](reproduce/models.py)し、[CPUでの推論](reproduce/cpu_probe.py)または[GPUでの新規試行](reproduce/infer.py)を実行できます。
 
 ## 経緯と結果の見つけ方
@@ -27,12 +29,12 @@
 
 報告書、実験計画、コード、検算した集計表や判定記録を実験の区切りごとにコミットしています。例えば、入れ子収納は[実行別の採点](experiments/016/scope_grid/reports/)、[検算](experiments/016/scope_grid/checkpoints/)、[しきい値ごとの比較](experiments/016/scope_grid/pairs/)の順に確認できます。
 
-[Gitの対象外](.gitignore)の記録もこのPCにあります。次のファイルはGitの履歴だけでは復元できません。
+各実行の大容量データは[GitHub Releases](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)に分割して保存しています。[復元手順](reproduce/ARCHIVES.md)に従って、まず1枚分を約35 MiBで取得できます。入力画像、検出配列、生応答、実行ログは[配布台帳](reproduce/assets.json)から選べます。モデルは配布元から同じ版を取得し、SHA-256を照合します。
 
 - `experiments/015/runs/<実行ID>/`、`experiments/016/runs/<実行ID>/` に各実行の詳細を保存しています。例は `015/runs/dev40-v1` と `016/runs/scope-grid-G-t1-d0-b20-v1`。各実行の `tasks.jsonl` から `task_id` を選び、`attempts.jsonl` で試行を特定し、`artifacts.jsonl` の `attempt_id` と `path` で入力や生応答をたどれます。パスの基準は実行フォルダーです。
-- `.local/scenegraph-jobs/development-01/events.jsonl` に工程の開始・終了・エラーとログ名を保存します。[実行予定表](experiments/development-01.txt)とも照合できます。入力画像、モデル、試験固有の大きなデータは各実験の手順を参照してください。
+- 実行機では `.local/scenegraph-jobs/development-01/events.jsonl` に工程の開始・終了・エラーとログ名を保存します。公開版は349工程の完了までを `.local/replay-logs/development-01-through-349/` に復元します。[実行予定表](experiments/development-01.txt)とも照合できます。入力画像、モデル、試験固有の大きなデータは各実験の手順を参照してください。
 
-直近のコミット、実行中の工程、保存済みの比較の範囲はリポジトリ直下で確認できます。次のコマンドは実験を起動しません。
+以下は実行機で直近のコミット、実行中の工程、保存済みの比較の範囲を確認するコマンドです。クローンした環境での結果確認には[公開版の手順](reproduce/README.md)を使用してください。次のコマンドは実験を起動しません。
 
 ~~~powershell
 git log -5 --oneline -- experiments
