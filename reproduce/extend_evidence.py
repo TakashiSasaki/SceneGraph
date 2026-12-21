@@ -1,0 +1,148 @@
+"""Prepare a *new* local release of completed CPU or grid runs without changing previous tags."""
+import argparse
+from copy import deepcopy
+import json
+from pathlib import Path
+import re
+
+from build_evidence import (ROOT, EXP, OUT, C02, make, grid, rows, journals, artifacts,
+                            server_logs, trial, require, sha)
+from restore import catalog, resolve
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def closed_logs(folder):
+    for start in sorted((folder/"servers").glob("*/start.json")):
+        require((start.parent/"stop.json").is_file() and (start.parent/"server.log").is_file(),
+                "server still running or log missing")
+    yield from server_logs([folder])
+
+
+def cpu_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    config = read(folder/"manifest.json")
+    score = read(folder/"repeat-score.json")
+    require(config["experiment"]=="015-cpu" and config["run_id"]==score["run_id"]==name and
+            config["config_sha256"]==score["config_sha256"] and score["complete"] and
+            not score["pending_graphs"] and len(config["config"]["sources"])==1 and
+            score["planned_graphs"]==36 and config["config"]["phase"]=="smoke", "incomplete CPU trial")
+    require(config["config"]["sources"][0]["sha256"]==next(rows(EXP/"003/images.jsonl"))["sha256"],
+            "unexpected CPU source")
+    yield from journals(folder)
+    yield from artifacts(folder)
+    yield from closed_logs(folder)
+
+
+def grid_records(name):
+    folder = EXP/"016/runs"/name
+    receipt = read(C02/"reports"/name/"receipt.json")
+    require(receipt["run"]==name and receipt["verified"] and
+            receipt["records"]==(24 if "-b20-" in name else 12), "unverified grid trial")
+    require(set(receipt["pin"])=={"tasks.jsonl","attempts.jsonl","artifacts.jsonl",
+                                 "manifest.json","predictions.jsonl"}, "incomplete input pin")
+    for rel,expected in receipt["pin"].items():
+        require(sha(folder/rel)==expected,"grid inputs changed")
+    yield from trial(name)
+
+
+def dispatch_slice(first, last, expected):
+    """Save completed events and logs after the previous release in their own folder."""
+    source = ROOT/".local/scenegraph-jobs/development-01"
+    dest = ROOT/f".local/replay-logs/development-01-{first}-{last}"
+    lines, logs, done = [], set(), 0
+    with (source/"events.jsonl").open("rb") as f:
+        for raw in f:
+            event = json.loads(raw)
+            if done>=first-1:
+                lines.append(raw)
+                if "log" in event:
+                    require(re.fullmatch(r"[0-9]{3,4}-[a-f0-9]{10}\.log", event["log"]), "log name")
+                    logs.add(event["log"])
+            if event["event"]=="done":
+                done += 1
+            if done==last:
+                require(event["job"]==["016/scope_grid/score.py", expected, "--save"] and
+                        event["exit"]==0,"score step does not match run")
+                break
+    require(done==last and lines, "dispatcher has not completed this interval")
+    dest.mkdir(parents=True, exist_ok=True)
+    batch = {"events.jsonl":b"".join(lines)}
+    batch.update({name:(source/name).read_bytes() for name in sorted(logs)})
+    for name,value in batch.items():
+        path = dest/name
+        if not path.exists():
+            with path.open("xb") as f:
+                f.write(value)
+        require(path.read_bytes()==value, "changed sealed log")
+        yield path,None,None
+
+
+def packages(data, cpus, runs):
+    for name in cpus:
+        require(re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}",name),"CPU trial name")
+        yield name,cpu_records(name),["cpu"]
+    order = grid()
+    available = set(data["files"])
+    remaining = [name for name in order if name not in available]
+    require(runs==remaining[:len(runs)],"add grid runs in registration order")
+    for name in runs:
+        require(re.fullmatch(r"scope-grid-G-t1-d[12]-b[23]0-v1", name), "unexpected grid name")
+        if "-b30-" in name:
+            require(name.replace("-b30-","-b20-") in available,"missing paired parent")
+        yield name,grid_records(name),["grid-G","grid-all"]
+        available.add(name)
+        folder = EXP/"016/runs"/name
+        yield name+"-logs",closed_logs(folder),["logs"]
+        first,last = {"d1-b20":(350,351),"d1-b30":(352,354),
+                      "d2-b20":(355,358),"d2-b30":(359,361)}[name.split("t1-")[1][:6]]
+        yield f"dispatch-{first}-{last}",dispatch_slice(first,last,name),["logs"]
+
+
+def extend(original, tag, additions):
+    require(re.fullmatch(r"[A-Za-z0-9_-]+",tag) and
+            tag not in {r["release"] for r in original["files"].values()}, "use a new release tag")
+    data = deepcopy(original)
+    for name,meta,groups in additions:
+        require(name not in data["files"] and name not in data["groups"], "existing package "+name)
+        data["files"][name] = dict(release=tag,**meta)
+        for g in groups:
+            data["groups"].setdefault(g,[]).append(name)
+    require(len(data["files"])>len(original["files"]), "no new evidence")
+    data["files"] = dict(sorted(data["files"].items()))
+    data["groups"]["all"] = sorted(data["files"])
+    require(not set(data["files"]).intersection(data["groups"]), "ambiguous package")
+    for g,items in data["groups"].items():
+        require(resolve(data,[g])==items,"group has missing or repeated packages")
+    return data
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("tag")
+    cli.add_argument("--cpu",action="append",default=[])
+    cli.add_argument("--grid",action="append",default=[])
+    cli.add_argument("--output",type=Path,required=True,help="a new path for review")
+    args = cli.parse_args()
+    prior = catalog()
+    additions = []
+    for name,records,groups in packages(prior,args.cpu,args.grid):
+        require(name not in prior["files"],"already published "+name)
+        make(name,records)
+        meta = read(OUT/(name+".json"))
+        path = OUT/(name+".zip")
+        require(not (OUT/(name+".review")).exists() and meta["files"] and
+                0<path.stat().st_size==meta["bytes"]<2**31 and sha(path)==meta["sha256"],
+                "review "+name)
+        additions.append((name,meta,groups))
+    data = extend(prior,args.tag,additions)
+    with args.output.open("x",encoding="utf8",newline="\n") as f:
+        json.dump(data,f,indent=2)
+        f.write("\n")
+    print("review",args.output,len(additions),"new files",len(data["files"]),"total")
+
+
+if __name__=="__main__":
+    main()

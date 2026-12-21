@@ -1,0 +1,50 @@
+"""Publisher tests. Work entirely in memory, without GitHub access or private data."""
+import copy
+import unittest
+from unittest.mock import patch
+
+from extend_evidence import extend, packages
+from restore import resolve
+
+
+def fixture():
+    return dict(files={"a":dict(release="initial",bytes=13,files=5,unique=2,
+                                expanded=27,sha256="a"*64)},
+                groups={"grid-G":["a"],"grid-all":["a"],"logs":[],"all":["a"]})
+
+
+class IncrementalRelease(unittest.TestCase):
+    def test_frozen_history(self):
+        source = fixture()
+        saved = copy.deepcopy(source)
+        result = extend(source,"next",[("b",dict(bytes=10),["grid-G","grid-all"]),
+                                        ("cpu-demo",dict(bytes=19),["cpu"])])
+        self.assertEqual(source,saved)
+        self.assertEqual(result["files"]["a"],saved["files"]["a"])
+        self.assertEqual(result["files"]["b"]["release"],"next")
+        self.assertEqual(resolve(result,["grid-G","cpu","grid-all"]),["a","b","cpu-demo"])
+        self.assertEqual(set(resolve(result,["all"])),set(result["files"]))
+
+    def test_no_overwrite(self):
+        for tag,name,group in [("initial","b","sample"),("../bad","b","logs"),
+                               ("next","a","logs"),("next","logs","sample"),("new","b","a")]:
+            with self.subTest(tag=tag,name=name,group=group), self.assertRaises(ValueError):
+                extend(fixture(),tag,[(name,dict(bytes=10),[group])])
+        with self.assertRaises(ValueError):
+            extend(fixture(),"new",[])
+
+    def test_grid_order(self):
+        first="scope-grid-G-t1-d1-b20-v1"
+        second=first.replace("b20","b30")
+        with patch("extend_evidence.grid",return_value=["a",first,second]):
+            with self.assertRaises(ValueError):
+                list(packages(fixture(),[],[second]))
+            with self.assertRaises(ValueError):
+                list(packages(fixture(),["../outside"],[]))
+            pairs = [(key,groups) for key,_,groups in packages(fixture(),[],[first,second])]
+            self.assertEqual([x[0] for x in pairs],
+                             [first,first+"-logs","dispatch-350-351",second,second+"-logs","dispatch-352-354"])
+
+
+if __name__=="__main__":
+    unittest.main()

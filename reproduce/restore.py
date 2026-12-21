@@ -93,6 +93,10 @@ def destination(root, name):
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
     require(path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
             ".jpg",".exr",".log",".md",".py",".mp4"}, "unexpected file type "+name)
+    if name.startswith(".local/cpu-still/"):
+        require(len(parts)>=4 and re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}", parts[2]) and
+                path.suffix.lower() in {".bin",".npz",".json",".jsonl",".jpg",".log"},
+                "unexpected CPU artifact")
     if path.suffix.lower()==".mp4":
         require(re.fullmatch(r"\.local/data/perception016/videos/video_[0-9]+\.mp4",name),"unexpected recording")
     if path.suffix.lower() in {".py",".md"}:

@@ -56,7 +56,9 @@ class Archive(unittest.TestCase):
                      PREFIX+"../outside.json",PREFIX+"file:ads",PREFIX+"a\\.git",
                      PREFIX+"a/./x.json", PREFIX+"a//x.json", PREFIX+".git/x.json",
                      PREFIX+"NUL.json", PREFIX+"file. /x.json", PREFIX+"bad.py",
-                     PREFIX+"bad.exe",".local/weights/secret.json"):
+                     PREFIX+"bad.exe",".local/weights/secret.json",
+                     ".local/cpu-still/runner.lock",".local/cpu-still/cpu-x/recipe/script.py",
+                     ".local/cpu-still/cpu-x/servers/log.dll",".local/cpu-still/unknown/data.json"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 restore.destination(self.root,name)
         for names in [[PREFIX+"file.json",PREFIX+"File.json"],

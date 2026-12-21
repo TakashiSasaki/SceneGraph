@@ -2,6 +2,8 @@
 
 [この時点のリリース](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)と[照合値・ファイル数](assets.json)を組にして配布しています。推論を実行せずに[集計を再現する方法](README.md)と、モデルをダウンロードして[新しく推論する方法](infer.py)もあります。
 
+公開後に、認証情報・モデル重みのない新しいクローンで[取得と検算を確認](../experiments/PROGRESS.md)しました。公開版のタグとコードを固定すれば、以後の実験が追加されてもこの版の結果を追試できます。
+
 ## 最初に1枚を試す
 
 Windows x64、Python 3.12、Gitを使用します。実験を実行したPCのデータやGitHubへのログインは不要です。GitHubのソースコードZIPには配布用の大容量ファイルが入らないため、必要な組を指定します。後の追加実験と区別するには次のようにタグを指定します。
@@ -107,6 +109,6 @@ Qwen・初期分割なし・再分割なし。0.20の24件と0.30の12件につ�
 - `--download-only` は取得のみ、`--cache D:\SG-cache` は保存先変更です。再実行で既存ファイルを照合し、ハッシュが異なる場合は停止します。`--offline --verify` はZIPと展開先の両方をローカルで検査します。既存の実験と衝突したら、別のクローンを使うと両者を保てます。
 - 生データの読み方は[記録仕様](../experiments/015/RECORDS.md)を参照してください。試行IDから `tasks.jsonl`、`attempts.jsonl`、`artifacts.jsonl` の順にたどると、要求、切り出し、検出配列、生応答を特定できます。中断・失敗した試行で全てのファイルがそろうとは限りません。
 - `logs` では実験時のサーバーが終了したことを記録している185本のログと、349工程までの実行台帳・ログを復元します。後者は実行中の制御ファイルと分けて `.local/replay-logs/development-01-through-349/` に置きます。014の実行ログも同じ場所です。起動制御用のPIDファイル、認証情報、モデル本体、原本の全動画や全ての作業用キャッシュは含みません。
-- ZIPの生成処理は[build_evidence.py](build_evidence.py)、台帳の生成処理は[make_catalog.py](make_catalog.py)です。これらは元の実験環境を持つ配布側のためのコードです。追試では `restore.py` を使います。
+- ZIPの生成処理は[build_evidence.py](build_evidence.py)、台帳の生成処理は[make_catalog.py](make_catalog.py)です。追加の試行は[extend_evidence.py](extend_evidence.py)で過去のURLとSHA-256を保持して別のリリースに分けます。これらは配布側のためのコードです。追試では `restore.py` を使います。
 
 素材の作者・出典・利用条件と加工内容は[配布内容](RELEASE.md)を確認してください。

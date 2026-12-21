@@ -56,7 +56,7 @@ ALLOWED = (
     ".local/data/perception016/videos/", ".local/data/scene016/", ".local/data/books016/", ".local/data/rack016/rgb/",
     "experiments/016/objects_replica/media/.local/images/", ".local/data/dense016/images/",
     ".local/data/bin016/rgb/", ".local/replay-logs/", ".local/crop-order-v1/",
-    ".local/field-order-v1/",
+    ".local/field-order-v1/", ".local/cpu-still/",
     *("experiments/"+p+"/" for group in EXTRA.values() for p in group),
     *("experiments/"+PROBE_ROOT+p+"/" for p in PROBES),
 )
