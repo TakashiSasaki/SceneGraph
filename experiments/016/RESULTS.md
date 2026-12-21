@@ -60,3 +60,9 @@
 ### 12月20日　合成の入れ子1配置でQwenの範囲・深さ・しきい値を照合
 
 [36条件、216グラフ](scope_grid/RESULTS.md)の完成は単体30/72、DINO併用0.20で3/72、0.30で5/72。直接の親との向き・種類・位置すべてが合う関係は0。[判定時の入力](scope_grid/OPPORTUNITY_RESULTS.md)と[重複IDの扱い](scope_grid/response_check/RESULTS.md)を別に確認。[第6版の6組時点](coverage_plan/reports/progress-06/06/REPORT.md)で開発270条件中78条件に該当する出力があり、独立231条件は実写と現物照合が不足している。
+
+### 12月21日　分割比較の途中結果と候補の整理
+
+[入れ子1配置の分割比較](scope_grid/RESULTS.md)はQwenの36条件とGemmaの24条件を検算し、360グラフのうち完成44件。種類・位置・向きがそろった直接の関係は完成分にまだない。[品名を照会できたか](scope_grid/visibility/RESULTS.md)と[同時に親を選べたか](scope_grid/OPPORTUNITY_RESULTS.md)を分けた。切り出しを増やすと、同じ場所に異なる品名の候補が集まり、親を同じ入力に載せられない場合がある。
+
+[種類別に検出の重なりをまとめる補助試験](scope_grid/dedup/RESULTS.md)ではR5の初回の組数はQwen側91.8%、Gemma側80.6%削減できる試算。候補をまとめた後のVLM処理時間は未測定。[固定語彙での検索](scope_grid/dedup/photos/RESULTS.md)では実写16枚で組数の削減は8.8%。実写の指定区間の一致は最高5/16問、同点の順に左右されないものは最高3/16問にとどまり、一覧2問は正解がなかった。候補を減らすときは、位置だけでなく名前、箱のID、個数と経路まで確認する必要がある。
