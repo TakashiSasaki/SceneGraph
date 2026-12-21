@@ -36,6 +36,21 @@ def cpu_records(name):
     yield from closed_logs(folder)
 
 
+def fixed_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    config = read(folder/"manifest.json")
+    report = read(folder/"comparison.json")
+    require(config["experiment"]=="015-fixed-cpu" and config["run_id"]==name and
+            config["config_sha256"]==report["config_sha256"] and
+            len(config["config"]["sources"])==1 and report["planned"]==len(report["rows"])==966 and
+            len({r["task_id"] for r in report["rows"]})==966, "unverified CPU replay")
+    expected = next(rows(EXP/"003/images.jsonl"))["sha256"]
+    require(config["config"]["sources"][0]["sha256"]==expected, "unexpected CPU source")
+    yield from journals(folder)
+    yield from artifacts(folder)
+    yield from closed_logs(folder)
+
+
 def grid_records(name):
     folder = EXP/"016/runs"/name
     receipt = read(C02/"reports"/name/"receipt.json")
@@ -80,10 +95,13 @@ def dispatch_slice(first, last, expected):
         yield path,None,None
 
 
-def packages(data, cpus, runs):
+def packages(data, cpus, runs, fixed=()):
     for name in cpus:
         require(re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}",name),"CPU trial name")
         yield name,cpu_records(name),["cpu"]
+    for name in fixed:
+        require(re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}",name),"fixed trial name")
+        yield name,fixed_records(name),["fixed-calls"]
     order = grid()
     available = set(data["files"])
     remaining = [name for name in order if name not in available]
@@ -123,12 +141,14 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("tag")
     cli.add_argument("--cpu",action="append",default=[])
+    cli.add_argument("--fixed",action="append",default=[])
+    cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
     cli.add_argument("--grid",action="append",default=[])
     cli.add_argument("--output",type=Path,required=True,help="a new path for review")
     args = cli.parse_args()
-    prior = catalog()
+    prior = read(args.base) if args.base else catalog()
     additions = []
-    for name,records,groups in packages(prior,args.cpu,args.grid):
+    for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

@@ -41,6 +41,10 @@ class IncrementalRelease(unittest.TestCase):
                 list(packages(fixture(),[],[second]))
             with self.assertRaises(ValueError):
                 list(packages(fixture(),["../outside"],[]))
+            with self.assertRaises(ValueError):
+                list(packages(fixture(),[],[],["cpu-../outside"]))
+            fixed = [(k,groups) for k,_,groups in packages(fixture(),[],[],["cpu-original"])]
+            self.assertEqual(fixed,[("cpu-original",["fixed-calls"])])
             pairs = [(key,groups) for key,_,groups in packages(fixture(),[],[first,second])]
             self.assertEqual([x[0] for x in pairs],
                              [first,first+"-logs","dispatch-350-351",second,second+"-logs","dispatch-352-354"])

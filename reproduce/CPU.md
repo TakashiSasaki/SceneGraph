@@ -56,3 +56,39 @@ $p = ".\.venv\Scripts\python.exe"
 ~~~
 
 [照合テスト](check_cpu_replay.py)はDINOの10件の照会と保存した検出配列、Qwen・Gemmaへの972件のHTTP要求のSHA-256を照合します。保存された生応答を返す条件で、1,019件の処理、初回と採用時の36方式の採点、モデルの読み込み順、再開時の追加呼び出し0件を確認します。再計算用のフォルダーは一時的に作成して閉じます。
+
+## 画像からの再推論と、関係判定の入力を固定した比較
+
+開発画像1枚で検出枠が変わると、物品のペアや切り出しも変わります。次の二つの比較で、どの段階から差が出たかを確認できます。準備は[CPUでの推論](CPU.md)と同じWindows用のPython環境です。
+
+### 画像だけを固定する
+
+[36方式のCPU試行](CPU.md#実行途中経過再開)が完了している場合、次の手順で元のGPU試行と比較します。
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py smoke
+& $p -B -X utf8 reproduce/compare_cpu.py local-example --output .local/my-comparison.json
+~~~
+
+[比較コード](compare_cpu.py)は、各試行の元画像、モデルに渡した本文、応答、採点をそれぞれの保存記録と照合してから、両試行のグラフを比較します。物体名を実験015の別名表で正規化し、同じ種類で矩形のIoUが0.50以上の物体を1対1で対応付けます。対応数を最大にし、次にIoUの合計が最大になる割り当てを使います。関係は両端の対応、述語と向きが一致した本数を数えます。結果が存在しない場合の比較欄は空にします。
+
+同一要求の数はモデル別・処理別にHTTP本文のSHA-256を照合し、両側の件数の小さい方を加算します。同じ応答文まで必要な場合は本文の照合値と出力テキストを組にします。いずれも採用した正常な物理呼び出しに限ります。DINOの生配列の差は検出器内の出力位置ごとの比較です。出力順が変わる場合があるので、最終的な物体の対応とは区別します。
+
+### GPU試行の物体候補・切り出し・質問文を固定する
+
+[関係判定だけの実行コード](cpu_fixed.py)は、元の試行で作られた画像と指示をそのまま使います。CPUで物体検出をやり直したときの結果は不要です。Qwen、Gemma、画像用プロジェクター、CPU版llama.cppを使います。
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py smoke
+& $p -B -X utf8 reproduce/check_cpu_fixed.py
+& $p -B -X utf8 reproduce/models.py Q G cpu
+& $p -B -X utf8 reproduce/cpu_fixed.py fixed-example --threads 4 --prepare-only
+& $p -B -X utf8 -u reproduce/cpu_fixed.py fixed-example --threads 4
+& $p -B -X utf8 reproduce/cpu_fixed.py fixed-example --verify
+~~~
+
+- [入力の検査](check_cpu_fixed.py)では保存した応答をモデル名とHTTP本文の照合値で特定します。モデルは起動しません。実験機ではQwenとGemmaがどちらもHTTPのモデル欄に `local` を使うため、本文の照合値だけでは両者を区別できません。
+- 試行は1枚でGemma、Qwenの順に各483件。全景を使った判定6件、ペアの切り出し476件、説明文からの抽出1件です。原試行で由来の異なる候補に同じ内容の要求を出した場合も両方を保存します。全966件で本文は451種類、モデルと本文の組は898種類です。447種類の本文は両モデルに共通です。
+- 出力先は `.local/cpu-still/cpu-fixed-example/` です。途中で停止したら同じコマンドで再開し、別の試行は別ラベルを指定してください。進捗の確認には `reproduce/cpu_still.py fixed-example --status` を使えます。
+- `comparison.json` は要求ごとに採用した出力を[元の規則](../experiments/015/graphs.py)で解釈し、同じ物体ID間の有向辺集合を比較します。正常・失敗、本文一致、辺集合一致、双方空、双方空でない一致、片方だけ出力、双方出力したが異なる場合、解釈できない項目の数を区別します。双方空の場合を除いた一致も確認してください。
+- 元のGPU試行と今回のCPU試行では、実行機器以外に実行順やサーバーの設定などにも違いがあります。これらの比較はこの1枚での再現性の診断であり、モデルの優劣や実際の収納物の検索精度を測るものではありません。
