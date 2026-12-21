@@ -4,15 +4,18 @@
 
 ## 公開版で追試する
 
-**初めての方は[必要なファイルだけを取得する手順](reproduce/MINIMAL.md)で、静止画100枚を再採点できます。** 実験の記録を選んで取得できます。
+**初めての方は[軽量な追試手順](reproduce/MINIMAL.md)から始められます。** GitHubへのログインは不要です。静止画100枚の再採点や、P7ボトルの収納先を記録できなかった例の検算には、モデルもGPUも使いません。
 
-1枚について36方式を[生の応答から追試](reproduce/ARCHIVES.md)できます。 画像とモデルの応答からグラフを組み直し、1,019件の処理記録を照合します。実験データの取得量は約35 MiBで、GPUやモデルの重みは不要です。
+|確かめたいこと|使う記録と手順|
+|---|---|
+|どの箱に何が入っているかを、なぜ記録できなかったか|[P7ボトルと箱S2の例](reproduce/cases/box/README.md)。合成画像、物体候補、質問文と生応答をGitに収録|
+|保存済みの予測から同じ得点が出るか|[静止画100枚の36方式と入れ子収納](reproduce/README.md)。CPUで再採点|
+|画像と生応答から同じグラフができるか|[1枚・約35 MiBの復元](reproduce/ARCHIVES.md)。1,019件の処理を照合。Gitに収録した[写真2枚の検出配列と応答](reproduce/examples/)も利用可能|
+|推論をやり直しても結果が同じか|[写真からの再推論と関係判定だけをやり直した966件](reproduce/results/CPU.md)。全方式の比較値と実験データを公開|
+|自分で推論を実行するには|[同じ重みを配布元から取得](reproduce/models.py)し、[短いCPUの例](reproduce/README.md#元の写真からcpuで推論し直す)、[CPUで36方式](reproduce/CPU.md)、[GPUでの試行](reproduce/README.md)を選択|
+|複数の写真や動画から物を探せるか|[収納写真24枚の検索](reproduce/storage.py)、[実写の撮影時刻と探索結果の検算](reproduce/ARCHIVES.md#動画の時刻と探索結果を照合)|
 
-[追試の手順](reproduce/README.md)から始められます。Gitに含めた[生応答と検出配列の例](reproduce/examples/)の復元や、[収納写真24枚を横断する検索](reproduce/storage.py)の検算もできます。保存した予測を使うと、静止画100枚の36方式と入れ子収納の採点をCPUで再現できます。画像から試し直す場合は[モデルを配布元から取得](reproduce/models.py)し、[短いCPU推論](reproduce/cpu_probe.py)、[CPUで36方式を試す手順](reproduce/CPU.md)、[GPUでの新規試行](reproduce/infer.py)を利用できます。
-
-[同じ写真をCPUで再推論した結果](reproduce/results/CPU.md)を公開しました。[物体候補と質問を固定した966件の追試](reproduce/results/CPU.md#物体候補画像と質問文を固定した追試)も、生応答と切り出し画像を含めて手元で検算できます。
-
-[ボトルはどの箱に入っていたか](reproduce/cases/box/README.md)では、写真の物体候補、実際の質問文、生応答を見比べられます。合成画像を使ったこの例は、Gitだけで検算用のデータがそろいます。
+追加の大容量データは[リリース別の一覧](reproduce/ARCHIVES.md#後から追加した追試)から選べます。Gitの軽量取得で使ったパック容量は、2026年12月22日公開の [`bcbe8860`](https://github.com/TakashiSasaki/SceneGraph/commit/bcbe886054e938559ea5178d9e7f6116083c8dd7) で約5.18 MiBでした。ライブラリや追加の実験データは別途取得します。
 
 ## 経緯と結果の見つけ方
 
@@ -35,10 +38,10 @@
 
 報告書、実験計画、コード、検算した集計表や判定記録を実験の区切りごとにコミットしています。例えば、入れ子収納は[実行別の採点](experiments/016/scope_grid/reports/)、[検算](experiments/016/scope_grid/checkpoints/)、[しきい値ごとの比較](experiments/016/scope_grid/pairs/)の順に確認できます。
 
-各実行の大容量データは[GitHub Releases](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)に分割して保存しています。[復元手順](reproduce/ARCHIVES.md)に従って、まず1枚分を約35 MiBで取得できます。入力画像、検出配列、生応答、実行ログは[配布台帳](reproduce/assets.json)から選べます。モデルは配布元から同じ版を取得し、SHA-256を照合します。
+各実行の大容量データは[GitHub Releases](https://github.com/TakashiSasaki/SceneGraph/releases)に分割して保存しています。[復元手順](reproduce/ARCHIVES.md)に従って、まず1枚分を約35 MiBで取得できます。入力画像、検出配列、生応答、実行ログは[配布台帳](reproduce/assets.json)から選べます。モデルは配布元から同じ版を取得し、SHA-256を照合します。
 
 - `experiments/015/runs/<実行ID>/`、`experiments/016/runs/<実行ID>/` に各実行の詳細を保存しています。例は `015/runs/dev40-v1` と `016/runs/scope-grid-G-t1-d0-b20-v1`。各実行の `tasks.jsonl` から `task_id` を選び、`attempts.jsonl` で試行を特定し、`artifacts.jsonl` の `attempt_id` と `path` で入力や生応答をたどれます。パスの基準は実行フォルダーです。
-- 実行機では `.local/scenegraph-jobs/development-01/events.jsonl` に工程の開始・終了・エラーとログ名を保存します。公開版は349工程の完了までを `.local/replay-logs/development-01-through-349/` に復元します。[実行予定表](experiments/development-01.txt)とも照合できます。入力画像、モデル、試験固有の大きなデータは各実験の手順を参照してください。
+- 実行機では `.local/scenegraph-jobs/development-01/events.jsonl` に工程の開始・終了・エラーとログ名を保存します。公開版では `restore.py logs` で、最初の349工程までと追加リリースの対象工程を `.local/replay-logs/` 配下に区間別に復元します。[実行予定表](experiments/development-01.txt)とも照合できます。入力画像、モデル、試験固有の大きなデータは各実験の手順を参照してください。
 
 以下は実行機で直近のコミット、実行中の工程、保存済みの比較の範囲を確認するコマンドです。クローンした環境での結果確認には[公開版の手順](reproduce/README.md)を使用してください。次のコマンドは実験を起動しません。
 
