@@ -41,7 +41,10 @@ def main():
         opts.verify=True
         f.run(base,opts)
         require(calls==["G","Q"],"unexpected server start")
-        print("archive control matched",len(cases),"requests and edge sets")
+        from compare_fixed import reconstruct
+        graphs=reconstruct(base)
+        require(all(x["gpu"]==x["fixed"] for x in graphs["conditions"].values()),"graph control")
+        print("archive control matched",len(cases),"requests and edge sets, 36 graphs",graphs["counts"])
 
 
 if __name__=="__main__":
