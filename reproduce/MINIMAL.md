@@ -1,0 +1,71 @@
+# 少ないダウンロードで追試を始める
+
+初回は以下の順に試せます。公開版を読むだけならGitHubのアカウントは不要です。検証環境はWindows x64、PowerShell、Git、Python 3.12です。
+
+|目的|試せる範囲|Gitのほかに必要なもの|
+|---|---|---|
+|採点処理を確かめる|静止画100枚×36方式と入れ子収納の採点済みの全試行|[基本ライブラリ](requirements.txt)|
+|元の検出と生成結果を確かめる|写真2枚の例、または1枚で36方式を再構成|CPU版PyTorchとtorchvision。36方式の生データは約35 MiB|
+|写真からモデルを動かし直す|同じ1枚で物体・関係を生成。元の物体候補を使って関係だけを生成する試験も可能|[推論用ライブラリ](inference.txt)、指定の重みと実行ファイル。3モデルを使う場合は約9.4 GiB|
+
+## 1　対象を絞って取得する
+
+新しいフォルダーに次のコマンドで取得します。以降はそのフォルダーを使います。
+
+~~~powershell
+git clone --depth 1 --filter=blob:none --sparse --branch master https://github.com/TakashiSasaki/SceneGraph.git SceneGraph-mini
+cd SceneGraph-mini
+git sparse-checkout set --no-cone "/reproduce/"
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse.txt | git sparse-checkout set --no-cone --stdin
+git rev-parse HEAD
+~~~
+
+計測したGitのパック容量は約4 MiBです。通常の浅いクローンでは約455 MiBでした。これは `git count-objects -vH` の値で、通信量や展開後の容量とは異なります。実験の追加で変わります。最後の行で表示されたコミットを追試の記録に残してください。
+
+## 2　保存した予測グラフを再採点する
+
+~~~powershell
+py -3.12 -m venv .venv
+$p = ".\.venv\Scripts\python.exe"
+& $p -m pip install -r reproduce/requirements.txt
+& $p -B -X utf8 reproduce/check.py
+~~~
+
+`py` がない場合は、Python 3.12の実行ファイルで `-m venv .venv` を実行してください。
+
+`1440 matched records` と `2160 matched records` が静止画の開発40枚と独立60枚です。出力の最後に入れ子収納 `C02` の検算数、処理が最後まで通った件数、正しい向きで指定の関係を取り出せた数が出ます。未完成も分母に残します。数値の意味は[採点の説明](README.md)を参照してください。
+
+## 3　写真、検出配列、指示、生応答まで確かめる
+
+~~~powershell
+& $p -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
+& $p -B -X utf8 reproduce/examples.py
+& $p -B -X utf8 reproduce/restore.py smoke
+& $p -B -X utf8 reproduce/audit_replay.py 015-raw smoke-v1
+~~~
+
+最初の `examples.py` はGitに収録した2枚の例です。続く2行では実験015の1枚分をGitHub Releasesから取得し、入力、推論記録、グラフを照合します。成功時は末尾に次の行が表示されます。
+
+~~~text
+smoke-v1 matched 36 graphs, 1019 checked tasks, evidence 2a917877383339895df15182ec8aaf1e3c35a508b87f9502f2340688b67789c5
+~~~
+
+ダウンロードを途中で止めた場合は同じ `restore.py` の行を再実行します。既存ファイルの照合に失敗した場合は、元のファイルを残して別のクローンで試してください。
+
+## 4　推論手順を確認してから新規実行する
+
+同じ環境で次の検査ができます。モデルの代わりに保存した応答を返し、切り出しや指示、採点、再開時の動作を確認します。`check_cpu_replay.py` は環境のバージョンも記録するため `inference.txt` が必要です。
+
+~~~powershell
+& $p -m pip install -r reproduce/inference.txt
+& $p -B -X utf8 reproduce/check_cpu_replay.py
+& $p -B -X utf8 reproduce/check_cpu_fixed.py
+~~~
+
+次に[CPUで1枚を再推論する手順](CPU.md)を利用できます。同じ環境なら仮想環境を作り直す必要はありません。`models.py` で配布元から取得して照合し、元の試行と異なるラベルで実行します。画像から検出し直す場合と、元の966回の関係判定で使った入力を固定する場合を区別します。環境により出力は変わるため、同じ入力から同じ応答が出る保証はありません。
+
+## その他の実験を追試する場合
+
+[取得リスト](sparse.txt)はこのページの検算と1枚のCPU試行を対象にしています。ほかの画像や動画、実験別の記録、レポートをまとめて手元で読むには、同じクローンの先頭で `git sparse-checkout disable` を実行して残りのGit管理ファイルを取得します。追加の生データは[目的別の一覧](ARCHIVES.md)から選んでください。
+
+出典は[使用写真のクレジット](../experiments/003/ATTRIBUTION.md)、[素材と変更内容](RELEASE.md)にまとめています。
