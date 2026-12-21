@@ -28,6 +28,21 @@ macOSやLinuxでは、仮想環境を `python3.12 -m venv .venv` で作成し、
 
 ここでの一致は、**保存した予測から得点を再現できたこと**を示します。モデルの推論をもう一度行った場合の一致、動画の追跡、実物の所在の正しさ、人手審査の完了を表すものではありません。
 
+## 生の応答から2枚の例を再現する
+
+最初の手順の仮想環境で次を実行します。追加ダウンロードは不要です。
+
+~~~powershell
+.venv\Scripts\python.exe -B -X utf8 reproduce/examples.py
+~~~
+
+[2枚の例](examples/)に画像ごとに10個の検出配列と4回のモデル応答を収録しました。[出典](../experiments/003/ATTRIBUTION.md)に対応する元画像、入力指示、要求のSHA-256、検出スコアと枠、関係、評価を照合します。最初の例には推論後に比較出力の処理を追加しました。2枚目は比較処理を含む版で実行しました。
+
+|開発用画像|確認した内容|
+|---|---|
+|[1d8e4b82ae2b7cf6](examples/1d8e4b82ae2b7cf6/comparison.json)|GPUとCPUで関係0件が一致。Gemma単独で指定した両端のうち検出できた数はGPUで0、CPUで1|
+|[86463a5a7dcb1a69](examples/86463a5a7dcb1a69/comparison.json)|Gemma単独は両環境で「人が帽子をかぶる」を回収。DINO＋Gemmaは両環境で人と帽子を検出し、この関係を回収したのはGPU実行だけ|
+
 ## 元の写真からCPUで推論し直す
 
 以下は Windows x64、Python 3.12 用です。リポジトリ直下で実行します。最小の例では、Gitに含めた[実験003の写真](../experiments/003/images.jsonl)を1枚、[元の重みと同じ8ファイル](../experiments/001/results/dino-smoke/model.json)を約0.64 GiB使います。初回はPyTorchなどのダウンロードもあります。
@@ -73,3 +88,20 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 [実行入口](infer.py)は実験に使ったPC固有のモデルパスをクローン内の検証済みファイルに差し替えます。元の[実験コード](../experiments/015/run_core.py)と同じ実行順を使用し、DINOの処理後にプロセスを分けてGPUメモリを解放します。この例では `experiments/015/runs/repeat-first/` に記録し、完了後 `repeat-score.json` を作ります。過去の採点ファイルは更新しません。
 
 `--prepare-only` は入力の照合と試行の登録までです。推論時は他のGPUジョブの終了後に実行してください。再開は同じ引数、別条件ややり直しは別のラベルを使います。`--phase dev8` は開発8枚、`--phase dev40` は40枚です。1枚でも全組み合わせは多数のペア判定を伴います。推論中の上限到達なども記録されます。Windows上で確認した範囲は、CPUでの実推論とGPU用の設定・入力登録までです。公開用の新しい入口からGPUで全試行を完走した結果は未確認です。
+
+## 収納の静止画24枚と、写真をまたぐ検索の追試
+
+[収納物の検索](../experiments/016/still_storage/search/across/README.md)はGit内の保存結果だけで再計算できます。実写16枚と合成8枚を使い、指定の物体・収納先・経路が合うかを判定します。54方式×24枚の1,296グラフのうち、正常951、前段失敗313、形式不適合17、途中終了15件です。検索範囲4通り、手掛かり3通り、並べ方3通りで、計46,656件の対象ごとの評価と集計を比較します。実写の一部は仮注釈で、照合できなかった経路の人手確認が残っています。
+
+~~~powershell
+.venv\Scripts\python.exe -m pip install -r reproduce/replay.txt
+.venv\Scripts\python.exe -B -X utf8 reproduce/storage.py
+~~~
+
+## 001から014の記録を確認する
+
+[初期の監査と集計](early.py)は、実験001の保存ログを実験002で監査し直し、003〜013の検証または集計と、014の[全方式の集計](../experiments/014/RESULTS_v2.md)を実行します。元のスクリプトが出力するJSONやMarkdownをメモリ上で既存ファイルと比較するため、公開済みの記録は変わりません。Python標準ライブラリで動きます。特定の実験だけを選ぶ場合は `014` などを末尾に追加します。001のモデルを再び動かす手順は[当時の記録](../experiments/001/REPRODUCE.md)にあります。
+
+~~~powershell
+.venv\Scripts\python.exe -B -X utf8 reproduce/early.py
+~~~

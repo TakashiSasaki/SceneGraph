@@ -4,7 +4,7 @@
 
 ## 公開版で追試する
 
-[追試の手順](reproduce/README.md)から始められます。保存した予測を使うと、静止画100枚の36方式と入れ子収納の採点をCPUで再現できます。画像から試し直す場合は[モデルを配布元から取得](reproduce/models.py)し、[CPUでの推論](reproduce/cpu_probe.py)または[GPUでの新規試行](reproduce/infer.py)を実行できます。
+[追試の手順](reproduce/README.md)から始められます。Gitに含めた[生応答と検出配列の例](reproduce/examples/)の復元や、[収納写真24枚を横断する検索](reproduce/storage.py)の検算もできます。保存した予測を使うと、静止画100枚の36方式と入れ子収納の採点をCPUで再現できます。画像から試し直す場合は[モデルを配布元から取得](reproduce/models.py)し、[CPUでの推論](reproduce/cpu_probe.py)または[GPUでの新規試行](reproduce/infer.py)を実行できます。
 
 ## 経緯と結果の見つけ方
 
