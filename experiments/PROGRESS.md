@@ -1317,3 +1317,9 @@ GitHubの[公開先](https://github.com/TakashiSasaki/SceneGraph)を認証なし
 21:46:07 JSTに[写真から再推論した試行](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-cpu-20261221)を公開。タグ `evidence-cpu-20261221`（`d5e3affa`）の新規軽量クローンでGitのパック4.08 MiB。認証なしでCPU試行と元のGPU試行の4個のZIPを取得し、合計8,008ファイルを復元。重み、PyTorchなしで36方式の採点と比較値が一致。初回に検査した100万件超の一時復元先は、ZIPと同一のファイルのみを検証用コピーから取り除いた。元の実験記録と配布用ZIPは別に保持。
 
 21:39:54〜23:52:26 JSTに全966件の判定を実行。Gemma・Qwenそれぞれ1回起動。両側で辺が空の913件を除くと、辺集合は46/53件で一致。GPU側とCPU側で辺の集合が変わったのはGemmaの全景2件、Qwenのペア5件だった。再構成した34方式では両方空21、空でない一致8、差があるもの5。元の76本のうち72本が対応した。[比較結果と再検算手順](../reproduce/results/CPU.md#物体候補画像と質問文を固定した追試)、[追加配布用の記録](../reproduce/releases/evidence-fixed-20261221.md)を保存。別コピーでこの記録3,867件を展開し、元の要求・応答、関係集合、グラフの検算値を照合した。
+
+### 2026年12月22日 00:01 JST　固定入力の追試データの公開と入れ子収納の軽量取得
+
+12月21日23:56:21 JSTに[関係判定を再実行した試行](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-fixed-20261221)を公開。タグ `evidence-fixed-20261221`（`ffcc5bad`） の新規軽量クローンで、認証なしで初回3個と追加1個のZIPを取得。7,878ファイルを復元し、重みやPyTorchを含まない別環境で966件の要求・応答、34方式の関係の差と同時生成のみの2方式を照合した。
+
+同じクローンに[入れ子収納用のファイル](../reproduce/sparse-grid.txt)を追加すると、Gitのパック容量は4.09 MiBから21.85 MiBになった。公開先から取得済みの `grid-sample` を復元し、検算用の環境で2実行36グラフ、973件の処理記録が一致した。

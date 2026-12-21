@@ -66,8 +66,23 @@ smoke-v1 matched 36 graphs, 1019 checked tasks, evidence 2a917877383339895df1518
 
 次に[CPUで1枚を再推論する手順](CPU.md)を利用できます。同じ環境なら仮想環境を作り直す必要はありません。`models.py` で配布元から取得して照合し、元の試行と異なるラベルで実行します。画像から検出し直す場合と、元の966回の関係判定で使った入力を固定する場合を区別します。環境により出力は変わるため、同じ入力から同じ応答が出る保証はありません。
 
+## 5 入れ子収納の応答と失敗も検算する
+
+手順1の `--branch master` を使って手順3まで進めた環境を使います。CPU用の過去のタグには追加の取得リストが入っていません。コードと照合用の記録を追加で取得します。通常のクローンでは最初の行を省略します。軽量クローンなら最初の行は一度で済みます。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-grid.txt | git sparse-checkout add --stdin
+& $p -m pip install -r reproduce/replay.txt
+& $p -B -X utf8 reproduce/restore.py grid-sample
+& $p -B -X utf8 reproduce/audit_replay.py 016 grid-sample
+~~~
+
+試しやすい2実行はQwenで、初期分割なし、再分割なしです。登録全体の24実行・72条件・432グラフの設定を確認し、そのうちしきい値0.20で24グラフ（正常7、未完成17）、0.30で12グラフ（正常1、未完成11）を生応答にさかのぼって確認します。検算した処理の件数はそれぞれ837件と136件です。出力の `incomplete` は、当時の試行で完成しなかったグラフの数です。検算処理で不一致があれば、処理がエラーで止まります。
+
+Gitのパックは初回試験で追加後の合計が21.85 MiB、別途取得する `grid-sample` は約192 MiBでした。生データの検算ではPyTorch、torchvisionと[検算用のライブラリ](replay.txt)を使い、モデルの重みは使いません。手順3の2枚の例や `smoke`、手順4の推論用ライブラリの導入は省けます。Gemmaなどの追加分は[リリース別の一覧](ARCHIVES.md#後から追加した追試)にある取得名とコマンドを使えます。
+
 ## その他の実験を追試する場合
 
-[取得リスト](sparse.txt)はこのページの検算と1枚のCPU試行を対象にしています。ほかの画像や動画、実験別の記録、レポートをまとめて手元で読むには、同じクローンの先頭で `git sparse-checkout disable` を実行して残りのGit管理ファイルを取得します。追加の生データは[目的別の一覧](ARCHIVES.md)から選んでください。
+[基本の取得リスト](sparse.txt)は手順1〜4の範囲と1枚のCPU試行、[追加のリスト](sparse-grid.txt)は手順5の範囲を対象にしています。ほかの画像や動画、実験別の記録、レポートをまとめて手元で読むには、同じクローンの先頭で `git sparse-checkout disable` を実行して残りのGit管理ファイルを取得します。追加の生データは[目的別の一覧](ARCHIVES.md)から選んでください。
 
 出典は[使用写真のクレジット](../experiments/003/ATTRIBUTION.md)、[素材と変更内容](RELEASE.md)にまとめています。
