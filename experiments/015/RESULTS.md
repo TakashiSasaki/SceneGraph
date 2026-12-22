@@ -41,7 +41,7 @@
 |test-freeze、test-extension|2|[事前の登録](independent/PROTOCOL.md)と[追加実行](test_extensions/README.md)を実施。T02は選外のまま|
 |select-D、H、T|3|規定の審査待ち用D07、H05、T03で実行。人手で優位性を確定していない|
 |real-negative、sensitivity|2|[開発の不在7組と閾値](negative_audit/RESULTS.md)、[IoU、語彙、方向の別集計](replication/reports/dev40/conditions.tsv)を保存。誤りの妥当性は要審査|
-|review-014、human-edges|2|[独立の審査資料](readiness/.local/test-v1-packet/blind/index.html)は9,758辺を4,638件に統合。[旧014との審査時間の比較用](review_timing/README.md)には開発8枚の231項目を準備。実画面の確認、人手時間、匿名での判定、適合率は未実施|
+|review-014、human-edges|2|[独立の審査資料](../../reproduce/cases/review/README.md)は9,758辺を4,638件に統合。[旧014との審査時間の比較用](review_timing/README.md)には開発8枚の231項目を準備。実画面の確認、人手時間、匿名での判定、適合率は未実施|
 |solo・with-D・three の各4通り|12|人手で誤案内を確認してから、各系列で見逃し低減策と誤案内低減策の有無を組み合わせる。現在の60枚を既に開いたため、新しい独立資料に対し事前登録する|
 |closure|1|この報告で自動採点と限界を集約。残件のある間は最終完了としない|
 

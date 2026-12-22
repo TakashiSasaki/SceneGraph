@@ -15,6 +15,7 @@
 |どの箱に何が入っているかを、なぜ記録できなかったか|[P7ボトルと箱S2の例](reproduce/cases/box/README.md)。合成画像、物体候補、質問文と生応答をGitに収録|
 |関係の向きは応答欄の順序で変わるか|[96件の結果](reproduce/cases/box/order/RESULTS.md)と[追試手順](reproduce/cases/box/order/README.md)。同じ1枚の8入力で、主語を先にすると正しい親だけを記録できた回数がGemmaで0件から4件に増加。Qwenは0件のまま|
 |正しい箱の候補を渡せば関係を記録できたか|[全64件の結果](reproduce/cases/box/RESULTS.md)。取得した[比較ページ](reproduce/cases/box/review.html)で画像・候補・2モデルの応答をオフライン表示|
+|方式名を伏せて人が画像と関係を確認するには|[開発40枚と独立60枚の審査票を復元](reproduce/cases/review/README.md)。独立分は4,638項目。人手の判定は未実施|
 |保存済みの予測から同じ得点が出るか|[静止画100枚の36方式と入れ子収納](reproduce/README.md)。CPUで再採点|
 |画像と生応答から同じグラフができるか|[1枚・約35 MiBの復元](reproduce/ARCHIVES.md)。1,019件の処理を照合。Gitに収録した[写真2枚の検出配列と応答](reproduce/examples/)も利用可能|
 |推論をやり直しても結果が同じか|[写真からの再推論と関係判定だけをやり直した966件](reproduce/results/CPU.md)。全方式の比較値と実験データを公開|
