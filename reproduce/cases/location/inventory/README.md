@@ -16,6 +16,23 @@ $p = ".\.venv\Scripts\python.exe"
 
 [生成した候補を使い、物品と収納先の関係を判定する手順](links/README.md)もあります。
 
+## 保存した結果を照合する
+
+[結果と失敗例](RESULTS.md) ｜ [検出と関係の集計](totals.tsv) ｜ [反復96件](repetition.tsv) ｜ [枠の重なり312件](overlap.tsv) ｜ [生の応答](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-inventory-20261222)
+
+[軽量な取得手順](../../../MINIMAL.md)の1・2で `--branch evidence-inventory-20261222` または最新版を使う。画像と応答は合わせて約12.6 MiB。上の手順で取得済みの画像は再利用される。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/restore.py panel-images cpu-inventory-first
+& $p -B -X utf8 reproduce/restore.py --offline --verify panel-images cpu-inventory-first
+& $p -B -X utf8 reproduce/panel_inventory.py first --verify --compare
+& $p -B -X utf8 reproduce/inventory_signals.py
+& $p -B -X utf8 reproduce/location_overlap.py
+~~~
+
+[反復の検査](../../../inventory_signals.py)は各応答の時間的な順序を保って、最初に検知できた文字位置を調べる。検出前の切れた文字列から物体を作らない。[枠の検査](../../../location_overlap.py)で `strict` は画像内の一対一割当、`direct50` は実際の回答の両端と参照の種類およびIoU 0.50以上と述語の一致、`unique50` はさらに他の同種の参照とも対応する曖昧な枠を除いたもの。重複枠を許す `possible50` と公式の `offered` は対象と相手が選択肢に入るかを示す。テストは同じ環境で `reproduce/test_inventory_signals.py`、`reproduce/test_location_overlap.py` を実行する。
+
 ## 新しく列挙する
 
 Windows x64向けのCPU用実行ファイルと2モデルが必要です。DINOには[保存済みの検出](../detector/README.md)を共用します。元の24枚で検出を動かす操作は以下です。

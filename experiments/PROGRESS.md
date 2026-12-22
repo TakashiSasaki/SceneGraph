@@ -1487,3 +1487,9 @@ GPUの `scope-grid-G-t1-d2-b20-v1` は1枚目の物品列挙242要求のうち12
 [先行試験](../reproduce/cases/location/inventory/PLAN.md)は最初の30件中、上限到達が9件、正常終了が21件。9件とも最初の品名が終わらないまま4,096トークンとなった。[既存の反復検査](016/scope_grid/prefix/PLAN.md)はこの9件で371〜468文字目に反応し、正常21件では反応なし。処理中の断面であり、件数や検出率は確定していない。
 
 [物品名を1〜3語にする試験](../reproduce/cases/location/inventory/brief/PLAN.md)を実行前に登録。物品数の上限24件に固定し、実写16枚と合成8枚の全てをGemma・Qwenで新たに列挙する。旧条件の成功例を失う場合も残す。入力と通し実行の模擬試験2件、反復検出3件、公開処理13件が通った。入れ子の[先頭4枚の物品候補](016/scope_grid/proposals/README.md)は匿名取得 `51aff0c3` で再集計と8テストを確認した。
+
+### 2026年12月22日 19:37 JST　全景24枚の列挙と合成を完了
+
+[96要求と312グラフ](../reproduce/cases/location/inventory/RESULTS.md)。19:32までに完走し、保存済み応答の再計算も一致。Gemma 36/48件、Qwen 48/48件が正常。上限到達の12件は全て最初の品名で反復し主規則で検出、正常84件には信号なし。上限24の3モデル併用で実写の物品と相手が両方提示できるのはDINO単独6→7/16問。位置規則での直接関係は4→3問だが、[選んだ枠の直接照合](../reproduce/cases/location/inventory/overlap.tsv)では4→6問になった。合成は1/8問にとどまる。写真ごとの候補・参照・選択が残る[追加ZIP](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-inventory-20261222)は305ファイル分。
+
+19:33に[候補からの関係判定](../reproduce/cases/location/inventory/links/PLAN.md)を開始。位置規則312件、モデル判定624件の計936件。対象候補なし236件。モデルへの固有入力は184件で、前回の38件を除く146件をGemmaとQwenで73件ずつ新たに推論。入れ子本実験のGPUはGemma 5枚目の物品を列挙中。
