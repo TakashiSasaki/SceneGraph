@@ -30,8 +30,9 @@ def samples(model, depth, stage, frames):
     require(name == manifest["run_id"] and s.digest(manifest["config"]) == key == manifest["config_sha256"],
             "unregistered source")
     images={r["id"]:r["sha256"] for r in manifest["config"]["sources"]}
+    prefix = "r5-words/" if stage == "r5-words" else stage + "-pool/"
     records={t["task_id"]:t for t in complete_rows(folder/"tasks.jsonl")
-             if t["task_id"].startswith(stage+"-pool/") and t["state"]=="finished"
+             if t["task_id"].startswith(prefix) and t["state"]=="finished"
              and t["task_id"].split("/")[-1] in frames}
     artifacts={r["artifact_id"]:r for r in complete_rows(folder/"artifacts.jsonl")
                if r["task_id"] in records and r["kind"] == "response"}
