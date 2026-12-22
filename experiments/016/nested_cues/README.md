@@ -6,13 +6,33 @@
 
 |原コマ|照合した内容|
 |---|---|
-|[148秒](.local/148000.png)|外装に印刷された携帯ゲーム機の画像。実物を取り出した証拠にはならない|
-|[217秒](.local/217000.png)|手が保護材を持ち上げている。中身は確認できない|
-|[375秒](.local/375000.png)|保護材と机上のケース。AIが最初に選んだ参考時刻には入っていない|
-|[379秒](.local/379000.png)|黒い本体と操作ボタン。短い日本語の品名で1位。参考は378.520秒|
-|[422秒](.local/422000.png)|本体の近景。379秒から43秒離れていても同じような見え方がある|
+|[148秒](frames/148000.png)|外装に印刷された携帯ゲーム機の画像。実物を取り出した証拠にはならない|
+|[217秒](frames/217000.png)|手が保護材を持ち上げている。中身は確認できない|
+|[375秒](frames/375000.png)|保護材と机上のケース。AIが最初に選んだ参考時刻には入っていない|
+|[379秒](frames/379000.png)|黒い本体と操作ボタン。短い日本語の品名で1位。参考は378.520秒|
+|[422秒](frames/422000.png)|本体の近景。379秒から43秒離れていても同じような見え方がある|
 
 包みの前180秒を調べる方式は217秒を1位に選んだが、品物側に使ったのは148秒の印刷だった。後180秒を使うと217秒は2位、1位は375秒と422秒の組。時刻一致だけでは、包装から実物への連続性、すでに取り出された物が袋に残るかどうかは判断できない。ここでの画像確認もAIによる開発用の点検。
+
+5枚は[PSRUK Teamの開封動画](https://archive.org/details/PlaystationVitaJapaneseLaunchDayHardwareUnboxing17thDec)（[配布元のメタデータ](https://archive.org/metadata/PlaystationVitaJapaneseLaunchDayHardwareUnboxing17thDec)の表示は[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)）から元の解像度400×224のRGBをPNGに保存したもの。音声は含まない。[取得記録](../nested_media/attribution.jsonl)の n02。
+
+[軽量な追試手順](../../../reproduce/MINIMAL.md)の1、2の後、以下で1,353コマの索引と5枚の画素を照合できる。通常のクローンでは1行目を省略する。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-nested-frames.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/nested_frames.py
+~~~
+
+元の映像からも照合する場合は、次の手順で約19.8 MiBの原本を使う。映像のSHA-256、各コマの時刻、直前までの最大時刻、画像のSHA-256を検査する。
+
+~~~powershell
+& $p -m pip install --only-binary :all: -r reproduce/movies.txt
+$n = Get-Content -Encoding utf8 experiments/016/nested_media/attribution.jsonl | ConvertFrom-Json | Where-Object { $_.clip_id -eq 'n02' }
+New-Item -ItemType Directory -Force -Path .local/downloads | Out-Null
+$video = ".local/downloads/n02.flv"
+if (!(Test-Path -LiteralPath $video)) { Invoke-WebRequest -Uri $n.url -OutFile $video }
+& $p -B -X utf8 reproduce/nested_frames.py --movie $video
+~~~
 
 ## 参考時刻の前後1秒に候補がある問数
 
