@@ -2,6 +2,24 @@
 
 [判定前に決めた手順](PLAN.md) ｜ [物品の候補を作る手順](../README.md) ｜ [候補を固定した過去の比較](../../RESULTS.md)
 
+## 公開した判定を再現する
+
+[結果](RESULTS.md) ｜ [全936件](trials.tsv) ｜ [回答の重なり](overlap.tsv) ｜ [応答とログ](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pool-20261222)
+
+[軽量な取得手順](../../../../MINIMAL.md)の手順1・2を使います。公開版に固定するときは `--branch evidence-pool-20261222` を指定します。以下は追加で約13.8 MiB。既に取得済みのZIPがある場合は再利用されます。モデルの再実行はありません。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/restore.py panel-images cpu-locate-first cpu-inventory-first cpu-pool-first
+& $p -B -X utf8 reproduce/restore.py --offline --verify panel-images cpu-locate-first cpu-inventory-first cpu-pool-first
+& $p -B -X utf8 reproduce/inventory_links.py first --verify --compare
+& $p -B -X utf8 reproduce/location_overlap.py --links
+~~~
+
+最後のコマンドは[別の候補枠への対応](../RESULTS.md)も調べます。`overlap.tsv` の `offered` は全ての行で上位3個を対象にした提示の検査です。`trials.tsv` の `offered_both` は位置規則に限り先頭の1個で同じ検査をします。
+
+## 新たに関係を判定する
+
 [写真24枚の物品列挙](../README.md)の試行名を `local` とした場合の手順です。写真とCPU環境を用意した同じ作業フォルダーで実行します。以前の回答は比較対照に必要です。
 
 ~~~powershell

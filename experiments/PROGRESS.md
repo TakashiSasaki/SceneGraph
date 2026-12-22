@@ -1499,3 +1499,7 @@ GPUの `scope-grid-G-t1-d2-b20-v1` は1枚目の物品列挙242要求のうち12
 19:51:58に[先頭5枚のGemma](016/scope_grid/proposals/README.md)が確定。2段で中身の位置が12/15、種類も一致1/15、親までそろうものは0。5枚目は3/4件で位置が合うが、種類まで合うものはない。DINO照会語95語の中に中身の種類に対応する語はなく、全5枚で最初の照会19,422件を予定。6枚目に移行。GPUモデルの起動はここまで1回。
 
 [24枚の検出候補の公開版](../reproduce/cases/location/inventory/README.md)を19:38に公開、匿名取得した `982e35e9`（パック12.95 MiB）で画像・試行の全329ファイルをオフライン照合し、312グラフ、96反復検査、回答枠の再集計と12テストに合格。短い品名を求める追試の48入力も同じ版から確認した。CPUの候補別の関係判定はGemma 73件が終了、Qwenに切り替わった。
+
+### 2026年12月22日 20:36 JST　物品候補を増やした後の関係判定936件を再照合
+
+[実写16枚・合成8枚の条件別結果](../reproduce/cases/location/inventory/links/RESULTS.md)。新規146要求中130件が有効。関係か相手の片方だけを保留15件、自己参照1件。上限24のDINOから3者への主比較で、実写はQwenの判定が5→4/16、Gemma 3→2/16。直接照合した場合は5→5、3→3。[DINO＋QwenをQwenで判定](../reproduce/cases/location/inventory/links/trials.tsv)では実写6/16、合成1/8。7問に必要な両端を提示できたが、右隣の本1問が合わなかった。匿名でも照合できるよう[選択時の応答](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pool-20261222)を公開資料に追加。比較表の方式・写真IDを表す `key` 項目を全936件、予定と照合した。20:33から[座標の桁数](../reproduce/cases/location/linked/rounding/PLAN.md)の再推論を実施。入れ子はGemmaの6枚目。
