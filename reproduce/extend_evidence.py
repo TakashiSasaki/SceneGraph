@@ -167,6 +167,24 @@ def panel_records(images):
         yield p/"raw.npz", out["raw_sha256"], out["raw_bytes"]
 
 
+def inventory_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    head = read(folder/"manifest.json")
+    report = read(folder/"comparison.json")
+    directory = ROOT/"reproduce/cases/location/inventory"
+    design = read(directory/"design.json")
+    require(head["experiment"] == "016-cpu-inventory" and head["run_id"] == name
+            and head["config"]["files"]["reproduce/cases/location/inventory/design.json"] == sha(directory/"design.json")
+            and head["config_sha256"] == report["config_sha256"]
+            and [r["task"] for r in report["calls"]] == [m["task"] for m in design["calls"]]
+            and len(report["calls"]) == 96 and len(report["controls"]) == 24
+            and set(report["pools"]) == set(report["rows"]) and len(report["rows"]) == 312
+            and len(report["totals"]) == 26, "unexpected inventory trial")
+    yield from journals(folder)
+    yield from artifacts(folder)
+    yield from closed_logs(folder)
+
+
 def finder_records():
     from finder_replay import inventory, verify_files
     sources = inventory()
@@ -211,7 +229,11 @@ def detector_records(name):
     yield from artifacts(folder)
 
 
-def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False):
+def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False,
+             inventory=()):
+    for name in inventory:
+        require(re.fullmatch(r"cpu-inventory-[A-Za-z0-9_-]{1,18}", name), "inventory trial name")
+        yield name, inventory_records(name), ["inventory-cpu"]
     if finder:
         yield "finder-evidence", finder_records(), ["finder"]
     if panel:
@@ -283,6 +305,7 @@ def main():
     cli.add_argument("--ordered",action="append",default=[])
     cli.add_argument("--panel",action="store_true")
     cli.add_argument("--finder",action="store_true")
+    cli.add_argument("--inventory",action="append",default=[])
     cli.add_argument("--detector",action="append",default=[])
     cli.add_argument("--linked",action="append",default=[])
     cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
@@ -292,7 +315,7 @@ def main():
     prior = read(args.base) if args.base else catalog()
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
-                                        args.panel,args.detector,args.linked,args.finder):
+                                        args.panel,args.detector,args.linked,args.finder,args.inventory):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

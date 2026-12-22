@@ -4,6 +4,8 @@
 
 画像ごとに1問、対象を先頭1件か最大3件から選びます。たとえば[手前中央の赤い菓子](../../../experiments/016/still_storage/evaluation/queries.jsonl)の写真 p19 では物品候補22個の先頭3個に、位置規則が選んだ周辺の箱などを加えます。GemmaとQwenに同じ全景画像と質問を渡し、品名も答える条件と、1本の関係だけを答える条件を比較します。対象が分からないときや相手を断定できないときは保留できます。
 
+[物品と収納先が候補にそろうかを試す追加実験](inventory/README.md)では、DINO、Qwen、Gemmaの全7通りの組み合わせを、列挙の上限を変えて比較します。
+
 ## 公開した判定を再現する
 
 [結果と限界](RESULTS.md) ｜ [比較画面](review.html) ｜ [600行の判定表](trials.tsv) ｜ [追加データ](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-location-20261222)

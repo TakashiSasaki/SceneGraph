@@ -1,0 +1,39 @@
+# DINO、Qwen、Gemmaが見つけた物品を比較する
+
+[比較の計画](PLAN.md) ｜ [96件の固定入力](design.json) ｜ [前回のQwenの照合値](q12.json) ｜ [画像の出典](../detector/README.md)
+
+[軽量な取得手順](../../../MINIMAL.md)の手順1と2でGitとPython 3.12を用意します。リポジトリの先頭で次を実行します。通常のクローンなら最初の1行を省略してください。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git sparse-checkout add --stdin
+$p = ".\.venv\Scripts\python.exe"
+& $p -B -X utf8 reproduce/restore.py panel-images
+& $p -B -X utf8 reproduce/panel_inventory.py
+& $p -B -X utf8 reproduce/test_panel_inventory.py -v
+~~~
+
+公開写真のほか合成画像を含む24枚のZIPは11,663,133バイトです。送信前に検出入力を再作成し、SHA-256が `fa8616e73b6252d082ff9745068c267112096869bf47ea46a10b22279d670f03` と一致することを調べます。画像と全ての設定を確認します。テストは模擬応答を使います。
+
+## 新しく列挙する
+
+Windows x64向けのCPU用実行ファイルと2モデルが必要です。DINOには[保存済みの検出](../detector/README.md)を共用します。元の24枚で検出を動かす操作は以下です。
+
+~~~powershell
+& $p -B -X utf8 reproduce/models.py Q G cpu
+& $p -B -X utf8 reproduce/panel_inventory.py local --threads 4 --prepare-only
+& $p -B -X utf8 -u reproduce/panel_inventory.py local --threads 4
+& $p -B -X utf8 reproduce/panel_inventory.py local --verify
+~~~
+
+`local` は任意の試行名です。同じ試行名を指定すると、終了した応答を照合してから未完了分だけを続けます。別試行は必ず別の名前を使います。`.local/cpu-still/cpu-inventory-local/` に入力・生応答・サーバーの記録・判定を保存します。`comparison.json` の `calls` が列挙と終了理由、`controls` がQwenの前回との比較、`pools` が候補と重複の記録、`rows` が写真・物品・質問ごとの採点、`totals` が集計、`changes` が主な得失です。組み合わせごとに新たに画像を読ませる処理はありません。
+
+## 元のQwen入力を生データまで照合する場合
+
+前回の[転用試験](../../../../experiments/016/still_storage/TRANSFER.md)の原本も確認できます。これだけは別に917,330,669バイトを取得します。ZIPは展開不要です。保存済みの生成文、検出結果、HTTP本文と、検出時に渡す写真・指示・スキーマ・送信本文を24件とも照合します。
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py --download-only 016-still-storage
+& $p -B -X utf8 reproduce/panel_inventory.py --check-zip .local/downloads/016-still-storage.zip
+~~~
+
+開発用写真と合成画像を使います。実写では参照に記載した物の見逃しや指定関係を評価できますが、写っている全ての物の精度を測るための網羅的な正解はありません。
