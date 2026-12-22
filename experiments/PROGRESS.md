@@ -1543,3 +1543,7 @@ GPUの `scope-grid-G-t1-d2-b20-v1` は1枚目の物品列挙242要求のうち12
 ### 2026-12-22 22:46 JST　Gemmaの区画と語を使ったDINO検出の先頭3枚
 
 [関係判定の前](016/scope_grid/proposals/README.md)でGemma単体は中身の位置と種類が1/10件、親まで0件。DINO併用は2/10件、親まで2件。2段の12,488件の照会にエラーはなく、[共通語と先頭16語に絞る再集計](016/scope_grid/proposals/BUDGET.md)では2,393件で上記2件を保持した。対象は同じ合成配置の先頭3枚。残りも条件を変えず継続。
+
+### 2026-12-22 23:32 JST　短い品名指示の48要求を完了
+
+[結果](../reproduce/cases/location/inventory/brief/RESULTS.md)と[公開した記録](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-brief-20261222)。品名を1〜3語にする指示を追加したところ、Gemmaの打ち切りは24枚中4→8枚、Qwenの生成量は22,926→15,452トークン。実写で物品と相手の両方を提示できた写真は、Gemmaが2→0枚、Qwenが1→0枚。DINOとQwenを組み合わせると7枚を保った。 指示の追加で回復した合成1枚は直接の相手だけ正解した。DINOを含む7通り、168行で比較。公開版の画像と台帳で正常40件、打ち切り8件を再集計できる。

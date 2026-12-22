@@ -10,6 +10,7 @@
 |---|---|
 |録画の候補を絞ると見つかるか|[公開動画11本・3,089枚・36問の結果](reproduce/cases/probes/RESULTS.md)。[動画なし約40.9 MiBで追試する](reproduce/cases/probes/README.md)|
 |「箱を最後に見た場所」などを時刻を指定して探せるか|[3,349件をGitから検索する](reproduce/cases/finder/README.md)。根拠画像181枚と、配布元から29映像を復元する手順も用意|
+|短い品名を求めると見落としが減るか|[実写と合成の得失](reproduce/cases/location/inventory/brief/RESULTS.md)。[約13.4 MiBで新旧の応答を照合](reproduce/cases/location/inventory/brief/README.md#保存した結果を再確認する)|
 |物品を増やすと収納先の判定も改善するか|[検出13条件と選び方3通りの結果](reproduce/cases/location/inventory/links/RESULTS.md)。[追加約13.8 MiBで936件を再集計](reproduce/cases/location/inventory/links/README.md#公開した判定を再現する)|
 |物品と収納先の両方を検出できるか|[DINO・Qwen・Gemmaの全7通り](reproduce/cases/location/inventory/RESULTS.md)。[追加約12.6 MiBで312グラフを再集計](reproduce/cases/location/inventory/README.md#保存した結果を照合する)|
 |収納先を選ぶとき、候補を増やすと改善するか|[実写16枚・合成8枚の結果](reproduce/cases/location/RESULTS.md)。[約11.7 MiBで写真と140応答を復元し、600行の判定を比較](reproduce/cases/location/README.md#公開した判定を再現する)|
