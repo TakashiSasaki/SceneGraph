@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import locate as trial
+import locate_review as review
 from locate import log, src
 
 
@@ -31,6 +32,13 @@ class TestDecision(unittest.TestCase):
         for bad in [[("n1", "x")], [("n1", " "), ("n2", "z")], [("n1", "x"), ("n1", "y")]]:
             with self.assertRaises(ValueError):
                 src.validate(dict(triple(), a_labels=[dict(id=k, label=v) for k, v in bad]), m, c)
+
+    def test_embedded_text(self):
+        payload = {"message": "</script><b>物品</b>"}
+        page = review.render(payload).decode("utf8")
+        raw = page.split('<script id="data" type="application/json">', 1)[1].split("</script>", 1)[0]
+        self.assertNotIn("<", raw)
+        self.assertEqual(json.loads(raw), payload)
 
     def test_right_neighbor(self):
         m = dict(form="ids", subjects=["n1"])
@@ -114,6 +122,15 @@ class TestArchive(unittest.TestCase):
             self.assertEqual(len(trial.score.table(report["rows"]).splitlines()), 601)
             self.assertEqual(report["totals"]["real/G/3/labels"]["failed"], 1)
             self.assertEqual(report["totals"]["real/GQD/3/ids"]["hit"], 1)
+            photos = review.cases(self.panel, self.frozen, report)
+            self.assertEqual(sum(len(x["methods"]) for x in photos.values()), 600)
+            self.assertTrue(photos["p19"]["methods"]["GQD/3/ids"]["hit"])
+            self.assertEqual(photos["p03"]["methods"]["G/3/ids"]["outcome"], "no_candidate")
+            self.assertEqual(photos["p01"]["methods"]["G/3/labels"]["reason"], "empty label")
+            self.assertEqual(photos["p13"]["target"][1], "left_of")
+            self.assertEqual(photos["p07"]["ranked"].index(photos["p07"]["target"][0]), 1)
+            with self.assertRaises(ValueError):
+                review.cases(self.panel, self.frozen, dict(report, rows=report["rows"][:-1]))
             self.assertEqual(report["totals"]["synthetic/Q/1/ids"]["missing"], 4)
             self.assertEqual(report["totals"]["real/GQ/3/ids"]["answered"], 1)
             next((folder/"raw").glob("*/*/response.bin")).write_bytes(b"changed")

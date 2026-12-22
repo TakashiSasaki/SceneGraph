@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import p7_order as experiment
+import p7_order_report as review
 from p7_order import ARMS, log, p7
 
 
@@ -73,6 +74,18 @@ class TestOrder(unittest.TestCase):
             for row in report["rows"]:
                 self.assertTrue(row["result"]["unique"])
                 self.assertEqual(row["observed"]["subjects"], int(row["arm"] in ("fields", "both")))
+            result = review.reports(folder, jobs, report)
+            lines = result["trials.tsv"].decode("ascii").splitlines()
+            self.assertEqual(len(lines), 5)
+            keys = lines[0].split("\t")
+            for line in lines[1:]:
+                fields = dict(zip(keys, line.split("\t"), strict=True))
+                self.assertEqual(fields["root_match"], "1")
+                self.assertEqual(fields["fields_match"], "1")
+                self.assertEqual(fields["unique"], "1")
+            page = result["review.html"].decode()
+            self.assertEqual(page.count('<article class="success">'), 4)
+            self.assertNotIn("<script", page)
             next((folder/"raw").glob("*/*/wire.bin")).write_bytes(b"changed")
             with self.assertRaises(ValueError):
                 experiment.evaluate(folder, jobs, self.refs, cfg)

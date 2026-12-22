@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>収納先の判定を比べる ｜ 実験016</title>
+<style>
+:root{--ink:#122f36;--teal:#006d62;--rule:#cfddd9;--sub:#4f6668}
+*{box-sizing:border-box}
+body{margin:0 auto;background:#f5f7f5;color:var(--ink);max-width:1320px;padding:1rem 2vw;font:16px/1.6 system-ui,sans-serif}
+a{color:#005f8c;text-underline-offset:3px;overflow-wrap:anywhere}
+h1{font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.4;margin:.4rem 0 .7rem}
+h2{font-size:1.08rem;margin:.4rem 0}p{margin:.35rem 0}
+header,.bar,.line{display:flex;align-items:center;gap:.45rem .9rem;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--rule);padding:.25rem 0 .8rem}
+header strong{font-size:.86rem;letter-spacing:.08em;color:var(--teal)}
+button,select{font:inherit;color:inherit;border:1px solid #aec2be;background:white;min-height:2.5rem;padding:.22rem .62rem;border-radius:7px;cursor:pointer;max-width:100%}
+button:enabled:hover,select:hover{border-color:var(--teal);background:#edfaf7}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #be6100;outline-offset:2px}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.42;cursor:auto}
+section,.card{padding:.8rem 1rem;border-radius:12px;background:white;border:1px solid var(--rule);min-width:0}
+main{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(24rem,1fr);gap:1rem;align-items:start}
+#picture{position:relative;margin:auto;background:#e8efee;overflow:hidden}
+#image,#marks{display:block;position:absolute;inset:0;width:100%;height:100%}
+#image{object-fit:contain}
+#marks rect{vector-effect:non-scaling-stroke;fill:none}
+#answers{display:grid;gap:.34rem;margin:.65rem 0}
+#answers button{display:grid;grid-template-columns:6.7em 1fr auto;align-items:center;text-align:left;gap:.2rem;font-size:.88rem;min-height:2.9rem}
+#answers .code{word-break:break-word;font-family:ui-monospace,monospace;font-size:.84rem}
+small,.quiet,footer{color:var(--sub);font-size:.86rem}
+#info,#notice{background:#fff4e0;color:#714000;border-radius:7px;padding:.45rem .7rem}
+#info{background:#e8f4f0;color:var(--ink);margin:.7rem 0}
+#candidates{display:flex;gap:.35rem;flex-wrap:wrap;margin:.6rem 0}
+#candidates button{font-size:.85rem;min-height:2rem;overflow-wrap:anywhere}
+#candidates button[aria-pressed=true]{background:#7351a0}
+#detail{overflow-wrap:anywhere;background:#f1f6f6;padding:.55rem .65rem;border-radius:7px;font-size:.93rem}
+#legend{font-size:.9rem;margin:.45rem 0;gap:.55rem}
+#legend b{display:inline-block;width:1.5rem;border-top:4px solid;vertical-align:middle;margin-right:.25rem}
+#legend .ref{border-top-style:dashed;color:#53636c}
+label{max-width:100%;display:inline-flex;min-width:0;gap:.35rem;align-items:center;flex-wrap:wrap}
+footer{margin:1rem 0}#choose{flex:1}#top{margin-top:.8rem}
+@media(max-width:900px){main{display:block}section+section{margin-top:.75rem}body{padding:.75rem}#top{gap:.5rem}#choose{order:-1;flex-basis:100%}#photo{width:100%}}
+@media(max-width:490px){section{padding:.65rem}#answers button{grid-template-columns:1fr auto}#answers .code{grid-row:2;grid-column:1/3}.bar{gap:.4rem}#photo{font-size:.92rem}}
+</style>
+<header><strong>実験016　／　静止画24枚の収納と隣接</strong>
+<nav><a href="../../../reproduce/cases/location/RESULTS.md">結果</a>　<a href="../../../reproduce/cases/location/README.md">復元手順</a>　<a href="../../../reproduce/cases/location/trials.tsv">公開版の600件</a></nav></header>
+<noscript>写真の選択にはJavaScriptを有効にしてください。判定は上の表からも確認できます。</noscript>
+<div class="bar" id="top">
+<button id="back" type="button">← 前</button>
+<label id="choose">写真 <select id="photo"></select></label>
+<button id="next" type="button">次 →</button><span class="quiet" id="kind"></span>
+</div>
+<h1 id="question"></h1>
+<main>
+<section>
+<div id="picture"><img id="image" alt=""><svg id="marks" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<p id="notice" hidden>画像を表示するにはリポジトリ直下で <code>python reproduce/restore.py 016-images render</code> を実行し、このページを開き直してください。</p>
+<div class="line" id="legend">
+<span><b style="color:#00d8ed"></b>選んだ物品</span><span><b style="color:#ffac1c"></b>選んだ相手</span>
+<label><input type="checkbox" id="refs" checked><span><b class="ref"></b>参照の枠</span></label>
+</div>
+<p id="truth"></p><p id="match" class="quiet"></p>
+<p class="quiet"><a id="credit">出典</a>　<a id="original">元画像を開く</a></p>
+<h2>入力に提示した候補</h2>
+<p class="quiet">順位は物品の候補順です。先頭1件の条件では2位・3位は物品として選べません。ボタンで候補の枠を重ねられます。位置規則は全検出を参照します。</p>
+<div id="candidates"></div>
+</section>
+<section>
+<h2>判定を切り替える</h2>
+<div class="bar">
+<label>対象<select id="width"><option value="1">先頭1件</option><option value="3" selected>最大3件</option></select></label>
+<label>出力<select id="form"><option value="ids">関係だけ</option><option value="labels">品名と関係</option></select></label>
+</div>
+<div id="info"></div>
+<div id="answers" aria-label="回答方式を選ぶ"></div>
+<div id="detail" aria-live="polite"></div>
+<p class="quiet">D は検出と位置規則。G は Gemma、Q は Qwen。連記したものは全てが同じ関係を答えた場合だけ案内します。D は対象数や出力形式を切り替えても同じです。</p>
+<h2 id="scope"></h2><p id="totals"></p>
+</section>
+</main>
+<footer>実写の参照には仮の注釈を含みます。不一致の案内は要確認です。合成と実写は別に集計し、未検出・無効も分母に含めます。全方式で同じDINOの検出を使用した開発試験です。多段経路や写真をまたいだ探索は評価していません。<span id="run"></span></footer>
+<script id="data" type="application/json">@@PANEL@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const db=JSON.parse($("data").textContent), ids=Object.keys(db.photos);
+const scenes={shelf:"棚",crowded:"密集した箱",room:"部屋",desk:"机",books:"本棚",warehouse:"倉庫",boxes:"複数の箱",nested:"入れ子収納"};
+const names={D:"D　位置規則",G:"G　Gemma",Q:"Q　Qwen",GQ:"G＋Q",GD:"G＋D",QD:"Q＋D",GQD:"G＋Q＋D"};
+const predicates={inside:"の中",on:"の上",part_of:"の一部",located_in:"に所在",left_of:"の左隣"};
+const medium=p=>p.medium==="real"?"実写":"合成";
+const code=link=>link?link.map(k=>k||"該当なし").join(" "):"—";
+const method=m=>m==="D"?"D/1/geometry":[m,$("width").value,$("form").value].join("/");
+const photo=()=>db.photos[$("photo").value];
+let selection="G", candidate=null;
+function button(text,fn){
+ const b=document.createElement("button");b.type="button";b.textContent=text;b.onclick=fn;return b;
+}
+function box(coords,color,ref=false,highlight=false){
+ const [x,y,X,Y]=coords;
+ for(const stroke of ["#102533",color]){
+  const rect=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  const attrs={x:x*1000,y:y*1000,width:(X-x)*1000,height:(Y-y)*1000,stroke,
+   "stroke-width":(stroke===color?2:4)+(highlight?2:0),"stroke-dasharray":ref?"7 6":"none"};
+  for(const [k,v] of Object.entries(attrs))rect.setAttribute(k,v);
+  $("marks").append(rect);
+ }
+}
+function draw(){
+ const p=photo(),r=p.methods[method(selection)];
+ $("marks").replaceChildren();
+ const colors=["#00d8ed","#ffac1c"];
+ if($("refs").checked)p.reference.forEach((n,i)=>box(n.box,colors[i],true));
+ if(r.subject)box(p.nodes[r.subject].box,colors[0]);
+ if(r.link)box(p.nodes[r.link[2]].box,colors[1]);
+ if(candidate)box(p.nodes[candidate].box,"#ea8cff",false,true);
+ for(const b of $("candidates").children)b.setAttribute("aria-pressed",String(b.dataset.node===candidate));
+}
+function outcome(p,r){
+ if(r.hit)return "一致";
+ if(r.link)return p.medium==="real"?"要確認":"不一致";
+ if(r.outcome==="no_candidate")return "候補なし";
+ if(r.outcome==="no_agreement")return "合意なし";
+ if(r.outcome==="ok"||r.outcome==="baseline")return "保留";
+ return "無効";
+}
+function explain(){
+ const p=photo(),r=p.methods[method(selection)],n=p.nodes;
+ for(const el of $("answers").children)el.setAttribute("aria-pressed",String(el.dataset.model===selection));
+ $("info").textContent=!p.ranked.length?"物品名に該当する候補がなく、モデルには送りませんでした。":
+ !p.target[0]?"参照の物品に位置と種類が合う候補がありません。":
+ !r.offered_child?"参照の物品は今回の対象に入りませんでした。":
+ !p.target[2]?"参照の相手に位置と種類が合う候補がありません。":
+ !r.offered_both?"物品は候補にありますが、相手は提示されませんでした。":"物品と相手の両方が候補にあります。";
+ if(selection!=="D"&&selection.includes("D")&&r.offered_both&&p.ranked[0]!==p.target[0])
+  $("info").textContent="モデルには両方を提示。位置規則は先頭の別の物品を選ぶため、合意による正答はできません。";
+ const detail=$("detail");
+ const msg=r.link?n[r.subject].name+" → "+n[r.link[2]].name+predicates[r.link[1]]:r.subject?"選択した物品　"+r.subject+" "+n[r.subject].name:"関係の案内なし";
+ detail.textContent=names[selection]+"　"+outcome(p,r)+"　"+msg;
+ if(r.attempt){
+  const a=document.createElement("a");
+  a.href="../../../.local/cpu-still/"+db.run+"/raw/"+r.attempt.slice(0,2)+"/"+r.attempt+"/output.json";
+  a.textContent="復元した応答 "+r.task;
+  detail.append(document.createElement("br"),a);
+  if(r.reason)detail.append("　"+r.reason);
+ }
+ const c=db.totals[p.medium+"/"+method(selection)];
+ $("scope").textContent=medium(p)+"の全"+c.n+"問　"+names[selection];
+ $("totals").textContent="案内 "+c.answered+"（一致 "+c.hit+"、"+(p.medium==="real"?"要確認":"不一致")+" "+c.other+"）　保留 "+c.hold+"　無効 "+c.failed+"　候補なし "+c.missing;
+ draw();
+}
+function choices(){
+ const p=photo();$("answers").replaceChildren();
+ for(const [m,name] of Object.entries(names)){
+  const r=p.methods[method(m)],b=button("",()=>{selection=m;candidate=null;explain()});
+  b.dataset.model=m;
+  for(const [text,style] of [[name,""],[code(r.link),"code"],[outcome(p,r),""]]){
+   const span=document.createElement("span");span.className=style;span.textContent=text;b.append(span);
+  }
+  $("answers").append(b);
+ }
+ explain();
+}
+function show(){
+ const p=photo(),i=$("photo").selectedIndex;candidate=null;
+ $("back").disabled=i===0;$("next").disabled=i===ids.length-1;
+ $("question").textContent=p.q;
+ $("kind").textContent=(i+1)+" / "+ids.length+"　"+(p.medium==="real"?"実写・仮注釈を含む":"合成・可視参照");
+ $("picture").style.aspectRatio=p.size.join("/");
+ $("picture").style.maxWidth="min(100%, "+Math.round(56*p.size[0]/p.size[1])+"vh)";
+ $("notice").hidden=true;
+ $("image").alt=scenes[p.scene]+"　"+p.q;
+ $("image").src=$("original").href="../../../"+p.photo;
+ $("credit").href="../../../experiments/016/"+p.credits;$("credit").textContent="出典 "+p.asset;
+ $("truth").textContent="参照　"+p.reference[0].name+" → "+p.reference[1].name+predicates[p.target[1]];
+ $("match").textContent="対応するID　"+code(p.target)+(p.target[0]&&p.ranked.includes(p.target[0])?"　物品は"+(p.ranked.indexOf(p.target[0])+1)+"番目":"");
+ $("candidates").replaceChildren();
+ if(!p.shown.length)$("candidates").textContent="提示なし";
+ for(const k of p.shown){
+  const index=p.ranked.indexOf(k);
+  const b=button((index>=0&&index<3?(index+1)+"位　":"")+k+" "+p.nodes[k].name,()=>{candidate=candidate===k?null:k;draw()});
+  b.dataset.node=k;$("candidates").append(b);
+ }
+ choices();
+}
+$("run").textContent="　"+db.run;
+$("image").onerror=()=>{$("notice").hidden=false};
+$("image").onload=()=>{$("notice").hidden=true};
+for(const [id,p] of Object.entries(db.photos))$("photo").add(new Option(id+"　"+scenes[p.scene]+"　"+medium(p)+"　"+p.reference[0].name,id));
+$("photo").value="p07";$("photo").onchange=show;
+$("back").onclick=()=>{$("photo").selectedIndex--;show()};
+$("next").onclick=()=>{$("photo").selectedIndex++;show()};
+$("width").onchange=$("form").onchange=choices;$("refs").onchange=draw;
+show();
+</script>
+</html>
