@@ -1353,3 +1353,11 @@ P7とは別の[8場面の試験](../reproduce/cases/location/PLAN.md)で、既�
 GemmaとQwenの[P7追試の結果](../reproduce/cases/box/RESULTS.md)。GitHubの `f5e6651f` から取得したコードで64件をCPUで処理し、55件が有効、Gemmaの9件は品名空欄のため無効。S2を同時に提示してもP7からの正解は両モデル0/8。P7とS2の種類までそろったのはGemma3件、Qwen5件。前者3件とも `S2 inside P7`、後者は4件で `S2 on P7` を確認した。比較と元の記録の照合値は `09f55ad466d6f52c2ea8d17b54a746c6c4af4d78b56a6d6c66e18d2e798d5bfd`。[配布の手順](../reproduce/releases/evidence-p7-20261222.md)と[比較画面](../reproduce/cases/box/review.html)を追加。ブラウザーで64件の選択、342か所の候補切り替えと局所・全景の表示を確認した。
 
 12:14:48 JST、キューは354/1,854工程終了。しきい値0.30の初回判定3,096件は正常2,133件、形式不正963件。検算中。GPUは `scope-grid-G-t1-d2-b20-v1` の区画・物品提案へ移行。CPUは `.local/public-check/locate` で `db80ceab` の写真24枚を準備し、140要求の判定に移行。これが終わったら[項目順96要求](../reproduce/cases/box/order/README.md)を実行する。軽量取得に不足していた `snapshot.py` を追加し、`.local/public-check/order-fresh`（`97c327f2`）で新しく取得し、入力とモデルを確認した。
+
+### 2026年12月22日 12:29 JST　入れ子収納の11組目の再採点と親の候補の確認
+
+[P7の公開版](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-p7-20261222)を認証なしで軽量取得した。Gitのパックは6.65 MiB。追加の241ファイルを取り出し、`p7.py first --verify` と `p7_review.py first --check` で64件の判定と配布用の表・画面を再生成して照合した。
+
+[GemmaとDINO、初期タイルあり・再分割1段・0.30](016/scope_grid/RESULTS.md)の処理記録3,132件を照合。0.20の検出値を再利用した。候補は30,171→18,545件、関係判定は5,036→3,096件に減り、0.30では正常2,133・形式不正963件。追加12グラフは全て未完成。合成の1配置6枚で計22/24実行、66/72条件、396/432グラフを再採点した。完成44件、種類・位置・向きの合う直接関係は0件。[候補の整理と並べ方](016/scope_grid/dedup/layout/RESULTS.md)では、同じボトルの延べ4件で親を提示できた。
+
+0.30の判定は00:39:32〜12:06:02 JST、採点は12:06:04〜12:14:47。判定中のGPU使用率平均88.2%、0%は8,091回中8回、最高79℃、サーバー1回の起動から受付まで6.67秒。12:14:48に354/1,854工程が終了し、続いて再分割2段に入った。稼働中の工程は[今回の追試資料](../reproduce/releases/evidence-g11-30-20261222.md)に含めていない。
