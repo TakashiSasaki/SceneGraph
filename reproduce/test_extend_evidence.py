@@ -75,6 +75,11 @@ class IncrementalRelease(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     list(packages(fixture(), [], [], detector=[name]))
 
+    def test_finder(self):
+        with patch("extend_evidence.grid", return_value=[]):
+            records = list(packages(fixture(), [], [], finder=True))
+            self.assertEqual([(n, group) for n, _, group in records], [("finder-evidence", ["finder"])])
+
     def test_grid_order(self):
         first="scope-grid-G-t1-d1-b20-v1"
         second=first.replace("b20","b30")

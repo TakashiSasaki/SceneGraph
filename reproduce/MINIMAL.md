@@ -4,6 +4,7 @@
 
 |目的|試せる範囲|Gitのほかに必要なもの|
 |---|---|---|
+|時刻を指定して物や容器を探す|[検索記録3,349行](#8-時刻を指定して検索する)|Python標準ライブラリとNode.js。根拠画像181枚も見る場合は基本ライブラリと約269 MiBのZIP|
 |採点処理を確かめる|静止画100枚×36方式と入れ子収納の採点済みの全試行|[基本ライブラリ](requirements.txt)|
 |写真を指定せずに物品を探す|[54方式の再集計と2つの検索画面](#7-写真を指定せずに24枚から探す)|基本ライブラリ。画面にはさらに約11.1 MiBの画像を使用|
 |収納の24枚でDINOの検出結果を確かめる|[456件の生データから物体と辺を復元](cases/location/detector/README.md)|基本ライブラリと約32.6 MiBの資料|
@@ -132,8 +133,20 @@ $d = 'experiments/016/still_storage/search'
 
 [確認時の版](https://github.com/TakashiSasaki/SceneGraph/commit/9a99cf14712f251ae20691e6b7e330d6ea8a24aa)に[検索用の取得リスト](sparse-search.txt)を追加指定したところ、Gitのパックは合計15.61 MiBでした。実際の通信と展開に使う容量は異なります。
 
+## 8 時刻を指定して検索する
+
+手順1で取得したフォルダーで実行します。Node.jsを入れていない場合は、手順2のPython環境で[画像からの検算](cases/finder/README.md)に直接進めます。検索画面だけならNode.jsは不要です。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-finder.txt | git sparse-checkout add --stdin
+py -3.12 -B -X utf8 reproduce/finder_replay.py --catalog-only --save
+node experiments/016/finder/query.js '箱を最後に見た場所' '室内・手元' ego_7115c084e3af 13
+~~~
+
+13秒までの観察では12.267秒の候補、末尾の `13` を外すと18.967秒の候補が先頭に出ます。[手順と出典](cases/finder/README.md)に、画像181枚と記録を取得して再集計する方法、元動画29本を配布元から再構成する方法をまとめています。手順5〜7のZIPは不要です。
+
 ## その他の実験を追試する場合
 
-[基本の取得リスト](sparse.txt)は手順1〜4の範囲と1枚のCPU試行、[入れ子収納](sparse-grid.txt)は手順5、[所在の判定](sparse-locate.txt)は手順6、[写真をまたぐ検索](sparse-search.txt)は手順7が対象です。ほかの画像や動画、実験別の記録、レポートをまとめて手元で読むには、同じクローンの先頭で `git sparse-checkout disable` を実行して残りのGit管理ファイルを取得します。追加の生データは[目的別の一覧](ARCHIVES.md)から選んでください。
+[基本の取得リスト](sparse.txt)は手順1〜4の範囲と1枚のCPU試行、[入れ子収納](sparse-grid.txt)は手順5、[所在の判定](sparse-locate.txt)は手順6、[写真をまたぐ検索](sparse-search.txt)は手順7、[時刻指定](sparse-finder.txt)は手順8が対象です。ほかの画像や動画、実験別の記録、レポートをまとめて手元で読むには、同じクローンの先頭で `git sparse-checkout disable` を実行して残りのGit管理ファイルを取得します。追加の生データは[目的別の一覧](ARCHIVES.md)から選んでください。
 
 出典は[使用写真のクレジット](../experiments/003/ATTRIBUTION.md)、[素材と変更内容](RELEASE.md)にまとめています。

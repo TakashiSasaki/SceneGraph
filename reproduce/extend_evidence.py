@@ -167,6 +167,14 @@ def panel_records(images):
         yield p/"raw.npz", out["raw_sha256"], out["raw_bytes"]
 
 
+def finder_records():
+    from finder_replay import inventory, verify_files
+    sources = inventory()
+    verify_files(sources)
+    for name, key, size in [sources["credit"], *sources["images"], *sources["records"]]:
+        yield ROOT / name, key, size
+
+
 def linked_records(name):
     folder = ROOT/".local/cpu-still"/name
     head = read(folder/"manifest.json")
@@ -203,7 +211,9 @@ def detector_records(name):
     yield from artifacts(folder)
 
 
-def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=()):
+def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False):
+    if finder:
+        yield "finder-evidence", finder_records(), ["finder"]
     if panel:
         yield "panel-images", panel_records(True), ["panel-source"]
         yield "panel-dino", panel_records(False), ["panel-source"]
@@ -272,6 +282,7 @@ def main():
     cli.add_argument("--locate",action="append",default=[])
     cli.add_argument("--ordered",action="append",default=[])
     cli.add_argument("--panel",action="store_true")
+    cli.add_argument("--finder",action="store_true")
     cli.add_argument("--detector",action="append",default=[])
     cli.add_argument("--linked",action="append",default=[])
     cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
@@ -281,7 +292,7 @@ def main():
     prior = read(args.base) if args.base else catalog()
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
-                                        args.panel,args.detector,args.linked):
+                                        args.panel,args.detector,args.linked,args.finder):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

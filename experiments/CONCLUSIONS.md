@@ -2,7 +2,7 @@
 
 2026年12月17日 JST 時点の開発結果。[静止画の比較](015/RESULTS.md) ｜ [収納と時系列の比較](016/RESULTS.md) ｜ [全試験の中間記録](RESULTS_IN_PROGRESS.md) ｜ [進捗・再開](PROGRESS.md)
 
-**現状では、候補を元の写真や動画で見直す用途に限って使う。自動で在庫と所在を確定する用途は8場面とも保留する。** 使える機能は[日本語で写真・動画を探す画面](016/finder/.local/play.html)と[収納24枚の検索結果を比較する画面](016/still_storage/search/inspect/index.html)。実験端末内の素材を使用する。
+**現状では、候補を元の写真や動画で見直す用途に限って使う。自動で在庫と所在を確定する用途は8場面とも保留する。** 使える機能は[日本語で写真・動画を探す画面](016/finder/.local/play.html)と[収納24枚の検索結果を比較する画面](016/still_storage/search/inspect/index.html)。[公開資料から検索画面を再構成する手順](../reproduce/cases/finder/README.md)と[収納24枚の画面を復元する手順](../reproduce/MINIMAL.md#7-写真を指定せずに24枚から探す)を参照。
 
 ## 8場面で、次に何を試すか
 

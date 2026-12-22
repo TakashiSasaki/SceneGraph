@@ -57,6 +57,11 @@ ALLOWED = (
     "experiments/016/objects_replica/media/.local/images/", ".local/data/dense016/images/",
     ".local/data/bin016/rgb/", ".local/replay-logs/", ".local/crop-order-v1/",
     ".local/field-order-v1/", ".local/cpu-still/",
+    ".local/data/ego016/K2/", ".local/data/tum016/K2/", ".local/data/household016/rgb/",
+    "experiments/016/finder/.local/credits.json",
+    "experiments/016/.local/household-search-vote-v1/answers.json",
+    "experiments/016/.local/household-search-vote-v1/rankings.jsonl",
+    "experiments/016/.local/household-search-recheck-v1/recheck.json",
     *("experiments/"+p+"/" for group in EXTRA.values() for p in group),
     *("experiments/"+PROBE_ROOT+p+"/" for p in PROBES),
 )
