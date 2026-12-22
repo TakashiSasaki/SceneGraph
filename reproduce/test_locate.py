@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import locate as trial
+import locate_pairs as pairs
 import locate_review as review
 from locate import log, src
 
@@ -119,7 +120,20 @@ class TestArchive(unittest.TestCase):
             self.assertFalse(choices)
             report = trial.evaluate(folder, self.cfg, self.panel, self.frozen, self.jobs)
             self.assertEqual(len(report["rows"]), 600)
-            self.assertEqual(len(trial.score.table(report["rows"]).splitlines()), 601)
+            table = trial.score.table(report["rows"])
+            self.assertEqual(len(table.splitlines()), 601)
+            saved = folder/"trials.tsv"
+            saved.write_bytes(table)
+            header, *totals = pairs.lines(pairs.load(saved))
+            self.assertEqual(len(totals), 50)
+            for row in totals:
+                t = report["totals"][row[0]+"/"+row[1]]
+                self.assertEqual(row[2:8], [t[k] for k in ("n", "hit", "other", "hold", "failed", "missing")])
+            self.assertEqual(pairs.change({"p02", "p10"}, {"p10", "p19"}), ["p19", "p02"])
+            saved.write_bytes(table + table.splitlines()[1] + b"\n")
+            with self.assertRaises(ValueError):
+                pairs.load(saved)
+            saved.unlink()
             self.assertEqual(report["totals"]["real/G/3/labels"]["failed"], 1)
             self.assertEqual(report["totals"]["real/GQD/3/ids"]["hit"], 1)
             photos = review.cases(self.panel, self.frozen, report)

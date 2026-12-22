@@ -1381,3 +1381,11 @@ GemmaとQwenの[P7追試の結果](../reproduce/cases/box/RESULTS.md)。GitHub�
 [進捗表示](live.py)に元の領域の初回と追加の件数を分けて表示する処理を追加した。13:04:44、実行工程は354/1,854完了、Gemmaの再分割2段・0.20は1枚目の物品列挙で元の14/30件と追加71件が終端。GPUはこの段階の583標本で平均86.0%、0%は1回、サーバー起動は1回。処理に使っている設定や記録は変更していない。22テストに合格し、[保存したDINOの初回件数](016/resources_check/README.md)も2試行で一致した。
 
 CPUでの所在と隣接の選択はGemmaが70/70件、Qwenが42/70件まで終了。両モデル各1回の起動。`068d2fdc` に24枚の判定を写真上の枠と照合する画面と、P7の項目順の試験で4条件を見比べる画面の作成コードを保存した。
+
+### 2026年12月22日 13:32 JST　収納先の選択140応答と600行の比較
+
+[公開版 `db80ceab`](https://github.com/TakashiSasaki/SceneGraph/commit/db80ceab7965949cb5cdade0229a0c56c1832dd6)の軽量取得で[計画](../reproduce/cases/location/PLAN.md)を実行。12:15:27から13:27:42までにGemma、Qwenを1回ずつ起動し、各70要求を終了。全応答と[判定600行](../reproduce/cases/location/trials.tsv)を照合。実写16問で対象・相手を両方選べる写真は4→6枚。[関係だけを選ぶ場合](../reproduce/cases/location/RESULTS.md)にGemmaは4→3問、Qwenは2→5問が一致。合成8問は各方式で1問のまま。品名も書かせた70要求のうち12件は無効、関係だけの70要求は全て形式を満たした。
+
+[比較画面](../reproduce/cases/location/review.html)を幅1,228、500、375ピクセルで検査し、各幅で600件の切替と145個の候補の重ね描きを確認した。[Python標準ライブラリからの集計](../reproduce/locate_pairs.py)も実写と合成の計50組が一致。[ダウンロード前の容量の確認](../reproduce/ARCHIVES.md#取得前に容量を調べる)を追加。追加検査した最初のリリースの25個のZIPは、認証なしで全量9,613,805,915バイトを取得してSHA-256を照合。
+
+13:27:55に[ボトルP7の項目順を変える追試](../reproduce/cases/box/order/PLAN.md)を開始。GPUでは別途Gemmaによる再分割2段・0.20での物品の列挙が進行中。

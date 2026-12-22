@@ -8,6 +8,7 @@
 
 |確かめたいこと|使う記録と手順|
 |---|---|
+|収納先を選ぶとき、候補を増やすと改善するか|[実写16枚・合成8枚の結果](reproduce/cases/location/RESULTS.md)。[約11.7 MiBで写真と140応答を復元し、600行の判定を比較](reproduce/cases/location/README.md#公開した判定を再現する)|
 |8場面の24枚でDINOが何を見つけたか|[約32.6 MiBで検出456件を再構成](reproduce/cases/location/detector/README.md)。CPUでの再推論手順も収録|
 |どの箱に何が入っているかを、なぜ記録できなかったか|[P7ボトルと箱S2の例](reproduce/cases/box/README.md)。合成画像、物体候補、質問文と生応答をGitに収録|
 |正しい箱の候補を渡せば関係を記録できたか|[全64件の結果](reproduce/cases/box/RESULTS.md)。取得した[比較ページ](reproduce/cases/box/review.html)で画像・候補・2モデルの応答をオフライン表示|
