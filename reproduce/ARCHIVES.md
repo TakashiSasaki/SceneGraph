@@ -35,6 +35,7 @@
 |収納の24枚とDINOの検出456件の抜粋|[evidence-panel-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-panel-20261222)|`panel-source`（写真だけは `panel-images`）|[32.6 MiBで復元](cases/location/detector/README.md)|
 |収納24枚の所在・隣接を選ぶGemmaとQwenの140応答|[evidence-location-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-location-20261222)|`panel-images cpu-locate-first`|[判定表の再集計、写真上の比較と応答の検算](cases/location/README.md#公開した判定を再現する)|
 |時刻と収納先を検索する3,349行、根拠画像181枚|[evidence-finder-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-finder-20261222)|`finder`|[検索だけならGitで復元、画像と元映像を別々に追加](cases/finder/README.md)|
+|同じボトルと親箱で出力順を4通りに変えた96応答|[evidence-order-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-order-20261222)|`cpu-p7-first cpu-order-first`|[前の試行との照合と項目順の比較](cases/box/order/README.md#公開結果を検算する)|
 
 ## 最初に1枚を試す
 

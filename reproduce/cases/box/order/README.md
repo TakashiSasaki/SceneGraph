@@ -4,6 +4,23 @@
 
 JSONをキー名の辞書順で送ると、辺の中では `object_id` が `subject_id` より先に来ます。ボトルを箱の中に入っていると判定してほしいのに、元のGemmaは逆向きに出力しました。この試験では主語と目的語のどちらを先に書かせるか、物品と関係のどちらを先に書かせるかを別々に変えます。
 
+## 公開結果を検算する
+
+[結果](RESULTS.md) ｜ [比較画面](review.html) ｜ [判定表](trials.tsv) ｜ [生応答](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-order-20261222)
+
+正しい親候補を与えた8入力に対して、関係の主語を先に出力させると、Gemmaは正しい親だけを記録できた回数が0件から4件になりました。Qwenは同じ変更で0件のままでした。同じ合成画像の全景と切り抜きで比べた結果です。比較画面は手元で開けます。
+
+[軽量な導入手順](../../../MINIMAL.md)の手順1・2を使ってください。試行時のデータを固定する場合は手順1のブランチを `evidence-order-20261222` にします。以下はCPUでの再集計です。重みやGPUは不要です。ZIPを2個、計17,949,166バイト取得します。
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py cpu-p7-first cpu-order-first
+& $p -B -X utf8 reproduce/restore.py --offline --verify cpu-p7-first cpu-order-first
+& $p -B -X utf8 reproduce/p7_order.py first --verify --compare
+& $p -B -X utf8 reproduce/p7_order_report.py first --check
+~~~
+
+`original text matches 24 / 24` と表示され、前回と重なる入力の判定を確認できます。最後に比較画面と判定表を生応答から生成してGitにある版とバイト単位で比較します。
+
 ## 準備と実行
 
 [軽量な導入手順](../../../MINIMAL.md)の手順1と2で新しい `master` を使用します。最初の2行で固定した要求と照合し、テスト用の応答で送信と再開を確認できます。
