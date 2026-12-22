@@ -41,6 +41,31 @@ class QueryPolicy(unittest.TestCase):
             self.assertEqual([x["origin"] for x in fewer],
                              [x["origin"] for x in full if x["label"] in labels])
 
+    def test_missing_can_from_sixth_gemma_frame(self):
+        import gzip
+        import json
+        from proposal_check import ARCHIVE, FRAME_IDS, evaluate, metric, snapshot
+        frame = FRAME_IDS[5]
+        sample = snapshot("G", "r5", [frame], False)[frame]
+        ref = sample["reference"]
+        nodes = sample["runs"][2]["record"]["result"]["nodes"]
+        prompt = json.loads(gzip.decompress((ARCHIVE/f"G-words-{frame}.json.gz").read_bytes()))
+        names = prompt[2]["record"]["result"]["names"]
+        self.assertEqual(names[42:44], ["can", "tin"])
+        keep = {names[i] for i in choose(names, "common+16")}
+        self.assertIn("can", keep)
+        self.assertNotIn("tin", keep)
+        can = ref["nodes"]["s0"]
+        self.assertEqual(can["category"], "can")
+        aligned = [n for n in nodes if metric.category(n) == "can" and metric.iou(n["bbox"], can["bbox"]) >= .50]
+        self.assertEqual([(n["id"], n["label"]) for n in aligned], [("n21336", "tin")])
+        self.assertAlmostEqual(metric.iou(aligned[0]["bbox"], can["bbox"]), .669, places=3)
+        for labels, expected in [(set(names), "n21336"), (keep, None)]:
+            subset = [n for n in nodes if n["label"] in labels]
+            _, found = evaluate(ref, dict(nodes=subset, incomplete=[]))
+            self.assertEqual(found["s0"]["typed"], expected)
+            self.assertEqual(found["s1"]["typed"], "n3928")
+
     def test_matched_development_example(self):
         rows = calculate("Q",6)
         self.assertEqual(len(rows), 6*3*len(MODES))

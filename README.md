@@ -17,7 +17,7 @@
 |8場面の24枚でDINOが何を見つけたか|[GPUとCPUの検出を比較](reproduce/cases/location/detector/RESULTS.md)。[456件の両試行を約54.6 MiBで復元](reproduce/cases/location/detector/README.md)|
 |座標を何桁で伝えると、収納先の選択が安定するか|[5・3・2桁で288判定](reproduce/cases/location/linked/rounding/RESULTS.md)。[保存した190応答を確認する](reproduce/cases/location/linked/rounding/README.md#保存した結果を再確認する)|
 |画像から検出し直すと、同じ物と収納先を選べるか|[GemmaとQwenの216組を比較](reproduce/cases/location/linked/RESULTS.md)。[元の応答と照合する手順](reproduce/cases/location/linked/README.md)|
-|画像の再分割で箱の中身の見落としは減るか|[分割の深さ3通りで、位置・種類・収納先候補を比較](experiments/016/scope_grid/proposals/README.md)。DINOの照会語で種類が合い得る上限もGitだけで再集計できる|
+|画像の再分割で箱の中身の見落としは減るか|[分割の深さ3通りで、位置・種類・収納先候補を比較](experiments/016/scope_grid/proposals/README.md)。[照会語と親の提示を変えた420条件](experiments/016/scope_grid/proposals/selection/README.md)もGitだけで再集計できる|
 |どの箱に何が入っているかを、なぜ記録できなかったか|[P7ボトルと箱S2の例](reproduce/cases/box/README.md)。合成画像、物体候補、質問文と生応答をGitに収録|
 |関係の向きは応答欄の順序で変わるか|[96件の結果](reproduce/cases/box/order/RESULTS.md)と[追試手順](reproduce/cases/box/order/README.md)。同じ1枚の8入力で、主語を先にすると正しい親だけを記録できた回数がGemmaで0件から4件に増加。Qwenは0件のまま|
 |正しい箱の候補を渡せば関係を記録できたか|[全64件の結果](reproduce/cases/box/RESULTS.md)。取得した[比較ページ](reproduce/cases/box/review.html)で画像・候補・2モデルの応答をオフライン表示|
