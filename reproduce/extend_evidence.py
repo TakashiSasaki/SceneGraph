@@ -185,6 +185,29 @@ def inventory_records(name):
     yield from closed_logs(folder)
 
 
+def pool_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    head = read(folder/"manifest.json")
+    cfg = head["config"]
+    report = read(folder/"comparison.json")
+    plan = ROOT/"reproduce/cases/location/inventory/links/PLAN.md"
+    from build_evidence import digest
+    design = read(folder/"design.json")
+    require(head["experiment"] == "016-cpu-locate" and head["run_id"] == name
+            and cfg.get("subtrial") == "inventory-links" and cfg["inventory"] == "cpu-inventory-first"
+            and cfg["files"][plan.relative_to(ROOT).as_posix()] == sha(plan)
+            and head["config_sha256"] == report["config_sha256"]
+            and digest(json.dumps(design, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()) == cfg["design"] and len(design["cells"]) == 624
+            and [r["task"] for r in report["calls"]] == cfg["new"]
+            and {k for k, r in report["selected"].items() if r["reused"]} == set(cfg["reused"])
+            and set(report["selected"]) == set(cfg["reused"]) | set(cfg["new"])
+            and len(report["rows"]) == len({r["key"] for r in report["rows"]}) == 936
+            and len(report["totals"]) == 78, "unexpected inventory link trial")
+    yield from journals(folder)
+    yield from artifacts(folder)
+    yield from closed_logs(folder)
+
+
 def finder_records():
     from finder_replay import inventory, verify_files
     sources = inventory()
@@ -230,7 +253,10 @@ def detector_records(name):
 
 
 def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False,
-             inventory=()):
+             inventory=(), pools=()):
+    for name in pools:
+        require(re.fullmatch(r"cpu-pool-[A-Za-z0-9_-]{1,21}", name), "pool trial name")
+        yield name, pool_records(name), ["pool-cpu"]
     for name in inventory:
         require(re.fullmatch(r"cpu-inventory-[A-Za-z0-9_-]{1,18}", name), "inventory trial name")
         yield name, inventory_records(name), ["inventory-cpu"]
@@ -306,6 +332,7 @@ def main():
     cli.add_argument("--panel",action="store_true")
     cli.add_argument("--finder",action="store_true")
     cli.add_argument("--inventory",action="append",default=[])
+    cli.add_argument("--pool",action="append",default=[])
     cli.add_argument("--detector",action="append",default=[])
     cli.add_argument("--linked",action="append",default=[])
     cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
@@ -315,7 +342,7 @@ def main():
     prior = read(args.base) if args.base else catalog()
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
-                                        args.panel,args.detector,args.linked,args.finder,args.inventory):
+                                        args.panel,args.detector,args.linked,args.finder,args.inventory,args.pool):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

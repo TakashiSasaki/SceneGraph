@@ -83,6 +83,14 @@ class IncrementalRelease(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     list(packages(fixture(), [], [], inventory=[name]))
 
+    def test_pools(self):
+        with patch("extend_evidence.grid", return_value=[]):
+            records = list(packages(fixture(), [], [], pools=["cpu-pool-first"]))
+            self.assertEqual([(n, g) for n, _, g in records], [("cpu-pool-first", ["pool-cpu"])])
+            for name in ("cpu-inventory-first", "cpu-pool-", "cpu-pool-../a", "cpu-pool-"+"z"*22):
+                with self.assertRaises(ValueError):
+                    list(packages(fixture(), [], [], pools=[name]))
+
     def test_finder(self):
         with patch("extend_evidence.grid", return_value=[]):
             records = list(packages(fixture(), [], [], finder=True))
