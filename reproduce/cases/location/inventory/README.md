@@ -1,6 +1,6 @@
 # DINO、Qwen、Gemmaが見つけた物品を比較する
 
-[比較の計画](PLAN.md) ｜ [96件の固定入力](design.json) ｜ [前回のQwenの照合値](q12.json) ｜ [画像の出典](../detector/README.md)
+[比較の計画](PLAN.md) ｜ [96件の固定入力](design.json) ｜ [前回のQwenの照合値](q12.json) ｜ [画像の出典](../detector/README.md) ｜ [反復ペナルティと短い品名の比較](penalty/README.md)
 
 [軽量な取得手順](../../../MINIMAL.md)の手順1と2でGitとPython 3.12を用意します。リポジトリの先頭で次を実行します。通常のクローンなら最初の1行を省略してください。
 
