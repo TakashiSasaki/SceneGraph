@@ -146,7 +146,48 @@ def dispatch_slice(first, last, expected):
         yield path,None,None
 
 
-def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=()):
+def panel_records(images):
+    """Small, byte-identical subsets of the first evidence release, using the same destinations."""
+    import location_detector as detector
+    panel = detector.src.inputs()
+    jobs = detector.requests(panel)
+    require(jobs == read(detector.DESIGN), "different selection")
+    if images:
+        for p in panel.values():
+            image = p["photo"]
+            path = ROOT/image["path"]
+            yield path, image["sha256"], path.stat().st_size
+        return
+    detector.process(panel, jobs)
+    for m in jobs.values():
+        p = detector.source_dir(m)
+        out = read(p/"output.json")["result"]
+        yield p/"input.json", sha(p/"input.json"), (p/"input.json").stat().st_size
+        yield p/"output.json", m["output"], (p/"output.json").stat().st_size
+        yield p/"raw.npz", out["raw_sha256"], out["raw_bytes"]
+
+
+def detector_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    head = read(folder/"manifest.json")
+    report = read(folder/"comparison.json")
+    plan = ROOT/"reproduce/cases/location/detector/design.json"
+    require(head["experiment"] == "016-cpu-photo-dino" and head["run_id"] == name and
+            head["config"]["files"]["reproduce/cases/location/detector/design.json"] == sha(plan) and
+            head["config_sha256"] == report["config_sha256"] and
+            [r["key"] for r in report["calls"]] == list(read(plan)) and len(report["calls"]) == 456 and
+            len(report["graphs"]) == len(report["pairs"]) == 24, "unexpected detector trial")
+    yield from journals(folder)
+    yield from artifacts(folder)
+
+
+def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=()):
+    if panel:
+        yield "panel-images", panel_records(True), ["panel-source"]
+        yield "panel-dino", panel_records(False), ["panel-source"]
+    for name in detector:
+        require(re.fullmatch(r"cpu-detector-[A-Za-z0-9_-]{1,21}", name), "detector trial name")
+        yield name, detector_records(name), ["panel-cpu"]
     for name in cpus:
         require(re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}",name),"CPU trial name")
         yield name,cpu_records(name),["cpu"]
@@ -205,13 +246,16 @@ def main():
     cli.add_argument("--p7",action="append",default=[])
     cli.add_argument("--locate",action="append",default=[])
     cli.add_argument("--ordered",action="append",default=[])
+    cli.add_argument("--panel",action="store_true")
+    cli.add_argument("--detector",action="append",default=[])
     cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
     cli.add_argument("--grid",action="append",default=[])
     cli.add_argument("--output",type=Path,required=True,help="a new path for review")
     args = cli.parse_args()
     prior = read(args.base) if args.base else catalog()
     additions = []
-    for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered):
+    for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
+                                        args.panel,args.detector):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

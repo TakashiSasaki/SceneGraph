@@ -17,6 +17,7 @@
 |入れ子収納、Gemmaの初期分割あり・再分割1段・0.20|[evidence-g11-20-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g11-20-20261222)|`scope-grid-G-t1-d1-b20-v1`|[設定と画像を含むコマンド](releases/evidence-g11-20-20261222.md)|
 |P7ボトルに対する候補の組み方16通りと2モデルの64応答|[evidence-p7-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-p7-20261222)|`cpu-p7-first`|[応答、結果と比較画面](cases/box/RESULTS.md)|
 |入れ子収納、Gemmaの初期分割あり・再分割1段・0.30|[evidence-g11-30-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g11-30-20261222)|`scope-grid-G-t1-d1-b30-v1`|[設定と画像を含むコマンド](releases/evidence-g11-30-20261222.md)|
+|収納の24枚とDINOの検出456件の抜粋|[evidence-panel-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-panel-20261222)|`panel-source`（写真だけは `panel-images`）|[32.6 MiBで復元](cases/location/detector/README.md)|
 
 ## 最初に1枚を試す
 

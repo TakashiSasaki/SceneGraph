@@ -5,6 +5,7 @@
 |目的|試せる範囲|Gitのほかに必要なもの|
 |---|---|---|
 |採点処理を確かめる|静止画100枚×36方式と入れ子収納の採点済みの全試行|[基本ライブラリ](requirements.txt)|
+|収納の24枚でDINOの検出結果を確かめる|[456件の生データから物体と辺を復元](cases/location/detector/README.md)|基本ライブラリと約32.6 MiBの資料|
 |元の検出と生成結果を確かめる|写真2枚の例、または1枚で36方式を再構成|CPU版PyTorchとtorchvision。36方式の生データは約35 MiB|
 |写真からモデルを動かし直す|同じ1枚で物体・関係を生成。元の物体候補を使って関係だけを生成する試験も可能|[推論用ライブラリ](inference.txt)、指定の重みと実行ファイル。3モデルを使う場合は約9.4 GiB|
 
@@ -90,6 +91,19 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-grid.txt | git sparse-
 試しやすい2実行はQwenで、初期分割なし、再分割なしです。登録全体の24実行・72条件・432グラフの設定を確認し、そのうちしきい値0.20で24グラフ（正常7、未完成17）、0.30で12グラフ（正常1、未完成11）を生応答にさかのぼって確認します。検算した処理の件数はそれぞれ837件と136件です。出力の `incomplete` は、当時の試行で完成しなかったグラフの数です。検算処理で不一致があれば、処理がエラーで止まります。
 
 Gitのパックは追加後の合計が `evidence-g11-20-20261222` で27.10 MiB、別途取得する `grid-sample` は約192 MiBでした。生データの検算ではPyTorch、torchvisionと[検算用のライブラリ](replay.txt)を使い、モデルの重みは使いません。手順3の2枚の例や `smoke`、手順4の推論用ライブラリの導入は省けます。Gemmaなどの追加分は[リリース別の一覧](ARCHIVES.md#後から追加した追試)にある取得名とコマンドを使えます。
+
+## 6　収納の実写16枚と合成8枚を試す
+
+手順1と2に続けて実行できます。24枚だけを使う場合の追加ファイルは、Gitの[取得リスト](sparse-locate.txt)と[配布資料](cases/location/detector/README.md)です。手順3〜5は省略できます。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/restore.py panel-source
+& $p -B -X utf8 reproduce/location_detector.py --original
+& $p -B -X utf8 reproduce/locate.py
+~~~
+
+保存した456件の検出から物体1,364個と辺1,327本を組み直し、[物品と親を選ぶ試験](cases/location/README.md)の入力を検査します。写真から再び検出する場合は[CPU版の手順](cases/location/detector/README.md)を使用してください。
 
 ## その他の実験を追試する場合
 

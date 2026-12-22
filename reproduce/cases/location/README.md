@@ -6,11 +6,11 @@
 
 ## 入力を照合する
 
-[軽量な導入手順](../../MINIMAL.md)の手順1と2で `master` を準備します。追加のGitファイルは約5 MiBで、通常のクローンなら最初の行を省略できます。公開済みの[入力写真と合成画像](../../ARCHIVES.md)のZIPは2個で計約160 MiB。利用する24枚は11,656,440バイトです。モデル、GPU、PyTorchは必要ありません。
+[軽量な導入手順](../../MINIMAL.md)の手順1と2で `master` を準備します。追加のGitファイルは約5 MiBで、通常のクローンなら最初の行を省略できます。[24枚だけのZIP](../../ARCHIVES.md)は約11.1 MiB。展開後は11,656,440バイトです。モデル、GPU、PyTorchは必要ありません。
 
 ~~~powershell
 Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git sparse-checkout add --stdin
-& $p -B -X utf8 reproduce/restore.py 016-images render
+& $p -B -X utf8 reproduce/restore.py panel-images
 & $p -B -X utf8 reproduce/locate.py
 & $p -B -X utf8 -m unittest discover -s reproduce -p test_locate.py -v
 ~~~
@@ -20,6 +20,8 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git spars
 - 192条件を登録。5問の40条件は、DINOの候補一覧に対象の種類がないため回答なし。
 - 3問は対象の候補が1個だけなので、先頭1件と最大3件の要求が同じです。各モデル・各書式で一致する12件を共有し、送信するのは140件。
 - 入力台帳の照合値は `154169ea752ff60b28a8e8c1005e5d56b6e86845c68543117c80a5262cde53b6` です。テストの応答は動作確認用です。
+
+物体の候補がどのようにできたかも、[DINOの検出456件](detector/README.md)を追加して調べられます。以前の `016-images render` を復元済みの場合、`panel-images` の24枚は同じ場所にあるので再取得は不要です。
 
 ## 手元で再推論する
 
