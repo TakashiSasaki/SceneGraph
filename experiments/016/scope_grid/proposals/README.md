@@ -15,6 +15,31 @@
 
 Qwen R5では全ての中身に位置が合う候補があった。2段で候補は3万件を超えるが、中身の位置と種類がそろうのは3件で、Qwen R1の4件を超えなかった。6枚は同じ配置で、独立した20物品への一般化はできない。
 
+## 同じ先頭3枚での比較
+
+中身は延べ10件。0段 → 1段 → 2段の順で、物体候補の段階を比較する。
+
+|方法|全候補|中身の位置|位置と種類|さらに親も一致|
+|---|---:|---:|---:|---:|
+|Gemma R1|193 → 365 → 594|3 → 6 → 8|0 → 0 → 1|0 → 0 → 0|
+|Qwen R1|249 → 325 → 343|9 → 9 → 9|1 → 1 → 1|1 → 1 → 1|
+|Qwen R5|4,117 → 7,702 → 17,036|10 → 10 → 10|1 → 1 → 1|1 → 1 → 1|
+
+|モデル|DINOの最初の照会数|中身の種類に対応し得る上限|うち親の種類にも対応し得る上限|
+|---|---:|---:|---:|
+|Gemma|2,807 → 6,363 → 12,488|1 → 1 → 2|1 → 1 → 2|
+|Qwen|2,420 → 4,720 → 10,492|1 → 1 → 1|1 → 1 → 1|
+
+Gemmaの2段では3枚目までの物品候補と照会語が確定。DINOを併用した候補が実際に得られるかは後の処理で確認する。
+
+各画像の詳細は以下の表に記録した。
+
+|写真|Gemma R1の位置と種類 / 中身|親も一致|Gemmaの語数 × 領域数|中身の種類の上限|
+|---|---:|---:|---:|---:|
+|1枚目|[1/4](G-r1-r22_00000000.tsv)|0|[26 × 30](G-words-r22_00000000.tsv)|0|
+|2枚目|[0/5](G-r1-r22_00000001.tsv)|0|[281 × 31](G-words-r22_00000001.tsv)|1|
+|3枚目|[0/1](G-r1-r22_00000002.tsv)|0|[111 × 27](G-words-r22_00000002.tsv)|1|
+
 ## 先頭2枚のGemma単体
 
 [1枚目](G-r1-r22_00000000.tsv)と[2枚目](G-r1-r22_00000001.tsv)で中身は延べ9件。全候補135 → 283 → 477件。中身の位置一致は3 → 5 → 7件、種類も合うのは0 → 0 → 1件、さらに親もそろうものは全て0件。2枚目だけでは2段で位置が4/5件、種類まで合うものは0件だった。
@@ -55,10 +80,10 @@ Gemma R1の2段では[P7ボトルと箱S2](../../../../reproduce/cases/box/READM
 
 ~~~powershell
 Get-Content -Encoding ascii -LiteralPath reproduce/sparse-proposals.txt | git sparse-checkout add --stdin
-& $p -B -X utf8 experiments/016/scope_grid/proposal_check.py G r1 2
+& $p -B -X utf8 experiments/016/scope_grid/proposal_check.py G r1 3
 & $p -B -X utf8 experiments/016/scope_grid/proposal_check.py Q r1 6
 & $p -B -X utf8 experiments/016/scope_grid/proposal_check.py Q r5 6
-& $p -B -X utf8 experiments/016/scope_grid/word_check.py G 2
+& $p -B -X utf8 experiments/016/scope_grid/word_check.py G 3
 & $p -B -X utf8 experiments/016/scope_grid/word_check.py Q 6
 & $p -B -X utf8 experiments/016/scope_grid/test_proposal_check.py
 & $p -B -X utf8 experiments/016/scope_grid/test_word_check.py
