@@ -21,6 +21,34 @@ def pair(first, second):
 
 
 class TestMatch(unittest.TestCase):
+    def test_text_thresholds(self):
+        data = {"rows": [{"decoded": {"0.25": "cup"}}]}
+        trial.validate_labels(data, True)
+        with self.assertRaisesRegex(ValueError, "missing decoded"):
+            trial.validate_labels(data, False)
+        data["rows"][0]["decoded"] = {"0.15": "", "0.35": "cup"}
+        with self.assertRaisesRegex(ValueError, "missing decoded"):
+            trial.validate_labels(data, True)
+        data["rows"][0]["decoded"]["0.25"] = ""
+        trial.validate_labels(data, False)
+
+    def test_exact_replay_only(self):
+        cfg = trial.config(4)
+        key = "reproduce/location_detector.py"
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve() / "cpu-detector-first"
+            folder.mkdir()
+            (folder / "manifest.json").write_bytes(b"other")
+            self.assertIs(trial.replay_config(folder, cfg), cfg)
+            with patch.object(trial, "FIRST_MANIFEST", log.digest(b"other")):
+                frozen = trial.replay_config(folder, cfg)
+                self.assertEqual(frozen["files"][key], trial.FIRST_DRIVER)
+                self.assertNotEqual(cfg["files"][key], trial.FIRST_DRIVER)
+                self.assertEqual(frozen, dict(cfg, files={**cfg["files"], key: trial.FIRST_DRIVER}))
+                self.assertNotEqual(trial.replay_config(folder, trial.config(3)), frozen)
+                (folder / "manifest.json").write_bytes(b"tampered")
+                self.assertIs(trial.replay_config(folder, cfg), cfg)
+
     def test_same_labels_and_direction(self):
         a = node("a", "cup", [0., 0., .1, .1])
         b = node("b", "drawer", [0., 0., 1., 1.])
@@ -80,7 +108,11 @@ class TestPanel(unittest.TestCase):
                 if log.read(srcdir/"input.json") != trial.spec_for(meta):
                     raise ValueError("wrong original request")
                 shutil.copyfile(srcdir/"raw.npz", dest)
-                return log.read(srcdir/"output.json")["result"]
+                # Mock the actual CPU schema, not the richer grouped GPU record.
+                result = log.read(srcdir/"output.json")["result"]
+                for row in result["rows"]:
+                    row["decoded"] = {"0.25": row["decoded"]["0.25"]}
+                return result
 
         with TemporaryDirectory() as tmp, patch.object(trial.cpu_dino, "CpuDetector", Recorded):
             folder = Path(tmp).resolve()

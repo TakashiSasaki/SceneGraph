@@ -34,6 +34,9 @@ SOURCES = [ORIGINAL/"source.json", ORIGINAL/"attempts.jsonl.gz", SECOND/"evidenc
            SECOND/"attempts.jsonl.gz"]
 DESIGN = DIR/"design.json"
 TRIAL = "016-cpu-photo-dino"
+# Original d6bbd0ec CPU run: all 456 attempts finished before the replay-only fix.
+FIRST_MANIFEST = "f6f1487a6e2b8d1b74e57a6ed8a1bd0d4f3f11ee025c8c33a2f0467ef577be0d"
+FIRST_DRIVER = "d7dc4300ad6d20762504fe8c9c738c82bb43e939fa4e0d74a293acf502494f98"
 
 
 def load_gzip(path):
@@ -104,10 +107,23 @@ def checked(path, key, meta, size, request_hash):
     return raw, result
 
 
-def rebuild(i, values):
+def validate_labels(result, single_threshold):
+    # All CPU queries and the 14 individual GPU queries use .25. Only the five
+    # grouped GPU queries also archived .15 and .35. Never fabricate labels.
+    labels = ("0.25",) if single_threshold else tuple(map(str, decode.stages.DECODED))
+    for row in result["rows"]:
+        require(all(isinstance(row["decoded"].get(k), str) for k in labels), "missing decoded strings")
+
+
+def rebuild(i, values, *, cpu=False):
     """The same name selection, overlap handling and directed spatial rules as in the GPU study."""
     require(len(values) == 19 and [r["query"] for path, r in values] == list(QUERIES), "missing query")
-    groups = [decode.stages.read_group(path, out, k) for k, (path, out) in enumerate(values[:5])]
+    for k, (_, out) in enumerate(values):
+        validate_labels(out, single_threshold=cpu or k >= 5)
+    # Scope the legacy reader's label check to the cutoffs this device recorded.
+    # The array, score, geometry and token checks in read_group stay unchanged.
+    with patch.object(decode.stages, "DECODED", (.25,) if cpu else decode.stages.DECODED):
+        groups = [decode.stages.read_group(path, out, k) for k, (path, out) in enumerate(values[:5])]
     original, _ = decode.decoded(groups, .20, "native")
     best, _ = decode.decoded(groups, .20, "best")
     first = decode.constrain(best, "budget", len(original))
@@ -144,7 +160,7 @@ def process(panel, jobs, folder=None, tasks=None, fingerprint=None):
             values.append((raw, result))
             calls.append(dict(key=key, attempt=path.name, rows=len(result["rows"]), raw=result["raw_sha256"],
                               predictions=log.digest(result["rows"]), forward=result["forward_s"]))
-        graphs[i] = rebuild(i, values)
+        graphs[i] = rebuild(i, values, cpu=folder is not None)
         if folder is None:
             require(all(graphs[i][k] == photo[k] for k in ("nodes", "edges")), "changed GPU graph "+i)
     return graphs, calls
@@ -291,8 +307,19 @@ def infer(j, panel, jobs, threads):
     j.snapshot()
 
 
+def replay_config(folder, cfg):
+    """Use the original driver hash only for the exact sealed first manifest."""
+    if folder.name != "cpu-detector-first" or log.sha(folder/"manifest.json") != FIRST_MANIFEST:
+        return cfg
+    key = "reproduce/location_detector.py"
+    require(cfg["files"][key] == log.sha(Path(__file__)), "unexpected replay code")
+    # Header validation below still compares every other file, weight and setting.
+    return dict(cfg, files={**cfg["files"], key: FIRST_DRIVER})
+
+
 def replay(folder, panel, jobs, cfg):
     head = log.read(folder/"manifest.json")
+    cfg = replay_config(folder, cfg)
     require(all(head[k] == v for k, v in header(folder, cfg).items()), "different manifest")
     saved = {}
     for a in log.stream_rows(folder/"artifacts.jsonl"):
@@ -324,6 +351,7 @@ def main():
     mode.add_argument("--original", action="store_true")
     mode.add_argument("--prepare-only", action="store_true")
     mode.add_argument("--verify", action="store_true")
+    mode.add_argument("--rebuild", action="store_true", help="finish the comparison from existing CPU outputs only")
     cli.add_argument("--compare", action="store_true")
     cli.add_argument("--threads", type=int, default=4)
     args = cli.parse_args()
@@ -338,14 +366,19 @@ def main():
         print("checked", len(calls), "original replies, nodes", sum(len(g["nodes"]) for g in graphs.values()),
               "edges", sum(len(g["edges"]) for g in graphs.values()), "graphs", log.digest(graphs))
         return
-    if not args.label and not args.prepare_only and not args.verify:
+    if not args.label and not args.prepare_only and not args.verify and not args.rebuild:
         return
     require(re.fullmatch("[a-zA-Z0-9_-]{1,21}", args.label or ""), "bad trial label")
     folder = OUTPUT/("cpu-detector-"+args.label)
     require(folder.resolve() == folder, "redirected trial")
-    if args.verify:
+    if args.verify or args.rebuild:
         cfg = config(log.read(folder/"manifest.json")["config"]["threads"])
-        report = replay(folder, panel, jobs, cfg)
+        if args.rebuild:
+            with log.lock(OUTPUT/"runner.lock"), log.lock(folder/"writer.lock"):
+                report = replay(folder, panel, jobs, cfg)
+                locate.materialize(folder/"comparison.json", log.packed(report)+b"\n", True)
+        else:
+            report = replay(folder, panel, jobs, cfg)
     else:
         with log.lock(OUTPUT/"runner.lock"), log.lock(folder/"writer.lock"):
             cfg = config(args.threads)

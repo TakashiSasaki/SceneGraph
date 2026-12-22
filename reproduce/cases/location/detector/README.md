@@ -20,6 +20,17 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git spars
 - 続く `locate.py` は同じ画像と候補を使ってGemmaとQwenへ送る140件の要求を検算します。ここではモデルを起動しません。
 - `& $p -B -X utf8 -m unittest discover -s reproduce -p test_location_detector.py -v` で保存応答を返す動作試験を実行できます。456件を処理後、再開時に再度モデルを読み込まないことと、書き換わったデータを拒否することも検査します。ファイルを書き換えるのはテスト用に作る一時コピーだけです。
 
+## CPUの検出をすべて終えた後で集計だけを再開する
+
+旧版 `d6bbd0ec` ではCPUの検出456件が全て終わっても、集計時に `missing decoded strings` が出た。GPUの5種類の一括照会には文字列のしきい値が0.15・0.25・0.35の3種類あり、CPU版と個別照会の記録は計画で使う0.25だけだった。現在の集計は記録ごとに必要な文字列を確認する。欠けた文字列の生成、検出の再実行、得点や採点基準の変更は行わない。
+
+~~~powershell
+& $p -B -X utf8 reproduce/location_detector.py first --rebuild
+& $p -B -X utf8 reproduce/location_detector.py first --verify
+~~~
+
+`--rebuild` は完了した全要求の元ファイルと台帳を検査して、欠けている `comparison.json` だけを生成する。旧版との互換性は最初の試行のマニフェストのSHA-256が一致する場合に限定した。他のコードや設定は照合を続ける。公開済みの比較表を検証するだけなら `--verify` を使う。
+
 ## 同じ重みで新しくCPU推論する
 
 Windows x64、Python 3.12、4スレッドです。上の導入の後、CPU用の依存ライブラリとGrounding DINO Tinyのみを追加します。検出だけを新たに実行する場合に必要な入力画像は `panel-images` だけです。
