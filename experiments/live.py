@@ -95,6 +95,52 @@ def server_status(folder,check,now=None):
         print(f"現段階のサーバー起動 {launched}回  受付記録 {len(seconds)}/{launched}  {evidence}")
 
 
+def stage_transition(phase,queued_at,checks,latest,now=None):
+    """Keep queue startup and journal verification separate from model readiness."""
+    now=now or datetime.now(JST)
+    queued=datetime.fromisoformat(queued_at)
+    if phase=="verify":
+        print("verify は画像から関係を推論する工程です。")
+    for row in reversed(checks):
+        if row.get("stage")!=phase or row.get("event")!="start":
+            continue
+        try:
+            start=datetime.fromisoformat(row["utc"])
+            if not queued<=start<=now:
+                continue
+        except (ValueError,TypeError,KeyError):
+            continue
+        print(f"工程起動から段階開始の記録まで {(start-queued).total_seconds():,.1f}秒"
+              "（事前の照合を含む。モデルの起動は別計測）")
+        return start
+    if now>=queued:
+        sealed=[r for r in latest.values() if r.get("state") in ("finished","reused")]
+        files=sum(len(r.get("output_artifact_ids",[])) for r in sealed)
+        print(f"段階開始の記録前  工程起動から {(now-queued).total_seconds():,.0f}秒"
+              f"  照合対象の既存記録 {len(sealed):,}件、出力参照 {files:,}件（照合の完了数は不明）")
+    return None
+
+
+def detector_status(folder,check,now=None):
+    if check.get("stage")!="D" or check.get("event")!="start" or not check.get("utc"):
+        return
+    now=now or datetime.now(JST)
+    start=datetime.fromisoformat(check["utc"])
+    loaded=[]
+    for r in rows(folder/"model.jsonl"):
+        if r.get("model")!="Grounding DINO Tiny":
+            continue
+        try:
+            when=datetime.fromisoformat(r["utc"])
+            elapsed=float(r["environment"]["load_seconds"])
+            if start<=when<=now and math.isfinite(elapsed) and elapsed>=0:
+                loaded.append(elapsed)
+        except (KeyError,TypeError,ValueError):
+            continue
+    if loaded:
+        print(f"現段階のDINO読み込み {len(loaded)}回  計{sum(loaded):.2f}秒")
+
+
 def relationship_time(folder, remaining, latest, now=None):
     """Estimate only the initial passes. Separate means by mode, never extrapolate unmeasured modes."""
     pending={k:v for k,v in remaining.items() if v>0}
@@ -250,7 +296,7 @@ def link_images(group):
         print(f"  全判定が終了した対象画像 {len(ids-pending)}/{len(ids)}枚（前段の欠測を含む）")
 
 
-def initial_groups(folder, cfg, latest):
+def initial_groups(folder, cfg, latest, estimate=True):
     """Count first calls from fixed pools; split calls are not known in advance."""
     batch=cfg.get("batch")
     modes=cfg.get("modes",[])
@@ -305,7 +351,8 @@ def initial_groups(folder, cfg, latest):
             remaining[mode]-=1
     print(f"  関係の初回判定 {base:,}/{total:,}組 ({100*base/total:.1f}%)  残り {total-base:,}組"
           f"  再分割の追加判定 {extra:,}件終了（失敗を含む、再確認は別）")
-    relationship_time(folder,remaining,latest)
+    if estimate:
+        relationship_time(folder,remaining,latest)
 
 
 def completed_result(folder, latest, key):
@@ -373,7 +420,7 @@ def initial_inventory(folder, latest, stage, images):
           "（上限・失敗含む。追加あり）")
 
 
-def staged_status(folder, latest, phase):
+def staged_status(folder, latest, phase, estimate=True):
     """Use the same per-image completion markers as 016/staged.pending."""
     if not (folder/"manifest.json").exists():
         print("段階別の入力を準備中")
@@ -406,10 +453,10 @@ def staged_status(folder, latest, phase):
         if phase=="D" and k=="grounding":
             initial_inventory(folder,latest,k,images)
         if phase=="verify" and k=="relationships":
-            initial_groups(folder,cfg,latest)
+            initial_groups(folder,cfg,latest,estimate)
 
 
-def tasks(folder,mode="core",phase=None,subset=None):
+def tasks(folder,mode="core",phase=None,subset=None,queued_at=None):
     last = None
     latest = {}
     for x in rows(folder/"tasks.jsonl"):
@@ -423,6 +470,11 @@ def tasks(folder,mode="core",phase=None,subset=None):
             continue
         latest[x["task_id"]] = x
         last = x
+    start=None
+    checks=None
+    if mode=="staged" and queued_at:
+        checks=list(rows(folder/"checks.jsonl"))
+        start=stage_transition(phase,queued_at,checks,latest)
     active,expanding=None,None
     if mode=="core":
         active,expanding=core_stage(folder)
@@ -469,22 +521,27 @@ def tasks(folder,mode="core",phase=None,subset=None):
         seq=d.read(marker.with_name(folder.name+".json"))["event_seq"] if marker.exists() else 0
         count("追加試験の累計", [v for v in latest.values() if v["event_seq"]>seq],True)
     elif mode=="staged":
-        staged_status(folder,latest,phase)
+        staged_status(folder,latest,phase,not queued_at or start is not None)
     elif mode=="scoped":
         planned={x["task_id"] for x in rows(folder/"inventory.jsonl")}
         count("追加試験の出力",[v for k,v in latest.items() if k in planned],expected=len(planned) or None)
         count("出力以外の処理",[v for k,v in latest.items() if k not in planned],True)
     else:
         count("登録済みの処理",list(latest.values()),True)
+    if mode=="staged" and queued_at and not start:
+        return
     if mode in ("extra","transfer","scoped","staged"):
-        check=next(reversed(list(rows(folder/"checks.jsonl"))),None)
+        if checks is None:
+            checks=list(rows(folder/"checks.jsonl"))
+        check=next(reversed(checks),None)
         if check and "stage" in check:
             print("直近の段階",check["stage"],check.get("event",""),stamp(check.get("utc")))
             if mode!="staged" or check["stage"]==phase:
                 gpu_status(folder,check)
                 if mode=="staged":
                     server_status(folder,check)
-    if last:
+                    detector_status(folder,check)
+    if last and (not start or datetime.fromisoformat(last["utc"])>=start):
         print("直近の要求",stamp(last["utc"]),last["task_id"],last["state"])
     if folder.joinpath("attempts.jsonl").exists():
         # Read a bounded tail and ignore a partially written final line.
@@ -494,6 +551,8 @@ def tasks(folder,mode="core",phase=None,subset=None):
             if at:
                 f.readline()
             ends = [json.loads(b) for b in f if b.endswith(b"\n") and b'"event":"end"' in b]
+        if start:
+            ends=[a for a in ends if datetime.fromisoformat(a["utc"])>=start]
         if subset is not None or mode in ("order","objects","inventory"):
             ends = [a for a in ends if a["task_id"] in latest]
         if ends:
@@ -551,7 +610,7 @@ def show():
         tasks(EXP/"016/still_storage/.local/runs/subject-v1")
     elif (job[0] in ("016/stage_v2.py","016/scope_grid/grid.py") and len(job)==3 and
           job[1] in ("propose","D","verify","project") and Path(job[2]).name==job[2]):
-        tasks(EXP/"016/runs"/job[2],"staged",job[1])
+        tasks(EXP/"016/runs"/job[2],"staged",job[1],queued_at=e.get("utc") if e["event"]=="start" else None)
     elif job[0]=="budget":
         root = EXP/"015/runs"/job[2]
         if (root/"manifest.json").exists():

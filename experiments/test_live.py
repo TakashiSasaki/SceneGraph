@@ -45,7 +45,7 @@ class LiveTest(unittest.TestCase):
         self.assertIn("有効な測定なし",self.gpu_report([(1,"verify","5041, 101, 72")]))
 
     def render(self, rows, mode, phase=None, subset=None, config=None, predictions=(),
-               stage=None, snapshot=None, inventory=()):
+               stage=None, snapshot=None, inventory=(), queued_at=None):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
             if stage:
@@ -67,7 +67,7 @@ class LiveTest(unittest.TestCase):
                 (folder/(name+".jsonl")).write_bytes(payload+b'{"incomplete":')
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
-                live.tasks(folder,mode,phase,subset)
+                live.tasks(folder,mode,phase,subset,queued_at)
             return output.getvalue()
 
     def test_current_server_start_and_readiness(self):
@@ -194,6 +194,57 @@ class LiveTest(unittest.TestCase):
             self.assertIn("終了 1・登録 1件", text)
             latest["dino/0/2/a"] = dict(stage="grounding", state="finished")
             self.assertEqual(render("grounding", ["a", "b"]), "")
+
+    def test_stage_transition_filters_old_restarts(self):
+        now=live.datetime.fromisoformat("2026-12-19T11:30:00+00:00")
+        def at(seconds):
+            return (now-live.timedelta(seconds=seconds)).isoformat()
+        checks=[dict(stage="verify",event="start",utc=at(300)),dict(stage="D",event="start",utc=at(10)),
+                dict(stage="verify",event="start",utc=at(-10)),dict(stage="verify",event="start",utc="x")]
+        latest={"a":dict(state="finished",output_artifact_ids=["a","b"]),
+                "b":dict(state="running",output_artifact_ids=["c"])}
+        before=io.StringIO()
+        with contextlib.redirect_stdout(before):
+            self.assertIsNone(live.stage_transition("verify",at(90),checks,latest,now))
+        self.assertIn("工程起動から 90秒",before.getvalue())
+        self.assertIn("既存記録 1件、出力参照 2件",before.getvalue())
+        self.assertIn("画像から関係を推論",before.getvalue())
+        checks.append(dict(stage="verify",event="start",utc=at(6)))
+        after=io.StringIO()
+        with contextlib.redirect_stdout(after):
+            started=live.stage_transition("verify",at(90),checks,latest,now)
+        self.assertEqual(started,live.datetime.fromisoformat(at(6)))
+        self.assertIn("記録まで 84.0秒",after.getvalue())
+        self.assertNotIn("記録前",after.getvalue())
+
+    def test_stage_start_without_new_attempt(self):
+        data=[dict(task_id="dino/0/0/a",state="finished",stage="grounding",output_artifact_ids=["x"])]
+        cfg=dict(sources=[{"id":"a"}],conditions=["R5"])
+        stale=self.render(data,"staged","verify",config=cfg,stage="verify",queued_at="2026-12-15T15:00:05+00:00")
+        self.assertIn("段階開始の記録前",stale)
+        self.assertNotIn("直近の要求",stale)
+        self.assertNotIn("直近の応答",stale)
+        self.assertNotIn("直近の段階",stale)
+        fresh=self.render(data,"staged","D",config=cfg,stage="D",queued_at="2026-12-15T14:59:59+00:00")
+        self.assertIn("記録まで 1.0秒",fresh)
+        self.assertIn("直近の応答",fresh)
+
+    def test_detector_load_excludes_other_runs_and_malformed_rows(self):
+        now=live.datetime.fromisoformat("2026-12-19T11:30:00+00:00")
+        def at(seconds):
+            return (now-live.timedelta(seconds=seconds)).isoformat()
+        with TemporaryDirectory() as temp:
+            folder=Path(temp)
+            data=[dict(model=m,utc=at(age),environment=dict(load_seconds=value))
+                  for m,age,value in [("older",3,2),("Grounding DINO Tiny",99,40),
+                  ("Grounding DINO Tiny",15,1.91),("Grounding DINO Tiny",7,"x"),
+                  ("Grounding DINO Tiny",-1,3),("Grounding DINO Tiny",4,-1)]]
+            (folder/"model.jsonl").write_text("".join(json.dumps(x)+"\n" for x in data)+'{')
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out):
+                for phase,event in [("D","start"),("D","end"),("verify","start")]:
+                    live.detector_status(folder,dict(stage=phase,event=event,utc=at(20)),now)
+            self.assertEqual(out.getvalue().strip(),"現段階のDINO読み込み 1回  計1.91秒")
 
     def test_staged_proposals(self):
         cfg=dict(sources=[{"id":"a"},{"id":"b"}],conditions=["R1","R5"])
