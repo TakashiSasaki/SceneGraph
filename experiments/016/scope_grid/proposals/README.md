@@ -33,6 +33,10 @@ Gemma単体で画像を深く再分割すると、中身の位置は6件から15
 
 6枚目ではボトルと缶に対応する語がある。電池の種類に対応する語はない。DINOの照会数はこの写真だけで10,960件になる。
 
+### 先頭3枚でのGemmaとDINOの併用
+
+[1枚目](G-r5-r22_00000000.tsv)、[2枚目](G-r5-r22_00000001.tsv)、[3枚目](G-r5-r22_00000002.tsv)の中身10件を同じ分母で比較。2段のGemma R1は位置8件、位置と種類1件、親も一致0件。Gemma R5では位置10件、位置と種類2件、親も一致2件。両者で種類も合ったのは別の物品だった。R5は1枚目のボトルが対象外になり、2枚目のボトルと3枚目の缶を拾った。全段の検出候補数は6,104 → 14,148 → 27,109件。
+
 ## 先頭2枚のGemma単体
 
 [1枚目](G-r1-r22_00000000.tsv)と[2枚目](G-r1-r22_00000001.tsv)で中身は延べ9件。全候補135 → 283 → 477件。中身の位置一致は3 → 5 → 7件、種類も合うのは0 → 0 → 1件、さらに親もそろうものは全て0件。2枚目だけでは2段で位置が4/5件、種類まで合うものは0件だった。
@@ -60,7 +64,7 @@ R5では、DINOが検出した物体候補には[照会に使った語をその�
 |[Qwen R1](Q-r1-r22_00000000.tsv)|100 → 132 → 135|4 → 4 → 4|0 → 0 → 0|0 → 0 → 0|
 |[Qwen R5](Q-r5-r22_00000000.tsv)|1,777 → 3,102 → 5,593|4 → 4 → 4|0 → 0 → 0|0 → 0 → 0|
 
-Gemma R1の2段では[P7ボトルと箱S2](../../../../reproduce/cases/box/README.md)のうち、ボトルだけに位置と種類が合う候補を割り当てられた。未完の領域は16 → 37 → 64件。GemmaのDINO併用での検出は進行中。
+Gemma R1の2段では[P7ボトルと箱S2](../../../../reproduce/cases/box/README.md)のうち、ボトルだけに位置と種類が合う候補を割り当てられた。未完の領域は16 → 37 → 64件。GemmaのDINO併用では1枚目のボトルに対応する語がなかった。
 
 ### 読み方
 
@@ -75,6 +79,9 @@ Gemma R1の2段では[P7ボトルと箱S2](../../../../reproduce/cases/box/READM
 ~~~powershell
 Get-Content -Encoding ascii -LiteralPath reproduce/sparse-proposals.txt | git sparse-checkout add --stdin
 & $p -B -X utf8 experiments/016/scope_grid/proposal_check.py G r1 6
+& $p -B -X utf8 experiments/016/scope_grid/proposal_check.py G r5 3
+& $p -B -X utf8 experiments/016/scope_grid/query_budget.py G 3
+& $p -B -X utf8 experiments/016/scope_grid/test_query_budget.py
 & $p -B -X utf8 experiments/016/scope_grid/proposal_check.py Q r1 6
 & $p -B -X utf8 experiments/016/scope_grid/proposal_check.py Q r5 6
 & $p -B -X utf8 experiments/016/scope_grid/word_check.py G 6
@@ -83,6 +90,6 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-proposals.txt | git sp
 & $p -B -X utf8 experiments/016/scope_grid/test_word_check.py
 ~~~
 
-末尾の数字は先頭からの枚数で、1枚目だけならQwenでも `1`。保存した応答と正解のSHA-256、[設定](../registration/settings.json)、集計表の一致を確認する。計8テストには、OCRが不要なこと、応答や正解の取り違え、重複した照会語、親の種類が欠ける場合の検査を含む。
+末尾の数字は先頭からの枚数で、1枚目だけならQwenでも `1`。保存した応答と正解のSHA-256、[設定](../registration/settings.json)、集計表の一致を確認する。計12テストには、OCRが不要なこと、応答や正解の取り違え、重複した照会語、親の種類が欠ける場合の検査を含む。
 
 原記録を全て復元して再出力するときだけ `--export` を付ける。原記録のある環境で対象画像、試行の台帳、応答ファイル、合成画像の正解を照合し、完了済みのQwen全深さとGemmaの0段・1段は2種類の判定で保存した集計前の対応関係とも照合する。進行中の試行全体は公開前のため、上の再集計ではこのオプションを付けない。
