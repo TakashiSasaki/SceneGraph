@@ -49,6 +49,14 @@ class IncrementalRelease(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     list(packages(fixture(), [], [], locate=[n]))
 
+    def test_ordered_name(self):
+        with patch("extend_evidence.grid", return_value=[]):
+            records = list(packages(fixture(), [], [], ordered=["cpu-order-first"]))
+            self.assertEqual([(n, group) for n, _, group in records], [("cpu-order-first", ["box-order"])])
+            for n in ("cpu-p7-first", "cpu-order-", "cpu-order-../t", "cpu-order-"+"x"*25):
+                with self.assertRaises(ValueError):
+                    list(packages(fixture(), [], [], ordered=[n]))
+
     def test_grid_order(self):
         first="scope-grid-G-t1-d1-b20-v1"
         second=first.replace("b20","b30")

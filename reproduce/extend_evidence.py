@@ -85,6 +85,23 @@ def location_records(name):
     yield from closed_logs(folder)
 
 
+def ordered_p7_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    manifest = read(folder/"manifest.json")
+    report = read(folder/"comparison.json")
+    design = ROOT/"reproduce/cases/box/order/design.json"
+    expected = read(design)
+    require(manifest["experiment"]=="016-cpu-p7" and manifest["run_id"]==name and
+            manifest["config"].get("subtrial")=="p7-order" and
+            manifest["config"]["files"]["reproduce/cases/box/order/design.json"]==sha(design) and
+            manifest["config_sha256"]==report["config_sha256"] and
+            len(report["rows"])==len(expected)==96 and
+            [r["task"] for r in report["rows"]]==[m["task"] for m in expected], "unexpected order trial")
+    yield from journals(folder)
+    yield from artifacts(folder)
+    yield from closed_logs(folder)
+
+
 def grid_records(name):
     folder = EXP/"016/runs"/name
     receipt = read(C02/"reports"/name/"receipt.json")
@@ -129,7 +146,7 @@ def dispatch_slice(first, last, expected):
         yield path,None,None
 
 
-def packages(data, cpus, runs, fixed=(), p7=(), locate=()):
+def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=()):
     for name in cpus:
         require(re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}",name),"CPU trial name")
         yield name,cpu_records(name),["cpu"]
@@ -142,6 +159,9 @@ def packages(data, cpus, runs, fixed=(), p7=(), locate=()):
     for name in locate:
         require(re.fullmatch(r"cpu-locate-[A-Za-z0-9_-]{1,21}",name),"location trial name")
         yield name,location_records(name),["location-cpu"]
+    for name in ordered:
+        require(re.fullmatch(r"cpu-order-[A-Za-z0-9_-]{1,24}",name), "P7 order trial name")
+        yield name,ordered_p7_records(name),["box-order"]
     order = grid()
     available = set(data["files"])
     remaining = [name for name in order if name not in available]
@@ -184,13 +204,14 @@ def main():
     cli.add_argument("--fixed",action="append",default=[])
     cli.add_argument("--p7",action="append",default=[])
     cli.add_argument("--locate",action="append",default=[])
+    cli.add_argument("--ordered",action="append",default=[])
     cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
     cli.add_argument("--grid",action="append",default=[])
     cli.add_argument("--output",type=Path,required=True,help="a new path for review")
     args = cli.parse_args()
     prior = read(args.base) if args.base else catalog()
     additions = []
-    for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate):
+    for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

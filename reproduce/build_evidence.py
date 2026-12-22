@@ -349,7 +349,11 @@ def reviewed_wire(p, data):
             image = base64.b64decode(value[len(prefix):],validate=True)
             require(digest(image)==expected, "wire image mismatch")
             crop = p.parent/"crop.jpg"
-            require(expected in reviewed_wire.approved or (crop.is_file() and sha(crop)==expected),
+            # P7 uses this exact public synthetic frame, also included in Git.
+            p7 = (p.relative_to(ROOT).as_posix().startswith(".local/cpu-still/cpu-order-") and
+                  expected=="ecf3933fc8d5898b905fd6c7dc4fbed27039ffde0198b763db7a5818fdce625d" and
+                  sha(ROOT/"reproduce/cases/box/room.png")==expected)
+            require(expected in reviewed_wire.approved or p7 or (crop.is_file() and sha(crop)==expected),
                     "unapproved image in "+str(p))
             part["image_url"]["url"] = "validated release image"
             found += 1
