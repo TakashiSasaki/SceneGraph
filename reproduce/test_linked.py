@@ -70,6 +70,10 @@ class TestLinked(unittest.TestCase):
             self.assertEqual(len(log.read(folder/"design.json")["cells"]), 192)
             self.assertEqual(len(log.read(folder/"comparison.json")["selected"]), 140)
             self.assertEqual(len((folder/"pairs.tsv").read_bytes().splitlines()), 217)
+            # In a downloaded raw archive, the table lives in Git rather than the run directory.
+            (folder/"pairs.tsv").unlink()
+            with patch("sys.argv", ["linked.py", "check", "--verify"]):
+                linked.main()
             (folder/"pairs.tsv").write_bytes(b"changed")
             with patch("sys.argv", ["linked.py", "check", "--verify"]), self.assertRaises(ValueError):
                 linked.main()

@@ -215,7 +215,9 @@ def main():
             locate.materialize(folder/"pairs.tsv", table(result["rows"]), True)
     require(log.read(folder/"comparison.json") == result, "changed saved comparison")
     body = table(result["rows"])
-    locate.materialize(folder/"pairs.tsv", body, False)
+    # The CPU archive contains raw records. The derived TSV is published once in Git.
+    if (folder/"pairs.tsv").exists() or not args.verify:
+        locate.materialize(folder/"pairs.tsv", body, False)
     if args.compare:
         locate.materialize(DIR/"trials.tsv", body, False)
     print("verified 216 paired decisions", log.digest(body), "comparison", log.digest(result))

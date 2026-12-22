@@ -182,7 +182,9 @@ def linked_records(name):
             set(report["selected"]) == set(cfg["reused"]) | set(cfg["new"]) and
             len(report["rows"]) == len({r["key"] for r in report["rows"]}) == 216 and
             len(report["totals"]) == 18, "unexpected linked trial")
-    yield from journals(folder)
+    # The reader only accepts CPU trial artifacts. Compare the separate Git table before export.
+    require((folder/"pairs.tsv").read_bytes() == (plan.parent/"trials.tsv").read_bytes(), "paired table drift")
+    yield from (r for r in journals(folder) if r[0] != folder/"pairs.tsv")
     yield from artifacts(folder)
     yield from closed_logs(folder)
 
