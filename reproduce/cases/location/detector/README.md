@@ -4,6 +4,23 @@
 
 物品・箱の候補を作るところから、[収納先を選ぶ試験](../README.md)までを分けて追試できます。実写16枚と合成8枚。棚、密集した箱、部屋、机、本棚、倉庫、複数の箱、入れ子の各3枚です。
 
+## 公開したCPUとGPUの比較を検算する
+
+[測定結果](RESULTS.md) ｜ [追加の1,375ファイル](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-detector-20261222)
+
+[軽量な導入手順](../../../MINIMAL.md)の手順1、2を実行します。比較時点に固定するには `--branch evidence-detector-20261222` を指定します。通常のクローンなら1行目を省略します。画像、GPU検出、CPU検出を合わせて約54.6 MiBです。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/restore.py panel-source cpu-detector-first
+& $p -B -X utf8 reproduce/restore.py --offline --verify panel-source cpu-detector-first
+& $p -B -X utf8 reproduce/location_detector.py --original
+& $p -B -X utf8 reproduce/location_detector.py first --verify --compare
+& $p -B -X utf8 reproduce/detector_inputs.py
+~~~
+
+[写真ごとの結果](trials.tsv)と[要求が変化した要因](inputs.tsv)が一致することを検査します。いずれもモデルの重みは不要です。CPU版の追試だけなら画像と `cpu-detector-first` を使います。
+
 ## 保存した検出からグラフを組み直す
 
 [軽量な導入手順](../../../MINIMAL.md)の1と2までを実行します。タグを固定する場合は `master` を `evidence-panel-20261222` に置き換えます。通常のクローンなら最初の行を省略します。以下はCPUで動き、モデルの重みとPyTorchは不要です。

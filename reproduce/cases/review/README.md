@@ -61,12 +61,12 @@ Gitに収録した記録と、追加のJPEG 60枚（約18 MiB）を使用しま�
 
 ## 試行の台帳から組み直す場合
 
-上の資料に加えて[配布台帳](../../ARCHIVES.md)から元の処理記録を復元し、`--from-runs` を使うと、画像や表示ページの検査に加えて、元のグラフから得た項目、対応表、状態別の件数、試行のハッシュも照合できます。追加試験を含む独立60枚では、元の検出配列や切り出しも検査します。
+上の資料に加えて[配布台帳](../../ARCHIVES.md)から元の処理記録を復元し、`--from-runs` を使うと、画像や表示ページの検査に加えて、元のグラフから得た項目、対応表、状態別の件数、試行のハッシュも照合できます。追加試験を含む独立60枚では、元の検出配列や親試行の切り出しも検査します。`test` と `test-extra` は合計約1.72 GiBで、同じファイルを再度取得する必要はありません。旧版の軽量取得で `summary.json` がない場合は、最新版の `reproduce/sparse-review.txt` を使って冒頭の1行を再実行します。
 
 ~~~powershell
 & $p -B -X utf8 reproduce/restore.py --link dev8-v1-records dev40-v1-records
 & $p -B -X utf8 reproduce/review_packets.py dev8 --from-runs
 & $p -B -X utf8 reproduce/review_packets.py dev40 --from-runs
-& $p -B -X utf8 reproduce/restore.py --link test-v1-records test-v1-raw test-extra
+& $p -B -X utf8 reproduce/restore.py --link test test-extra
 & $p -B -X utf8 reproduce/review_packets.py test --from-runs
 ~~~
