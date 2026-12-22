@@ -45,3 +45,5 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git spars
 - `.local/cpu-still/cpu-linked-local/` の `design.json` に質問と要求の対応、`manifest.json` に再利用と新規処理の一覧、`pairs.tsv` に写真ごとの前後、`comparison.json` に集計と各判定の詳細が残ります。`selected` の `reused` が真なら試行IDは `cpu-locate-first` の記録、偽ならこの試行の記録です。生の応答は各試行の `raw/先頭2文字/試行ID/response.bin` にあります。
 
 同じ要求を使った分は独立した再推論に数えません。開発に使った写真、語彙、位置規則を固定した追試で、初めて見る写真での精度を測る試験とは区別します。
+
+同じ要求を再び推論し、座標だけを変えた場合の判定を比較する[追加試験](rounding/README.md)も用意しました。

@@ -1457,3 +1457,9 @@ GPUの `scope-grid-G-t1-d2-b20-v1` は1枚目の物品列挙242要求のうち12
 [同じ写真で216組の比較](../reproduce/cases/location/linked/RESULTS.md)。Gemma・Qwen各70件の新規推論。主比較は実写の一致がQwen 5→3問、Gemma 3→3問（獲得と喪失が各1問）。座標だけ異なる80件のうち、両側で有効73件、物品か相手、述語、保留の選択が変わったのは11件。白い花瓶と銀色のノートPCで机の代わりにパレットという候補を選んだ。CPUでの検出のみを原因と断定できない。16:56から[24枚の写真から候補を列挙する96要求](../reproduce/cases/location/inventory/PLAN.md)に移行。
 
 [入れ子の照会語と候補](016/scope_grid/proposals/README.md)は匿名取得した `46425ef3` のパック15.66 MiBでGemma 2枚、Qwen 6枚を集計し直し、8テストも完了。
+
+### 2026年12月22日 17:09 JST　座標の丸めと同じ入力での再現性
+
+[先行試験](../reproduce/cases/location/linked/RESULTS.md)の応答を[公開](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-linked-20261222)。匿名で取得した `75f6d00f` のパック12.92 MiBと追加2,274ファイルでオフライン照合、216組と140件の両表、9テストを確認した。
+
+[座標の桁数の追加比較](../reproduce/cases/location/linked/rounding/PLAN.md)は推論前に対象を固定。前回と同一の5桁を再推論し、3桁と2桁に変えたときの入力一致、選択、正誤を比較する。288件のうち60件は候補なし。重複38件を除く190件で推論する。入力生成と集計の5テスト、公開対象の12テストが通った。
