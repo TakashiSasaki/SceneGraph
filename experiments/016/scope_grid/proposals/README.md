@@ -15,22 +15,22 @@
 
 Qwen R5では全ての中身に位置が合う候補があった。2段で候補は3万件を超えるが、中身の位置と種類がそろうのは3件で、Qwen R1の4件を超えなかった。6枚は同じ配置で、独立した20物品への一般化はできない。
 
-## 同じ先頭4枚での比較
+## 同じ先頭5枚での比較
 
-中身は延べ11件。0段 → 1段 → 2段の順で、物体候補の段階を比較する。
+中身は延べ15件。0段 → 1段 → 2段の順で、物体候補の段階を比較する。
 
 |方法|全候補|中身の位置|位置と種類|さらに親も一致|
 |---|---:|---:|---:|---:|
-|Gemma R1|235 → 445 → 701|3 → 6 → 9|0 → 0 → 1|0 → 0 → 0|
-|Qwen R1|283 → 377 → 395|10 → 10 → 10|1 → 1 → 1|1 → 1 → 1|
-|Qwen R5|5,794 → 10,908 → 23,798|11 → 11 → 11|1 → 1 → 1|1 → 1 → 1|
+|Gemma R1|304 → 557 → 887|4 → 8 → 12|0 → 0 → 1|0 → 0 → 0|
+|Qwen R1|388 → 506 → 529|14 → 14 → 14|3 → 3 → 3|3 → 3 → 3|
+|Qwen R5|7,710 → 13,707 → 27,516|15 → 15 → 15|1 → 1 → 1|1 → 1 → 1|
 
 |モデル|DINOの最初の照会数|中身の種類に対応し得る上限|うち親の種類にも対応し得る上限|
 |---|---:|---:|---:|
-|Gemma|3,911 → 9,549 → 16,952|1 → 1 → 2|1 → 1 → 2|
-|Qwen|3,351 → 6,487 → 14,235|1 → 1 → 1|1 → 1 → 1|
+|Gemma|4,925 → 10,771 → 19,422|1 → 1 → 2|1 → 1 → 2|
+|Qwen|4,501 → 8,162 → 16,460|1 → 1 → 1|1 → 1 → 1|
 
-Gemmaの2段では4枚目までの物品候補と照会語が確定。DINOを併用した候補が実際に得られるかは後の処理で確認する。
+Gemmaの2段では5枚目までの物品候補と照会語が確定。DINOを併用した候補が実際に得られるかは後の処理で確認する。
 
 各画像の詳細は以下の表に記録した。
 
@@ -40,6 +40,7 @@ Gemmaの2段では4枚目までの物品候補と照会語が確定。DINOを併
 |2枚目|[0/5](G-r1-r22_00000001.tsv)|0|[281 × 31](G-words-r22_00000001.tsv)|1|
 |3枚目|[0/1](G-r1-r22_00000002.tsv)|0|[111 × 27](G-words-r22_00000002.tsv)|1|
 |4枚目|[0/1](G-r1-r22_00000003.tsv)|0|[248 × 18](G-words-r22_00000003.tsv)|0|
+|5枚目|[0/4](G-r1-r22_00000004.tsv)|0|[95 × 26](G-words-r22_00000004.tsv)|0|
 
 ## 先頭2枚のGemma単体
 
@@ -81,10 +82,10 @@ Gemma R1の2段では[P7ボトルと箱S2](../../../../reproduce/cases/box/READM
 
 ~~~powershell
 Get-Content -Encoding ascii -LiteralPath reproduce/sparse-proposals.txt | git sparse-checkout add --stdin
-& $p -B -X utf8 experiments/016/scope_grid/proposal_check.py G r1 4
+& $p -B -X utf8 experiments/016/scope_grid/proposal_check.py G r1 5
 & $p -B -X utf8 experiments/016/scope_grid/proposal_check.py Q r1 6
 & $p -B -X utf8 experiments/016/scope_grid/proposal_check.py Q r5 6
-& $p -B -X utf8 experiments/016/scope_grid/word_check.py G 4
+& $p -B -X utf8 experiments/016/scope_grid/word_check.py G 5
 & $p -B -X utf8 experiments/016/scope_grid/word_check.py Q 6
 & $p -B -X utf8 experiments/016/scope_grid/test_proposal_check.py
 & $p -B -X utf8 experiments/016/scope_grid/test_word_check.py
