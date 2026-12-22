@@ -91,6 +91,14 @@ class IncrementalRelease(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     list(packages(fixture(), [], [], pools=[name]))
 
+    def test_rounding(self):
+        with patch("extend_evidence.grid", return_value=[]):
+            records = list(packages(fixture(), [], [], rounding=["cpu-round-first"]))
+            self.assertEqual([(n, g) for n, _, g in records], [("cpu-round-first", ["round-cpu"])])
+            for name in ("cpu-pool-first", "cpu-round-", "cpu-round-../t", "cpu-round-"+"z"*22):
+                with self.assertRaises(ValueError):
+                    list(packages(fixture(), [], [], rounding=[name]))
+
     def test_finder(self):
         with patch("extend_evidence.grid", return_value=[]):
             records = list(packages(fixture(), [], [], finder=True))

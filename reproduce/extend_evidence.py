@@ -208,6 +208,32 @@ def pool_records(name):
     yield from closed_logs(folder)
 
 
+def round_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    head = read(folder/"manifest.json")
+    cfg = head["config"]
+    report = read(folder/"comparison.json")
+    path = ROOT/"reproduce/cases/location/linked/rounding"
+    pin = read(path/"registration.json")
+    design = read(folder/"design.json")
+    from build_evidence import digest
+    require(head["experiment"] == "016-cpu-locate" and head["run_id"] == name
+            and cfg.get("subtrial") == "coordinate-rounding"
+            and all(cfg["files"][p.relative_to(ROOT).as_posix()] == sha(p)
+                    for p in [path/"PLAN.md", path/"registration.json", ROOT/"reproduce/rounding.py"])
+            and head["config_sha256"] == report["config_sha256"]
+            and pin["design"] == cfg["design"] == digest(json.dumps(
+                design, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+            and [r["task"] for r in design["calls"]] == [r["task"] for r in report["calls"]] == cfg["new"]
+            and len(set(cfg["new"])) == len(cfg["new"]) == pin["distinct"] == 190
+            and [s["cell"] for s in design["cells"]] == [s["cell"] for s in report["rows"]]
+            and len(report["rows"]) == len({s["cell"] for s in report["rows"]}) == pin["slots"] == 288
+            and len(report["totals"]) == 24, "unexpected coordinate trial")
+    yield from journals(folder)
+    yield from artifacts(folder)
+    yield from closed_logs(folder)
+
+
 def finder_records():
     from finder_replay import inventory, verify_files
     sources = inventory()
@@ -253,7 +279,10 @@ def detector_records(name):
 
 
 def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False,
-             inventory=(), pools=()):
+             inventory=(), pools=(), rounding=()):
+    for name in rounding:
+        require(re.fullmatch(r"cpu-round-[A-Za-z0-9_-]{1,21}", name), "round trial name")
+        yield name, round_records(name), ["round-cpu"]
     for name in pools:
         require(re.fullmatch(r"cpu-pool-[A-Za-z0-9_-]{1,21}", name), "pool trial name")
         yield name, pool_records(name), ["pool-cpu"]
@@ -333,6 +362,7 @@ def main():
     cli.add_argument("--finder",action="store_true")
     cli.add_argument("--inventory",action="append",default=[])
     cli.add_argument("--pool",action="append",default=[])
+    cli.add_argument("--rounding",action="append",default=[])
     cli.add_argument("--detector",action="append",default=[])
     cli.add_argument("--linked",action="append",default=[])
     cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
@@ -342,7 +372,8 @@ def main():
     prior = read(args.base) if args.base else catalog()
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
-                                        args.panel,args.detector,args.linked,args.finder,args.inventory,args.pool):
+                                        args.panel,args.detector,args.linked,args.finder,args.inventory,args.pool,
+                                        args.rounding):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))
