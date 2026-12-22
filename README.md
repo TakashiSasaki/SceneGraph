@@ -14,6 +14,7 @@
 |物品と収納先の両方を検出できるか|[DINO・Qwen・Gemmaの全7通り](reproduce/cases/location/inventory/RESULTS.md)。[追加約12.6 MiBで312グラフを再集計](reproduce/cases/location/inventory/README.md#保存した結果を照合する)|
 |収納先を選ぶとき、候補を増やすと改善するか|[実写16枚・合成8枚の結果](reproduce/cases/location/RESULTS.md)。[約11.7 MiBで写真と140応答を復元し、600行の判定を比較](reproduce/cases/location/README.md#公開した判定を再現する)|
 |8場面の24枚でDINOが何を見つけたか|[GPUとCPUの検出を比較](reproduce/cases/location/detector/RESULTS.md)。[456件の両試行を約54.6 MiBで復元](reproduce/cases/location/detector/README.md)|
+|座標を何桁で伝えると、収納先の選択が安定するか|[5・3・2桁で288判定](reproduce/cases/location/linked/rounding/RESULTS.md)。[保存した190応答を確認する](reproduce/cases/location/linked/rounding/README.md#保存した結果を再確認する)|
 |画像から検出し直すと、同じ物と収納先を選べるか|[GemmaとQwenの216組を比較](reproduce/cases/location/linked/RESULTS.md)。[元の応答と照合する手順](reproduce/cases/location/linked/README.md)|
 |画像の再分割で箱の中身の見落としは減るか|[分割の深さ3通りで、位置・種類・収納先候補を比較](experiments/016/scope_grid/proposals/README.md)。DINOの照会語で種類が合い得る上限もGitだけで再集計できる|
 |どの箱に何が入っているかを、なぜ記録できなかったか|[P7ボトルと箱S2の例](reproduce/cases/box/README.md)。合成画像、物体候補、質問文と生応答をGitに収録|

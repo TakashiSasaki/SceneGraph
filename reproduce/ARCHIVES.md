@@ -40,6 +40,7 @@
 |DINOを再実行した後のGemma・Qwenの選択140件|[evidence-linked-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-linked-20261222)|`panel-images cpu-locate-first cpu-detector-first cpu-linked-first`|[216組の得失と選択先の変化](cases/location/linked/RESULTS.md)|
 |写真からの物品列挙96応答、312グラフ|[evidence-inventory-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-inventory-20261222)|`panel-images cpu-inventory-first`|[一対一の物体割当と回答の直接照合](cases/location/inventory/RESULTS.md)|
 |13通りの候補から選ぶ関係判定、追加146応答|[evidence-pool-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pool-20261222)|`panel-images cpu-locate-first cpu-inventory-first cpu-pool-first`|[936件、位置規則とGemma・Qwenの得失](cases/location/inventory/links/RESULTS.md)|
+|座標の5・3・2桁を比べる190要求|[evidence-round-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-round-20261222)|`panel-images cpu-locate-first cpu-detector-first cpu-linked-first cpu-round-first`|[全288判定と回答を共有しない場合の一致](cases/location/linked/rounding/RESULTS.md)|
 
 ## 最初に1枚を試す
 
