@@ -1,14 +1,15 @@
 # 収納した物を後から探す実験の中間報告
 
-2026年12月22日更新、開発中。[静止画を優先した残りの実験](REMAINING.md) ｜ [ゴール文](GOAL.md) ｜ [計画](ROADMAP.md) ｜ [進捗と再開方法](PROGRESS.md) ｜ [素材一覧と出典](016/MATERIALS.md)
+2026年12月23日更新、開発中。[静止画を優先した残りの実験](REMAINING.md) ｜ [ゴール文](GOAL.md) ｜ [計画](ROADMAP.md) ｜ [進捗と再開方法](PROGRESS.md) ｜ [素材一覧と出典](016/MATERIALS.md)
 
 [8場面の判断と次の撮り方](CONCLUSIONS.md) ｜ [015の実行結果](015/RESULTS.md) ｜ [016の開発結果](016/RESULTS.md) ｜ [根拠映像を開く検索画面の復元](../reproduce/cases/finder/README.md) ｜ [同じ写真で方式を比較する](016/still_storage/search/inspect/index.html)
 
-## 12月22日の到達点
+## 12月23日の到達点
 
 **実験全体は継続中。** 静止画の基礎比較は開発40枚と独立60枚の36方式で自動採点を完了。[人による判定に使う審査票](../reproduce/cases/review/README.md)は開発2,695項目と独立4,638項目を復元できる。判定と適合率は未確定。収納先、入れ子、撮影時刻をまとめた独立評価も残る。
 
-- [合成の入れ子収納](016/scope_grid/RESULTS.md)は66/72条件を採点。396グラフのうち完成は44、位置・種類・向きが一致した直接の収納関係は0件。未完成グラフを根拠に「物がない」と判断できない。[関係判定前の候補](016/scope_grid/proposals/README.md)で、中身の位置が合っても種類や親が欠ける段階を調べている。
+- [合成の入れ子収納](016/scope_grid/RESULTS.md)は66/72条件を採点。396グラフのうち完成は44、位置・種類・向きが一致した直接の収納関係は0件。未完成グラフを根拠に「物がない」と判断できない。[関係判定前の候補](016/scope_grid/proposals/README.md)で、初期タイルあり2段・しきい値0.20のGemmaは中身の位置と種類が1/20件、DINO併用で5/20件。併用した5件とも親の候補があったが、[元の並べ方](016/scope_grid/proposals/selection/README.md)では同じ初回入力で指定できなかった。関係の本試験は継続中。
+- [反復ペナルティ](../reproduce/cases/location/inventory/penalty/RESULTS.md)を1.1にしたGemmaは24枚全ての生成を完了した。[長い物品名を解析](../reproduce/cases/location/inventory/names/README.md)すると実写で位置と種類が一致した物体は5→26件。指定した質問で直接の相手まで合ったのは1/16枚で、元の設定で同じ解析をした2/16枚を下回った。
 - [1枚を指定して所在を尋ねる比較](../reproduce/cases/location/RESULTS.md)は、実写16問でDINOの候補と位置規則が4問一致。品名一覧を出さず最大3候補から選ぶとQwenは5問、Gemmaは3問。全検出を使っても対象と相手の両方がそろうのは7問。合成8問では各方式とも1問。[24枚をまとめて探す試験](016/still_storage/search/across/README.md)とは質問に使える情報が異なる。
 - [列挙するモデルも変えて比較](../reproduce/cases/location/inventory/links/RESULTS.md)すると、DINOとQwenで列挙してQwenで相手を選ぶとき、実写で6/16問、合成で1/8問が一致した（上限24件）。3モデルの列挙を併用しても両端を提示できた実写は7問のままで、Qwenでの一致は4問。別の検出枠でも選択した物体と相手の種類・枠の重なりと関係が合う場合は5問。[対象候補の不足と重複](../reproduce/cases/location/inventory/RESULTS.md)を分けて比較した。
 - [1枚のボトルと小箱](../reproduce/cases/box/order/RESULTS.md)では、正しい親候補を与えた8通りで、主語欄を前にするとGemmaが0→4件に改善。Qwenは0件のまま。同じ画像での条件差であり、新しい8場面での成功率には使えない。
