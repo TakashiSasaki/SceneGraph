@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>赤いボトルはどの箱に入っていたか ｜ 実験016</title>
+<style>
+:root{color-scheme:light;--ink:#162d35;--dim:#50656a;--line:#cfd9d6;--bg:#f5f6f2;--teal:#006659;--blue:#195398;--amber:#904306}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.65 system-ui,"Yu Gothic",sans-serif;color:var(--ink)}
+main{max-width:1320px;margin:auto;padding:25px clamp(12px,3vw,44px) 48px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+small,.muted,footer{font-size:.86rem;color:var(--dim)}
+h1,h2,p{margin:0}h1{font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:.01em}h2{font-size:1.07rem}
+.kicker{color:var(--teal);letter-spacing:.14em;font-weight:700;font-size:.8rem}
+.summary{font-size:.93rem;margin-top:9px}
+code,pre,#run,.id{font: .85rem/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+nav,.card{background:#fff;border:1px solid var(--line);border-radius:12px}
+nav{margin:18px 0 10px;display:flex;align-items:center;gap:12px;padding:12px;flex-wrap:wrap}
+button,select{color:inherit;background:white;font:inherit;font-size:.91rem;padding:7px 10px;border:1px solid #a2b7b4;border-radius:7px;cursor:pointer}
+select{max-width:100%;min-width:0}button:hover,select:hover{background:#f0f8f6}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #df8221;outline-offset:2px}
+fieldset{display:flex;gap:4px;border:0;margin:0;padding:0;align-items:center;min-width:0}
+#pick{flex:1 1 330px}#pick select{flex:1}#view{margin-left:auto}
+#arm{font-weight:700;color:var(--teal);font-size:.9rem;padding:2px 8px;border-radius:5px;background:#e1f2ed}
+#arm.control{background:#fff1da;color:var(--amber)}
+.caption{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.91rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin:13px 0}
+.card{padding:16px;min-width:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#canvas{margin:12px 0 10px;background:#eee;border-radius:6px;display:block;width:100%;height:auto;max-height:480px}
+.key{display:inline-flex;gap:6px;align-items:center;font-size:.88rem;flex-wrap:wrap}
+.key b{display:inline-block;min-width:1em;height:1em;border:3px solid;border-radius:2px}
+.key b.missing{border-style:dashed}
+#legend{display:flex;gap:4px 15px;flex-wrap:wrap;margin-bottom:7px}
+#nodes{margin-top:10px;max-height:230px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:5px}
+#nodes button{font-size:.8rem;padding:6px;text-align:left;overflow-wrap:anywhere}
+#nodes .aux{border-style:dashed}
+.line{padding:13px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0;padding-bottom:0}
+.line:first-child{padding-top:0}
+.badge{padding:2px 8px;background:#e9edf1;border-radius:6px;color:var(--ink);font-weight:700;font-size:.86rem}
+.badge.ok{color:#005749;background:#dff2e9}.badge.warn{color:#87340a;background:#fce9d9}
+.evidence{font-size:.93rem;margin-top:7px;overflow-wrap:anywhere}
+details{margin-top:8px}summary{cursor:pointer;font-size:.88rem;color:var(--teal);font-weight:600}
+pre{background:#f3f6f5;border-radius:5px;margin:5px 0;padding:9px;white-space:pre-wrap;max-height:300px;overflow:auto;font-size:.8rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.875rem;white-space:nowrap;text-align:center;margin-top:10px}
+td,th{padding:8px 10px;border-bottom:1px solid #dce3e1}
+th:first-child,td:first-child{text-align:left}
+td button{font-size:.85rem;padding:2px 7px}
+tr.chosen{background:#edf8f3}
+footer{padding-top:15px;overflow-wrap:anywhere}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:12px}main{padding-top:12px}#view{margin:0}}
+</style>
+<main>
+<header><div><div class="kicker">SCENE GRAPH &nbsp; / &nbsp; 実験016</div>
+<h1>赤いボトルはどの箱に入っていたか</h1></div><code id="run"></code></header>
+<p class="summary">基準は P7 → 箱 S2 → 外箱 N2。赤いボトルを直接収めている箱を記録できたか、同じ合成画像で調べます。</p>
+<nav aria-label="入力の選択">
+<fieldset id="pick" aria-label="候補の組み方">
+<button id="prev" aria-label="前の組">←</button>
+<select id="group" aria-label="候補の組み方"></select>
+<button id="next" aria-label="次の組">→</button></fieldset>
+<fieldset id="view" aria-label="入力の範囲"><button id="global">全景</button><button id="local">局所</button></fieldset>
+</nav>
+<div class="caption"><span id="arm"></span><span id="scope"></span></div>
+<div class="grid">
+<section class="card">
+<div class="row"><h2 id="photoTitle">モデルへの入力画像</h2><button id="switch">全景で位置を確認</button></div>
+<svg id="canvas" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="photoTitle" aria-describedby="legend"></svg>
+<div id="legend"></div>
+<p id="hint" class="muted"></p>
+<details id="candidateList"><summary id="count"></summary>
+<div id="nodes"></div></details>
+<details><summary>共通の質問文と入力の照合値</summary><pre id="prompt"></pre></details>
+</section>
+<section class="card" id="answers" aria-label="応答の比較" aria-live="polite"></section>
+</div>
+<section class="card">
+<h2>16通りの候補の組み方と判定</h2>
+<p class="muted">判定を選ぶと上に表示します。成功は P7 と S2 の種類、向き、inside が合い、ほかの親がない場合です。1〜10は既存の並べ方、11〜16は正解を使った対照です。</p>
+<div class="scroll"><table><thead><tr><th scope="col">入力</th><th scope="col">S2 の指定ID</th><th scope="col">Gemma 全景</th><th scope="col">Gemma 局所</th><th scope="col">Qwen 全景</th><th scope="col">Qwen 局所</th></tr></thead><tbody id="matrix"></tbody></table></div>
+</section>
+<footer>元の失敗例と正解を確認してから選んだ1枚です。10通りの既存方式と、正解情報を使って箱の候補を加えた6通りの対照を分けています。全体の精度や順位を示す結果ではありません。局所の範囲は候補に合わせて変わります。GPUは元のGemmaの2件だけです。<br><span id="config"></span></footer>
+</main>
+<script id="data" type="application/json">__P7_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls="")=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+const rows=[
+ ["registered-same","登録順・補助なし"], ["registered-vote","登録順・投票"],
+ ["shuffle-same","シャッフル・補助なし"],["shuffle-vote","シャッフル・投票"],
+ ["morton-same","モートン順・補助なし"],["morton-vote","モートン順・投票"],
+ ["tight-same","小さい親を優先・補助なし"],["tight-vote","小さい親を優先・投票"],
+ ["confidence-same","得点込み・補助なし"],["confidence-vote","得点込み・投票"],
+ ["group-inner","元の12個 ＋ 箱 S2"], ["group-outer","元の12個 ＋ 外箱 N2"],
+ ["single-inner","P7 ＋ 箱 S2"],["single-outer","P7 ＋ 外箱 N2"],
+ ["inner-first","P7 ＋ S2、N2 の順"],["outer-first","P7 ＋ N2、S2 の順"]];
+const names=["P7","S2","N2"], colors=["#fe3352","#0066eb","#00aa86"];
+const allNodes=new Map(Object.values(data.tasks).flatMap(r=>r.nodes.map(n=>[n.id,n])));
+const [child,parent,outer]=data.targets;
+const readable=id=>data.targets.includes(id)?names[data.targets.indexOf(id)]+" / "+id:id;
+const lineOf=e=>readable(e.subject_id)+"  "+e.predicate+"  "+readable(e.object_id);
+const has=(r,id)=>r.meta.primary.includes(id)||r.meta.extra.includes(id);
+const task=(model,layout,view)=>data.tasks[[model,layout,view].join("/")];
+const highlight=(element,yes)=>element.setAttribute("aria-pressed",String(yes));
+const full=task("G","registered-same","global").meta;
+let view="global", overview=false, selected=null;
+function result(r){
+ const a=r.result;
+ if(!a)return [r.outcome==="invalid"?"形式不正":r.outcome,"warn"];
+ if(a.unique)return ["成功","ok"];
+ if(a.typed)return ["親が複数","warn"];
+ if(a.exact)return ["種類違い","warn"];
+ if(a.outer)return ["外箱を指定","warn"];
+ if(a.compatible)return ["別IDの箱",""];
+ if(a.reverse)return ["逆向き","warn"];
+ if(!a.child_retained)return ["P7 を省略",""];
+ if(a.parents.length)return ["別の関係",""];
+ if(r.incoming.some(e=>e.predicate==="inside"))return ["P7 を容器に指定","warn"];
+ if(r.incoming.length)return ["P7 が目的語",""];
+ return ["親を記録せず",""];
+}
+function details(title,value){
+ const d=el("details","");d.append(el("summary",title),el("pre",value));return d;
+}
+function answer(label,r){
+ const section=el("article","","line"),top=el("div","","row");
+ const [verdict,state]=result(r);
+ top.append(el("h2",label),el("span",verdict,"badge "+state));section.append(top);
+ if(r.result){
+  const a=r.result;
+  section.append(el("p",a.edges.map(lineOf).join("　/　")||"P7 を主語とする関係なし","evidence"));
+  if(r.incoming.length)section.append(el("p","ほかの候補から P7 への関係　"+r.incoming.map(lineOf).join("　/　"),"evidence"));
+  const status=(n,typed,retained)=>n+(typed?" 種類一致":retained?" 種類違い":" なし");
+  const info=[status("P7",a.child_typed,a.child_retained),status("S2",a.parent_typed,a.parent_retained)];
+  if(a.reverse)info.push("逆方向の inside あり");
+  if(a.outer)info.push("N2 への inside あり");
+  if(a.issues)info.push("復号時の指摘 "+a.issues+"件");
+  section.append(el("small",info.join("　")));
+ } else {
+  const faults=[["品名の空欄",r.blank],["ID の重複",r.duplicates],["種類の形式不正",r.bad_kind]];
+  const why=faults.filter(([,ids])=>ids.length).map(([label,ids])=>label+"　"+ids.map(readable).join(", "));
+  section.append(el("p","採点上は失敗。"+(why.join(" ／ ")||r.reason||"有効な出力なし"),"evidence"));
+ }
+ if(r.text!=null)section.append(details("モデルの応答本文",r.text));
+ const audit=[r.reason,r.attempt?"CPU試行 "+r.attempt:"元のGPU試行",r.seconds==null?"":r.seconds.toFixed(2)+" 秒",
+  r.digest?"HTTP応答 SHA-256\n"+r.digest:"",r.result?JSON.stringify(r.result,null,2):""];
+ section.append(details("試行と判定の内訳",audit.filter(Boolean).join("\n")));
+ $("answers").append(section);
+}
+function svg(tag,attrs){
+ const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));
+ $("canvas").append(n);return n;
+}
+function draw(r){
+ const m=r.meta, orig=overview?full:m;
+ const [x,y,x2,y2]=orig.rect,[w,h]=[x2-x,y2-y];
+ const canvas=$("canvas");canvas.replaceChildren();
+ canvas.setAttribute("viewBox",[0,0,w,h].join(" "));
+ svg("image",{href:data.images[orig.image],width:w,height:h});
+ function rect(box,color,dash,stroke){
+  const [l,t,b,d]=box;
+  const common={x:l-x,y:t-y,width:b-l,height:d-t,fill:"none","vector-effect":"non-scaling-stroke",
+   "stroke-dasharray":dash?"6 5":"none"};
+  svg("rect",{...common,stroke:"#fff","stroke-width":stroke+2});
+  svg("rect",{...common,stroke:color,"stroke-width":stroke});
+ }
+ const box=n=>n.bbox.map((v,i)=>v*full.rect[2+i%2]);
+ if(overview)rect(m.rect,"#1a2429",true,2);
+ $("legend").replaceChildren();
+ data.targets.forEach((id,i)=>{
+  const on=has(r,id),color=colors[i];
+  if(on||overview)rect(box(allNodes.get(id)),color,!on,2.5);
+  const key=el("span","","key"),icon=el("b","",on?"":"missing");icon.style.color=color;
+  key.append(icon,el("span",readable(id)+(on?" 提示":" なし")));$("legend").append(key);
+ });
+ if(selected)rect(box(allNodes.get(selected)),"#7c23bb",false,3);
+ $("photoTitle").textContent=overview?"全景上の局所範囲":(view==="global"?"全景":"局所")+"の入力　"+w+" × "+h;
+ $("switch").hidden=view==="global";$("switch").textContent=overview?"入力に戻る":"全景で位置を確認";
+ $("hint").textContent=(overview?"黒い破線が入力範囲。色つきの破線は提示していないIDです。":
+ "色枠は選択肢に入れた検出枠です。画像には後から重ねています。")+(selected?" 紫枠は "+selected+"。":"");
+ for(const b of $("nodes").children)highlight(b,b.dataset.id===selected);
+}
+function update(){
+ const group=$("group").value,r=task("G",group,view), m=r.meta;
+ const control=m.arm==="control";
+ selected=null;overview=false;
+ for(const id of ["global","local"])highlight($(id),view===id);
+ $("arm").className=control?"control":"";
+ $("arm").textContent=control?"正解を使った対照":"既存の並べ方";
+ $("scope").textContent="主対象 "+m.primary.length+"個　補助 "+m.extra.length+"個　"+
+  (m.parent_shown?"親箱 S2 の指定IDを提示":m.compatible_ids.length?"S2 と重なる別IDを提示　"+m.compatible_ids.join(", "):"親箱 S2 の候補なし");
+ $("count").textContent="渡した候補 "+r.nodes.length+"個の位置を確認（補助は破線のボタン）";
+ $("nodes").replaceChildren();
+ for(const n of r.nodes){
+  const b=el("button",n.id+"　"+n.label,m.extra.includes(n.id)?"aux":"");
+  b.dataset.id=n.id;
+  b.title=n.id+" · "+n.score.toFixed(4);
+  b.onclick=()=>{selected=selected===n.id?null:n.id;draw(r)};
+  $("nodes").append(b);
+ }
+ $("prompt").textContent=r.prompt+"\n\n画像 SHA-256\n"+m.image+"\n要求 SHA-256\n"+m.payload;
+ draw(r);
+ $("answers").replaceChildren();
+ answer("Gemma 4 E4B · CPU",r);
+ answer("Qwen3-VL 4B · CPU",task("Q",group,view));
+ if(group==="registered-same")answer("元の Gemma · GPU",data.original[view]);
+ for(const item of $("matrix").children)item.classList.toggle("chosen",item.dataset.layout===group);
+}
+function choose(i,v){
+ $("group").selectedIndex=(i+rows.length)%rows.length;view=v;update();
+}
+rows.forEach(([layout,label],i)=>{
+ const option=el("option",(i+1)+"　"+label);option.value=layout;$("group").append(option);
+ const tr=el("tr","");tr.dataset.layout=layout;
+ const title=el("th",(i+1)+"　"+label);title.scope="row";
+ tr.append(title,el("td",task("G",layout,"global").meta.parent_shown?"あり":"なし"));
+ for(const model of ["G","Q"])for(const v of ["global","local"]){
+  const r=task(model,layout,v),[text,state]=result(r);
+  const td=el("td",""),b=el("button",text,"badge "+state);
+  b.setAttribute("aria-label",r.meta.task+" "+text);
+  b.onclick=()=>{choose(i,v);$("group").focus();$("group").scrollIntoView({block:"center"})};
+  td.append(b);tr.append(td);
+ }
+ $("matrix").append(tr);
+});
+$("run").textContent=data.run+" / r22_00000005";
+$("config").textContent="設定 SHA-256　"+data.config;
+$("prev").onclick=()=>choose($("group").selectedIndex-1,view);
+$("next").onclick=()=>choose($("group").selectedIndex+1,view);
+$("group").onchange=update;
+$("global").onclick=()=>choose($("group").selectedIndex,"global");
+$("local").onclick=()=>choose($("group").selectedIndex,"local");
+$("switch").onclick=()=>{overview=!overview;draw(task("G",$("group").value,view))};
+choose(0,"global");
+</script>
+</html>

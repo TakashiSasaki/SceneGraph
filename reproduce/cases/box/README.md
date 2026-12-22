@@ -36,4 +36,16 @@
 & $p -B -X utf8 reproduce/storage_case.py --archive
 ~~~
 
-この確認から分かるのは、今回選ばれたIDの組では正しい直接の親を記録できないことです。親の候補を足した場合に正しい関係を取り出せるかは、別に検証が必要です。
+この確認から分かるのは、今回選ばれたIDの組では正しい直接の親を記録できないことです。[CPUでの追加試験](PLAN.md)では、候補の組み方を変え、GemmaとQwenに全景と局所を渡します。
+
+## 自分の追試結果を見比べる
+
+[追試の手順](PLAN.md#試し方)で最後の検算まで終えた後、同じ試行名（例は `local`）で実行します。
+
+~~~powershell
+& $p -B -X utf8 reproduce/p7_review.py local
+~~~
+
+[比較ページを作る処理](../../p7_review.py)は要求と応答から採点をやり直し、保存した集計と照合してから `.local/p7-review/cpu-p7-local/` に `review.html` と `trials.tsv` を作ります。ブラウザーでHTMLを開くと、候補、切り出し、GemmaとQwenの応答、P7からの辺とP7への辺を見比べられます。画像も含めてHTML内に保存し、サーバーや通信は不要です。
+
+TSVは1要求1行です。`parent_shown` は指定した親を提示、`compatible_shown` は別IDを許して同じ種類・位置の候補を提示、`unique` が主指標です。`blank` は品名の空欄数、`duplicates` は重複して使ったIDの種類数です。無効な応答は `outcome` で区別し、採点用の成否を0として残します。

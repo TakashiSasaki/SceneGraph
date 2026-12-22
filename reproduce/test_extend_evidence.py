@@ -33,6 +33,14 @@ class IncrementalRelease(unittest.TestCase):
         with self.assertRaises(ValueError):
             extend(fixture(),"new",[])
 
+    def test_p7_name_and_scope(self):
+        with patch("extend_evidence.grid",return_value=[]):
+            records = list(packages(fixture(),[],[],p7=["cpu-p7-first"]))
+            self.assertEqual([(name,groups) for name,_,groups in records],[("cpu-p7-first",["box-cpu"])])
+            for invalid in ("cpu-fixed36","cpu-p7-../x","cpu-p7-","cpu-p7-"+"a"*33):
+                with self.assertRaises(ValueError):
+                    list(packages(fixture(),[],[],p7=[invalid]))
+
     def test_grid_order(self):
         first="scope-grid-G-t1-d1-b20-v1"
         second=first.replace("b20","b30")
