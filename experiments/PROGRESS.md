@@ -1341,3 +1341,9 @@ GitHubの[公開先](https://github.com/TakashiSasaki/SceneGraph)を認証なし
 しきい値0.30のGemmaが6枚目の判定を継続。0.20から候補が30,171→18,545件に減ったが、物品の位置20/20、種類2/20件は変わらず。0.20の[例](../reproduce/cases/box/README.md)の物体候補を固定し、CPUだけで[入力を変える試行](../reproduce/cases/box/PLAN.md)を用意した。
 
 [要求64件](../reproduce/cases/box/design.json)の照合値は `0292be72d939a568e1c172ce38b76521b3e33ee75375c56dc736b048ee75a8be`。既存10方式を使った入力と、正解情報を使う対照6組を分ける。モデルを起動せず元のGemmaの要求2件と応答を照合し、再開と改変の検査を通した。
+
+### 2026年12月22日 11:36 JST　条件を固定して8場面の静止画に広げる
+
+P7用の[比較ページ生成](../reproduce/p7_review.py)のテストと2応答の照合を完了。GemmaのP7判定は28/32件で継続。GPUは `scope-grid-G-t1-d1-b30-v1` の最後の画像の局所判定を継続中。
+
+P7とは別の[8場面の試験](../reproduce/cases/location/PLAN.md)で、既存の[入力24枚](016/still_storage/panel/inputs.jsonl)と公開済みのZIP `016-images`、`render` に同じハッシュがあることを照合した。DINOの位置規則の回答24件と一致。質問時に対象の候補を1件または最大3件とし、品名の再生成の有無を比較する。[入力台帳](../reproduce/cases/location/design.json)は `154169ea752ff60b28a8e8c1005e5d56b6e86845c68543117c80a5262cde53b6`。評価対象192条件。5問の候補不足40条件と12件の共有で、モデルに送る要求は140件になる。試験用の応答で全件の送受信、再開、改変検出を確認した。実モデルの追試はP7で両モデルの処理が済んでから[手順](../reproduce/cases/location/README.md)の `local` を `first` として開始する。
