@@ -1347,3 +1347,9 @@ GitHubの[公開先](https://github.com/TakashiSasaki/SceneGraph)を認証なし
 P7用の[比較ページ生成](../reproduce/p7_review.py)のテストと2応答の照合を完了。GemmaのP7判定は28/32件で継続。GPUは `scope-grid-G-t1-d1-b30-v1` の最後の画像の局所判定を継続中。
 
 P7とは別の[8場面の試験](../reproduce/cases/location/PLAN.md)で、既存の[入力24枚](016/still_storage/panel/inputs.jsonl)と公開済みのZIP `016-images`、`render` に同じハッシュがあることを照合した。DINOの位置規則の回答24件と一致。質問時に対象の候補を1件または最大3件とし、品名の再生成の有無を比較する。[入力台帳](../reproduce/cases/location/design.json)は `154169ea752ff60b28a8e8c1005e5d56b6e86845c68543117c80a5262cde53b6`。評価対象192条件。5問の候補不足40条件と12件の共有で、モデルに送る要求は140件になる。試験用の応答で全件の送受信、再開、改変検出を確認した。実モデルの追試はP7で両モデルの処理が済んでから[手順](../reproduce/cases/location/README.md)の `local` を `first` として開始する。
+
+### 2026年12月22日 12:18 JST　P7の64件を検算し、再分割2段と収納写真の判定に進む
+
+GemmaとQwenの[P7追試の結果](../reproduce/cases/box/RESULTS.md)。GitHubの `f5e6651f` から取得したコードで64件をCPUで処理し、55件が有効、Gemmaの9件は品名空欄のため無効。S2を同時に提示してもP7からの正解は両モデル0/8。P7とS2の種類までそろったのはGemma3件、Qwen5件。前者3件とも `S2 inside P7`、後者は4件で `S2 on P7` を確認した。比較と元の記録の照合値は `09f55ad466d6f52c2ea8d17b54a746c6c4af4d78b56a6d6c66e18d2e798d5bfd`。[配布の手順](../reproduce/releases/evidence-p7-20261222.md)と[比較画面](../reproduce/cases/box/review.html)を追加。ブラウザーで64件の選択、342か所の候補切り替えと局所・全景の表示を確認した。
+
+12:14:48 JST、キューは354/1,854工程終了。しきい値0.30の初回判定3,096件は正常2,133件、形式不正963件。検算中。GPUは `scope-grid-G-t1-d2-b20-v1` の区画・物品提案へ移行。CPUは `.local/public-check/locate` で `db80ceab` の写真24枚を準備し、140要求の判定に移行。これが終わったら[項目順96要求](../reproduce/cases/box/order/README.md)を実行する。軽量取得に不足していた `snapshot.py` を追加し、`.local/public-check/order-fresh`（`97c327f2`）で新しく取得し、入力とモデルを確認した。

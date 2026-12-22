@@ -15,6 +15,7 @@
 |静止画1枚、36方式のCPU再推論|[evidence-cpu-20261221](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-cpu-20261221)|`smoke cpu-first36`|[GPU試行との差を確認](results/CPU.md)|
 |物体候補と質問を固定した関係判定966件|[evidence-fixed-20261221](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-fixed-20261221)|`smoke cpu-fixed36`|[固定候補のグラフを組み直す](results/CPU.md#物体候補画像と質問文を固定した追試)|
 |入れ子収納、Gemmaの初期分割あり・再分割1段・0.20|[evidence-g11-20-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g11-20-20261222)|`scope-grid-G-t1-d1-b20-v1`|[設定と画像を含むコマンド](releases/evidence-g11-20-20261222.md)|
+|P7ボトルに対する候補の組み方16通りと2モデルの64応答|[evidence-p7-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-p7-20261222)|`cpu-p7-first`|[応答、結果と比較画面](cases/box/RESULTS.md)|
 
 ## 最初に1枚を試す
 
