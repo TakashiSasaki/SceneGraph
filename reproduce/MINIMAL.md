@@ -5,6 +5,7 @@
 |目的|試せる範囲|Gitのほかに必要なもの|
 |---|---|---|
 |採点処理を確かめる|静止画100枚×36方式と入れ子収納の採点済みの全試行|[基本ライブラリ](requirements.txt)|
+|写真を指定せずに物品を探す|[54方式の再集計と2つの検索画面](#7-写真を指定せずに24枚から探す)|基本ライブラリ。画面にはさらに約11.1 MiBの画像を使用|
 |収納の24枚でDINOの検出結果を確かめる|[456件の生データから物体と辺を復元](cases/location/detector/README.md)|基本ライブラリと約32.6 MiBの資料|
 |元の検出と生成結果を確かめる|写真2枚の例、または1枚で36方式を再構成|CPU版PyTorchとtorchvision。36方式の生データは約35 MiB|
 |写真からモデルを動かし直す|同じ1枚で物体・関係を生成。元の物体候補を使って関係だけを生成する試験も可能|[推論用ライブラリ](inference.txt)、指定の重みと実行ファイル。3モデルを使う場合は約9.4 GiB|
@@ -105,8 +106,34 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git spars
 
 保存した456件の検出から物体1,364個と辺1,327本を組み直し、[物品と親を選ぶ試験](cases/location/README.md)の入力を検査します。写真から再び検出する場合は[CPU版の手順](cases/location/detector/README.md)を使用してください。
 
+## 7 写真を指定せずに24枚から探す
+
+[写真をまたぐ検索の比較](../experiments/016/still_storage/search/across/README.md)を再現できます。手順1と2で `master` を使い、以下を続けます。手順3〜6やモデルの重み、PyTorch、GPUは必要ありません。通常のクローンなら最初の行は省略します。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-search.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/storage.py
+& $p -B -X utf8 reproduce/restore.py panel-images
+~~~
+
+- **集計だけなら2行目まで**です。実写16枚・合成8枚の54方式、1,296グラフから、検索対象の範囲、手がかり、並べ方の違いを含む46,656件の評価を再現します。最後の表示は `matched 24 photos, 54 methods, 1,296 graphs and 46,656 target evaluations` です。
+- **写真を見ながら探す場合は3行目**で24画像、11,663,133バイトを取得します。手元の `experiments/016/still_storage/search/across/index.html` をブラウザーで開きます。質問文20種類に対象24個が対応し、同じP7ボトルの質問には5個の対象があります。任意の語を理解して探す機能はこの試験に含みません。
+- 最初に表示される百科事典の例で「参照と照合」をオンにし、「経路を優先」と「通常の順」を切り替えます。第5巻に対応する物品は2位と31位です。位置と種類を照合しており、巻号の読み取りに成功したとは限りません。「1枚ずつ見る」で `search/inspect/index.html` に移り、物品や収納経路の枠を確認できます。
+- [1枚を指定して質問時に物品を選び直す試験](cases/location/README.md)は別の集計です。54方式の検索は保存したシーングラフだけを使います。実写の一部には仮注釈があり、合成との合算で性能を判断しません。
+
+表示用データも検算する場合は次を実行します。最初の2行は写真を指定した5,184件、最後の行は全24枚を対象にした9,720通りの画面データを検査します。
+
+~~~powershell
+$d = 'experiments/016/still_storage/search'
+& $p -B -X utf8 "$d/inspect/build.py" current
+& $p -B -X utf8 "$d/inspect/build.py" subject
+& $p -B -X utf8 "$d/across/export_view.py"
+~~~
+
+[確認時の版](https://github.com/TakashiSasaki/SceneGraph/commit/9a99cf14712f251ae20691e6b7e330d6ea8a24aa)に[検索用の取得リスト](sparse-search.txt)を追加指定したところ、Gitのパックは合計15.61 MiBでした。実際の通信と展開に使う容量は異なります。
+
 ## その他の実験を追試する場合
 
-[基本の取得リスト](sparse.txt)は手順1〜4の範囲と1枚のCPU試行、[追加のリスト](sparse-grid.txt)は手順5の範囲を対象にしています。ほかの画像や動画、実験別の記録、レポートをまとめて手元で読むには、同じクローンの先頭で `git sparse-checkout disable` を実行して残りのGit管理ファイルを取得します。追加の生データは[目的別の一覧](ARCHIVES.md)から選んでください。
+[基本の取得リスト](sparse.txt)は手順1〜4の範囲と1枚のCPU試行、[入れ子収納](sparse-grid.txt)は手順5、[所在の判定](sparse-locate.txt)は手順6、[写真をまたぐ検索](sparse-search.txt)は手順7が対象です。ほかの画像や動画、実験別の記録、レポートをまとめて手元で読むには、同じクローンの先頭で `git sparse-checkout disable` を実行して残りのGit管理ファイルを取得します。追加の生データは[目的別の一覧](ARCHIVES.md)から選んでください。
 
 出典は[使用写真のクレジット](../experiments/003/ATTRIBUTION.md)、[素材と変更内容](RELEASE.md)にまとめています。

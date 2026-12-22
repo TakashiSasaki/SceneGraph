@@ -102,12 +102,12 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 
 ## 収納の静止画24枚と、写真をまたぐ検索の追試
 
-[DINOの検出456件から物体と辺を再構成する手順](cases/location/detector/README.md)を用意しました。24枚を使ったこの検算に必要な配布資料は約32.6 MiBです。以下の写真をまたぐ検索は通常のクローンを使います。
+[DINOの検出456件から物体と辺を再構成する手順](cases/location/detector/README.md)を用意しました。24枚を使ったこの検算に必要な配布資料は約32.6 MiBです。[軽量な手順7](MINIMAL.md#7-写真を指定せずに24枚から探す)を使うと、写真をまたぐ検索の再集計と、根拠の画像・物品の枠を確かめる2画面も利用できます。
 
 [収納物の検索](../experiments/016/still_storage/search/across/README.md)はGit内の保存結果だけで再計算できます。実写16枚と合成8枚を使い、指定の物体・収納先・経路が合うかを判定します。54方式×24枚の1,296グラフのうち、正常951、前段失敗313、形式不適合17、途中終了15件です。検索範囲4通り、手掛かり3通り、並べ方3通りで、計46,656件の対象ごとの評価と集計を比較します。実写の一部は仮注釈で、照合できなかった経路の人手確認が残っています。
 
 ~~~powershell
-.venv\Scripts\python.exe -m pip install -r reproduce/replay.txt
+.venv\Scripts\python.exe -m pip install -r reproduce/requirements.txt
 .venv\Scripts\python.exe -B -X utf8 reproduce/storage.py
 ~~~
 
