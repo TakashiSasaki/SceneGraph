@@ -44,7 +44,7 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git spars
 - 3問は対象の候補が1個だけなので、先頭1件と最大3件の要求が同じです。各モデル・各書式で一致する12件を共有し、送信するのは140件。
 - 入力台帳の照合値は `154169ea752ff60b28a8e8c1005e5d56b6e86845c68543117c80a5262cde53b6` です。テストの応答は動作確認用です。
 
-物体の候補がどのようにできたかも、[DINOの検出456件](detector/README.md)を追加して調べられます。以前の `016-images render` を復元済みの場合、`panel-images` の24枚は同じ場所にあるので再取得は不要です。
+物体の候補がどのようにできたかも、[DINOの検出456件](detector/README.md)を追加して調べられます。[CPUで検出から収納先までを実行する手順](linked/README.md)では、検出結果が変わったときに必要な判定だけを再推論できます。以前の `016-images render` を復元済みの場合、`panel-images` の24枚は同じ場所にあるので再取得は不要です。
 
 ## 手元で再推論する
 

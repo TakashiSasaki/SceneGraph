@@ -167,6 +167,26 @@ def panel_records(images):
         yield p/"raw.npz", out["raw_sha256"], out["raw_bytes"]
 
 
+def linked_records(name):
+    folder = ROOT/".local/cpu-still"/name
+    head = read(folder/"manifest.json")
+    cfg = head["config"]
+    report = read(folder/"comparison.json")
+    plan = ROOT/"reproduce/cases/location/linked/PLAN.md"
+    require(head["experiment"] == "016-cpu-locate" and head["run_id"] == name and
+            cfg.get("subtrial") == "links-after-cpu-dino" and
+            cfg["files"]["reproduce/cases/location/linked/PLAN.md"] == sha(plan) and
+            head["config_sha256"] == report["config_sha256"] and
+            [r["task"] for r in report["calls"]] == cfg["new"] and
+            {k for k, r in report["selected"].items() if r["reused"]} == set(cfg["reused"]) and
+            set(report["selected"]) == set(cfg["reused"]) | set(cfg["new"]) and
+            len(report["rows"]) == len({r["key"] for r in report["rows"]}) == 216 and
+            len(report["totals"]) == 18, "unexpected linked trial")
+    yield from journals(folder)
+    yield from artifacts(folder)
+    yield from closed_logs(folder)
+
+
 def detector_records(name):
     folder = ROOT/".local/cpu-still"/name
     head = read(folder/"manifest.json")
@@ -181,10 +201,13 @@ def detector_records(name):
     yield from artifacts(folder)
 
 
-def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=()):
+def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=()):
     if panel:
         yield "panel-images", panel_records(True), ["panel-source"]
         yield "panel-dino", panel_records(False), ["panel-source"]
+    for name in linked:
+        require(re.fullmatch(r"cpu-linked-[A-Za-z0-9_-]{1,21}", name), "linked trial name")
+        yield name, linked_records(name), ["linked-cpu"]
     for name in detector:
         require(re.fullmatch(r"cpu-detector-[A-Za-z0-9_-]{1,21}", name), "detector trial name")
         yield name, detector_records(name), ["panel-cpu"]
@@ -248,6 +271,7 @@ def main():
     cli.add_argument("--ordered",action="append",default=[])
     cli.add_argument("--panel",action="store_true")
     cli.add_argument("--detector",action="append",default=[])
+    cli.add_argument("--linked",action="append",default=[])
     cli.add_argument("--base",type=Path,help="optional existing catalog with previous published tags")
     cli.add_argument("--grid",action="append",default=[])
     cli.add_argument("--output",type=Path,required=True,help="a new path for review")
@@ -255,7 +279,7 @@ def main():
     prior = read(args.base) if args.base else catalog()
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
-                                        args.panel,args.detector):
+                                        args.panel,args.detector,args.linked):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

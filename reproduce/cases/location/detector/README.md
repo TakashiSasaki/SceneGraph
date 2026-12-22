@@ -35,4 +35,6 @@ Windows x64、Python 3.12、4スレッドです。上の導入の後、CPU用の
 
 別の試行では `local` を新しいラベルに変えます。停止後は同じラベルで再開し、終了済みの応答を検査して未処理の分だけを続けます。出力先は `.local/cpu-still/cpu-detector-local/` です。`comparison.json` の `graphs` に物体と関係、`pairs` に同じ写真の対応と設問の結果、`totals` に実写・合成別の件数、`payloads` に再生成した関係判定の要求と元の要求が同一になる件数が入ります。`calls` の試行IDから `raw` の検出配列へ戻れます。
 
+この検出からGemma・Qwenの回答も作るには、[物品と収納先の比較手順](../linked/README.md)を使います。
+
 14個の追加語はこのパネルの参照を見て選んだ語です。実写には仮注釈があります。画像別の[出典](../../../../experiments/016/still_storage/panel/catalog.jsonl)と[利用条件](../../../RELEASE.md)も確認してください。
