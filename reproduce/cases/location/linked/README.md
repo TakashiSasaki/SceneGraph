@@ -4,6 +4,23 @@
 
 実写16枚と合成8枚を使います。対象と相手の枠や識別子が変わることを想定し、2つの検出結果でそれぞれ参照との対応を作ってから、同じ写真での正誤の変化を比べます。位置規則とGemma・Qwenの8条件で216組です。
 
+## 保存した回答の比較を再現する
+
+[結果と失敗例](RESULTS.md) ｜ [216組](trials.tsv) ｜ [固有の140要求](choices.tsv) ｜ [取得するファイル](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-linked-20261222)
+
+[軽量な導入手順](../../../MINIMAL.md)の手順1、2までを実行します。この試行の公開時点に固定する場合は `--branch evidence-linked-20261222` を使います。通常のクローンなら1行目を省略します。追加ファイルは合計約34.4 MiBで、モデルの重み、GPU、PyTorchは不要です。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-locate.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/restore.py panel-images cpu-locate-first cpu-detector-first cpu-linked-first
+& $p -B -X utf8 reproduce/restore.py --offline --verify panel-images cpu-locate-first cpu-detector-first cpu-linked-first
+& $p -B -X utf8 reproduce/linked.py first --verify --compare
+& $p -B -X utf8 reproduce/linked_changes.py
+& $p -B -X utf8 reproduce/test_linked_changes.py
+~~~
+
+1枚ずつ、元のGPU検出に基づく回答、CPU検出456件、CPU検出に基づく回答を照合し、入力と選択の変化を計算します。元のGPU検出でも生配列から再構成するには[検出の追試](../detector/README.md)を参照してください。
+
 ## 自分で検出から推論する
 
 Windows x64、Python 3.12。[軽量な導入手順](../../../MINIMAL.md)で `master` を使い、手順1と2に続けて実行します。24画像と以前の140応答を復元します。追加実験の準備と実行に元のGPU用の検出配列は不要です。最初のテストは新しい推論をせず、応答の再利用、変更、候補がなくなった場合、再開、破損の検知を確認します。
