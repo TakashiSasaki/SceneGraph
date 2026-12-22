@@ -17,7 +17,7 @@
 |自分で推論を実行するには|[同じ重みを配布元から取得](reproduce/models.py)し、[短いCPUの例](reproduce/README.md#元の写真からcpuで推論し直す)、[CPUで36方式](reproduce/CPU.md)、[GPUでの試行](reproduce/README.md)を選択|
 |複数の写真や動画から物を探せるか|[収納写真24枚の検索](reproduce/storage.py)、[実写の撮影時刻と探索結果の検算](reproduce/ARCHIVES.md#動画の時刻と探索結果を照合)|
 
-追加の大容量データは[リリース別の一覧](reproduce/ARCHIVES.md#後から追加した追試)から選べます。Gitの軽量取得で使ったパック容量は、2026年12月22日公開の [`bcbe8860`](https://github.com/TakashiSasaki/SceneGraph/commit/bcbe886054e938559ea5178d9e7f6116083c8dd7) で約5.18 MiBでした。ライブラリや追加の実験データは別途取得します。
+追加の大容量データは[リリース別の一覧](reproduce/ARCHIVES.md#後から追加した追試)から選び、[取得前に合計と手元にない分の容量を確認](reproduce/ARCHIVES.md#取得前に容量を調べる)できます。Gitの軽量取得で使ったパック容量は、2026年12月22日公開の [`bcbe8860`](https://github.com/TakashiSasaki/SceneGraph/commit/bcbe886054e938559ea5178d9e7f6116083c8dd7) で約5.18 MiBでした。ライブラリや追加の実験データは別途取得します。
 
 ## 経緯と結果の見つけ方
 

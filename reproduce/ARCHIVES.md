@@ -6,6 +6,21 @@
 
 軽量クローンで入れ子収納の生応答を検算する場合は、[コードと照合記録を追加する手順](MINIMAL.md#5-入れ子収納の応答と失敗も検算する)を先に実行してください。全体をクローンした場合は追加のGit操作は必要ありません。
 
+## 取得前に容量を調べる
+
+[estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
+
+~~~powershell
+& $p -B -X utf8 reproduce/estimate.py panel-images panel-source
+& $p -B -X utf8 reproduce/estimate.py smoke cpu-first36 cpu-fixed36 --json
+~~~
+
+`restore.py --list` の取得名を組み合わせて使えます。保存先を変えている場合は復元時と同じ `--cache` を指定します。`--json` でタグ、名前、バイト数、各ZIPのSHA-256を取得できます。
+
+- `verified` は手元に同じSHA-256のZIPがあります。`missing` は未取得、`partial` は取得途中です。`conflict` は不一致などで復元が止まる状態で、終了コードは1です。別のキャッシュ先を選んで手元のファイルを保持できます。
+- `Not verified in cache` は確認できたZIPを除いた残りの合計で、途中のものは全量を数えます。ダウンロード済みでも展開したファイルの検査には `restore.py --offline --verify` が必要です。
+- 展開量は各ファイルの論理サイズの合計です。別のZIPに同じパスを収録した場合は両方に数えます。ファイル管理領域、Git、重み、ライブラリは含みません。`all` はその時点の台帳全体です。
+
 ## 後から追加した追試
 
 下表の追加分は、対応するタグか、その追加以降の `master` の[配布台帳](assets.json)を使います。最初のタグ `evidence-20261221` には追加分がありません。このページの「最初に1枚を試す」以降の容量と件数は最初のタグの数値です。現在の取得量は `restore.py --list` で確認してください。
