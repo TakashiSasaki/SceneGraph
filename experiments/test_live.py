@@ -158,6 +158,43 @@ class LiveTest(unittest.TestCase):
             del latest["r5-pool/b"]
             self.assertEqual(render(),"")
 
+    def test_inventory_keeps_initial_and_split_counts_separate(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            latest = {}
+            def marker(key, i, boxes, words):
+                aid = str(i)*32
+                path = folder/"raw"/aid[:2]/aid/"output.json"
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(dict(result=dict(rects=[[]]*boxes, names=["word"]*words))))
+                latest[key] = dict(state="finished", outcome="ok", selected_attempt_id=aid)
+            def render(stage, images):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    live.initial_inventory(folder, latest, stage, images)
+                return out.getvalue()
+            marker("areas/a", 1, 3, 0)
+            self.assertEqual(render("objects", ["a"]), "")
+            for n, state in (("0", "finished"), ("0.0", "finished"), ("0.0.1", "running"), ("1", "planned")):
+                latest["objects/"+n+"/a"] = dict(stage="objects", state=state)
+            latest["objects/2/b"] = dict(stage="objects", state="finished")
+            text = render("objects", ["a"])
+            self.assertIn("初回終了 1/3", text)
+            self.assertIn("終了 1・登録 2件", text)
+            latest["areas/a"]["selected_attempt_id"] = "../"*10+"ab"
+            self.assertEqual(render("objects", ["a"]), "")
+            marker("r5-words/a", 2, 5, 2)
+            self.assertEqual(render("grounding", ["a", "b"]), "")
+            marker("r5-words/b", 3, 2, 3)
+            for name, state in (("0/0/a", "reused"), ("0/1/a", "finished"),
+                                ("1/2/b", "running"), ("0/1.0/a", "finished")):
+                latest["dino/"+name] = dict(stage="grounding", state=state)
+            text = render("grounding", ["a", "b"])
+            self.assertIn("初回終了 2/16", text)
+            self.assertIn("終了 1・登録 1件", text)
+            latest["dino/0/2/a"] = dict(stage="grounding", state="finished")
+            self.assertEqual(render("grounding", ["a", "b"]), "")
+
     def test_staged_proposals(self):
         cfg=dict(sources=[{"id":"a"},{"id":"b"}],conditions=["R1","R5"])
         data=[dict(task_id="proposed/a",stage="marker",state="finished"),

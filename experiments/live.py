@@ -308,6 +308,71 @@ def initial_groups(folder, cfg, latest):
     relationship_time(folder,remaining,latest)
 
 
+def completed_result(folder, latest, key):
+    """Read only the result selected by a finished checkpoint, never an open attempt."""
+    row = latest.get(key, {})
+    aid = row.get("selected_attempt_id")
+    if (row.get("state") not in ("finished", "reused") or row.get("outcome") != "ok" or
+            not isinstance(aid, str) or len(aid) != 32 or any(c not in "0123456789abcdef" for c in aid)):
+        return None
+    path = folder/"raw"/aid[:2]/aid/"output.json"
+    try:
+        if path.resolve() != path.absolute():
+            return None
+        result = d.read(path)["result"]
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+    return result if isinstance(result, dict) else None
+
+
+def initial_inventory(folder, latest, stage, images):
+    """Count fixed first visits separately from the open-ended subregion tree."""
+    if stage not in ("objects", "grounding") or not images or len(set(images)) != len(images):
+        return
+    detector = stage == "grounding"
+    limits = {}
+    for image in images:
+        marker = ("r5-words/" if detector else "areas/")+image
+        checkpoint = completed_result(folder, latest, marker)
+        if not checkpoint or not isinstance(checkpoint.get("rects"), list):
+            return
+        names = checkpoint.get("names") if detector else [None]
+        if not isinstance(names, list):
+            return
+        limits[image] = len(checkpoint["rects"]), len(names)
+    total = sum(a*b for a, b in limits.values())
+    if not total:
+        return
+    seen = False
+    base = split = split_done = 0
+    for key, row in latest.items():
+        if row.get("stage") != stage:
+            continue
+        parts = key.split("/")
+        if parts[-1] not in limits:
+            continue
+        seen = True
+        if len(parts) != (4 if detector else 3) or parts[0] != ("dino" if detector else "objects"):
+            return
+        indices = parts[-2].split(".")
+        primary = [parts[1], indices[0]] if detector else [indices[0], "0"]
+        if (not all(s.isascii() and s.isdecimal() and len(s) <= 9 and str(int(s)) == s for s in primary)
+                or any(x not in ("0", "1", "2", "3") for x in indices[1:])
+                or any(int(x) >= bound for x, bound in zip(primary, limits[parts[-1]]))):
+            return
+        closed = row.get("state") in ("finished", "reused")
+        if len(indices) == 1:
+            base += int(closed)
+        else:
+            split += 1
+            split_done += int(closed)
+    if not detector and not seen:
+        return
+    label = "DINO 全画像の領域と照会語の組" if detector else f"物品列挙 {images[0]} の元領域"
+    print(f"  {label}  初回終了 {base:,}/{total:,}  再分割分は終了 {split_done:,}・登録 {split:,}件"
+          "（上限・失敗含む。追加あり）")
+
+
 def staged_status(folder, latest, phase):
     """Use the same per-image completion markers as 016/staged.pending."""
     if not (folder/"manifest.json").exists():
@@ -336,6 +401,10 @@ def staged_status(folder, latest, phase):
                     ("relationships","関係"),("review","再確認"),("read","文字")):
         for_stage = [x for x in latest.values() if x["stage"]==k]
         count(title+"（累計）",for_stage,True)
+        if phase=="propose" and k=="objects" and pending:
+            initial_inventory(folder,latest,k,pending[:1])
+        if phase=="D" and k=="grounding":
+            initial_inventory(folder,latest,k,images)
         if phase=="verify" and k=="relationships":
             initial_groups(folder,cfg,latest)
 
