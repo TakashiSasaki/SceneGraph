@@ -1,10 +1,15 @@
 """No media or inference required."""
 from copy import deepcopy
+import sys
 import unittest
 import proposal_check as pc
 
 
 class ProposalTest(unittest.TestCase):
+    def test_replay_does_not_import_ocr(self):
+        self.assertNotIn("tesserocr", sys.modules)
+        self.assertNotIn("ocr", sys.modules)
+
     def test_counts(self):
         sample = pc.snapshot("G", "r1", pc.FRAME_IDS[:1], False)
         results = pc.compare("G", "r1", sample)

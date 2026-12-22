@@ -41,6 +41,6 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-proposals.txt | git sp
 & $p -B -X utf8 experiments/016/scope_grid/test_proposal_check.py
 ~~~
 
-末尾の数字は先頭からの枚数で、1枚目だけならQwenでも `1`。保存した応答と正解のSHA-256、[設定](../registration/settings.json)、集計表の一致を確認する。4テストには応答や正解、条件の取り違えの検査を含む。
+末尾の数字は先頭からの枚数で、1枚目だけならQwenでも `1`。保存した応答と正解のSHA-256、[設定](../registration/settings.json)、集計表の一致を確認する。5テストには、OCRが不要なこと、応答や正解、条件の取り違えの検査を含む。
 
 原記録を全て復元して再出力するときだけ `--export` を付ける。原記録のある環境で対象画像、試行の台帳、応答ファイル、合成画像の正解を照合し、完了済みのQwen全深さとGemmaの0段・1段は2種類の判定で保存した集計前の対応関係とも照合する。進行中の試行全体は公開前のため、上の再集計ではこのオプションを付けない。

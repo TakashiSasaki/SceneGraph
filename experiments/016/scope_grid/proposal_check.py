@@ -7,8 +7,10 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-import checkpoint
-from checkpoint import score, s, require, FRAME_IDS, REG, BY_ID, tsv
+from design import s, require, FRAME_IDS, REG, BY_ID, tsv, EXP
+from grid import publish
+sys.path.insert(0, str(EXP / "still_storage"))
+import metric
 
 ARCHIVE = HERE / "proposals"
 
@@ -54,7 +56,18 @@ def samples(model, depth, stage, frames):
 
 def evaluate(ref, pool):
     nodes=pool["nodes"]
-    matched=checkpoint.match(nodes, [], ref)
+    # Use exactly the two original assignments. Avoid loading the raw-image/OCR
+    # replay stack when the caller only has the exported candidate snapshots.
+    require(len({n["id"] for n in nodes}) == len(nodes), "duplicate node ID")
+    targets = list(ref["nodes"].values())
+    matched = {r["id"]: {} for r in targets}
+    for key, assignment in (("box", metric.assignment), ("typed", metric.typed_assignment)):
+        ids = {k: n["id"] for k, n in assignment(nodes, targets, .5).items()}
+        for r in targets:
+            k, parent = r["id"], r["parent"]
+            matched[k][key] = ids.get(k)
+            if parent:
+                matched[k][key + "_both"] = k in ids and parent in ids
     items={k for k,r in ref["nodes"].items() if r["role"] == "item"}
     counts=dict(candidates=len(nodes),incomplete=len(pool["incomplete"]),visible=len(matched),items=len(items))
     for target,ids in [("",matched),("item_",items)]:
@@ -83,6 +96,8 @@ def cross_check(row, matches):
 def snapshot(model, stage, frames, export):
     inputs = {}
     if export:
+        import checkpoint
+        from checkpoint import score
         groups = {d: samples(model, d, stage, frames) for d in (0, 1, 2)}
         refs = score.references()
         ARCHIVE.mkdir(exist_ok=True)
@@ -93,8 +108,12 @@ def snapshot(model, stage, frames, export):
             data = dict(reference=refs[frame], runs=[groups[d][frame] for d in (0, 1, 2)])
             for d, row in enumerate(data["runs"]):
                 _, matches = evaluate(data["reference"], row["record"]["result"])
+                full = checkpoint.match(row["record"]["result"]["nodes"], [], data["reference"])
+                require(set(matches) == set(full) and all(
+                    all(full[k][key] == v for key, v in partial.items()) for k, partial in matches.items()
+                ), "different assignment from checkpoint")
                 if d < 2 or model == "Q":
-                    cross_check(row, matches)
+                    cross_check(row, full)
             if not path.exists():
                 with path.open("xb") as f:
                     f.write(gzip.compress(s.packed(data), mtime=0))
@@ -139,7 +158,7 @@ def main():
     rows = compare(args.model, args.stage, inputs)
     for i in frames:
         path = name(args.model, args.stage, i).with_suffix("").with_suffix(".tsv")
-        score.publish(path, tsv([r for r in rows if r["frame"] == i]), args.export)
+        publish(path, tsv([r for r in rows if r["frame"] == i]), args.export)
     cols = ("candidates incomplete visible box typed typed_both items item_box item_typed item_typed_both").split()
     print("depth", *cols)
     for d in (0, 1, 2):
