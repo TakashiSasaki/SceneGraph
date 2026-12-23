@@ -128,6 +128,48 @@ class LiveTest(unittest.TestCase):
             self.assertIn("約20分",result)
             self.assertIn("直近計100組",result)
 
+    def test_reverse_attempt_boundaries(self):
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/"attempts.jsonl"
+            data='{"id":"棚"}\r\n{"id":2}\n{"id":3}\n{"id"'.encode()
+            path.write_bytes(data)
+            for block in (1,2,3,7,10,len(data),len(data)+1):
+                for budget in range(len(data)+2):
+                    start=max(0,len(data)-budget)
+                    expected=[r for r in data.splitlines(keepends=True)
+                              if data.index(r)>=start and r.endswith(b"\n")]
+                    actual=list(live.recent_attempt_lines(path,budget,block))
+                    self.assertEqual(actual,expected[::-1],(block,budget))
+            path.write_bytes(b"")
+            self.assertEqual(list(live.recent_attempt_lines(path)),[])
+            with self.assertRaises(ValueError):
+                list(live.recent_attempt_lines(path,block=0))
+
+    def test_slow_frame_does_not_hide_previous_mode(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            now=live.datetime.now(live.JST)
+            at=lambda seconds: (now-live.timedelta(seconds=seconds)).isoformat()
+            stage=dict(event="start",stage="verify",utc=at(70000))
+            (root/"checks.jsonl").write_text(json.dumps(stage)+"\n")
+            latest={}
+            with (root/"attempts.jsonl").open("wb") as stream:
+                for mode in ("r1-local","r5-local"):
+                    if mode=="r5-local":
+                        stream.write((b'{"other":"'+b"x"*1024+b'"}\n')*4096)
+                    for n in range(20):
+                        key=f"{mode}/relationships/{n}/image"
+                        latest[key]=dict(state="finished",selected_attempt_id=key)
+                        row=dict(event="end",utc=at((60000 if mode=="r1-local" else 0)+20-n),
+                                 task_id=key,attempt_id=key,duration_s=10)
+                        stream.write(json.dumps(row).encode()+b"\n")
+                stream.write(b'{"event":')
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out):
+                live.relationship_time(root,{"r1-local":6,"r5-local":720},latest,now)
+            self.assertIn("約2時間01分",out.getvalue())
+            self.assertIn("直近計40組",out.getvalue())
+
     def test_initial_groups(self):
         cfg=dict(sources=[{"id":"a"},{"id":"b"}],batch=2,modes=["r5-global","r5-local"])
         with TemporaryDirectory() as tmp:

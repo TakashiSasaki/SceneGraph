@@ -141,6 +141,36 @@ def detector_status(folder,check,now=None):
         print(f"現段階のDINO読み込み {len(loaded)}回  計{sum(loaded):.2f}秒")
 
 
+def recent_attempt_lines(path, budget=16*1024*1024, block=1024*1024):
+    """Walk complete JSONL rows backwards, keeping a fragment across block boundaries."""
+    if block<=0 or budget<0:
+        raise ValueError("invalid read window")
+    with path.open("rb") as f:
+        end=f.seek(0,os.SEEK_END)
+        floor=max(0,end-budget)
+        fragment=b""
+        while end>floor:
+            start=max(floor,end-block)
+            f.seek(start)
+            data=f.read(end-start)+fragment
+            end=start
+            # Hold the first (possibly partial) line until its beginning is found.
+            split=data.find(b"\n")+1
+            if not split:
+                fragment=data
+                continue
+            fragment=data[:split]
+            for raw in reversed(data[split:].splitlines(keepends=True)):
+                if raw.endswith(b"\n"):
+                    yield raw
+        if floor:
+            f.seek(floor-1)
+            if f.read(1)!=b"\n":
+                return
+        if fragment.endswith(b"\n"):
+            yield fragment
+
+
 def relationship_time(folder, remaining, latest, now=None):
     """Estimate only the initial passes. Separate means by mode, never extrapolate unmeasured modes."""
     pending={k:v for k,v in remaining.items() if v>0}
@@ -153,17 +183,11 @@ def relationship_time(folder, remaining, latest, now=None):
     start=datetime.fromisoformat(check["utc"])
     now=now or datetime.now(JST)
     # A bounded sample of selected attempts, including invalid and truncated answers.
-    with path.open("rb") as f:
-        pos=max(0,os.fstat(f.fileno()).st_size-4*1024*1024)
-        f.seek(pos)
-        if pos:
-            f.readline()
-        lines=f.readlines()
     measured={k:[] for k in pending}
     seen=set()
     newest=None
-    for raw in reversed(lines):
-        if not raw.endswith(b"\n") or b"/relationships/" not in raw:
+    for raw in recent_attempt_lines(path):
+        if b"/relationships/" not in raw:
             continue
         a=json.loads(raw)
         task=a.get("task_id","")
@@ -193,7 +217,9 @@ def relationship_time(folder, remaining, latest, now=None):
     if (not newest or now-newest>timedelta(minutes=5) or any(len(v)<20 for v in measured.values())):
         return
     estimate=sum(pending[k]*sum(v)/len(v) for k,v in measured.items())
-    print(f"  初回判定の残り処理時間の目安 約{math.ceil(estimate/60):,}分"
+    minutes=math.ceil(estimate/60)
+    duration=f"{minutes//60}時間{minutes%60:02}分" if minutes>=60 else f"{minutes}分"
+    print(f"  初回判定の残り処理時間の目安 約{duration}"
           f"（方式別に直近計{len(seen)}組、再分割・再確認・採点を除く）")
 
 
