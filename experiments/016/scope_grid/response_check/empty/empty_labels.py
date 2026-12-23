@@ -7,7 +7,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import compare as old
-from register import op, stages, plan, s, publish, require
+from register import op, stages, plan, s, require
+from context_error import rejection
+from diagnostic_proof import publish_result as publish
 from design import BY_ID, TRIALS
 import evaluate_response as ev
 import recover
@@ -58,6 +60,10 @@ def replay(t, events, mode, image, stage, pool, used):
             choices[key] = original, changed
             extra.append(dict(task=key, path=e["source_ref"], attempt=e["attempt"], primary=main,
                               auxiliary=aux, candidates=rescued, original=original, changed=changed))
+        elif e["outcome"] == "http_error":
+            rejection(t, e)
+            require(out is None and not limited, "rejected request must have no graph")
+            choices[key] = None, None
         else:
             require(e["outcome"] in ("ok", "truncated"), "unexpected outcome")
             choices[key] = out, out

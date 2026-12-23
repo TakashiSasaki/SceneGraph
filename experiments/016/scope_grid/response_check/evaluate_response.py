@@ -4,7 +4,8 @@ from pathlib import Path
 import argparse
 
 import recover as repair
-from register import HERE,PLAN,BY_ID,op,plan,publish,require,s
+from register import HERE,PLAN,BY_ID,op,plan,require,s
+from diagnostic_proof import publish_result as publish
 import checkpoint as ck
 
 

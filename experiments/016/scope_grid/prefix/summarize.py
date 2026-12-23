@@ -5,6 +5,7 @@ import gzip
 import json
 
 from audit import HERE, TRIALS, RULES, publish, require, s, summary, tsv
+from diagnostic_proof import source_matches
 
 
 def collect(model, n, save):
@@ -15,8 +16,9 @@ def collect(model, n, save):
         proof = s.read(d / "proof.json")
         require(proof["run"] == t.name and proof["receipt"] == s.sha(
             HERE.parent / "reports" / t.name / "receipt.json"), "run drift")
-        for base, files in ((HERE, proof["code"]), (d, proof["hashes"])):
-            require(all(s.sha(base / k) == v for k, v in files.items()), "changed source " + t.name)
+        require(all(source_matches(HERE/k, v, d/"proof.json") for k, v in proof["code"].items()),
+                "changed audit " + t.name)
+        require(all(s.sha(d/k) == v for k, v in proof["hashes"].items()), "changed table " + t.name)
         with gzip.open(d / "calls.jsonl.gz", "rb") as fp:
             records = [json.loads(line) for line in fp]
         require(proof["calls"] == len(records) and tsv(summary(records)) == (d / "summary.tsv").read_bytes(),
@@ -24,8 +26,12 @@ def collect(model, n, save):
         sources[t.name] = s.sha(d / "proof.json")
         rows.extend(records)
         for r in records:
-            require(r["attempt"] not in seen and r["outcome"] in ("ok", "truncated", "invalid"), r["attempt"])
+            require(r["attempt"] not in seen and r["outcome"] in ("ok", "truncated", "invalid", "http_error"), r["attempt"])
             seen.add(r["attempt"])
+            if r["outcome"] == "http_error":
+                require(r["chars"] == 0 and r["tokens"] is None and r["finish"] is None and not r["flags"]
+                        and r["rejection"]["kind"] == "exceed_context_size_error", "unexpected generation")
+                continue
             if not r["flags"] and r["outcome"] != "truncated":
                 continue
             raw = t.folder / r["source"]

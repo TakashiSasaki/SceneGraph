@@ -12,7 +12,8 @@ from signals import RULES, detect
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from design import BY_ID, TRIALS, require, s, tsv
-from grid import publish
+from context_error import rejection
+from diagnostic_proof import publish_result as publish
 
 STAGES = {"zones", "objects", "names", "relationships", "review"}
 
@@ -42,8 +43,15 @@ def source(t):
             result = row["result"]
             require(e["outcome"] == row["outcome"] and e["seconds"] == row["duration_s"]
                     and row["request_sha256"] == e["request"]
-                    and e["tokens"] == result["usage"]["completion_tokens"]
                     and result["response_sha256"] == e["files"]["response.bin"], "inconsistent " + str(out))
+            if e["outcome"] == "http_error":
+                refused = rejection(t, e)
+                yield dict(task=e["task"], stage=stage, attempt=a, source=e["source_ref"],
+                           sha256=e["files"]["output.json"], outcome=e["outcome"], limit=False,
+                           finish=None, seconds=e["seconds"], tokens=None, chars=0, flags={}, rejection=refused)
+                continue
+            require(result["http_status"] == 200 and e["tokens"] == result["usage"]["completion_tokens"],
+                    "bad generation " + str(out))
             text = result["text"]
             flags = detect(text)
             for i in set(flags.values()):
@@ -69,7 +77,7 @@ def summary(rows):
             result.append(dict(stage=stage, outcome=outcome, rule=rule, calls=len(calls), flags=len(found),
                                seconds=round(sum(r["seconds"] for r in calls), 6),
                                flagged_seconds=round(sum(r["seconds"] for r in found), 6),
-                               tokens=sum(r["tokens"] for r in calls), chars=sum(r["chars"] for r in calls),
+                               tokens="NA" if outcome == "http_error" else sum(r["tokens"] for r in calls), chars=sum(r["chars"] for r in calls),
                                tail=sum(tails), nonempty=sum(k > 0 for k in tails),
                                median_tail_fraction=round(statistics.median(p), 6) if p else "NA"))
     return result

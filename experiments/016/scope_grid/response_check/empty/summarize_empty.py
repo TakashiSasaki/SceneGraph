@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from empty_labels import HERE, NAMES, POLICIES, op, publish, require, s
+from diagnostic_proof import source_matches
 
 
 def totals(n, save):
@@ -15,7 +16,8 @@ def totals(n, save):
         require(proof["trial"] == name and proof["parent"] == s.sha(
             HERE.parent / "reports" / name / "receipt.json"), "changed repair")
         for k, v in proof["code"].items():
-            require(s.sha(HERE/k if (HERE/k).is_file() else HERE.parent/k) == v, "program drift")
+            src = HERE/k if (HERE/k).is_file() else HERE.parent/k
+            require(source_matches(src, v, path/"proof.json"), "program drift")
         require(all(s.sha(path/k) == v for k, v in proof["hashes"].items()), "saved data changed")
         proofs[name] = s.sha(path / "proof.json")
         rows = op.decode((path / "details.jsonl.gz").read_bytes())

@@ -4,7 +4,8 @@ from pathlib import Path
 import argparse
 import json
 
-from register import HERE,PLAN,plan,publish,op,s,require
+from register import HERE,PLAN,plan,op,s,require
+from diagnostic_proof import publish_result as publish, source_matches
 from design import TRIALS
 import recover
 import evaluate_response as ev
@@ -16,7 +17,7 @@ def source(t,schedule):
     proof=s.read(meta)
     require(proof["design"]==s.sha(PLAN) and proof["name"]==t.name and
             proof["upstream"]==s.sha(op.HERE/"checkpoints"/t.name/"proof.json") and
-            all(s.sha(HERE/k)==v for k,v in proof["code"].items()) and
+            all(source_matches(HERE/k,v,meta) for k,v in proof["code"].items()) and
             all(s.sha(folder/k)==v for k,v in proof["hashes"].items()),"changed repair run")
     report=op.score.REPORTS/t.name
     receipt=report/"receipt.json"

@@ -9,7 +9,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from design import REG, TRIALS, s, require, tsv
-from grid import publish
+from context_error import rejection
+from diagnostic_proof import publish_result as publish
 
 STAGES = {"zones", "objects", "names", "grounding", "relationships", "review"}
 
@@ -70,10 +71,14 @@ def prepare(t, config):
                 data = (src / e["source_ref"]).read_bytes()
                 require(s.digest(data) == e["files"]["output.json"], "changed result")
                 y = json.loads(data)["result"]
-                require(y["response_sha256"] == e["files"]["response.bin"] and y["http_status"] == 200,
-                        "missing recorded response")
+                require(y["response_sha256"] == e["files"]["response.bin"], "missing recorded response")
                 env, payload = envs[y["server"]], y["payload_sha256"]
-                text, finish = s.digest(y["text"].encode("utf8")), y["finish_reason"]
+                if e["outcome"] == "http_error":
+                    refusal = rejection(t, e)
+                    text, finish = y["response_sha256"], refusal["kind"]
+                else:
+                    require(y["http_status"] == 200, "unexpected HTTP status")
+                    text, finish = s.digest(y["text"].encode("utf8")), y["finish_reason"]
             key = s.digest([t.model, stage, env, e["files"]["input.json"], payload])
             answer = s.digest([text, finish, e["hit_limit"], e["outcome"]])
             rows.append(dict(key=key, output=answer, attempt=attempt, run=t.name, task=e["task"], stage=stage,

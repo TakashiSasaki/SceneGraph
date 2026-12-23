@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 
 from register import op, s, stages, require
+from context_error import rejection
 
 PARENTS={"inside","on","part_of","located_in"}
 
@@ -69,6 +70,10 @@ def recreate(t,events,row,pool,stage,used):
             require(flags["blocked"] or flags["contradictory"] or flags["identical"],"unexplained invalid")
             checks.append(dict(task=tid,file=e["source_ref"],attempt=e["attempt"],primary=main,extra=extra,**flags))
             alternatives[tid]=fixed
+        elif e["outcome"]=="http_error":
+            rejection(t,e)
+            require(out is None and not limited,"rejected request must have no graph")
+            alternatives[tid]=dict(drop=None,collapse=None)
         else:
             require(e["outcome"] in ("ok","truncated"),"unknown outcome "+tid)
             alternatives[tid]=dict(drop=out,collapse=out)
