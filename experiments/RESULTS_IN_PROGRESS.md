@@ -8,7 +8,7 @@
 
 **実験全体は継続中。** 静止画の基礎比較は開発40枚と独立60枚の36方式で自動採点を完了。[人による判定に使う審査票](../reproduce/cases/review/README.md)は開発2,695項目と独立4,638項目を復元できる。判定と適合率は未確定。収納先、入れ子、撮影時刻をまとめた独立評価も残る。
 
-- [合成の入れ子収納](016/scope_grid/RESULTS.md)は66/72条件を採点。396グラフのうち完成は44、位置・種類・向きが一致した直接の収納関係は0件。未完成グラフを根拠に「物がない」と判断できない。[関係判定前の候補](016/scope_grid/proposals/README.md)で、初期タイルあり2段・しきい値0.20のGemmaは中身の位置と種類が1/20件、DINO併用で5/20件。併用した5件とも親の候補があったが、[元の並べ方](016/scope_grid/proposals/selection/README.md)では同じ初回入力で指定できなかった。関係の本試験は継続中。
+- [合成の入れ子収納](016/scope_grid/RESULTS.md)は70/72条件を採点。420グラフのうち完成は44、位置・種類・向きが一致した直接の収納関係は0件。未完成グラフを根拠に「物がない」と判断できない。[関係判定前の候補](016/scope_grid/proposals/README.md)で、初期タイルあり2段・しきい値0.20のGemmaは中身の位置と種類が1/20件、DINO併用で5/20件。併用した5件とも親の候補があったが、[元の並べ方](016/scope_grid/proposals/selection/README.md)では同じ初回入力で指定できなかった。[局所画像で応答の形式が改善](016/scope_grid/views/README.md)したものの、この条件の24グラフは全て未完成。残る0.30の2条件を検証中。
 - [単体での初回・再確認916組](016/scope_grid/rejections/REVIEWS.md)で、Qwenの打ち切り13件は生成上限、Gemmaの打ち切り22件は入力と出力の合計上限に達した。[CPUで4条件を比べた例](016/scope_grid/rejections/README.md)でGemmaの入力拒否を再現し、候補名を先頭96文字にすると応答を復号できた。同じ物体に3つの親を指定する問題は残った。
 - [反復ペナルティ](../reproduce/cases/location/inventory/penalty/RESULTS.md)を1.1にしたGemmaは24枚全ての生成を完了した。[長い物品名を解析](../reproduce/cases/location/inventory/names/README.md)すると実写で位置と種類が一致した物体は5→26件。指定した質問で直接の相手まで合ったのは1/16枚で、元の設定で同じ解析をした2/16枚を下回った。
 - [1枚を指定して所在を尋ねる比較](../reproduce/cases/location/RESULTS.md)は、実写16問でDINOの候補と位置規則が4問一致。品名一覧を出さず最大3候補から選ぶとQwenは5問、Gemmaは3問。全検出を使っても対象と相手の両方がそろうのは7問。合成8問では各方式とも1問。[24枚をまとめて探す試験](016/still_storage/search/across/README.md)とは質問に使える情報が異なる。
