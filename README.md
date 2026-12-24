@@ -14,6 +14,7 @@
 |反復を防ぐと収納先も見つかるか|[短い指示とペナルティの4条件](reproduce/cases/location/inventory/penalty/RESULTS.md)。[約15.0 MiBで192件と672行の比較を確認](reproduce/cases/location/inventory/penalty/README.md#保存した結果を再確認する)|
 |短い品名を求めると見落としが減るか|[実写と合成の得失](reproduce/cases/location/inventory/brief/RESULTS.md)。[約13.4 MiBで新旧の応答を照合](reproduce/cases/location/inventory/brief/README.md#保存した結果を再確認する)|
 |物品を増やすと収納先の判定も改善するか|[検出13条件と選び方3通りの結果](reproduce/cases/location/inventory/links/RESULTS.md)。[追加約13.8 MiBで936件を再集計](reproduce/cases/location/inventory/links/README.md#公開した判定を再現する)|
+|DINOを加えると箱の中身を見つけやすくなるか|[合成6枚の中身20件を、候補から親箱まで比較する](reproduce/CONTENTS.md)。追加のZIPなしで再集計可能|
 |物品と収納先の両方を検出できるか|[DINO・Qwen・Gemmaの全7通り](reproduce/cases/location/inventory/RESULTS.md)。[追加約12.6 MiBで312グラフを再集計](reproduce/cases/location/inventory/README.md#保存した結果を照合する)|
 |収納先を選ぶとき、候補を増やすと改善するか|[実写16枚・合成8枚の結果](reproduce/cases/location/RESULTS.md)。[約11.7 MiBで写真と140応答を復元し、600行の判定を比較](reproduce/cases/location/README.md#公開した判定を再現する)|
 |8場面の24枚でDINOが何を見つけたか|[GPUとCPUの検出を比較](reproduce/cases/location/detector/RESULTS.md)。[456件の両試行を約54.6 MiBで復元](reproduce/cases/location/detector/README.md)|
