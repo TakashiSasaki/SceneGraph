@@ -28,3 +28,19 @@
 `pairs` は主対象の組数、`over4096` は入力が4,096を超えた数。`context_cut` は打ち切りのうち入力と生成の合計が8,192以上の数、`generation_cut` は打ち切りのうち生成数が4,096の数。`both_ok` は初回・再確認の両方で形式が通った組数で、各段階の列で同じ値を載せた。生成前の拒否では出力数を欠測とした。
 
 [検算コード](../review_budget.py)に `--sources` を付けると、登録時の設定、単体の全12実行の原本、送信した画像と入力、応答本文のハッシュ、トークン数とグループを再検証する。こちらは12実行の台帳と生ファイルが必要。単体の全実行はしきい値0.20側に格納しており、0.30で単体を再実行していない。
+
+### 配布した生応答を元に照合する
+
+上の再集計より大きな取得になる。初めて12実行がそろった版のタグは [`evidence-g12-20-20261224`](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-20-20261224)。上記と同じ環境で実行する。軽量クローンは `sparse-context.txt` も取得しておく。単体の呼び出しを含む実行だけを登録表から選ぶ。全景と局所は同じZIPにあるので、全景の行だけで12個を指定できる。
+
+~~~powershell
+$design = 'experiments/016/scope_grid/registration/design.tsv'
+$runs = @(Import-Csv -LiteralPath $design -Delimiter ([char]9) |
+    Where-Object { $_.mode -eq 'r1-global' } | ForEach-Object { $_.run_id })
+if ($runs.Count -ne 12) { throw 'Expected 12 runs' }
+& $p -B -X utf8 reproduce/estimate.py @runs
+& $p -B -X utf8 reproduce/restore.py @runs
+& $p -B -X utf8 experiments/016/scope_grid/review_budget.py --sources
+~~~
+
+空のキャッシュでは計3,878,455,269バイト、展開時は485,590ファイル、論理サイズ7,211,315,238バイト。同じ実行に含まれるDINO併用の記録も展開される。確認するのは初回の組と同じ主対象を持つ単体の再確認で、追加の分割は別に扱う。Qwenの402組、Gemmaの514組で送信内容・応答・処理結果を照合した。Gemmaの1件は生成前の拒否として残る。
