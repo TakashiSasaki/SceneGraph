@@ -1,6 +1,6 @@
 # 同じ要求を再実行した時間
 
-2026年12月20日 JST。[比較の範囲](PLAN.md)・[Qwen 12実行](reports/Q-12/cost.tsv)・[Gemma先頭3実行](reports/G-03/cost.tsv)・[6実行](reports/G-06/cost.tsv)・[10実行の内訳](#gemma側の先頭10実行)
+2026年12月20日 JST。[比較の範囲](PLAN.md)・[Qwen 12実行](reports/Q-12/cost.tsv)・[Gemma先頭3実行](reports/G-03/cost.tsv)・[6実行](reports/G-06/cost.tsv)・[10実行の内訳](#gemma側の先頭10実行)・[11実行の内訳](#gemma側の先頭11実行)
 
 モデルの起動と、起動後に同じ画像・指示・設定で再度計算する時間を分けた。Qwenは再実行に計4時間33分、Gemmaの先頭3実行は約58分かかった。独立に設定を実行する試験であり、これをそのまま短縮できるとは限らない。しきい値の変更で**既に共用したDINO検出**を2回目に加算していない。
 
@@ -69,9 +69,15 @@ Gemmaの再計算1,722件は全て応答本文、終了理由、上限と処理�
 
 ~~~powershell
 & $p -B -X utf8 reproduce/restore.py grid-G
-& $p -B -X utf8 experiments/016/scope_grid/repeated_inputs/repeats.py G 10
+& $p -B -X utf8 experiments/016/scope_grid/repeated_inputs/repeats.py G 11
 & $p -B -X utf8 reproduce/restore.py grid-Q
 & $p -B -X utf8 experiments/016/scope_grid/repeated_inputs/repeats.py Q 12
 ~~~
 
 写真ごとの設定、記録、VLMの応答ファイルと検出配列の記録済み照合値から繰り返しを検算する。物体の検出配列そのものを復号してグラフ・採点も検算するには `reproduce/audit_replay.py 016 grid-G` または `grid-Q` を使う。
+
+## Gemma側の先頭11実行
+
+[初期タイルあり・2段・0.20まで](reports/G-11/cost.tsv)では、推論した77,011件のうち[同じ入力の2回目以降](reports/G-11/repeats.tsv.gz)は22,586件（別実行に初回がある22,355件、同一実行内231件）。DINO検出19,832件とGemma生成2,754件で、いずれも初回と記録上の出力が一致した。設定と環境の照合値は[検証記録](reports/G-11/proof.json)にある。
+
+再計算59,888.2秒は処理時間410,097.5秒の14.6%。このうち正常な結果は21,481件、21,350.7秒（全体の5.2%）に限られる。特に、物品列挙の再計算31,501.6秒のうち正常な結果の分は2,649.6秒。失敗時に別の方法を試す場合、過去の失敗をそのまま再利用しても物品は見つからない。初回起動の時間、検出配列をすでに共用した処理は含めていない。

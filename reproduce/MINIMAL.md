@@ -95,6 +95,17 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-grid.txt | git sparse-
 
 Gitのパックは追加後の合計が `evidence-g11-20-20261222` で27.10 MiB、別途取得する `grid-sample` は約192 MiBでした。生データの検算ではPyTorch、torchvisionと[検算用のライブラリ](replay.txt)を使い、モデルの重みは使いません。手順3の2枚の例や `smoke`、手順4の推論用ライブラリの導入は省けます。Gemmaなどの追加分は[リリース別の一覧](ARCHIVES.md#後から追加した追試)にある取得名とコマンドを使えます。
 
+### 物体ごとの見落としを調べる
+
+上記の `grid-sample` の取得後、`evidence-g12-20-20261224` 以降なら下記も実行できます。最初の行は軽量クローンだけに必要です。`016-objects` の中で通常の採点を照合してから、物体の種類・位置や直接の親まで一致したかを検算します。同じデータで通常の `016` を先に実行する必要はありません。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-grid-diagnostics.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/audit_replay.py 016-objects grid-sample
+~~~
+
+[Gemma単体とDINO併用の4条件](releases/evidence-g12-20-20261224.md)は、打ち切り、不正なID、品名が空の候補についても保存した出力から検算できます。
+
 ## 6　収納の実写16枚と合成8枚を試す
 
 手順1と2に続けて実行できます。24枚だけを使う場合の追加ファイルは、Gitの[取得リスト](sparse-locate.txt)と[配布資料](cases/location/detector/README.md)です。手順3〜5は省略できます。

@@ -1,12 +1,14 @@
 # 保存した推論を生の応答から追試する
 
-[この時点のリリース](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)と[照合値・ファイル数](assets.json)を組にして配布しています。推論を実行せずに[集計を再現する方法](README.md)と、モデルをダウンロードして[新しく推論する方法](infer.py)もあります。
+[初版のリリース](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)と[照合値・ファイル数](assets.json)を組にして配布しています。推論を実行せずに[集計を再現する方法](README.md)と、モデルをダウンロードして[新しく推論する方法](infer.py)もあります。
 
 公開後に、認証情報・モデル重みのない新しいクローンで[取得と検算を確認](../experiments/PROGRESS.md)しました。公開版のタグとコードを固定すれば、以後の実験が追加されてもこの版の結果を追試できます。
 
 軽量クローンで入れ子収納の生応答を検算する場合は、[コードと照合記録を追加する手順](MINIMAL.md#5-入れ子収納の応答と失敗も検算する)を先に実行してください。全体をクローンした場合は追加のGit操作は必要ありません。
 
 2026年12月23日、[反復ペナルティまでの公開版](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-penalty-20261223)では、17リリースの81 ZIP、計13,711,922,104バイトを匿名取得時の記録と照合しました。全索引に1,110,385件あり、2,905件は同じ展開先で同じ内容でした。重複を除くと1,107,480ファイル、35,714,939,790バイトです。ファイルシステムの追加領域とZIPの保存領域は別に必要です。下表から目的に合う分だけ取得できます。
+
+2026年12月24日、[Gemmaの再分割2段・0.20](releases/evidence-g12-20-20261224.md)までの配布台帳は18リリース、84 ZIPで計15,002,156,291バイトです。全索引1,276,456件のうち、同じパス・同じ内容の重複2,905件を除くと1,273,551ファイル、38,026,316,799バイトです。
 
 ## 取得前に容量を調べる
 
@@ -45,6 +47,7 @@
 |座標の5・3・2桁を比べる190要求|[evidence-round-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-round-20261222)|`panel-images cpu-locate-first cpu-detector-first cpu-linked-first cpu-round-first`|[全288判定と回答を共有しない場合の一致](cases/location/linked/rounding/RESULTS.md)|
 |短い品名の指示を加えた48要求|[evidence-brief-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-brief-20261222)|`panel-images cpu-inventory-first cpu-brief-first`|[上限24件の前後比較と7方式の168行](cases/location/inventory/brief/RESULTS.md)|
 |品名の指示と反復ペナルティを分けた96要求|[evidence-penalty-20261223](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-penalty-20261223)|`panel-images cpu-inventory-first cpu-brief-first cpu-penalty-first`|[4条件192要求と672行の比較](cases/location/inventory/penalty/RESULTS.md)|
+|入れ子収納、Gemmaの初期分割あり・再分割2段・0.20|[evidence-g12-20-20261224](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-20-20261224)|`scope-grid-G-t1-d2-b20-v1`|[合成6枚の物体、関係、打ち切りと空欄を検算](releases/evidence-g12-20-20261224.md)|
 
 ## 最初に1枚を試す
 
@@ -131,7 +134,7 @@ $p = ".\.venv\Scripts\python.exe"
 & $p -B -X utf8 reproduce/audit_replay.py 016 grid-sample
 ~~~
 
-Qwen・初期分割なし・再分割なし。0.20の24件と0.30の12件について、元の応答、検出候補の選択、関係と採点を[実験時の照合記録](../experiments/016/scope_grid/reports/)に結び付けます。0.30では0.20で実測した候補のうち対象になるものを再利用します。`grid-sample` を両方の行で `grid-Q`、`grid-G`、`grid-all` に変更できます。登録は24実行・72条件・432グラフで、タグ作成時に採点済みの20実行・60条件・360グラフを配布しました。実験時の未完了も保持します。
+Qwen・初期分割なし・再分割なし。0.20の24件と0.30の12件について、元の応答、検出候補の選択、関係と採点を[実験時の照合記録](../experiments/016/scope_grid/reports/)に結び付けます。0.30では0.20で実測した候補のうち対象になるものを再利用します。`grid-sample` を両方の行で `grid-Q`、`grid-G`、`grid-all` に変更できます。登録は24実行・72条件・432グラフで、初版では20実行・60条件・360グラフを配布しました。追加分を含めると23実行・70条件・420グラフです。実験時の未完了も保持します。
 
 ### 動画の時刻と探索結果を照合
 
@@ -147,7 +150,7 @@ Qwen・初期分割なし・再分割なし。0.20の24件と0.30の12件につ�
 ## 保存形式と復旧
 
 - 初期設定は `.local/downloads/` にZIPを保存し、台帳通りに実験ごとのフォルダーへ復元します。ZIPの `index.json` には各ファイルの相対パス、SHA-256、サイズを保存し、同じ内容は `sha256/` 配下に一度だけ格納します。通常のZIP解凍だけでは元の構成になりません。
-- 全取得時はZIPが約11.77 GiB、展開後の論理サイズは約31.63 GiBです。合計1,009,493パスのファイル管理領域、Git、Python環境、重みの領域も別に必要です。読み取り専用の検算では `--link` で同一ZIP内の重複をハードリンクにできます。同じ内容へのリンク先も変わるため、編集する用途には通常の展開を使ってください。
+- 全取得時のサイズはタグごとに異なります。`reproduce/estimate.py all` で選んだ版を確認し、ファイルの管理領域、Git、Python環境、重みの領域も別に確保してください。読み取り専用の検算では `--link` で同一ZIP内の重複をハードリンクにできます。同じ内容へのリンク先も変わるため、編集する用途には通常の展開を使ってください。
 - `--download-only` は取得のみ、`--cache D:\SG-cache` は保存先変更です。再実行で既存ファイルを照合し、ハッシュが異なる場合は停止します。`--offline --verify` はZIPと展開先の両方をローカルで検査します。既存の実験と衝突したら、別のクローンを使うと両者を保てます。
 - 生データの読み方は[記録仕様](../experiments/015/RECORDS.md)を参照してください。試行IDから `tasks.jsonl`、`attempts.jsonl`、`artifacts.jsonl` の順にたどると、要求、切り出し、検出配列、生応答を特定できます。中断・失敗した試行で全てのファイルがそろうとは限りません。
 - `logs` では実験時のサーバーが終了したことを記録している185本のログと、349工程までの実行台帳・ログを復元します。後者は実行中の制御ファイルと分けて `.local/replay-logs/development-01-through-349/` に置きます。014の実行ログも同じ場所です。起動制御用のPIDファイル、認証情報、モデル本体、原本の全動画や全ての作業用キャッシュは含みません。

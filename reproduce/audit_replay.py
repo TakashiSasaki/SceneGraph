@@ -45,7 +45,7 @@ def raw(run):
           "checked tasks, evidence",summary["evidence_sha256"],flush=True)
 
 
-def nested(names):
+def nested(names, *, objects=False):
     sys.path.insert(0,str(GRID))
     import score
     configs = score.register()
@@ -63,7 +63,15 @@ def nested(names):
         for name in dict.fromkeys(targets):
             if name not in score.BY_ID or not (score.REPORTS/name/"receipt.json").is_file():
                 raise ValueError("not a scored grid run: "+name)
-            score.run(score.BY_ID[name],configs,False)
+            if objects:
+                # The object audit first replays the same raw trial and compares
+                # its score. Do not perform a second full replay here.
+                import checkpoint
+                if not (checkpoint.ROOT/name/"proof.json").is_file():
+                    raise ValueError("missing object report, see sparse-grid-diagnostics.txt: "+name)
+                checkpoint.run(score.BY_ID[name],configs,False)
+            else:
+                score.run(score.BY_ID[name],configs,False)
 
 
 def storage_base():
@@ -97,7 +105,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     storage = {"storage-base": storage_base, "storage-transfer": storage_transfer,
                "storage-subject": storage_subject}
-    parser.add_argument("mode", choices=["015", "015-raw", "016", *storage])
+    parser.add_argument("mode", choices=["015", "015-raw", "016", "016-objects", *storage],
+                        help="016-objects also replays and checks per-object matches")
     parser.add_argument("runs",nargs="*")
     args = parser.parse_args()
     if args.mode in storage:
@@ -107,8 +116,8 @@ def main():
         return
     if not args.runs:
         parser.error("specify a run or a grid group")
-    if args.mode=="016":
-        nested(args.runs)
+    if args.mode in ("016", "016-objects"):
+        nested(args.runs, objects=args.mode=="016-objects")
     else:
         for name in args.runs:
             if name not in {"smoke-v1","dev8-v1","dev40-v1","test-v1"}:
