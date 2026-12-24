@@ -1,14 +1,14 @@
 # 収納した物を後から探す実験の中間報告
 
-2026年12月24日更新、開発中。[静止画を優先した残りの実験](REMAINING.md) ｜ [ゴール文](GOAL.md) ｜ [計画](ROADMAP.md) ｜ [進捗と再開方法](PROGRESS.md) ｜ [素材一覧と出典](016/MATERIALS.md)
+2026年12月25日更新、開発中。[静止画を優先した残りの実験](REMAINING.md) ｜ [ゴール文](GOAL.md) ｜ [計画](ROADMAP.md) ｜ [進捗と再開方法](PROGRESS.md) ｜ [素材一覧と出典](016/MATERIALS.md)
 
 [8場面の判断と次の撮り方](CONCLUSIONS.md) ｜ [015の実行結果](015/RESULTS.md) ｜ [016の開発結果](016/RESULTS.md) ｜ [根拠映像を開く検索画面の復元](../reproduce/cases/finder/README.md) ｜ [同じ写真で方式を比較する](016/still_storage/search/inspect/index.html)
 
-## 12月24日の到達点
+## 12月25日の到達点
 
 **実験全体は継続中。** 静止画の基礎比較は開発40枚と独立60枚の36方式で自動採点を完了。[人による判定に使う審査票](../reproduce/cases/review/README.md)は開発2,695項目と独立4,638項目を復元できる。判定と適合率は未確定。収納先、入れ子、撮影時刻をまとめた独立評価も残る。
 
-- [合成の入れ子収納](016/scope_grid/RESULTS.md)は70/72条件を採点。420グラフのうち完成は44、位置・種類・向きが一致した直接の収納関係は0件。未完成グラフを根拠に「物がない」と判断できない。[関係判定前の候補](016/scope_grid/proposals/README.md)で、初期タイルあり2段・しきい値0.20のGemmaは中身の位置と種類が1/20件、DINO併用で5/20件。併用した5件とも親の候補があったが、[元の並べ方](016/scope_grid/proposals/selection/README.md)では同じ初回入力で指定できなかった。[局所画像で応答の形式が改善](016/scope_grid/views/README.md)したものの、この条件の24グラフは全て未完成。[物体ごとの照合](016/scope_grid/OBJECT_RESULTS.md)では、併用・局所で中身と親箱の位置と種類がそろった5件でも、正しい直接関係は0件。[生応答からの検算](../reproduce/releases/evidence-g12-20-20261224.md)もできる。残る0.30の2条件を検証中。
+- [合成の入れ子収納](016/scope_grid/RESULTS.md)は70/72条件を採点。420グラフのうち完成は44、位置・種類・向きが一致した直接の収納関係は0件。未完成グラフを根拠に「物がない」と判断できない。[関係判定前の候補](016/scope_grid/proposals/README.md)で、初期タイルあり2段・しきい値0.20のGemmaは中身の位置と種類が1/20件、DINO併用で5/20件。併用した5件とも親の候補があったが、[元の並べ方](016/scope_grid/proposals/selection/README.md)では同じ初回入力で指定できなかった。[局所画像で応答の形式が改善](016/scope_grid/views/README.md)したものの、この条件の24グラフは全て未完成。[物体ごとの照合](016/scope_grid/OBJECT_RESULTS.md)では、併用・局所で中身と親箱の位置と種類がそろった5件でも、正しい直接関係は0件。[生応答からの検算](../reproduce/releases/evidence-g12-20-20261224.md)もできる。[0.30にすると](016/scope_grid/proposals/threshold/README.md)初回判定は11,220→6,844組。6枚目の右端の缶は位置だけ一致する候補が残り、種類まで合う中身は5→4件。0.30の2条件の関係判定は継続中。
 - [中身だけを単体・併用で対応させた比較](../reproduce/CONTENTS.md)では、同じ配置の6設定・延べ120件で、しきい値0.20のDINO併用による位置の一致はQwenで99→115、Gemmaで44→111件。種類まで要求するとQwenは24→8、Gemmaは1→8件だった。設定の重複を除くと位置・種類ともに併用で拾えたのは20件中それぞれ3件、5件。
 - [単体での初回・再確認916組](016/scope_grid/rejections/REVIEWS.md)で、Qwenの打ち切り13件は生成上限、Gemmaの打ち切り22件は入力と出力の合計上限に達した。[CPUで4条件を比べた例](016/scope_grid/rejections/README.md)でGemmaの入力拒否を再現し、候補名を先頭96文字にすると応答を復号できた。同じ物体に3つの親を指定する問題は残った。
 - [反復ペナルティ](../reproduce/cases/location/inventory/penalty/RESULTS.md)を1.1にしたGemmaは24枚全ての生成を完了した。[長い物品名を解析](../reproduce/cases/location/inventory/names/README.md)すると実写で位置と種類が一致した物体は5→26件。指定した質問で直接の相手まで合ったのは1/16枚で、元の設定で同じ解析をした2/16枚を下回った。
