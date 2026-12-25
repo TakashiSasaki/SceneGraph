@@ -6,11 +6,17 @@ import sys
 from unittest.mock import patch
 
 from check import EXP, require
+from run_versions import check_versions
 
 HERE = EXP / "016/frame_stage/first_retry"
 sys.path.insert(0, str(HERE))
-import probe
-import replay
+try:
+    import probe
+    import replay
+except ModuleNotFoundError as exc:
+    if exc.name != "av":
+        raise
+    raise SystemExit("PyAV missing. Use this Python to install -r reproduce/replay.txt.") from None
 
 ROOT = EXP.parent
 ARCHIVE = ROOT / ".local/replay-frames/runs"
@@ -69,15 +75,16 @@ def main():
             source()
             return
         if args.action in ("runtime", "run"):
+            check_versions(probe.read(HERE / "registration/config.json")["packages"])
             import infer
             infer.portable()
             if args.action == "runtime":
                 cfg, _, _, _ = source()
                 with probe.a.recipe():
                     actual = probe.a.runtime(False)
-                require(probe.digest(actual["weights"]) == cfg["weights"] and
-                        actual["code"] == cfg["scripts"] and actual["packages"] == cfg["packages"],
-                        "different original runtime")
+                require(probe.digest(actual["weights"]) == cfg["weights"], "model or runtime files changed")
+                require(actual["code"] == cfg["scripts"], "different source code")
+                require(actual["packages"] == cfg["packages"], "different package versions")
                 print("model, runtime and code identities matched; no model started")
                 return
             print("repeat", folder, flush=True)

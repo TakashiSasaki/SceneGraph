@@ -36,7 +36,7 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 & $gpu -B -X utf8 reproduce/repeat_order.py first runtime
 ~~~
 
-`runtime` は入力台帳と実行環境の版、ファイルのSHA-256を確認する。この段階ではモデルは起動しない。
+`runtime` は入力台帳と実行環境の版、ファイルのSHA-256を確認する。例えば `torch 2.6.0+cpu` と表示されたら、CPU検算用の環境が優先されていないか、`$gpu` と `PYTHONPATH` を確認する。この段階ではモデルは起動しない。
 
 ## 3　同じ候補・設定で新たに推論する
 

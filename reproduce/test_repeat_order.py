@@ -7,9 +7,25 @@ import unittest
 from unittest.mock import patch
 
 import repeat_order as repeat
+import run_versions
 
 
 class Repeat(unittest.TestCase):
+    def setUp(self):
+        skip_runtime = patch.object(repeat, "check_versions")
+        skip_runtime.start()
+        self.addCleanup(skip_runtime.stop)
+
+    def test_gpu_environment_explains_which_version_differs(self):
+        with patch.object(run_versions, "version", return_value="2.6.0+cpu"), \
+                self.assertRaisesRegex(ValueError, r"torch 2\.6\.0\+cpu .*2\.6\.0\+cu124"):
+            run_versions.check_versions({"torch": "2.6.0+cu124"})
+        with patch.object(run_versions, "version", side_effect=run_versions.PackageNotFoundError), \
+                self.assertRaisesRegex(ValueError, "torch missing"):
+            run_versions.check_versions({"torch": "2.6.0+cu124"})
+        with patch.object(run_versions, "version", return_value="2.6.0+cu124"):
+            run_versions.check_versions({"torch": "2.6.0+cu124"})
+
     def test_label_cannot_select_the_archived_trial(self):
         for label in ("", "../field-order-v1", "a/b", "C:", "..", "x" * 33):
             with self.subTest(label=label), self.assertRaises(ValueError):

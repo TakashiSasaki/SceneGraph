@@ -6,6 +6,7 @@ import re
 from unittest.mock import patch
 
 from check import require
+from run_versions import check_versions
 from replay_order import plan, original, registration
 import send_order as sender
 from sg_log import lock, packed, digest, sha
@@ -80,6 +81,7 @@ def repeat(stage, phase, full=False):
     require(stage in ("prepare", "runtime", "run", "verify"), "unknown action")
     if stage == "prepare":
         return prepare(full)
+    check_versions(plan.read(plan.CONFIG)["versions"])
     if stage == "runtime":
         return runtime()
     require(phase in plan.PHASES, "select main, dino, or relay")

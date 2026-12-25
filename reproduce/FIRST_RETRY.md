@@ -19,6 +19,8 @@ $p = ".\.venv\Scripts\python.exe"
 & $p -B -X utf8 reproduce/test_first_retry.py
 ~~~
 
+動画ファイルを取得しない場合も、元のフレーム読込コードがPyAVを読み込むため `reproduce/replay.txt` のインストールが必要。追加推論を行う場合は同じ依存関係をGPU用の環境にも入れる。
+
 [検算コード](replay_first_retry.py)で `6 original responses and 18 registered requests verified` が出れば、元の6応答と比較用18要求の登録が一致。テスト内の18応答には模擬サーバーを使う。実測結果の検算は次の手順で行う。
 
 ## 比較用に保存した応答から再集計する
