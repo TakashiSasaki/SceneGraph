@@ -41,3 +41,35 @@ $p = ".\.venv\Scripts\python.exe"
 - 変更前の辺と枠は[開発40枚の予測](../graphs/dev40-v1.jsonl.gz)から読みます。変更前の構文エラーと欠測の内訳だけは[当時の集計](../../experiments/015/core_checkpoint/reports/dev40-v1.json)を使います。変更後の出力が得られなかった1件も分母に含めます。
 - `main` の実試行4,372件と `dino` の8,869件には共通する1,667件があり、試行IDで重複を除きます。照合対象はそれぞれ4,949要求、9,091要求です。2段階の数を単純に加算すると重複が生じます。
 - ここでは保存したグラフと試行索引を使います。生のHTTP応答からの再構築と、モデルを起動しての再推論は別の作業です。後続の `relay` 10通りはこの34通りに含めていません。
+
+## 追加注釈を含む72件で比べる
+
+同じ写真で公開済みの別の関係も拾えるかを調べます。上の「手順」に続けて実行します。Gitだけで検算する最初の4行に配布ZIPは要りません。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order-labels.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/order_labels.py main dino
+& $p -B -X utf8 reproduce/test_order_labels.py
+& $p -B -X utf8 experiments/015/order_check/test_score.py
+~~~
+
+[正例88行](../../experiments/015/known_relations/references.jsonl)で、両端の物体の種類と述語が同じで枠の重なりが大きい注釈をまとめます。両端のIoUがともに0.90以上の場合に72件です。各画像内で1本の予測辺を最大1件の正例に対応させます。IoUの基準を0.80、0.95、1.00にした集計も照合します。予測と正解の枠を照合する基準はすべて0.50です。
+
+|候補|Qwenによる判定|Gemmaによる判定|
+|---|---:|---:|
+|判定モデル自身|8 → 23|1 → 19|
+|DINOで置換|9 → 19|6 → 24|
+|判定モデルにDINOを追加|12 → 27|3 → 30|
+
+左は目的語先、右は主語先です。主語先でDINOを**追加**する効果を読むには、右側の値を縦に比べます。比較した40枚は同じなので、独立した画像が72枚に増えたわけではありません。別に[不在と明記された7組](absent.json)を使い、その種類を含む辺も集計します。未注釈の辺の正誤は不明です。
+
+### 配布元に戻って照合する
+
+次の1行目だけが[Open Imagesの公式配布元](https://storage.googleapis.com/openimages/web/download_v6.html)からCSVを4ファイル、合計約50.6 MiB取得します。各ファイルを[当時のSHA-256](../../experiments/015/known_relations/inputs.json)と照合し、元の行番号、枠、関係、不在の種類がGitの記録と一致することを確かめます。2行目は保存済みCSVを再検査します。古い配布URLを利用できない場合も、上のGitだけの検算は実行できます。
+
+~~~powershell
+& $p -B -X utf8 reproduce/order_labels.py --source download main dino
+& $p -B -X utf8 reproduce/order_labels.py --source offline main dino
+~~~
+
+変更後の初回と採用時を合わせて `main` は2,400件、`dino` は320件の画像別の対応と、表の240行と32行を照合します。[各画像の対応](../../experiments/015/order_check/reports/dino/by_image.jsonl.gz)と[集計表](../../experiments/015/order_check/reports/dino/summary.tsv)を個別に確認できます。
