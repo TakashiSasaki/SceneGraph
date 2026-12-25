@@ -1,10 +1,10 @@
-"""Export scored graph inputs without images, model files, answers or evaluation labels."""
+"""Export scored predictions and sealed field-order records without model weights or images."""
 from pathlib import Path
 import csv
 import gzip
 import json
 import sys
-from build_evidence import C02, EXP, grid, require, rows, sha
+from build_evidence import C02, EXP, FORBIDDEN, ROOT, digest, grid, require, rows, sha
 
 OUT = Path(__file__).resolve().parent / "graphs"
 
@@ -54,6 +54,22 @@ def still(name):
     save(name,output)
 
 
+def order(phase):
+    """Publish exact signed-off graph and trial indexes, including their original diagnostics."""
+    report = json.loads((EXP/"015/field_order/reports"/phase/"summary.json").read_bytes())
+    require(report["phase"] == phase, "unexpected order panel")
+    for name, field in (("graphs.jsonl", "graph_sha256"), ("index.json", "index_sha256")):
+        body = (ROOT/".local/field-order-v1"/phase/name).read_bytes()
+        require(digest(body) == report[field] and not FORBIDDEN.search(body), "review "+phase+"/"+name)
+        path = OUT.parent/"order"/phase/(name+".gz")
+        if not path.exists():
+            path.parent.mkdir(exist_ok=True, parents=True)
+            with path.open("xb") as f:
+                f.write(gzip.compress(body, compresslevel=9, mtime=0))
+        require(gzip.decompress(path.read_bytes()) == body, "changed export "+phase+"/"+name)
+        print(phase, name, len(body), path.stat().st_size, flush=True)
+
+
 def nested():
     sys.path.insert(0,str(C02))
     import score
@@ -71,6 +87,8 @@ if __name__ == "__main__":
     for name in sys.argv[1:]:
         if name == "grid":
             nested()
+        elif name in ("order-main", "order-dino", "order-relay"):
+            order(name.split("-")[1])
         elif name in ("dev40-v1","test-v1"):
             still(name)
         else:
