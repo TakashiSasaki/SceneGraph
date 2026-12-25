@@ -9,7 +9,7 @@
 [少量取得の手順1・2](../MINIMAL.md)で用意したフォルダーで実行します。完全なクローンなら最初の行は省けます。追加のZIP、画像、モデル、GPUは不要です。
 
 ~~~powershell
-Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order.txt | git sparse-checkout add --no-cone --stdin
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order.txt | git sparse-checkout add --stdin
 $p = ".\.venv\Scripts\python.exe"
 & $p -B -X utf8 reproduce/check_order.py main dino
 & $p -B -X utf8 experiments/015/order_check/paired_dino.py
