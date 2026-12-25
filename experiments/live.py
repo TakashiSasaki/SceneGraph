@@ -534,6 +534,35 @@ def order_time(group,model,expected,queued_at,now=None):
     print(f"  {model}の残りの目安 約{minutes}分（直近{n}件、再利用込み、他のモデルと採点を除く）")
 
 
+def replay_workload(design,sizes,finished):
+    """Only count complete runs. A projection can read far more files than task count."""
+    if list(finished)!=list(sizes)[:len(finished)]:
+        print("登録順と異なるので次の照合対象は不明")
+        return
+    folder=design.parent.parent/"reports"
+    counts={}
+    for name,n in sizes.items():
+        if Path(name).name!=name or name in ("",".",".."):
+            return
+        try:
+            receipt=json.loads((folder/name/"receipt.json").read_bytes())
+        except (OSError,ValueError):
+            return
+        if not (isinstance(receipt,dict) and receipt.get("run")==name and receipt.get("verified") is True
+                and type(receipt.get("tasks")) is int and receipt["tasks"]>=0 and receipt.get("records")==n):
+            return
+        counts[name]=receipt["tasks"]
+    if any(counts[name]!=seen for name,seen in finished.items()):
+        print("処理記録の件数が実行別の採点と不一致。ログを要確認")
+        return
+    print(f"照合済みの実行に含まれる処理記録 {sum(finished.values()):,}/{sum(counts.values()):,}件")
+    if len(finished)<len(counts):
+        current=list(counts)[len(finished)]
+        print(f"次の照合対象 {current}  {counts[current]:,}件  実行ごとに件数を更新")
+    else:
+        print("全実行の照合済み。工程の終了はキューで確認")
+
+
 def grid_replay_status(design,log,event,events):
     """A complete stdout line is written after each verified run. Logs append on restart."""
     if not design.is_file() or event.get("event")!="start":
@@ -548,7 +577,7 @@ def grid_replay_status(design,log,event,events):
             sizes[r["run_id"]]+=int(r["frames"])
     if not sizes:
         return
-    finished,graphs=[],0
+    finished,graphs={},0
     with log.open("rb") as f:
         for raw in f:
             if not raw.endswith(b"\n"):
@@ -560,11 +589,12 @@ def grid_replay_status(design,log,event,events):
                     or not parts[2].isdigit() or not parts[3].startswith("Counter(")):
                 print("全体の再採点の記録に重複または件数の差。ログを要確認")
                 return
-            finished.append(parts[0])
+            finished[parts[0]]=int(parts[2])
             graphs+=int(parts[1])
     action="集計を作成" if "--save" in job else "保存済み集計と照合"
     print(f"CPUで全体の再採点（{action}） 実行別の照合 {len(finished)}/{len(sizes)}"
           f"  グラフ {graphs:,}/{sum(sizes.values()):,}  最後に全体の照合あり")
+    replay_workload(design,sizes,finished)
 
 
 def tasks(folder,mode="core",phase=None,subset=None,queued_at=None):

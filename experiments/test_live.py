@@ -378,6 +378,33 @@ class LiveTest(unittest.TestCase):
         self.assertNotIn("直近の応答",text)
         self.assertNotIn("直近の要求",text)
 
+    def test_replay_workload_uses_verified_receipts(self):
+        with TemporaryDirectory() as tmp:
+            plan=Path(tmp)/"registration/design.tsv"
+            totals={"big":24,"small":12}
+            def status(done):
+                out=io.StringIO()
+                with contextlib.redirect_stdout(out):
+                    live.replay_workload(plan,totals,done)
+                return out.getvalue()
+            self.assertEqual("",status({}))
+            for name,n in totals.items():
+                path=Path(tmp)/"reports"/name/"receipt.json"
+                path.parent.mkdir(parents=True)
+                data=dict(run=name,records=n,tasks=100 if name=="big" else 5,verified=True)
+                path.write_text(json.dumps(data))
+            self.assertIn("0/105件",status({}))
+            partial=status({"big":100})
+            self.assertIn("100/105件",partial)
+            self.assertIn("small  5件",partial)
+            self.assertIn("全実行の照合済み",status({"big":100,"small":5}))
+            self.assertIn("照合対象は不明",status({"small":5}))
+            self.assertIn("不一致",status({"big":99}))
+            path.write_text(json.dumps(dict(data,verified=False)))
+            self.assertEqual("",status({"big":100}))
+            path.write_bytes(b"{")
+            self.assertEqual("",status({"big":100}))
+
     def test_score_all_excludes_partial_lines_and_restarts(self):
         with TemporaryDirectory() as tmp:
             design=Path(tmp)/"design.tsv"
