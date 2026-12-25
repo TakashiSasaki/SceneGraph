@@ -107,6 +107,8 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-grid-diagnostics.txt |
 & $p -B -X utf8 reproduce/audit_replay.py 016-objects grid-sample
 ~~~
 
+[追加の2条件と24実行の関係判定時間](releases/evidence-g12-30-20261225.md)の照合手順もあります。判定時間だけなら[追加ZIPなしで再集計](THRESHOLD.md)できます。
+
 [Gemma単体とDINO併用の4条件](releases/evidence-g12-20-20261224.md)は、打ち切り、不正なID、品名が空の候補についても保存した出力から検算できます。
 
 ## 6　収納の実写16枚と合成8枚を試す

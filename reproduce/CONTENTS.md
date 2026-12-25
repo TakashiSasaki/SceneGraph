@@ -32,6 +32,10 @@
 
 候補全体に親箱があっても、子を判定する呼び出しでその箱のIDを指定できるとは限らない。[組み合わせの検査](../experiments/016/scope_grid/proposals/selection/README.md)と[ボトルと親箱を画像で確認する例](cases/box/README.md)がある。
 
+## しきい値と候補の組み方
+
+[0.30で判定時間がどれだけ減ったか](THRESHOLD.md)は、物品の種類を失った例と合わせて集計した。全72条件、延べ1,440件の中身を調べ、途中出力でも正しい親と結べた例はなかった。[親を同じ入力に入れられるか](../experiments/016/scope_grid/dedup/layout/RESULTS.md)は、重複の整理と順序の変更で改善の余地がある。
+
 ## Gitだけで再集計する
 
 [軽量クローンの手順1](MINIMAL.md)を `master` で実行し、以下をリポジトリの先頭で実行する。Python 3.12標準ライブラリだけを使う。以前の軽量クローンを更新した場合は、手順1の `sparse.txt` を読み込む行も再実行する。
@@ -42,7 +46,7 @@ py -3.12 -B -X utf8 -S reproduce/check_items.py --run scope-grid-G-t1-d2-b20-v1
 py -3.12 -B -X utf8 -S reproduce/check_items.py --items --run scope-grid-G-t1-d2-b20-v1
 ~~~
 
-- `--pairs` はモデル、初期タイル、深さ、画像、正解IDが同じ観測を対応させる。上表には `threshold=0.20` を使う。0.30側も採点済みの設定だけを対応させ、実際の分母を `n` に示す。単体にはDINOのしきい値がなく、0.20側に保存した同じ結果を両方と比べる。
+- `--pairs` はモデル、初期タイル、深さ、画像、正解IDが同じ観測を対応させる。上表には `threshold=0.20` を使う。0.30側も全6設定を対応させ、実際の分母を `n` に示す。単体にはDINOのしきい値がなく、0.20側に保存した同じ結果を両方と比べる。
 - `layer` は候補（`pool`）、途中出力（`generated`）、正式採点（`scored`）。`measure` は位置（`position`）、位置と種類（`typed`）、親も位置と種類が一致（`both`）、直接の関係まで一致（`hit`）。候補にはまだ辺がない。
 - `solo` と `dino` は単体と併用の一致数。`gain` は併用だけ、`loss` は単体だけ、列名の `both` は両方式とも、`neither` は両方で不一致。`solo_seen` と `dino_seen` は設定が違う同じ画像・物品を1回にまとめる。
 - オプションなしで各条件の20件の合計、`--items` で個々の判定をタブ区切りで出力する。`id` と `parent` は正解側のID。`complete` はその画像のグラフが完成したかを示す。

@@ -10,6 +10,8 @@
 
 2026年12月24日、[Gemmaの再分割2段・0.20](releases/evidence-g12-20-20261224.md)までの配布台帳は18リリース、84 ZIPで計15,002,156,291バイトです。全てのZIPで[匿名取得時のハッシュと配布原本を照合](../experiments/PROGRESS.md)しました。全索引1,276,456件のうち、同じパス・同じ内容の重複2,905件を除くと1,273,551ファイル、38,026,316,799バイトです。
 
+2026年12月25日、[Gemmaの再分割2段・0.30](releases/evidence-g12-30-20261225.md)までで入れ子収納の全72条件がそろいました。台帳は19リリース、87 ZIP、計15,100,714,923バイト。全索引1,300,458件のうち同内容で重複する2,905件を除くと1,297,553ファイル、38,307,271,299バイトです。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -48,6 +50,7 @@
 |短い品名の指示を加えた48要求|[evidence-brief-20261222](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-brief-20261222)|`panel-images cpu-inventory-first cpu-brief-first`|[上限24件の前後比較と7方式の168行](cases/location/inventory/brief/RESULTS.md)|
 |品名の指示と反復ペナルティを分けた96要求|[evidence-penalty-20261223](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-penalty-20261223)|`panel-images cpu-inventory-first cpu-brief-first cpu-penalty-first`|[4条件192要求と672行の比較](cases/location/inventory/penalty/RESULTS.md)|
 |入れ子収納、Gemmaの初期分割あり・再分割2段・0.20|[evidence-g12-20-20261224](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-20-20261224)|`scope-grid-G-t1-d2-b20-v1`|[合成6枚の物体、関係、打ち切りと空欄を検算](releases/evidence-g12-20-20261224.md)|
+|入れ子収納、Gemmaの初期分割あり・再分割2段・0.30|[evidence-g12-30-20261225](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-30-20261225)|`scope-grid-G-t1-d2-b30-v1`|[全景・局所の2条件を検算](releases/evidence-g12-30-20261225.md)|
 
 ## 最初に1枚を試す
 
@@ -134,7 +137,7 @@ $p = ".\.venv\Scripts\python.exe"
 & $p -B -X utf8 reproduce/audit_replay.py 016 grid-sample
 ~~~
 
-Qwen・初期分割なし・再分割なし。0.20の24件と0.30の12件について、元の応答、検出候補の選択、関係と採点を[実験時の照合記録](../experiments/016/scope_grid/reports/)に結び付けます。0.30では0.20で実測した候補のうち対象になるものを再利用します。`grid-sample` を両方の行で `grid-Q`、`grid-G`、`grid-all` に変更できます。登録は24実行・72条件・432グラフで、初版では20実行・60条件・360グラフを配布しました。追加分を含めると23実行・70条件・420グラフです。実験時の未完了も保持します。
+Qwen・初期分割なし・再分割なし。0.20の24件と0.30の12件について、元の応答、検出候補の選択、関係と採点を[実験時の照合記録](../experiments/016/scope_grid/reports/)に結び付けます。0.30では0.20で実測した候補のうち対象になるものを再利用します。`grid-sample` を両方の行で `grid-Q`、`grid-G`、`grid-all` に変更できます。登録は24実行・72条件・432グラフで、初版では20実行・60条件・360グラフを配布しました。追加分を含めると24実行・72条件・432グラフです。実験時の未完了も保持します。
 
 ### 動画の時刻と探索結果を照合
 
