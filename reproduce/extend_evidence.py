@@ -1,4 +1,4 @@
-"""Prepare a *new* local release of completed CPU or grid runs without changing previous tags."""
+"""Prepare a new local release of completed runs without changing previous tags."""
 import argparse
 from copy import deepcopy
 import json
@@ -102,6 +102,61 @@ def ordered_p7_records(name):
     yield from closed_logs(folder)
 
 
+def field_order_records(phases=("main", "dino", "relay")):
+    """Retain each reply. Recreate only wire bodies and crops from the signed parent data."""
+    from build_evidence import digest
+    base = ROOT/".local/field-order-v1"
+    root = base/"inference"
+    spec = EXP/"015/field_order"
+    cfg = read(spec/"registration.json")
+    manifest, summary = read(root/"manifest.json"), read(root/"summary.json")
+    fingerprint = digest(json.dumps(cfg, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+    sizes = {"main":1200, "dino":160, "relay":400}
+    require(phases in (("main", "dino"), tuple(sizes)), "unexpected panel selection")
+    require(manifest["config"] == cfg and manifest["config_sha256"] == fingerprint and
+            sha(base/"requests.jsonl") == cfg["requests"] and sha(spec/"cells.tsv") == cfg["ledger"]
+            and all(sha(spec.parent/k) == v for k,v in cfg["code"].items()), "different field-order plan")
+    jobs = {t["task_id"]:t["phase"] for t in rows(base/"requests.jsonl")}
+    states = {t["task_id"]:t["state"] for t in rows(root/"tasks.jsonl")}
+    require(jobs.keys() == states.keys() and len(jobs) == cfg["total"] == summary["logical_tasks"] == 27309
+            and all((states[k] in {"finished","reused","upstream_failed"}) if phase in phases
+                    else (states[k] == "planned") for k,phase in jobs.items())
+            and summary["attempt_ends"] == summary["attempts"] and
+            (len(phases) < 3 or summary["first_open"] is None), "unfinished or wrong order panels")
+    yield base/"requests.jsonl", cfg["requests"], (base/"requests.jsonl").stat().st_size
+    seen = {}
+    for phase in phases:
+        result = read(spec/"reports"/phase/"summary.json")
+        require(result["phase"] == phase and result["registration"] == fingerprint and
+                result["cells"] == sizes[phase], "different order report")
+        for name, key in (("graphs.jsonl", "graph_sha256"), ("index.json", "index_sha256")):
+            path = base/phase/name
+            require(sha(path) == result[key], "changed order report "+name)
+            yield path, result[key], path.stat().st_size
+        for item in read(base/phase/"index.json").values():
+            for run in item.get("trials", []):
+                require(seen.setdefault(run["id"], item["origin"]) == item["origin"], "attempt collision")
+    require(len(seen) == summary["attempts"], "unreported field-order attempts")
+    yield from journals(root)
+    covered = set()
+    for record in rows(root/"artifacts.jsonl"):
+        path = record["path"]
+        trial = record["attempt_id"]
+        require(seen.get(trial) == record["task_id"] and re.fullmatch("[0-9a-f]{32}",trial)
+                and path == f"raw/{trial[:2]}/{trial}/"+Path(path).name and
+                Path(path).name in {"input.json","output.json","response.bin","wire.json","wire.bin","crop.jpg"},
+                "unknown order artifact")
+        p = root/path
+        if p.name in {"crop.jpg","wire.bin"}:
+            require(p.stat().st_size == record["size"] and sha(p) == record["sha256"],
+                    "changed derived input "+path)
+            continue
+        if p.name == "output.json":
+            covered.add(trial)
+        yield p, record["sha256"], record["size"]
+    require(covered == seen.keys(), "missing order outputs")
+
+
 def grid_records(name):
     folder = EXP/"016/runs"/name
     receipt = read(C02/"reports"/name/"receipt.json")
@@ -116,6 +171,7 @@ def grid_records(name):
 
 def dispatch_slice(first, last, expected):
     """Save completed events and logs after the previous release in their own folder."""
+    last_job = (["016/scope_grid/score.py", expected, "--save"] if isinstance(expected, str) else expected)
     source = ROOT/".local/scenegraph-jobs/development-01"
     dest = ROOT/f".local/replay-logs/development-01-{first}-{last}"
     lines, logs, done = [], set(), 0
@@ -130,8 +186,8 @@ def dispatch_slice(first, last, expected):
             if event["event"]=="done":
                 done += 1
             if done==last:
-                require(event["job"]==["016/scope_grid/score.py", expected, "--save"] and
-                        event["exit"]==0,"score step does not match run")
+                require(event["job"]==last_job and
+                        event["exit"]==0,"final job does not match interval")
                 break
     require(done==last and lines, "dispatcher has not completed this interval")
     dest.mkdir(parents=True, exist_ok=True)
@@ -330,7 +386,12 @@ def detector_records(name):
 
 
 def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False,
-             inventory=(), pools=(), rounding=(), brief=(), penalty=()):
+             inventory=(), pools=(), rounding=(), brief=(), penalty=(), field_order=False):
+    if field_order:
+        require("dispatch-359-361" in data["files"], "publish final grid run before field order")
+        yield "field-order-v1", field_order_records(), ["field-order"]
+        yield "field-order-v1-logs", closed_logs(ROOT/".local/field-order-v1/inference"), ["logs"]
+        yield "dispatch-362-366", dispatch_slice(362,366,["015/field_order/results.py","relay"]), ["logs"]
     for name in penalty:
         require(re.fullmatch(r"cpu-penalty-[A-Za-z0-9_-]{1,21}", name), "penalty trial name")
         yield name, penalty_records(name), ["penalty-cpu"]
@@ -417,6 +478,7 @@ def main():
     cli.add_argument("--ordered",action="append",default=[])
     cli.add_argument("--panel",action="store_true")
     cli.add_argument("--finder",action="store_true")
+    cli.add_argument("--field-order",action="store_true")
     cli.add_argument("--inventory",action="append",default=[])
     cli.add_argument("--pool",action="append",default=[])
     cli.add_argument("--rounding",action="append",default=[])
@@ -432,7 +494,7 @@ def main():
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
                                         args.panel,args.detector,args.linked,args.finder,args.inventory,args.pool,
-                                        args.rounding,args.brief,args.penalty):
+                                        args.rounding,args.brief,args.penalty,args.field_order):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

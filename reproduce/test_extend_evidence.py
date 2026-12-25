@@ -25,6 +25,16 @@ class IncrementalRelease(unittest.TestCase):
         self.assertEqual(resolve(result,["grid-G","cpu","grid-all"]),["a","b","cpu-demo"])
         self.assertEqual(set(resolve(result,["all"])),set(result["files"]))
 
+    def test_field_order_requires_finished_grid(self):
+        with patch("extend_evidence.grid", return_value=[]):
+            data = fixture()
+            with self.assertRaisesRegex(ValueError, "final grid"):
+                list(packages(data, [], [], field_order=True))
+            data["files"]["dispatch-359-361"] = dict(release="previous")
+            items = [(n, g) for n, _, g in packages(data, [], [], field_order=True)]
+            self.assertEqual(items, [("field-order-v1", ["field-order"]),
+                                     ("field-order-v1-logs", ["logs"]), ("dispatch-362-366", ["logs"])])
+
     def test_no_overwrite(self):
         for tag,name,group in [("initial","b","sample"),("../bad","b","logs"),
                                ("next","a","logs"),("next","logs","sample"),("new","b","a")]:

@@ -73,3 +73,17 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order-labels.txt | git
 ~~~
 
 変更後の初回と採用時を合わせて `main` は2,400件、`dino` は320件の画像別の対応と、表の240行と32行を照合します。[各画像の対応](../../experiments/015/order_check/reports/dino/by_image.jsonl.gz)と[集計表](../../experiments/015/order_check/reports/dino/summary.tsv)を個別に確認できます。
+
+## 44通りの比較の作り方を元の予測から確認する
+
+開発40枚の元の物体候補から、質問と組合せが登録通りだったかを再計算できます。上の「手順」に続けて実行します。ここで必要なZIPは `dev40-v1-records`（約128.5 MiB）だけです。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order-raw.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/restore.py dev40-v1-records --link
+& $p -B -X utf8 reproduce/replay_order.py --verify-plan
+~~~
+
+[登録コード](../../experiments/015/field_order/order_plan.py)を読み、元の条件ごとに物体候補の組を作り直します。全1,760件と、重複を整理した要求27,309件が登録時のSHA-256と一致することを確かめます。元の説明が打ち切られて抽出できなかった1件も登録に残ります。
+
+この検査は対象を決める手順までです。34通りの採点結果と、後続の10通りを含む登録数を区別してください。
