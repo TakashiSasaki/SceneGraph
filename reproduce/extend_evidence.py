@@ -386,12 +386,19 @@ def detector_records(name):
 
 
 def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False,
-             inventory=(), pools=(), rounding=(), brief=(), penalty=(), field_order=False):
+             inventory=(), pools=(), rounding=(), brief=(), penalty=(), field_order=False, first_retry=False):
     if field_order:
         require("dispatch-359-361" in data["files"], "publish final grid run before field order")
         yield "field-order-v1", field_order_records(), ["field-order"]
         yield "field-order-v1-logs", closed_logs(ROOT/".local/field-order-v1/inference"), ["logs"]
         yield "dispatch-362-366", dispatch_slice(362,366,["015/field_order/results.py","relay"]), ["logs"]
+    if first_retry:
+        from first_retry_archive import baseline, completed
+        require(field_order or "dispatch-362-366" in data["files"], "publish field order before first retry")
+        yield "first-retry-source", baseline(), ["first-retry"]
+        yield "first-retry-v1", completed(), ["first-retry"]
+        yield "first-retry-v1-logs", completed(logs=True), ["logs"]
+        yield "dispatch-367-370", dispatch_slice(367,370,["016/frame_stage/first_retry/replay.py"]), ["logs"]
     for name in penalty:
         require(re.fullmatch(r"cpu-penalty-[A-Za-z0-9_-]{1,21}", name), "penalty trial name")
         yield name, penalty_records(name), ["penalty-cpu"]
@@ -479,6 +486,7 @@ def main():
     cli.add_argument("--panel",action="store_true")
     cli.add_argument("--finder",action="store_true")
     cli.add_argument("--field-order",action="store_true")
+    cli.add_argument("--first-retry",action="store_true")
     cli.add_argument("--inventory",action="append",default=[])
     cli.add_argument("--pool",action="append",default=[])
     cli.add_argument("--rounding",action="append",default=[])
@@ -494,7 +502,7 @@ def main():
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
                                         args.panel,args.detector,args.linked,args.finder,args.inventory,args.pool,
-                                        args.rounding,args.brief,args.penalty,args.field_order):
+                                        args.rounding,args.brief,args.penalty,args.field_order,args.first_retry):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

@@ -57,6 +57,8 @@ ALLOWED = (
     "experiments/016/objects_replica/media/.local/images/", ".local/data/dense016/images/",
     ".local/data/bin016/rgb/", ".local/replay-logs/", ".local/crop-order-v1/",
     ".local/field-order-v1/", ".local/cpu-still/",
+    ".local/replay-frames/runs/fs-v1-ego-ego_7115c084e3af-k2-G/",
+    ".local/replay-frames/runs/repetition-g-v1/",
     ".local/data/ego016/K2/", ".local/data/tum016/K2/", ".local/data/household016/rgb/",
     "experiments/016/finder/.local/credits.json",
     "experiments/016/.local/household-search-vote-v1/answers.json",

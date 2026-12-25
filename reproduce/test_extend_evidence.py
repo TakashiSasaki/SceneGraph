@@ -35,6 +35,17 @@ class IncrementalRelease(unittest.TestCase):
             self.assertEqual(items, [("field-order-v1", ["field-order"]),
                                      ("field-order-v1-logs", ["logs"]), ("dispatch-362-366", ["logs"])])
 
+    def test_first_retry_after_field_order(self):
+        with patch("extend_evidence.grid", return_value=[]):
+            data = fixture()
+            with self.assertRaisesRegex(ValueError, "field order"):
+                list(packages(data, [], [], first_retry=True))
+            data["files"]["dispatch-362-366"] = dict(release="previous")
+            items = [(n, g) for n, _, g in packages(data, [], [], first_retry=True)]
+            self.assertEqual(items, [("first-retry-source", ["first-retry"]),
+                                     ("first-retry-v1", ["first-retry"]),
+                                     ("first-retry-v1-logs", ["logs"]), ("dispatch-367-370", ["logs"])])
+
     def test_no_overwrite(self):
         for tag,name,group in [("initial","b","sample"),("../bad","b","logs"),
                                ("next","a","logs"),("next","logs","sample"),("new","b","a")]:
