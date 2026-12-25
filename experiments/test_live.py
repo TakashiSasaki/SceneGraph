@@ -328,6 +328,74 @@ class LiveTest(unittest.TestCase):
         self.assertIn("12/16 00:00:00",result)
         self.assertNotIn("100.0%",result)
 
+    def test_order_launches_and_current_model_only(self):
+        now=live.datetime.now(live.JST)
+        at=lambda age:(now-live.timedelta(seconds=age)).isoformat()
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)
+            for key,age in (("former",600),("Q",110),("G",20)):
+                root=path/"servers"/key
+                root.mkdir(parents=True)
+                (root/"start.json").write_text(json.dumps(dict(utc=at(age))))
+                (root/"ready.json").write_text(json.dumps(dict(utc=at(age-2),seconds=2)))
+            src=[("relay/G",600,"0, 0, 90"),("relay/Q",100,"20, 60, 59"),
+                 ("relay/G",18,"22, 82, 62"),("relay/G",1,"30, 96, 70"),
+                 ("dino/G",1,"1, 1, 1"),("relay/Q",-2,"20, 34, 60")]
+            lines=[json.dumps(dict(stage=k,utc=at(age),fields=["MiB","percent","C"],values=value))+"\n"
+                   for k,age,value in src]
+            (path/"gpu.jsonl").write_text("".join(lines)+'{"utc":')
+            output=io.StringIO()
+            with contextlib.redirect_stdout(output):
+                live.order_telemetry(path,"relay",at(120),now)
+            text=output.getvalue()
+            self.assertIn("起動 2回",text)
+            self.assertIn("受付まで計4.00秒",text)
+            self.assertIn("GPU relay/G 測定平均 89.0%（2回）",text)
+            self.assertNotIn("relay/Q",text)
+            self.assertNotIn("90℃",text)
+
+    def test_order_time_uses_requested_model_only_and_includes_reuse(self):
+        now=live.datetime.now(live.JST)
+        at=lambda age:(now-live.timedelta(seconds=age)).isoformat()
+        completed=[dict(utc=at(j),state="finished" if j%2 else "reused") for j in range(51)]
+        pending=[dict(utc=at(1000),state="planned") for _ in range(121)]
+        def show(rows,start,n):
+            output=io.StringIO()
+            with contextlib.redirect_stdout(output):
+                live.order_time(rows,"G",n,start,now)
+            return output.getvalue()
+        group=completed+pending
+        self.assertIn("Gの残りの目安 約3分（直近50件、再利用込み",show(group,at(120),len(group)))
+        self.assertEqual("",show(group,at(49),len(group)))
+        self.assertEqual("",show(group,at(120),len(group)+1))
+        stale=[dict(utc=at(65+j),state="finished") for j in range(51)]+pending
+        self.assertEqual("",show(stale,at(120),len(stale)))
+
+    def test_order_hides_response_from_an_older_invocation(self):
+        rows=[dict(task_id="old",meta=dict(phase="relay",parent="link/Q/P/im"),state="finished")]
+        text=self.render(rows,"order","relay",queued_at="2026-12-20T08:00:00+00:00")
+        self.assertIn("relay Q  1/1",text)
+        self.assertNotIn("直近の応答",text)
+        self.assertNotIn("直近の要求",text)
+
+    def test_score_all_excludes_partial_lines_and_restarts(self):
+        with TemporaryDirectory() as tmp:
+            design=Path(tmp)/"design.tsv"
+            design.write_text("run_id\tframes\na\t6\na\t6\nb\t6\n")
+            log=Path(tmp)/"run.log"
+            row="a 12 910 Counter({'ok': 8, 'incomplete': 4})\n"
+            event=dict(job=["016/scope_grid/score.py","all","--save"],event="start",log="run.log")
+            def get(lines,events):
+                log.write_bytes(lines.encode())
+                output=io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    live.grid_replay_status(design,log,event,events)
+                return output.getvalue()
+            self.assertIn("実行別の照合 1/2  グラフ 12/18",get(row+"b 6 32 Counter({",[event]))
+            self.assertIn("再開中",get(row,[event,event]))
+            self.assertIn("重複または件数",get(row+row,[event]))
+            self.assertIn("重複または件数",get("a 6 120 Counter({'ok': 6})\n",[event]))
+
     def test_phase_filter(self):
         rows = [dict(task_id=k,state="finished",meta=dict(parent="link/G/P/image",phase=k))
                 for k in ("main","relay")]

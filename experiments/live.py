@@ -1,5 +1,6 @@
 """Print a read-only progress snapshot from committed rows even within a long image or model stage."""
 from collections import Counter
+import csv
 from datetime import datetime,timezone,timedelta
 import json
 import math
@@ -482,6 +483,90 @@ def staged_status(folder, latest, phase, estimate=True):
             initial_groups(folder,cfg,latest,estimate)
 
 
+def order_telemetry(folder,phase,queued_at,now=None):
+    """Count model launches across the invocation and sample only the most recent model."""
+    if not queued_at:
+        return
+    start=datetime.fromisoformat(queued_at)
+    now=now or datetime.now(JST)
+    check=dict(utc=queued_at,event="start")
+    server_status(folder,check,now)
+    current=None
+    for sample in rows(folder/"gpu.jsonl"):
+        if sample.get("stage") not in (phase+"/Q",phase+"/G"):
+            continue
+        try:
+            t=datetime.fromisoformat(sample["utc"])
+            if start<=t<=now and (current is None or t>=current[0]):
+                current=t,sample["stage"]
+        except (KeyError,TypeError,ValueError):
+            continue
+    if current:
+        gpu_status(folder,dict(check,stage=current[1]),now)
+
+
+def order_time(group,model,expected,queued_at,now=None):
+    """Use terminal events in this invocation. Reuse and retries are part of elapsed time."""
+    if not queued_at or not expected or len(group)!=expected:
+        return
+    start=datetime.fromisoformat(queued_at)
+    now=now or datetime.now(JST)
+    pending=0
+    times=[]
+    for r in group:
+        if r["state"] in ("planned","running"):
+            pending+=1
+            continue
+        try:
+            t=datetime.fromisoformat(r["utc"])
+            if start<=t<=now:
+                times.append(t)
+        except (KeyError,TypeError,ValueError):
+            continue
+    if not pending or len(times)<51:
+        return
+    window=sorted(times)[-201:]
+    elapsed=(window[-1]-window[0]).total_seconds()
+    if elapsed<=0 or (now-window[-1]).total_seconds()>60:
+        return
+    n=len(window)-1
+    minutes=math.ceil(pending*elapsed/n/60)
+    print(f"  {model}の残りの目安 約{minutes}分（直近{n}件、再利用込み、他のモデルと採点を除く）")
+
+
+def grid_replay_status(design,log,event,events):
+    """A complete stdout line is written after each verified run. Logs append on restart."""
+    if not design.is_file() or event.get("event")!="start":
+        return
+    job=event["job"]
+    if sum(x.get("event")=="start" and x.get("log")==event.get("log") for x in events)!=1:
+        print("全体の再採点は再開中。以前の実行分と同じログのため今回の件数は未集計")
+        return
+    sizes=Counter()
+    with design.open(encoding="utf8") as f:
+        for r in csv.DictReader(f,delimiter="\t"):
+            sizes[r["run_id"]]+=int(r["frames"])
+    if not sizes:
+        return
+    finished,graphs=[],0
+    with log.open("rb") as f:
+        for raw in f:
+            if not raw.endswith(b"\n"):
+                continue
+            parts=raw.decode("utf8",errors="replace").split(maxsplit=3)
+            if not parts or parts[0] not in sizes:
+                continue
+            if (len(parts)!=4 or parts[0] in finished or parts[1]!=str(sizes[parts[0]])
+                    or not parts[2].isdigit() or not parts[3].startswith("Counter(")):
+                print("全体の再採点の記録に重複または件数の差。ログを要確認")
+                return
+            finished.append(parts[0])
+            graphs+=int(parts[1])
+    action="集計を作成" if "--save" in job else "保存済み集計と照合"
+    print(f"CPUで全体の再採点（{action}） 実行別の照合 {len(finished)}/{len(sizes)}"
+          f"  グラフ {graphs:,}/{sum(sizes.values()):,}  最後に全体の照合あり")
+
+
 def tasks(folder,mode="core",phase=None,subset=None,queued_at=None):
     last = None
     latest = {}
@@ -498,6 +583,8 @@ def tasks(folder,mode="core",phase=None,subset=None,queued_at=None):
         last = x
     start=None
     checks=None
+    if mode=="order" and queued_at:
+        start=datetime.fromisoformat(queued_at)
     if mode=="staged" and queued_at:
         checks=list(rows(folder/"checks.jsonl"))
         start=stage_transition(phase,queued_at,checks,latest)
@@ -517,11 +604,14 @@ def tasks(folder,mode="core",phase=None,subset=None,queued_at=None):
         for m in ("Q","G"):
             if mode=="order":
                 expected=sum(n for key,n in cfg.get("by_group",{}).items() if key.startswith(phase+"/"+m+"/"))
-                count(phase+" "+m,[x for x in latest.values()
-                         if x["meta"]["parent"].startswith((m+"/","link/"+m+"/"))],expected=expected or None)
+                group=[x for x in latest.values() if x["meta"]["parent"].startswith((m+"/","link/"+m+"/"))]
+                count(phase+" "+m,group,expected=expected or None)
+                order_time(group,m,expected,queued_at)
             else:
                 count("候補順 "+m,[x for k,x in latest.items() if k.startswith("H05-"+m+"-")],
                       expected=cfg.get("changed_pairs",{}).get(m))
+        if mode=="order":
+            order_telemetry(folder,phase,queued_at)
     elif mode=="objects":
         count(phase, [v for v in latest.values() if v["stage"]==phase])
     elif mode in ("inventory","vocabulary"):
@@ -619,7 +709,7 @@ def show():
     elif job[0]=="015/test_extensions/run.py" and job[1]=="run":
         tasks(EXP/"015/runs"/job[3],"scoped")
     elif job[0]=="015/field_order/send_order.py":
-        tasks(ROOT/".local/field-order-v1/inference","order",job[1])
+        tasks(ROOT/".local/field-order-v1/inference","order",job[1],queued_at=e.get("utc") if e["event"]=="start" else None)
     elif job[:2]==["015/crop_order/run.py","infer"]:
         tasks(ROOT/".local/crop-order-v1/inference","crop")
     elif job[0]=="016/objects_transfer/record.py":
@@ -652,6 +742,8 @@ def show():
     elif "log" in e and (JOBS/e["log"]).exists():
         f = JOBS/e["log"]
         print("ログ",f.name,"更新",datetime.fromtimestamp(f.stat().st_mtime,JST).strftime("%H:%M:%S JST"))
+        if job[:2]==["016/scope_grid/score.py","all"]:
+            grid_replay_status(EXP/"016/scope_grid/registration/design.tsv",f,e,events)
     if pending:
         print("次の未完了工程"," ".join(pending[1 if pending[0]==job and e["event"]=="start" and len(pending)>1 else 0]))
 

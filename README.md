@@ -69,6 +69,8 @@ git log -5 --oneline -- experiments
 .local/sgg-env/Scripts/python.exe -B -X utf8 experiments/plan_check.py
 ~~~
 
+工程の総数には推論とCPUでの採点、検算が含まれ、各工程の長さは異なります。`live.py` は入れ子収納の一括採点では照合済みの実行数とグラフ数を表示します。[静止画の出力順の比較](reproduce/order/README.md)では、今回起動したサーバーの回数、受付までの合計時間、直近に測定したモデルのGPU使用率を表示します。残り時間はそのモデルの直近の処理から見積もり、次のモデルと採点は除きます。
+
 ## 記録方法
 
 実験ごとに `experiments/` の下にディレクトリを作り、[実験記録テンプレート](templates/experiment.md)をコピーしてください。スクリプト、設定、分析、メモは対応する実験ディレクトリに保存します。実行条件や結果を更新する際は、失敗や中断も含めて記録します。
