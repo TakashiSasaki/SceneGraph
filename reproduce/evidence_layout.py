@@ -110,7 +110,13 @@ def render_views():
 
 
 RENDER_VIEWS = tuple(render_views())
+REQUERY_CLIPS = (
+    ".local/data/tum016/freiburg1_desk.avi",
+    ".local/data/ego016/7115c084e3af17ba6cef28ed54e2f564.mp4",
+)
+
 ALLOWED = (
+    *REQUERY_CLIPS,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",

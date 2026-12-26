@@ -78,6 +78,50 @@ def verify(group,folder,pixels):
         probe.replay(group,ctx,folder,requests,False)
 
 
+def package_media():
+    """Keep the two clips and the six TUM pilot PNGs optional and separately attributable."""
+    from evidence_layout import REQUERY_CLIPS
+    from restore import destination, restore
+    from zipfile import ZipFile
+    import av
+
+    root = archive.ROOT
+    items = []
+    for group, label, manifest, n in [("desk","freiburg1_desk","tum",613),
+                                      ("box","ego_7115c084e3af","ego",570)]:
+        meta = root/"experiments/016"/(manifest+"_sources.json")
+        spec, = (r for r in archive.read(meta)["clips"] if r["clip_id"]==label)
+        cfg = archive.read(probe.FOLDERS[group]/"manifest.json")["config"]
+        require(cfg["clip"]==spec and sha(meta)==cfg["sources_sha256"],"wrong source metadata")
+        video = (meta.parent/spec["path"]).resolve()
+        rel = video.relative_to(root).as_posix()
+        require(rel in REQUERY_CLIPS and video==destination(root,rel)
+                and sha(video)==spec["sha256"] and video.stat().st_size==spec["bytes"],"wrong replay video")
+        with av.open(str(video)) as source:
+            require(len(source.streams)==1 and source.streams[0].type=="video" and
+                    source.streams[0].frames==n,"unexpected stream or frame count")
+        items.append((video,spec["sha256"],spec["bytes"]))
+    cfg = archive.read(audit.run_path("tum-repeat-v1")/"manifest.json")["config"]
+    require(len(cfg["sources"])==6 and {s["id"] for s in cfg["sources"]}==set(rep.SAMPLES["tum"][2]),
+            "expected six repeat frames")
+    for frame in cfg["sources"]:
+        key = frame["path"]
+        path = destination(root,key)
+        require(re.fullmatch(r"\.local/data/tum016/K2/[a-z0-9_]+\.png",key)
+                and sha(path)==frame["sha256"],"unexpected pilot frame")
+        items.append((path,frame["sha256"],path.stat().st_size))
+    key = "016-requery-media"
+    archive.make(key,items)
+    meta = archive.read(archive.OUT/(key+".json"))
+    zpath = archive.OUT/(key+".zip")
+    require(not (archive.OUT/(key+".review")).exists() and meta["files"]==8,"review media")
+    restore(zpath,meta,root,verify=True)
+    with ZipFile(zpath) as z:
+        require(json.loads(z.read("index.json"))==[[p.relative_to(root).as_posix(),h,n] for p,h,n in items],
+                "stale media index")
+    return key,meta,[]
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("sets",nargs="+",choices=tuple(rep.SAMPLES)+tuple(probe.FOLDERS))
@@ -104,6 +148,8 @@ def main():
             additions.extend(archive.package_records(folder,name))
             verify(group,public,False)
     if opt.tag:
+        if {"desk","box","tum"} <= set(opt.sets):
+            additions.append(package_media())
         data = extend(catalog(),opt.tag,additions)
         with opt.output.open("x",encoding="utf8",newline="\n") as f:
             json.dump(data,f,indent=2)

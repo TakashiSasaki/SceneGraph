@@ -87,3 +87,53 @@ py -3.12 -B -X utf8 -S reproduce/requery_inputs.py
 py -3.12 -B -X utf8 -S reproduce/requery_contrasts.py box
 py -3.12 -B -X utf8 -S reproduce/test_requery_inputs.py
 ~~~
+
+## TUM の予備試験
+
+[机の動画の結果と失敗の内訳](desk/RESULTS.md)も確定した。同じ181枚について Qwen と Gemma の最後の候補はともに13秒。しかし、そのコマで2つの枠は重なっていない。最後の時刻と同じ対象を見つけたかを分けて調べる。
+
+## 生応答・動画から追試する
+
+[追試用のファイルと出典](../../releases/evidence-requery-20261226.md)を参照。単に集計を確認する場合は上の軽量手順で足りる。[家庭用品・机・合成収納の反復試験](../repetition/README.md)も一緒に照合できる。以下は PowerShell と Python 3.12 の例。作業中の実験ディレクトリとは別に、[最小取得の手順1と2](../../MINIMAL.md)を実行する。公開時点に固定する場合は取得時の `--branch master` を `--branch evidence-requery-20261226` にする。
+
+### 保存時の応答をたどる
+
+リポジトリのルートで実行する。完全なクローンでは最初の2行を省く。モデルの重みや GPU は不要。反復試験は元の60件の個票が Git にある。追加の120件の台帳と応答は `016-repeat` に、再検索2本の記録は `016-requery` に入っている。反復試験と再検索は個別に選べる。
+
+~~~powershell
+$lists = 'sparse-render','sparse-perception','sparse-requery'
+$lists | ForEach-Object { Get-Content -Encoding ascii "reproduce/$_.txt" } | git sparse-checkout add --stdin
+$p = '.venv/Scripts/python.exe'
+& $p -m pip install -r reproduce/perception.txt
+& $p -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
+& $p -B -X utf8 -S reproduce/estimate.py 016-repeat 016-requery
+& $p -B -X utf8 -S reproduce/restore.py --link 016-repeat 016-requery
+& $p -B -X utf8 reproduce/question_archive.py household tum render box desk
+& $p -B -X utf8 -S reproduce/requery_contrasts.py box desk --raw
+& $p -B -X utf8 reproduce/compare_repetition.py household tum render --decode
+~~~
+
+`--raw` は不正応答の親名の集計も再計算する。動画なしの場合、コマごとの送信内容のハッシュは保存した入力表を使う。処理時間は記録値を再集計する。ログの出力テキストまで読む場合だけ次の5つを追加する。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/restore.py 016-snapshot-household-repeat-v1-logs 016-snapshot-tum-repeat-v1-logs 016-snapshot-render-repeat-v1-logs 016-snapshot-box-requery-v2-logs 016-snapshot-i5-tum-q03-v1-logs
+~~~
+
+### 動画を復号して同じ入力を作る
+
+再検索には `016-requery-media` を追加する。映像から得た画素、時刻、PNG と要求内容を照合する。机などの反復試験で使った6枚の PNG もここに含む。TUM は再検索した181枚を照合し、動画のうち検討範囲に入らなかった432枚の応答は生成しない。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/restore.py --link 016-requery-media
+& $p -B -X utf8 reproduce/question_archive.py tum box desk --images
+~~~
+
+合成の6枚と家庭用品の3枚についても、元画像から変更条件の要求を確認したい場合は次を追加する。[合成場面の記録](../render-v1/README.md) と [家庭用品の記録](../../RECOGNITION.md) の画像を再利用する。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/restore.py --link render 016-household-masks
+& $p -B -X utf8 reproduce/question_archive.py household render --images
+& $p -B -X utf8 reproduce/compare_repetition.py household tum render --decode --masks
+~~~
+
+ここで再現するのは各要求の作成、保存した応答と採否の照合、集計と順位付け。新たにモデルに生成させる場合は、[モデルの入手と実行環境](../../MINIMAL.md)と元の[再検索](../../../experiments/016/REQUERY.md)・[TUM予備試験](../../../experiments/016/i5_bridge/README.md)の手順で別の実行を作る。元の索引や起点まで新規生成するには、その作成に使った映像とモデルの準備も必要になる。同じ出力や処理時間は保証されない。

@@ -13,7 +13,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import (ALLOWED, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
+from evidence_layout import (ALLOWED, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
                              NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
 HERE = Path(__file__).resolve().parent
@@ -92,6 +92,8 @@ def destination(root, name):
                 p.rstrip(". ")==p and not PureWindowsPath(p).is_reserved() for p in parts), "unsafe path "+name)
     path = root.joinpath(*parts)
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
+    if name.startswith(REQUERY_CLIPS):
+        require(name in REQUERY_CLIPS,"unexpected video attachment")
     household_source = name in {".local/data/household016/sources/LICENSE",
                                 ".local/data/household016/sources/classes.txt"}
     if name.startswith(".local/data/household016/sources/"):
@@ -99,7 +101,7 @@ def destination(root, name):
     if name.startswith(".local/data/household016/labels/"):
         require(re.fullmatch(r"\.local/data/household016/labels/mask(?:_visib)?/"
                              r"y0(?:49|50|59)_[0-9]{8}_00000[0-5]\.png",name),"unexpected mask")
-    require(household_source or path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
+    require(household_source or name in REQUERY_CLIPS or path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
             ".jpg",".exr",".log",".md",".py",".mp4"}, "unexpected file type "+name)
     if name.startswith(".local/data/perception_valid016/videos/"):
         require(re.fullmatch(r"video_[0-9]+\.mp4",path.name) and len(parts)==5,"unexpected validation video")
@@ -120,7 +122,7 @@ def destination(root, name):
         require(len(parts)>=4 and re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}", parts[2]) and
                 path.suffix.lower() in {".bin",".npz",".json",".jsonl",".jpg",".log"},
                 "unexpected CPU artifact")
-    if path.suffix.lower()==".mp4":
+    if path.suffix.lower()==".mp4" and name not in REQUERY_CLIPS:
         require(re.fullmatch(r"\.local/data/perception(?:_valid)?016/videos/video_[0-9]+\.mp4",name),"unexpected recording")
     if path.suffix.lower() in {".py",".md"}:
         require("recipe" in parts and "runs" in parts, "unexpected source file "+name)

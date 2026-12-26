@@ -83,3 +83,5 @@ $p = '.venv/Scripts/python.exe'
 & $p -B -X utf8 -S reproduce/restore.py --link render
 & $p -B -X utf8 reproduce/compare_repetition.py household tum render --decode --masks
 ~~~
+
+[反復試験の生応答を含む追試手順](../requery/README.md#生応答動画から追試する)では、追加120件の親となる台帳と応答、実行時間を照合できる。家庭用品と合成収納は既存の公開画像、TUM は[6枚の画像を含む追加資料](../../releases/evidence-requery-20261226.md)で入力も再検算できる。

@@ -51,6 +51,16 @@ class Archive(unittest.TestCase):
         self.assertEqual((self.root/two).read_bytes(),b"local work")
         self.assertEqual((self.root/one).read_bytes(),DATA)
 
+    def test_requery_video_paths(self):
+        self.assertEqual(len(restore.REQUERY_CLIPS),2)
+        for key in restore.REQUERY_CLIPS:
+            self.assertEqual(restore.destination(self.root,key),self.root/key)
+            for other in (key+".mp4",key+"/x.json",key.replace("016/","016/x")):
+                with self.assertRaises(ValueError):
+                    restore.destination(self.root,other)
+        with self.assertRaises(ValueError):
+            restore.destination(self.root,PREFIX+"other.avi")
+
     def test_unboxing_files(self):
         run = restore.NESTED_RUN
         frames = restore.NESTED_FRAMES
