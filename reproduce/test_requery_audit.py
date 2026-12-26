@@ -43,6 +43,23 @@ class Probes(unittest.TestCase):
             with self.assertRaises(ValueError):
                 qa.per_method(cases,dict(result,**changed))
 
+    def test_reporting_never_repairs(self):
+        items = [
+            dict(label="box",parent="rack",predicate="inside",parent_bbox=[0,0,0,0]),
+            dict(label="",parent="shelf",predicate="unknown",parent_bbox=[0,0,0,0]),
+            dict(label="box",parent="",predicate="on",parent_bbox=[0,2,1,4],bbox=[0,0,0,0]),
+            dict(label="carton",parent=" ",predicate="unknown",parent_bbox=[0,0,0,0])]
+        raw = json.dumps(dict(items=items,more=False))
+        msg = dict(choices=[dict(message={"content":raw},finish_reason="stop")])
+        r = qa.features(msg)
+        self.assertEqual((r["listed"],r["named_parent"],r["parent_zero"]),(4,2,2))
+        self.assertEqual((r["unknown_with_parent"],r["uncoupled_parent"],r["missing_label"],r["zero_child"]),
+                         (1,1,1,1))
+        self.assertEqual(qa.decoded(msg,"Q",None)[0],"invalid")
+        self.assertEqual(raw,msg["choices"][0]["message"]["content"])
+        msg["choices"][0]["finish_reason"] = "length"
+        self.assertEqual(sum(qa.features(msg).values()),0)
+
     def test_raw(self):
         def msg(items,finish="stop",more=False):
             text = json.dumps(dict(items=items,more=more))

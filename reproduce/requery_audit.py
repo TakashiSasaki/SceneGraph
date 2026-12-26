@@ -201,6 +201,38 @@ def decoded(wire,model,candidates):
         return "invalid",dict(error=str(exc))
 
 
+def features(body):
+    """Count visible inconsistencies in completed JSON only. Failed data never enter ranking."""
+    choice, = body["choices"]
+    result = dict(list_decoded=0,listed=0,named_parent=0,parent_zero=0,
+                  unknown_with_parent=0,uncoupled_parent=0,missing_label=0,zero_child=0)
+    if choice["finish_reason"]!="stop":
+        return result
+    try:
+        value = json.loads(choice["message"]["content"])
+    except (ValueError,TypeError):
+        return result
+    if not isinstance(value,dict) or not isinstance(value.get("items"),list):
+        return result
+    items = value["items"]
+    if not all(isinstance(x,dict) for x in items):
+        return result
+    result.update(list_decoded=1,listed=len(items))
+    for item in items:
+        parent = item.get("parent","")
+        named = isinstance(parent,str) and bool(parent.strip())
+        zero = item.get("parent_bbox")==[0,0,0,0]
+        relation = item.get("predicate")
+        label = item.get("label")
+        result["named_parent"] += int(named)
+        result["parent_zero"] += int(named and zero)
+        result["unknown_with_parent"] += int(named and relation=="unknown")
+        result["uncoupled_parent"] += int(not named and (not zero or relation!="unknown"))
+        result["missing_label"] += int(not isinstance(label,str) or not label.strip())
+        result["zero_child"] += int(item.get("bbox")==[0,0,0,0])
+    return result
+
+
 def checked_response(path,spec,candidates,payload_sha,stored,outcome):
     model = spec["model"]
     require(stored["http_status"]==200 and sha(path/"response.bin")==stored["response_sha256"] and
@@ -221,7 +253,7 @@ def checked_response(path,spec,candidates,payload_sha,stored,outcome):
                 parents=sum(bool(x["parent"]) for x in reply.get("observations",[])),
                 overflow=int(reply.get("overflow",False)),error=reply.get("error",""),
                 normalized=digest(reply) if state=="ok" else "NA",server=stored["server"],
-                response=stored["response_sha256"])
+                response=stored["response_sha256"],**features(wire))
 
 
 def pair(a,b):
