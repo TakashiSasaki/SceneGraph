@@ -150,13 +150,13 @@ def grouped(rows,keys):
     return result
 
 
-def summarize(rows):
+def summarize(rows,clips=6):
     output=[]
     for (condition,level,ranker),group in sorted(grouped(rows,["condition","level","ranker"]).items()):
         one=group[0]
-        check(len(group)==60 and len(unique(group,"question"))==60,"incomplete question group")
+        check(len(group)==10*clips and len(unique(group,"question"))==10*clips,"incomplete question group")
         frames=grouped(group,["clip"])
-        check(len(frames)==6 and all(len(r)==10 for r in frames.values()),"clip balance")
+        check(len(frames)==clips and all(len(r)==10 for r in frames.values()),"clip balance")
         head=[r[0] for r in frames.values()]
         for items in frames.values():
             check(len({(r["frame"],r["observation"],r["objects"],r["pool"]) for r in items})==1,

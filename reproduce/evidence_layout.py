@@ -9,7 +9,9 @@ NESTED_RECORD = (
 )
 RECOGNITION = ".local/recognition-016/runs/"
 RECOGNITION_FILES = (
-    r"(?:(?:scene-v1|storage-v1|household-common-v1|render-pilot-v1|render-v1|extra-views-v1|public-v1)/"
+    r"(?:box-anchor-v1/trajectory\.json|"
+    r"(?:scene-v1|storage-v1|household-common-v1|render-pilot-v1|render-v1|extra-views-v1|public-v1|"
+    r"synthetic-pilot-v1|ego-pilot-v1|box-anchor-v1)/"
     r"(?:(?:manifest|sampling|summary)\.json|(?:checks|artifacts|attempts|conditions|sources|gpu|model|"
     r"tasks|predictions)\.jsonl|recipe/recognition\.py|"
     r"servers/[QG]-[a-f0-9]{12}/(?:(?:start|stop|ready|props)\.json|server\.log)|"
@@ -200,6 +202,7 @@ ALLOWED = (
     ".local/replay-frames/runs/repetition-g-v1/",
     ".local/data/ego016/K2/", ".local/data/tum016/K2/", ".local/data/household016/rgb/",
     "experiments/016/finder/.local/credits.json",
+    "experiments/016/k2_rank/.local/runs/ego-vlm-v1/",
     "experiments/016/.local/household-search-vote-v1/answers.json",
     "experiments/016/.local/household-search-vote-v1/rankings.jsonl",
     "experiments/016/.local/household-search-recheck-v1/recheck.json",

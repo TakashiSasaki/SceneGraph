@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>物品から収納先へ ｜ 016 合成図8枚の照合</title>
+<style>
+:root{font:15px/1.65 "Yu Gothic UI","Meiryo",sans-serif;color:#182c3a;background:#f3f6f6;--sea:#006853;--blue:#174189;--line:#d1dbde;--muted:#435765;--red:#9c3212}
+*{box-sizing:border-box}body{margin:0}header{background:#132f3c;color:white;border-top:6px solid #74d7ad}
+main,.heading{width:min(100% - 3rem,1460px);margin:auto}main{padding-bottom:3rem}.heading{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;padding:1.3rem 0 1.45rem}
+.kicker{font-size:.84rem;letter-spacing:.12em;font-weight:700;color:#8ee1c9}h1{letter-spacing:.02em;margin:.12em 0;font-size:clamp(1.6rem,3vw,2.15rem)}
+h2{font-size:1.18rem;margin:0 0 .2rem}h3{font-size:1rem;margin:1rem 0 .2rem}p{margin:.3em 0 .6em}header p{color:#d8e5eb;margin:0}
+.nums{display:flex;gap:1.65rem}.nums strong{display:block;font-size:1.75rem;line-height:1.2;font-variant-numeric:tabular-nums}small,.sub{font-size:.89rem;color:var(--muted)}
+nav,.bar,.legend,.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}nav{margin:1.1rem 0}nav span{font-weight:700;margin-right:.35rem}button,select,input{font:inherit;color:inherit;border-radius:6px;border:1px solid #95a8b2;background:white;padding:.44em .75em;max-width:100%;min-width:0}button{cursor:pointer;font-weight:600}
+button:hover,button:focus-visible{border-color:var(--sea);background:#effaf8;color:#054e41}:focus-visible{outline:3px solid #d08a12;outline-offset:2px}button[data-s][aria-pressed=true],.primary{background:var(--sea);color:white;border-color:var(--sea)}
+.panel{border:1px solid var(--line);border-radius:12px;background:white;padding:1.05rem 1.2rem;margin-top:1rem;min-width:0;overflow-wrap:anywhere}
+.bar{margin-top:0;gap:1.1em;align-items:end}.bar label{font-weight:700;flex:1 0 12rem;max-width:100%}.bar label:nth-child(2){flex-grow:1.35}.bar select{width:100%;display:block;font-weight:400;margin-top:.3em}.bar button{height:2.7em}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(22rem,1fr);gap:1.1rem}.grid>.panel{margin-top:1.1rem}.actions{margin-top:.8rem;align-items:center}.actions button{font-size:.92rem}
+#stage{position:relative;background:#faf9f5;aspect-ratio:1280/840;margin-top:.65rem;border:1px solid #869da6}
+img,svg{display:block;width:100%;height:100%}svg{position:absolute;inset:0;cursor:crosshair}
+.legend{margin-top:.4rem;gap:.85rem}.legend label{display:inline-flex;align-items:center;gap:.25rem;font-size:.9rem}.legend input{accent-color:var(--sea)}.line{display:inline-block;width:1.35rem;border-bottom:3px solid}.expect{color:#007249}.estimate{color:#183fc2;border-bottom-style:dashed}.error{color:#bf3807}
+.route{font-size:1.05rem;color:#0b5548;font-weight:700}.fact{margin:.75rem 0;border-left:4px solid #a9b7c0;background:#f3f7fa;padding:.65rem .9rem}.warn{border-color:#c94b16;background:#fff4e8;color:#792504}
+#edges{padding:0;list-style:none;max-height:14rem;overflow:auto}#edges li{padding:.45rem 0;border-bottom:1px solid #e4e9ec;font-weight:600}
+#edges .rev{color:var(--red)}#edges span{display:block;font-size:.82rem}.plain{border:0;background:none;text-align:left;padding:.2em .3em;color:var(--blue)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.94rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.53rem .8rem;border-bottom:1px solid #e1e6eb}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}th{background:#eaf0f3}tr.active,td.mark{background:#e0f4ec}td:first-child,th:first-child{position:sticky;left:0;background:#f4f8fa}tr.active td:first-child{background:#c8eadc}
+details{margin-top:.7rem}summary{font-weight:700;cursor:pointer;color:#154977}pre{white-space:pre-wrap;font: .88rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere;word-break:break-word;background:#f1f4f6;padding:.8rem;max-height:24rem;overflow:auto}dl{display:grid;grid-template-columns:6.8em minmax(0,1fr);font-size:.94rem;gap:.4rem;margin:.6rem 0}dd{margin:0}dt{color:#45606d}.strong{font-weight:700}.foot{margin:1rem 0;color:#435765;font-size:.9em}
+@media(max-width:950px){.grid{grid-template-columns:minmax(0,1fr)}.grid>.panel+aside{margin-top:0}.heading{gap:.85rem}.nums strong{display:inline;margin-right:.25em;font-size:1.1rem}.nums{gap:.8em;flex-wrap:wrap}}
+@media(max-width:580px){:root{font-size:14px}main,.heading{width:calc(100% - 1.4rem)}.panel{padding:.95rem}.bar{gap:.75rem}.bar label{flex-basis:100%}nav button{padding:.4em .6em}.actions button{font-size:.88rem}nav span{width:100%}dl{grid-template-columns:5.7em minmax(0,1fr)}}
+</style>
+<header><div class="heading"><div><div class="kicker">SCENEGRAPH / 016　合成図の照合</div><h1>物品から収納先へ</h1><p>台本の正解とモデルの出力を、同じ図の上でたどります。</p></div><div class="nums"><div><strong>8</strong>場面</div><div><strong>194</strong>物品</div><div><strong>16</strong>方式</div></div></div></header>
+<main>
+<nav aria-label="場面を選ぶ" id="tabs"><span>場面</span></nav>
+<div class="panel bar">
+<label>方式<select id="method"></select></label><label>図の中の物品<select id="item"></select></label>
+<button id="prev" aria-label="前の物品">← 前</button><button id="next" aria-label="次の物品">次 →</button>
+</div>
+<div class="actions"><span class="sub">例を見る</span><button id="reversed">収納箱と白いアダプターの向き</button><button id="wrong">別の枠につながるメモ帳</button><button id="nested">多段の収納経路</button></div>
+<div class="grid">
+<section class="panel"><h2 id="scene"></h2><div id="frame" class="sub"></div>
+<div id="stage"><img id="img" alt=""><svg id="overlay" role="img" aria-label="正解の枠と推論の枠、関係の矢印" viewBox="0 0 1280 840"></svg></div>
+<div class="legend"><label><input type="checkbox" checked id="showGold"><i class="line expect"></i>台本の物品・親</label><label><input type="checkbox" checked id="showBoxes"><i class="line estimate"></i>候補の枠</label><label><input type="checkbox" checked id="showEdge"><i class="line error"></i>出力の矢印</label><label><input type="checkbox" id="showAll">全候補を重ねる</label></div>
+<p class="sub">図の物品を押すと選択できます。矢印は主語から目的語へ向かい、親候補は枠の上辺に接続します。表示するのは、選択した物品の枠に重なる候補が関わる関係です。</p>
+</section>
+<aside class="panel" aria-live="polite"><h2 id="name"></h2><p class="route" id="path"></p><p id="type" class="sub"></p><div class="fact" id="diagnosis"></div>
+<dl id="info"></dl><h3 id="edgeTitle">出力の関係</h3><ul id="edges"></ul><div id="note" class="sub"></div>
+<details><summary>この方式の記録と入力の照合値</summary><pre id="json"></pre></details>
+</aside></div>
+<section class="panel"><h2>同じ物品をほかの方式と比べる</h2><p id="compared" class="sub"></p><div class="scroll"><table id="all"><thead><tr><th>方式</th><th>この図の状態</th><th>物品の位置</th><th>位置と名前</th><th>両枠候補</th><th>逆向き</th><th>親に接続</th><th>図の位置一致</th><th>図の名前一致</th><th>全8枚の名前一致</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<div class="actions"><button id="export">この物品の比較をTSVで保存</button><span class="sub">方式名を押すと表示を切り替えられます。</span></div></section>
+<section class="panel"><h2>結果の読み方</h2>
+<p>各場面で撮影開始から0.9秒の図を1枚使いました。各物品の正解は台本と枠で決まっています。文字入りの模式図であり、写真や実際の収納環境への一般化はできません。</p>
+<p>位置と名前は別々に1対1対応を求めます。枠同士の重なりの割合（IoU）を0.5以上とし、名前は検索用の名称を正規化して照合します。両枠候補は物品と親にそれぞれ重なる別々の枠がある場合です。親の重複や矛盾の処理前も含むため、逆向きの印は検索で使える関係を意味しません。親に接続は、位置を割り当てた物品から、親の枠と関係の種類まで一致した場合です。</p>
+<p>Q は Qwen、G は Gemma、D は Grounding DINO です。R0 は文章、R1 は直接生成、R2 は検出器、R3 は検出候補の再確認、R4 は直接生成と検出候補の再確認、R6 は両言語モデルの候補を統合した再確認です。noD は検出候補を加えず、withD は加えます。</p>
+<p>R0 の枠は評価対象外です。中断、形式不正、上流の失敗は物品の分母に含めます。詳しい根拠は同じフォルダーの README.md、items.tsv.gz、predictions.jsonl.gz で確認できます。</p>
+</section><div class="foot">synthetic-pilot-v1　·　016 / demo-v2　·　すべての図と記録をこのファイルに収録</div>
+</main>
+<script id="payload" type="application/json">@@DIAGRAMS@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), D=JSON.parse($("payload").textContent);
+const M=D.methods,R=D.refs,keys=Object.keys(D.images),items=Object.keys(R).filter(id=>R[id].kind==="item").sort((a,b)=>a.localeCompare(b,"en",{numeric:true}));
+const byItem=new Map(D.details.map(row=>{const o=Object.fromEntries(D.cols.map((k,i)=>[k,row[i]]));return [o.condition+"."+o.entity,o]}));
+const byScene=new Map(D.cases.map(o=>[o.condition+"."+o.scene,o])),byMethod=new Map(D.summary.map(o=>[o.condition,o]));
+const outcomes={ok:"完了",invalid:"形式不正",truncated:"生成上限",upstream_failed:"上流の失敗"};
+const why={missing_item:"物品の正解枠と十分に重なる候補がありません。",unassigned_item:"重なる物品候補はありますが、1対1の対応が付きません。",no_distinct_parent:"物品の位置は一致しました。親として使える別の枠を確保できません。",linked:"物品から親へ、枠と関係の種類が一致しました。",wrong_predicate:"親の位置は合いますが、関係の種類が違います。",reversed:"親から物品へ逆向きに結ばれました。",other_parent:"別の枠が親として選ばれました。",no_usable_edge:"物品と親の枠はありますが、物品から親に向かう関係が残りません。",invalid:"応答の形式が無効です。",truncated:"生成上限で途切れました。",upstream_failed:"前段の失敗により、この方式は実行できませんでした。"};
+const rel={inside:"中にある",on:"上にある",part_of:"一部である",located_in:"中に位置する"};
+const fid=id=>id.split(".")[0],short=id=>id.split(".").at(-1);
+let scene,model,entity,exportRows=[];
+function text(id,value){$(id).textContent=value}
+function el(tag,label){const o=document.createElement(tag);if(label!=null)o.textContent=label;return o}
+function button(label,fn){const o=el("button",label);o.onclick=fn;return o}
+const only=s=>items.filter(k=>fid(k)===s);
+const pic=s=>R[s+".room"].label;
+for(const s of keys){
+ const b=button(pic(s),()=>go(model,only(s)[0]));b.dataset.s=s;$("tabs").append(b)
+}
+M.forEach(k=>$("method").add(new Option(k,k)));
+function go(k,id){
+ if(!M.includes(k)||!items.includes(id))return;
+ scene=fid(id);model=k;entity=id;
+ const choices=only(scene);
+ $("method").value=k;
+ $("item").replaceChildren(...choices.map((v,i)=>new Option((i+1)+". "+R[v].label+" ｜ "+v.slice(4),v)));
+ $("item").value=id;document.querySelectorAll("[data-s]").forEach(o=>o.setAttribute("aria-pressed",String(o.dataset.s===scene)));
+ const hash="#"+k+"/"+id;
+ if(location.hash!==hash)history.replaceState(null,"",hash);
+ render()
+}
+function fromHash(){
+ const [k,id]=location.hash.slice(1).split("/");
+ if(M.includes(k)&&items.includes(id))go(k,id);else go("R6-noD-Q","s02.piece0");
+}
+function step(n){const list=only(scene);go(model,list[(list.indexOf(entity)+n+list.length)%list.length])}
+$("method").onchange=e=>go(e.target.value,entity);$("item").onchange=e=>go(model,e.target.value);
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("reversed").onclick=()=>go("R6-noD-Q","s02.piece0");$("wrong").onclick=()=>go("R1-G","s02.piece6");$("nested").onclick=()=>go("R2-low",only("s08")[0]);
+for(const k of ["showGold","showBoxes","showEdge","showAll"])$(k).onchange=render;
+$("overlay").onclick=e=>{
+ const rect=$("overlay").getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+ const found=only(scene).find(k=>{const b=R[k].box;return b[0]<=x&&b[2]>=x&&b[1]<=y&&b[3]>=y});
+ if(found)go(model,found)
+};
+function draw(nodes,focused,parents,edges){
+ const svg=$("overlay");svg.replaceChildren();
+ function add(tag,a){const o=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(a).forEach(([k,v])=>o.setAttribute(k,v));svg.append(o);return o}
+ const w=1280,h=840;
+ function box(b,stroke,size,dash,fill="none"){
+   if(!b)return;
+   add("rect",{x:b[0]*w,y:b[1]*h,width:w*(b[2]-b[0]),height:h*(b[3]-b[1]),fill,stroke,"stroke-width":size,"stroke-dasharray":dash||"none",rx:4});
+ }
+ if($("showAll").checked)for(const n of nodes.values())box(n.bbox,"#284691a8",2,"9 5");
+ const g=R[entity];
+ if($("showGold").checked){
+   box(R[g.parent].box,"white",8);box(R[g.parent].box,"#007249",4);
+   box(g.box,"white",11);box(g.box,"#007249",7,null,"#52ffad25")
+ }
+ if($("showBoxes").checked){
+   for(const id of parents)box(nodes.get(id)?.bbox,"#183fc2",3,"14 9");
+   for(const id of focused)box(nodes.get(id)?.bbox,"#183fc2",5,"12 6")
+ }
+ if(!$("showEdge").checked)return;
+ const center=b=>[(b[0]+b[2])*w/2,(b[1]+b[3])*h/2];
+ for(const e of edges){
+   const a=nodes.get(e.subject_id)?.bbox,b=nodes.get(e.object_id)?.bbox;
+   if(!a||!b)continue;
+   const anchor=(id,box)=>parents.has(id)&&!focused.has(id)?[w*(box[0]+box[2])/2,h*box[1]+3]:center(box);
+   const [x,y]=anchor(e.subject_id,a),[u,v]=anchor(e.object_id,b),len=Math.hypot(u-x,v-y);if(len<3)continue;
+   const dx=(u-x)/len,dy=(v-y)/len,r=Math.min(19,.39*len);
+   add("line",{x1:x,y1:y,x2:u,y2:v,stroke:"white","stroke-width":10});
+   add("line",{x1:x,y1:y,x2:u-r*.72*dx,y2:v-r*.72*dy,stroke:"#ba3005","stroke-width":6});
+   add("circle",{cx:x,cy:y,r:6,fill:"#ba3005",stroke:"white","stroke-width":2});
+   for(const [id,cx,cy] of [[e.subject_id,x,y],[e.object_id,u,v]]){
+     const ox=Math.max(28,Math.min(w-28,cx+28)),oy=Math.max(16,Math.min(h-16,cy+(cy<28?19:-17)));
+     add("rect",{x:ox-25,y:oy-14,width:50,height:28,rx:6,fill:"#932f08",stroke:"white","stroke-width":2});
+     const mark=add("text",{x:ox,y:oy+7,"text-anchor":"middle","font-size":19,"font-weight":700,fill:"white"});mark.textContent=id;
+   }
+   add("polygon",{points:[u,v,u-r*dx-r*.6*dy,v-r*dy+r*.6*dx,u-r*dx+r*.6*dy,v-r*dy-r*.6*dx].join(" "),fill:"#ba3005",stroke:"white","stroke-width":1});
+ }
+}
+const yes=x=>x==null?"—":x==="1"?"○":"×";
+function compare(){
+ text("compared",pic(scene)+" ／ "+R[entity].label+"　·　○ は該当、× は非該当、— は対象外。各方式で対象の物品は同じです。");
+ const t=$("matrix");t.replaceChildren();exportRows=[["entity","name","condition","outcome","position","named","raw_pair","raw_reverse","typed_link","scene_position","scene_named","scene_items","all_named","all_items"]];
+ for(const k of M){
+   const r=byItem.get(k+"."+entity),c=byScene.get(k+"."+scene),all=byMethod.get(k);
+   const tr=el("tr"),first=el("td"),b=button(k,()=>{go(k,entity);$("method").focus()});b.className="plain";first.append(b);tr.append(first);
+   if(model===k)tr.className="active";
+   tr.append(el("td",outcomes[c.outcome]));
+   const flags=[r?.position,r?.named,r?.raw_pair,r?.raw_reverse,r?.typed_link];
+   for(const v of flags){const td=el("td",yes(v));tr.append(td)}
+   const ratio=(n,d)=>d==="-"?"—":n+" / "+d;
+   for(const v of [ratio(c.position,c.items),ratio(c.named,c.items),ratio(all.named,all.items)])tr.append(el("td",v));
+   t.append(tr);
+   exportRows.push([entity,R[entity].label,k,c.outcome,...flags,c.position,c.named,c.items,all.named,all.items])
+ }
+}
+$("export").onclick=()=>{
+ const safe=x=>{const s=String(x??"").replace(/[\r\n\t]/g," ");return /^[=+@-]/.test(s)&&s!=="-"?"'"+s:s};
+ const data="\uFEFF"+exportRows.map(r=>r.map(safe).join("\t")).join("\r\n")+"\r\n";
+ const a=el("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/tab-separated-values;charset=utf-8"}));a.download=entity+".tsv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+function render(){
+ const s=byScene.get(model+"."+scene),raw=D.records[model+"."+scene],d=byItem.get(model+"."+entity),g=R[entity];
+ const nodes=new Map(raw.nodes.map(n=>[String(n.id),n])),near=new Set((d?.possible_children||[]).map(short)),par=new Set((d?.possible_parents||[]).map(short));
+ const visible=raw.edges.filter(e=>near.has(e.subject_id)||near.has(e.object_id));
+ const label=id=>id+" "+(nodes.get(id)?.label||"名称なし");
+ const path=[];
+ for(let p=entity;p;p=R[p].parent)path.push(R[p].label);
+ text("name",g.label+"　／　"+model);
+ text("path",path.join(" → "));
+ text("type","台本での直接の関係　"+g.rel+"（"+rel[g.rel]+"）　·　最上位まで"+(path.length-1)+"段");
+ text("scene",pic(scene)+" ／ "+only(scene).length+"物品");
+ text("frame",s.frame+"　·　"+model+"　"+outcomes[s.outcome]+"　·　"+s.nodes+"候補　"+s.edges+"関係");
+ $("img").alt=pic(scene)+"の模式図。選択中の物品は"+g.label;
+ if($("img").dataset.scene!==scene){$("img").src=D.images[scene];$("img").dataset.scene=scene}
+ draw(nodes,near,par,visible);
+ text("diagnosis",d?why[d.stage]+(d.raw_reverse==="1"?"　元の出力に親から物品への逆向きの関係があります。":""):"文章のみを生成する方式です。物品の枠と関係は採点しません。");
+ $("diagnosis").className="fact"+(d&&d.stage!=="linked"?" warn":"");
+ const list=$("info");list.replaceChildren();
+ function info(k,v){list.append(el("dt",k),el("dd",v))}
+ info("物品ID",entity);
+ if(d){
+   info("位置の一致",d.position==="1"?label(short(d.event))+"　IoU "+Number(d.iou).toFixed(3):"なし");
+   info("名前の一致",d.named==="1"?label(short(d.name_event)):"なし");
+   if(d.text)info("読取文字",d.text);
+   info("親候補",Array.from(par,label).join("、")||"なし");
+   if(d.predicted_parent!=="-")info("採用された親",label(short(d.predicted_parent))+"　IoU "+Number(d.parent_overlap).toFixed(3));
+ }
+ text("edgeTitle",d?"物品候補を含む関係　"+visible.length+"件":"出力した文章");
+ const links=$("edges");links.replaceChildren();
+ if(!d)links.append(el("li",raw.text||"文章なし"));
+ if(d&&!visible.length)links.append(el("li","該当する出力なし"));
+ for(const e of visible){
+  const rev=par.has(e.subject_id)&&near.has(e.object_id),forward=near.has(e.subject_id)&&par.has(e.object_id);
+  const li=el("li",label(e.subject_id)+" → "+label(e.object_id));if(rev)li.className="rev";
+  li.append(el("span",e.predicate+"　"+(rev?"親候補 → 物品候補":forward?"物品候補 → 親候補":"別の枠を含む関係")));
+  links.append(li)
+ }
+ text("note",d?"矢印は候補を整理する前の記録です。1つの主語に異なる親や関係が複数あると、所在を確定できません。":"原文のまま掲載しています。");
+ text("json",JSON.stringify({record:raw,score:d||null},null,2));compare();
+}
+window.addEventListener("hashchange",fromHash);fromHash();
+</script>
+</html>

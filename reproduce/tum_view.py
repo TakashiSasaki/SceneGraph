@@ -15,17 +15,17 @@ ROOT = HERE.parent
 TEMPLATE = HERE/"tum_template.html"
 
 
-def image(frame, credits):
+def image(frame, credits, *, prefix=".local/data/tum016/K2/", size=(640,480)):
     clip = frame["clip_id"]
     name = frame["id"]
-    check(frame["path"] == ".local/data/tum016/K2/"+name+".png"
+    check(frame["path"] == prefix+name+".png"
           and name.startswith(clip+"_") and "/" not in name and "\\" not in name,
           "unexpected frame location")
     data = (ROOT/frame["path"]).read_bytes()
     check(sha(data) == frame["sha256"] and data.startswith(b"\x89PNG\r\n\x1a\n") and
           data[12:16] == b"IHDR", "different pixels "+name)
     width,height = struct.unpack(">II",data[16:24])
-    check((width,height)==(640,480), "resolution "+name)
+    check((width,height)==size, "resolution "+name)
     return dict(id=name,ms=frame["t_ms"],frame=frame["frame_id"],sha256=sha(data),
                 w=width,h=height,src="data:image/png;base64,"+base64.b64encode(data).decode(),
                 original=credits[clip,]["url"])
@@ -56,6 +56,10 @@ def candidate(row, frame):
 def suite(folder, source, data):
     # The comparison table and this viewer use the same identity and receipt checks.
     rows, coords = load(folder, source)
+    return add_suite(folder, source, data, rows, coords)
+
+
+def add_suite(folder, source, data, rows, coords):
     idx = unique(rows, "condition","question","level","ranker")
     conditions = sorted({r["condition"] for r in rows})
     raw = unique(read_rows(folder,"observations"),"condition","frame_id")
@@ -86,7 +90,7 @@ def suite(folder, source, data):
             lexical=r["lexical_state"], native=r["native_state"])
     for name in conditions:
         s=data[name]
-        check(len(s["clips"])==6 and len(s["queries"])==60 and
+        check(len(s["clips"])==len(coords[0]) and len(s["queries"])==len(coords[1]) and
               all(set(t)=={"I2","I4"} for t in s["queries"].values()),"incomplete view")
     return coords
 
@@ -141,8 +145,9 @@ def compose(prior=False):
     return dict(credit=info["credit"],photos=photos,questions=qs,methods=data,rankers=RANKERS,overlap=[] if prior else overlap_data())
 
 
-def html(model):
-    page=TEMPLATE.read_text(encoding="utf-8")
+def html(model,page=None):
+    if page is None:
+        page=TEMPLATE.read_text(encoding="utf-8")
     tag="<!--EVIDENCE-->"
     check(page.count(tag)==1, "HTML slot")
     payload=json.dumps(model,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)

@@ -32,6 +32,8 @@
 
 2026年12月27日、[実験016の静止画38枚と15方式](releases/evidence-stills-20261227.md)を追加。全29リリースの153 ZIPは17,722,859,846バイトです。索引1,486,606件の重複2,936件を除くと1,483,670ファイル、41,611,866,017バイトになります。
 
+2026年12月27日、[実験016の3試行、各8枚](releases/evidence-pilots-20261227.md)を追加。全30リリースの161 ZIPは17,736,633,081バイトです。索引1,488,029件の重複2,936件を除くと1,485,093ファイル、41,631,221,161バイトになります。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -78,6 +80,7 @@
 |台本、合成DINO、実写初回、先頭コマ、旧登録|[evidence-checkpoints-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-checkpoints-20261227)|`checkpoints` ／ ログは `016-checkpoint-logs`|[出力済みと未出力を分ける](inventory/checkpoints/README.md)|
 |机・戸棚・オフィスの段階処理と順位|[evidence-tum-stages-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-tum-stages-20261227)|`tum-stages` ／ 画像・対照は `016-observations 016-requery-media`|[実写6枚と60問を比較](inventory/tum-stages/README.md)|
 |静止画38枚の記述・直接生成・DINO検索|[evidence-stills-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-stills-20261227)|`still-photos` ／ 画像と既存の試行は `016-images 016-observations public-single-v1`|[正例枠と順位、同点の影響](inventory/public-stills/README.md)|
+|合成図と実写の検索・箱の時系列|[evidence-pilots-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|`pilots-8` ／ 原画は `016-demo-inputs finder-evidence`|[3試行の追試と別名での再推論](PILOTS.md)|
 
 ## 最初に1枚を試す
 
