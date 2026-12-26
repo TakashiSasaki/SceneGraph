@@ -13,6 +13,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
 import cohorts
+import report_tables
 from capture import HERE, ROOT
 
 GITHUB = "https://github.com/TakashiSasaki/SceneGraph"
@@ -424,6 +425,7 @@ def make(rev, fetch=False):
     blobs = batch(files, needed)
     docs, meta = read_documents(blobs, by_doc, by_table, studies)
     cases, details = get_cases(blobs)
+    report_index, report_rows = report_tables.collect(blobs, docs, rev, GITHUB)
     notes, excerpts = observations(studies, blobs, rev, source("observations"))
     panel = graphs(blobs, cases, details, files)
     csets, overlap, members = cohorts.inventory(blobs, source("extra_views"))
@@ -433,7 +435,8 @@ def make(rev, fetch=False):
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
-    return dict(cohorts=csets, overlap=overlap, members=members, observations=notes, excerpts=excerpts,
+    return dict(reports=report_index, report_rows=report_rows,
+                cohorts=csets, overlap=overlap, members=members, observations=notes, excerpts=excerpts,
                 revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
                 conditions=conditions, files=list(files.values()))

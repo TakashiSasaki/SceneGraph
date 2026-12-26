@@ -29,7 +29,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}
 select,.btn{border:1px solid #c2d0ce;border-radius:7px;font-size:14px;padding:7px 11px;background:var(--paper);white-space:nowrap;min-height:40px}
 .btn:hover,select:hover{background:var(--faint)}
 #mode{font-size:13px;padding:6px 8px;min-height:34px}
-nav{display:flex;gap:clamp(14px,2.3vw,36px);overflow:auto;scrollbar-width:thin}
+nav{display:flex;gap:clamp(13px,1.65vw,30px);overflow:auto;scrollbar-width:thin}
 nav button{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--sub);border-bottom:3px solid transparent;padding:9px 0 12px;font-weight:650}
 nav button[aria-current]{color:var(--teal);border-color:var(--teal)}
 nav small,.tag{border-radius:5px;padding:2px 7px;font-size:12px;line-height:1.6;background:#edf1f0;color:var(--sub);font-weight:600}
@@ -100,6 +100,16 @@ h2{font-size:17px;margin:25px 0 10px}
 .refs button:hover{text-decoration:underline}
 .refs a{font-size:13px;white-space:nowrap}
 .refs p{margin:4px 0 0}
+.reportRef{padding:9px 0;border-bottom:1px solid var(--line)}
+.reportRef small{display:block;overflow-wrap:anywhere;color:#506968;font:12px/1.6 var(--mono)}
+.reported .scroll{max-height:56vh}
+.reported td,.reported th{white-space:normal;min-width:6.2em;max-width:25em;overflow-wrap:anywhere;line-height:1.6}
+.reported tr:nth-child(even) td{background:#f8fbfa}
+.reported th{position:sticky;top:0;z-index:2}
+.reported :is(th,td):first-child{position:sticky;left:0;z-index:1;width:22%;max-width:15em;padding-right:12px;box-shadow:1px 0 var(--line)}
+.reported td:first-child{background:white}
+.reported th:first-child{z-index:3}
+@media(max-width:520px){.reported :is(th,td):first-child{max-width:7em;min-width:4.5em}.reported .scroll{max-height:62vh}}
 .refs .tag{margin-left:8px;font-size:11px}
 .file{padding:10px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:14px}
 .path{font:13px/1.5 var(--mono);color:var(--sub);overflow-wrap:anywhere;display:block;margin-top:5px;white-space:pre-wrap;word-break:break-word}
@@ -204,8 +214,8 @@ for(const s of D.studies){
 const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
-const names = {questions:"問い",studies:"分析資料",cases:"収納の設問",cohorts:"画像の重複",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"旧条件台帳",files:"全ファイル"};
-const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"固定時点の条件名・状態・対象で検索",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
+const names = {questions:"問い",studies:"分析資料",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"旧条件台帳",files:"全ファイル"};
+const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"固定時点の条件名・状態・対象で検索",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -259,6 +269,8 @@ function searchable(x,t){
         chain=(aliases[x.id]||"")+" "+x.studies.map(k=>S.get(k).name+" "+S.get(k).series).join(" ");
     }else if(t==="cases"){
         chain=material(x)+D.scenes[x.scene]+D.kinds[x.kind]+(aliases[x.scene]||"");
+    }else if(t==="reports"){
+        chain=S.get(x.study).name+" "+D.reportCells[x.id].flat().join(" ");
     }else if(t==="runs"){
         chain=scope(x)+S.get(x.study).name;
     }else if(t!=="files"&&x.study){
@@ -271,7 +283,7 @@ function searchable(x,t){
 }
 const filterFields={
     questions:[],studies:[["series","実験",series],["kind","区分"],["topic","着眼点"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
-    cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"]],packages:[["release","リリース"]],
+    reports:[["series","実験",series],["role","主資料・関連"]],cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"]],packages:[["release","リリース"]],
     conditions:[["experiment","実験",series],["status","状態"]],files:[["series","実験",series],["extension","拡張子"]]
 };
 const labelKey=(x,k)=>k==="provenance"?scope(x):x[k];
@@ -307,6 +319,7 @@ function controls(){
 }
 function summary(x,t){
     switch(t){
+        case "reports":return [series(x.series)+"　"+x.id+"　"+x.rows+"行",x.heading];
         case "cohorts":return [x.cohort+"　"+nfmt(x.files)+"種類のファイル",x.name];
         case "questions":return [x.area,x.question];
         case "studies":return [series(x.series)+"　"+x.kind,x.name];
@@ -343,8 +356,10 @@ function questionView(q){
 function resultView(s){
     const o=O.get(s.id);
     const nums=Array.from({length:o.last-o.first+1},(_,i)=>o.first+i);
+    const included=D.reports.filter(r=>r.path===o.path&&r.first<=o.last&&r.last>=o.first);
     const lines=D.excerpts[s.id].split("\n").map((str,n)=>'<div><span>'+nums[n]+'</span><code>'+esc(str)+'</code></div>').join("");
     return '<div class="finding"><b>'+esc(o.topic)+'</b><p>'+esc(o.finding)+'</p>'+
+        (included.length?'<div class="actions">'+included.map(t=>jump("reports",t.id,"表を開く　"+t.first+"行目","btn")).join("")+'</div>':"")+
         '<details><summary>原文を確認　'+o.first+'〜'+o.last+'行</summary>'+
         '<div class="excerpt" tabindex="0">'+lines+'</div>'+
         '<span class="path">'+esc(o.path)+'</span>'+remote(o.url,"GitHubで該当行を開く")+'</details></div>';
@@ -354,6 +369,7 @@ function studyView(s){
     let view=heading(series(s.series),s.name,tag(s.kind,"go"))+resultView(s)+lead(s.reading)+
             '<div class="mainlink"><div><b>主な報告・手順</b>'+link(s.primary,documentByPath.get(s.primary).title)+'</div></div>'+
             '<h2>開くデータ</h2>'+s.tables.map(p=>file(p)).join("");
+    view+=reportLinks(D.reports.filter(r=>r.study===s.id));
     if(s.docs.length>1)view+='<h2>関連文書</h2>'+s.docs.slice(1).map(p=>file(p,documentByPath.get(p).title,false)).join("");
     if(runs.length)view+='<details><summary>実行集計　'+runs.length+'件</summary>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),scope(r)+" ／ "+r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("")+'</details>';
     if(pkgs.length)view+='<details><summary>関連する公開ZIP　'+pkgs.length+'件</summary>'+note("必要なファイルの組み合わせは個別の追試手順で確認してください。")+pkgs.map(p=>'<div>'+jump("packages",p.package,p.package+"　"+size(p.bytes))+'</div>').join("")+'</details>';
@@ -415,6 +431,23 @@ function packageView(p){
     if(runs.length)view+='<h2>収録した実行集計</h2>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("");
     return view+'<h2>関連する分析</h2>'+studies(fields(p.studies));
 }
+function reportLinks(rows){
+    if(!rows.length)return "";
+    return '<details><summary>報告の表を読む　'+rows.length+'表</summary>'+
+        rows.map(r=>'<div class="reportRef">'+jump("reports",r.id,r.heading+"　"+r.rows+"行")+
+        '<small>'+esc(r.id)+' ／ '+esc(JSON.parse(r.fields).slice(0,4).join(" ・ "))+'</small></div>').join("")+'</details>';
+}
+function reportView(r){
+    const rows=D.reportCells[r.id], columns=JSON.parse(r.fields);
+    return heading(series(r.series)+" ／ "+r.role,r.heading,tag(nfmt(r.rows)+"行 × "+r.columns+"列","go"))+
+        '<p class="note">'+esc(r.title)+'　'+esc(r.first+'〜'+r.last+'行')+'</p>'+
+        '<div class="actions"><button class="btn" id="tableSave">この表をTSV保存 ↓</button>'+
+        '<button class="btn" data-copy="'+esc("python -X utf8 catalog/query.py --report "+r.id)+'">抽出コマンドをコピー</button>'+
+        remote(r.url,"該当行をGitHubで確認")+'</div>'+
+        '<div class="reported">'+table(columns,rows)+'</div>'+
+        note("表のID　"+r.id+"　／　本文の表記を保持しています。計画数や途中集計も含むため、単位と分母は原文で確認してください。")+
+        file(r.path,"掲載文書を開く",false)+'<h2>この表の分析資料</h2>'+studies([r.study]);
+}
 function cohortView(x){
     const common=D.overlap.filter(o=>(o.left===x.cohort||o.right===x.cohort)&&[o.files,o.crops,o.rgbs].some(x=>x>0))
         .map(o=>[o.left===x.cohort?o.right:o.left,o.files,o.crops,o.rgbs]);
@@ -436,10 +469,11 @@ function detail(x,t){
     switch(t){
         case "questions":return questionView(x);
         case "studies":return studyView(x);
+        case "reports":return reportView(x);
         case "cohorts":return cohortView(x);
         case "cases":return caseView(x);
         case "tables":return tableView(x);
-        case "docs":return heading(series(x.series)+" ／ "+x.role,x.title)+file(x.path,"文書を開く",false)+'<h2>分析の入口</h2>'+studies([x.study]);
+        case "docs":return heading(series(x.series)+" ／ "+x.role,x.title)+file(x.path,"文書を開く",false)+reportLinks(D.reports.filter(r=>r.path===x.path))+'<h2>分析の入口</h2>'+studies([x.study]);
         case "runs":return runView(x);
         case "packages":return packageView(x);
         case "conditions":return heading("過去の条件台帳 ／ "+series(x.experiment),x.id,tag(x.status,"warn"))+
@@ -605,12 +639,15 @@ function toast(message){
 function exportTSV(rows,name){
     if(!rows.length)return;
     const keys=Object.keys(rows[0]);
+    saveData(keys,rows.map(r=>keys.map(k=>r[k])),name);
+}
+function saveData(keys,rows,name){
     const cell=value=>{
         let s=Array.isArray(value)?value.join(" "):String(value??"");
         if(/^[=+@-]/.test(s)&&s!=="-")s="'"+s;
         return /["\t\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;
     };
-    const lines=[keys.join("\t"),...rows.map(r=>keys.map(k=>cell(r[k])).join("\t"))];
+    const lines=[keys,...rows].map(r=>r.map(cell).join("\t"));
     let a=document.createElement("a");
     a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")+"\r\n"],{type:"text/tab-separated-values;charset=utf-8"}));
     a.download="scenegraph-"+name+".tsv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
@@ -625,8 +662,9 @@ document.addEventListener("click",async e=>{
     if(b.dataset.to)return openView({...initial(),tab:b.dataset.to,item:b.dataset.id,mobile:true},true);
     if(b.dataset.scene)return openView({...initial(),tab:"cases",area:b.dataset.scene},true);
     if(b.dataset.copy){
-        try{await navigator.clipboard.writeText(b.dataset.copy);toast("パスをコピーしました")}
-        catch{window.prompt("このパスをコピーしてください",b.dataset.copy)}
+        const caption=b.dataset.copy.startsWith("python ")?"抽出コマンド":"パス";
+        try{await navigator.clipboard.writeText(b.dataset.copy);toast(caption+"をコピーしました")}
+        catch{window.prompt(caption+"をコピーしてください",b.dataset.copy)}
         return;
     }
     if(Object.hasOwn(b.dataset,"area")){
@@ -636,6 +674,7 @@ document.addEventListener("click",async e=>{
     if(b.id==="more"){more();return}
     if(b.id==="reset")return clear();
     if(b.id==="export")return exportTSV(filtered,state.tab);
+    if(b.id==="tableSave")return saveData(JSON.parse(relative(state.item,"reports").fields),D.reportCells[state.item],state.item);
     if(b.id==="answerSave")return exportTSV(D.answers.filter(a=>a.question===state.item&&a.duplicate_of==="-"),state.item);
     if(b.id==="back"){
         state.mobile=false;saveHash();paint();

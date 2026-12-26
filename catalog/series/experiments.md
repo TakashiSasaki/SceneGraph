@@ -18,6 +18,19 @@
 |---|---:|---|
 |[development-01.txt](../../experiments/development-01.txt)|-|`-`|
 
+<details><summary>報告の表を開く　6表</summary>
+
+|表のID|見出し|行数|掲載文書|
+|---|---|---:|---|
+|[`status-e44d7e02-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/CONCLUSIONS.md?plain=1#L11-L20)|8場面で、次に何を試すか|8|[関連 CONCLUSIONS.md](../../experiments/CONCLUSIONS.md)|
+|[`status-L18`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/PROGRESS.md?plain=1#L18-L29)|開始時の工程表|10|[主資料 PROGRESS.md](../../experiments/PROGRESS.md)|
+|[`status-48d8ca60-L58`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/RESULTS_IN_PROGRESS.md?plain=1#L58-L62)|静止画でどこまで分かるか|3|[関連 RESULTS_IN_PROGRESS.md](../../experiments/RESULTS_IN_PROGRESS.md)|
+|[`status-48d8ca60-L81`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/RESULTS_IN_PROGRESS.md?plain=1#L81-L87)|画像で確認できる例|5|[関連 RESULTS_IN_PROGRESS.md](../../experiments/RESULTS_IN_PROGRESS.md)|
+|[`status-48d8ca60-L93`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/RESULTS_IN_PROGRESS.md?plain=1#L93-L100)|何を変えると改善するか|6|[関連 RESULTS_IN_PROGRESS.md](../../experiments/RESULTS_IN_PROGRESS.md)|
+|[`status-48d8ca60-L104`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/RESULTS_IN_PROGRESS.md?plain=1#L104-L113)|各場面の確認先|8|[関連 RESULTS_IN_PROGRESS.md](../../experiments/RESULTS_IN_PROGRESS.md)|
+
+</details>
+
 **関連文書**
 
 - [収納した物を後から探す実験の中間報告](../../experiments/RESULTS_IN_PROGRESS.md)　`RESULTS_IN_PROGRESS.md`
@@ -38,6 +51,19 @@
 |分析用の資料|データ行|先頭の列・フィールド|
 |---|---:|---|
 |[plan_check.py](../../experiments/plan_check.py)|-|`-`|
+
+<details><summary>報告の表を開く　6表</summary>
+
+|表のID|見出し|行数|掲載文書|
+|---|---|---:|---|
+|[`roadmap-14a6f6db-L12`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/PLAN_REVIEW.md?plain=1#L12-L18)|当初の要望と実績|5|[関連 PLAN_REVIEW.md](../../experiments/PLAN_REVIEW.md)|
+|[`roadmap-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/REMAINING.md?plain=1#L11-L17)|実行順と終了条件|5|[主資料 REMAINING.md](../../experiments/REMAINING.md)|
+|[`roadmap-L23`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/REMAINING.md?plain=1#L23-L32)|収納の静止画をどう選ぶか|8|[主資料 REMAINING.md](../../experiments/REMAINING.md)|
+|[`roadmap-908e9eca-L19`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/ROADMAP.md?plain=1#L19-L29)|着手順と判定|9|[関連 ROADMAP.md](../../experiments/ROADMAP.md)|
+|[`roadmap-908e9eca-L37`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/ROADMAP.md?plain=1#L37-L47)|何をもって「実験し尽くした」とするか|9|[関連 ROADMAP.md](../../experiments/ROADMAP.md)|
+|[`roadmap-908e9eca-L55`](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/experiments/ROADMAP.md?plain=1#L55-L61)|実用判定と終了判定|5|[関連 ROADMAP.md](../../experiments/ROADMAP.md)|
+
+</details>
 
 **関連文書**
 

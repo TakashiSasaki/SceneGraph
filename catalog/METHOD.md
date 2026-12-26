@@ -13,6 +13,20 @@ python -X utf8 catalog/query.py observations --where series=015 --search DINO --
 
 [選んだ行の記録](src/observations.tsv) は各分析項目と一対一です。ソースは収録版のGitの文書です。UTF-8で読み、1始まりの両端を含めて選択し、改行をLFで結び、末尾に改行を追加せずにSHA-256を計算します。検査は出典と本文の変更、記載した数字が選択範囲に含まれるかを確認します。数字の意味、分母、因果関係を自動で保証するものではありません。資料の更新で照合できなくなった場合は、元の見出しや表と照らして注記と範囲を再確認してください。
 
+### 報告内の表から値を取り出す
+
+「報告の表」で見出し、列名、セルの値を検索できます。各表の「この表をTSV保存」は表示している表の全行です。上部の「TSV保存」は検索に合った表の索引です。表計算ソフトで数式に変換されうる記号から始まる値には、ブラウザーで保存するときだけ先頭にアポストロフィを付けます。文字列やスコアの再分析には元の値を保つ次のコマンドが使えます。
+
+~~~powershell
+python -X utf8 catalog/query.py reports --where study=test --columns id,heading,fields
+python -X utf8 catalog/query.py --report test-L13 --where 比較=QにDを追加
+python -X utf8 catalog/query.py --report transfer-L9 --limit 2
+~~~
+
+[表の一覧](reports.md) は収録版のMarkdown文書内で、パイプ区切りの見出しと罫線があり、本文がパイプで始まる表が対象です。コードブロックは除きます。表の前後の注記は原文で参照してください。表の文字列は両端の空白を除き、記号やリンク、数値の表記を保持します。重複した列名がある場合、コマンドでは出現順に ` [1]`、` [2]` を付けます。ブラウザーで保存するTSVと `fields` は元の列名・列順です。
+
+表のIDは資料ID、関連文書ならパスの照合値の先頭8桁、見出し行番号で構成します。原文の変更で行番号も変わるため、記録には `url` またはカタログの収録版を含めてください。SHA-256は表の見出しから最後のデータ行までをLFで結び、末尾に改行を加えないUTF-8の値です。
+
 ## 何を1件と数えるか
 
 - **問い**は知りたい内容です。**分析資料**は一つの比較や診断のまとまりです。実験番号とは異なり、同じ資料が複数の問いに出てきます。たどる順番は編集上の推奨です。
@@ -76,6 +90,7 @@ python -X utf8 catalog/query.py runs --search box-requery --columns source,path,
 |[文書](docs.tsv)・[主要な原表と資料](tables.tsv)|報告・関連文書の正確なパス。CSV/TSVは見出しを除く行数と列、JSONLは行数と先頭のキー。Git上の3 MB未満の表が対象。空欄相当の `-` は未計測|
 |[全ファイル](files.tsv.gz)|収録時のパス、Git blob、サイズ、対応資料。`document` と `direct` は明示した対応。`pattern` は[実験名や保存場所の規則](src/file_routes.tsv)による分類。`directory` と `series` は近くの資料や実験全体を案内するだけで、個々のファイルがその分析で使われた保証はない|
 |[代表結果・前提](observations.tsv)|`study` は資料ID、`topic` は着眼点。`finding` は要約、`path`、`first`、`last`、`url` が根拠、`questions` は関連する問い|
+|[報告本文の表](reports.tsv)・[本文行](report-rows.tsv.gz)|`id` と `report` で対応。`fields` と `cells` は順序を持つJSON配列。`line` は元のMarkdownの1始まり行番号|
 |[画像群](cohorts.tsv)・[重複](overlap.tsv)・[入力明細](members.tsv.gz)|[画像の再利用](cohorts.md)を調べる。`cohort` と `source` と `row` が出典の行。`sha256` は元の画像ファイル、`crop_sha256` は切り出しファイル、`rgb_sha256` は復号した画素の照合値。未取得を `-` で示す。追加視点のみ[原画の索引](src/extra_views.tsv)を公開ZIPから取得|
 |[収納の設問](cases.tsv)・[重複除外](unique-answers.tsv)・[全掲載行](answers.tsv)|`question` と `condition` で対応付ける。後者は `family` も必要。`duplicate_of=all` は再掲。`line` と `graph_line` はそれぞれの圧縮JSONLを展開したときの1始まりの行番号。`answer` は保存時の判定オブジェクト|
 |[実行一覧](runs.tsv)・[公開分](src/archive_runs.tsv)・[手元の固定記録](src/workstation_runs.tsv)|実行別の `summary.json` を時点とハッシュで区別。公開ZIPの行は `source` から [配布一覧](packages.tsv) の `package` に結合|

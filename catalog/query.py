@@ -9,6 +9,7 @@ import sys
 import unicodedata
 from contextlib import contextmanager
 
+from report_tables import numbered_names
 from evidence import HERE, ROOT, LEDGER, compact, source
 
 COLLECTIONS = {
@@ -16,7 +17,7 @@ COLLECTIONS = {
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
     "conditions": "../" + LEDGER,
-    "observations": "observations.tsv",
+    "observations": "observations.tsv", "reports": "reports.tsv", "report-rows": "report-rows.tsv.gz",
     "cohorts": "cohorts.tsv", "overlap": "overlap.tsv", "members": "members.tsv.gz",
 }
 
@@ -106,11 +107,37 @@ def explain(key):
             print("  " + path)
 
 
+def report_data(key):
+    with content("reports", None) as (f, filename):
+        rows, _ = rows_and_keys(f, filename)
+        index = next((r for r in rows if r["id"] == key), None)
+    if not index:
+        raise ValueError("Unknown report table. See query.py reports --columns id,heading")
+    header = numbered_names(json.loads(index["fields"]))
+    with content("report-rows", None) as (f, filename):
+        rows, _ = rows_and_keys(f, filename)
+        data = [dict(zip(header, json.loads(r["cells"]), strict=True))
+                for r in rows if r["report"] == key]
+    if len(data) != int(index["rows"]):
+        raise ValueError(f"Check row count: {key}")
+    return data, header
+
+
+def emit(args, rows, fields, exact):
+    columns = args.columns.split(",") if args.columns else fields
+    matches = take(rows, fields, exact, args.search, columns, args.limit)
+    writer = csv.DictWriter(sys.stdout, fieldnames=columns, delimiter="\t", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(matches)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("collection", choices=COLLECTIONS, nargs="?", default="questions")
     parser.add_argument("--guide", metavar="ID", help="Print a question's ordered reading list")
-    parser.add_argument("--table", metavar="PATH", help="Filter a source table listed in tables.tsv")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--table", metavar="PATH", help="Filter a source table listed in tables.tsv")
+    mode.add_argument("--report", metavar="ID", help="Read a Markdown table listed in reports.tsv")
     parser.add_argument("--search", action="append", default=[], metavar="TERM", help="Substring. Repeat for AND")
     parser.add_argument("--where", action="append", default=[], metavar="COLUMN=VALUE", help="Exact match")
     parser.add_argument("--columns", help="Comma-separated projection")
@@ -122,13 +149,13 @@ def main(argv=None):
     exact = dict(x.split("=", 1) for x in args.where)
     if len(exact) != len(args.where) or args.limit < 0:
         parser.error("Use distinct column names and a nonnegative limit")
-    with content(args.collection, args.table) as (f, filename):
-        rows, fields = rows_and_keys(f, filename)
-        columns = args.columns.split(",") if args.columns else fields
-        matches = take(rows, fields, exact, args.search, columns, args.limit)
-        writer = csv.DictWriter(sys.stdout, fieldnames=columns, delimiter="\t", lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(matches)
+    if args.report:
+        data, fields = report_data(args.report)
+        emit(args, data, fields, exact)
+    else:
+        with content(args.collection, args.table) as (f, filename):
+            data, fields = rows_and_keys(f, filename)
+            emit(args, data, fields, exact)
 
 
 if __name__ == "__main__":

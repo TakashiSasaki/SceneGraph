@@ -81,6 +81,26 @@ class Catalog(unittest.TestCase):
                 if frag and key.endswith(".md"):
                     self.assertIn(f'id="{frag}"', self.out[key].decode(), f"{file} -> {url}")
 
+    def test_report_tables(self):
+        from report_tables import by_table, cells, collect, numbered_names
+        reports = self.d["reports"]
+        data = by_table(self.d["report_rows"])
+        self.assertCountEqual(data.keys(), (r["id"] for r in reports))
+        self.assertEqual(sum(len(v) for v in data.values()), len(self.d["report_rows"]))
+        self.assertEqual(data["test-L13"][1][1:3], ["6→9", "14→14"])
+        self.assertEqual(len(numbered_names(["Q", "両端", "G", "両端"])), 4)
+        self.assertEqual(len(set(numbered_names(["Q", "両端", "G", "両端"]))), 4)
+        self.assertEqual(cells("|a||b|"), ["a", "", "b"])
+        for r in reports:
+            self.assertEqual(len(data[r["id"]]), r["rows"])
+            self.assertEqual(len(json.loads(r["fields"])), r["columns"])
+            self.assertTrue(all(len(x) == r["columns"] for x in data[r["id"]]))
+        doc = dict(study="x", path="a.md", role="主資料", title="report")
+        with self.assertRaisesRegex(ValueError, "fields"):
+            collect({"a.md": b"|x|y|\n|--|--|\n|1|\n"}, [doc], "v", "local")
+        self.assertEqual(collect({"a.md": b"~~~\n|x|y|\n|--|--|\n|1|2|\n~~~"},
+                                 [doc], "v", "local"), ([], []))
+
     def test_study_notes(self):
         notes = self.d["observations"]
         self.assertCountEqual((x["study"] for x in notes), (x["id"] for x in self.d["studies"]))
@@ -188,6 +208,10 @@ class Catalog(unittest.TestCase):
         self.assertIn("A-OGD-PG", cli("--table", "experiments/015/replication/reports/test/conditions.tsv",
                                       "--where", "view=first", "--where", "scope=all"))
         self.assertIn("INDEPENDENT.md", cli("--guide", "add"))
+        self.assertIn("14→14", cli("--report", "test-L13", "--where", "比較=QにDを追加"))
+        self.assertIn("正方向／逆方向 [2]", cli("--report", "transfer-L9"))
+        with self.assertRaisesRegex(ValueError, "Unknown report"):
+            cli("--report", "not-a-report")
         self.assertIn("実験", cli("questions", "--search", "実験"))
         rows = cli("answers", "--where", "question=p24-where", "--columns", "condition,answer")
         self.assertEqual(len(list(csv.DictReader(io.StringIO(rows), delimiter="\t"))), 26)

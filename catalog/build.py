@@ -9,6 +9,7 @@ from collections import Counter
 from urllib.parse import quote
 
 import cohorts
+import report_tables
 from capture import HERE, tsv
 from evidence import BASE, GITHUB, KINDS, LEDGER, SCENES, SCENE_3D, SUBSETS, check, compact, git, make
 
@@ -64,7 +65,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "## 分析を始めるとき",
@@ -109,6 +110,39 @@ def overview(d, studies):
               "手元だけにある集計、集計なし、公開済みを区別します。"
               "解析の再現には [収録方法と検算](METHOD.md) を参照してください。"]
     return "\n".join(lines)
+
+
+def report_index(d, studies):
+    tabs = d["reports"]
+    groups = {}
+    for r in tabs:
+        groups.setdefault(r["study"], []).append(r)
+    intro = [
+        "# 報告の中の表を探す", "",
+        "[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ "
+        "[行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ " + start(d), "",
+        f"報告・計画・追試の文書{len(set(r['path'] for r in tabs))}件から"
+        f"{len(tabs):,}表、本文{len(d['report_rows']):,}行を収録。"
+        "このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。"
+        "検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。", "",
+        "予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。", "",
+        "~~~powershell", "python -X utf8 catalog/query.py reports --where study=test --columns id,heading,fields",
+        "python -X utf8 catalog/query.py --report test-L13", "~~~", "",
+    ]
+    blocks = []
+    for num in dict.fromkeys(s["series"] for s in studies.values()):
+        items = [s for s in studies.values() if s["series"] == num and s["id"] in groups]
+        if not items:
+            continue
+        blocks.extend([f'<a id="r-{num}"></a>', "", "## " + label(num), "",
+                       "|分析資料|表数|行数|主な見出し|", "|---|---:|---:|---|"])
+        for s in items:
+            entries = groups[s["id"]]
+            names = list(dict.fromkeys(x["heading"] for x in entries))
+            titles = " ／ ".join(names[:2]) + (" ほか" if len(names) > 2 else "")
+            blocks.append(f"|{study_link(s)}|{len(entries)}|{sum(x['rows'] for x in entries)}|{clean(titles)}|")
+        blocks.append("")
+    return "\n".join(intro + blocks)
 
 
 def observation_link(row):
@@ -181,6 +215,14 @@ def series_page(num, d, qmap):
             fields = " ".join(headers[:16]) + (" …" if len(headers) > 16 else "")
             path = p.removeprefix("experiments/" + num + "/").removeprefix(num + "/")
             lines.append(f'|{link(p, path, "../../")}|{data["rows"]}|`{clean(fields)}`|')
+        related = [r for r in d["reports"] if r["study"] == s["id"]]
+        if related:
+            lines += ["", f'<details><summary>報告の表を開く　{len(related)}表</summary>', "",
+                      "|表のID|見出し|行数|掲載文書|", "|---|---|---:|---|"]
+            for r in related:
+                lines.append(f'|[`{r["id"]}`]({r["url"]})|{clean(r["heading"])}|{r["rows"]}|'
+                             f'{link(r["path"], r["role"] + " " + r["path"].split("/")[-1], "../../")}|')
+            lines += ["", "</details>"]
         if s["docs"][1:]:
             lines += ["", "**関連文書**", ""] + [
                 "- " + link(p, titles[p], "../../") + "　`" + p.split("/")[-1] + "`" for p in s["docs"][1:]]
@@ -229,12 +271,14 @@ def generate(d):
     doc("README.md", overview(d, studies))
     doc("questions.md", guide(d, studies))
     doc("observations.md", findings(d, studies))
+    doc("reports.md", report_index(d, studies))
     doc("cases.md", case_page(d))
     doc("cohorts.md", cohorts.overview(d["cohorts"], d["overlap"], studies))
     for num in sorted({s["series"] for s in studies.values()}):
         doc(f"series/{num}.md", series_page(num, d, qs))
-    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations"):
+    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports"):
         files[k + ".tsv"] = table(d[k])
+    files["report-rows.tsv.gz"] = zipped(table(d["report_rows"]))
     files["unique-answers.tsv"] = table([a for a in d["answers"] if a["duplicate_of"] == "-"])
     for k in ("files", "members"):
         files[k + ".tsv.gz"] = zipped(table(d[k]))
@@ -245,8 +289,8 @@ def generate(d):
     ])
     template = (HERE / "src" / "template.html").read_text(encoding="utf-8")
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
-    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members")}
-    view.update(scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
+    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows")}
+    view.update(reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
     data = compact(view).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     packed = base64.b64encode(files["files.tsv.gz"]).decode("ascii")
