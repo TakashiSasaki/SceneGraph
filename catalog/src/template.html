@@ -269,7 +269,7 @@ const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
 const names = {questions:"問い",studies:"分析資料",comparisons:"画像別比較",output_sets:"016の出力",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
-const hints = {output_sets:"例　本棚　storage-v1　DINO　R3-Q　未出力",comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
+const hints = {output_sets:"例　本棚　storage-v1　DINO　R3-Q　未出力",comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、工程名、配布元、集計後の更新で検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -331,7 +331,7 @@ function searchable(x,t){
         chain=[statusName(x.status),modelNames(x.models),...fields(x.studies).map(k=>S.get(k).name),
                ...fields(x.questions).map(k=>Q.get(k).question)].join(" ");
     }else if(t==="runs"){
-        chain=scope(x)+S.get(x.study).name;
+        chain=scope(x)+S.get(x.study).name+" "+timedParts(x).map(p=>p.stage).join(" ")+(journalFor(x)?.later_events?" 集計後 更新":"");
     }else if(t!=="files"&&x.study){
         chain=S.get(x.study).name;
     }else if(t!=="files"&&x.studies){
@@ -436,6 +436,7 @@ function questionView(q){
     if(destination)view+='<div class="actions">'+jump("comparisons",destination,series(destination.slice(0,3))+" ／ 同じ画像で2方式を比較 →","btn")+'</div>';
     if(Object.hasOwn(outputNav,q.id))view+='<div class="actions">'+outputLink(outputNav[q.id],"016　出力の内訳を確認　"+outputNav[q.id]+" →")+'</div>';
     if(q.id==="sampling")view+=samplingView();
+    if(["cost","gaps","grid"].includes(q.id))view+=timingLinks(q.id);
     if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
     if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
     const next=conditionList("questions",q.id,"関連する条件を絞り込む");
@@ -498,6 +499,48 @@ function tableView(x){
       '<div class="rule"></div>'+note("行数は標本数と異なります。TSV・CSV は見出しを除くレコード、JSONL は空でない行を数えます。— は集計対象外です。")+
       '<h2>分析の入口</h2>'+studies(fields(x.studies));
 }
+function journalFor(x){
+    return D.journals.find(a=>a.source===x.source&&a.path===x.path);
+}
+function timedParts(x){
+    return D.timings.filter(a=>a.source===x.source&&a.path===x.path);
+}
+function journalView(x){
+    const a=journalFor(x);
+    if(!a)return "";
+    const parts=timedParts(x).sort((a,b)=>(b.measured?b.total_us:0)-(a.measured?a.total_us:0));
+    const seconds=v=>v==="-"?"—":(v/1e6).toLocaleString("ja-JP",{maximumFractionDigits:3});
+    let h='<h2>公開ログの末尾　'+tag(a.selected?"この設定の最終公開版":"以前の公開版")+'</h2>';
+    if(!a.events)return h+note("集計のイベント数は0件です。所要時間を比較できる履歴はありません。");
+    h+=note("最終タスク記録　"+a.last_task_utc.slice(0,19).replace("T"," ")+" UTC")+
+      table(["記録時点","登録","完了","未終了","試行開始"],
+        [["集計時",a.summary_tasks,a.summary_finished,a.summary_open,a.summary_attempts],
+        ["履歴末尾",a.tasks,a.finished,a.open,a.starts]])+
+      (a.later_events||a.extra_attempts||a.extra_ends?warning("集計後に"+nfmt(a.later_tasks)+"件のタスクが更新されています。試行開始が"+nfmt(a.extra_attempts)+"件、終了が"+nfmt(a.extra_ends)+"件増えました。"):note("集計から後の追加記録はありません。"));
+    if(a.unclosed)h+=warning("終了が記録されていない試行　"+nfmt(a.unclosed)+"件");
+    h+='<h2>工程別の試行時間</h2>'+
+        table(["工程","開始","終了","計時あり","延べ秒","中央値（秒）","95%点（秒）","未終了タスク"],
+          parts.map(p=>[p.stage,nfmt(p.starts),nfmt(p.ends),nfmt(p.measured),seconds(p.total_us),seconds(p.median_us),seconds(p.p95_us),nfmt(p.open)]))+
+        note("再試行や失敗を含め、所要時間を記録した試行だけを集計。未計測は「—」です。起動・待ち時間やGPU稼働率の評価には個別のログも必要です。")+
+        '<div class="actions">'+jump("questions","cost","時間を使った工程を調べる →","btn")+link("catalog/journals.md","集計の範囲と検算")+'</div>';
+    return h;
+}
+function timingLinks(id){
+    let t=[],h="";
+    if(id==="gaps"){
+        t=D.journals.filter(p=>p.selected&&(p.later_events||p.extra_attempts||p.extra_ends)).map(p=>[p,p.name+"　未終了 "+p.summary_open+" → "+p.open]);
+        h='<h2>集計後に記録がある実行</h2>'+note("収録時点までの変化です。現在の稼働状況は実行ログで確認してください。");
+    }else{
+        const v=D.timings.filter(p=>p.selected&&p.measured&&(id!=="grid"||p.name.startsWith("scope-grid-")));
+        const total=v.reduce((a,b)=>a+b.total_us,0), rel=v.filter(p=>p.stage==="relationships").reduce((a,b)=>a+b.total_us,0);
+        if(!v.length||!total)return "";
+        h='<h2>'+(id==="grid"?"scope-grid の工程別記録":"公開ログで時間を使った工程")+'</h2>'+
+           note("試行時間の合計 "+(total/3.6e9).toFixed(1)+" 時間のうち、relationships が "+(100*rel/total).toFixed(1)+"% です。失敗と再試行を含みます。処理件数が異なるので、実行名から工程ごとの件数と中央値を確認してください。")+
+           note("延べ時間の長い上位5件です。GPU稼働時間や精度は別途確認が必要です。");
+        t=v.sort((a,b)=>b.total_us-a.total_us).slice(0,5).map(p=>[p,p.name+" ／ "+p.stage+"　"+(p.total_us/3.6e9).toFixed(1)+" h"]);
+    }
+    return h+'<div class="actions">'+t.map(([p,label])=>jump("runs",key(p,"runs"),label,"btn")).join("")+link("catalog/journals.md","集計時点と各工程の時間")+'</div>';
+}
 function runView(x){
     const pub=x.archive!=="-", val=k=>x[k]==="-"?"—":nfmt(x[k]);
     let out=heading("実行記録",x.path.split("/").at(-2),tag(scope(x),pub?"go":"warn"))+
@@ -507,7 +550,7 @@ function runView(x){
         out+='<h2>同じ実行の収録時点</h2>'+
             note("日付が新しい順に表示します。同じ設定で得た時点別の記録です。件数を合算しないでください。")+
             '<div class="actions">'+history.map(r=>{
-                const line=(r.latest?"最新　":"以前　")+r.utc.substring(0,16).replace("T"," ")+" UTC　"+scope(r)+"　未終了 "+nfmt(r.open);
+                const line=(r.latest?"最新　":"以前　")+r.utc.substring(0,16).replace("T"," ")+" UTC　"+scope(r)+"　集計時の未終了 "+nfmt(r.open);
                 return r===x?tag(line,"go"):jump("runs",key(r,"runs"),line,"btn");
             }).join("")+'</div>';
     }
@@ -518,6 +561,7 @@ function runView(x){
           stats([["論理タスク",val("tasks")],["試行",val("attempts")],["完了",val("finished")],["再利用",val("reused")],["前段失敗",val("upstream_failed")],["その他の状態",val("open")]])+
           '<h2>出力の内訳</h2>'+table(["ok","invalid","truncated","その他・保留"],[[val("ok"),val("invalid"),val("truncated"),val("other")]])+
           warning("ok はタスク側の出力判定です。物体の正解数や検索の成功数とは異なります。対象外の工程が残る場合もあり、未終了の件数だけでは実行状況は分かりません。");
+        out+=journalView(x);
     }else if(x.record_type==="events"){
         const r=D.extra_records.find(z=>z.path===x.evidence_path);
         out+='<h2>タスク履歴から再集計</h2>'+

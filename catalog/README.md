@@ -4,7 +4,7 @@
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
-**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
+**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
 
 [動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)
 
@@ -121,10 +121,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|94|349|4,033|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|36|95|610|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|36|95|614|
 
 ## 収録範囲
 
-[収録した版 b5419312](https://github.com/TakashiSasaki/SceneGraph/tree/b5419312433e027adaf0bbcc9ca2114858c27b94) の `experiments/` と `reproduce/` の全 31,443 ファイル、うち 574 文書。[分析用の表・資料](tables.tsv)は 456 件です。公開データは [144 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 0f1ca419](https://github.com/TakashiSasaki/SceneGraph/tree/0f1ca419545c799575e9ad114495ebb2d949e0de) の `experiments/` と `reproduce/` の全 31,447 ファイル、うち 574 文書。[分析用の表・資料](tables.tsv)は 456 件です。公開データは [144 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

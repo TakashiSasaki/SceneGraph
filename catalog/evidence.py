@@ -20,6 +20,7 @@ import early_benchmark
 import record_index
 import examples
 import ledgers
+import journal_index
 import report_tables
 from capture import HERE, ROOT
 
@@ -464,5 +465,6 @@ def make(rev, fetch=False):
     result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
     result.update(early_benchmark.collect(files, blobs, trial_links, studies))
     result.update(record_index.collect(runs,packages))
+    result.update(journal_index.collect(runs, source, assets['files'].keys()))
     result.update(lineage.attach(trial_links, assets['files'].keys(), result['scores'], blobs))
     return result

@@ -12,6 +12,7 @@ import cohorts
 import condition_index
 import early_benchmark
 import examples
+import journal_index
 import report_tables
 from capture import HERE, tsv
 from evidence import BASE, GITHUB, KINDS, LEDGER, SCENES, SCENE_3D, SUBSETS, check, compact, git, make
@@ -69,7 +70,7 @@ def overview(d, studies):
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
         "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
-        "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
+        "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
         "同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)", "",
@@ -194,7 +195,7 @@ def version_page(d):
     repeated = [x for x in latest if x["versions"]>1]
     by_type = Counter(x["record_type"] for x in latest)
     lines = ["# 実行記録の版と公開範囲", "", "[カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ "
-             "[時点別の全記録](runs.tsv) ｜ [016の出力と未出力](records.md) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)", "",
+             "[時点別の全記録](runs.tsv) ｜ [集計からログ末尾への変化](journals.md) ｜ [016の出力と未出力](records.md) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)", "",
              f"実行記録{len(runs):,}件のうち、設定ファイルが同じで収録時点が複数あるものは{len(repeated)}組です。"
              f"最も新しい記録を残すと{len(latest):,}件です。設定が違えば同名でも別々にしています。"
              "条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。", "",
@@ -294,6 +295,8 @@ def guide(d, studies):
             lines += ["[箱の候補と応答の状態を2方式で比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/requery/view.html) "
                       "／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)", ""]
+        if q["id"] in {"cost","grid","gaps"}:
+            lines += ["[集計後の変化と、時間を使った工程を確認する](journals.md)", ""]
         if q["id"] == "sampling":
             lines += ["[6選択法と収録別のコマの重複](sampling.md)", ""]
         if q["id"] == "reuse":
@@ -850,6 +853,7 @@ def generate(d):
     doc("questions.md", guide(d, studies))
     doc("examples.md", example_page(d))
     doc("versions.md", version_page(d))
+    doc("journals.md", journal_index.page(d))
     files["latest-runs.tsv"] = table([r for r in d["runs"] if r["latest"]])
     doc("observations.md", findings(d, studies))
     doc("reports.md", report_index(d, studies))
@@ -858,7 +862,7 @@ def generate(d):
     doc("cohorts.md", cohorts.overview(d["cohorts"], d["overlap"], studies))
     for num in sorted({s["series"] for s in studies.values()}):
         doc(f"series/{num}.md", series_page(num, d, qs))
-    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports", "sampling", "examples"):
+    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "journals", "timings", "cohorts", "overlap", "observations", "reports", "sampling", "examples"):
         files[k + ".tsv"] = table(d[k])
     for src, name in (("series_batches","early-batches"), ("descriptions","descriptions"),
                       ("scored_images","scored-images"), ("score_methods","score-methods"),

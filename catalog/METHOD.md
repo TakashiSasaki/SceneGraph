@@ -255,6 +255,8 @@ python -B -X utf8 catalog/build.py --check --current
 ~~~powershell
 # 新しい公開データを含むZIP一式がある場合。--write を外すと照合だけ
 python -B -X utf8 catalog/capture.py --archives .local/evidence --hash-zips --write
+python -B -X utf8 catalog/journal_check.py --archives .local/evidence --write
+python -B -X utf8 catalog/record_proof.py --archives .local/evidence --write
 # 元の実行端末で、手元の実行状態も更新したい場合だけ
 python -B -X utf8 catalog/capture.py --local --write
 python -B -X utf8 catalog/build.py --refresh HEAD
@@ -262,3 +264,15 @@ python -B -X utf8 catalog/build.py --check --current
 ~~~
 
 実行中の台帳は記録時刻が揃わないことがあります。新しい集計は公開用の固定版と比較し、差がある場合にどちらを分析するか決めます。過去のカタログの版はGitのコミットでたどれます。
+
+## 処理時間と集計後の変化を調べる
+
+[試行時間と履歴末尾](journals.md)は公開ZIPに共通形式の集計がある実行を対象にしています。通常の閲覧にはダウンロードや再推論は必要ありません。[収録された各集計](src/archive_runs.tsv)を対応するZIPと突き合わせるには、次を実行します。
+
+~~~powershell
+python -B -S -X utf8 catalog/journal_check.py --archives .local/downloads --hash-zips
+~~~
+
+[検算コード](journal_check.py)が索引のハッシュ、参照したタスク・試行ファイルの長さとハッシュ、イベントの連番を照合します。集計ファイルが指すイベント数までのタスク状態と出力内訳を再構成し、その後も最後のイベントまで読みます。完了と再利用の記録は、選択した試行の開始・終了、元タスク、結果を確認します。途中で終わった試行には時間を補いません。[終端の記録](src/journal_ends.tsv)と[工程ごとの原表](src/journal_stages.tsv)に、配布ファイルや実行の設定を[対応付け](journal_index.py)ています。
+
+過去の `summary.json` を修正せず、`runs.tsv` は集計時点を保持しています。計時の比較は `timings.tsv` の `selected=1` から始めてください。`duration_s` を記録していない終了試行は `ends` に含み、`measured` からは除いています。別の設定で過去の処理を取り込んだ場合など、実行間の試行の独立性は保証されません。装置の稼働率・待ち時間やモデルの起動回数は、この表だけでは推定できません。

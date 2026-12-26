@@ -15,6 +15,7 @@ from report_tables import numbered_names
 from evidence import HERE, ROOT, LEDGER, compact, source
 
 COLLECTIONS = {
+    "journals": "journals.tsv", "timings": "timings.tsv",
     "latest-runs": "latest-runs.tsv", "auxiliary": "src/archive_other.tsv",
     "examples": "examples.tsv", "example-rows": "example-rows.tsv.gz",
     "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",

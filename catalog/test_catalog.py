@@ -442,6 +442,46 @@ class Catalog(unittest.TestCase):
         cfg[1]["sha256"]="d"*64
         self.assertEqual(len(list(merge_copies([a,b],cfg,[],assets))),2)
 
+    def test_journal_tail_and_time(self):
+        rows = self.d["journals"]
+        self.assertEqual(len(rows),len(source("archive_runs")))
+        self.assertEqual(sum(t["primary"] for t in rows),sum(r["record_type"]=="summary" and
+                         r["archive"]!="-" for r in self.d["runs"]))
+        latest = [a for a in rows if a["selected"]]
+        self.assertEqual(len(latest),len({t["registration_sha256"] for t in rows}))
+        tum = next(r for r in rows if r["path"].endswith("/k2_rank/.local/runs/tum-v1/summary.json"))
+        self.assertEqual((tum["summary_open"],tum["open"],tum["later_events"],tum["extra_ends"]),(12,0,24,12))
+        self.assertEqual((tum["summary_finished"],tum["finished"]),(40,52))
+        old = next(r for r in rows if r["source"]=="016-replications" and r["name"]=="bin-wisdom-transfer-v1")
+        self.assertEqual((old["extra_attempts"],old["extra_ends"],old["unclosed"]),(2,1,1))
+        times = [a for a in self.d["timings"] if a["selected"]]
+        for k in ("tasks","starts","ends","open","ok","unclosed"):
+            self.assertEqual(sum(r[k] for r in latest),sum(a[k] for a in times))
+        self.assertTrue(any(r["measured"]<r["ends"] for r in self.d["timings"]))
+        self.assertIn("未計測",self.out["journals.md"].decode())
+
+    def test_journal_checks(self):
+        from journal_check import analyze, timing
+        s = dict(run_id="test",events=1,logical_tasks=1,states={"pending":1},
+                 outcomes={"pending":1},attempts=0,attempt_ends=0)
+        task = dict(task_id="k",stage="abc",event_seq=1,state="pending",utc="a")
+        done = dict(task,event_seq=2,state="finished",outcome="ok",selected_attempt_id="p")
+        events = [dict(task_id="k",attempt_id="p",event="start"),
+                  dict(task_id="k",attempt_id="p",event="end",duration_s=1.5,outcome="ok")]
+        tail, parts = analyze(s,[task,done],events)
+        self.assertEqual((tail["later_tasks"],tail["extra_attempts"],tail["open"]),(1,1,0))
+        self.assertEqual(parts[0]["total_us"],1500000)
+        self.assertEqual(timing([("ok",None)])["total_us"],"-")
+        self.assertEqual(timing([("ok",v) for v in range(1,21)])["p95_us"],19)
+        with self.assertRaisesRegex(ValueError,"orphan"):
+            analyze(s,[task,done],events[1:])
+        with self.assertRaisesRegex(ValueError,"event gap"):
+            analyze(s,[task,dict(done,event_seq=3)],events)
+        with self.assertRaisesRegex(ValueError,"wrong selected"):
+            analyze(s,[task,dict(done,selected_attempt_id="x")],events)
+        with self.assertRaisesRegex(ValueError,"state mismatch"):
+            analyze(dict(s, states={"changed":1}),[task,done],events)
+
     def test_snapshot_versions(self):
         from ledgers import journal
         runs = self.d["runs"]
@@ -658,6 +698,7 @@ class Catalog(unittest.TestCase):
         for command in ((HERE / "METHOD.md").read_text(encoding="utf8").splitlines() +
                             self.out["conditions.md"].decode().splitlines() +
                             self.out["images.md"].decode().splitlines() +
+                            self.out["journals.md"].decode().splitlines() +
                             self.out["records.md"].decode().splitlines()):
             if command.startswith("python -X utf8 catalog/query.py "):
                 with self.subTest(command=command):
