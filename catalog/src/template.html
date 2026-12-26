@@ -31,6 +31,24 @@ select,.btn{border:1px solid #c2d0ce;border-radius:7px;font-size:14px;padding:7p
 #detail .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #mode{font-size:13px;padding:6px 8px;min-height:34px}
 nav{display:flex;gap:clamp(12px,1.05vw,22px);overflow:auto;scrollbar-width:thin}
+@media(min-width:1100px){nav{display:grid;grid-template-columns:repeat(7,max-content);column-gap:clamp(24px,3vw,60px);row-gap:0}nav button{justify-self:start;padding:6px 0 8px;font-size:14px}}
+@media(min-width:1400px){nav{display:flex;justify-content:space-between;gap:4px}nav button{font-size:13px;gap:4px}nav small{padding:2px 4px;font-size:11px}}
+.armGuide{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px}
+.armGuide div{flex:1 1 235px;min-width:0}
+.armGuide b{margin-right:.7em;color:var(--teal)}
+.armGuide div+div b{color:#9e5a17}
+#earlyHost select,#earlyHost label,.sideBySide>div{max-width:100%;min-width:0}
+#earlyHost select{width:100%;display:block;text-overflow:ellipsis;color:var(--ink);margin-top:4px}
+#earlyHost .selectors,.sideBySide{display:flex;flex-wrap:wrap;gap:13px;margin:14px 0}
+#earlyHost label{flex:1 1 170px;font-size:13px;color:var(--sub)}
+#earlyHost .path{overflow-wrap:anywhere;display:block}
+#earlyHost .actions{margin:12px 0}
+.sideBySide>div{flex:1 1 225px;border:1px solid var(--line);padding:15px;border-radius:10px}
+.sideBySide>div:first-child{border-top:3px solid var(--teal)}
+.sideBySide>div:last-child{border-top:3px solid #bc7130}
+.sideBySide>div select{font-size:13px}
+#earlyHost .rawEntry{padding:8px 0}
+#earlyHost .rawEntry details{font-size:13px}
 nav button{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--sub);border-bottom:3px solid transparent;padding:9px 0 12px;font-weight:650}
 nav button[aria-current]{color:var(--teal);border-color:var(--teal)}
 nav small,.tag{border-radius:5px;padding:2px 7px;font-size:12px;line-height:1.6;background:#edf1f0;color:var(--sub);font-weight:600}
@@ -221,6 +239,7 @@ footer{padding:24px 0 36px;display:flex;gap:18px;justify-content:space-between}
 </main>
 <div id="notice" role="status"></div>
 <script id="data" type="application/json"><!--DATA--></script>
+<script id="earlyData" type="application/octet-stream"><!--EARLY--></script>
 <script id="trialData" type="application/octet-stream"><!--TRIALS--></script>
 <script id="panel" type="application/octet-stream"><!--PANEL--></script>
 <script id="paths" type="application/octet-stream"><!--PATHS--></script>
@@ -238,8 +257,8 @@ for(const s of D.studies){
 const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
-const names = {questions:"問い",studies:"分析資料",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
-const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
+const names = {questions:"問い",studies:"分析資料",comparisons:"画像別比較",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
+const hints = {comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -309,6 +328,7 @@ function searchable(x,t){
     normCache.set(x,s);return s;
 }
 const filterFields={
+    comparisons:[["series","実験",series],["cohort","対象"]],series_batches:[["series","実験",series],["model","モデル"],["purpose","目的"],["mode","方式"]],
     questions:[],studies:[["series","実験",series],["kind","区分"],["topic","着眼点"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
     reports:[["series","実験",series],["role","主資料・関連"]],cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"],["edition","収録時点"]],packages:[["release","リリース"]],
     goals:[],conditions:[["experiment","実験",series],["status","状態",v=>statusName(v)],["cohort","対象"],["family","系列"],["goals","目的",v=>v+"　"+Goal.get(v).purpose],["questions","問い",v=>Q.get(v).question]],files:[["series","実験",series],["extension","拡張子"]]
@@ -347,6 +367,8 @@ function controls(){
 }
 function summary(x,t){
     switch(t){
+        case "comparisons":return [series(x.series)+"　"+x.cohort+"　"+fields(x.methods).length+"方式",x.name];
+        case "series_batches":return [x.id+"　"+x.purpose+"　"+nfmt(x.records)+"件",x.model+" ／ "+x.mode+(present(x.candidate)?" ・ "+x.candidate:"")+"　"+x.batch];
         case "reports":return [series(x.series)+"　"+x.id+"　"+x.rows+"行",x.heading];
         case "cohorts":return [x.cohort+"　"+(x.files?nfmt(x.files)+"種類のファイル":nfmt(x.rgbs)+"種類のRGB"),x.name];
         case "questions":return [x.area,x.question];
@@ -395,6 +417,8 @@ function questionView(q){
     let view=heading(q.area,q.question,tag(q.studies.length+" 項目","go"))+lead(q.point)+
       '<div class="mainlink"><div><b>まず読む　'+series(s.series)+'</b>'+link(s.primary,s.name)+'</div>'+jump("studies",s.id,"原表を選ぶ →","go-btn")+'</div>';
     if(["desk","add","last-seen","requery","format"].includes(q.id))view+=boxViewer();
+    const destination=({qwen:"015-test",gemma:"014-dev40",add:"015-test",dino:"013-dev40",still:"015-test",direction:"015-test","all-models":"013-dev40",relay:"014-dev40",input:"008-dev40","dino-words":"005-dev40","open-caption":"014-dev40",format:"014-dev40","detect-name":"013-dev40",pool:"015-test"})[q.id];
+    if(destination)view+='<div class="actions">'+jump("comparisons",destination,series(destination.slice(0,3))+" ／ 同じ画像で2方式を比較 →","btn")+'</div>';
     if(q.id==="sampling")view+=samplingView();
     if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
     if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
@@ -420,6 +444,7 @@ function studyView(s){
     let view=heading(series(s.series),s.name,tag(s.kind,"go"))+resultView(s)+lead(s.reading)+
             '<div class="mainlink"><div><b>主な報告・手順</b>'+link(s.primary,documentByPath.get(s.primary).title)+'</div></div>'+
             '<h2>開くデータ</h2>'+s.tables.map(p=>file(p)).join("");
+    view+=entryPoints(s);
     if(["desk-i5","requery"].includes(s.id))view+=boxViewer();
     view+=reportLinks(D.reports.filter(r=>r.study===s.id));
     if(s.docs.length>1)view+='<h2>関連文書</h2>'+s.docs.slice(1).map(p=>file(p,documentByPath.get(p).title,false)).join("");
@@ -627,9 +652,9 @@ async function showCondition(x){
            '<div class="actions"><select id="imageSelect" aria-label="画像と判定">'+rows.map((r,i)=>
             '<option value="'+i+'">'+esc(r.image_id+"　"+statusName(r.status)+(r.different_views?"　判定差あり":""))+'</option>').join("")+'</select></div><div id="trialBody"></div>';
         const select=$("imageSelect");
-        const start=rows.findIndex(r=>r.different_views);
+        const start=state.image?rows.findIndex(r=>r.image_id===state.image):rows.findIndex(r=>r.different_views);
         if(start>=0)select.selectedIndex=start;
-        const render=()=>{$("trialBody").innerHTML=trialView(rows[select.selectedIndex])};
+        const render=()=>{const r=rows[select.selectedIndex];$("trialBody").innerHTML=trialView(r);state.image=r.image_id;saveHash()};
         select.addEventListener("change",render);
         render();
     }catch{
@@ -663,8 +688,205 @@ function trialView(r){
     return v;
 }
 
+const pairLabels={both:"両方",left_only:"左だけ",right_only:"右だけ",neither:"どちらも該当せず"};
+const pairMetrics={hit:"選んだ関係の回収",both:"両端の物体がそろう",reverse:"逆方向の判定"};
+const present=v=>v!==undefined&&v!==null&&v!=="-"&&v!=="";
+const sourceImages=new Map(D.scored_images.map(x=>[x.image_id,x]));
+function entryPoints(s){
+    const batches=D.series_batches.filter(x=>x.study===s.id), matches=D.comparisons.filter(x=>x.study===s.id);
+    if(!batches.length&&!matches.length)return "";
+    return '<div class="actions">'+matches.map(x=>jump("comparisons",x.id,x.cohort+"で比較 →","btn")).join("")+
+        (batches.length?'<button class="btn" data-batch-series="'+s.series+'">実行設定 '+batches.length+' 区分 →</button>':"")+'</div>';
+}
+function imgSource(x){
+    return (x.package==="git"?link(x.path,"対象の画像"):jump("packages",x.package,"画像を含む公開ZIP"))+
+        "　"+link(x.target_source,"対象の注釈")+'<span class="path">'+esc(x.path)+'</span>';
+}
+const options=(pairs,value)=>pairs.map(([v,title])=>'<option value="'+esc(v)+'"'+(v===value?" selected":"")+'>'+esc(title)+'</option>').join("");
+function picker(id,label,items,value){
+    return '<label>'+esc(label)+'<select id="'+id+'">'+options(items,value)+'</select></label>';
+}
+function earlyView(x,t){
+    const group=t==="series_batches";
+    return heading(series(x.series)+" ／ "+(group?x.purpose:x.cohort),
+        group?x.model+" ・ "+x.mode:x.name,tag(group?x.id:fields(x.methods).length+"方式","go"))+
+        (group?note(x.batch+(present(x.candidate)?"　候補・前段 "+x.candidate:"")+(present(x.max_tokens)?"　上限 "+x.max_tokens+" トークン":""))+
+        stats([["保存記録",nfmt(x.records)],["画像ID",x.source_ids],["元画像の種類",x.source_images]])+
+        note("集計単位　"+x.units+"　／　"+x.statuses):"")+
+        warning(x.note)+'<div id="earlyHost">'+note("画像別の記録を照合しています…")+'</div>'+
+        '<h2>資料と集計方法</h2><div class="actions">'+jump("studies",x.study,"分析資料と解釈","btn")+
+        (group?D.comparisons.filter(y=>y.series===x.series).map(y=>jump("comparisons",y.id,y.cohort+"で比較","btn")).join(""):
+        x.series!=="015"?'<button class="btn" data-batch-series="'+x.series+'">実行設定を見る</button>':"")+link("catalog/images.md","読み方・抽出例")+'</div>';
+}
+let earlyPromise;
+async function earlyData(){
+    if(!earlyPromise)earlyPromise=payload("earlyData").then(raw=>{
+        const data={};
+        for(let [k,{columns,rows}] of Object.entries(JSON.parse(raw))){
+            data[k]=rows.map(cells=>Object.fromEntries(columns.map((name,i)=>[name,cells[i]])));
+        }
+        data.byPath=new Map(data.early.filter(r=>r.part==="-").map(r=>[r.path,r]));
+        data.described=new Map(data.descriptions.map(r=>[r.path,r]));
+        return data;
+    });
+    return earlyPromise;
+}
+function shortTrial(r){
+    return [r.image_id,r.group!=="-"?"組 "+r.group:"",r.candidate!== "-"?r.candidate:"",r.swap!=="-"?"swap "+r.swap:"",r.direction!=="-"?"方向 "+r.direction:"",r.status].filter(Boolean).join("　");
+}
+function rawTrial(data,r,brief=false){
+    const links=new Map([[r.path,r.path===r.response?"保存記録と応答":"保存記録"]]);
+    for(const [p,t] of [[r.request,"入力"],[r.response,"応答"],[r.parent_record,"前段の記述"]])if(present(p)&&!links.has(p))links.set(p,t);
+    const described=data.described.get(r.path);
+    const values=[["状態",r.status],["終了理由",r.finish],["単位",r.unit],["ファイル内区分",r.part],["記録内の位置",r.item],
+        ["物体",r.nodes],["関係",r.edges],["入力トークン",r.prompt_tokens],["出力トークン",r.completion_tokens],
+        [r.time_kind+"（秒）",r.seconds],["元のID",r.raw_id],["回答",r.answer]];
+    if(described)values.push(["両方が候補内",described.candidate_both],["両方の語に言及",described.both_mentioned],
+        ["先頭文で両方に言及",described.first_mentioned],["不確実さの表現",described.uncertainty]);
+    return '<div class="rawEntry">'+(brief?jump("series_batches",r.batch_id,r.model+" ／ "+r.mode+" →"):"")+
+        '<div class="actions">'+Array.from(links,([p,t])=>link(p,t)).join("")+'</div>'+
+        '<span class="path">'+esc(r.path)+'</span>'+note(values.filter(([,v])=>present(v)).map(([k,v])=>k+" "+v).join("　"))+
+        '<details><summary>入力・画像・記録の照合値</summary>'+["image_sha256","input_sha256","git_blob","parent_hash","line_endings"].filter(k=>present(r[k])).map(k=>'<span class="path">'+k+'　'+esc(r[k])+'</span>').join("")+'</details></div>';
+}
+function batchView(node,data,x){
+    const all=data.early.filter(r=>r.batch_id===x.id);
+    const choices=k=>[["","すべて"],...Array.from(new Set(all.map(r=>r[k]))).sort().map(v=>[v,v])];
+    node.innerHTML='<h2>記録から入力と応答を調べる</h2><div class="selectors">'+picker("batchImage","画像ID",choices("image_id"))+picker("batchState","状態",choices("status"))+'</div><div id="batchBody"></div>';
+    function render(){
+        const image=$("batchImage").value, status=$("batchState").value;
+        const rows=all.filter(r=>(!image||r.image_id===image)&&(!status||r.status===status));
+        const cmd="python -X utf8 catalog/query.py early --where batch_id="+x.id+(image?" --where image_id="+image:"")+(status?" --where status="+status:"");
+        $("batchBody").innerHTML=rows.length?'<div class="actions"><button class="btn" id="batchSave">記録をTSV保存　'+rows.length+'件</button><button class="btn" data-copy="'+esc(cmd)+'">抽出コマンドをコピー</button></div>'+
+            '<div class="selectors">'+picker("batchItem","個別の記録",rows.map((r,i)=>[i,(i+1)+"　"+shortTrial(r)]))+'</div><div id="batchRecord"></div>':note("該当する記録がありません。画像または状態を変えてください。");
+        if(!rows.length)return;
+        $("batchSave").onclick=()=>exportTSV(rows,"batch-"+x.id);
+        const show=()=>{
+            const r=rows[$("batchItem").selectedIndex], img=sourceImages.get(r.image_id);
+            $("batchRecord").innerHTML=rawTrial(data,r)+(img&&img.image_sha256===r.image_sha256?imgSource(img):"");
+        };
+        $("batchItem").onchange=show;show();
+    }
+    $("batchImage").onchange=$("batchState").onchange=render;render();
+}
+function pairTargets(data,r){
+    const list=r.records==="-"?[]:r.records.split("|").map(p=>data.byPath.get(p));
+    const model=s=>s.toLowerCase().startsWith("qwen")?"qwen":"gemma";
+    const missing=+r.missing?data.missing_sources.filter(m=>m.image_id===r.image_id&&
+        m.mode.slice(8)+"_"+model(m.candidate)+"_to_"+model(m.model)===r.method):[];
+    if(missing.length!==(Number(r.missing)||0)||list.some(x=>!x))throw Error("source mismatch");
+    return {list,missing};
+}
+function scoreDetail(host,data,row,side){
+    let h='<b>'+esc(side+"　"+row.method)+'</b>'+note([
+        "両端 "+row.both,present(row.hit)?"関係 "+row.hit:"",present(row.reverse)?"逆方向 "+row.reverse:"",
+        present(row.status)?"状態 "+row.status:"",present(row.reason)?row.reason:""].filter(Boolean).join("　"));
+    if(row.series==="015"){
+        h+='<button class="btn" data-trial-key="'+esc(row.archive_key)+'" data-image-key="'+esc(row.image_id)+'">この画像の実行記録 →</button>';
+    }
+    const {list,missing}=pairTargets(data,row);
+    if(missing.length)h+='<details><summary>前段で止まった '+missing.length+'件</summary>'+missing.map(m=>'<div>'+link(m.parent_record,m.group!=="-"?"組 "+m.group+" の記述":"全景の記述")+'</div>').join("")+'</details>';
+    if(list.length){
+        if(list.length>1)h+='<select aria-label="'+side+'の応答">'+options(list.map((r,i)=>[i,(i+1)+"　"+shortTrial(r)]))+'</select>';
+        h+='<div class="selectedRaw"></div>';
+    }
+    host.innerHTML=h;
+    if(list.length){
+        const select=host.querySelector("select"),target=host.querySelector(".selectedRaw");
+        const show=()=>target.innerHTML=rawTrial(data,list[select?.selectedIndex??0],true);
+        if(select)select.onchange=show;show();
+    }
+}
+function armLabel(series,code){
+    if(series==="015"){
+        const r=D.conditions.find(x=>x.id==="test/"+code);
+        if(!r)return code;
+        const m=modelNames(r.relation_model),source=r.nodes.split("+").map(s=>s==="D"?"DINO":
+            modelNames(s.at(-1))+(s.startsWith("J")?"同時生成":"検出")).join("＋");
+        const kind=({F:"全景",P:"ペア",text:"記述から抽出",verify:"全景＋自己検証"})[r.method];
+        return r.method==="joint"?m+"で物体と関係を同時生成":source+" → "+m+"で"+kind;
+    }
+    if(series==="014"){
+        const [k,model,,reader]=code.split("_");
+        const fmt=s=>s==="qwen"?"Qwen":"Gemma";
+        if(reader)return fmt(model)+(k==="full"?"の全景記述":"のペア記述")+" → "+fmt(reader)+"で抽出";
+        return fmt(model)+(k==="choice"?"でペア選択":"で全景を直接判定");
+    }
+    if(series==="013")return ({dino:"Grounding DINO",gemma:"Gemma 4 E4B",qwen:"Qwen3-VL 4B"})[code];
+    return "";
+}
+function armGuide(series,a,b){
+    const left=armLabel(series,a),right=armLabel(series,b);
+    if(!left||!right)return "";
+    return '<div class="armGuide"><div><b>左</b>'+esc(left)+'</div><div><b>右</b>'+esc(right)+'</div></div>';
+}
+function compareView(node,data,x){
+    const methods=fields(x.methods).map(m=>[m,m]),metrics=(x.series==="013"?["both"]:x.series==="015"?["hit","both","reverse"]:["hit","both"]).map(k=>[k,pairMetrics[k]]);
+    const all=data.scores.filter(r=>r.series===x.series&&r.phase===x.phase);
+    const v={...state.pair};
+    if(![v.left,v.right].every(name=>methods.some(([m])=>m===name))||v.left===v.right){v.left=x.left;v.right=x.right}
+    node.innerHTML='<div class="selectors">'+picker("cmpA","左の方式",methods,v.left||x.left)+picker("cmpB","右の方式",methods,v.right||x.right)+picker("cmpMetric","比較する判定",metrics,v.metric)+'</div><div id="cmpBody"></div>';
+    function render(restore){
+        const a=$("cmpA").value,b=$("cmpB").value,metric=$("cmpMetric").value,host=$("cmpBody");
+        if(a===b){host.innerHTML=note("比較するには左右で違う方式を選んでください。");return}
+        const ordered=m=>all.filter(r=>r.method===m).sort((u,v)=>u.image_id.localeCompare(v.image_id));
+        const left=ordered(a),right=ordered(b);
+        const pairs=left.map((r,i)=>{
+            const s=right[i],key=r.image_id,img=sourceImages.get(key);
+            if(s.image_id!==key||![r[metric],s[metric]].every(n=>[0,1].includes(+n)))throw Error("unmatched comparison");
+            const result=["neither","right_only","left_only","both"][r[metric]*2+Number(s[metric])];
+            const entry={series:x.series,phase:x.phase,metric,left:a,right:b,image_id:key,group:img.group,subject:img.subject,
+                predicate:img.predicate,object:img.object,result,left_value:r[metric],right_value:s[metric],left_reason:r.reason,right_reason:s.reason,
+                left_state:r.status,right_state:s.status,left_outputs:r.outputs,right_outputs:s.outputs,source:r.source};
+            return {r,s,img,result,entry};
+        });
+        const counts=Object.keys(pairLabels).map(k=>[k,pairs.filter(o=>o.result===k).length]);
+        const nA=counts[0][1]+counts[1][1],nB=counts[0][1]+counts[2][1];
+        let category=restore&&Object.hasOwn(pairLabels,v.result)?v.result:"";
+        let image=restore?v.image:"";
+        const cmd="python -X utf8 catalog/query.py --compare "+[x.series,x.phase,a,b,"--metric",metric].join(" ");
+        const metricNote=metric==="reverse"?"逆方向と判定した枚数です。値が大きくても関係を正しく回収できたとは限りません。":
+            metric==="both"?"対象の2物体がそろった枚数です。関係の向きと種類の正しさは含みません。":
+            "画像ごとに選んだ1本の関係の回収を見ます。写真全体の正解を網羅していないため、適合率は求められません。";
+        host.innerHTML=armGuide(x.series,a,b)+stats([["左に該当",nA+" / "+pairs.length],["右に該当",nB+" / "+pairs.length],["判定が異なる画像",counts[1][1]+counts[2][1]]])+note(metricNote)+
+            '<div class="actions" id="cmpFilters">'+[["",pairs.length],...counts].map(([id,n])=>'<button class="chip" data-category="'+id+'">'+(pairLabels[id]||"すべて")+" "+n+'</button>').join("")+'</div><div id="comparisonList"></div>';
+        const remember=()=>{state.pair={left:a,right:b,metric,result:category,image};saveHash()};
+        const buttons=[...$("cmpFilters").querySelectorAll("button")];
+        function change(){
+            const rows=pairs.filter(p=>!category||p.result===category);
+            for(let el of buttons)el.setAttribute("aria-pressed",el.dataset.category===category?"true":"false");
+            const body=$("comparisonList");
+            if(!rows.length){body.innerHTML=note("この区分の画像はありません。");image="";remember();return}
+            if(!rows.some(p=>p.r.image_id===image))image=(rows.find(p=>p.result.endsWith("_only"))||rows[0]).img.image_id;
+            body.innerHTML='<div class="actions"><button class="btn" id="savePair">比較をTSV保存　'+rows.length+'枚</button>'+
+                '<button class="btn" data-copy="'+esc(cmd+(category?" --where result="+category:""))+'">抽出コマンドをコピー</button>'+link(x.source,"採点の原表")+'</div>'+
+                '<div class="selectors">'+picker("pairImage","画像と対象の関係",rows.map(({result,img:y})=>[y.image_id,[pairLabels[result],y.subject+" "+y.predicate+" "+y.object,y.image_id].join("　")]),image)+'</div><div id="cmpDetail"></div>';
+            $("savePair").onclick=()=>exportTSV(rows.map(p=>p.entry),"pair-"+x.id+"-"+metric);
+            function show(){
+                const {r,s,img}=rows[$("pairImage").selectedIndex];image=img.image_id;remember();
+                $("cmpDetail").innerHTML=imgSource(img)+'<div class="sideBySide"><div id="scoreA"></div><div id="scoreB"></div></div>';
+                scoreDetail($("scoreA"),data,r,"左");scoreDetail($("scoreB"),data,s,"右");
+            }
+            $("pairImage").onchange=show;show();
+        }
+        for(let el of buttons)el.onclick=()=>{category=el.dataset.category;change()};
+        change();
+    }
+    $("cmpA").onchange=$("cmpB").onchange=$("cmpMetric").onchange=()=>render(false);render(true);
+}
+async function showEarly(x,t){
+    const host=$("earlyHost");
+    try{
+        const data=await earlyData();if(host!==$("earlyHost"))return;
+        if(t==="comparisons")compareView(host,data,x);
+        else batchView(host,data,x);
+    }catch(e){
+        if(host===$("earlyHost"))host.innerHTML=warning("画像別の照合結果を開けません。images.md から元の表を参照できます。");
+        console.error(e);
+    }
+}
 function detail(x,t){
     switch(t){
+        case "comparisons":case "series_batches":return earlyView(x,t);
         case "questions":return questionView(x);
         case "studies":return studyView(x);
         case "reports":return reportView(x);
@@ -775,6 +997,8 @@ function saveHash(push=false){
     if(state.area)p.set("area",state.area);
     for(const [k,v] of Object.entries(state.filters))if(v)p.set(k,v);
     if(state.mobile)p.set("open","1");
+    if(state.tab==="conditions"&&state.image)p.set("image",state.image);
+    if(state.tab==="comparisons"&&state.pair)for(const [k,v] of Object.entries(state.pair))if(v)p.set(k,v);
     const text="#"+p.toString();
     if(location.hash!==text)history[push?"pushState":"replaceState"](null,"",text);
 }
@@ -784,6 +1008,8 @@ function readHash(){
     if(Object.hasOwn(names,p.get("tab")))s.tab=p.get("tab");
     s.item=p.get("id")||"";s.text=p.get("q")||"";s.area=p.get("area")||"";
     s.mobile=p.get("open")==="1";
+    if(s.tab==="conditions")s.image=p.get("image")||"";
+    if(s.tab==="comparisons")s.pair=Object.fromEntries(["left","right","metric","result","image"].map(k=>[k,p.get(k)||""]));
     for(let [key] of filterFields[s.tab])if(p.get(key))s.filters[key]=p.get(key);
     return s;
 }
@@ -791,11 +1017,13 @@ function paint(){
     const x=filtered.find(v=>key(v,state.tab)===state.item);
     document.body.classList.toggle("focus",state.mobile&&!!x);
     $('detail').innerHTML=x?detail(x,state.tab):heading("検索結果","該当する項目がありません")+lead("キーワードを短くするか、分類を「すべて」に変更してください。");
+    if(x&&["comparisons","series_batches"].includes(state.tab))showEarly(x,state.tab);
     if(x&&state.tab==="cases")showGraph(x);
     if(x&&state.tab==="conditions"&&+x.expected)showCondition(x);
 }
 function select(n,push){
     if(!filtered[n])return;
+    if(state.item!==key(filtered[n],state.tab)){state.pair=null;state.image=""}
     state.item=key(filtered[n],state.tab);state.mobile=true;
     $('list').querySelectorAll('[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
     $('list').querySelector('[data-n="'+n+'"]')?.setAttribute("aria-current","true");
@@ -808,7 +1036,7 @@ function filter(push=false){
     filtered=D[t].filter(x=>(!by||!state.area||x[by]===state.area)&&
         constraints.every(([k,v])=>["questions","goals"].includes(k)?wordsOf(x[k],v):labelKey(x,k)===v)&&words.every(w=>searchable(x,t).includes(w)));
     let n=filtered.findIndex(x=>key(x,t)===state.item);
-    if(n<0){state.item=filtered.length?key(filtered[0],t):"";n=0}
+    if(n<0){state.pair=null;state.image="";state.item=filtered.length?key(filtered[0],t):"";n=0}
     $('count').innerHTML='<b>'+nfmt(filtered.length)+' 件</b> ／ '+nfmt(D[t].length)+' 件';
     $('export').disabled=!filtered.length;
     $('list').innerHTML=filtered.length?"":'<p class="empty">一致する項目はありません。</p>';
@@ -856,6 +1084,8 @@ function clear(){
 }
 document.addEventListener("click",async e=>{
     const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.batchSeries)return openView({...initial(),tab:"series_batches",filters:{series:b.dataset.batchSeries}},true);
+    if(b.dataset.trialKey)return openView({...initial(),tab:"conditions",item:"015/"+b.dataset.trialKey,image:b.dataset.imageKey,mobile:true},true);
     if(b.dataset.conditionFilter)return openView({...initial(),tab:"conditions",filters:{[b.dataset.conditionFilter]:b.dataset.value}},true);
     if(b.id==="saveTrials")return exportTSV(displayedTrials,"images-"+state.item.replace(/[^A-Za-z0-9-]/g,"-"));
     if(b.dataset.tab)return openView({...initial(),tab:b.dataset.tab},true);

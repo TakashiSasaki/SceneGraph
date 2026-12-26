@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 import cohorts
 import condition_index
+import early_benchmark
 import examples
 import ledgers
 import report_tables
@@ -429,6 +430,7 @@ def make(rev, fetch=False):
     needed.update(GRAPH_FILES.values())
     needed.update(cohorts.sources())
     needed.update(condition_index.NEEDED)
+    needed.update(early_benchmark.NEEDED)
     needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
     if sparse:
         fetch_missing(files, needed, fetch)
@@ -455,4 +457,5 @@ def make(rev, fetch=False):
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
                 conditions=conditions, files=list(files.values()), extra_records=extra_records)
     result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
+    result.update(early_benchmark.collect(files, blobs, trial_links, studies))
     return result

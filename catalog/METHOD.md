@@ -45,6 +45,26 @@ python -X utf8 catalog/query.py --report transfer-L9 --limit 2
 
 表のIDは資料ID、関連文書ならパスの照合値の先頭8桁、見出し行番号で構成します。原文の変更で行番号も変わるため、記録には `url` またはカタログの収録版を含めてください。SHA-256は表の見出しから最後のデータ行までをLFで結び、末尾に改行を加えないUTF-8の値です。
 
+## 同じ画像で成功・失敗を分ける
+
+[画像別比較](images.md) で同じ実験・同じ対象区分の2方式を選びます。画面の左右はいつでも変更できます。比較のURLには選んだ方式・指標・区分・画像IDが残ります。下の例は、004のQwen候補を共用した014のペア選択でGemmaだけが指定の向きと述語を回収した画像を出し、画像ごとの元記録に戻る手順です。
+
+```powershell
+python -X utf8 catalog/query.py --compare 014 dev40 choice_gemma choice_qwen --where result=left_only --columns image_id,subject,predicate,object
+python -X utf8 catalog/query.py scores --where series=014 --where image_id=1d7929b66a611ea8 --columns method,both,hit,outputs,missing
+python -X utf8 catalog/query.py early --where batch_id=014-13 --columns image_id,group,path,parent_record --limit 3
+```
+
+「初期の試行」の区分は実験・目的・フォルダー・モデル・方式・前段・生成上限から作ります。010の方向とIDの入替は区分内で比較します。CLIの `early` には保存ファイルの各行に `batch_id` を付けてあります。元データへの上書きは行いません。
+
+- [収録元](src/early_sources.tsv.gz) のGitオブジェクトに [保存記録](src/early_records.tsv.gz) を対応させました。対象は001〜014の保存済みの判定・計測・記述などで、一つのJSONに複数の結果がある場合は分けています。同じ入力、同じ画像、同じ実行を示す複数の記録があります。行数は推論回数でも独立標本数でもありません。集計に使っていない起動ログも [ファイル一覧](files.tsv.gz) で確認できます。
+- 014の抽出元はGitに収録したテキストを、記録時の改行も考慮してSHA-256で照合しました。元のハッシュと一致しなければ検査に失敗します。未完の記述と、そこからの抽出を行えなかった [38件](omitted.tsv) を独立した推論失敗として二重に数えないでください。
+- 通常の再構築では収録元のGit IDと採点に必要なファイルを照合します。元の個別記録から全行を再作成して照合する場合は、次を使います。部分クローンの場合だけ、必要なGitオブジェクトの追加取得に `--fetch-sources` を付けます。GPUや公開ZIPを必要としません。
+
+```powershell
+python -B -S -X utf8 catalog/early_capture.py
+```
+
 ## 実行時点と別の記録形式を区別する
 
 [実行記録の版](versions.md)に同じ設定の新旧と、共通の集計ファイルがない結果の所在を示します。検索用HTMLの「実行記録」で「最新の記録」に絞ると、**収録した範囲内で**最後の記録が1設定につき1件残ります。最新の記録が手元だけにあるときは、その前の公開ZIPも表示します。

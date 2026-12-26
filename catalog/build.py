@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 import cohorts
 import condition_index
+import early_benchmark
 import examples
 import report_tables
 from capture import HERE, tsv
@@ -67,7 +68,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
@@ -362,6 +363,93 @@ def case_page(d):
                          f"{KINDS[q['kind']]}|{q['ja']}|`{clean(where)}`|")
         lines.append("")
     return "\n".join(lines)
+def image_guide(d, studies):
+    lookup = {(r["series"],r["phase"],r["left"],r["right"]):r for r in d["pair_counts"]}
+    lines = [
+        "# 同じ画像で何が変わったか",
+        "",
+        "[問いから選ぶ](questions.md) ｜ [対象・対照・生出力](conditions.md) ｜ [収納の36問](cases.md) ｜ [撮影画像の重複](cohorts.md)",
+        "",
+        "**[検索画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)** して「画像別比較」を開きます。"
+        "同じ実験と同じ対象区分に限定して、どの画像で両方が当たり、どの画像で片方だけが当たったかを確認できます。"
+        "方式名と評価条件を変えるときは[実験別の案内](#sources)も参照してください。",
+        "",
+        "## 何を知りたいかで表を選ぶ", "",
+        "|知りたいこと|使う表|比較の単位|", "|---|---|---|",
+        "|条件ごとの対象数と関係の回収数|[方式別](score-methods.tsv)|188行。実験・区分・方式の組|",
+        "|同じ総数でも成功した画像は違うか|[2方式の比較](pair-counts.tsv.gz)|2,656組。片方だけが正解した件数も掲載|",
+        "|差が出た写真、判定、理由|[画像別](scores.tsv.gz)と[対象の関係](scored-images.tsv)|5,684行。開発40枚と独立60枚。動作確認や開発8枚で重複する写真もある|",
+        "|最初の実験からのモデル、条件、上限、保存先|[初期14実験の実行一覧](early-batches.tsv)と[全記録](src/early_records.tsv.gz)|142区分、14,281件。再利用元や診断をたどる|",
+        "|切り出しの個数を指示するとどう変わるか|[011・012の記述](descriptions.tsv)|同一342組の2条件。語への言及と関係の回収は別の評価|",
+        "|抽出結果の欠測はどこで生じたか|[014の未実施38件](omitted.tsv)|記述の打ち切りなどで抽出を行わなかった親を特定|",
+        "",
+        "## 最初に見る比較", "",
+        "|実験・対象|左の方式|右の方式|両方|左のみ|右のみ|どちらも未回収|計|",
+        "|---|---|---|---:|---:|---:|---:|---:|",
+    ]
+    for k in [("013","dev40","gemma","qwen"),("014","dev40","direct_gemma","direct_qwen"),
+              ("014","dev40","choice_gemma","choice_qwen"),
+              ("015","dev40","A-OQ-PQ","A-OQD-PQ"),("015","test","A-OQ-PQ","A-OQD-PQ")]:
+        r = lookup[k]
+        lines.append(f"|{k[0]}・{k[1]}|`{k[2]}`|`{k[3]}`|{r['both']}|{r['left_only']}|"
+                     f"{r['right_only']}|{r['neither']}|{r['images']}|")
+    lines += [
+        "",
+        "- **013** は選んだ関係の両端の物体を検出できたかだけを比較します。Qwenの出力は004、DINOは003からの再利用です。",
+        "- **014** は004由来のQwenの候補を共通に使います。全景の直接判定ではQwenだけが回収した画像が10枚、ペア別の選択ではGemmaだけが回収した画像が4枚あります。モデル単体の検出力の比較には使えません。",
+        "- **015** はQwenにDINO候補を足す比較の一例です。開発側では追加で3枚を回収し、独立側ではどちらも同じ14枚を回収しました。ほかの候補生成、判定法、収納写真も別に確認します。",
+        "",
+        "1画像につき固定した正例1関係を使う探索的評価です。未注釈の辺をすべて誤りとする適合率は出せません。"
+        "未完・前段失敗も元集計の分母に残します。元の画像が同じでも、正解枠を渡した比較と、枠の検出から始めた比較では意味が違います。"
+        "2,656組は同じ出力を何度も使います。最良の1組の差だけで一般化したり、独立した2,656実験として検定したりしないでください。",
+        "",
+        "## 必要な行だけ取り出す", "",
+        "Python 3.11以降の標準ライブラリで、クローンのルートから実行できます。追加のモデルや画像は不要です。",
+        "",
+        "~~~powershell",
+        "python -X utf8 catalog/query.py methods --where series=014 --columns method,images,both,hit,missing",
+        "python -X utf8 catalog/query.py --compare 014 dev40 choice_gemma choice_qwen --where result=left_only --columns image_id,subject,predicate,object,left_reason,right_reason",
+        "python -X utf8 catalog/query.py --compare 013 dev40 gemma qwen --where result=right_only --limit 3",
+        "python -X utf8 catalog/query.py --compare 015 test A-OQ-PQ A-OQD-PQ --metric both --limit 3",
+        "python -X utf8 catalog/query.py early --where series=014 --where mode=extract_pair --columns group,candidate,model,parent_record,path --limit 2",
+        "python -X utf8 catalog/query.py early --where series=010 --where direction=1 --columns image_id,batch,swap,mode,answer,response --limit 4",
+        "python -X utf8 catalog/query.py omitted --where mode=extract_full --columns image_id,candidate,model,parent_record",
+        "~~~",
+        "",
+        "比較の識別子は `series phase left right` の順です。対象区分は `dev40`、015のみ `smoke`、`dev8`、`test` もあります。"
+        "`--metric both` は各方式が両端の物体を捉えたか、`hit` は指定した向き・述語での回収、`reverse` は015での逆向きの出力です。"
+        "比較表の `both` 列は選んだ指標を左右両方式が満たした数です。点数表の同名列とは単位が異なります。",
+        "",
+        "### 原記録まで戻る", "",
+        "- 003〜014では `scores` の `records` が採点対象の相対パスです。複数ある場合は縦棒区切り。"
+        "`early` の `path` を引き、同じ行の `request` と `response` で入出力を確認できます。"
+        "JSONL・配列ファイルでは `part` と1始まりの `item` で対象を選びます。グループ番号 `group` は元の記録どおりです。",
+        "- 015の `scores` は `selected.rows` の各方式の1始まりの行です。4区分ですべて初回と選択結果の採点行が一致したため、一度だけ収録。"
+        "`archive_key` と `image_id` を[画像別の追試表](conditions.md)の `key` と `image_id` に合わせます。",
+        "- `scores` の `outputs` は判定に対応する保存結果数。008は対象の組が作れず0件の例、014は記述が未完で後段を実施しなかった例があります。"
+        "全試行数や全モデルの呼び出し回数ではありません。情報がない欄は `-`。"
+        "008の両端は候補に両物体が含まれるかを指します。",
+        "- 014の抽出元は `parent_record` でたどれます。本試験4,530件と動作確認16件で、GitのLFを記録時のCRLFとしてメモリー上で読み、記述のSHA-256を照合。"
+        "本試験の全景2件、ペア17件の記述が未完で、2モデル分の抽出38件が未実施です。"
+        "未実施の抽出は14,281件に加えていません。",
+        "",
+        '<a id="sources"></a>', "## 実験001〜014の出力を選ぶ", "",
+        "同じモデルで同じ入力を何度も測った時間列も1件の記録として保持します。"
+        "起動ログや重みの読込だけのファイルは試行数に含めません。時間を比較するときは `time_kind` の定義を揃えてください。"
+        "初期画像のうちCOCOは[復元手順](../experiments/001/REPRODUCE.md)を参照。001の `synthetic_01`・`synthetic_03`・`synthetic_07` は画像が同一です。"
+        "元のIDと画像のハッシュを両方保持しています。",
+        "",
+        "|実験|本試験の保存件数|その他の保存件数|分析の入口|注意点|", "|---|---:|---:|---|---|",
+    ]
+    for num, key in early_benchmark.STUDIES.items():
+        rows = [r for r in d["early"] if r["series"] == num]
+        n = sum(r["purpose"] == "main" for r in rows)
+        lines.append(f"|{num}|{n:,}|{len(rows)-n:,}|{study_link(studies[key])}|{early_benchmark.NOTES[num]}|")
+    lines += ["", "015は[独立60枚](../experiments/015/replication/INDEPENDENT.md)と[開発用](../experiments/015/replication/DEVELOPMENT.md)を参照。"
+              "収納先の検索とシーングラフの正確さを併せて見る場合は、[8場面の収納試験](cases.md)も開いてください。"]
+    return "\n".join(lines)
+
+
 def condition_guide(d, studies):
     lines = [
         "# 条件から画像・対照・原記録を選ぶ",
@@ -468,6 +556,7 @@ def generate(d):
 
     doc("README.md", overview(d, studies))
     doc("conditions.md", condition_guide(d, studies))
+    doc("images.md", image_guide(d, studies))
     doc("questions.md", guide(d, studies))
     doc("examples.md", example_page(d))
     doc("versions.md", version_page(d))
@@ -481,6 +570,12 @@ def generate(d):
         doc(f"series/{num}.md", series_page(num, d, qs))
     for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports", "sampling", "examples"):
         files[k + ".tsv"] = table(d[k])
+    for src, name in (("series_batches","early-batches"), ("descriptions","descriptions"),
+                      ("scored_images","scored-images"), ("score_methods","score-methods"),
+                      ("missing_sources","omitted")):
+        files[name+".tsv"] = table(d[src])
+    files["scores.tsv.gz"] = zipped(table(d["scores"]))
+    files["pair-counts.tsv.gz"] = zipped(table(d["pair_counts"]))
     files["conditions.tsv"] = table(d["conditions"])
     files["condition-images.tsv.gz"] = zipped(table(d["trial_links"]))
     files["goals.tsv"] = table(d["goals"])
@@ -496,13 +591,23 @@ def generate(d):
     ])
     template = (HERE / "src" / "template.html").read_text(encoding="utf-8")
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
-    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows", "trial_links")}
+    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows", "trial_links",
+                 "early", "descriptions", "scores", "missing_sources", "pair_counts")}
     view.update(exampleCells=examples.for_browser(d['example_rows']),
                 reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
     data = compact(view).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     packed = base64.b64encode(files["files.tsv.gz"]).decode("ascii")
     panel = base64.b64encode(zipped(compact(d["panel"]).encode("utf-8"))).decode("ascii")
+    fields = ("early", "descriptions", "scores", "missing_sources")
+    def matrix(rows):
+        cols = list(rows[0])
+        check(all(list(r) == cols for r in rows), "inconsistent history fields")
+        return dict(columns=cols, rows=[list(r.values()) for r in rows])
+    embedded = {name:matrix(d[name]) for name in fields}
+    block = base64.b64encode(zipped(compact(embedded).encode("utf-8"))).decode("ascii")
+    check(template.count("<!--EARLY-->") == 1, "missing early results slot")
+    template = template.replace("<!--EARLY-->", block)
     trial = dict(columns=list(d["trial_links"][0]), rows=[list(r.values()) for r in d["trial_links"]])
     check(all(list(r) == trial["columns"] for r in d["trial_links"]), "unexpected trial columns")
     packed_trials = base64.b64encode(zipped(compact(trial).encode("utf-8"))).decode("ascii")
@@ -535,7 +640,7 @@ def normalized(name, data):
     if name == "index.html":
         def digest(match):
             return hashlib.sha256(gzip.decompress(base64.b64decode(match[2], validate=True))).hexdigest().encode()
-        return re.sub(rb'(<script id="(?:paths|panel|trialData)" type="application/octet-stream">)([^<]+)</script>', digest, data)
+        return re.sub(rb'(<script id="(?:paths|panel|trialData|earlyData)" type="application/octet-stream">)([^<]+)</script>', digest, data)
     return data
 
 

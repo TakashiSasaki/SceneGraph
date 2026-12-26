@@ -19,6 +19,9 @@ COLLECTIONS = {
     "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
+    "early": "src/early_records.tsv.gz", "batches": "early-batches.tsv", "omitted": "omitted.tsv",
+    "descriptions": "descriptions.tsv", "scored-images": "scored-images.tsv",
+    "scores": "scores.tsv.gz", "methods": "score-methods.tsv", "pair-counts": "pair-counts.tsv.gz",
     "conditions": "conditions.tsv", "conditions-fixed": "../" + LEDGER,
     "condition-images": "condition-images.tsv.gz", "goals": "goals.tsv",
     "observations": "observations.tsv", "reports": "reports.tsv", "report-rows": "report-rows.tsv.gz",
@@ -91,6 +94,13 @@ def rows_and_keys(f, filename):
         keys = list(dict.fromkeys(k for r in all_rows for k in r))
         return all_rows, keys
     reader = csv.DictReader(f, delimiter="," if filename.removesuffix(".gz").endswith(".csv") else "\t")
+    if filename == COLLECTIONS["early"]:
+        # Use the same group keys as the HTML index without duplicating the capture.
+        from early_benchmark import by_batch
+        data = list(reader)
+        for _ in by_batch(data):
+            pass
+        return data, (reader.fieldnames or []) + ["batch_id"]
     return reader, reader.fieldnames or []
 
 
@@ -145,6 +155,18 @@ def example_data(key):
     return [dict(zip(fields, row, strict=True)) for row in values], fields
 
 
+
+def same_image_comparison(params, metric):
+    from early_benchmark import compare
+    with content("scored-images", None) as (f, name):
+        rows, _ = rows_and_keys(f, name)
+        images = {r["image_id"]:r for r in rows}
+    with content("scores", None) as (f, name):
+        rows, _ = rows_and_keys(f, name)
+        result = list(compare(rows, images, *params, metric))
+    return result, list(result[0])
+
+
 def emit(args, rows, fields, exact):
     columns = args.columns.split(",") if args.columns else fields
     matches = take(rows, fields, exact, args.search, columns, args.limit)
@@ -160,6 +182,9 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--example", metavar="ID", help="Show one selected comparison for a question")
     mode.add_argument("--table", metavar="PATH", help="Filter a source table listed in tables.tsv")
+    mode.add_argument("--compare", nargs=4, metavar=("SERIES","PHASE","LEFT","RIGHT"),
+                      help="Paired outcomes across identical images within one study, see methods")
+    parser.add_argument("--metric", choices=("hit","both","reverse"), help="Target edge, endpoints, or reverse edge")
     mode.add_argument("--report", metavar="ID", help="Read a Markdown table listed in reports.tsv")
     parser.add_argument("--search", action="append", default=[], metavar="TERM", help="Substring. Repeat for AND")
     parser.add_argument("--where", action="append", default=[], metavar="COLUMN=VALUE", help="Exact match")
@@ -172,7 +197,12 @@ def main(argv=None):
     exact = dict(x.split("=", 1) for x in args.where)
     if len(exact) != len(args.where) or args.limit < 0:
         parser.error("Use distinct column names and a nonnegative limit")
-    if args.example:
+    if args.metric and not args.compare:
+        parser.error("--metric requires --compare")
+    if args.compare:
+        data, fields = same_image_comparison(args.compare, args.metric)
+        emit(args, data, fields, exact)
+    elif args.example:
         data, fields = example_data(args.example)
         emit(args, data, fields, exact)
     elif args.report:

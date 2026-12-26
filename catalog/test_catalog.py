@@ -405,6 +405,62 @@ class Catalog(unittest.TestCase):
         self.assertEqual(reuse["tum-q03","tum-all"]["rgbs"],"181")
         self.assertEqual([r["series"] for r in example_data("history")[0]],[f"{n:03}" for n in range(1,17)])
 
+    def test_initial_outputs(self):
+        import early_capture as capture
+        data = self.d["early"]
+        self.assertEqual((len(data), len({r["image_sha256"] for r in data})), (14281, 74))
+        self.assertEqual(len(list(capture.text_rows(gzip.decompress(capture.ORIGINAL.read_bytes())))), 23655)
+        self.assertEqual(Counter(r["batch_id"] for r in data),
+                         {r["id"]:r["records"] for r in self.d["series_batches"]})
+        self.assertEqual(len(self.d["series_batches"]), 142)
+        primary = {r["image_id"]:r["image_sha256"] for r in data if r["series"]=="001"}
+        self.assertEqual((len(primary), len(set(primary.values()))), (36,34))
+        self.assertEqual(len({primary["synthetic_"+k] for k in ("01","03","07")}), 1)
+        self.assertEqual(Counter((r["purpose"],r["line_endings"]) for r in data if r["parent_record"]!="-"),
+                         {("main","crlf"):4530,("smoke","crlf"):16})
+        self.assertEqual(len(self.d["descriptions"]), 684)
+        parents = [r["parent_record"] for r in self.d["missing_sources"]]
+        self.assertEqual((len(parents), len(set(parents))), (38,19))
+        self.assertTrue(all(n == 2 for n in Counter(parents).values()))
+        self.assertEqual({r["status"] for r in data if r["path"] in set(parents)}, {"incomplete"})
+        self.assertEqual(capture.sha_mode(b"a\nb",capture.sha(b"a\r\nb")), "crlf")
+        self.assertEqual(capture.sha_mode(b"a\r\nb",capture.sha(b"a\nb")), "lf")
+        with self.assertRaises(ValueError):
+            capture.sha_mode(b"a\nb",capture.sha(b"a\r\nc"))
+
+    def test_same_image_comparisons(self):
+        from early_benchmark import compare
+        z = self.d
+        images = {r["image_id"]:r for r in z["scored_images"]}
+        self.assertEqual(Counter(r["cohort"] for r in images.values()), {"dev40":40,"test":60})
+        self.assertTrue(all(r["target_source"] in self.paths for r in images.values()))
+        self.assertEqual((len(z["scores"]),len(z["score_methods"]),len(z["pair_counts"])),(5684,188,2656))
+        self.assertEqual(len(z["comparisons"]),13)
+        for a in z["comparisons"]:
+            result = list(compare(z["scores"],images,a["series"],a["phase"],a["left"],a["right"]))
+            self.assertEqual(len(result), a["images"])
+            self.assertIn(a["source"],self.paths)
+        ix = {(r["series"], r["phase"], r["method"]):r for r in z["score_methods"]}
+        for r in z["pair_counts"]:
+            for side in ("left","right"):
+                method = ix[(r["series"],r["phase"],r[side])]
+                self.assertEqual(r["both"]+r[side+"_only"], method[r["metric"]])
+            self.assertEqual(r["images"], sum(r[k] for k in ("left_only","right_only","both","neither")))
+        def paired(*args):
+            return Counter(r["result"] for r in compare(z["scores"],images,*args))
+        self.assertEqual(paired("014","dev40","choice_gemma","choice_qwen"), dict(both=19,left_only=4,neither=17))
+        self.assertEqual(paired("014","dev40","direct_gemma","direct_qwen"), dict(both=9,right_only=10,neither=21))
+        self.assertEqual(paired("013","dev40","gemma","qwen"), dict(both=19,left_only=1,right_only=15,neither=5))
+        self.assertEqual(paired("015","test","A-OQ-PQ","A-OQD-PQ"), dict(both=14,neither=46))
+        self.assertEqual(paired("015","dev40","A-OQ-PQ","A-OQD-PQ"), dict(both=6,right_only=3,neither=31))
+        self.assertEqual(sum(paired("015","test","A-OQ-PQ","A-OQD-PQ","reverse").values()), 60)
+        for bad in (("014","dev40","choice_qwen","choice_qwen"),
+                    ("014","dev40","choice_qwen","unknown"), ("013","dev40","gemma","qwen","hit"),
+                    ("014","dev40","choice_qwen","choice_gemma","reverse"),
+                    ("015","any","A-OQ-PQ","A-OQD-PQ")):
+            with self.assertRaises(ValueError):
+                paired(*bad)
+
     def test_cli(self):
         def cli(*args):
             stream = io.StringIO()
@@ -412,7 +468,8 @@ class Catalog(unittest.TestCase):
                 query(args)
             return stream.getvalue()
         for command in ((HERE / "METHOD.md").read_text(encoding="utf8").splitlines() +
-                            self.out["conditions.md"].decode().splitlines()):
+                            self.out["conditions.md"].decode().splitlines() +
+                            self.out["images.md"].decode().splitlines()):
             if command.startswith("python -X utf8 catalog/query.py "):
                 with self.subTest(command=command):
                     self.assertGreater(len(cli(*shlex.split(command)[4:]).splitlines()), 1)
