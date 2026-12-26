@@ -30,6 +30,32 @@ class Catalog(unittest.TestCase):
             raw = gzip.decompress(raw)
         return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter="\t"))
 
+    def test_diagnostic_discovery(self):
+        from capture import summary_candidates
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            dirs = {"alpha/runs/a": ["manifest.json"],
+                    "pilot/diagnostics/b": ["manifest.json", "summary.json"],
+                    "day/.local/order/c": ["config.json", "summary.json"],
+                    "day/.local/new": ["config.json", "tasks.jsonl", "attempts.jsonl"],
+                    "day/registration": ["config.json", "tasks.jsonl"],
+                    "day/raw/junk": ["manifest.json", "summary.json"],
+                    "day/report": ["summary.json"]}
+            for name, items in dirs.items():
+                path = root/name
+                path.mkdir(parents=True)
+                for f in items:
+                    (path/f).touch()
+            self.assertEqual({x.parent.relative_to(root).as_posix() for x in summary_candidates([root])},
+                             set(list(dirs)[:4]))
+        mask = {"015-diagnostics", "016-limit", "016-objects-inventory", "016-order", "016-ordered"}
+        selected = [x for x in source("archive_runs") if x["source"] in mask]
+        self.assertEqual(len(selected), 10)
+        self.assertEqual([sum(int(x[k]) for x in selected) for k in ("tasks","ok","truncated","invalid")],
+                         [1538, 1496, 27, 15])
+
     def test_snapshot_current(self):
         for name, data in self.out.items():
             with self.subTest(name=name):

@@ -9,6 +9,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 from pathlib import Path
 from zipfile import ZipFile
@@ -174,20 +175,32 @@ def offsets(directory, expected):
     return tsv(["sha256", "offset", "length"], rows)
 
 
+def summary_candidates(roots):
+    """Include diagnostic journals next to reports, as well as standard run trees."""
+    ignored = {"raw", "recipe", "servers", "__pycache__", ".git", ".venv",
+               "node_modules", "site-packages", "weights", "traineddata"}
+
+    def fail(exc):
+        raise exc
+
+    for root in roots:
+        for dirpath, dirs, files in os.walk(root, onerror=fail):
+            folder = Path(dirpath)
+            dirs[:] = [n for n in dirs if n not in ignored and
+                       (folder/n).resolve() == folder/n]
+            names = set(files)
+            registered = bool(names & {"manifest.json", "config.json"})
+            if not registered:
+                continue
+            normal = folder.parent.name == "runs" and "manifest.json" in names
+            if normal or "summary.json" in names or {"tasks.jsonl", "attempts.jsonl"} <= names:
+                yield folder / "summary.json"
+
+
 def live():
     # Only monitor this project's run trees, never recursively scan the machine.
     roots = [ROOT / "experiments" / n for n in ("015", "016")]
-    paths = set()
-    for root in roots:
-        for directory in (root, *[p for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")]):
-            for mask in ("runs/*", ".local/runs/*", "*/runs/*", "*/.local/runs/*",
-                         "*/*/runs/*", "*/*/.local/runs/*"):
-                if directory.name == "runs":
-                    continue
-                for path in directory.glob(mask + "/manifest.json"):
-                    if path.is_file():
-                        paths.add(path.parent / "summary.json")
-        paths.update(root.glob("runs/budget-*/conditions/*/summary.json"))
+    paths = set(summary_candidates(roots))
     rows = []
     for path in sorted(paths):
         rel = path.relative_to(ROOT).as_posix()
@@ -202,6 +215,8 @@ def live():
     anchors = []
     for x in rows:
         manifest = (ROOT / x["path"]).with_name("manifest.json")
+        if not manifest.exists():
+            manifest = manifest.with_name("config.json")
         if manifest != manifest.resolve() or not manifest.is_relative_to(ROOT):
             raise ValueError(manifest)
         anchors.append(dict(root=manifest.parent.relative_to(ROOT).as_posix(),

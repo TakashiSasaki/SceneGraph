@@ -1,6 +1,6 @@
 # 問いごとの分析手順
 
-[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 68025630](https://github.com/TakashiSasaki/SceneGraph/tree/68025630dafe8eff229ee80b33c73210ac22bcce)
+[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 805c1a9c](https://github.com/TakashiSasaki/SceneGraph/tree/805c1a9cac9fb2a02dfe596e53e129aa71afad5d)
 
 順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。リンク先で実際の結果、指標、追加のデータを確認できます。
 
@@ -70,7 +70,7 @@ p10〜p12 のノートPC、キーボード、携帯電話で検出から案内�
 
 **関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/68025630dafe8eff229ee80b33c73210ac22bcce/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/805c1a9cac9fb2a02dfe596e53e129aa71afad5d/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="books"></a>
 
@@ -218,7 +218,7 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [追加した単体・併用方式の比較と費用](series/015.md#extra) → [Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/68025630dafe8eff229ee80b33c73210ac22bcce/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/805c1a9cac9fb2a02dfe596e53e129aa71afad5d/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="all-models"></a>
 
@@ -282,7 +282,7 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **[比較する行と列を確認](examples.md#direction)**　`python -X utf8 catalog/query.py --example direction`
 
-**関連する分析**　[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired) → [主語・述語・目的語の出力順を変えた比較](series/015.md#field) → [正解枠で候補順と JSON キー順を交差](series/015.md#gold) → [予測枠での役割指定と辺の形式](series/015.md#pair) → [追加正例と切り出しで項目順・候補順を再点検](series/015.md#order) → [物品と親の逆転を主語先行の出力で減らせるか](series/016.md#subject) → [P7 の入れ物を主語・目的語の順で取り違えるか](series/reproduce.md#p7-order) → [入れ子収納・本棚・倉庫・日用品で出力順を変える](series/016.md#schema) → [ID順、正逆方向、質問表現による偏り](series/010.md#wording)
+**関連する分析**　[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired) → [主語・述語・目的語の出力順を変えた比較](series/015.md#field) → [正解枠で候補順と JSON キー順を交差](series/015.md#gold) → [予測枠での役割指定と辺の形式](series/015.md#pair) → [追加正例と切り出しで項目順・候補順を再点検](series/015.md#order) → [物品と親の逆転を主語先行の出力で減らせるか](series/016.md#subject) → [P7 の入れ物を主語・目的語の順で取り違えるか](series/reproduce.md#p7-order) → [入れ子収納・本棚・倉庫・日用品で出力順を変える](series/016.md#schema) → [ID順、正逆方向、質問表現による偏り](series/010.md#wording) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)
 
 <a id="input"></a>
 
@@ -428,9 +428,9 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **[比較する行と列を確認](examples.md#format)**　`python -X utf8 catalog/query.py --example format`
 
-**関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5)
+**関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/68025630dafe8eff229ee80b33c73210ac22bcce/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/805c1a9cac9fb2a02dfe596e53e129aa71afad5d/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 ## 所在と検索
 
@@ -514,7 +514,7 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **関連する分析**　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [最後の目撃を裏付ける候補とペンの見落とし](series/016.md#last) → [同じ5語を一括または単語別に与える](series/016.md#five) → [映像内で商品が最後に見えたコマを探す](series/016.md#home-rank) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/68025630dafe8eff229ee80b33c73210ac22bcce/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/805c1a9cac9fb2a02dfe596e53e129aa71afad5d/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="close"></a>
 
@@ -596,7 +596,7 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **関連する分析**　[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/68025630dafe8eff229ee80b33c73210ac22bcce/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/805c1a9cac9fb2a02dfe596e53e129aa71afad5d/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="sampling"></a>
 
@@ -680,7 +680,7 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 **[比較する行と列を確認](examples.md#gaps)**　`python -X utf8 catalog/query.py --example gaps`
 
-**関連する分析**　[完了した範囲と速報](series/experiments.md#status) → [調べ終えた問いと残る検証](series/experiments.md#roadmap) → [要求ごとの対象画像と実測状況](series/015.md#registry) → [016の要求、場面、条件と未完の対応](series/016.md#coverage) → [最初のファイル・条件・配布一覧の固定版](series/reproduce.md#snapshot) → [台本画像の不足時刻と情報を補う対照](series/016.md#script) → [実際の収納場所と現物を照合する記録票](series/016.md#capture) → [014・015の人手審査の方法と負担](series/015.md#review)
+**関連する分析**　[完了した範囲と速報](series/experiments.md#status) → [調べ終えた問いと残る検証](series/experiments.md#roadmap) → [要求ごとの対象画像と実測状況](series/015.md#registry) → [016の要求、場面、条件と未完の対応](series/016.md#coverage) → [最初のファイル・条件・配布一覧の固定版](series/reproduce.md#snapshot) → [台本画像の不足時刻と情報を補う対照](series/016.md#script) → [実際の収納場所と現物を照合する記録票](series/016.md#capture) → [014・015の人手審査の方法と負担](series/015.md#review) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)
 
 <a id="history"></a>
 
@@ -696,7 +696,7 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 **[比較する行と列を確認](examples.md#history)**　`python -X utf8 catalog/query.py --example history`
 
-**関連する分析**　[Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [Qwen と Gemma で記述・抽出・直接判定を分担](series/014.md#pipelines) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [連続撮影から物品・時刻・収納先を探す](series/016.md#search) → [完了した範囲と速報](series/experiments.md#status)
+**関連する分析**　[Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [Qwen と Gemma で記述・抽出・直接判定を分担](series/014.md#pipelines) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [連続撮影から物品・時刻・収納先を探す](series/016.md#search) → [完了した範囲と速報](series/experiments.md#status) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)
 
 <a id="replay"></a>
 
@@ -712,7 +712,7 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 **[比較する行と列を確認](examples.md#replay)**　`python -X utf8 catalog/query.py --example replay`
 
-**関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public) → [開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check)
+**関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public) → [開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)
 
 <a id="reuse"></a>
 
@@ -728,6 +728,6 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 **[比較する行と列を確認](examples.md#reuse)**　`python -X utf8 catalog/query.py --example reuse`
 
-**関連する分析**　[個数だけ指定して切り出し画像を自由記述](series/011.md#with-count) → [同じ切り出しを物体数の指定なしで記述](series/012.md#no-count) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [評価画像の出典と既存画像の類似](series/015.md#overlap-source) → [収納写真の重複と同じ作者を除いた感度分析](series/016.md#duplicate) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery)
+**関連する分析**　[個数だけ指定して切り出し画像を自由記述](series/011.md#with-count) → [同じ切り出しを物体数の指定なしで記述](series/012.md#no-count) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [評価画像の出典と既存画像の類似](series/015.md#overlap-source) → [収納写真の重複と同じ作者を除いた感度分析](series/016.md#duplicate) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)
 
 [画像群の交差表と元画像の明細](cohorts.md)
