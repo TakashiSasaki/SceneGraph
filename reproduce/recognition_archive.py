@@ -96,11 +96,16 @@ def stage(folder):
 def package(name):
     folder = chain.audit.run_path(name)
     verify(folder,pixels=True,offline=True)
+    yield from package_records(folder,"016-snapshots")
+
+
+def package_records(folder,base_group):
+    name = folder.name
     records = list(stage(folder))
     require(len(set(p for p,k,n in records))==len(records),"two sources for one record")
     for is_log in (False,True):
         key = "016-snapshot-"+name+("-logs" if is_log else "")
-        group = "logs" if is_log else "016-snapshots"
+        group = "logs" if is_log else base_group
         items = [(p,h,n) for p,h,n in records if (p.suffix==".log")==is_log]
         make(key,items)
         meta = read(OUT/(key+".json"))

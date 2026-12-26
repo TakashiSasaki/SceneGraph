@@ -77,6 +77,18 @@ class SnapshotTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         destination(root,key+extra)
 
+    def test_render_targets(self):
+        from evidence_layout import RENDER_VIEWS
+        self.assertEqual(len(set(RENDER_VIEWS)),222)
+        with TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            for key in RENDER_VIEWS:
+                self.assertEqual(destination(root,key),root/key)
+            for key in ("overhead-v1/r23_00000006.png","second-pass-v1/r16_00000011.png",
+                        "overhead-v1/receipts.jsonl.py","second-pass-v1/r22_00000024.png/b.png"):
+                with self.assertRaises(ValueError):
+                    destination(root,"experiments/016/.local/"+key)
+
     def test_scoped_targets(self):
         with TemporaryDirectory() as d:
             root = Path(d).resolve()

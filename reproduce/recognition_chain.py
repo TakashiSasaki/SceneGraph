@@ -22,7 +22,8 @@ SNAPSHOTS = ROOT/".local/recognition-016/runs"
 RUNS = {"scene-v1":("independent",36), "storage-v1":("storage",54),
         "household-common-v1":("ycb-video",24), "render-pilot-v1":("render3d",6)}
 EARLIER = {"tum-pilot-v1":("tum",6), "book-common-v1":("books",8), "rack-common-v1":("racks",6)}
-KNOWN = {**EARLIER,**RUNS}
+BASE_RUNS = {"render-v1":("render3d",138), "extra-views-v1":("render3d-extra",54)}
+KNOWN = {**EARLIER,**RUNS,**BASE_RUNS}
 DINO = [c for c in r.BASE if c.startswith("R2")]
 EXPORTED = ("id","clip_id","frame_id","time_s","t_ms","sha256")
 

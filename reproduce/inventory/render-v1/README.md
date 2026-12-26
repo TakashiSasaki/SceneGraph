@@ -39,3 +39,14 @@ py -3.12 -B -X utf8 -S reproduce/render_queries.py --dino-only
 ~~~
 
 この検算にはDINOの4方式を使う。[検索用グラフ](dino/scenes.json.gz)から各順位を作り直し、ファイルごとの[照合値](dino/complete.json)を確認した後、[参照データ](reference.json.gz)で質問別の[採点](dino/assessments.jsonl.gz)と計測時の[全体結果](../../../experiments/016/measurements/search3d-all-d-v1.json)を再現する。時刻・画像・方式の混入や、質問の欠損と二重計上を検査する。実行中の推論台帳は変更しない。
+
+## 枠の照合と追加視点
+
+~~~powershell
+py -3.12 -B -X utf8 -S reproduce/test_render_observations.py
+py -3.12 -B -X utf8 -S reproduce/render_observations.py --dino-only
+~~~
+
+[元のマスク採点記録](../../../experiments/016/render3d_eval/reports/detectors-144-v1/REPORT.md)を再集計する。部屋・家具・収納箱・物品を合わせて延べ2,634件に可視画素があり、うち1,906件が物品。正解の両端が見えた直接の親子関係は2,405件。位置対応を決めた後の種類一致（`label`）と、種類の一致を条件に最初から対応を取り直す場合（`typed`）を分ける。コードは対象自体に画素があって識別用の文字が設定された場合に集計する。人が文字を読める大きさは条件にしていない。
+
+[追加の撮影](../../../experiments/016/measurements/extra-views-all-81073566.json)は倉庫3配置・多段収納3配置の初回と最後の時点。追加の54枚を使った場合に、元の2枚では位置が合わなかった物品をいくつ新たに記録できたかを、各配置・時点の在庫IDにつき一度だけ数える。

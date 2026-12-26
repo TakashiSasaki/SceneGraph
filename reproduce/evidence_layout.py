@@ -1,7 +1,7 @@
 """Reviewed run and image directories outside the main 015 / 016 run trees."""
 RECOGNITION = ".local/recognition-016/runs/"
 RECOGNITION_FILES = (
-    r"(?:(?:scene-v1|storage-v1|household-common-v1|render-pilot-v1)/"
+    r"(?:(?:scene-v1|storage-v1|household-common-v1|render-pilot-v1|render-v1|extra-views-v1)/"
     r"(?:(?:manifest|sampling|summary)\.json|(?:checks|artifacts|attempts|conditions|sources|gpu|model|"
     r"tasks|predictions)\.jsonl|recipe/recognition\.py|"
     r"servers/[QG]-[a-f0-9]{12}/(?:(?:start|stop|ready|props)\.json|server\.log)|"
@@ -75,8 +75,24 @@ def lookup_files(split):
 
 
 LOOKUP_FILES = (*lookup_files("solo"),*lookup_files("mix"))
+
+
+def render_views():
+    """Exact supplementary RGB, mask and receipt names. EXR layers are not required for scoring."""
+    for group in ("overhead-v1","second-pass-v1"):
+        prefix = "experiments/016/.local/"+group+"/"
+        for name in ("plan.json","receipts.jsonl","complete.json"):
+            yield prefix+name
+        for clip in ([16,17,18] if group=="overhead-v1" else [16,17,18,22,23,24]):
+            indices = range(6,12) if group=="overhead-v1" else range(12,18) if clip<19 else [12,13,14,24,25,26]
+            for i in indices:
+                for suffix in (".json",".receipt.json",".png",".mask.png"):
+                    yield prefix+f"r{clip}_{i:08d}"+suffix
+
+
+RENDER_VIEWS = tuple(render_views())
 ALLOWED = (
-    *LOOKUP_FILES,
+    *LOOKUP_FILES, *RENDER_VIEWS,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",
     ".local/data/household016/sources/LICENSE",
