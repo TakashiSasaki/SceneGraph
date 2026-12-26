@@ -190,6 +190,8 @@ def guide(d, studies):
                   q["point"], "", "**最初に開く資料**　" + src_link(s) + " ／ " + link(s["tables"][0]), "",
                   q["how"], "", "**解釈の範囲**　" + q["limit"], "",
                   "**関連する分析**　" + " → ".join(study_link(studies[k]) for k in q["studies"]), ""]
+        if q["id"] == "sampling":
+            lines += ["[6選択法と収録別のコマの重複](sampling.md)", ""]
         if q["id"] == "reuse":
             lines += ["[画像群の交差表と元画像の明細](cohorts.md)", ""]
     return "\n".join(lines)
@@ -273,10 +275,11 @@ def generate(d):
     doc("observations.md", findings(d, studies))
     doc("reports.md", report_index(d, studies))
     doc("cases.md", case_page(d))
+    doc("sampling.md", cohorts.sample_overview(d["sampling"]))
     doc("cohorts.md", cohorts.overview(d["cohorts"], d["overlap"], studies))
     for num in sorted({s["series"] for s in studies.values()}):
         doc(f"series/{num}.md", series_page(num, d, qs))
-    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports"):
+    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports", "sampling"):
         files[k + ".tsv"] = table(d[k])
     files["report-rows.tsv.gz"] = zipped(table(d["report_rows"]))
     files["unique-answers.tsv"] = table([a for a in d["answers"] if a["duplicate_of"] == "-"])

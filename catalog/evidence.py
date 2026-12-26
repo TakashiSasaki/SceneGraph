@@ -428,14 +428,15 @@ def make(rev, fetch=False):
     report_index, report_rows = report_tables.collect(blobs, docs, rev, GITHUB)
     notes, excerpts = observations(studies, blobs, rev, source("observations"))
     panel = graphs(blobs, cases, details, files)
-    csets, overlap, members = cohorts.inventory(blobs, source("extra_views"))
+    csets, overlap, members = cohorts.inventory(blobs, source("extra_views"), source("retakes"),
+                                                   source("video_frames"))
     check(all(x["study"] in studies for x in csets), "unknown cohort study")
     assets = json.loads(blobs["reproduce/assets.json"])
     runs, packages = run_data(assets, studies)
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
-    return dict(reports=report_index, report_rows=report_rows,
+    return dict(sampling=cohorts.sampling(members), reports=report_index, report_rows=report_rows,
                 cohorts=csets, overlap=overlap, members=members, observations=notes, excerpts=excerpts,
                 revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,

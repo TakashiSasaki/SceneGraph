@@ -91,7 +91,8 @@ python -X utf8 catalog/query.py runs --search box-requery --columns source,path,
 |[全ファイル](files.tsv.gz)|収録時のパス、Git blob、サイズ、対応資料。`document` と `direct` は明示した対応。`pattern` は[実験名や保存場所の規則](src/file_routes.tsv)による分類。`directory` と `series` は近くの資料や実験全体を案内するだけで、個々のファイルがその分析で使われた保証はない|
 |[代表結果・前提](observations.tsv)|`study` は資料ID、`topic` は着眼点。`finding` は要約、`path`、`first`、`last`、`url` が根拠、`questions` は関連する問い|
 |[報告本文の表](reports.tsv)・[本文行](report-rows.tsv.gz)|`id` と `report` で対応。`fields` と `cells` は順序を持つJSON配列。`line` は元のMarkdownの1始まり行番号|
-|[画像群](cohorts.tsv)・[重複](overlap.tsv)・[入力明細](members.tsv.gz)|[画像の再利用](cohorts.md)を調べる。`cohort` と `source` と `row` が出典の行。`sha256` は元の画像ファイル、`crop_sha256` は切り出しファイル、`rgb_sha256` は復号した画素の照合値。未取得を `-` で示す。追加視点のみ[原画の索引](src/extra_views.tsv)を公開ZIPから取得|
+|[抽出方法の重複](sampling.tsv)|TUM・EgoViz全14本の各コマを6選択法で照合。`clip=all` は小計または全体。対応する[元のコマ](members.tsv.gz)は `cohort=tum-all` または `cohort=ego-all` で選択|
+|[画像群](cohorts.tsv)・[重複](overlap.tsv)・[入力明細](members.tsv.gz)|[画像の再利用](cohorts.md)を調べる。`cohort` と `source` と `row` が出典の行。`sha256` は元の画像ファイル、`crop_sha256` は切り出しファイル、`rgb_sha256` は復号した画素の照合値。未取得を `-` で示す。公開ZIPからは[追加視点54枚](src/extra_views.tsv)、[再訪160枚](src/retakes.tsv)、[動画検索3,089枚](src/video_frames.tsv)を抽出。元の配布名は順に `016-render-views`、`016-inventory`、`016-retrieval`。取得していない種類の照合値は群別の種類数を0とし、交差表では `-` とする|
 |[収納の設問](cases.tsv)・[重複除外](unique-answers.tsv)・[全掲載行](answers.tsv)|`question` と `condition` で対応付ける。後者は `family` も必要。`duplicate_of=all` は再掲。`line` と `graph_line` はそれぞれの圧縮JSONLを展開したときの1始まりの行番号。`answer` は保存時の判定オブジェクト|
 |[実行一覧](runs.tsv)・[公開分](src/archive_runs.tsv)・[手元の固定記録](src/workstation_runs.tsv)|実行別の `summary.json` を時点とハッシュで区別。公開ZIPの行は `source` から [配布一覧](packages.tsv) の `package` に結合|
 |[ZIPの検査記録](src/archive_indices.tsv)・[配布一覧](packages.tsv)|公開ファイルと展開時の大きさ、リリース、グループ、SHA-256。グループ間で同じZIPを参照するため重複に注意。関連ZIPは手順全体の依存一覧とは異なる|

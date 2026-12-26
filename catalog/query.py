@@ -18,7 +18,7 @@ COLLECTIONS = {
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
     "conditions": "../" + LEDGER,
     "observations": "observations.tsv", "reports": "reports.tsv", "report-rows": "report-rows.tsv.gz",
-    "cohorts": "cohorts.tsv", "overlap": "overlap.tsv", "members": "members.tsv.gz",
+    "sampling": "sampling.tsv", "cohorts": "cohorts.tsv", "overlap": "overlap.tsv", "members": "members.tsv.gz",
 }
 
 

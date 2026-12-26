@@ -530,6 +530,8 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **関連する分析**　[実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload)
 
+[6選択法と収録別のコマの重複](sampling.md)
+
 ## 比較の信頼性
 
 <a id="grid"></a>

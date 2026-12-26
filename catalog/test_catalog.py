@@ -130,7 +130,8 @@ class Catalog(unittest.TestCase):
         self.assertEqual(len({(x["cohort"], x["source"], x["row"]) for x in self.d["members"]}),
                          len(self.d["members"]))
         for x in self.d["members"]:
-            self.assertTrue(x["source"] in self.paths or x["source"] == "catalog/src/extra_views.tsv")
+            self.assertTrue(x["source"] in self.paths or x["source"] in {
+                "catalog/src/extra_views.tsv", "catalog/src/retakes.tsv", "catalog/src/video_frames.tsv"})
         for key in ("011", "012"):
             self.assertEqual(groups[key]["crops"], 225)
         self.assertEqual(pairs["011", "012"]["crops"], 225)
@@ -142,6 +143,19 @@ class Catalog(unittest.TestCase):
         self.assertEqual(pairs["tum", "tum-q03"]["rgbs"], 30)
         self.assertEqual(pairs["ego", "ego-q03"]["rgbs"], 60)
         self.assertEqual(pairs["render", "r22"]["files"], 6)
+        self.assertEqual(pairs["render", "revisit"]["files"], 48)
+        self.assertEqual(pairs["scene", "video"]["rgbs"], 11)
+        self.assertEqual(pairs["scene", "video"]["files"], "-")
+        self.assertEqual(pairs["nested", "unbox"]["rgbs"], 10)
+        self.assertEqual(pairs["tum-all", "bridge"]["rgbs"], 1086)
+        self.assertEqual(pairs["ego-all", "deadline"]["files"], 126)
+        self.assertEqual(pairs["tum-all", "deadline"]["files"], 63)
+        full = {(r["left"], r["right"]): r for r in self.d["sampling"] if r["dataset"] == "all"}
+        self.assertEqual(len(full), 15)
+        self.assertEqual(full["K1", "K1_equal"]["shared"], 200)
+        self.assertEqual(full["K2", "K4"]["shared"], 2100)
+        self.assertEqual(full["K0", "K1"]["union"], 2100)
+        self.assertEqual(full["K2", "K3"]["n_right"], 16862)
         sources = ["public", "arm", "wisdom", "books", "rack", "render"]
         inputs = {key: {x["sha256"] for x in self.d["members"] if x["cohort"] == key}
                   for key in sources + ["panel"]}

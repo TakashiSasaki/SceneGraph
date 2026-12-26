@@ -1,4 +1,4 @@
-"""Capture only the counters in published and workstation run summaries.
+"""Capture published image references and counters from run summaries.
 
 The public catalog can be rebuilt from these small ledgers without downloading
 the archives. No server URLs, commands, model responses or absolute paths are
@@ -75,12 +75,54 @@ def archives(directory, verify):
                     count += 1
         receipts.append(dict(package=name, archive_sha256=asset["sha256"], files=len(items),
                              summaries=count, index_sha256=hashlib.sha256(index).hexdigest()))
-    return {"extra_views.tsv": extra_views(directory, assets["016-render-views"]),
+    return {"video_frames.tsv": video_frames(directory, assets["016-retrieval"]),
+            "retakes.tsv": retakes(directory, assets["016-inventory"]),
+            "extra_views.tsv": extra_views(directory, assets["016-render-views"]),
             "photo_ranges.tsv": offsets(directory, assets["panel-images"]),
             "archive_runs.tsv": tsv(HEAD, sorted(runs, key=lambda r: (r["source"], r["path"]))),
             "archive_indices.tsv": tsv(list(receipts[0]), receipts)}
 
 
+def video_frames(directory, asset):
+    """The two published retrieval runs use the same list of decoded frames."""
+    archive = directory / "016-retrieval.zip"
+    if archive.stat().st_size != asset["bytes"]:
+        raise ValueError(archive.name)
+    root = "experiments/016/independent_media/probe_eval/runs/"
+    with ZipFile(archive) as z:
+        hashes = {p: h for p, h, _ in json.loads(z.read("index.json"))}
+        digest = hashes[root + "video-search-v1/frames.json"]
+        body = z.read("sha256/" + digest)
+        if hashes[root + "video-search-long-v1/frames.json"] != digest or hashlib.sha256(body).hexdigest() != digest:
+            raise ValueError("video-search input archives")
+    frames = json.loads(body)
+    if len(frames) != 3089 or len({x["key"] for x in frames}) != 3089:
+        raise ValueError("video-search")
+    cols = ["key", "clip_id", "number", "rgb_sha256", "t_ms"]
+    return tsv(cols, [{k: r[k] for k in cols} for r in frames])
+
+
+def retakes(directory, asset):
+    """Keep the input identities in the public 160-image retake run."""
+    name = "016-inventory"
+    path = "experiments/016/runs/cpu2-revisit-v1/manifest.json"
+    archive = directory / (name + ".zip")
+    if archive.stat().st_size != asset["bytes"]:
+        raise ValueError(archive.name)
+    with ZipFile(archive) as z:
+        matches = [r for r in json.loads(z.read("index.json")) if r[0] == path]
+        if len(matches) != 1:
+            raise ValueError(path)
+        digest = matches[0][1]
+        data = z.read("sha256/" + digest)
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise ValueError(path)
+        inputs = json.loads(data)["config"]["sources"]
+    if len(inputs) != 160 or len({x["id"] for x in inputs}) != 160:
+        raise ValueError("retakes")
+    cols = ["id", "sha256", "clip_id", "frame_id", "t_ms"]
+    return tsv(cols + ["manifest_sha256"],
+               [dict({c: x[c] for c in cols}, manifest_sha256=digest) for x in inputs])
 
 
 def extra_views(directory, asset):

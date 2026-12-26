@@ -320,7 +320,7 @@ function controls(){
 function summary(x,t){
     switch(t){
         case "reports":return [series(x.series)+"　"+x.id+"　"+x.rows+"行",x.heading];
-        case "cohorts":return [x.cohort+"　"+nfmt(x.files)+"種類のファイル",x.name];
+        case "cohorts":return [x.cohort+"　"+(x.files?nfmt(x.files)+"種類のファイル":nfmt(x.rgbs)+"種類のRGB"),x.name];
         case "questions":return [x.area,x.question];
         case "studies":return [series(x.series)+"　"+x.kind,x.name];
         case "cases":return [x.question+"　"+D.scenes[x.scene]+" ／ "+material(x),x.ja];
@@ -348,6 +348,7 @@ function questionView(q){
     const s=S.get(q.studies[0]), a=q.id;
     let view=heading(q.area,q.question,tag(q.studies.length+" 項目","go"))+lead(q.point)+
       '<div class="mainlink"><div><b>まず読む　'+series(s.series)+'</b>'+link(s.primary,s.name)+'</div>'+jump("studies",s.id,"原表を選ぶ →","go-btn")+'</div>';
+    if(q.id==="sampling")view+=samplingView();
     if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
     if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
     return view+'<h2>何を比較するか</h2><p>'+esc(q.how)+'</p>'+warning(q.limit)+
@@ -448,14 +449,24 @@ function reportView(r){
         note("表のID　"+r.id+"　／　本文の表記を保持しています。計画数や途中集計も含むため、単位と分母は原文で確認してください。")+
         file(r.path,"掲載文書を開く",false)+'<h2>この表の分析資料</h2>'+studies([r.study]);
 }
+function samplingView(dataset="all"){
+    const subset=D.sampling.filter(r=>r.dataset===dataset&&r.clip==="all");
+    return '<h2>コマの選び方　'+esc(dataset==="all"?"全14本":dataset==="tum"?"TUM 6本":"EgoViz 8本")+'</h2>'+
+      note("K0は毎秒、K1は変化点、K1_equalは同じ枚数で等間隔。K2は毎秒と変化点を合わせ、K3は全コマ、K4はK2と同じコマを別順に処理します。")+
+      table(["左","右","左の枚数","右の枚数","共通","左だけ","右だけ"],subset.map(r=>[r.left,r.right,r.n_left,r.n_right,r.shared,r.only_left,r.only_right]))+
+      note("選択表を照合した数です。認識の成功数とは区別してください。")+
+      '<div class="actions"><button class="btn" id="sampleSave">収録ごとの照合をTSV保存 ↓</button>'+
+      jump("cohorts","tum-all","TUMの全入力","btn")+jump("cohorts","ego-all","EgoVizの全入力","btn")+'</div>';
+}
 function cohortView(x){
     const common=D.overlap.filter(o=>(o.left===x.cohort||o.right===x.cohort)&&[o.files,o.crops,o.rgbs].some(x=>x>0))
         .map(o=>[o.left===x.cohort?o.right:o.left,o.files,o.crops,o.rgbs]);
     const lookup=id=>D.cohorts.find(c=>c.cohort===id);
     return heading("画像群　"+x.cohort,x.name,tag(x.basis,"go"))+
-        stats([["参照行",nfmt(x.records)],["画像ID",nfmt(x.ids)],["異なる画像ファイル",nfmt(x.files)],
+        stats([["参照行",nfmt(x.records)],["画像ID",nfmt(x.ids)],["異なる画像ファイル",x.files?nfmt(x.files):"—"],
             ["切り出し",x.crops?nfmt(x.crops):"—"],["復号RGB",x.rgbs?nfmt(x.rgbs):"—"]])+
         note("元の台帳にある参照行を数えています。モデル推論の成功数は分析資料で確認できます。")+
+        (["tum-all","ego-all"].includes(x.cohort)?samplingView(x.cohort.split("-")[0]):"")+
         '<h2>共通する画像がある群</h2>'+
         (common.length?table(["相手の群","画像ファイル","切り出し","復号RGB"],common)+
         '<div class="actions">'+common.map(([id])=>jump("cohorts",id,id+" ／ "+lookup(id).name,"btn")).join("")+'</div>':
@@ -674,6 +685,7 @@ document.addEventListener("click",async e=>{
     if(b.id==="more"){more();return}
     if(b.id==="reset")return clear();
     if(b.id==="export")return exportTSV(filtered,state.tab);
+    if(b.id==="sampleSave")return exportTSV(D.sampling,"sampling");
     if(b.id==="tableSave")return saveData(JSON.parse(relative(state.item,"reports").fields),D.reportCells[state.item],state.item);
     if(b.id==="answerSave")return exportTSV(D.answers.filter(a=>a.question===state.item&&a.duplicate_of==="-"),state.item);
     if(b.id==="back"){
