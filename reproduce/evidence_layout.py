@@ -117,6 +117,30 @@ REQUERY_CLIPS = (
     ".local/data/ego016/7115c084e3af17ba6cef28ed54e2f564.mp4",
 )
 
+# Additional K2 videos. The desk and the monitored box are already in REQUERY_CLIPS.
+K2_CLIPS = (
+    ".local/data/tum016/freiburg1_desk2.avi",
+    ".local/data/tum016/freiburg2_desk.avi",
+    ".local/data/tum016/freiburg3_long_office_household.avi",
+    ".local/data/tum016/freiburg3_cabinet.avi",
+    ".local/data/tum016/freiburg3_cabinet_validation.avi",
+    ".local/data/ego016/98db41049fc13f0f1f68f19ad5b9c502.mp4",
+    ".local/data/ego016/f537360837b8cb68e528b6eac9b1804e.mp4",
+    ".local/data/ego016/3c98e43f3b38f898a5ac6ec16df825fb.mp4",
+    ".local/data/ego016/548ffd5a11108baae44ee948f136f408.mp4",
+    ".local/data/ego016/5bfeca930b5b26f4bb664ea95c86a5c7.mp4",
+    ".local/data/ego016/f050810aa8ba6efe47d67e5d1eb0894d.mp4",
+    ".local/data/ego016/6f90e1a282fc3ee85d437f3bb22f940c.mp4",
+)
+RGB_CLIPS = (*REQUERY_CLIPS, *K2_CLIPS)
+K2_STAGE = ".local/k2-detectors-016/runs/"
+K2_FILES = (
+    r"(?:(?:ego|tum)-k2-v1|deadline-gap-(?:ego|tum)-v1)/"
+    r"(?:(?:manifest|summary)\.json|(?:checks|artifacts|attempts|conditions|sources|gpu|model|"
+    r"tasks|predictions)\.jsonl|recipe/recognition\.py|"
+    r"raw/([a-f0-9]{2})/\1[a-f0-9]{30}/(?:input\.json|output\.json|raw\.npz))"
+)
+
 # Nonstandard run directories, each frozen independently of the ongoing queue.
 # Prefixes include the trailing slash and never match a sibling.
 AUXILIARY = {
@@ -179,7 +203,7 @@ STAGE_SEARCH_FILES = (
 ALLOWED = (
     STAGE_SEARCH, CHECKPOINT, DEMO,
     *AUX_DIRS,
-    *REQUERY_CLIPS,
+    *RGB_CLIPS, K2_STAGE,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",

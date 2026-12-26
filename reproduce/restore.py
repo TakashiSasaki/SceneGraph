@@ -13,7 +13,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import (STAGE_SEARCH, STAGE_SEARCH_FILES, CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
+from evidence_layout import (RGB_CLIPS, K2_STAGE, K2_FILES, STAGE_SEARCH, STAGE_SEARCH_FILES, CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
                              ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
                              NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
@@ -107,8 +107,10 @@ def destination(root, name):
         require(re.fullmatch(AUX_RECORD, tail) or
                 (auxiliary.startswith("experiments/015/diagnostics/") and re.fullmatch(AUX_RECIPE, tail)),
                 "unexpected diagnostic artifact "+name)
-    if name.startswith(REQUERY_CLIPS):
-        require(name in REQUERY_CLIPS,"unexpected video attachment")
+    if name.startswith(K2_STAGE):
+        require(re.fullmatch(K2_FILES,name[len(K2_STAGE):]),"unexpected K2 detector file")
+    if name.startswith(RGB_CLIPS):
+        require(name in RGB_CLIPS,"unexpected video attachment")
     household_source = name in {".local/data/household016/sources/LICENSE",
                                 ".local/data/household016/sources/classes.txt",
                                 ".local/data/household016/sources/YCB_LICENSE.txt"}
@@ -117,7 +119,7 @@ def destination(root, name):
     if name.startswith(".local/data/household016/labels/"):
         require(re.fullmatch(r"\.local/data/household016/labels/mask(?:_visib)?/"
                              r"y0(?:49|50|59)_[0-9]{8}_00000[0-5]\.png",name),"unexpected mask")
-    require(household_source or name == FIXTURE_MOVIE or name in REQUERY_CLIPS or path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
+    require(household_source or name == FIXTURE_MOVIE or name in RGB_CLIPS or path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
             ".jpg",".exr",".log",".md",".py",".mp4"}, "unexpected file type "+name)
     if name.startswith(".local/data/perception_valid016/videos/"):
         require(re.fullmatch(r"video_[0-9]+\.mp4",path.name) and len(parts)==5,"unexpected validation video")
@@ -138,7 +140,7 @@ def destination(root, name):
         require(len(parts)>=4 and re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}", parts[2]) and
                 path.suffix.lower() in {".bin",".npz",".json",".jsonl",".jpg",".log"},
                 "unexpected CPU artifact")
-    if path.suffix.lower()==".mp4" and name not in REQUERY_CLIPS:
+    if path.suffix.lower()==".mp4" and name not in RGB_CLIPS:
         require(re.fullmatch(r"\.local/data/perception(?:_valid)?016/videos/video_[0-9]+\.mp4",name),"unexpected recording")
     if path.suffix.lower() in {".py",".md"}:
         require("recipe" in parts and ("runs" in parts or auxiliary), "unexpected source file "+name)

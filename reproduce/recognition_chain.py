@@ -27,6 +27,9 @@ BASE_RUNS = {"render-v1":("render3d",138), "extra-views-v1":("render3d-extra",54
 PILOTS = {"synthetic-pilot-v1":("synthetic",8), "ego-pilot-v1":("ego",8), "box-anchor-v1":("ego",8)}
 KNOWN = {**EARLIER,**RUNS,**BASE_RUNS,**PILOTS,"public-v1":("public",38)}
 DINO = [c for c in r.BASE if c.startswith("R2")]
+K2 = {"tum-k2-v1":("tum",1185), "ego-k2-v1":("ego",915),
+      "deadline-gap-ego-v1":("ego",114), "deadline-gap-tum-v1":("tum",63)}
+GAPS = {k for k in K2 if k.startswith("deadline-gap-")}
 EXPORTED = ("id","clip_id","frame_id","time_s","t_ms","sha256")
 
 
@@ -57,9 +60,10 @@ def journal(folder,base,checkpoint=None):
     images = cfg["sources"]
     count = len(images)
     expected_settings = KNOWN.get(name) if checkpoint is None else checkpoint
+    conditions = ["R2-D","R2-geo"] if name in GAPS else r.CONDITIONS
     require(meta["run_id"]==name and (cfg["dataset"],count)==expected_settings
             and len({x["id"] for x in images})==count and digest(cfg)==meta["config_sha256"]
-            and cfg["conditions"]==r.CONDITIONS and cfg["queries"]==r.VOCAB,"wrong selection or settings")
+            and cfg["conditions"]==conditions and cfg["queries"]==r.VOCAB,"wrong selection or settings")
     common = dict(run_id=name,schema_version=meta["schema_version"])
     require([dict(i,**common) for i in images]==list(rows(folder/"sources.jsonl")),"different sources")
     if name=="scene-v1":
@@ -75,9 +79,9 @@ def journal(folder,base,checkpoint=None):
     tasks = {t["task_id"]:t for t in history}
     require([x["event_seq"] for x in history]==list(range(1,len(history)+1)) and
             all(x["run_id"]==name and x["config_sha256"]==meta["config_sha256"] for x in history),"task history")
-    expected = {c+"/"+x["id"] for c in r.CONDITIONS for x in images}
+    expected = {c+"/"+x["id"] for c in conditions for x in images}
     expected.update(f"D/{x['id']}/{k}" for k in range(len(r.VOCAB)) for x in images)
-    require(expected==tasks.keys() and len(tasks)==21*count,"task coverage")
+    require(expected==tasks.keys() and len(tasks)==(len(conditions)+len(r.VOCAB))*count,"task coverage")
     ends,files = closed_attempts(folder,tasks,history)
     if not base:
         require(read(folder/"summary.json")["first_open"] is None,"unfinished recognition")
@@ -161,7 +165,10 @@ def visual(path,req,stored,outcome):
 
 def replay(folder,base=False,pixels=False,offline=False,*,checkpoint=None,only_detector=False):
     require(folder.resolve()==folder and folder.is_relative_to(ROOT),"untrusted path")
-    require(not only_detector or (checkpoint==("synthetic",288) and base), "invalid detector-only selection")
+    if folder.name in K2:
+        require(only_detector and base and checkpoint==K2[folder.name],"wrong K2 checkpoint")
+    else:
+        require(not only_detector or (checkpoint==("synthetic",288) and base), "invalid detector-only selection")
     common,cfg,tasks,ends,files = journal(folder,base,checkpoint)
     import torch
     torch.set_num_threads(1)
@@ -171,6 +178,8 @@ def replay(folder,base=False,pixels=False,offline=False,*,checkpoint=None,only_d
         import scene_search
         require(scene_search.plan.verified(copy=True)==cfg["sources"],"wrong scene images")
     selected = DINO if only_detector else r.BASE if base else r.CONDITIONS
+    if folder.name in GAPS:
+        selected = cfg["conditions"]
     actual = list(rows(folder/"predictions.jsonl"))
     require(len(actual)==len({x["task_id"] for x in actual}),"duplicate export")
     predictions = {x["task_id"]:x for x in actual if x["condition"] in selected}
