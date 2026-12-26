@@ -64,14 +64,14 @@ def tables(job,v):
     return {k:round(t,6)if type(t)is float else t for k,t in values.items()}
 
 
-def audit(only=None):
+def audit(only=None,first=False):
     reports=[]
     for job in c.plan():
-        if only and only!=job["clip"]:
+        if (only and only!=job["clip"])or(first and job["clip"]not in c.FIRST):
             continue
         for v in ("causal","control")if job["quarter"]!=4 else ("causal",):
             reports.append(tables(job,v))
-    check(len(unique(reports,"trial"))==(7 if only else 98),"scope")
+    check(len(unique(reports,"trial"))==(7 if only else 21 if first else 98),"scope")
     return reports
 
 
@@ -79,10 +79,12 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--save",action="store_true")
     parser.add_argument("--only")
+    parser.add_argument("--first",action="store_true")
     args=parser.parse_args()
-    results=audit(args.only)
+    check(not(args.only and args.first),"one selection")
+    results=audit(args.only,args.first)
     if args.only:
         check(not args.save,"no partial saves")
         print(tsv(results).decode())
     else:
-        write_or_verify(c.DEST,{"cost.tsv":tsv(results)},args.save)
+        write_or_verify(c.DEST/"first" if args.first else c.DEST,{"cost.tsv":tsv(results)},args.save)

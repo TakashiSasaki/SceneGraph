@@ -141,7 +141,7 @@ def bundle(local=False,only=()):
     check(DEMO_CLIP not in known or len(sample)==5,"sample count")
     compact=[[f,e,name,json.loads(box)]for f,e,name,box in events]
     check(all(events[k]==i for i,k in enumerate(events)),"wrong event pointer")
-    saved={}if local else embedded(cm.DEST/"view.html")
+    saved={}if local else (embedded(cm.DEST/"first/view.html")or embedded(cm.DEST/"view.html"))
     pix=photos(frames,sample,local,saved)
     return dict(modes=MODES,events=compact,frames=pix,blocks=blocks,credit=credits,
                 clips={k:clips[k]for k in sorted(known)},local=local,
@@ -157,14 +157,18 @@ def render(data):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--local",action="store_true",help="verify all 2,289 photos and link to restored PNGs")
+    p.add_argument("--first",action="store_true",help="the initial three clips only")
+    p.add_argument("--local",action="store_true",help="verify the registered photos and link to restored PNGs")
     p.add_argument("--save",action="store_true",help="write the complete portable table when absent")
     o=p.parse_args()
     check(not(o.local and o.save),"one output at a time")
-    data=bundle(o.local)
+    data=bundle(o.local,cm.FIRST if o.first else ())
     target=LOCAL if o.local else cm.DEST/"view.html"
+    if o.first:
+        target=LOCAL.with_name("deadlines-first.html")if o.local else cm.DEST/"first/view.html"
     n=sum(bool(r["src"])for r in data["frames"].values())
-    check(data["rankings"]==15680 and len(data["frames"])==2289 and n==(2289 if o.local else 5),"scope")
+    ranks,count=(3360,274)if o.first else (15680,2289)
+    check(data["rankings"]==ranks and len(data["frames"])==count and n==(count if o.local else 5),"scope")
     payload=render(data)
     print(data["rankings"],"rankings,",len(data["events"]),"unique top events,",n,"photos,",len(payload),"bytes")
     write_or_verify(target.parent,{target.name:payload},o.local or o.save)

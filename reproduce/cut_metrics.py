@@ -11,6 +11,7 @@ EX=data.EX
 BASE=EX/"k2_deadline"
 DEST=data.DEST.parent/"deadlines"
 BOX="ego_7115c084e3af"
+FIRST=("freiburg1_desk","freiburg1_desk2",BOX)
 OLD={(2,"causal"):"causal-v1",(2,"control"):"prefix-v1",(4,"causal"):"box-v1"}
 METHODS=("lexical","e5","siglip","fusion")
 AXES=("condition","level","ranker","question")
@@ -190,11 +191,21 @@ def series(only=None):
     return rows,paired
 
 
-def tables():
-    rows,paired=series()
+def subset(first):
+    if not first:
+        return series()
+    members=[series(k) for k in FIRST]
+    return [v for a,_ in members for v in a],[v for _,b in members for v in b]
+
+
+def tables(first=False):
+    rows,paired=subset(first)
     stats=list(summary(paired,"all"))
-    check(len(stats)==16 and all(r["questions"]==420 and r["cuts"]==42 and r["different_selections"]==380
-                                for r in stats),"balanced deadline comparisons")
+    changed=sum(j["control"]!=j["causal"]for j in plan()if not first or j["clip"]in FIRST)
+    n=9 if first else 42
+    check((first or changed==38) and len(stats)==16 and
+          all(r["questions"]==n*10 and r["cuts"]==n and r["different_selections"]==changed*10
+              for r in stats),"balanced deadline comparisons")
     return {"ranks.tsv.gz":tsv(rows),"questions.tsv.gz":tsv(paired),"pooled.tsv":tsv(stats),
             "dataset.tsv":tsv(list(summary(paired,"dataset"))),"quarter.tsv":tsv(list(summary(paired,"time"))),
             "clip.tsv":tsv(list(summary(paired,"clip")))}
@@ -204,11 +215,13 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--save",action="store_true")
     p.add_argument("--only",help="check one fully archived clip before the whole cohort is closed")
+    p.add_argument("--first",action="store_true",help="use only the two initial desks and the earlier box")
     o=p.parse_args()
     if o.only:
+        check(not o.first,"--first and --only are alternatives")
         check(not o.save,"no partial outputs")
         rows,pairs=series(o.only)
         print(o.only,len(rows),"ranks",len(pairs),"pairs")
         print(tsv(list(summary(pairs,"all"))).decode())
     else:
-        write_or_verify(DEST,tables(),o.save)
+        write_or_verify(DEST/"first" if o.first else DEST,tables(o.first),o.save)

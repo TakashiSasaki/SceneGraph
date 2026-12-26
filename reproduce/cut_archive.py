@@ -13,6 +13,7 @@ from restore import ROOT,require,destination,catalog,sha
 from tum_stage_archive import ready
 
 TAG="evidence-deadlines-20261227"
+FIRST_TAG="evidence-deadline-first-20261227"
 
 
 def closed(job,variant):
@@ -57,24 +58,26 @@ def package(ds):
     found=set()
     items=[]
     for job in cm.plan():
-        if job["clip"]==cm.BOX or job["dataset"]!=ds:
+        if job["clip"]==cm.BOX or job["dataset"]!=("tum"if ds=="first"else ds):
+            continue
+        if (job["clip"]in cm.FIRST)!=(ds=="first"):
             continue
         for v in ("causal","control")if job["quarter"]!=4 else ("causal",):
             items.extend(closed(job,v))
             _,folder=cm.case(job["clip"],job["quarter"],v)
             found.add(folder.relative_to(ROOT).as_posix()+"/")
-    require(len(found)=={"tum":42,"ego":49}[ds] and found.issubset(DEADLINE_ROOTS),"job count")
+    require(len(found)=={"first":14,"tum":28,"ego":49}[ds] and found.issubset(DEADLINE_ROOTS),"job count")
     return freeze("deadline-cpu-"+ds,sorted(items),"deadline-cpu")
 
 
 def repack():
     entries=[(p,sha(p),p.stat().st_size)for _,files in confirmation.checked()for p in files]
-    return freeze("deadline-recheck",sorted(entries),"deadline-recheck")
+    return freeze("deadline-recheck",sorted(entries),"deadline-repeat")
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--prepare",choices=("tum","ego"))
+    p.add_argument("--prepare",choices=("tum","ego","first"))
     p.add_argument("--tag")
     p.add_argument("--output",type=Path)
     a=p.parse_args()
@@ -83,13 +86,16 @@ def main():
         package(a.prepare)
         return
     base=catalog()
-    require(a.tag==TAG and a.output and not a.output.exists()and
-            all(r["release"]!=TAG for r in base["files"].values()),"new manifest required")
-    jobs=[package(ds) for ds in ("tum","ego")]
-    jobs.append(repack())
-    logs=list(dispatch_slice(458,461,["016/k2_deadline/supplement.py","replay","ego"]))
-    jobs.append(ready("dispatch-458-461",logs,"logs"))
-    result=extend(base,TAG,jobs)
+    require(a.tag in (TAG,FIRST_TAG) and a.output and not a.output.exists()and
+            all(r["release"]!=a.tag for r in base["files"].values()),"new manifest required")
+    if a.tag==FIRST_TAG:
+        jobs=[package("first"),repack()]
+    else:
+        require(base["files"]["deadline-cpu-first"]["release"]==FIRST_TAG,"first release required")
+        jobs=[package(ds) for ds in ("tum","ego")]
+        logs=list(dispatch_slice(458,461,["016/k2_deadline/supplement.py","replay","ego"]))
+        jobs.append(ready("dispatch-458-461",logs,"logs"))
+    result=extend(base,a.tag,jobs)
     with a.output.open("x",encoding="utf8",newline="\n")as f:
         json.dump(result,f,indent=2)
         f.write("\n")
