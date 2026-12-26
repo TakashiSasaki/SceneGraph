@@ -15,6 +15,12 @@ HISTORY = ("pilot failure base follow bbox overlap qsize crop yesno wording with
            "no-count three pipelines test panel").split()
 SINGLE = "method condition models count both hit forward_only reverse_only bidirectional edges failed empty"
 FILTERS = {
+    "single-history": (dict(level="I4"), "prior condition questions before after both before_only after_only from_new_frame"),
+    "add-frames": (dict(level="I4",clip="freiburg1_desk",left="R2-D",right="R2-D",left_sample="K0",right_sample="K2"),
+                   "text before after outcome delta_ms changed_top"),
+    "dino-floor": (dict(level="I4",sample="K2"), "condition frames boxes questions returned confirmed ambiguous unknown unknown_with_candidate"),
+    "dino-parent": ({}, "condition frames with_container with_parent objects small edges"),
+    "detector-load": ({}, "dataset frames calls job_s stage_s loads load_s first_call_s samples gpu_mean_pct gpu_zero"),
     "diagram-items": ({}, "condition ok nodes edges position named raw_pair raw_reverse typed_link"),
     "diagram-arrow": (dict(condition="R6-noD-Q",raw_reverse="1"), "scene unit name parent_name predicate event possible_parents raw_reverse stage"),
     "ego-rank": (dict(level="I4",ranker="e5"), "condition ok with_candidates returned lexical_return comparable same_first lexical_in_first3"),

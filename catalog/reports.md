@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 2a58f521](https://github.com/TakashiSasaki/SceneGraph/tree/2a58f52188c7da67ece4cb5e8f0201c0216025a8)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 0c29fd81](https://github.com/TakashiSasaki/SceneGraph/tree/0c29fd819d29ae84366f4ff8def4a38b9e233199)
 
-報告・計画・追試の文書399件から834表、本文5,640行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書401件から843表、本文5,700行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -272,7 +272,7 @@ python -X utf8 catalog/query.py --report test-L13
 
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
-|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|55|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
+|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|56|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
 |[CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu)|4|26|物体候補 ／ モデルに渡した入力と辺の変化 ほか|
 |[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)|6|27|候補の時点で起きた変化 ／ 関係を判定したあと ほか|
 |[公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception)|2|7|GitとCPUだけで再採点する ／ 公開写真38枚の単語別検出|
@@ -315,3 +315,5 @@ python -X utf8 catalog/query.py --report test-L13
 |[実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)|2|16|認識方式を替える ／ 検索方式を替える|
 |[箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time)|1|6|末尾の写真だけを残した場合と、過去の8枚を残した場合|
 |[合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay)|1|3|実験016の3試行を手元で再現する|
+|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|4|22|何を調べるか ／ 終端で利用できるコマをそろえた比較 ほか|
+|[中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)|5|37|使う表の選び方 ／ 中央の1枚と撮影履歴 ほか|

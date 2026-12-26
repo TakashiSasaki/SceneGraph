@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**55の問い**を起点に **182項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**60の問い**を起点に **185項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -11,6 +11,7 @@
 ## 分析を始めるとき
 
 - **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。
+- **中央の1枚と撮影履歴**　[動画14本の同じ質問](../reproduce/inventory/k2-detection/SEARCH.md)で、検索候補が増えたか、根拠の時刻だけ変わったかを比べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/k2-detection/view.html)
 - **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。
 - **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。
 - **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。
@@ -95,6 +96,10 @@
 |[カメラが動いた後も同じ個体として追跡できるか](questions.md#track)|[実験016 カメラ移動と時間間隔をまたぐ追跡に印字を使う](../experiments/016/household_tracks/RESULTS.md) ／ [原表・資料](../experiments/016/household_tracks/reports/d-v1/evaluation/bands.csv)|実写24コマで印字の効果、合成24配置で視点だけの変化と物品の移動を分けて確認。|
 |[箱を開けている動画を横断し、どの包みだったか探せるか](questions.md#unbox)|[実験016 別の開封映像も含めて包装や前後の場面を探す](../experiments/016/nested_video/RESULTS.md) ／ [原表・資料](../experiments/016/nested_video/results/summary.tsv)|3本1,353コマの9問で±1秒以内が上位10件に入ったのは日本語0問、英語3問。|
 |[質問が来た時に再度画像を見る価値があるか](questions.md#requery)|[追試・追加分析 動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](../reproduce/inventory/requery/README.md) ／ [原表・資料](../reproduce/inventory/requery/box/summary.tsv)|箱の再確認で全570枚を見た場合と索引周囲150枚を見た場合、両モデルとも最後の候補時刻は同じ。対象は1動画の1問。|
+|[動画の1枚だけで探す場合と、撮影履歴まで使う場合の差は何か](questions.md#single-history)|[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [原表・資料](../reproduce/inventory/k2-detection/tum/sampling.tsv)|TUMの各収録で中央の1枚を使うと60問中15問、撮影履歴では43問に候補。28問で新たに現れた。EgoVizは80問中16問から56問。|
+|[毎秒の記録に変化の大きい時点を加えると何秒新しくなるか](questions.md#add-frames)|[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [原表・資料](../reproduce/inventory/k2-detection/tum/sampling.tsv)|TUMで毎秒300枚からK2の1,185枚に増やすと候補のある問いは42問から43問へ。両方で返った42問のうち36問で先頭の観測時刻が新しくなる。EgoVizは44問から56問。|
+|[DINOのしきい値を下げると探せる候補と確定件数はどう変わるか](questions.md#dino-floor)|[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [原表・資料](../reproduce/inventory/k2-detection/tum/sampling.tsv)|TUMの最終時刻で検出のしきい値を0.30から0.20へ下げると、候補は60問中43問から51問に増える。規則上の確定はどちらも11問。EgoVizは候補56問から67問、確定17問から19問。|
+|[検出枠の位置だけで推定した親は何問の検索に現れるか](questions.md#dino-parent)|[追試・追加分析 動画14本の検出枠・しきい値・上限・親の効果を見る](../reproduce/inventory/k2-detection/README.md) ／ [原表・資料](../reproduce/inventory/k2-detection/tum/methods.tsv)|TUMの1,185枚で枠から1,221件の親を推定。60問のうち先頭に親が付いたのは4問。枠の出力量と検索結果での親の出現を区別。|
 |[どのコマを保存し、どの順に検索するか](questions.md#sampling)|[実験016 実写14収録のコマ選択と DINO・Qwen・Gemma](../experiments/016/frame_mix/README.md) ／ [原表・資料](../experiments/016/frame_inputs/reports/totals.tsv)|実写14収録の6選択法と、同じ候補を4方式で並べる K2 の結果を分けて使う。|
 
 <a id="section-5"></a>
@@ -105,6 +110,7 @@
 |---|---|---|
 |[何を総当たりしていて、独立の試行はいくつか](questions.md#grid)|[追試・追加分析 グリッドサーチの組み合わせ数と実処理数](../reproduce/inventory/WORKLOAD.md) ／ [原表・資料](../reproduce/inventory/budget-20261226-1302.json)|C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件。6枚で432件のグラフ処理。|
 |[別の写真でも再現する効果はどれか](questions.md#generalize)|[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [原表・資料](../experiments/015/replication/reports/test/contrasts.tsv)|015独立60枚、016収納用品の別60枚、WISDOM別20配置、別25動画を使い分ける。|
+|[長い動画のDINO処理はモデルの読み直しで遅くなっているか](questions.md#detector-load)|[追試・追加分析 検出11,385回を再構成し、読み込みと実行時間を切り分ける](../reproduce/K2.md) ／ [原表・資料](../reproduce/inventory/k2-detection/timing.tsv)|TUM 1,185枚のジョブは36分7秒。読み込みは1回で1.72秒。GPU使用率は約5秒ごとに417標本、平均60.9%で0%が18標本。|
 |[同じ精度なら計算時間・GPU起動・保存量が少ない方式はどれか](questions.md#cost)|[実験015 方式ごとに個別起動した時間と再現性](../experiments/015/timing/test.md) ／ [原表・資料](../experiments/015/timing/test.json)|015の独立計時は5方式中4方式が有効。016には日用品の時刻台帳と要求ごとの費用がある。|
 |[まだ結論を出せない部分と、残りの試験はどれか](questions.md#gaps)|[全体 完了した範囲と速報](../experiments/PROGRESS.md) ／ [原表・資料](../experiments/development-01.txt)|進捗を起点に015と016の条件台帳、未審査、独立の現物台帳、時刻不足の試行を点検。|
 |[最初から現在まで問いと評価方法はどう変わったか](questions.md#history)|[実験001 Qwen 2B・4B、RelTR、PGSG、DINO の出発点](../experiments/001/RESULTS.md) ／ [原表・資料](../experiments/001/results/model-sources.json)|001の予備試験、002の失敗調査、003〜014の同じ実写40枚、015の独立試験、016の所在探索の順にたどる。|
@@ -134,10 +140,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,073|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|44|106|732|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|47|110|800|
 
 ## 収録範囲
 
-[収録した版 2a58f521](https://github.com/TakashiSasaki/SceneGraph/tree/2a58f52188c7da67ece4cb5e8f0201c0216025a8) の `experiments/` と `reproduce/` の全 31,605 ファイル、うち 586 文書。[分析用の表・資料](tables.tsv)は 566 件です。公開データは [161 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 0c29fd81](https://github.com/TakashiSasaki/SceneGraph/tree/0c29fd819d29ae84366f4ff8def4a38b9e233199) の `experiments/` と `reproduce/` の全 31,673 ファイル、うち 590 文書。[分析用の表・資料](tables.tsv)は 618 件です。公開データは [168 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

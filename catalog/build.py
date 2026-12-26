@@ -78,6 +78,9 @@ def overview(d, studies):
         "",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
         "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
+        "- **中央の1枚と撮影履歴**　[動画14本の同じ質問](../reproduce/inventory/k2-detection/SEARCH.md)で、"
+        "検索候補が増えたか、根拠の時刻だけ変わったかを比べます。"
+        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/k2-detection/view.html)",
         "- **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、"
         "[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、"
         "[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。",
@@ -308,6 +311,10 @@ def guide(d, studies):
             lines += ["[静止画38枚で枠と順位を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/view.html) "
                       "／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)", ""]
+        if q["id"] in {"single-history","add-frames","dino-floor","dino-parent","detector-load","sampling","track","last-seen"}:
+            lines += ["[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/k2-detection/view.html) "
+                      "／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)", ""]
         if q["id"] in {"diagram-items","diagram-arrow","shelf","books","crowded","room","desk","warehouse","boxes","nested","direction"}:
             lines += ["[原図と矢印で物品と収納先を確認する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/diagrams/view.html) "
@@ -402,6 +409,8 @@ def record_guide(d,studies):
     full = sum(r["planned"]==r["exported"] for r in methods)
     started = sum(r["exported"]>0 for r in methods)
     displayed = [
+        ("TUM動画の全選択コマでしきい値を変更する","tum-k2-v1","R2-D","R2-low","k2-detection"),
+        ("EgoVizの全選択コマで親の推定を比較する","ego-k2-v1","R2-D","R2-geo","k2-detection"),
         ("合成図でDINOの追加が候補再確認の成否を変えたか","synthetic-pilot-v1","R6-noD-Q","R6-withD-Q","diagram-links"),
         ("実写8枚で直接生成と再確認の成否を比べる","ego-pilot-v1","R1-G","R4-G","ego-search"),
         ("箱の8枚でどの時刻に物品を出力できたか","box-anchor-v1","R3-Q","R3-G","anchor-time"),
