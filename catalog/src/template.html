@@ -28,6 +28,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line)}
 .rev a{font:13px var(--mono)}
 select,.btn{border:1px solid #c2d0ce;border-radius:7px;font-size:14px;padding:7px 11px;background:var(--paper);white-space:nowrap;min-height:40px}
 .btn:hover,select:hover{background:var(--faint)}
+#detail .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #mode{font-size:13px;padding:6px 8px;min-height:34px}
 nav{display:flex;gap:clamp(13px,1.65vw,30px);overflow:auto;scrollbar-width:thin}
 nav button{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--sub);border-bottom:3px solid transparent;padding:9px 0 12px;font-weight:650}
@@ -366,10 +367,16 @@ function exampleView(key){
         note(x.selection+"　／　行数と独立した標本数は異なる場合があります。")+
         '<div class="reported">'+table(head,rows)+'</div></details></section>';
 }
+function boxViewer(){
+    const f="reproduce/inventory/requery/view.html";
+    return '<div class="actions">'+remote($('mode').value==="local"?"../"+f:D.github+"/raw/"+D.revision+"/"+f,
+        "動画の同じコマで候補を比べる（HTML）")+link("reproduce/inventory/requery/README.md","使い方と元データ")+'</div>';
+}
 function questionView(q){
     const s=S.get(q.studies[0]), a=q.id;
     let view=heading(q.area,q.question,tag(q.studies.length+" 項目","go"))+lead(q.point)+
       '<div class="mainlink"><div><b>まず読む　'+series(s.series)+'</b>'+link(s.primary,s.name)+'</div>'+jump("studies",s.id,"原表を選ぶ →","go-btn")+'</div>';
+    if(["desk","add","last-seen","requery","format"].includes(q.id))view+=boxViewer();
     if(q.id==="sampling")view+=samplingView();
     if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
     if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
@@ -392,6 +399,7 @@ function studyView(s){
     let view=heading(series(s.series),s.name,tag(s.kind,"go"))+resultView(s)+lead(s.reading)+
             '<div class="mainlink"><div><b>主な報告・手順</b>'+link(s.primary,documentByPath.get(s.primary).title)+'</div></div>'+
             '<h2>開くデータ</h2>'+s.tables.map(p=>file(p)).join("");
+    if(["desk-i5","requery"].includes(s.id))view+=boxViewer();
     view+=reportLinks(D.reports.filter(r=>r.study===s.id));
     if(s.docs.length>1)view+='<h2>関連文書</h2>'+s.docs.slice(1).map(p=>file(p,documentByPath.get(p).title,false)).join("");
     if(runs.length)view+='<details><summary>実行集計　'+runs.length+'件</summary>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),scope(r)+" ／ "+r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("")+'</details>';

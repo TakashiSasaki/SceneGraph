@@ -69,6 +69,8 @@ def overview(d, studies):
         "**[結果から探す](observations.md)** ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
+        "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
+        "同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)", "",
         "## 分析を始めるとき",
         "",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
@@ -285,6 +287,10 @@ def guide(d, studies):
                   f"**[比較する行と列を確認](examples.md#{q['id']})**　"
                   f"`python -X utf8 catalog/query.py --example {q['id']}`", "",
                   "**関連する分析**　" + " → ".join(study_link(studies[k]) for k in q["studies"]), ""]
+        if q["id"] in {"desk", "add", "last-seen", "requery", "format"}:
+            lines += ["[箱の候補と応答の状態を2方式で比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/requery/view.html) "
+                      "／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)", ""]
         if q["id"] == "sampling":
             lines += ["[6選択法と収録別のコマの重複](sampling.md)", ""]
         if q["id"] == "reuse":
