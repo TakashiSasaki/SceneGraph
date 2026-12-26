@@ -716,12 +716,92 @@ def selected_images(phase):
             tasks(EXP/"016/runs"/run,"subset",phase,targets)
 
 
+def recognition_job(job):
+    """Resolve the shared 016 image runs, keeping case-specific plan folders separate."""
+    if len(job)<3:
+        return
+    name=job[1]
+    if not name or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for c in name):
+        return
+    root=EXP/"016"
+    if job[0]=="scene":
+        root=root/"independent_media/scene_probe"
+    elif job[0]=="016/household_run.py" and name=="common":
+        name="household-common-v1"
+    elif job[0] not in ("016/storage_run.py","016/render_input.py","016/render_rest.py",
+                         "016/extra_views.py","recognize","ego","timeline"):
+        return
+    phases=[k for k in job[2:] if k in ("D","Q","G","verifyQ","verifyG")]
+    if phases:
+        return root/"runs"/name,phases
+
+
+def stage_methods(phase):
+    if phase=="D":
+        return ("D","R2-D","R2-geo","R2-low","R2-cap12")
+    prefixes=("R3","R4","R6-noD","R6-withD") if phase.startswith("verify") else ("R0","R1")
+    return tuple(f"{k}-{phase[-1]}" for k in prefixes)
+
+
+def recognition_status(folder,phases,event,now=None):
+    """Estimate only the active stage, using wall times for complete images since its last start."""
+    now=now or datetime.now(JST)
+    latest={r["task_id"]:r for r in rows(folder/"tasks.jsonl")}
+    print("画像認識",folder.name)
+    if not latest:
+        print("タスク登録前")
+        return
+    checks=list(rows(folder/"checks.jsonl"))
+    queued=datetime.fromisoformat(event["utc"]) if event["event"]=="start" else None
+    current=[r for r in checks if queued and r.get("stage") in phases and
+             queued<=datetime.fromisoformat(r["utc"])<=now]
+    active=current[-1] if current and current[-1]["event"]=="start" else None
+    if queued:
+        stage_transition(phases[0],event["utc"],checks,latest,now)
+    units={t["unit_id"] for t in latest.values()}
+    for phase in phases:
+        expected=stage_methods(phase)
+        groups={i:[] for i in units}
+        for key,row in latest.items():
+            if key.partition("/")[0] in expected:
+                groups[row["unit_id"]].append(row)
+        group=[x for records in groups.values() for x in records]
+        n=9 if phase=="D" else len(expected)
+        count("処理 "+phase,group,expected=len(units)*n)
+        done=[]
+        for records in groups.values():
+            methods=Counter(r["task_id"].partition("/")[0] for r in records)
+            if (methods==Counter({k:5 if k=="D" else 1 for k in expected})
+                    and all(r["state"] not in ("planned","running") for r in records)):
+                done.append(max(datetime.fromisoformat(r["utc"]) for r in records))
+        print(f"  全処理が終端した画像 {len(done):,}/{len(units):,}枚")
+        if not active or active["stage"]!=phase:
+            continue
+        start=datetime.fromisoformat(active["utc"])
+        finished=sorted(t for t in done if start<=t<=now)[-21:]
+        elapsed=(now-start).total_seconds()
+        print(f"実行中 {phase}  開始 {stamp(active['utc'])}  経過 {elapsed:,.0f}秒")
+        server_status(folder,active,now)
+        gpu_status(folder,active,now)
+        for r in group:
+            if r["state"]=="running" and start<=datetime.fromisoformat(r["utc"])<=now:
+                print("処理中",r["task_id"],stamp(r["utc"]))
+        if finished:
+            print("直近の画像終端",stamp(finished[-1].isoformat()))
+        if len(finished)>=6 and now-finished[-1]<=timedelta(minutes=5) and len(done)<len(units):
+            seconds=(finished[-1]-finished[0]).total_seconds()/(len(finished)-1)
+            if seconds>0:
+                print(f"現段階だけの概算 直近{len(finished)-1}枚の間隔 {seconds:.1f}秒/枚"
+                      f"  残り約 {seconds*(len(units)-len(done))/60:.1f}分（欠測の終端を含む）")
+
+
 def show():
     plan = d.read_plan(QUEUE)
     events = list(rows(JOBS/"events.jsonl"))
     e = events[-1]
     done = {k["key"] for k in events if k["event"]=="done"}
-    pending = [j for j in plan if d.digest([j,d.sha(d.target(j[0]))]) not in done]
+    scripts = {k:d.sha(d.target(k)) for k in {job[0] for job in plan}}
+    pending = [j for j in plan if d.digest([j,scripts[j[0]]]) not in done]
     print(datetime.now(JST).strftime("%Y/%m/%d %H:%M:%S JST"),"  工程完了",len(plan)-len(pending),"/",len(plan))
     print("キュー",e["event"],"PID",e["pid"],pid_status(e["pid"]),"  開始・更新",stamp(e["utc"]))
     if (JOBS/"pause").exists():
@@ -732,7 +812,10 @@ def show():
     print("工程"," ".join(job))
     if "child" in e:
         print("子PID",e["child"],pid_status(e["child"]))
-    if job[0] in ("core","extra"):
+    observation = recognition_job(job)
+    if observation:
+        recognition_status(*observation,e)
+    elif job[0] in ("core","extra"):
         if job[0]=="extra":
             extra_status(EXP/"015/runs"/job[1],e)
         tasks(EXP/"015/runs"/job[1],job[0])

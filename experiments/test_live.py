@@ -517,5 +517,65 @@ class LiveTest(unittest.TestCase):
                 self.assertEqual("開始記録前" in output.getvalue(),expected)
 
 
+    def test_recognition_routing(self):
+        for command,name in ((["scene","scene-v1","Q","G"],"scene-v1"),
+                             (["016/household_run.py","common","Q","G"],"household-common-v1"),
+                             (["016/storage_run.py","storage-v1","Q","G"],"storage-v1"),
+                             (["recognize","public-v1","public","all","Q","G"],"public-v1")):
+            folder,stages=live.recognition_job(command)
+            self.assertEqual(folder.name,name)
+            self.assertEqual(stages,["Q","G"])
+        self.assertIn("scene_probe",live.recognition_job(["scene","scene-v1","D"])[0].parts)
+        for job in (["scene","../outside","Q"],["016/storage_run.py","x","prepare"],["extra","other","G"]):
+            self.assertIsNone(live.recognition_job(job))
+
+    def image_report(self,stage,records,age=0,started=True,event="start"):
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)
+            t0=live.datetime.fromisoformat("2026-12-26T05:00:00+00:00")
+            def at(s):
+                return (t0+live.timedelta(seconds=s)).isoformat()
+            check=dict(stage=stage,event="start",utc=at(1 if started else -99))
+            (p/"checks.jsonl").write_text(json.dumps(check)+"\n")
+            with (p/"tasks.jsonl").open("w") as f:
+                for unit,method,state,s in records:
+                    print(json.dumps(dict(unit_id=unit,task_id=f"{method}/{unit}",state=state,
+                                          utc=at(s),outcome="ok" if state=="finished" else None)),file=f)
+                f.write('{"task_id":')
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out):
+                live.recognition_status(p,[stage],dict(event=event,utc=at(0)),
+                                        t0+live.timedelta(seconds=80+age))
+            return out.getvalue()
+
+    def test_images_complete_and_elapsed(self):
+        records=[(i,c,"finished",10*i) for i in range(1,7) for c in ("R0-Q","R1-Q")]
+        records+=[(7,"R0-Q","finished",70),(7,"R1-Q","running",75)]
+        text=self.image_report("Q",records)
+        self.assertIn("13/14",text)
+        self.assertIn("6/7枚",text)
+        self.assertIn("10.0秒/枚",text)
+        self.assertIn("処理中 R1-Q/7",text)
+        for options in (dict(age=350),dict(started=False),dict(event="error")):
+            self.assertNotIn("現段階だけの概算",self.image_report("Q",records,**options))
+
+    def test_partial_and_missing(self):
+        methods=live.stage_methods("verifyG")
+        records=[(1,c,"upstream_failed" if c.startswith("R6") else "finished",30) for c in methods]
+        records+=[(2,c,"planned",0) for c in methods[:-1]]
+        text=self.image_report("verifyG",records)
+        self.assertIn("1/2枚",text)
+        self.assertIn("終端 4/8",text)
+        self.assertIn("upstream_failed=2",text)
+        self.assertNotIn("概算",text)
+
+    def test_detector_counts(self):
+        records=[(1,f"D/{k}","finished",k+1) for k in range(5)]
+        records+=[(1,k,"finished",10) for k in live.stage_methods("D")[1:]]
+        text=self.image_report("D",records)
+        self.assertIn("9/9",text)
+        self.assertIn("1/1枚",text)
+
+
 if __name__=="__main__":
     unittest.main()
