@@ -132,6 +132,8 @@ def main():
         if "household-common-v1" in a.runs:
             from household_masks import package as masks
             additions.append(masks())
+            from household_lookup import package as lookup
+            additions.append(lookup())
         after = extend(before,a.tag,additions)
         with a.output.open("x",encoding="utf8",newline="\n") as file:
             json.dump(after,file,indent=2)

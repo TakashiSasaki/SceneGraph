@@ -13,7 +13,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import ALLOWED, RECOGNITION, RECOGNITION_FILES
+from evidence_layout import ALLOWED, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -105,6 +105,8 @@ def destination(root, name):
     if name.startswith("experiments/016/perception_valid/media/.local/frames/"):
         require(re.fullmatch(r"video_[0-9]+_[0-9]{6}\.jpg",path.name) and parts[-2]=="frames"
                 and len(parts)==7,"unexpected validation frame")
+    if name.startswith(LOOKUP_FILES):
+        require(name in LOOKUP_FILES,"unexpected household output")
     if name.startswith(RECOGNITION):
         require(re.fullmatch(RECOGNITION_FILES,name[len(RECOGNITION):]),"unexpected recognition file")
     if name.startswith(".local/cpu-still/"):

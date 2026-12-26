@@ -59,7 +59,24 @@ EXTRA = {
 PROBES = ("chunks-v1", "probe-v1", "translation-rank-long-v1", "translation-rank-v1",
           "video-index-v1", "video-ocr-v1", "video-search-long-v1", "video-search-v1")
 PROBE_ROOT = "016/independent_media/probe_eval/runs/"
+
+
+def lookup_files(split):
+    if split not in ("solo","mix"):
+        raise ValueError("unknown household search")
+    term = "solo" if split=="solo" else "combined"
+    base = "experiments/016/.local/"
+    for key in ("rankings.jsonl","complete.json","assessment.jsonl","ambiguity.jsonl"):
+        yield base+f"household-search-{term}-v1/{key}"
+    for group,files in (("filters",("predictions.jsonl.gz","seal.json","adjudication.jsonl.gz")),
+                        ("global",("rankings.jsonl.gz","seal.json","assessment.jsonl.gz"))):
+        for key in files:
+            yield base+f"household-rank-{split}-v1-{group}/{key}"
+
+
+LOOKUP_FILES = (*lookup_files("solo"),*lookup_files("mix"))
 ALLOWED = (
+    *LOOKUP_FILES,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",
     ".local/data/household016/sources/LICENSE",

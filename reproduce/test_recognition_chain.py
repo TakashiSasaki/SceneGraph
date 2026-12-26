@@ -66,6 +66,17 @@ class SnapshotTests(unittest.TestCase):
                 with self.assertRaises(ValueError,msg=name):
                     destination(root,prefix+name)
 
+    def test_lookup_files(self):
+        from evidence_layout import LOOKUP_FILES
+        self.assertEqual(len(set(LOOKUP_FILES)),20)
+        with TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            for key in LOOKUP_FILES:
+                self.assertEqual(destination(root,key),root/key)
+                for extra in (".json","/extra.gz"):
+                    with self.assertRaises(ValueError):
+                        destination(root,key+extra)
+
     def test_scoped_targets(self):
         with TemporaryDirectory() as d:
             root = Path(d).resolve()
