@@ -157,11 +157,17 @@ def crosswalk(files):
             check(name in studies, f"{key}: undefined reference {name}")
             studies[name]["questions"].append(key)
     check(all(s["questions"] for s in studies.values()), "unlinked study")
+    related = []
+    for rule in source("file_routes"):
+        check(rule["study"] in studies, rule["study"])
+        related.append((rule["study"], re.compile("|".join(fnmatch.translate(x) for x in rule["patterns"].split()))))
     for p, row in files.items():
         if p in by_doc:
             mode, ids = "document", [by_doc[p]]
         elif p in by_table:
             mode, ids = "direct", by_table[p]
+        elif (key := next((k for k, pattern in related if pattern.match(p)), None)):
+            mode, ids = "pattern", [key]
         else:
             d = p.rsplit("/", 1)[0]
             while d and d not in folders:
