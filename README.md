@@ -10,7 +10,7 @@
 
 [開封映像3本から選んだ30コマで、16条件の認識と検索を検算する](reproduce/NESTED.md)
 
-[箱と机の動画を質問後に見直す](reproduce/inventory/requery/README.md) ｜ [生成設定を変えた反復試験](reproduce/inventory/repetition/README.md) ｜ [列挙から親の確認までの段階別追試](reproduce/STAGES.md)
+[箱の候補を2方式で重ねて見る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html) ｜ [箱と机の再検索の結果](reproduce/inventory/requery/README.md) ｜ [生成設定を変えた反復試験](reproduce/inventory/repetition/README.md) ｜ [列挙から親の確認までの段階別追試](reproduce/STAGES.md)
 
 **初めての方は[軽量な追試手順](reproduce/MINIMAL.md)から始められます。** GitHubへのログインは不要です。静止画100枚の再採点や、P7ボトルの収納先を記録できなかった例の検算には、モデルもGPUも使いません。
 

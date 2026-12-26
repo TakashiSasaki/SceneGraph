@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>最後に見た箱を比べる ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5f4;color:#1e303a;font:15px/1.65 system-ui,"Yu Gothic UI",sans-serif;margin:0}main,header,footer{width:min(1160px,95%);margin:auto}a{color:#155b80;text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,3.4vw,34px);letter-spacing:.01em;line-height:1.45}h2{font-size:18px}header{padding:20px 2px 12px}header div,.fields,.bar,.actions,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header div{color:#256352;font-size:13px;font-weight:650;letter-spacing:.08em}header p,.minor,footer{font-size:13px;color:#4b606b}.card{background:white;border:1px solid #d6dedc;border-radius:12px;padding:16px;margin:0 0 12px}select,button{border:1px solid #a9b7ba;border-radius:7px;background:#fff;padding:8px 12px;color:#103340;font:inherit;line-height:1.5;max-width:100%;cursor:pointer}button:hover,select:hover{background:#eff5f5}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b16811;outline-offset:3px}button:disabled{opacity:.48;cursor:default}button[aria-pressed=true]{color:white;background:#1f504c;border-color:#1f504c}.fields label{display:flex;flex-direction:column;gap:3px;font-size:13px;min-width:0;max-width:100%;font-weight:650}.fields select{font-size:15px;font-weight:500}.fields .targets{flex:1;min-width:min(260px,100%)}#scope{margin-top:7px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 0}.metric{background:#eef4f2;border-radius:8px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;line-height:1.35;gap:6px}.metric strong{font-size:24px;color:#16584e;font-variant-numeric:tabular-nums}.metric span{font-size:13px}.metric small{font-size:12px;color:#4b6363}#scale{display:grid;gap:6px;margin:14px 2px 10px}.series,.scrub{display:grid;grid-template-columns:148px minmax(0,1fr);align-items:center;gap:10px}.series span{font-size:12px}.plot{position:relative;cursor:crosshair;height:22px;background:#ecf0f1;border-radius:4px}.plot canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:4px}.mark{position:absolute;top:-4px;bottom:-4px;border-left:2px solid #101917;border-right:1px solid white;pointer-events:none}.legend{font-size:12px;gap:5px 16px;color:#394f55}.legend i{width:10px;height:10px;display:inline-block;border-radius:2px;margin-right:5px}.scrub input{width:100%;accent-color:#225a52;cursor:pointer;margin:0}.axis{display:flex;justify-content:space-between;font-size:12px;color:#496069}#stamp{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}#examples button{font-size:13px;padding:5px 10px}.actions{gap:7px}.bar{justify-content:space-between;margin:0 0 9px}.panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(310px,1fr);gap:16px}.imagebox{position:relative;width:100%;background:#e8eeeb;border-radius:8px;overflow:hidden;isolation:isolate}.imagebox img{width:100%;height:auto;display:block;max-height:none}.imagebox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.emptyPic{padding:36px 16px;display:grid;gap:10px;min-height:264px;align-content:center;justify-items:center;text-align:center;color:#3e5855}svg rect{fill:none;vector-effect:non-scaling-stroke;stroke-width:3}svg .parent{stroke-dasharray:8 5;stroke-width:2}svg .back{stroke:#102725;stroke-width:5;opacity:.69}svg .back.parent{stroke-width:4}.pair{display:grid;gap:10px;align-content:start;min-width:0}.model{border:1px solid #d4dfdf;border-top:4px solid var(--tone);padding:10px 14px;border-radius:9px;min-width:0}.model h3{font-size:16px;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}.badge{font-size:12px;color:#294e4a;background:#edf4f0;border-radius:4px;padding:2px 6px}.model p{font-size:14px;overflow-wrap:anywhere}.explain{padding:9px 12px;border-left:3px solid #b6792c;background:#fcf6e9;color:#543e21;border-radius:4px;overflow-wrap:anywhere}.model button{font-size:12px;padding:4px 7px;margin:6px 0}.model details{font-size:12px;color:#425760}.model summary{cursor:pointer}.path{font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere}#toggles label{font-size:13px;display:inline-flex;align-items:center;gap:4px}#toggles{margin-top:10px}input[type=checkbox]{width:16px;height:16px;accent-color:#15594d}.tag{background:#edf1ef;padding:2px 8px;font-size:12px;border-radius:5px}footer{padding:4px 4px 28px}footer p{margin:5px 0}#examples{gap:6px;margin:10px 0 0}.metrics strong,.numbers{font-variant-numeric:tabular-nums}.compact{font-size:13px}button.hot{border-color:#357369;color:#224f49}.samplelabel{font-size:12px;color:#476160}
+@media(max-width:820px){.panel{grid-template-columns:1fr}.metric{display:block}.metric strong{display:block}header{padding-top:12px}.card{padding:12px}.fields{gap:8px}.series,.scrub{grid-template-columns:118px minmax(0,1fr)}.series span{font-size:12px}.metrics{gap:6px}.metric{padding:7px 10px}}
+@media(max-width:545px){.metrics{grid-template-columns:1fr 1fr}.metric{display:flex}.metric strong{font-size:21px}.metric span{font-size:12px}.card{padding:10px}.fields label{width:100%}.actions button{font-size:13px;padding:7px 10px}header p{font-size:13px}.legend{gap:3px 10px}.bar{gap:7px}.series,.scrub{grid-template-columns:90px minmax(0,1fr);gap:7px}.series span{line-height:1.24}#stamp{font-size:17px}.panel{gap:10px}.model{padding:9px}#examples button{padding:4px 7px}}
+</style>
+<header>
+<div>SCENEGRAPH　／　実験016　・　動画の再検索</div>
+<h1>最後に見た箱は同じか</h1>
+<p>「箱を最後に見た場所」と聞いたとき、どのコマで何を箱と推定したかを比較します。実物の所在は未確認です。</p>
+</header>
+<main>
+<section class="card" aria-label="比較条件">
+<div class="fields">
+<label>収録<select id="clip"><option value="desk">机の上　TUM</option><option value="box">棚に箱を置く　EgoViz</option></select></label>
+<label class="targets">比べる条件<select id="methods"></select></label>
+</div><p id="scope" class="minor"></p>
+<div class="metrics" id="metrics"></div>
+<p class="minor" id="memo"></p>
+<div id="scale"></div>
+<div class="legend" id="legend"></div>
+<div id="examples" class="actions" aria-label="代表的なコマ"></div>
+</section>
+<section class="card" aria-label="コマの詳細">
+<div class="bar"><div><span id="stamp"></span> <span id="frame" class="tag"></span></div>
+<div class="actions"><button id="back">← 前</button><button id="next">次 →</button><button id="both" class="hot">両方が返した次のコマ</button><button id="shared" class="hot">枠が合う次のコマ</button></div></div>
+<div class="panel">
+<div>
+<div class="imagebox" id="photo"></div>
+<div class="actions" id="toggles">
+<label><input type="checkbox" checked id="left">A の枠（水色）</label>
+<label><input type="checkbox" checked id="right">B の枠（黄）</label>
+<label><input type="checkbox" id="parents">親も表示（破線）</label>
+</div>
+<p class="minor" id="legendNote"></p>
+</div>
+<div class="pair"><p id="agreement" class="explain" aria-live="polite"></p><div id="a"></div><div id="b"></div></div>
+</div>
+</section>
+<noscript>閲覧にはブラウザーの JavaScript が必要です。</noscript>
+</main>
+<footer>
+<h2>この比較で分かること</h2>
+<p>各件は1コマに対する1要求です。「候補あり」は形式に合格して箱の候補が残ったコマです。「枠一致」は対象枠の共通部分の面積を和集合の面積で割った値（IoU）が0.50以上のコマ。「親と関係も一致」は対象に加えて親枠の IoU も0.50以上で、関係の種類が同じコマです。複数の候補があるときは該当する組が1つ以上あれば1コマとして数えます。色や名前、現物の同一性は判定していません。</p>
+<p>時間軸をクリックすると、そのコマの記録を確認できます。各モデルの最後の候補に加え、同じ方式で Qwen と Gemma の両方が候補を出した最後のコマ、対象や親の枠が合った最後のコマの画像を収録しました。同じコマが複数の例を兼ねる場合があります。比較した要求はすべて記録し、未実施の範囲や形式不正、上限終了も区別しています。</p>
+<p><a href="https://github.com/TakashiSasaki/SceneGraph/blob/master/reproduce/inventory/requery/README.md">原表と再計算</a> ／ <a href="https://github.com/TakashiSasaki/SceneGraph/tree/master/catalog">実験カタログ</a> ／ <a href="https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-requery-20261226">動画と生応答</a></p>
+<p>画像は <a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D</a>（J. Sturm ほか、2012、freiburg1_desk）、<a href="https://huggingface.co/datasets/humaidtech/EgoViz-120">EgoViz-120</a>（Humaid、2026、Unloading and placing box on shelf、g159、s368、7115c084e3af）から。いずれも <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。提供映像の RGB と照合したコマを表示用に縮小し、JPEG 化しました。予測の枠はブラウザー上で重ねています。</p>
+</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id), all=JSON.parse(byId("data").textContent);
+const states={item:["候補あり","#16756a"],empty:["合格・空","#a7cde0"],invalid:["形式不正","#dba060"],truncated:["上限終了","#9a4059"],skip:["範囲外","#e0e5e5"]};
+const colors=["#00d7fc","#ffcb33"],labels=["A","B"],models={Q:"Qwen",G:"Gemma"};
+const presets={
+ desk:[["I5-Q","I5-G","索引の前後3秒を確認　Qwen と Gemma"]],
+ box:[["I6-Q","I6-G","全コマに直接質問　Qwen と Gemma"],["I6-D-Q","I6-D-G","DINO の枠を確認　Qwen と Gemma"],["I5-Q","I5-G","索引周辺に限定　Qwen と Gemma"],["I6-Q","I6-D-Q","Qwen　直接質問と DINO 併用"],["I6-G","I6-D-G","Gemma　直接質問と DINO 併用"],["I5-Q","I6-Q","Qwen　同じ入力の再送"],["I5-G","I6-G","Gemma　同じ入力の再送"]]
+};
+const seconds=t=>(t/1000).toFixed(3)+" 秒";
+let d,idx,pair,hits,N;
+function make(parent,tag,text,cls){
+ const e=document.createElement(tag); if(cls)e.className=cls;
+ if(text!==undefined)e.textContent=text;parent.appendChild(e);return e;
+}
+function reset(id){const el=byId(id);el.replaceChildren();return el}
+function button(parent,text,fn){
+ const b=make(parent,"button",text);b.type="button";b.onclick=fn;return b;
+}
+function iou(x,y){
+ const [a,b,c,e]=x,[f,g,h,j]=y;
+ const i=Math.max(0,Math.min(c,h)-Math.max(a,f))*Math.max(0,Math.min(e,j)-Math.max(b,g));
+ return i?i/((c-a)*(e-b)+(h-f)*(j-g)-i):0;
+}
+function compare(r){
+ const [a,b]=pair.map(k=>r.cells[k]);
+ if(!a||!b)return {valid:false};
+ const both=a[3].length>0&&b[3].length>0;let best=0,linked=false;
+ for(const x of a[3])for(const y of b[3]){
+  const overlap=iou(x.bbox,y.bbox);
+  best=Math.max(best,overlap);
+  if(overlap>=.5&&x.parent_bbox&&y.parent_bbox&&x.predicate===y.predicate&&iou(x.parent_bbox,y.parent_bbox)>=.5)linked=true;
+ }
+ return {valid:true,both,best,shared:best>=.5,linked};
+}
+function pick(){
+ d=all[byId("clip").value];N=d.frames.length;
+ const opts=reset("methods");
+ presets[d.group].forEach((r,i)=>{make(opts,"option",r[2]).value=i});
+ change();
+}
+function change(){
+ const choice=Number(byId("methods").value);
+ pair=presets[d.group][choice].slice(0,2);
+ hits=d.frames.map(compare);
+ const stats=["valid","both","shared","linked"].map(k=>hits.filter(x=>x[k]).length);
+ const captions=["両方で実施","両方で候補あり","対象の枠一致","親と関係も一致"];
+ const metrics=reset("metrics");
+ stats.forEach((n,i)=>{const node=make(metrics,"div",undefined,"metric");make(node,"span",captions[i]);make(node,"strong",n)});
+ byId("scope").textContent=d.group==="desk"?"20.400秒までの613枚のうち、共通の索引1枚（10秒）を使って7〜13秒の181枚を見直しました。予定した起点89枚のうち88枚が欠けています。":"18.967秒までの570枚。I5は14秒以降の150枚、I6は全570枚に直接質問、I6-Dは同じ570枚で質問用の検出枠を使いました。";
+ byId("memo").textContent=(choice>4?"I5 と I6 の共通150枚は送信内容が同じ別の試行です。":"各数値の単位はコマです。")+" いずれも1収録・1問です。形式不正や未取得を含むため、最終回答は不完全です。";
+ ["left","right"].forEach(k=>byId(k).checked=true);
+ byId("parents").checked=false;
+ const s=reset("scale");
+ pair.forEach((k,i)=>{
+  const line=make(s,"div",undefined,"series");
+  make(line,"span",labels[i]+"  "+k+"  候補 "+d.totals[d.methods.indexOf(k)]+" 枚");
+  const plot=make(line,"div",undefined,"plot");
+  const canvas=make(plot,"canvas");canvas.width=N;canvas.height=1;
+  const ctx=canvas.getContext("2d");
+  d.frames.forEach((f,n)=>{ctx.fillStyle=states[f.cells[k]?.[0]||"skip"][1];ctx.fillRect(n,0,1,1)});
+  make(plot,"i",undefined,"mark");
+  plot.onclick=e=>{const r=plot.getBoundingClientRect();select(Math.floor((e.clientX-r.left)*N/r.width))};
+  plot.onmousemove=e=>{const r=plot.getBoundingClientRect(),f=d.frames[Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)*N/r.width)))];plot.title=seconds(f.t)+"　"+states[f.cells[k]?.[0]||"skip"][0]};
+ });
+ const line=make(s,"div",undefined,"scrub");make(line,"label","表示時刻","compact").htmlFor="slider";
+ const slider=make(line,"input");slider.type="range";slider.id="slider";slider.min=0;slider.max=N-1;slider.step=1;
+ slider.oninput=()=>select(+slider.value);
+ const axis=make(s,"div",undefined,"scrub");make(axis,"span");
+ const ticks=make(axis,"div",undefined,"axis");[0,N-1].forEach(n=>make(ticks,"span",seconds(d.frames[n].t)));
+ const examples=reset("examples");
+ make(examples,"span","画像の例","samplelabel");
+ d.samples.forEach(i=>button(examples,seconds(d.frames[i].t),()=>select(i)).dataset.pos=i);
+ for(const k of ["both","shared"])byId(k).disabled=!hits.some(h=>h[k]);
+ byId("legendNote").textContent=d.frames.every(r=>r.picture)?"この版には比較範囲の全コマの画像を収録しています。":"時刻ボタンのコマには元映像の画像があります。他のコマにも応答と枠の記録があります。";
+ select(d.last[d.methods.indexOf(pair[0])]);
+}
+function overlay(){
+ const f=d.frames[idx],p=reset("photo");
+ if(!f.picture){
+  const msg=make(p,"div",undefined,"emptyPic");
+  make(msg,"p","このコマは数値と応答のみの収録です。");
+  const nearest=d.samples.reduce((x,y)=>Math.abs(d.frames[x].t-f.t)<=Math.abs(d.frames[y].t-f.t)?x:y);
+  button(msg,"画像のある "+seconds(d.frames[nearest].t)+" に移動",()=>select(nearest));
+  make(msg,"p","全コマの画像は、元の動画から再生成できます。","minor");
+  return;
+ }
+ const img=make(p,"img");img.src="data:image/jpeg;base64,"+f.picture;img.alt=(d.group==="desk"?"机":"棚に箱を置く動画")+"　"+seconds(f.t);
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+ svg.setAttribute("viewBox","0 0 1000 1000");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");p.append(svg);
+ function rect(box,i,par){
+  const [l,t,r,b]=box;
+  for(const back of [true,false]){
+   const v=document.createElementNS(ns,"rect");
+   for(const [k,n] of Object.entries({x:l,y:t,width:r-l,height:b-t}))v.setAttribute(k,n*1000);
+   v.setAttribute("stroke",colors[i]);v.setAttribute("class",(back?"back ":"")+(par?"parent":"target"));
+   svg.append(v);
+  }
+ }
+ for(const par of [true,false])pair.forEach((k,i)=>{
+  if(!byId(["left","right"][i]).checked||!f.cells[k])return;
+  for(const o of f.cells[k][3]){
+   if(par){if(byId("parents").checked&&o.parent_bbox)rect(o.parent_bbox,i,true)}
+   else rect(o.bbox,i,false);
+  }
+ });
+}
+function select(n){
+ idx=Math.max(0,Math.min(N-1,n));
+ const f=d.frames[idx],hit=hits[idx];
+ byId("stamp").textContent=seconds(f.t);byId("frame").textContent="コマ "+Number(f.id.split(":")[1]);
+ byId("slider").value=idx;byId("slider").setAttribute("aria-valuetext",seconds(f.t));
+ document.querySelectorAll(".mark").forEach(m=>m.style.left="calc("+((idx+.5)/N*100)+"% - 1px)");
+ document.querySelectorAll("#examples button").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.pos)===idx));
+ byId("back").disabled=idx===0;byId("next").disabled=idx===N-1;
+ byId("agreement").textContent=!hit.valid?"少なくとも一方が対象範囲外です。":
+  !hit.both?"両方に候補が揃わないため、物品枠の重なりを比較できません。":
+  "対象枠の最大 IoU は "+hit.best.toFixed(3)+"。"+(hit.linked?"親の枠と関係も揃った組があります。":hit.shared?"物品枠は一致します。親と関係まで一致した組はありません。":hit.best===0?"2つの条件が返した物品枠は重なりません。":"一致の基準 0.50 に達していません。");
+ overlay();
+ pair.forEach((k,i)=>{
+  const r=f.cells[k],last=d.last[d.methods.indexOf(k)],panel=reset(i?"b":"a");panel.className="model";
+  panel.style.setProperty("--tone",colors[i]);
+  const h=make(panel,"h3");make(h,"span",labels[i]+"　"+models[k.slice(-1)]+"　"+k);
+  make(h,"span",states[r?.[0]||"skip"][0],"badge");
+  const to=button(panel,"最後の候補　"+seconds(d.frames[last].t)+" →",()=>select(last));to.disabled=idx===last;
+  if(!r){make(panel,"p","この方式で再確認していない時刻です。");return}
+  if(!r[3].length)make(panel,"p",({empty:"形式に合格した空回答です。",invalid:"形式不正のため候補に採用していません。",truncated:"生成上限で終了し、候補には採用していません。"})[r[0]]);
+  const bb=x=>x.map(n=>n.toFixed(3)).join("  ");
+  for(const o of r[3]){
+   const label=[o.color,o.label].filter(Boolean).join(" ");
+   make(panel,"p",label+(o.parent?" → "+o.predicate+" → "+o.parent:"　親の記録なし"));
+   if(o.location)make(panel,"p",o.location,"minor");
+   make(panel,"div","対象　"+bb(o.bbox),"path");
+   if(o.parent_bbox)make(panel,"div","親　　"+bb(o.parent_bbox),"path");
+  }
+  const full=make(panel,"details");
+  make(full,"summary","要求 "+r[2].toFixed(3)+" 秒　・　生応答の所在");
+  make(full,"span",".local/recognition-016/runs/"+d.run+"/raw/"+r[1].slice(0,2)+"/"+r[1]+"/response.bin","path");
+  make(full,"div",k+"/"+d.query.query_id+"/"+f.id,"path");
+ });
+}
+function find(k){for(let j=1;j<=N;j++){const n=(idx+j)%N;if(hits[n][k]){select(n);return}}}
+byId("back").onclick=()=>select(idx-1);byId("next").onclick=()=>select(idx+1);
+byId("both").onclick=()=>find("both");byId("shared").onclick=()=>find("shared");
+byId("clip").onchange=pick;byId("methods").onchange=change;
+for(const k of ["left","right","parents"])byId(k).onchange=overlay;
+for(const v of Object.values(states)){
+ const s=make(byId("legend"),"span");make(s,"i").style.backgroundColor=v[1];s.append(document.createTextNode(v[0]));
+}
+pick();
+</script>
+</html>

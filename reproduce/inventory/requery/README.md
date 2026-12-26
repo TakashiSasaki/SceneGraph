@@ -137,3 +137,31 @@ $p = '.venv/Scripts/python.exe'
 ~~~
 
 ここで再現するのは各要求の作成、保存した応答と採否の照合、集計と順位付け。新たにモデルに生成させる場合は、[モデルの入手と実行環境](../../MINIMAL.md)と元の[再検索](../../../experiments/016/REQUERY.md)・[TUM予備試験](../../../experiments/016/i5_bridge/README.md)の手順で別の実行を作る。元の索引や起点まで新規生成するには、その作成に使った映像とモデルの準備も必要になる。同じ出力や処理時間は保証されない。
+
+## 同じコマに2つの候補を重ねる
+
+**[比較画面を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)**　最新のカタログを使用する。ダウンロードした `view.html` をブラウザーで開く。計751枚に対する2,942件の採否、所要秒数、候補の位置と名前、保存した生応答の場所が入っている。表示中に外部通信は行わない。別のファイルや素材の出典を確認するリンクは外部サイトを開く。
+
+- 最初に表示する机の13.000秒と、左隣の例12.933秒を比べる。候補の時刻だけを合わせると見落とす違いを確認できる。水色が A、黄色が B。親の枠は破線で、枠の表示を独立に切り替えられる。
+- 「棚に箱を置く」に切り替えると、全コマへの直接質問、DINO の併用、時間の限定で両モデルを比較できる。さらに同じモデルの DINO 有無、末尾150枚への再送も選べる。時間軸の色が表すのは要求の状態で、正解ではない。
+- 軽量版の画像は、各モデルの最後の候補と、同方式で両モデルが候補を返した最後のコマ、物品の枠、親との関係まで揃った最後のコマから、重複を除いた6枚。該当するコマがない場合は選ばない。表示のために縮小・JPEG化し、枠は元の数値から重ねる。画像と動画の[出典・加工内容](../../releases/evidence-requery-20261226.md)を参照。軽量版に画像がない時刻も、採否と候補の記録は確認できる。
+
+### 画面の検算と全コマを含む版の作成
+
+公開用の配布タグには、画面作成前に収録した生応答と動画が入っている。次のコードを使うには、リポジトリの `master` にある[軽量取得の手順1](../../MINIMAL.md)で最新の処理を取得する。検算だけなら Python 3.12 の標準ライブラリで足りる。
+
+~~~powershell
+py -3.12 -B -X utf8 -S reproduce/test_requery_view.py
+py -3.12 -B -X utf8 -S reproduce/requery_view.py --check
+~~~
+
+全751枚のプレビューを含む版（約74 MB）は次の手順で手元に作れる。[軽量取得の手順2](../../MINIMAL.md)の後に実行する。全コマの再生成で追加取得する ZIP は動画を含む1個。クリップ、時刻、RGB を照合してからプレビューを作る。出力先は新しいファイル名を指定する。動画を復号しても新たな推論は行わない。
+
+~~~powershell
+Get-Content -Encoding ascii reproduce/sparse-requery.txt | git sparse-checkout add --stdin
+$p = '.venv/Scripts/python.exe'
+& $p -m pip install av==19.1.0
+& $p -B -X utf8 -S reproduce/restore.py --link 016-requery-media
+& $p -B -X utf8 reproduce/requery_view.py --check --pixels
+& $p -B -X utf8 reproduce/requery_view.py --all --output requery-full.html
+~~~

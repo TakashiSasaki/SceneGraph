@@ -29,3 +29,5 @@
 py -3.12 -B -X utf8 -S reproduce/requery_inputs.py
 py -3.12 -B -X utf8 -S reproduce/requery_contrasts.py desk
 ~~~
+
+[2モデルの候補を切り替える画面](../README.md#同じコマに2つの候補を重ねる)で12.933秒と13.000秒を順に確認できる。机の上の白い物を水色の枠で囲んだ出力と、机の脇の茶色い部分を黄色で囲んだ出力の比較から、両方が同じ時刻を返した理由を調べられる。
