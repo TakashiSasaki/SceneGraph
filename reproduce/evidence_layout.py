@@ -1,4 +1,16 @@
 """Reviewed run and image directories outside the main 015 / 016 run trees."""
+RECOGNITION = ".local/recognition-016/runs/"
+RECOGNITION_FILES = (
+    r"(?:(?:scene-v1|storage-v1|household-common-v1)/"
+    r"(?:(?:manifest|sampling|summary)\.json|(?:checks|artifacts|attempts|conditions|sources|gpu|model|"
+    r"tasks|predictions)\.jsonl|recipe/recognition\.py|"
+    r"servers/[QG]-[a-f0-9]{12}/(?:(?:start|stop|ready|props)\.json|server\.log)|"
+    r"raw/([a-f0-9]{2})/\1[a-f0-9]{30}/(?:input\.json|output\.json|response\.bin|raw\.npz))|"
+    r"scene-v1/(?:frozen\.json|search/search-v1/(?:"
+    r"(?:environment|tokens|index|manifest|complete|evaluation)\.json|(?:rankings|matches)\.jsonl|"
+    r"(?:documents|e5_ja|e5_en)\.npy)))"
+)
+
 EXTRA = {
     "016-replications": """
         016/bin_counts/holdout/.local/runs/bin-wisdom-transfer-v1
@@ -48,6 +60,7 @@ PROBES = ("chunks-v1", "probe-v1", "translation-rank-long-v1", "translation-rank
           "video-index-v1", "video-ocr-v1", "video-search-long-v1", "video-search-v1")
 PROBE_ROOT = "016/independent_media/probe_eval/runs/"
 ALLOWED = (
+    RECOGNITION,
     "experiments/016/perception_eval/.local/runs/interactions-solo-v1/",
     "experiments/016/perception_eval/.local/runs/interactions-augmented-v1/",
     "experiments/016/perception_eval/individual/.local/runs/interactions-individual-v1/",

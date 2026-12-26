@@ -1,0 +1,70 @@
+"""Small offline checks for the candidate pools, replay and isolated release paths."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import recognition_chain as c
+from restore import destination, RECOGNITION
+
+SRC = {"sha256":"0"*64}
+BOX = dict(id="n5",label="book",bbox=[.1,.2,.7,.8])
+OTHER = dict(id="n8",label="cup",bbox=[.1,.2,.7,.8])
+
+
+class PoolTests(unittest.TestCase):
+    def test_direct(self):
+        for name in c.audit.DIRECT:
+            spec = c.input_for(name,SRC,[])
+            self.assertEqual(spec["model"],name[-1])
+            self.assertNotIn("trace",spec)
+            self.assertNotIn("source_scope",spec)
+            self.assertEqual(spec["image_sha256"],SRC["sha256"])
+
+    def test_no_parent_and_no_candidates(self):
+        parents = [("R1-Q/i",None),("R2-D/i",dict(nodes=[BOX]))]
+        self.assertIsNone(c.input_for("R4-Q",SRC,parents))
+        empty = c.input_for("R3-Q",SRC,[("R2-D/i",dict(nodes=[]))])
+        self.assertEqual(empty,dict(no_candidates=True,parents=["R2-D/i"]))
+        with TemporaryDirectory() as d:
+            stored = dict(nodes=[],edges=[],trace=[])
+            self.assertEqual(c.visual(Path(d),empty,stored,"ok"),stored)
+            with self.assertRaises(ValueError):
+                c.visual(Path(d),empty,dict(stored,nodes=[BOX]),"ok")
+
+    def test_pool_priority(self):
+        parents = [("R1-Q/i",dict(nodes=[BOX])),("R1-G/i",dict(nodes=[dict(BOX,label="Book")])),
+                   ("R2-D/i",dict(nodes=[OTHER]))]
+        spec = c.input_for("R6-withD-G",SRC,parents)
+        self.assertEqual(spec["source_scope"],["R1-Q","R1-G","R2-D"])
+        self.assertEqual([x["kept"] for x in spec["trace"]],[True,False,True])
+        self.assertEqual([x["origin"] for x in spec["trace"]],spec["source_scope"])
+        self.assertEqual(self.shown(spec),[dict(BOX,id="n1"),dict(OTHER,id="n2")])
+        self.assertEqual(self.shown(c.input_for("R6-noD-G",SRC,parents[:2])),[dict(BOX,id="n1")])
+
+    def shown(self,spec):
+        return json.loads(spec["prompt"].split("Input boxes use xyxy at 0..1. ")[1])
+
+    def test_thresholds_and_cap(self):
+        for condition in c.DINO:
+            spec = c.input_for(condition,SRC,[])
+            self.assertEqual(spec["threshold"],.20 if condition=="R2-low" else .30)
+            self.assertEqual(spec["cap"],12 if condition=="R2-cap12" else None)
+
+
+class SnapshotTests(unittest.TestCase):
+    def test_scoped_targets(self):
+        with TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            for s in ("scene-v1/summary.json","storage-v1/recipe/recognition.py",
+                      "scene-v1/search/search-v1/e5_ja.npy","household-common-v1/raw/01/01"+"f"*30+"/input.json"):
+                self.assertEqual(destination(root,RECOGNITION+s),root/RECOGNITION/s)
+            for s in ("scene-v1/other.py","storage-v1/recipe/evil.py","unknown-v1/summary.json",
+                      "scene-v1/raw/ff/01"+"f"*30+"/response.bin","storage-v1/search/search-v1/e5_ja.npy",
+                      "scene-v1/../summary.json","storage-v1/servers/G-000000000000/notes.json"):
+                with self.assertRaises(ValueError,msg=s):
+                    destination(root,RECOGNITION+s)
+
+
+if __name__=="__main__":
+    unittest.main()
