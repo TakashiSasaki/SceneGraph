@@ -89,6 +89,25 @@ class SnapshotTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     destination(root,"experiments/016/.local/"+key)
 
+    def test_question_targets(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            for run in ("box-requery-v2","i5-tum-q03-v1","render-repeat-v1","tum-repeat-v1",
+                        "household-repeat-v1"):
+                prefix = RECOGNITION+run+"/"
+                shared = ["manifest.json","servers/Q-1d20b9caa001/start.json",
+                          "raw/a1/a1"+"0"*30+"/response.bin"]
+                specific = ["answers.jsonl","recipe/requery.py"] if "repeat" not in run else [
+                            "predictions.jsonl","recipe/extended.py"]
+                for path in shared+specific:
+                    self.assertEqual(destination(root,prefix+path),root/(prefix+path))
+                for path in ["recipe/run_new.py","raw/a1/ff"+"0"*30+"/response.bin","extra.log",
+                             "raw/aa/"+"a"*32+"/response.bin.exe",
+                             "servers/G-1d20b9caa001/other.log","../../untrusted.json",
+                             "answers.jsonl" if "repeat" in run else "predictions.jsonl"]:
+                    with self.assertRaises(ValueError):
+                        destination(root,prefix+path)
+
     def test_scoped_targets(self):
         with TemporaryDirectory() as d:
             root = Path(d).resolve()
