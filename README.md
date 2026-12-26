@@ -2,7 +2,7 @@
 
 写真や動画から物品と収納先を記録し、「いつ、どこに、何があったか」を日本語で探すための実験です。Qwen、Gemma、Grounding DINOを単独または組み合わせて検証しています。
 
-**[知りたいことから探す実験結果カタログ](catalog/README.md)** ｜ [条件・画像・試行の対応](catalog/conditions.md) ｜ [収納の静止画36問とモデル別の判定](catalog/cases.md) ｜ [検索用HTMLを保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)
+**[知りたいことから探す実験結果カタログ](catalog/README.md)** ｜ [同じ画像で2方式を比較](catalog/images.md) ｜ [条件・画像・試行の対応](catalog/conditions.md) ｜ [収納の静止画36問とモデル別の判定](catalog/cases.md) ｜ [検索用HTMLを保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)
 
 [実験001〜016の結果一覧と、分析に必要な残りの記録](reproduce/inventory/README.md) ｜ [進捗](experiments/PROGRESS.md) ｜ [直近の集計](experiments/RESULTS_IN_PROGRESS.md)
 
