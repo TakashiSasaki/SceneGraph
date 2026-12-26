@@ -276,3 +276,19 @@ python -B -S -X utf8 catalog/journal_check.py --archives .local/downloads --hash
 [検算コード](journal_check.py)が索引のハッシュ、参照したタスク・試行ファイルの長さとハッシュ、イベントの連番を照合します。集計ファイルが指すイベント数までのタスク状態と出力内訳を再構成し、その後も最後のイベントまで読みます。完了と再利用の記録は、選択した試行の開始・終了、元タスク、結果を確認します。途中で終わった試行には時間を補いません。[終端の記録](src/journal_ends.tsv)と[工程ごとの原表](src/journal_stages.tsv)に、配布ファイルや実行の設定を[対応付け](journal_index.py)ています。
 
 過去の `summary.json` を修正せず、`runs.tsv` は集計時点を保持しています。計時の比較は `timings.tsv` の `selected=1` から始めてください。`duration_s` を記録していない終了試行は `ends` に含み、`measured` からは除いています。別の設定で過去の処理を取り込んだ場合など、実行間の試行の独立性は保証されません。装置の稼働率・待ち時間やモデルの起動回数は、この表だけでは推定できません。
+
+## 共通の実行リストとログを照合する
+
+[実行予定](queue.md)では、[実験015・016の登録コマンド](../experiments/development-01.txt)を1始まりで数えます。単独で起動した実験、過去の実験、追試は別に[実験番号](README.md#series)や[実行記録の版](versions.md)から引けます。各行の `question` と `study` は[対応規則](src/queue_routes.tsv)で選んだ分析の入口です。実行予定から精度や実行時間を補完しません。
+
+- [工程](queue.tsv)は実行器が読む引数、Gitに記録した実行スクリプトのバイト列、[実行器](../experiments/dispatch.py)の別名表から実行キーを再計算します。別名表は構文木から読み、実験を起動しません。`errors_same_key` は同じキーで記録された非ゼロ終了だけを数えます。
+- [開始と終了](queue-attempts.tsv)は公開した `dispatch-*` のイベントを、欠番や重複がない順に並べます。各イベントはZIP内の `events.jsonl` で1始まりです。開始と終了の時刻・キー・コマンド・PID・ログ名・終了値を検査します。`match` は現行予定と同じキーの `exact`、同じ引数でキーが異なる `other_key`、コマンドが異なる `other_command` に分けます。キーには実行スクリプト以外の全依存先の版は含みません。
+- [停止や待機の記録](queue-events.tsv)は処理回数に加えません。[分類別の経過秒](queue-groups.tsv)は成功した処理の経過秒を合計したものです。別の機会に行われた再推論の時間や、共有した入力ごとの計算時間は[試行の記録](journals.md)で確認します。
+
+配布ZIPからこの部分を点検する場合は、[全ZIPの一覧](packages.tsv)のうち `dispatch-` で始まるファイルを同じフォルダーにそろえます。次のコマンドは圧縮ファイルのSHA-256と全ログ内容を照合し、配布した[履歴と索引](src/queue-proof.json.gz)を再構築して比較します。通常の検索・カタログ検査にはZIPは不要です。
+
+~~~powershell
+python -B -X utf8 catalog/queue_capture.py --archives .local/evidence
+~~~
+
+公開ログを追加したときは、保守者が `capture.py --archives` で索引を更新した後に上のコマンドに `--write` を付けます。新しいプログラムがどの問いにも該当しない場合や、複数の分類に当てはまる場合は、対応規則を直してからカタログを更新します。

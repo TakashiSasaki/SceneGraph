@@ -1,6 +1,6 @@
 # 追試・追加分析 の分析資料
 
-[総目次](../README.md) ｜ [問いから探す](../questions.md) ｜ [収録した版 ec006796](https://github.com/TakashiSasaki/SceneGraph/tree/ec00679645aca76879b1b2343bc213c6691d7868)
+[総目次](../README.md) ｜ [問いから探す](../questions.md) ｜ [収録した版 b84fc499](https://github.com/TakashiSasaki/SceneGraph/tree/b84fc4990a9ecf14188de61c5a373624696bb80d)
 
 [取得する ZIP と最小構成を選ぶ](reproduce.md#archive) ｜ [CPU 1枚で固定36方式を動かす](reproduce.md#cpu) ｜ [入れ子収納で中身から直接の親箱まで残ったか](reproduce.md#direct) ｜ [Gemma の反復抑制を同じ入力で再検証](reproduce.md#penalty) ｜ [公開動画50本の検出・収納動作・所在を検算](reproduce.md#perception) ｜ [保存した認識要求から検索まで復元する](reproduce.md#recognition) ｜ [P7 ボトルと親箱を同時に見せたらどうなるか](reproduce.md#p7) ｜ [P7 の入れ物を主語・目的語の順で取り違えるか](reproduce.md#p7-order) ｜ [最後に見た原画を公開データで照合する](reproduce.md#lookup) ｜ [物品の候補を1件から3件に増やす](reproduce.md#location) ｜ [24枚の DINO 検出を CPU と GPU で照合](reproduce.md#cpu-dino) ｜ [Qwen・Gemma・DINO の単独と全7組で検出](reproduce.md#seven) ｜ [品名を短く指定すると見落としは減るか](reproduce.md#brief) ｜ [物品を列挙した候補が正しい所在案内につながるか](reproduce.md#links) ｜ [位置の説明を含む品名と枠の失敗を分離](reproduce.md#name-check) ｜ [反復ペナルティで収納先の検出は良くなるか](reproduce.md#penalty-panel) ｜ [検出をやり直したときの収納先の再現性](reproduce.md#linked) ｜ [座標の小数点以下5・3・2桁で選択が変わるか](reproduce.md#round) ｜ [11動画を横断した時刻検索と収録内検索](reproduce.md#probes) ｜ [方式名を隠して候補と辺を目視する](reproduce.md#blind) ｜ [最初のファイル・条件・配布一覧の固定版](reproduce.md#snapshot) ｜ [グリッドサーチの組み合わせ数と実処理数](reproduce.md#workload) ｜ [家庭用品の枠・名称・検索を通した再集計](reproduce.md#house) ｜ [形式は正しいのに空のグラフが返る頻度](reproduce.md#health) ｜ [3D全8場面の物品・時刻・経路と追加視点](reproduce.md#render) ｜ [家庭用品・机・合成収納で生成設定を変える](reproduce.md#repetition) ｜ [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](reproduce.md#requery) ｜ [同じ机で最後の候補時刻が合うと、物品の枠も合うか](reproduce.md#desk-i5) ｜ [実写36枚で質問の対象を写真と枠まで照合](reproduce.md#scene) ｜ [5収録で直接目撃と後続の根拠を同時検索](reproduce.md#storage) ｜ [静止画40枚で項目順と関係判定器の効果を照合](reproduce.md#paired) ｜ [開封の30コマと保存した16条件で検索を検算](reproduce.md#unbox-archive) ｜ [公開時点ごとの収録内容・出典・制約](reproduce.md#releases) ｜ [入れ子と室内で列挙・確認・関係の処理を再現する](reproduce.md#stage-check) ｜ [正解枠・候補順・回答上限・時刻引用の原記録](reproduce.md#aux-raw) ｜ [終了した処理と画像ごとの未出力を分ける](reproduce.md#checkpoints) ｜ [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](reproduce.md#tum-search) ｜ [静止画38枚で検出枠と日本語の検索順位を照合する](reproduce.md#photo-search) ｜ [DINOが名前を出せる範囲と、小物の検出・質問別の成績](reproduce.md#photo-words) ｜ [公開静止画の記述・直接生成と過去の10枚の重複](reproduce.md#photo-direct) ｜ [合成図の物品と親の位置、名前、関係の向きを照合する](reproduce.md#diagram-links) ｜ [実写8収録で場所を尋ねたときの候補と順位を照合する](reproduce.md#ego-search) ｜ [箱の約19秒で過去の画像を何枚使うと候補が変わるか](reproduce.md#anchor-time) ｜ [合成図・実写・箱の3試行を完了時点から再現する](reproduce.md#pilot-replay) ｜ [動画14本の検出枠・しきい値・上限・親の効果を見る](reproduce.md#k2-detection) ｜ [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](reproduce.md#k2-history) ｜ [検出11,385回を再構成し、読み込みと実行時間を切り分ける](reproduce.md#k2-replay) ｜ [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](reproduce.md#deadline-first) ｜ [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](reproduce.md#deadline-verify)
 
@@ -10,7 +10,7 @@
 
 **追試**　[保存した推論を生の応答から追試する](../../reproduce/ARCHIVES.md)
 
-**追試**　認証情報とモデル重みのないクローンで保存記録を取得し検算。再現したい時点のタグと対応コードをそろえる。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/ARCHIVES.md?plain=1#L1-L5)
+**追試**　認証情報とモデル重みのないクローンで保存記録を取得し検算。再現したい時点のタグと対応コードをそろえる。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/ARCHIVES.md?plain=1#L1-L5)
 
 Gitの集計、公開応答の再採点、素材からの推論を区別。配布単位、必要な依存、ファイルサイズ、照合値を確認する。
 
@@ -23,11 +23,11 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`archive-L60`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/ARCHIVES.md?plain=1#L60-L89)|後から追加した追試|28|[主資料 ARCHIVES.md](../../reproduce/ARCHIVES.md)|
-|[`archive-L114`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/ARCHIVES.md?plain=1#L114-L127)|必要な分だけ選ぶ|12|[主資料 ARCHIVES.md](../../reproduce/ARCHIVES.md)|
-|[`archive-3eb68bfc-L5`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/MINIMAL.md?plain=1#L5-L18)|少ないダウンロードで追試を始める|12|[関連 MINIMAL.md](../../reproduce/MINIMAL.md)|
-|[`archive-3fc0ab0d-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/README.md?plain=1#L29-L33)|予測した物体と関係をCPUで採点し直す|3|[関連 README.md](../../reproduce/README.md)|
-|[`archive-3fc0ab0d-L56`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/README.md?plain=1#L56-L59)|生の応答から2枚の例を再現する|2|[関連 README.md](../../reproduce/README.md)|
+|[`archive-L60`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/ARCHIVES.md?plain=1#L60-L89)|後から追加した追試|28|[主資料 ARCHIVES.md](../../reproduce/ARCHIVES.md)|
+|[`archive-L114`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/ARCHIVES.md?plain=1#L114-L127)|必要な分だけ選ぶ|12|[主資料 ARCHIVES.md](../../reproduce/ARCHIVES.md)|
+|[`archive-3eb68bfc-L5`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/MINIMAL.md?plain=1#L5-L18)|少ないダウンロードで追試を始める|12|[関連 MINIMAL.md](../../reproduce/MINIMAL.md)|
+|[`archive-3fc0ab0d-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/README.md?plain=1#L29-L33)|予測した物体と関係をCPUで採点し直す|3|[関連 README.md](../../reproduce/README.md)|
+|[`archive-3fc0ab0d-L56`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/README.md?plain=1#L56-L59)|生の応答から2枚の例を再現する|2|[関連 README.md](../../reproduce/README.md)|
 
 </details>
 
@@ -45,7 +45,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[静止画1枚で推論をやり直したときの差](../../reproduce/results/CPU.md)
 
-**追試**　開発写真1枚の36方式中、GPUとCPUの両方で辺がないのは21方式。片方以上に辺のある15方式で対応する辺の全一致は1方式。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/results/CPU.md?plain=1#L1-L5)
+**追試**　開発写真1枚の36方式中、GPUとCPUの両方で辺がないのは21方式。片方以上に辺のある15方式で対応する辺の全一致は1方式。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/results/CPU.md?plain=1#L1-L5)
 
 入力を固定した再生と最初からの生成を区別。動作確認の1枚は一般性能の根拠にできない。
 
@@ -58,10 +58,10 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`cpu-L19`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/results/CPU.md?plain=1#L19-L29)|物体候補|9|[主資料 CPU.md](../../reproduce/results/CPU.md)|
-|[`cpu-L37`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/results/CPU.md?plain=1#L37-L43)|モデルに渡した入力と辺の変化|5|[主資料 CPU.md](../../reproduce/results/CPU.md)|
-|[`cpu-L71`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/results/CPU.md?plain=1#L71-L79)|要求1件ごとの変化|7|[主資料 CPU.md](../../reproduce/results/CPU.md)|
-|[`cpu-L87`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/results/CPU.md?plain=1#L87-L93)|グラフ1件ごとの変化|5|[主資料 CPU.md](../../reproduce/results/CPU.md)|
+|[`cpu-L19`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/results/CPU.md?plain=1#L19-L29)|物体候補|9|[主資料 CPU.md](../../reproduce/results/CPU.md)|
+|[`cpu-L37`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/results/CPU.md?plain=1#L37-L43)|モデルに渡した入力と辺の変化|5|[主資料 CPU.md](../../reproduce/results/CPU.md)|
+|[`cpu-L71`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/results/CPU.md?plain=1#L71-L79)|要求1件ごとの変化|7|[主資料 CPU.md](../../reproduce/results/CPU.md)|
+|[`cpu-L87`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/results/CPU.md?plain=1#L87-L93)|グラフ1件ごとの変化|5|[主資料 CPU.md](../../reproduce/results/CPU.md)|
 
 </details>
 
@@ -77,7 +77,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[完成したグラフに物品と箱が残ったのに、なぜ探せなかったか](../../reproduce/DIRECT_EDGES.md)
 
-**収納**　入れ子432グラフのうち正式な採点に使えたのは44件。中身と箱がそろった延べ9件は全て同じP7で、これを主語にした辺はなかった。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/DIRECT_EDGES.md?plain=1#L1-L5)
+**収納**　入れ子432グラフのうち正式な採点に使えたのは44件。中身と箱がそろった延べ9件は全て同じP7で、これを主語にした辺はなかった。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/DIRECT_EDGES.md?plain=1#L1-L5)
 
 72条件で直接辺と2段経路を分け、位置、種類、同時提示、判定、時間を追う。全条件は同じ合成6枚を再利用。
 
@@ -92,12 +92,12 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`direct-1eb29c5d-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/CONTENTS.md?plain=1#L11-L18)|候補の時点で起きた変化|6|[関連 CONTENTS.md](../../reproduce/CONTENTS.md)|
-|[`direct-1eb29c5d-L26`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/CONTENTS.md?plain=1#L26-L31)|関係を判定したあと|4|[関連 CONTENTS.md](../../reproduce/CONTENTS.md)|
-|[`direct-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/DIRECT_EDGES.md?plain=1#L11-L14)|分母を確認する|2|[主資料 DIRECT_EDGES.md](../../reproduce/DIRECT_EDGES.md)|
-|[`direct-111b93d1-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/PARENT_OPTIONS.md?plain=1#L11-L18)|違う設定で同じ品だけを拾っていないか|6|[関連 PARENT_OPTIONS.md](../../reproduce/PARENT_OPTIONS.md)|
-|[`direct-111b93d1-L28`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/PARENT_OPTIONS.md?plain=1#L28-L34)|モートン順と投票を使って親を選べる例|5|[関連 PARENT_OPTIONS.md](../../reproduce/PARENT_OPTIONS.md)|
-|[`direct-67883b92-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/THRESHOLD.md?plain=1#L7-L12)|Grounding DINOのしきい値と関係判定にかかった時間|4|[関連 THRESHOLD.md](../../reproduce/THRESHOLD.md)|
+|[`direct-1eb29c5d-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/CONTENTS.md?plain=1#L11-L18)|候補の時点で起きた変化|6|[関連 CONTENTS.md](../../reproduce/CONTENTS.md)|
+|[`direct-1eb29c5d-L26`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/CONTENTS.md?plain=1#L26-L31)|関係を判定したあと|4|[関連 CONTENTS.md](../../reproduce/CONTENTS.md)|
+|[`direct-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/DIRECT_EDGES.md?plain=1#L11-L14)|分母を確認する|2|[主資料 DIRECT_EDGES.md](../../reproduce/DIRECT_EDGES.md)|
+|[`direct-111b93d1-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/PARENT_OPTIONS.md?plain=1#L11-L18)|違う設定で同じ品だけを拾っていないか|6|[関連 PARENT_OPTIONS.md](../../reproduce/PARENT_OPTIONS.md)|
+|[`direct-111b93d1-L28`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/PARENT_OPTIONS.md?plain=1#L28-L34)|モートン順と投票を使って親を選べる例|5|[関連 PARENT_OPTIONS.md](../../reproduce/PARENT_OPTIONS.md)|
+|[`direct-67883b92-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/THRESHOLD.md?plain=1#L7-L12)|Grounding DINOのしきい値と関係判定にかかった時間|4|[関連 THRESHOLD.md](../../reproduce/THRESHOLD.md)|
 
 </details>
 
@@ -115,7 +115,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[Gemmaの品名が途中で繰り返された1枚を検算する](../../reproduce/FIRST_RETRY.md)
 
-**追試**　1枚の打ち切り3領域と正常3領域に対し18要求を追加。正解台帳がないため生成の完了と検出の正否を分ける。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/FIRST_RETRY.md?plain=1#L1-L5)
+**追試**　1枚の打ち切り3領域と正常3領域に対し18要求を追加。正解台帳がないため生成の完了と検出の正否を分ける。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/FIRST_RETRY.md?plain=1#L1-L5)
 
 応答の終了と正しい物品名・位置を分ける。障害の出た限定入力の比較。
 
@@ -131,7 +131,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[公開動画50本の判定を追試する](../../reproduce/PERCEPTION.md)
 
-**追試**　収納動作の開発25本と検証25本は別の動画。検証側で評価したのは検出と検索で、出し入れ6条件の反復は含まない。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/PERCEPTION.md?plain=1#L1-L5)
+**追試**　収納動作の開発25本と検証25本は別の動画。検証側で評価したのは検出と検索で、出し入れ6条件の反復は含まない。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/PERCEPTION.md?plain=1#L1-L5)
 
 開発25本と別25本で再生できる部分を確認。両群で実施した項目が異なる。
 
@@ -144,8 +144,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`perception-L24`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/PERCEPTION.md?plain=1#L24-L30)|GitとCPUだけで再採点する|5|[主資料 PERCEPTION.md](../../reproduce/PERCEPTION.md)|
-|[`perception-L68`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/PERCEPTION.md?plain=1#L68-L71)|公開写真38枚の単語別検出|2|[主資料 PERCEPTION.md](../../reproduce/PERCEPTION.md)|
+|[`perception-L24`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/PERCEPTION.md?plain=1#L24-L30)|GitとCPUだけで再採点する|5|[主資料 PERCEPTION.md](../../reproduce/PERCEPTION.md)|
+|[`perception-L68`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/PERCEPTION.md?plain=1#L68-L71)|公開写真38枚の単語別検出|2|[主資料 PERCEPTION.md](../../reproduce/PERCEPTION.md)|
 
 </details>
 
@@ -157,7 +157,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[物体検出、グラフの生成、日本語での検索を別々に検算する](../../reproduce/RECOGNITION.md)
 
-**追試**　4実行の120枚についてDINOの検出配列600件と条件別記録1,920件を照合。前段の失敗を含む。　[原文 1〜10行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/RECOGNITION.md?plain=1#L1-L10)
+**追試**　4実行の120枚についてDINOの検出配列600件と条件別記録1,920件を照合。前段の失敗を含む。　[原文 1〜10行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/RECOGNITION.md?plain=1#L1-L10)
 
 保存済みモデル応答の検算、動画の復号、同じモデルでの新規生成の範囲を確認する。
 
@@ -170,7 +170,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`recognition-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/RECOGNITION.md?plain=1#L7-L12)|物体検出、グラフの生成、日本語での検索を別々に検算する|4|[主資料 RECOGNITION.md](../../reproduce/RECOGNITION.md)|
+|[`recognition-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/RECOGNITION.md?plain=1#L7-L12)|物体検出、グラフの生成、日本語での検索を別々に検算する|4|[主資料 RECOGNITION.md](../../reproduce/RECOGNITION.md)|
 
 </details>
 
@@ -182,7 +182,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[親箱を候補に入れてもP7の収納関係は逆になった](../../reproduce/cases/box/RESULTS.md)
 
-**方向**　赤いボトルP7と正しい直接の親S2を候補に含む各8入力で、両モデルとも正しい収納関係の回収は0件。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/RESULTS.md?plain=1#L1-L7)
+**方向**　赤いボトルP7と正しい直接の親S2を候補に含む各8入力で、両モデルとも正しい収納関係の回収は0件。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/RESULTS.md?plain=1#L1-L7)
 
 1場面で、親箱の提示有無と入れ子関係の正否を比較。代表例の診断に限定。
 
@@ -195,10 +195,10 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`p7-1494956f-L21`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/PLAN.md?plain=1#L21-L28)|正解を使った対照24件|6|[関連 PLAN.md](../../reproduce/cases/box/PLAN.md)|
-|[`p7-b18f4411-L17`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/README.md?plain=1#L17-L20)|どこで記録が途切れたか|2|[関連 README.md](../../reproduce/cases/box/README.md)|
-|[`p7-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/RESULTS.md?plain=1#L9-L12)|正しい直接の親を渡した場合|2|[主資料 RESULTS.md](../../reproduce/cases/box/RESULTS.md)|
-|[`p7-L16`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/RESULTS.md?plain=1#L16-L21)|正しい直接の親を渡した場合|4|[主資料 RESULTS.md](../../reproduce/cases/box/RESULTS.md)|
+|[`p7-1494956f-L21`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/PLAN.md?plain=1#L21-L28)|正解を使った対照24件|6|[関連 PLAN.md](../../reproduce/cases/box/PLAN.md)|
+|[`p7-b18f4411-L17`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/README.md?plain=1#L17-L20)|どこで記録が途切れたか|2|[関連 README.md](../../reproduce/cases/box/README.md)|
+|[`p7-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/RESULTS.md?plain=1#L9-L12)|正しい直接の親を渡した場合|2|[主資料 RESULTS.md](../../reproduce/cases/box/RESULTS.md)|
+|[`p7-L16`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/RESULTS.md?plain=1#L16-L21)|正しい直接の親を渡した場合|4|[主資料 RESULTS.md](../../reproduce/cases/box/RESULTS.md)|
 
 </details>
 
@@ -215,7 +215,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[P7の親箱を正しく記録できた回数は、Gemmaで0件から4件に増えた](../../reproduce/cases/box/order/RESULTS.md)
 
-**方向**　同じ画像と候補で主語を先に書かせると、親S2を含む8入力でGemmaは0→4件、Qwenは0件のまま。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/order/RESULTS.md?plain=1#L1-L7)
+**方向**　同じ画像と候補で主語を先に書かせると、親S2を含む8入力でGemmaは0→4件、Qwenは0件のまま。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/order/RESULTS.md?plain=1#L1-L7)
 
 同一対象の出力順を変える。1本のボトルへの繰り返しであり、全物体の成功率ではない。
 
@@ -228,8 +228,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`p7-order-606e745e-L12`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/order/PLAN.md?plain=1#L12-L17)|固定する条件|4|[関連 PLAN.md](../../reproduce/cases/box/order/PLAN.md)|
-|[`p7-order-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/box/order/RESULTS.md?plain=1#L11-L20)|正しい親箱を提示した場合|8|[主資料 RESULTS.md](../../reproduce/cases/box/order/RESULTS.md)|
+|[`p7-order-606e745e-L12`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/order/PLAN.md?plain=1#L12-L17)|固定する条件|4|[関連 PLAN.md](../../reproduce/cases/box/order/PLAN.md)|
+|[`p7-order-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/box/order/RESULTS.md?plain=1#L11-L20)|正しい親箱を提示した場合|8|[主資料 RESULTS.md](../../reproduce/cases/box/order/RESULTS.md)|
 
 </details>
 
@@ -246,7 +246,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[写真と動画の記録から、最後に見た物を探す](../../reproduce/cases/finder/README.md)
 
-**時刻**　同じ箱の検索で時刻上限なしの先頭候補は18.967秒、13秒までなら12.267秒。根拠枠と原画を開いて確かめられる。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/finder/README.md?plain=1#L1-L5)
+**時刻**　同じ箱の検索で時刻上限なしの先頭候補は18.967秒、13秒までなら12.267秒。根拠枠と原画を開いて確かめられる。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/finder/README.md?plain=1#L1-L5)
 
 写真・動画の所在、照合用画像、再生できる範囲を確認。画面表示と予測精度を分ける。
 
@@ -259,7 +259,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`lookup-L18`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/finder/README.md?plain=1#L18-L24)|1 画像を取得せずに検索する|5|[主資料 README.md](../../reproduce/cases/finder/README.md)|
+|[`lookup-L18`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/finder/README.md?plain=1#L18-L24)|1 画像を取得せずに検索する|5|[主資料 README.md](../../reproduce/cases/finder/README.md)|
 
 </details>
 
@@ -271,7 +271,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[物品の候補を3件まで広げると、Qwenは実写で2問から5問に増えた](../../reproduce/cases/location/RESULTS.md)
 
-**収納**　物品候補を最大3件とし、実写16問の直接の相手等を照合。品名先行と関係のみでQwenは各5問、Gemmaは2問と3問。　[原文 7〜16行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/RESULTS.md?plain=1#L7-L16)
+**収納**　物品候補を最大3件とし、実写16問の直接の相手等を照合。品名先行と関係のみでQwenは各5問、Gemmaは2問と3問。　[原文 7〜16行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/RESULTS.md?plain=1#L7-L16)
 
 実写16枚と合成8枚で物品・関係・直接の相手を照合。600行の繰り返しは写真単位で対応させる。
 
@@ -284,10 +284,10 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`location-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/RESULTS.md?plain=1#L11-L17)|先に品名を出す効果|5|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
-|[`location-L23`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/RESULTS.md?plain=1#L23-L29)|どこで候補が足りなくなったか|5|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
-|[`location-L35`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/RESULTS.md?plain=1#L35-L43)|同じ写真での増減と合意|7|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
-|[`location-L53`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/RESULTS.md?plain=1#L53-L58)|実行と確認|4|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
+|[`location-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/RESULTS.md?plain=1#L11-L17)|先に品名を出す効果|5|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
+|[`location-L23`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/RESULTS.md?plain=1#L23-L29)|どこで候補が足りなくなったか|5|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
+|[`location-L35`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/RESULTS.md?plain=1#L35-L43)|同じ写真での増減と合意|7|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
+|[`location-L53`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/RESULTS.md?plain=1#L53-L58)|実行と確認|4|[主資料 RESULTS.md](../../reproduce/cases/location/RESULTS.md)|
 
 </details>
 
@@ -304,7 +304,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[検出をCPUでやり直したとき、同じ写真から同じ場所を案内できるか](../../reproduce/cases/location/detector/RESULTS.md)
 
-**追試**　DINOのCPU再検出後も位置規則の正誤は24枚で同じ。判定モデルに渡す140要求のうち、入力が同一だった例はない。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/detector/RESULTS.md?plain=1#L1-L5)
+**追試**　DINOのCPU再検出後も位置規則の正誤は24枚で同じ。判定モデルに渡す140要求のうち、入力が同一だった例はない。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/detector/RESULTS.md?plain=1#L1-L5)
 
 同じ入力456件の位置、値、候補採否を比較。数値再現と探索の正解を分ける。
 
@@ -317,8 +317,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`cpu-dino-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/detector/RESULTS.md?plain=1#L11-L24)|写真ごとの結果|12|[主資料 RESULTS.md](../../reproduce/cases/location/detector/RESULTS.md)|
-|[`cpu-dino-L34`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/detector/RESULTS.md?plain=1#L34-L39)|正誤が同じでも、言語モデルへの要求は変わる|4|[主資料 RESULTS.md](../../reproduce/cases/location/detector/RESULTS.md)|
+|[`cpu-dino-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/detector/RESULTS.md?plain=1#L11-L24)|写真ごとの結果|12|[主資料 RESULTS.md](../../reproduce/cases/location/detector/RESULTS.md)|
+|[`cpu-dino-L34`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/detector/RESULTS.md?plain=1#L34-L39)|正誤が同じでも、言語モデルへの要求は変わる|4|[主資料 RESULTS.md](../../reproduce/cases/location/detector/RESULTS.md)|
 
 </details>
 
@@ -335,7 +335,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[物品と置き場所を一緒に検出できるか](../../reproduce/cases/location/inventory/RESULTS.md)
 
-**候補**　実写16問でDINOとQwenを組み合わせると両端を検出できたのは7→9枚、両方が選択肢に入ったのは6→7枚。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/RESULTS.md?plain=1#L1-L5)
+**候補**　実写16問でDINOとQwenを組み合わせると両端を検出できたのは7→9枚、両方が選択肢に入ったのは6→7枚。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/RESULTS.md?plain=1#L1-L5)
 
 同じ24枚で物品と相手の両方が候補に入るかを確認。両端の存在と正しい関係の選択は別。
 
@@ -349,9 +349,9 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`seven-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/RESULTS.md?plain=1#L11-L19)|写真を指定して所在を尋ねる|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/RESULTS.md)|
-|[`seven-L31`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/RESULTS.md?plain=1#L31-L36)|同じ机・箱を複数の枠で検出した場合|4|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/RESULTS.md)|
-|[`seven-L42`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/RESULTS.md?plain=1#L42-L50)|合成8枚と一覧|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/RESULTS.md)|
+|[`seven-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/RESULTS.md?plain=1#L11-L19)|写真を指定して所在を尋ねる|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/RESULTS.md)|
+|[`seven-L31`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/RESULTS.md?plain=1#L31-L36)|同じ机・箱を複数の枠で検出した場合|4|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/RESULTS.md)|
+|[`seven-L42`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/RESULTS.md?plain=1#L42-L50)|合成8枚と一覧|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/RESULTS.md)|
 
 </details>
 
@@ -368,7 +368,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[短い品名を求めると物品と収納先を見つけやすいか](../../reproduce/cases/location/inventory/brief/RESULTS.md)
 
-**形式**　品名を1〜3語にする指示を足すとGemmaの打ち切りは24枚中4→8枚。Qwenの生成量は22,926→15,452トークン。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L1-L5)
+**形式**　品名を1〜3語にする指示を足すとGemmaの打ち切りは24枚中4→8枚。Qwenの生成量は22,926→15,452トークン。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L1-L5)
 
 同じ24枚で1〜3語指定と対照を比較。反復の抑制と正しい両端が見つかる効果を別に評価。
 
@@ -381,9 +381,9 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`brief-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L11-L14)|生成が完了するか|2|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/brief/RESULTS.md)|
-|[`brief-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L22-L30)|写真を指定した所在の質問|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/brief/RESULTS.md)|
-|[`brief-L32`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L32-L40)|写真を指定した所在の質問|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/brief/RESULTS.md)|
+|[`brief-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L11-L14)|生成が完了するか|2|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/brief/RESULTS.md)|
+|[`brief-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L22-L30)|写真を指定した所在の質問|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/brief/RESULTS.md)|
+|[`brief-L32`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L32-L40)|写真を指定した所在の質問|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/brief/RESULTS.md)|
 
 </details>
 
@@ -400,7 +400,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[候補が増えると所在を正しく答えられるか](../../reproduce/cases/location/inventory/links/RESULTS.md)
 
-**収納**　実写16問でDINOだけの候補から3モデルの統合候補に替えると、所在一致はQwen判定で5→4問、Gemma判定で3→2問。　[原文 5〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L5-L7)
+**収納**　実写16問でDINOだけの候補から3モデルの統合候補に替えると、所在一致はQwen判定で5→4問、Gemma判定で3→2問。　[原文 5〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L5-L7)
 
 936判定で両端の提示、選択、回答、直接の相手の正解を追う。条件ごとに同じ写真を対応付ける。
 
@@ -413,7 +413,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`links-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L13-L27)|どの組み合わせで合ったか|13|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/links/RESULTS.md)|
+|[`links-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L13-L27)|どの組み合わせで合ったか|13|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/links/RESULTS.md)|
 
 </details>
 
@@ -430,7 +430,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[品名の位置説明と検出の失敗を切り分ける](../../reproduce/cases/location/inventory/names/README.md)
 
-**品名**　Gemmaの反復ペナルティ変更で位置と種類の一致は21→5件。品名から位置説明を分ける照合に替えると29→26件。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/names/README.md?plain=1#L1-L5)
+**品名**　Gemmaの反復ペナルティ変更で位置と種類の一致は21→5件。品名から位置説明を分ける照合に替えると29→26件。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/names/README.md?plain=1#L1-L5)
 
 反復抑制の実行を再利用。表記の読み替え、位置のみ、名前付きの一致を比較。
 
@@ -443,8 +443,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`name-check-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/names/README.md?plain=1#L11-L16)|比較方法|4|[主資料 README.md](../../reproduce/cases/location/inventory/names/README.md)|
-|[`name-check-L24`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/names/README.md?plain=1#L24-L33)|実写で、品名を変えると何が変わるか|8|[主資料 README.md](../../reproduce/cases/location/inventory/names/README.md)|
+|[`name-check-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/names/README.md?plain=1#L11-L16)|比較方法|4|[主資料 README.md](../../reproduce/cases/location/inventory/names/README.md)|
+|[`name-check-L24`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/names/README.md?plain=1#L24-L33)|実写で、品名を変えると何が変わるか|8|[主資料 README.md](../../reproduce/cases/location/inventory/names/README.md)|
 
 </details>
 
@@ -460,7 +460,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[反復を防ぐと、物品と収納先まで見つけやすくなるか](../../reproduce/cases/location/inventory/penalty/RESULTS.md)
 
-**形式**　Gemmaの反復ペナルティを1.0から1.1にすると生成完了は20→24/24枚。実写で物品と相手を両方提示した写真は2→0枚。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L1-L5)
+**形式**　Gemmaの反復ペナルティを1.0から1.1にすると生成完了は20→24/24枚。実写で物品と相手を両方提示した写真は2→0枚。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L1-L5)
 
 192要求・672行。写真ごとに生成失敗、検出した物品と相手、採用件数を比較。
 
@@ -474,11 +474,11 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`penalty-panel-94539da7-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/penalty/PLAN.md?plain=1#L9-L14)|比較の単位|4|[関連 PLAN.md](../../reproduce/cases/location/inventory/penalty/PLAN.md)|
-|[`penalty-panel-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L11-L20)|同じ24枚で元の指示と短い指示を比較|8|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
-|[`penalty-panel-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L29-L34)|改善と悪化を両方数える|4|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
-|[`penalty-panel-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L44-L52)|DINOと併用した場合|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
-|[`penalty-panel-L54`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L54-L62)|DINOと併用した場合|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
+|[`penalty-panel-94539da7-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/penalty/PLAN.md?plain=1#L9-L14)|比較の単位|4|[関連 PLAN.md](../../reproduce/cases/location/inventory/penalty/PLAN.md)|
+|[`penalty-panel-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L11-L20)|同じ24枚で元の指示と短い指示を比較|8|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
+|[`penalty-panel-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L29-L34)|改善と悪化を両方数える|4|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
+|[`penalty-panel-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L44-L52)|DINOと併用した場合|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
+|[`penalty-panel-L54`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L54-L62)|DINOと併用した場合|7|[主資料 RESULTS.md](../../reproduce/cases/location/inventory/penalty/RESULTS.md)|
 
 </details>
 
@@ -495,7 +495,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[検出をやり直すと、同じ収納先を選べるか](../../reproduce/cases/location/linked/RESULTS.md)
 
-**追試**　検出をやり直すと実写16問の一致はQwenで5→3問、Gemmaで3→3問。Gemmaは一致した写真が入れ替わった。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/linked/RESULTS.md?plain=1#L1-L5)
+**追試**　検出をやり直すと実写16問の一致はQwenで5→3問、Gemmaで3→3問。Gemmaは一致した写真が入れ替わった。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/linked/RESULTS.md?plain=1#L1-L5)
 
 同じ質問216組、重複を除いた判定変化140組。検出の差とモデルの選択の変化を分ける。
 
@@ -508,9 +508,9 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`linked-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/linked/RESULTS.md?plain=1#L11-L21)|位置規則とモデルの比較|9|[主資料 RESULTS.md](../../reproduce/cases/location/linked/RESULTS.md)|
-|[`linked-L27`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/linked/RESULTS.md?plain=1#L27-L32)|関係だけを答える主比較で変化した写真|4|[主資料 RESULTS.md](../../reproduce/cases/location/linked/RESULTS.md)|
-|[`linked-L40`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/linked/RESULTS.md?plain=1#L40-L44)|追加分析 座標の僅かな差と選択|3|[主資料 RESULTS.md](../../reproduce/cases/location/linked/RESULTS.md)|
+|[`linked-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/linked/RESULTS.md?plain=1#L11-L21)|位置規則とモデルの比較|9|[主資料 RESULTS.md](../../reproduce/cases/location/linked/RESULTS.md)|
+|[`linked-L27`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/linked/RESULTS.md?plain=1#L27-L32)|関係だけを答える主比較で変化した写真|4|[主資料 RESULTS.md](../../reproduce/cases/location/linked/RESULTS.md)|
+|[`linked-L40`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/linked/RESULTS.md?plain=1#L40-L44)|追加分析 座標の僅かな差と選択|3|[主資料 RESULTS.md](../../reproduce/cases/location/linked/RESULTS.md)|
 
 </details>
 
@@ -527,7 +527,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[座標を小数点以下3桁で伝えると、実写の取り違えが一部減った](../../reproduce/cases/location/linked/rounding/RESULTS.md)
 
-**収納**　DINOのCPU検出を使い座標を小数点以下3桁で渡すと、実写16問でQwenは3→5問、Gemmaは3→4問一致。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/linked/rounding/RESULTS.md?plain=1#L1-L5)
+**収納**　DINOのCPU検出を使い座標を小数点以下3桁で渡すと、実写16問でQwenは3→5問、Gemmaは3→4問一致。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/linked/rounding/RESULTS.md?plain=1#L1-L5)
 
 同じ物品と候補を指定した288判定。桁変更後の一致、正解、一意の要求をそれぞれ比較。
 
@@ -539,8 +539,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`round-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/linked/rounding/RESULTS.md?plain=1#L11-L16)|物品、直接の相手、関係と向きまで合った数|4|[主資料 RESULTS.md](../../reproduce/cases/location/linked/rounding/RESULTS.md)|
-|[`round-L27`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/location/linked/rounding/RESULTS.md?plain=1#L27-L31)|同じ入力を再実行した場合と、同じ回答を共有した場合|3|[主資料 RESULTS.md](../../reproduce/cases/location/linked/rounding/RESULTS.md)|
+|[`round-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/linked/rounding/RESULTS.md?plain=1#L11-L16)|物品、直接の相手、関係と向きまで合った数|4|[主資料 RESULTS.md](../../reproduce/cases/location/linked/rounding/RESULTS.md)|
+|[`round-L27`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/location/linked/rounding/RESULTS.md?plain=1#L27-L31)|同じ入力を再実行した場合と、同じ回答を共有した場合|3|[主資料 RESULTS.md](../../reproduce/cases/location/linked/rounding/RESULTS.md)|
 
 </details>
 
@@ -557,7 +557,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[録画が分かれば、その中で時刻まで絞れるか](../../reproduce/cases/probes/RESULTS.md)
 
-**時刻**　日本語を短い英語の特徴記述に変換。上位3枚が指定時刻の前後1秒に届いたのは36問中6問、正しい録画を指定すると9問。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/probes/RESULTS.md?plain=1#L1-L7)
+**時刻**　日本語を短い英語の特徴記述に変換。上位3枚が指定時刻の前後1秒に届いたのは36問中6問、正しい録画を指定すると9問。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/probes/RESULTS.md?plain=1#L1-L7)
 
 毎秒1枚を対象に同じ質問で検索範囲を変更。2,160行は繰り返し。36枚の補助検索と範囲を区別。
 
@@ -570,9 +570,9 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`probes-670faf18-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/probes/PLAN.md?plain=1#L13-L19)|同じ順位から候補を選ぶ方法|5|[関連 PLAN.md](../../reproduce/cases/probes/PLAN.md)|
-|[`probes-da5b108d-L38`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/probes/README.md?plain=1#L38-L42)|2 配布元の動画からコマを取り直し、保存したベクトルで検索を再計算する|3|[関連 README.md](../../reproduce/cases/probes/README.md)|
-|[`probes-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/probes/RESULTS.md?plain=1#L11-L18)|上位3枚のどれかが同じ動画の指定時刻±1秒に入った問数|6|[主資料 RESULTS.md](../../reproduce/cases/probes/RESULTS.md)|
+|[`probes-670faf18-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/probes/PLAN.md?plain=1#L13-L19)|同じ順位から候補を選ぶ方法|5|[関連 PLAN.md](../../reproduce/cases/probes/PLAN.md)|
+|[`probes-da5b108d-L38`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/probes/README.md?plain=1#L38-L42)|2 配布元の動画からコマを取り直し、保存したベクトルで検索を再計算する|3|[関連 README.md](../../reproduce/cases/probes/README.md)|
+|[`probes-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/probes/RESULTS.md?plain=1#L11-L18)|上位3枚のどれかが同じ動画の指定時刻±1秒に入った問数|6|[主資料 RESULTS.md](../../reproduce/cases/probes/RESULTS.md)|
 
 </details>
 
@@ -589,7 +589,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **未審査**　[実験015の写真と関係を、方式名を伏せて確認する](../../reproduce/cases/review/README.md)
 
-**未審査**　方式名を伏せた独立60枚の確認対象は4,638項目。審査票の復元は可能で、人手による適合率は未確定。　[原文 1〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/review/README.md?plain=1#L1-L9)
+**未審査**　方式名を伏せた独立60枚の確認対象は4,638項目。審査票の復元は可能で、人手による適合率は未確定。　[原文 1〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/review/README.md?plain=1#L1-L9)
 
 開発・独立別の審査資料。入力を準備済みでも人手による適合率の測定が終わったことにはならない。
 
@@ -602,7 +602,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`blind-L5`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/cases/review/README.md?plain=1#L5-L9)|実験015の写真と関係を、方式名を伏せて確認する|3|[主資料 README.md](../../reproduce/cases/review/README.md)|
+|[`blind-L5`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/cases/review/README.md?plain=1#L5-L9)|実験015の写真と関係を、方式名を伏せて確認する|3|[主資料 README.md](../../reproduce/cases/review/README.md)|
 
 </details>
 
@@ -614,7 +614,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **監査**　[実験001から016までの結果を分析する前の確認](../../reproduce/inventory/README.md)
 
-**記録**　実験001から016までの報告がそろった時点の索引。後続の実写、家庭用品、時刻指定の記録は追加資料を参照。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/README.md?plain=1#L1-L7)
+**記録**　実験001から016までの報告がそろった時点の索引。後続の実写、家庭用品、時刻指定の記録は追加資料を参照。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/README.md?plain=1#L1-L7)
 
 固定時点の1,218行に載る状態。最新の追試、ログ、進捗は後続資料と突合。過去版と現行版を合算しない。
 
@@ -627,8 +627,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`snapshot-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/README.md?plain=1#L9-L16)|実験001から016までの結果を分析する前の確認|6|[主資料 README.md](../../reproduce/inventory/README.md)|
-|[`snapshot-L24`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/README.md?plain=1#L24-L41)|実験ごとの入口|16|[主資料 README.md](../../reproduce/inventory/README.md)|
+|[`snapshot-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/README.md?plain=1#L9-L16)|実験001から016までの結果を分析する前の確認|6|[主資料 README.md](../../reproduce/inventory/README.md)|
+|[`snapshot-L24`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/README.md?plain=1#L24-L41)|実験ごとの入口|16|[主資料 README.md](../../reproduce/inventory/README.md)|
 
 </details>
 
@@ -640,7 +640,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **計時**　[どこを総当たりし、何を数えているか](../../reproduce/inventory/WORKLOAD.md)
 
-**記録**　入れ子の比較は単体24条件とDINO併用48条件。計72条件の432件で完成44件、未完成388件。　[原文 7〜17行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/WORKLOAD.md?plain=1#L7-L17)
+**記録**　入れ子の比較は単体24条件とDINO併用48条件。計72条件の432件で完成44件、未完成388件。　[原文 7〜17行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/WORKLOAD.md?plain=1#L7-L17)
 
 固定要因と入力再利用の関係を確認。予定、処理された要求、形式合格、採点成功を区別。
 
@@ -653,10 +653,10 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`workload-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/WORKLOAD.md?plain=1#L11-L15)|1 入れ子収納で終えた比較|3|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
-|[`workload-L23`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/WORKLOAD.md?plain=1#L23-L30)|2 実写11動画の36枚で比べるもの|6|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
-|[`workload-L38`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/WORKLOAD.md?plain=1#L38-L45)|3 開発動画14本の総量|6|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
-|[`workload-L53`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/WORKLOAD.md?plain=1#L53-L57)|4 処理時間を左右する要因|3|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
+|[`workload-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/WORKLOAD.md?plain=1#L11-L15)|1 入れ子収納で終えた比較|3|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
+|[`workload-L23`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/WORKLOAD.md?plain=1#L23-L30)|2 実写11動画の36枚で比べるもの|6|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
+|[`workload-L38`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/WORKLOAD.md?plain=1#L38-L45)|3 開発動画14本の総量|6|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
+|[`workload-L53`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/WORKLOAD.md?plain=1#L53-L57)|4 処理時間を左右する要因|3|[主資料 WORKLOAD.md](../../reproduce/inventory/WORKLOAD.md)|
 
 </details>
 
@@ -668,7 +668,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[家庭用品を探すときに、枠と名前はどこまで合うか](../../reproduce/inventory/household-v1/README.md)
 
-**品名**　一般名を使ったDINOで家庭用品の位置は90/120件が一致。位置に加えて種類まで合ったのは2件。　[原文 5〜13行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/household-v1/README.md?plain=1#L5-L13)
+**品名**　一般名を使ったDINOで家庭用品の位置は90/120件が一致。位置に加えて種類まで合ったのは2件。　[原文 5〜13行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/household-v1/README.md?plain=1#L5-L13)
 
 同じ観測での位置と名称を確認してから質問別順位へ。対応する24コマを原表と二重に計上しない。
 
@@ -682,9 +682,9 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`house-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/household-v1/README.md?plain=1#L13-L28)|1 位置・種類・商品名|14|[主資料 README.md](../../reproduce/inventory/household-v1/README.md)|
-|[`house-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/household-v1/README.md?plain=1#L44-L60)|2 録画を指定せずに探す|15|[主資料 README.md](../../reproduce/inventory/household-v1/README.md)|
-|[`house-L69`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/household-v1/README.md?plain=1#L69-L73)|3 原表と照合方法|3|[主資料 README.md](../../reproduce/inventory/household-v1/README.md)|
+|[`house-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/household-v1/README.md?plain=1#L13-L28)|1 位置・種類・商品名|14|[主資料 README.md](../../reproduce/inventory/household-v1/README.md)|
+|[`house-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/household-v1/README.md?plain=1#L44-L60)|2 録画を指定せずに探す|15|[主資料 README.md](../../reproduce/inventory/household-v1/README.md)|
+|[`house-L69`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/household-v1/README.md?plain=1#L69-L73)|3 原表と照合方法|3|[主資料 README.md](../../reproduce/inventory/household-v1/README.md)|
 
 </details>
 
@@ -696,7 +696,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **監査**　[形式を通過したグラフと、物が記録されたグラフ](../../reproduce/inventory/recognition/README.md)
 
-**形式**　公開動画11本から36枚を直接グラフ化。有効で物体を含むのはQwenで4枚、Gemmaで16枚。有効で空は各32枚と1枚。　[原文 7〜14行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/recognition/README.md?plain=1#L7-L14)
+**形式**　公開動画11本から36枚を直接グラフ化。有効で物体を含むのはQwenで4枚、Gemmaで16枚。有効で空は各32枚と1枚。　[原文 7〜14行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/recognition/README.md?plain=1#L7-L14)
 
 各実行で処理済み、形式合格、物品あり、関係ありを別集計。サーバー起動と推論所要時間を分離。
 
@@ -710,12 +710,12 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`health-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/recognition/README.md?plain=1#L11-L16)|単体の直接生成 R1|4|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
-|[`health-L26`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/recognition/README.md?plain=1#L26-L31)|単体の説明文 R0 と時間|4|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
-|[`health-L68`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/recognition/README.md?plain=1#L68-L71)|併用を始める前の所要時間の見積もり|2|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
-|[`health-L88`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/recognition/README.md?plain=1#L88-L93)|収納54枚と家庭用品24枚の単体結果|4|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
-|[`health-L112`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/recognition/README.md?plain=1#L112-L116)|追加の併用推論は何回になるか|3|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
-|[`health-L133`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/recognition/README.md?plain=1#L133-L136)|EgoVizの代表画像8枚|2|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
+|[`health-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/recognition/README.md?plain=1#L11-L16)|単体の直接生成 R1|4|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
+|[`health-L26`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/recognition/README.md?plain=1#L26-L31)|単体の説明文 R0 と時間|4|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
+|[`health-L68`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/recognition/README.md?plain=1#L68-L71)|併用を始める前の所要時間の見積もり|2|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
+|[`health-L88`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/recognition/README.md?plain=1#L88-L93)|収納54枚と家庭用品24枚の単体結果|4|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
+|[`health-L112`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/recognition/README.md?plain=1#L112-L116)|追加の併用推論は何回になるか|3|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
+|[`health-L133`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/recognition/README.md?plain=1#L133-L136)|EgoVizの代表画像8枚|2|[主資料 README.md](../../reproduce/inventory/recognition/README.md)|
 
 </details>
 
@@ -727,7 +727,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[合成した8場面で物品と経路の検索を比べる](../../reproduce/inventory/render-v1/README.md)
 
-**順位**　合成144枚でDINOの閾値を0.30→0.20にすると物品の位置一致は432件増加。I4で対象が1位の質問は11→7/120問。　[原文 54〜66行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/render-v1/README.md?plain=1#L54-L66)
+**順位**　合成144枚でDINOの閾値を0.30→0.20にすると物品の位置一致は432件増加。I4で対象が1位の質問は11→7/120問。　[原文 54〜66行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/render-v1/README.md?plain=1#L54-L66)
 
 基本144枚と追加54枚を分け、位置、名称、個体、時刻、経路を順に確認。追加視点は同じ配置を再撮影。
 
@@ -742,11 +742,11 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`render-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/render-v1/README.md?plain=1#L11-L16)|何を同じ条件にするか|4|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
-|[`render-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/render-v1/README.md?plain=1#L22-L27)|どの成功を数えるか|4|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
-|[`render-L60`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/render-v1/README.md?plain=1#L60-L67)|基本144枚の結果|6|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
-|[`render-L79`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/render-v1/README.md?plain=1#L79-L86)|質問別の検索|6|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
-|[`render-L107`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/render-v1/README.md?plain=1#L107-L112)|別の角度から54枚を追加した場合|4|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
+|[`render-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/render-v1/README.md?plain=1#L11-L16)|何を同じ条件にするか|4|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
+|[`render-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/render-v1/README.md?plain=1#L22-L27)|どの成功を数えるか|4|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
+|[`render-L60`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/render-v1/README.md?plain=1#L60-L67)|基本144枚の結果|6|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
+|[`render-L79`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/render-v1/README.md?plain=1#L79-L86)|質問別の検索|6|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
+|[`render-L107`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/render-v1/README.md?plain=1#L107-L112)|別の角度から54枚を追加した場合|4|[主資料 README.md](../../reproduce/inventory/render-v1/README.md)|
 
 </details>
 
@@ -758,7 +758,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **開発**　[反復を抑えたときに何が残るか](../../reproduce/inventory/repetition/README.md)
 
-**形式**　TUMの6枚でQwenに反復ペナルティを加えるとグラフ正常は3→6枚、処理時間は364.6→34.0秒。採用された関係は0本のまま。　[原文 33〜44行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/repetition/README.md?plain=1#L33-L44)
+**形式**　TUMの6枚でQwenに反復ペナルティを加えるとグラフ正常は3→6枚、処理時間は364.6→34.0秒。採用された関係は0本のまま。　[原文 33〜44行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/repetition/README.md?plain=1#L33-L44)
 
 同じ入力に対する再推論。形式、出力数、正しい位置や名称を順に比較。違う資料の要求をまとめて率にしない。
 
@@ -772,9 +772,9 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`repetition-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/repetition/README.md?plain=1#L7-L11)|反復を抑えたときに何が残るか|3|[主資料 README.md](../../reproduce/inventory/repetition/README.md)|
-|[`repetition-L39`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/repetition/README.md?plain=1#L39-L46)|TUMの実写6枚|6|[主資料 README.md](../../reproduce/inventory/repetition/README.md)|
-|[`repetition-L62`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/repetition/README.md?plain=1#L62-L69)|合成の入れ子収納6枚|6|[主資料 README.md](../../reproduce/inventory/repetition/README.md)|
+|[`repetition-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/repetition/README.md?plain=1#L7-L11)|反復を抑えたときに何が残るか|3|[主資料 README.md](../../reproduce/inventory/repetition/README.md)|
+|[`repetition-L39`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/repetition/README.md?plain=1#L39-L46)|TUMの実写6枚|6|[主資料 README.md](../../reproduce/inventory/repetition/README.md)|
+|[`repetition-L62`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/repetition/README.md?plain=1#L62-L69)|合成の入れ子収納6枚|6|[主資料 README.md](../../reproduce/inventory/repetition/README.md)|
 
 </details>
 
@@ -786,7 +786,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **開発**　[「箱を最後に見た場所」を質問した後に見る範囲](../../reproduce/inventory/requery/README.md)
 
-**候補**　同じ570枚で直接質問からDINOの検証付きに替えると、候補があるコマはQwen 222→9枚、Gemma 28→3枚。独立した所在の正解はない。　[原文 42〜51行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/README.md?plain=1#L42-L51)
+**候補**　同じ570枚で直接質問からDINOの検証付きに替えると、候補があるコマはQwen 222→9枚、Gemma 28→3枚。独立した所在の正解はない。　[原文 42〜51行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/requery/README.md?plain=1#L42-L51)
 
 箱はI6とI6-Dの同じ570枚、I5とI6の同じ150枚を対にする。未評価の所在と候補の有無、失敗分を含む時間と採用分だけの時間を区別。
 
@@ -808,8 +808,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`requery-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/README.md?plain=1#L9-L14)|「箱を最後に見た場所」を質問した後に見る範囲|4|[主資料 README.md](../../reproduce/inventory/requery/README.md)|
-|[`requery-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/README.md?plain=1#L44-L51)|EgoViz「箱を最後に見た場所」の結果|6|[主資料 README.md](../../reproduce/inventory/requery/README.md)|
+|[`requery-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/requery/README.md?plain=1#L9-L14)|「箱を最後に見た場所」を質問した後に見る範囲|4|[主資料 README.md](../../reproduce/inventory/requery/README.md)|
+|[`requery-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/requery/README.md?plain=1#L44-L51)|EgoViz「箱を最後に見た場所」の結果|6|[主資料 README.md](../../reproduce/inventory/requery/README.md)|
 
 </details>
 
@@ -821,7 +821,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **予備**　[机の動画で「箱を最後に見た場所」を聞くと、同じ箱が出てくるか](../../reproduce/inventory/requery/desk/RESULTS.md)
 
-**合意**　両モデルの候補が残った19枚のうち対象枠のIoUが0.50以上は4枚、親枠と関係も揃ったのは3枚。最後の候補はともに13秒で、そこでは枠が重ならない。　[原文 5〜15行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/desk/RESULTS.md?plain=1#L5-L15)
+**合意**　両モデルの候補が残った19枚のうち対象枠のIoUが0.50以上は4枚、親枠と関係も揃ったのは3枚。最後の候補はともに13秒で、そこでは枠が重ならない。　[原文 5〜15行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/requery/desk/RESULTS.md?plain=1#L5-L15)
 
 両モデルが候補を出したコマ、対象の枠まで合ったコマ、親と関係も合ったコマを比較。Qwenの同じ起点を使った1収録の1問。
 
@@ -841,7 +841,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`desk-i5-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/desk/RESULTS.md?plain=1#L7-L10)|机の動画で「箱を最後に見た場所」を聞くと、同じ箱が出てくるか|2|[主資料 RESULTS.md](../../reproduce/inventory/requery/desk/RESULTS.md)|
+|[`desk-i5-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/requery/desk/RESULTS.md?plain=1#L7-L10)|机の動画で「箱を最後に見た場所」を聞くと、同じ箱が出てくるか|2|[主資料 RESULTS.md](../../reproduce/inventory/requery/desk/RESULTS.md)|
 
 </details>
 
@@ -853,7 +853,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[実写36枚で質問の対象をコマと枠まで探せたか](../../reproduce/inventory/scene-v1/README.md)
 
-**順位**　36枚の日本語原文でDINO 0.30とDINOをGemmaで確認した場合を比較。コマ上位3枚の一致は5→12問、枠も要求すると2→3問。　[原文 9〜23行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/scene-v1/README.md?plain=1#L9-L23)
+**順位**　36枚の日本語原文でDINO 0.30とDINOをGemmaで確認した場合を比較。コマ上位3枚の一致は5→12問、枠も要求すると2→3問。　[原文 9〜23行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/scene-v1/README.md?plain=1#L9-L23)
 
 固定36コマからの検索。候補画像の順位と同じ枠の一致を別に評価。AIによる参照を使用。
 
@@ -867,8 +867,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`scene-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/scene-v1/README.md?plain=1#L13-L32)|1 物体候補から検索まで|18|[主資料 README.md](../../reproduce/inventory/scene-v1/README.md)|
-|[`scene-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/scene-v1/README.md?plain=1#L44-L49)|2 文字と物体を分けて点検する|4|[主資料 README.md](../../reproduce/inventory/scene-v1/README.md)|
+|[`scene-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/scene-v1/README.md?plain=1#L13-L32)|1 物体候補から検索まで|18|[主資料 README.md](../../reproduce/inventory/scene-v1/README.md)|
+|[`scene-L44`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/scene-v1/README.md?plain=1#L44-L49)|2 文字と物体を分けて点検する|4|[主資料 README.md](../../reproduce/inventory/scene-v1/README.md)|
 
 </details>
 
@@ -880,7 +880,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[収納物を過去の画像から探す追加試験](../../reproduce/inventory/storage-v1/README.md)
 
-**時刻**　頭部と手首を合わせた15問で、最後の直接観測が上位3枚に入ったのはDINO履歴9問、新しい順8問、ハッシュ順10問。　[原文 21〜31行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/storage-v1/README.md?plain=1#L21-L31)
+**時刻**　頭部と手首を合わせた15問で、最後の直接観測が上位3枚に入ったのはDINO履歴9問、新しい順8問、ハッシュ順10問。　[原文 21〜31行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/storage-v1/README.md?plain=1#L21-L31)
 
 15問。時刻制限、根拠が候補にあるか、順位、必要なコマを揃えたかを比較。仮の参照に基づく。
 
@@ -894,7 +894,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`storage-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/storage-v1/README.md?plain=1#L29-L48)|15問で何が返ったか|18|[主資料 README.md](../../reproduce/inventory/storage-v1/README.md)|
+|[`storage-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/storage-v1/README.md?plain=1#L29-L48)|15問で何が返ったか|18|[主資料 README.md](../../reproduce/inventory/storage-v1/README.md)|
 
 </details>
 
@@ -910,7 +910,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[同じ候補で関係を判定すると、どこで結果が変わったか](../../reproduce/order/PAIRED.md)
 
-**関係**　開発40枚でDINOを足した8組すべてに1〜9枚の回収増があった。重複を除くと増加があったのは11枚。　[原文 5〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/order/PAIRED.md?plain=1#L5-L9)
+**関係**　開発40枚でDINOを足した8組すべてに1〜9枚の回収増があった。重複を除くと増加があったのは11枚。　[原文 5〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/order/PAIRED.md?plain=1#L5-L9)
 
 44方式・1,760グラフ。同じ候補を使う比較を選び、項目順と判定モデルを分ける。独立60枚の検証結果とは区別。
 
@@ -924,11 +924,11 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`paired-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/order/PAIRED.md?plain=1#L11-L21)|どの組み合わせで回収できたか|9|[主資料 PAIRED.md](../../reproduce/order/PAIRED.md)|
-|[`paired-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/order/PAIRED.md?plain=1#L29-L38)|DINOで新たに拾えた関係|8|[主資料 PAIRED.md](../../reproduce/order/PAIRED.md)|
-|[`paired-4e673641-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/order/README.md?plain=1#L29-L36)|読み方|6|[関連 README.md](../../reproduce/order/README.md)|
-|[`paired-4e673641-L60`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/order/README.md?plain=1#L60-L64)|追加注釈を含む72件で比べる|3|[関連 README.md](../../reproduce/order/README.md)|
-|[`paired-4e673641-L113`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/order/README.md?plain=1#L113-L118)|公開版からの復元結果|4|[関連 README.md](../../reproduce/order/README.md)|
+|[`paired-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/order/PAIRED.md?plain=1#L11-L21)|どの組み合わせで回収できたか|9|[主資料 PAIRED.md](../../reproduce/order/PAIRED.md)|
+|[`paired-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/order/PAIRED.md?plain=1#L29-L38)|DINOで新たに拾えた関係|8|[主資料 PAIRED.md](../../reproduce/order/PAIRED.md)|
+|[`paired-4e673641-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/order/README.md?plain=1#L29-L36)|読み方|6|[関連 README.md](../../reproduce/order/README.md)|
+|[`paired-4e673641-L60`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/order/README.md?plain=1#L60-L64)|追加注釈を含む72件で比べる|3|[関連 README.md](../../reproduce/order/README.md)|
+|[`paired-4e673641-L113`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/order/README.md?plain=1#L113-L118)|公開版からの復元結果|4|[関連 README.md](../../reproduce/order/README.md)|
 
 </details>
 
@@ -946,7 +946,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[開封画像から物品や包みを探す実験を検算する](../../reproduce/NESTED.md)
 
-**追試**　開封画像の16条件、480件のうち正常373件、不正15件、打ち切り17件、上流失敗75件。原資料から全件を検算できる。　[原文 9〜11行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/NESTED.md?plain=1#L9-L11)
+**追試**　開封画像の16条件、480件のうち正常373件、不正15件、打ち切り17件、上流失敗75件。原資料から全件を検算できる。　[原文 9〜11行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/NESTED.md?plain=1#L9-L11)
 
 認識が作れた割合と、見直すコマが見つかる割合を区別する。元の順位を固定し、同点だけを入れ替えた結果も照合。
 
@@ -960,7 +960,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`unbox-archive-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/NESTED.md?plain=1#L7-L11)|何を分析できるか|3|[主資料 NESTED.md](../../reproduce/NESTED.md)|
+|[`unbox-archive-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/NESTED.md?plain=1#L7-L11)|何を分析できるか|3|[主資料 NESTED.md](../../reproduce/NESTED.md)|
 
 </details>
 
@@ -972,7 +972,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **配布**　[evidence-deadline-first-20261227](../../reproduce/releases/evidence-deadline-first-20261227.md)
 
-**配布**　合成3Dの配布版では基本144枚の検索と、倉庫・多段収納に加えた54視点での見え方を別々に検算できる。　[原文 1〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/releases/evidence-render-direct-20261226.md?plain=1#L1-L9)
+**配布**　合成3Dの配布版では基本144枚の検索と、倉庫・多段収納に加えた54視点での見え方を別々に検算できる。　[原文 1〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/releases/evidence-render-direct-20261226.md?plain=1#L1-L9)
 
 各リリースの説明を確認。ZIPの分割・再収録による重複があるため、配布ファイル数を実験数としない。
 
@@ -984,11 +984,11 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`releases-645617f3-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/releases/evidence-checkpoints-20261227.md?plain=1#L7-L15)|016の途中の記録と出力の照合|7|[関連 evidence-checkpoints-20261227.md](../../reproduce/releases/evidence-checkpoints-20261227.md)|
-|[`releases-6aea08d0-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/releases/evidence-diagnostics-20261226.md?plain=1#L7-L14)|追加の診断10実行を保存した版|6|[関連 evidence-diagnostics-20261226.md](../../reproduce/releases/evidence-diagnostics-20261226.md)|
-|[`releases-4fbe69b9-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/releases/evidence-nested-20261226.md?plain=1#L7-L11)|実験016 開封画像30枚と16条件の認識・検索を追試する|3|[関連 evidence-nested-20261226.md](../../reproduce/releases/evidence-nested-20261226.md)|
-|[`releases-c08dd6ec-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/releases/evidence-requery-20261226.md?plain=1#L7-L12)|実験016 箱の再検索と生成設定を変更した反復試験|4|[関連 evidence-requery-20261226.md](../../reproduce/releases/evidence-requery-20261226.md)|
-|[`releases-9afe3779-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/releases/evidence-tum-stages-20261227.md?plain=1#L7-L13)|016 机、戸棚、オフィスの6枚で物品の記録と検索を追試する|5|[関連 evidence-tum-stages-20261227.md](../../reproduce/releases/evidence-tum-stages-20261227.md)|
+|[`releases-645617f3-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/releases/evidence-checkpoints-20261227.md?plain=1#L7-L15)|016の途中の記録と出力の照合|7|[関連 evidence-checkpoints-20261227.md](../../reproduce/releases/evidence-checkpoints-20261227.md)|
+|[`releases-6aea08d0-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/releases/evidence-diagnostics-20261226.md?plain=1#L7-L14)|追加の診断10実行を保存した版|6|[関連 evidence-diagnostics-20261226.md](../../reproduce/releases/evidence-diagnostics-20261226.md)|
+|[`releases-4fbe69b9-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/releases/evidence-nested-20261226.md?plain=1#L7-L11)|実験016 開封画像30枚と16条件の認識・検索を追試する|3|[関連 evidence-nested-20261226.md](../../reproduce/releases/evidence-nested-20261226.md)|
+|[`releases-c08dd6ec-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/releases/evidence-requery-20261226.md?plain=1#L7-L12)|実験016 箱の再検索と生成設定を変更した反復試験|4|[関連 evidence-requery-20261226.md](../../reproduce/releases/evidence-requery-20261226.md)|
+|[`releases-9afe3779-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/releases/evidence-tum-stages-20261227.md?plain=1#L7-L13)|016 机、戸棚、オフィスの6枚で物品の記録と検索を追試する|5|[関連 evidence-tum-stages-20261227.md](../../reproduce/releases/evidence-tum-stages-20261227.md)|
 
 </details>
 
@@ -1033,7 +1033,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[合成の入れ子収納と室内画像で段階別の処理を追試する](../../reproduce/STAGES.md)
 
-**追試**　合成6枚の150行・内部4,791タスクと、室内6枚の対照24行の追試が可能。保存された応答と再計算した結果を照合する。　[原文 3〜10行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/STAGES.md?plain=1#L3-L10)
+**追試**　合成6枚の150行・内部4,791タスクと、室内6枚の対照24行の追試が可能。保存された応答と再計算した結果を照合する。　[原文 3〜10行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/STAGES.md?plain=1#L3-L10)
 
 合成6枚と室内6枚の処理を再集計し、室内の4対照、段階認識、検索結果を照合。
 
@@ -1046,7 +1046,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`stage-check-L5`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/STAGES.md?plain=1#L5-L8)|合成の入れ子収納と室内画像で段階別の処理を追試する|2|[主資料 STAGES.md](../../reproduce/STAGES.md)|
+|[`stage-check-L5`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/STAGES.md?plain=1#L5-L8)|合成の入れ子収納と室内画像で段階別の処理を追試する|2|[主資料 STAGES.md](../../reproduce/STAGES.md)|
 
 </details>
 
@@ -1058,7 +1058,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[標準の runs ディレクトリ外にある診断を追試する](../../reproduce/EXTRA_RUNS.md)
 
-**追試**　診断10実行の1,538試行は正常終了1,496件、打ち切り27件、形式不正15件。同じ入力をまとめると337種類。　[原文 5〜6行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/EXTRA_RUNS.md?plain=1#L5-L6)
+**追試**　診断10実行の1,538試行は正常終了1,496件、打ち切り27件、形式不正15件。同じ入力をまとめると337種類。　[原文 5〜6行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/EXTRA_RUNS.md?plain=1#L5-L6)
 
 各報告が使った入力と終了理由を確認。同じ開発40枚の条件差と、別画像を使う診断を分ける。
 
@@ -1073,7 +1073,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`aux-raw-L10`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/EXTRA_RUNS.md?plain=1#L10-L17)|何を調べるかで選ぶ|6|[主資料 EXTRA_RUNS.md](../../reproduce/EXTRA_RUNS.md)|
+|[`aux-raw-L10`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/EXTRA_RUNS.md?plain=1#L10-L17)|何を調べるかで選ぶ|6|[主資料 EXTRA_RUNS.md](../../reproduce/EXTRA_RUNS.md)|
 
 </details>
 
@@ -1085,7 +1085,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[016の途中で保存した結果と未出力を区別する](../../reproduce/inventory/checkpoints/README.md)
 
-**追試**　8実行の出力予定5,176件のうち書き出しは1,284件、未出力は3,892件。正常1,257件には記述だけの出力も含む。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/checkpoints/README.md?plain=1#L5-L5)
+**追試**　8実行の出力予定5,176件のうち書き出しは1,284件、未出力は3,892件。正常1,257件には記述だけの出力も含む。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/checkpoints/README.md?plain=1#L5-L5)
 
 同じ登録の以前の時点は加算しない。台本の検索とモデルの認識を区別し、未出力の枠を失敗率の分母に入れない。
 
@@ -1100,7 +1100,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`checkpoints-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/checkpoints/README.md?plain=1#L7-L15)|016の途中で保存した結果と未出力を区別する|7|[主資料 README.md](../../reproduce/inventory/checkpoints/README.md)|
+|[`checkpoints-L7`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/checkpoints/README.md?plain=1#L7-L15)|016の途中で保存した結果と未出力を区別する|7|[主資料 README.md](../../reproduce/inventory/checkpoints/README.md)|
 
 </details>
 
@@ -1112,7 +1112,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[机や戸棚に写った物を60問で探す](../../reproduce/inventory/tum-stages/README.md)
 
-**候補の重なり**　「机3」で採用した539枠中491枠は異なる名前の枠と IoU 0.85 以上で重なった。ほぼ同じ位置の monitor と notebook の例を原画で確認できる。　[原文 25〜32行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/README.md?plain=1#L25-L32)
+**候補の重なり**　「机3」で採用した539枠中491枠は異なる名前の枠と IoU 0.85 以上で重なった。ほぼ同じ位置の monitor と notebook の例を原画で確認できる。　[原文 25〜32行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/tum-stages/README.md?plain=1#L25-L32)
 
 認識32方式ごとに同じ60問をI2・I4の各4通りで照合。集計単位は6収録の各1枚。文字一致と検索候補の有無、正しい位置の確認を区別。
 
@@ -1134,10 +1134,10 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`tum-search-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/README.md?plain=1#L9-L15)|知りたいことから表を選ぶ|5|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
-|[`tum-search-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/README.md?plain=1#L29-L34)|2 同じ場所で別の名前の枠を数える|4|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
-|[`tum-search-L50`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/README.md?plain=1#L50-L62)|順位を付けた条件|11|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
-|[`tum-search-L72`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/README.md?plain=1#L72-L75)|実行時間と入力の再利用|2|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
+|[`tum-search-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/tum-stages/README.md?plain=1#L9-L15)|知りたいことから表を選ぶ|5|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
+|[`tum-search-L29`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/tum-stages/README.md?plain=1#L29-L34)|2 同じ場所で別の名前の枠を数える|4|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
+|[`tum-search-L50`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/tum-stages/README.md?plain=1#L50-L62)|順位を付けた条件|11|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
+|[`tum-search-L72`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/tum-stages/README.md?plain=1#L72-L75)|実行時間と入力の再利用|2|[主資料 README.md](../../reproduce/inventory/tum-stages/README.md)|
 
 </details>
 
@@ -1149,7 +1149,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[静止画で拾った物は日本語の検索で何位に出るか](../../reproduce/inventory/public-stills/README.md)
 
-**同点と順位**　全景に分割を加えると位置と名前の一致は66枠から79枠、1位一致は42問中21問から16問。外れた6問でも元の枠は先頭と同点で残った。　[原文 30〜40行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/README.md?plain=1#L30-L40)
+**同点と順位**　全景に分割を加えると位置と名前の一致は66枠から79枠、1位一致は42問中21問から16問。外れた6問でも元の枠は先頭と同点で残った。　[原文 30〜40行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/README.md?plain=1#L30-L40)
 
 写真を1枚ずつ指定。正例42問、不在12問、未判定326問。正例枠に重なった順位と、場所の確定を分け、同点順を変えた事後分析を区別。
 
@@ -1172,8 +1172,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`photo-search-L17`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/README.md?plain=1#L17-L26)|知りたいことから表を選ぶ|8|[主資料 README.md](../../reproduce/inventory/public-stills/README.md)|
-|[`photo-search-L32`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/README.md?plain=1#L32-L38)|位置と検索順位が別の方向に動いた例|5|[主資料 README.md](../../reproduce/inventory/public-stills/README.md)|
+|[`photo-search-L17`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/README.md?plain=1#L17-L26)|知りたいことから表を選ぶ|8|[主資料 README.md](../../reproduce/inventory/public-stills/README.md)|
+|[`photo-search-L32`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/README.md?plain=1#L32-L38)|位置と検索順位が別の方向に動いた例|5|[主資料 README.md](../../reproduce/inventory/public-stills/README.md)|
 
 </details>
 
@@ -1185,7 +1185,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[DINOで位置を拾えない理由と名前が合わない理由](../../reproduce/inventory/public-stills/DETECTION.md)
 
-**語彙の範囲**　50語で名前が合うのは626枠のうち12分類268枠。語彙内で画面の1%未満の114枠では、分割の追加で位置と名前が一致した数は19から28になった。　[原文 7〜25行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/DETECTION.md?plain=1#L7-L25)
+**語彙の範囲**　50語で名前が合うのは626枠のうち12分類268枠。語彙内で画面の1%未満の114枠では、分割の追加で位置と名前が一致した数は19から28になった。　[原文 7〜25行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/DETECTION.md?plain=1#L7-L25)
 
 全景、分割、単語別で共通の50語。個別626枠を語彙・面積で分け、分類別と写真別でも比較。検出と検索の辞書は異なる。
 
@@ -1206,8 +1206,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`photo-words-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/DETECTION.md?plain=1#L11-L16)|語彙に入っているか|4|[主資料 DETECTION.md](../../reproduce/inventory/public-stills/DETECTION.md)|
-|[`photo-words-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/DETECTION.md?plain=1#L22-L26)|検出と大きさを比べる|3|[主資料 DETECTION.md](../../reproduce/inventory/public-stills/DETECTION.md)|
+|[`photo-words-L11`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/DETECTION.md?plain=1#L11-L16)|語彙に入っているか|4|[主資料 DETECTION.md](../../reproduce/inventory/public-stills/DETECTION.md)|
+|[`photo-words-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/DETECTION.md?plain=1#L22-L26)|検出と大きさを比べる|3|[主資料 DETECTION.md](../../reproduce/inventory/public-stills/DETECTION.md)|
 
 </details>
 
@@ -1219,7 +1219,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **監査**　[Qwen と Gemma を同じ38枚に使うと何が残るか](../../reproduce/inventory/public-stills/direct/README.md)
 
-**出力の中身**　Qwen の直接生成は38枚で正常終了し、物体が入ったグラフは0枚。説明文では13枚で完了し、25枚は出力上限に達した。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/direct/README.md?plain=1#L5-L5)
+**出力の中身**　Qwen の直接生成は38枚で正常終了し、物体が入ったグラフは0枚。説明文では13枚で完了し、25枚は出力上限に達した。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/direct/README.md?plain=1#L5-L5)
 
 38枚×記述と直接生成の4条件を照合。以前の10枚分の直接生成は再掲。生成の成功、非空、検索の成功を区別。
 
@@ -1249,7 +1249,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`photo-direct-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/direct/README.md?plain=1#L9-L14)|認識の結果と検索|4|[主資料 README.md](../../reproduce/inventory/public-stills/direct/README.md)|
+|[`photo-direct-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/public-stills/direct/README.md?plain=1#L9-L14)|認識の結果と検索|4|[主資料 README.md](../../reproduce/inventory/public-stills/direct/README.md)|
 
 </details>
 
@@ -1261,7 +1261,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[棚・箱・机など8場面で、物品の位置から収納先までを照合する](../../reproduce/inventory/diagrams/README.md)
 
-**物品と収納先**　延べ2716件で位置228件、名前88件。両枠候補63件のうち物品から親への関係は0件、逆向き35件。　[原文 11〜12行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/README.md?plain=1#L11-L12)
+**物品と収納先**　延べ2716件で位置228件、名前88件。両枠候補63件のうち物品から親への関係は0件、逆向き35件。　[原文 11〜12行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/diagrams/README.md?plain=1#L11-L12)
 
 日本語の文字付き合成図8枚で194物品の台本正解を照合。候補枠が出ない、候補はあるが逆向き、経路が途切れるケースを分ける。実写とは別。
 
@@ -1284,9 +1284,9 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`diagram-links-L14`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/README.md?plain=1#L14-L29)|何を数えたか|14|[主資料 README.md](../../reproduce/inventory/diagrams/README.md)|
-|[`diagram-links-L33`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/README.md?plain=1#L33-L42)|何を数えたか|8|[主資料 README.md](../../reproduce/inventory/diagrams/README.md)|
-|[`diagram-links-L52`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/README.md?plain=1#L52-L61)|位置・名前・方向を分ける|8|[主資料 README.md](../../reproduce/inventory/diagrams/README.md)|
+|[`diagram-links-L14`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/diagrams/README.md?plain=1#L14-L29)|何を数えたか|14|[主資料 README.md](../../reproduce/inventory/diagrams/README.md)|
+|[`diagram-links-L33`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/diagrams/README.md?plain=1#L33-L42)|何を数えたか|8|[主資料 README.md](../../reproduce/inventory/diagrams/README.md)|
+|[`diagram-links-L52`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/diagrams/README.md?plain=1#L52-L61)|位置・名前・方向を分ける|8|[主資料 README.md](../../reproduce/inventory/diagrams/README.md)|
 
 </details>
 
@@ -1298,7 +1298,7 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[室内と手元の実写8枚で、物体名と画像の検索結果を比べる](../../reproduce/inventory/ego-search/README.md)
 
-**候補と規則上の判定**　12方式の延べ960問で候補を返したのは93問、規則上の confirmed は14問。48問は候補があっても unknown。　[原文 9〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/ego-search/README.md?plain=1#L9-L9)
+**候補と規則上の判定**　12方式の延べ960問で候補を返したのは93問、規則上の confirmed は14問。48問は候補があっても unknown。　[原文 9〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/ego-search/README.md?plain=1#L9-L9)
 
 EgoViz 8収録の各1枚、10種の問い。文字と埋め込みで返却候補と先頭の違いを確認。正解台帳はなく、候補の数や経路の長さを正答率に使わない。
 
@@ -1318,8 +1318,8 @@ EgoViz 8収録の各1枚、10種の問い。文字と埋め込みで返却候補
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`ego-search-L18`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/ego-search/README.md?plain=1#L18-L31)|認識方式を替える|12|[主資料 README.md](../../reproduce/inventory/ego-search/README.md)|
-|[`ego-search-L37`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/ego-search/README.md?plain=1#L37-L42)|検索方式を替える|4|[主資料 README.md](../../reproduce/inventory/ego-search/README.md)|
+|[`ego-search-L18`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/ego-search/README.md?plain=1#L18-L31)|認識方式を替える|12|[主資料 README.md](../../reproduce/inventory/ego-search/README.md)|
+|[`ego-search-L37`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/ego-search/README.md?plain=1#L37-L42)|検索方式を替える|4|[主資料 README.md](../../reproduce/inventory/ego-search/README.md)|
 
 </details>
 
@@ -1331,7 +1331,7 @@ EgoViz 8収録の各1枚、10種の問い。文字と埋め込みで返却候補
 
 **再集計**　[末尾の写真だけを残した場合と、過去の8枚を残した場合](../../reproduce/inventory/box-anchors/README.md)
 
-**過去の観測**　DINOの候補返却は10問中、末尾1枚で1問、8枚で6問。5問が過去の画像。箱の所在は16方式で confirmed が0件。　[原文 7〜8行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/box-anchors/README.md?plain=1#L7-L8)
+**過去の観測**　DINOの候補返却は10問中、末尾1枚で1問、8枚で6問。5問が過去の画像。箱の所在は16方式で confirmed が0件。　[原文 7〜8行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/box-anchors/README.md?plain=1#L7-L8)
 
 8枚の間引きと中央の別の1枚を比較。質問時刻は固定。最短間隔が同一物品を結ぶ上限を超える。全体を知ってから選ぶ標本。
 
@@ -1351,7 +1351,7 @@ EgoViz 8収録の各1枚、10種の問い。文字と埋め込みで返却候補
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`anchor-time-L10`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/box-anchors/README.md?plain=1#L10-L17)|末尾の写真だけを残した場合と、過去の8枚を残した場合|6|[主資料 README.md](../../reproduce/inventory/box-anchors/README.md)|
+|[`anchor-time-L10`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/box-anchors/README.md?plain=1#L10-L17)|末尾の写真だけを残した場合と、過去の8枚を残した場合|6|[主資料 README.md](../../reproduce/inventory/box-anchors/README.md)|
 
 </details>
 
@@ -1363,7 +1363,7 @@ EgoViz 8収録の各1枚、10種の問い。文字と埋め込みで返却候補
 
 **監査**　[実験016の3試行を手元で再現する](../../reproduce/PILOTS.md)
 
-**再確認の内訳**　合計24枚、16方式の3試行で384件。再確認192件のうちモデルの応答107件、候補なし2件、上流の失敗83件。　[原文 9〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/PILOTS.md?plain=1#L9-L9)
+**再確認の内訳**　合計24枚、16方式の3試行で384件。再確認192件のうちモデルの応答107件、候補なし2件、上流の失敗83件。　[原文 9〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/PILOTS.md?plain=1#L9-L9)
 
 各8枚、16方式。初期段階も含む複製。実行前の見積もりと実測の違い、過去との重複、原画と応答の復元・新しい推論の手順を確認。
 
@@ -1380,7 +1380,7 @@ EgoViz 8収録の各1枚、10種の問い。文字と埋め込みで返却候補
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`pilot-replay-L3`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/PILOTS.md?plain=1#L3-L7)|実験016の3試行を手元で再現する|3|[主資料 PILOTS.md](../../reproduce/PILOTS.md)|
+|[`pilot-replay-L3`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/PILOTS.md?plain=1#L3-L7)|実験016の3試行を手元で再現する|3|[主資料 PILOTS.md](../../reproduce/PILOTS.md)|
 
 </details>
 
@@ -1392,7 +1392,7 @@ EgoViz 8収録の各1枚、10種の問い。文字と埋め込みで返却候補
 
 **再集計**　[実験016 動画14本で検出のしきい値・上限と収納先の推定を比べる](../../reproduce/inventory/k2-detection/README.md)
 
-**親の推定**　TUMの標準条件で得た14,156枠に幾何規則を適用すると、1,185枚のうち520枚に1,221件の親関係が付いた。終端での60問のうち検索先頭に親が付くのは4問だった。検出枠の親と、探したい物品の親を区別する。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/README.md?plain=1#L5-L5)
+**親の推定**　TUMの標準条件で得た14,156枠に幾何規則を適用すると、1,185枚のうち520枚に1,221件の親関係が付いた。終端での60問のうち検索先頭に親が付くのは4問だった。検出枠の親と、探したい物品の親を区別する。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/README.md?plain=1#L5-L5)
 
 TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別に検出した177枚は2条件。小さい枠、収納の候補、枠数と関係を分ける。
 
@@ -1419,10 +1419,10 @@ TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`k2-detection-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/README.md?plain=1#L9-L16)|何を調べるか|6|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
-|[`k2-detection-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/README.md?plain=1#L22-L31)|終端で利用できるコマをそろえた比較|8|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
-|[`k2-detection-L42`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/README.md?plain=1#L42-L47)|途中で質問する場合に追加した検出|4|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
-|[`k2-detection-L53`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/README.md?plain=1#L53-L58)|読み込みと処理時間|4|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
+|[`k2-detection-L9`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/README.md?plain=1#L9-L16)|何を調べるか|6|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
+|[`k2-detection-L22`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/README.md?plain=1#L22-L31)|終端で利用できるコマをそろえた比較|8|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
+|[`k2-detection-L42`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/README.md?plain=1#L42-L47)|途中で質問する場合に追加した検出|4|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
+|[`k2-detection-L53`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/README.md?plain=1#L53-L58)|読み込みと処理時間|4|[主資料 README.md](../../reproduce/inventory/k2-detection/README.md)|
 
 </details>
 
@@ -1434,7 +1434,7 @@ TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別
 
 **再集計**　[実験016 中央1枚、毎秒の記録、変化の周辺と撮影履歴を比較する](../../reproduce/inventory/k2-detection/SEARCH.md)
 
-**同一の質問と履歴**　中央の1枚から履歴に広げると、TUMでは60問のうち候補がある問いが15問から43問になった。毎秒の記録から同じ履歴に広げる場合は42問から43問で、両側に候補のある42問中36問で観測時刻が新しくなった。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L5-L5)
+**同一の質問と履歴**　中央の1枚から履歴に広げると、TUMでは60問のうち候補がある問いが15問から43問になった。毎秒の記録から同じ履歴に広げる場合は42問から43問で、両側に候補のある42問中36問で観測時刻が新しくなった。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L5-L5)
 
 14収録の同じ延べ140問、検出4条件・コマ4条件・検索4段階。中央の1枚と以前の箱の試行を同じ画像に戻して照合。未判定の所在と時刻を正答率に使わない。
 
@@ -1468,11 +1468,11 @@ TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`k2-history-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L13-L20)|使う表の選び方|6|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
-|[`k2-history-L26`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L26-L30)|中央の1枚と撮影履歴|3|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
-|[`k2-history-L40`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L40-L49)|毎秒、変化の周辺、両者の和と順序の対照|8|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
-|[`k2-history-L57`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L57-L66)|しきい値、上限、枠からの親の推定|8|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
-|[`k2-history-L74`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L74-L87)|左右の比較と限界|12|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
+|[`k2-history-L13`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L13-L20)|使う表の選び方|6|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
+|[`k2-history-L26`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L26-L30)|中央の1枚と撮影履歴|3|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
+|[`k2-history-L40`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L40-L49)|毎秒、変化の周辺、両者の和と順序の対照|8|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
+|[`k2-history-L57`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L57-L66)|しきい値、上限、枠からの親の推定|8|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
+|[`k2-history-L74`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/k2-detection/SEARCH.md?plain=1#L74-L87)|左右の比較と限界|12|[主資料 SEARCH.md](../../reproduce/inventory/k2-detection/SEARCH.md)|
 
 </details>
 
@@ -1484,7 +1484,7 @@ TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別
 
 **監査**　[実験016 動画14本からDINOの検出と検索を追試する](../../reproduce/K2.md)
 
-**再構成の範囲**　対象はTUM RGB-Dの6本とEgoViz-120の8本です。終端で質問する検索は計2,100枚。途中時点でコマを選び直すための追加177枚は別に集計します。検出は計2,277枚 × 5組の語彙で11,385回、条件別の記録は8,754件です。Qwen・Gemmaの出力はこの版の対象外です。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/K2.md?plain=1#L5-L5)
+**再構成の範囲**　対象はTUM RGB-Dの6本とEgoViz-120の8本です。終端で質問する検索は計2,100枚。途中時点でコマを選び直すための追加177枚は別に集計します。検出は計2,277枚 × 5組の語彙で11,385回、条件別の記録は8,754件です。Qwen・Gemmaの出力はこの版の対象外です。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/K2.md?plain=1#L5-L5)
 
 生配列、実行記録、動画14本からの復元と、新しいIDでのDINOの再推論手順。公開した段階では主試行に後続の言語モデルの処理が残る。
 
@@ -1512,7 +1512,7 @@ TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別
 
 **再集計**　[撮影の途中に質問したら、先頭の候補は変わるか](../../reproduce/inventory/deadlines/first/README.md)
 
-**質問時刻の影響**　机と箱で順位統合の先頭が延べ90問中35問で変わった。30問ではより新しく、5問ではより古い観測が先頭になった。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/README.md?plain=1#L5-L5)
+**質問時刻の影響**　机と箱で順位統合の先頭が延べ90問中35問で変わった。30問ではより新しく、5問ではより古い観測が先頭になった。　[原文 5〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/deadlines/first/README.md?plain=1#L5-L5)
 
 同じ収録の延べ90問。採用コマの差、追跡、候補の有無、順位の変化を分ける。終端は一度だけ数え、14本と重ねて足さない。
 
@@ -1530,9 +1530,9 @@ TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別
 
 |表のID|見出し|行数|掲載文書|
 |---|---|---:|---|
-|[`deadline-first-L19`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/README.md?plain=1#L19-L24)|どの質問で変わったか|4|[主資料 README.md](../../reproduce/inventory/deadlines/first/README.md)|
-|[`deadline-first-L34`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/README.md?plain=1#L34-L39)|順位の付け方を変える|4|[主資料 README.md](../../reproduce/inventory/deadlines/first/README.md)|
-|[`deadline-first-L45`](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/README.md?plain=1#L45-L51)|どの記録を使うか|5|[主資料 README.md](../../reproduce/inventory/deadlines/first/README.md)|
+|[`deadline-first-L19`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/deadlines/first/README.md?plain=1#L19-L24)|どの質問で変わったか|4|[主資料 README.md](../../reproduce/inventory/deadlines/first/README.md)|
+|[`deadline-first-L34`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/deadlines/first/README.md?plain=1#L34-L39)|順位の付け方を変える|4|[主資料 README.md](../../reproduce/inventory/deadlines/first/README.md)|
+|[`deadline-first-L45`](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/inventory/deadlines/first/README.md?plain=1#L45-L51)|どの記録を使うか|5|[主資料 README.md](../../reproduce/inventory/deadlines/first/README.md)|
 
 </details>
 
@@ -1544,7 +1544,7 @@ TUM 1,185枚とEgoViz 915枚で4条件を比較。締切を変えるために別
 
 **監査**　[質問時刻までに撮れた映像での検索を追試する](../../reproduce/DEADLINES.md)
 
-**再計算**　箱の質問で132ベクトルと計320列の全順序が一致した。　[原文 57〜57行](https://github.com/TakashiSasaki/SceneGraph/blob/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/DEADLINES.md?plain=1#L57-L57)
+**再計算**　箱の質問で132ベクトルと計320列の全順序が一致した。　[原文 57〜57行](https://github.com/TakashiSasaki/SceneGraph/blob/b84fc4990a9ecf14188de61c5a373624696bb80d/reproduce/DEADLINES.md?plain=1#L57-L57)
 
 先行21試行の照合と、箱の2条件でCPUのE5とSigLIPを使った独立再計算。全コマで検出器を再実行した結果とは異なる。
 

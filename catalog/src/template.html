@@ -268,8 +268,8 @@ for(const s of D.studies){
 const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
-const names = {questions:"問い",studies:"分析資料",comparisons:"画像別比較",output_sets:"016の出力",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
-const hints = {output_sets:"例　本棚　storage-v1　DINO　R3-Q　未出力",comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、工程名、配布元、集計後の更新で検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
+const names = {questions:"問い",studies:"分析資料",comparisons:"画像別比較",output_sets:"016の出力",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",queue:"実行予定",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
+const hints = {queue:"例　入れ子　コマ選択　DINO　ログ名",output_sets:"例　本棚　storage-v1　DINO　R3-Q　未出力",comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、工程名、配布元、集計後の更新で検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -307,6 +307,7 @@ function relative(id,tab){
 function key(x,t){
     switch(t){
         case "conditions":return x.experiment+"/"+x.id;
+        case "queue":return String(x.number);
         case "runs":return x.source+"/"+x.path;
         case "cohorts":return x.cohort;
         case "cases":return x.question;
@@ -332,6 +333,8 @@ function searchable(x,t){
     }else if(t==="conditions"){
         chain=[statusName(x.status),modelNames(x.models),...fields(x.studies).map(k=>S.get(k).name),
                ...fields(x.questions).map(k=>Q.get(k).question)].join(" ");
+    }else if(t==="queue"){
+        chain=[Q.get(x.question).question,S.get(x.study).name,"工程"+x.number,x.errors_same_key?"失敗 再実行":""].join(" ");
     }else if(t==="runs"){
         chain=scope(x)+S.get(x.study).name+" "+timedParts(x).map(p=>p.stage).join(" ")+(journalFor(x)?.later_events?" 集計後 更新":"");
     }else if(t!=="files"&&x.study){
@@ -343,6 +346,7 @@ function searchable(x,t){
     normCache.set(x,s);return s;
 }
 const filterFields={
+    queue:[["state","完了記録"],["group","分類"],["question","関連する問い",v=>Q.get(v).question]],
     output_sets:[["kind","単位",v=>outputKinds(v)],["completion","出力"],["study","分析資料",v=>S.get(v).name]],
     comparisons:[["series","実験",series],["cohort","対象"]],series_batches:[["series","実験",series],["model","モデル"],["purpose","目的"],["mode","方式"]],
     questions:[["material","入力"],["basis","抽出例の根拠"]],studies:[["series","実験",series],["kind","区分"],["topic","着眼点"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
@@ -393,6 +397,7 @@ function summary(x,t){
         case "cases":return [x.question+"　"+D.scenes[x.scene]+" ／ "+material(x),x.ja];
         case "tables":return [x.path.split("/").pop(),S.get(fields(x.studies)[0]).name];
         case "docs":return [series(x.series)+"　"+x.role,x.title];
+        case "queue":return [series(x.series)+"　"+x.state,x.group+" ／ "+x.command];
         case "runs":return [(x.versions>1?(x.latest?"最新 ／ ":"以前 ／ "):"")+scope(x)+"　"+(x.utc==="-"?"—":x.utc.slice(0,10)),x.path.split("/").at(-2)];
         case "packages":return [size(x.bytes)+" ・ "+nfmt(x.files)+" ファイル",x.package];
         case "conditions":return [series(x.experiment)+"　"+statusName(x.status)+(x.followup?"　後続あり":""),x.id];
@@ -405,7 +410,7 @@ function more(){
     let limit=Math.min(shown+80,filtered.length),str="";
     for(let i=shown;i<limit;i++){
         let x=filtered[i], [label,title]=summary(x,state.tab);
-        str+='<button data-n="'+i+'"'+(key(x,state.tab)===state.item?' aria-current="true"':'')+'><span class="id"><i>'+String(i+1).padStart(2,"0")+'</i> '+esc(label)+'</span><span class="row-title">'+esc(title)+'</span></button>';
+        str+='<button data-n="'+i+'"'+(key(x,state.tab)===state.item?' aria-current="true"':'')+'><span class="id"><i>'+String(state.tab==="queue"?x.number:i+1).padStart(2,"0")+'</i> '+esc(label)+'</span><span class="row-title">'+esc(title)+'</span></button>';
     }
     shown=limit;
     if(shown<filtered.length)str+='<button class="linkbtn" id="more">さらに表示　残り '+nfmt(filtered.length-shown)+' 件</button>';
@@ -428,6 +433,42 @@ function boxViewer(){
     const f="reproduce/inventory/requery/view.html";
     return '<div class="actions">'+remote($('mode').value==="local"?projectPath+f:D.github+"/raw/"+D.revision+"/"+f,
         "動画の同じコマで候補を比べる（HTML）")+link("reproduce/inventory/requery/README.md","使い方と元データ")+'</div>';
+}
+const queueButton=(key,value,label)=>'<button class="btn" data-queue="'+key+'" data-value="'+esc(value)+'">'+esc(label)+'</button>';
+const queueLink=(key,value)=>{
+    const available=D.queue.filter(x=>x[key]===value);
+    if(!available.length)return "";
+    return '<div class="actions">'+queueButton(key,value,"関連する実行予定　"+nfmt(available.length)+"工程 ／ 完了記録あり "+nfmt(available.filter(x=>x.package!=="-").length))+'</div>';
+};
+function queueView(x){
+    const g=D.queue_groups.find(t=>t.group===x.group), found=x.package!=="-";
+    const history=D.queue_attempts.filter(r=>r.number===x.number);
+    const localDate=iso=>new Date(iso).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",hour12:false})+" JST";
+    const last=D.queue_attempts.at(-1);
+    const aliases={exact:"同じ実行キー",other_key:"同じ引数・別の実行キー",other_command:"別のコマンド"};
+    const button=(r,title)=>jump("queue",String(r.number),title+"　"+r.number,"btn");
+    let html=heading(series(x.series)+" ／ 工程 "+x.number,x.group,tag(x.state,found?"go":"warn"))+
+        note("分類内で完了を確認した工程　"+g.closed+" / "+g.planned+"　　公開記録の末尾　"+localDate(last.end_utc))+
+        '<div class="file"><div><b>登録したコマンド</b><span class="path">'+esc(x.command)+'</span></div></div>'+
+        '<div class="actions">'+remote(url("experiments/development-01.txt")+"#L"+x.line,"予定表の"+x.line+"行目")+link(x.script,"実行スクリプト")+link("catalog/queue.md","全分類と検算")+'</div>';
+    if(found)html+='<p>開始　'+esc(localDate(x.start_utc))+'<br>終了　'+esc(localDate(x.end_utc))+'<br>経過　'+esc(nfmt(+x.elapsed_s))+' 秒</p>'+
+        note("公開ログの終了値が0です。物品や所在を正しく答えたかは結果表で確認します。");
+    else html+=warning("ここまでの公開記録には、この工程の完了がありません。処理中の結果や先行試行がある場合があります。")+
+        '<div class="actions">'+link("experiments/PROGRESS.md","作業記録")+'</div>';
+    if(history.length){
+        html+='<h2>この番号の実行記録</h2>'+table(["現在の予定との関係","終了値","経過秒","ZIP と記録行"],history.map(r=>[
+            aliases[r.match],r.exit,nfmt(+r.elapsed_s),r.package+"　"+r.start_line+"–"+r.end_line]));
+        html+='<div class="actions">'+[...new Set(history.map(r=>r.package))].map(k=>jump("packages",k,"配布ZIP　"+k,"btn")).join("")+'</div>';
+        if(history.some(r=>r.match!=="exact"))html+=warning("過去の別の実行も同じ番号を使用しました。現在のコマンドの成否は、同じ実行キーの行で確認します。");
+        html+=history.map(r=>'<details><summary>'+esc(localDate(r.end_utc)+"　"+aliases[r.match])+'</summary><p>'+code(r.command)+'</p>'+
+            '<span class="path">'+esc(r.log)+'</span>'+note("実行キー　"+r.dispatch_sha256)+note("ログの SHA-256　"+r.log_sha256)+'</details>').join("");
+    }
+    html+='<h2>分析に使う問いと資料</h2>'+linkList([x.question],"questions")+linkList([x.study])+
+        note("近い目的の資料への案内です。このコマンドが直接作成した成果物に限定していません。")+
+        '<div class="actions">'+queueButton("group",x.group,"この分類の全工程")+
+        (g.next_number!=="-"&&g.next_number!==x.number?button(D.queue[g.next_number-1],"同じ分類で最初の未確認"):"")+
+        (x.number>1?button(D.queue[x.number-2],"一つ前"):"")+(x.number<D.queue.length?button(D.queue[x.number],"一つ後"):"")+'</div>';
+    return html+'<details><summary>登録した処理の照合値</summary>'+note("実行キー　"+x.dispatch_sha256)+note("スクリプトの SHA-256　"+x.script_sha256)+'</details>';
 }
 function questionView(q){
     const s=S.get(q.studies[0]), a=q.id;
@@ -471,6 +512,7 @@ function questionView(q){
     const next=conditionList("questions",q.id,"関連する条件を絞り込む");
     const aims=D.goals.filter(g=>wordsOf(g.questions,q.id));
     if(next||aims.length)view+='<div class="actions">'+next+aims.map(g=>jump("goals",g.id,g.id+"　"+g.purpose,"btn")).join("")+'</div>';
+    view+=queueLink("question",q.id);
     return view+'<h2>何を比較するか</h2><p>'+esc(q.how)+'</p>'+warning(q.limit)+exampleView(q.id)+
        '<h2>分析の順序</h2>'+studies(q.studies);
 }
@@ -1272,6 +1314,7 @@ function detail(x,t){
         case "cases":return caseView(x);
         case "tables":return tableView(x);
         case "docs":return heading(series(x.series)+" ／ "+x.role,x.title)+file(x.path,"文書を開く",false)+reportLinks(D.reports.filter(r=>r.path===x.path))+'<h2>分析の入口</h2>'+studies([x.study]);
+        case "queue":return queueView(x);
         case "runs":return runView(x);
         case "packages":return packageView(x);
         case "conditions":return conditionView(x);
@@ -1427,6 +1470,13 @@ function filter(push=false){
     $('list').scrollTop=el?el.offsetTop-6:0;
     saveHash(push);paint();
 }
+window.addEventListener("resize",()=>{
+    const list=$("list"), current=list.querySelector("button[aria-current]");
+    if(!current||!list.clientHeight)return;
+    const top=current.offsetTop;
+    if(top<list.scrollTop || top+current.offsetHeight>list.scrollTop+list.clientHeight)
+        list.scrollTop=top-6;
+});
 async function openView(next,push=false){
     const v=++version;
     if(next.tab==="files"){
@@ -1469,6 +1519,7 @@ document.addEventListener("click",async e=>{
     if(b.dataset.trialKey)return openView({...initial(),tab:"conditions",item:"015/"+b.dataset.trialKey,image:b.dataset.imageKey,mobile:true},true);
     if(b.dataset.conditionFilter)return openView({...initial(),tab:"conditions",filters:{[b.dataset.conditionFilter]:b.dataset.value}},true);
     if(b.id==="saveTrials")return exportTSV(displayedTrials,"images-"+state.item.replace(/[^A-Za-z0-9-]/g,"-"));
+    if(b.dataset.queue)return openView({...initial(),tab:"queue",filters:{[b.dataset.queue]:b.dataset.value}},true);
     if(b.dataset.tab)return openView({...initial(),tab:b.dataset.tab},true);
     if(b.dataset.to)return openView({...initial(),tab:b.dataset.to,item:b.dataset.id,mobile:true},true);
     if(b.dataset.scene)return openView({...initial(),tab:"cases",area:b.dataset.scene},true);

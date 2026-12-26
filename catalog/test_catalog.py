@@ -24,6 +24,56 @@ class Catalog(unittest.TestCase):
         cls.out = generate(cls.d)
         cls.paths = set(r["path"] for r in cls.d["files"])
 
+    def test_dispatch_coverage(self):
+        plan=self.d["queue"]
+        groups=self.d["queue_groups"]
+        history=self.d["queue_attempts"]
+        raw=git("cat-file","blob",self.rev+":experiments/development-01.txt").decode("utf8").splitlines()
+        commands=[(n," ".join(s.split())) for n,s in enumerate(raw,1) if s.strip() and not s.lstrip().startswith("#")]
+        self.assertEqual(commands,[(r["line"],r["command"]) for r in plan])
+        self.assertEqual([r["number"] for r in plan],list(range(1,len(plan)+1)))
+        self.assertEqual(sum(g["planned"] for g in groups),len(plan))
+        self.assertEqual(Counter(r["group"] for r in plan),{g["group"]:g["planned"] for g in groups})
+        self.assertEqual(len(plan),len({r["dispatch_sha256"] for r in plan}))
+        self.assertEqual(len({r["script"] for r in plan}),154)
+        ready=[r for r in plan if r["package"]!="-"]
+        done=[r for r in history if r["event"]=="done"]
+        self.assertEqual([r["dispatch_sha256"] for r in ready],[r["dispatch_sha256"] for r in done])
+        self.assertEqual(sum(g["closed"] for g in groups),len(ready))
+        self.assertTrue(all(r["state"]=="完了記録なし" and r["elapsed_s"]=="-" and r["log"]=="-"
+                            for r in plan[len(ready):]))
+        self.assertEqual([r["command"] for r in plan[457:461]],
+                         ["016/k2_deadline/supplement.py "+op+" "+src for src in ("tum","ego")
+                          for op in ("build","replay")])
+        early=[r for r in history if r["number"]<=457 and r["event"]=="error"]
+        self.assertEqual(Counter(r["match"] for r in early),dict(exact=3,other_command=4,other_key=2))
+        self.assertEqual([r["number"] for r in ready[:457] if r["errors_same_key"]],[177,207,273])
+        for r in history:
+            self.assertEqual(r["exit"]==0,r["event"]=="done")
+            self.assertTrue(0<r["start_line"]<r["end_line"])
+            self.assertEqual(r["number"]-1,int(r["log"].split("/")[-1].split("-")[0]))
+        self.assertEqual(len([r for r in plan if r["series"]=="015" and r["package"]!="-"]),73)
+        self.assertIn("完了記録なし",self.out["queue.md"].decode())
+
+    def test_dispatch_wrong_job(self):
+        import queue_index as qi
+        r=self.d["queue"][0]
+        event=dict(job=r["command"].split(),key=r["dispatch_sha256"],pid=20,log=r["log"].split("/")[-1],utc=r["start_utc"])
+        log=(r["log"],"a"*64,20)
+        start=("x",1,dict(event,event="start"),log)
+        end=("x",2,dict(event,event="done",exit=0,utc=r["end_utc"]),log)
+        self.assertEqual(qi.attempts([start,end],[r])[0][0]["match"],"exact")
+        alt=dict(r,dispatch_sha256="0"*64)
+        self.assertEqual(qi.classify(event,alt),"other_key")
+        self.assertEqual(qi.classify(event,dict(alt,command="other")),"other_command")
+        with self.assertRaisesRegex(ValueError,"different command"):
+            qi.classify(event,dict(r,command="other"))
+        with self.assertRaisesRegex(ValueError,"script hash"):
+            qi.attempts([start,end],[alt])
+        for stream in ([end],[start,start],[start],[start,("x",2,dict(end[2],exit=1),log)]):
+            with self.assertRaises(ValueError):
+                qi.attempts(stream,[r])
+
     def source_table(self, path):
         raw = git("cat-file", "blob", self.rev + ":" + path)
         if path.endswith(".gz"):
@@ -778,6 +828,7 @@ class Catalog(unittest.TestCase):
                             self.out["conditions.md"].decode().splitlines() +
                             self.out["images.md"].decode().splitlines() +
                             self.out["journals.md"].decode().splitlines() +
+                            self.out["queue.md"].decode().splitlines() +
                             self.out["records.md"].decode().splitlines()):
             if command.startswith("python -X utf8 catalog/query.py "):
                 with self.subTest(command=command):

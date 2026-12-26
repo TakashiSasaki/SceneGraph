@@ -22,6 +22,7 @@ import examples
 import basis
 import ledgers
 import journal_index
+import queue_index
 import report_tables
 from capture import HERE, ROOT
 
@@ -439,9 +440,14 @@ def make(rev, fetch=False):
     needed.add(graph_index.ALIASES)
     needed.add(early_benchmark.OTHERS+"sources.jsonl")
     needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
+    needed.update(queue_index.NEEDED)
     if sparse:
         fetch_missing(files, needed, fetch)
     blobs = batch(files, needed)
+    scripts = {p for _,_,p in queue_index.entries(blobs)} - needed
+    if sparse:
+        fetch_missing(files, scripts, fetch)
+    blobs.update(batch(files,scripts))
     docs, meta = read_documents(blobs, by_doc, by_table, studies)
     cases, details = get_cases(blobs)
     report_index, report_rows = report_tables.collect(blobs, docs, rev, GITHUB)
@@ -468,5 +474,6 @@ def make(rev, fetch=False):
     result.update(early_benchmark.collect(files, blobs, trial_links, studies))
     result.update(record_index.collect(runs,packages))
     result.update(journal_index.collect(runs, source, assets['files'].keys()))
+    result.update(queue_index.collect(blobs,source,assets["files"],result["questions"],studies))
     result.update(lineage.attach(trial_links, assets['files'].keys(), result['scores'], blobs))
     return result
