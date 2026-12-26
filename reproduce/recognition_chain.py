@@ -49,13 +49,14 @@ def input_for(condition,source,parents):
     return dict(spec,image_sha256=source["sha256"])
 
 
-def journal(folder,base):
+def journal(folder,base,checkpoint=None):
     name = folder.name
     meta = read(folder/"manifest.json")
     cfg = meta["config"]
     images = cfg["sources"]
     count = len(images)
-    require(name in KNOWN and meta["run_id"]==name and (cfg["dataset"],count)==KNOWN[name]
+    expected_settings = KNOWN.get(name) if checkpoint is None else checkpoint
+    require(meta["run_id"]==name and (cfg["dataset"],count)==expected_settings
             and len({x["id"] for x in images})==count and digest(cfg)==meta["config_sha256"]
             and cfg["conditions"]==r.CONDITIONS and cfg["queries"]==r.VOCAB,"wrong selection or settings")
     common = dict(run_id=name,schema_version=meta["schema_version"])
@@ -157,9 +158,10 @@ def visual(path,req,stored,outcome):
     require(all(stored[k]==v for k,v in decoded.items()),"different graph decoding")
     return decoded
 
-def replay(folder,base=False,pixels=False,offline=False):
+def replay(folder,base=False,pixels=False,offline=False,*,checkpoint=None,only_detector=False):
     require(folder.resolve()==folder and folder.is_relative_to(ROOT),"untrusted path")
-    common,cfg,tasks,ends,files = journal(folder,base)
+    require(not only_detector or (checkpoint==("synthetic",288) and base), "invalid detector-only selection")
+    common,cfg,tasks,ends,files = journal(folder,base,checkpoint)
     import torch
     torch.set_num_threads(1)
     valid_scoring.tokenizer_file(detector,cfg["assets"],offline)
@@ -167,11 +169,11 @@ def replay(folder,base=False,pixels=False,offline=False):
     if pixels and folder.name=="scene-v1":
         import scene_search
         require(scene_search.plan.verified(copy=True)==cfg["sources"],"wrong scene images")
-    selected = r.BASE if base else r.CONDITIONS
+    selected = DINO if only_detector else r.BASE if base else r.CONDITIONS
     actual = list(rows(folder/"predictions.jsonl"))
     require(len(actual)==len({x["task_id"] for x in actual}),"duplicate export")
     predictions = {x["task_id"]:x for x in actual if x["condition"] in selected}
-    audit_rows = list(audit.inspect(folder,"base" if base else "all",strict=True,pixels=pixels))
+    audit_rows = [] if only_detector else list(audit.inspect(folder,"base" if base else "all",strict=True,pixels=pixels))
     counts = Counter(x["kind"] for x in audit_rows)
     seen = set()
     maximum = 0.
@@ -232,6 +234,9 @@ def replay(folder,base=False,pixels=False,offline=False):
             require(predictions.pop(tid)==expected,"prediction drift "+tid)
     require(not predictions and (base or (len(actual)==16*len(cfg["sources"]) and seen==ends.keys())),
             "unaccounted prediction or attempt")
+    if checkpoint is not None:
+        require(len(actual)==len(selected)*len(cfg["sources"]) and seen==ends.keys(),
+                "checkpoint includes unexamined attempts or exports")
     print(folder.name,len(cfg["sources"]),"images",len(cfg["sources"])*5,"arrays",
           len(cfg["sources"])*len(selected),"records",dict(counts),"max difference",maximum)
     return audit_rows

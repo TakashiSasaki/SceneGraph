@@ -13,7 +13,8 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import (ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
+from evidence_layout import (CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
+                             ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
                              NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
 HERE = Path(__file__).resolve().parent
@@ -92,6 +93,11 @@ def destination(root, name):
                 p.rstrip(". ")==p and not PureWindowsPath(p).is_reserved() for p in parts), "unsafe path "+name)
     path = root.joinpath(*parts)
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
+    if name.startswith(CHECKPOINT):
+        require(name == FIXTURE_MOVIE or re.fullmatch(CHECKPOINT_FILES, name[len(CHECKPOINT):]),
+                "unexpected checkpoint artifact")
+    if name.startswith(DEMO):
+        require(re.fullmatch(DEMO_FILES, name[len(DEMO):]), "unexpected synthetic input")
     auxiliary = next((prefix for prefix in AUX_DIRS if name.startswith(prefix)), None)
     if auxiliary:
         tail = name[len(auxiliary):]
@@ -108,7 +114,7 @@ def destination(root, name):
     if name.startswith(".local/data/household016/labels/"):
         require(re.fullmatch(r"\.local/data/household016/labels/mask(?:_visib)?/"
                              r"y0(?:49|50|59)_[0-9]{8}_00000[0-5]\.png",name),"unexpected mask")
-    require(household_source or name in REQUERY_CLIPS or path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
+    require(household_source or name == FIXTURE_MOVIE or name in REQUERY_CLIPS or path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
             ".jpg",".exr",".log",".md",".py",".mp4"}, "unexpected file type "+name)
     if name.startswith(".local/data/perception_valid016/videos/"):
         require(re.fullmatch(r"video_[0-9]+\.mp4",path.name) and len(parts)==5,"unexpected validation video")

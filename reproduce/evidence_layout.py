@@ -148,7 +148,27 @@ AUX_RECIPE = (
     r"coverage_plan/(?:audit|ledger|legacy))\.py"
 )
 
+# Keep historical partial checkpoints clear of mutable run directories.
+CHECKPOINT = ".local/checkpoints-016/20261227/runs/"
+DEMO = "experiments/016/.local/demo-v2/"
+FIXTURE_MOVIE = CHECKPOINT + "fixture01/raw/f2/f24b16c856cd4e6e818793bb4985240e/vfr.mkv"
+CHECKPOINT_FILES = (
+    r"(?:ego-pilot-v1|box-anchor-v1|synthetic-all-v1|fixture01|render-stage-[QG]-v1|"
+    r"fs-v1-ego-ego_7115c084e3af-k2-[QG])/(?:"
+    r"(?:manifest|summary|trajectory|record_status|index|scores|receipt)\.json|"
+    r"(?:artifacts|attempts|checks|conditions|gpu|model|predictions|sources|tasks|"
+    r"completed|intake|requests|answers|frames)\.jsonl|"
+    r"recipe/(?:recognition|detector|detector_extras|frames|frame_catalog|ocr|ocr_assets|"
+    r"replay_inputs|run_core|run_detector|run_stage|scan_inputs|sg_log|staged|stage_v2|vision)\.py|"
+    r"servers/[QG]-[0-9a-f]{12}/(?:(?:props|ready|start|stop)\.json|server\.log)|"
+    r"raw/([0-9a-f]{2})/\1[0-9a-f]{30}/(?:input\.json|output\.json|crop\.json|raw\.npz|response\.bin|vfr\.json))"
+)
+DEMO_FILES = (
+    r"(?:media/s[0-9]{2}_t[0-9]_[0-9]{2}\.png|evaluation/(?:answers|detection)\.jsonl|"
+    r"questions\.jsonl|scripted_events\.jsonl|sources\.json)"
+)
 ALLOWED = (
+    CHECKPOINT, DEMO,
     *AUX_DIRS,
     *REQUERY_CLIPS,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
