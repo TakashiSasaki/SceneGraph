@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>机と収納のどこを候補にしたか ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172b35;background:#f6f7f5;font-family:system-ui,"Yu Gothic UI",Meiryo,sans-serif;line-height:1.65}
+main{max-width:1360px;padding:20px 3.2vw 35px;margin:auto}
+a{color:#166171;text-underline-offset:.2em}p{margin:.3em 0 .7em}small,.small{font-size:.83rem;color:#445e68}
+nav,.row,header,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px}
+nav,header{justify-content:space-between}
+nav{color:#39595c;font-size:.85rem;font-weight:650;border-bottom:1px solid #cedbd8;padding-bottom:10px}
+header{margin:18px 0 9px}h1{font-size:clamp(22px,2.7vw,32px);line-height:1.4;letter-spacing:.02em;margin:0}h2,h3{font-size:1.08rem;margin:.35em 0}
+button,select{font:inherit;font-size:.9rem;cursor:pointer;background:white;color:inherit;border:1px solid #a4bbb8;border-radius:6px;max-width:100%;padding:7px 10px;min-height:38px}
+button:hover{background:#e3f1ed}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #287da0;outline-offset:2px}
+label{min-width:0;font-size:.82rem;font-weight:650;display:block}
+label>select{display:block;width:100%;margin-top:4px;font-weight:500}
+.banner{padding:10px 14px;background:#edf3f2;border-left:4px solid #287467;margin:8px 0 15px;font-size:.91rem}
+.controls{display:grid;grid-template-columns:1.2fr 1fr 1.1fr auto;gap:12px;align-items:end;margin:14px 0 4px}
+#clock{margin:.3em 0 .6em;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article,section{min-width:0;background:white;border-radius:10px;overflow:hidden;border:1px solid #d5dfdb;padding:14px 16px}
+article{border-top:4px solid #04756e;--highlight:#005f5c}
+#B{border-top-color:#4e5ba5;--highlight:#404c99}
+.pick{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
+.pick label:first-child{color:var(--highlight)}
+.info{display:flex;gap:5px 13px;flex-wrap:wrap;font-size:.82rem;color:#39505d;min-height:34px;align-items:center}
+.scene{position:relative;isolation:isolate;aspect-ratio:4/3;background:#e6eaec;border-radius:6px;overflow:hidden}
+.scene img,.scene svg{position:absolute;width:100%;height:100%;inset:0;display:block}
+.scene svg{pointer-events:none}
+.foot{margin:.55em 0 .38em;overflow-wrap:anywhere}strong{font-weight:700}
+.label{font-size:.84rem;font-weight:700;color:var(--highlight);display:inline-block;margin-right:.5em}
+.alert{font-size:.85rem;color:#844204;background:#fff5df;padding:6px 9px;border-radius:5px}
+.legend{font-size:.82rem;margin-top:5px}
+.legend span:before{content:"";display:inline-block;width:18px;height:11px;margin:0 6px -1px 0;border-radius:2px}
+.legend span:before{border:2px solid #ffd52f;outline:1px solid #15262d;background:#233740}
+.legend span+span:before{border:2px dashed #70ffff}
+#examples{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 12px}
+#examples button{font-size:.79rem;padding:4px 8px;min-height:30px;color:#1b6461;background:#fafffe}
+#examples button:hover{background:#d9ecea}
+.v{display:flex;gap:6px;flex-wrap:wrap;max-height:9.6em;overflow:auto;padding:5px 4px}
+.v button{padding:3px 8px;font-size:.8rem;overflow-wrap:anywhere;min-height:32px}
+.v button[aria-pressed=true]{background:var(--highlight);color:white;border-color:var(--highlight)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.84rem;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#175f61;font-weight:600}
+details{font-size:.87rem;margin-top:.65em;overflow-wrap:anywhere}
+details p{margin:.35em 0}
+section{margin-top:18px}
+.scroll{overflow-x:auto;padding:3px}
+table{min-width:760px;border-collapse:collapse;width:100%;font-size:.8rem;font-variant-numeric:tabular-nums}
+th{text-align:center;padding:5px;font-size:.77rem}
+th:first-child{text-align:left}
+td{padding:2px;text-align:center}
+td button{font-size:.84rem;min-width:42px;min-height:35px;padding:4px 5px;width:100%;font-weight:650;border-color:transparent}
+td button[data-k="2"]{color:#0c5d49;background:#c8ede3}
+td button[data-k="A"]{color:#005a55;background:#ddf4f0}
+td button[data-k="B"]{color:#384285;background:#e1e5fa}
+td button[data-k="0"]{color:#5b6f74;background:#f2f4f3}
+td button[aria-current=true]{border:2px solid #974500;color:#753500;background:#fff4db}
+td button:hover{outline:1px solid #357684}
+td button:focus-visible{outline-offset:-3px}
+#totals{font-weight:600;font-size:.91rem;margin:6px 0}
+footer{font-size:.81rem;color:#51646c;margin-top:20px;padding-top:12px;border-top:1px solid #d6dfdc;overflow-wrap:anywhere}
+@media(max-width:960px){.controls{grid-template-columns:1fr 1fr}.cols{gap:10px}article{padding:12px}.pick{grid-template-columns:1fr}.controls button{justify-self:start}}
+@media(max-width:760px){main{padding:12px}.cols{grid-template-columns:1fr}.pick{grid-template-columns:1fr 1fr}nav{gap:3px 10px}.controls{gap:7px}.controls label:first-child{grid-column:span 2}.controls button{grid-column:span 2}section{padding:10px}select{padding:7px 4px}}
+@media(max-width:410px){.pick,.controls{grid-template-columns:1fr}.controls>*{grid-column:1!important}.row{gap:5px}.legend{gap:3px 8px}.banner{padding:8px;font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>SceneGraph　／　実験016　TUM RGB-D</span><a href="https://github.com/TakashiSasaki/SceneGraph/tree/master/reproduce/inventory/tum-stages">元の比較表と追試手順 ↗</a></nav>
+<header><h1>机と収納のどこを候補にしたか</h1><span class="small" id="scope"></span></header>
+<div class="banner"><strong>同じ1枚、同じ質問で予測を比べます。</strong> 6収録から1枚ずつ選んだ開発用の記録です。実物の正解台帳はありません。別の時間に移動した物の追跡や、最後の保管場所の正しさは判定できません。</div>
+<div class="controls">
+<label>収録と画像<select id="clip"></select></label>
+<label>日本語の質問<select id="question"></select></label>
+<label>検索の対象<select id="level"><option value="I4">I4　最後の観測と経路</option><option value="I2">I2　現在の物品を探す</option></select></label>
+<button type="button" id="swap">A と B を交換</button>
+</div>
+<div id="clock" class="small" aria-live="polite"></div>
+<div id="examples" aria-label="比較する組を選ぶ"></div>
+<div class="cols">
+<article id="A"><div class="pick"><label>A　認識方式<select id="nameA"></select></label><label>検索方式<select id="rankA"></select></label></div><div id="outputA"></div></article>
+<article id="B"><div class="pick"><label>B　認識方式<select id="nameB"></select></label><label>検索方式<select id="rankB"></select></label></div><div id="outputB"></div></article>
+</div>
+<section>
+<header style="margin:0"><h2>60問のうち、候補を返したのはどれか</h2><button id="save">選択中の2方式を TSV 保存</button></header>
+<div id="totals" aria-live="polite"></div>
+<p class="small">マスを押すと、その質問の画像に切り替わります。「両」は両方式、「A」「B」は片方だけ、「−」はどちらも候補なし。候補を返した回数に正誤の判定は含まれません。</p>
+<div class="scroll" id="matrix" tabindex="0" aria-label="質問ごとの候補の有無"></div>
+</section>
+<section>
+<h2>比較するときに注意すること</h2>
+<p><strong>文字検索</strong>は物品名・別名や属性などの一致を使い、一致がなければ候補を返しません。<strong>E5</strong> は説明文、<strong>SigLIP</strong> は画像の切り出しを使います。<strong>統合</strong>は各方式の順位を組み合わせます。後の3方式は候補が1件でもあれば必ず順位が付きます。</p>
+<p><strong>I4</strong> では時刻と親の経路を保存した検索結果を調べます。<strong>I2</strong> は「最後」を扱えないため、同じ対象を「探す」に置き換えた結果です。文字検索の状態、別方式の順位、実際の所在はそれぞれ区別してください。</p>
+<p>Q は Qwen、G は Gemma、D は Grounding DINO です。全景と局所の比較では同じ系列の <code>global</code> と <code>local</code> を選んでください。候補集合が違う場合、同順位や同じ番号でも同一の物品とは限りません。</p>
+<details><summary>認識方式の番号を読む</summary><p>R1 は単一の画像言語モデルでグラフを作る方式です。staged は処理を分けた方式です。R2-D は DINO の検出枠を使い、R2-geo は枠の位置に基づく関係を加えます。R3 は DINO の候補、R4 は単独のグラフと DINO の候補を使って確認します。</p><p>R5 は画像言語モデルで候補名を列挙し、DINO で探し直し、再び画像言語モデルで確認します。R6 では Qwen と Gemma の候補を組み合わせ、DINO を加える場合を withD、加えない場合を noD と表しています。番号は実験016の範囲で使ってください。</p></details>
+<details><summary>認識処理の状態と画面の読み方</summary>
+<p>「正常」は出力形式の判定です。生成の打ち切り、形式不正、不完全、前段の失敗は別に表示します。失敗した出力から検索候補を作っていません。正常でも、物品がゼロ、経路に問題がある、文字一致がないなどの理由で候補を返さない場合があります。</p>
+<p>太い実線は選択した候補の予測枠です。I4の破線は保存された親の予測枠です。箱や支持面までの経路は物品側から順に表示します。経路に注意事項があれば元の印を残します。同点は先頭得点と等しい項目数です。</p>
+<p>保存されるのは60問×2方式の先頭候補です。画面で別の候補を選んでも集計や保存内容は変わりません。再検索やモデルの呼び出しは行いません。</p></details>
+</section>
+<footer><p id="credit"></p> TUM の映像から抽出したRGB画像に、予測枠を別の層で表示しています。
+<a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D Dataset</a> ・ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ・ <a id="original">この画像の元動画</a>
+<details><summary>画像と照合に使ったハッシュ値</summary><div id="proof"></div></details></footer>
+</main>
+<script id="data" type="application/json"><!--EVIDENCE--></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("data").textContent);
+const html=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const put=(id,items,value)=>{
+ const box=$(id);
+ box.replaceChildren(...items.map(([v,k])=>new Option(k,v)));
+ if(items.some(([v])=>v===value))box.value=value;
+};
+const fmt=ms=>(ms/1000).toFixed(3).replace(/\.?0+$/,"")+" 秒";
+const names=Object.keys(d.methods);
+const clips=Object.keys(d.photos);
+const short={freiburg1_desk:"机 1",freiburg1_desk2:"机 2",freiburg2_desk:"机 3",freiburg3_cabinet:"戸棚 1",freiburg3_cabinet_validation:"戸棚 2",freiburg3_long_office_household:"オフィス"};
+const labels=["文字検索","E5　説明文","SigLIP　画像","統合　RRF"];
+const states={ok:"正常",upstream_failed:"前段失敗",truncated:"打ち切り",invalid:"形式不正",incomplete:"不完全"};
+const lexical={unknown:"該当不明",confirmed:"一致",ambiguous:"複数の可能性",unsupported:"非対応"};
+const q0=d.questions.slice(0,10);
+const target=q=>q.text.replace(/を最後に見た場所$/,"");
+const sides=["A","B"];
+const fields=["clip","question","level","nameA","rankA","nameB","rankB"];
+let selected={A:0,B:0};
+const byClip=c=>d.questions.filter(q=>q.clip===c);
+const current=()=>byClip($("clip").value)[Number($("question").value)];
+function options(){
+ const h=new URLSearchParams(location.hash.slice(1));
+ put("clip",clips.map(c=>[c,short[c]+"　"+c]),h.get("clip"));
+ put("question",q0.map((q,i)=>[String(i),q.text]),h.get("question"));
+ $("level").value=h.get("level")==="I2"?"I2":"I4";
+ for(const side of sides){
+  const base="R1-"+(side==="A"?"Q":"G");
+  put("name"+side,names.map(n=>[n,n]),h.get("name"+side)||base);
+  put("rank"+side,d.rankers.map((v,i)=>[v,labels[i]]),h.get("rank"+side)||"fusion");
+ }
+}
+function state(side,q){
+ const name=$("name"+side).value, rank=$("rank"+side).value, level=$("level").value;
+ const m=d.methods[name], r=m.queries[q.id][level], g=m.clips[q.clip], k=d.rankers.indexOf(rank);
+ const order=r.orders[k];
+ return {name,level,rank,m,r,g,order,first:g.regions[order[0]],ties:r.ties[k]};
+}
+function outline(b,p,parent){
+ const [x,y,u,v]=b;
+ const a='x="'+(x*p.w)+'" y="'+(y*p.h)+'" width="'+((u-x)*p.w)+'" height="'+((v-y)*p.h)+'" fill="none" ';
+ const dash=parent?'stroke-dasharray="8,5"':'';
+ return '<rect '+a+'stroke="#15262d" stroke-width="6" '+dash+'/>'+
+        '<rect '+a+'stroke="'+(parent?'#70ffff':'#ffd52f')+'" stroke-width="3.5" '+dash+'/>';
+}
+function card(side){
+ const q=current(),p=d.photos[q.clip];
+ const {name,level,rank,m,r,g,order,first,ties}=state(side,q);
+ const pos=selected[side], item=g.regions[order[pos]];
+ const paths=(item&&level==="I4")?item.parents:[];
+ const draw=paths.slice().reverse().map(v=>outline(v.box,p,true)).join("")+(item?outline(item.box,p,false):"");
+ let body='<div class="info"><b>'+html(states[g.outcome]||g.outcome)+'</b><span>物品等 '+g.nodes+'　関係 '+g.edges+'</span><span>候補集合 '+g.regions.length+'　返却 '+order.length+'</span></div>'+
+    '<div class="scene"><img src="'+p.src+'" alt="'+html(short[q.clip]+"　"+q.text)+'"><svg viewBox="0 0 '+p.w+' '+p.h+'" aria-hidden="true">'+draw+'</svg></div>';
+ if(item){
+  body+='<div class="legend"><span>選択中の予測</span>'+(paths.length?'<span>経路上の親</span>':'')+'</div>'+
+    '<div class="foot"><span class="label">'+(pos+1)+'位 / '+order.length+'件</span><strong>'+html(item.name)+'</strong>'+
+    (ties>1?'　<span class="small">先頭と同点 '+ties+'件</span>':'')+'</div>';
+  if(level==="I4"){
+   body+='<p class="small">'+(paths.length?'物品'+paths.map(v=>' → '+html(v.relation||"?")+' → '+html(v.name)).join(""):'この候補には親の記録がありません。')+
+    (item.issues.length?'　注意　'+html(item.issues.join(" / ")):'')+'</p>';
+  }
+  body+='<div class="v" aria-label="返却した全候補">'+order.map((idx,j)=>'<button type="button" data-index="'+j+'" aria-pressed="'+(j===pos)+'">'+(j+1)+'　'+html(g.regions[idx].name)+'</button>').join("")+'</div>';
+ }else{
+  const reason=g.outcome!=="ok"?"認識処理が正常に終了せず、検索に進めませんでした。":!g.regions.length?"記録から検索候補を作れませんでした。":"文字の一致がなく、候補を返しませんでした。";
+  body+='<p class="alert">'+reason+'</p>';
+ }
+ if(rank!=="lexical"&&first&&!r.orders[0].length)body+='<p class="alert">文字検索では候補なし。他の手掛かりから順位が付きました。</p>';
+ body+='<details><summary>根拠をたどる　／　文字検索は'+html(lexical[r.lexical]||r.lexical)+'</summary>'+
+   '<p>認識　<code>'+html(g.run)+"　"+html(g.task)+'</code></p>'+
+   '<p>順位　<code>'+html(m.source)+'/ranks.jsonl.gz</code>　展開後 '+r.row+' 行目　'+html(rank)+'　'+html(level)+'</p>'+
+   '<p>文字検索　<code>'+html(r.lexical)+'</code>　元の指定　<code>'+html(r.native)+'</code></p>';
+ if(item)body+='<p>観測　<code>'+html(item.event)+'</code></p><p>説明　'+html(item.desc[level==="I4"?1:0])+'</p><p>枠の左上と右下　<code>'+html(item.box.map(v=>v.toFixed(4)).join(", "))+'</code></p>';
+ body+='</details>';
+ const host=$("output"+side), keep=host.querySelector("details")?.open;
+ host.innerHTML=body;
+ if(keep)host.querySelector("details").open=true;
+}
+function matrix(){
+ const a=current();
+ let counts={"2":0,"A":0,"B":0,"0":0};
+ let body='<table><thead><tr><th>収録</th>'+q0.map(q=>'<th scope="col">'+html(target(q))+'</th>').join("")+'</tr></thead><tbody>';
+ for(const clip of clips){
+  body+='<tr><th scope="row">'+html(short[clip])+'</th>';
+  byClip(clip).forEach((q,i)=>{
+   const left=!!state("A",q).first, right=!!state("B",q).first;
+   const k=left?(right?"2":"A"):(right?"B":"0");
+   counts[k]++;
+   const lbl=({"2":"両","0":"−"})[k]||k;
+   body+='<td><button data-clip="'+html(clip)+'" data-question="'+i+'" data-k="'+k+'" aria-current="'+(a.id===q.id)+'" aria-label="'+html(short[clip]+" "+q.text+" "+lbl)+'">'+lbl+'</button></td>';
+  });
+  body+='</tr>';
+ }
+ $("matrix").innerHTML=body+'</tbody></table>';
+ $("totals").textContent="両方 "+counts[2]+"　／　A だけ "+counts.A+"　／　B だけ "+counts.B+"　／　両方なし "+counts[0];
+}
+function paint(){
+ const q=current(),p=d.photos[q.clip];
+ selected={A:0,B:0};
+ $("clock").textContent="収録内の時刻　画像 "+fmt(p.ms)+"　質問 "+fmt(q.ms)+"　／　"+q.id+($("level").value==="I2"?"　「"+target(q)+"を探す」に置換":"");
+ $("original").href=p.original;
+ $("proof").textContent=p.id+".png　SHA-256　"+p.sha256;
+ for(const s of sides)card(s);
+ matrix();
+ const h=new URLSearchParams(fields.map(k=>[k,$(k).value]));
+ history.replaceState(null,"","#"+h.toString());
+}
+function save(){
+ const rows=[["question","clip","frame","query_ms","seen_ms","original_question","side","condition","level","intent","ranker","observation","pool","ranked","lexical_state","top","event","first_tie","source","row"]];
+ for(const q of d.questions)for(const side of sides){
+  const {name,level,rank,m,r,g,order,first,ties}=state(side,q),p=d.photos[q.clip];
+  rows.push([q.id,q.clip,p.frame,q.ms,p.ms,q.text,side,name,level,level==="I4"?"last":"find",rank,g.outcome,g.regions.length,order.length,r.lexical,first?.name||"-",first?.event||"-",ties,m.source,r.row]);
+ }
+ const cell=v=>{let t=String(v).replace(/[\t\r\n]/g," ");if(/^\s*[+=@-]/.test(t)&&t!=="-")t="'"+t;return t.includes('"')?'"'+t.replace(/"/g,'""')+'"':t;};
+ const tsv=rows.map(r=>r.map(cell).join("\t")).join("\r\n")+"\r\n";
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff",tsv],{type:"text/tab-separated-values;charset=utf-8"}));
+ a.download="tum-ranking-"+$("level").value+".tsv";
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+const presets=[
+ ["Qwen と Gemma","R1-Q","R1-G"],
+ ["DINO と位置規則","R2-D","R2-geo"],
+ ["Qwen 単体と DINO 併用","R1-Q-staged-global","R5-Q-D-Q-global"],
+ ["Gemma 単体と DINO 併用","R1-G-staged-global","R5-G-D-G-global"],
+ ["全景と局所","R5-Q-D-Q-global","R5-Q-D-Q-local"],
+ ["文字検索と E5","R1-G","R1-G","lexical","e5"],
+ ["2モデルに DINO を追加","R6-noD-union","R6-withD-union"]
+];
+for(const [text,left,right,l="fusion",r="fusion"] of presets){
+ if(!names.includes(left)||!names.includes(right))continue;
+ const b=document.createElement("button");
+ b.textContent=text;
+ b.onclick=()=>{
+  $("nameA").value=left;$("nameB").value=right;$("rankA").value=l;$("rankB").value=r;
+  paint();
+ };
+ $("examples").append(b);
+}
+$("credit").textContent=d.credit;
+$("scope").textContent=names.length+" 認識方式　／　4 検索方式　／　60 問";
+for(const id of fields)$(id).addEventListener("change",paint);
+$("swap").onclick=()=>{
+ for(const k of ["name","rank"]){const a=$(k+"A"),b=$(k+"B");[a.value,b.value]=[b.value,a.value];}
+ paint();
+};
+$("save").onclick=save;
+$("matrix").onclick=e=>{
+ const n=e.target.closest("[data-clip]");
+ if(!n)return;
+ $("clip").value=n.dataset.clip;$("question").value=n.dataset.question;
+ paint();
+ $("clock").scrollIntoView({block:"start"});
+ $("question").focus({preventScroll:true});
+};
+for(const side of sides)$("output"+side).onclick=e=>{
+ const button=e.target.closest("[data-index]");
+ if(button){
+  selected[side]=Number(button.dataset.index);
+  card(side);
+  const active=$("output"+side).querySelector('button[aria-pressed="true"]');
+  active.focus({preventScroll:true});
+  const list=active.parentNode;
+  list.scrollTop+=active.getBoundingClientRect().top-list.getBoundingClientRect().top-10;
+ }
+};
+addEventListener("hashchange",()=>{options();paint();});
+options();paint();
+</script>
+</body>
+</html>

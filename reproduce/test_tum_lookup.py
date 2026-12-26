@@ -27,6 +27,43 @@ class TUMPilot(unittest.TestCase):
                                  0 if method=="lexical" else 709)
                 self.assertTrue(all(x["intent"]==("find" if level=="I2" else "last") for x in selected))
 
+    def test_view_orders(self):
+        import tum_view
+        data={}
+        coord=tum_view.suite(lu.SUITES["prior"],"prior",data)
+        self.assertEqual(coord,self.domain)
+        self.assertEqual(len(data),24)
+        for item in self.prior:
+            method=data[item["condition"]]
+            g=method["clips"][item["clip"]]
+            r=method["queries"][item["question"]][item["level"]]
+            idx=lu.RANKERS.index(item["ranker"])
+            self.assertEqual(len(r["orders"][idx]),item["ranked"])
+            self.assertEqual(r["ties"][idx],item["first_tie"])
+            self.assertEqual(r["row"],item["source_row"])
+            if item["ranked"]:
+                first=g["regions"][r["orders"][idx][0]]
+                self.assertEqual(item["label"],first["name"])
+                self.assertEqual(item["event"],first["event"])
+                if item["level"]=="I4":
+                    self.assertEqual(item["has_parent"],int(bool(first["parents"])))
+
+    def test_view_route(self):
+        import tum_view
+        groups=lu.read_rows(lu.SUITES["prior"],"groups")
+        regions=[r for g in groups for r in g["regions"]]
+        x=next(r for r in regions if len(r["route"]["path"])>1)
+        v=tum_view.candidate(x,x["frame_id"])
+        self.assertEqual([p["name"] for p in v["parents"]],x["route"]["path"][::-1])
+        self.assertEqual([p["box"] for p in v["parents"]],[p["bbox"] for p in x["route"]["links"][1:]])
+        bad=dict(x,route=dict(x["route"],path_ids=x["route"]["path_ids"][::-1]))
+        with self.assertRaisesRegex(ValueError,"inconsistent path"):
+            tum_view.candidate(bad,x["frame_id"])
+        with self.assertRaisesRegex(ValueError,"invalid normalized rectangle"):
+            tum_view.rect([0,.25,1,.12])
+        payload=tum_view.html({"marker":"</script><svg onload=1>"})
+        self.assertNotIn(b"</script><svg",payload)
+
     def test_ordered(self):
         for r in self.prior:
             if r["observation"]!="ok" or r["pool"]==0:
