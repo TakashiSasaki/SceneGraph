@@ -150,6 +150,6 @@
 
 ## 収録範囲
 
-[収録した版 b84fc499](https://github.com/TakashiSasaki/SceneGraph/tree/b84fc4990a9ecf14188de61c5a373624696bb80d) の `experiments/` と `reproduce/` の全 31,797 ファイル、うち 593 文書。[分析用の表・資料](tables.tsv)は 627 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 d26140ca](https://github.com/TakashiSasaki/SceneGraph/tree/d26140caa4a81d3a5d411e7058b087acb6fee8d2) の `experiments/` と `reproduce/` の全 31,797 ファイル、うち 593 文書。[分析用の表・資料](tables.tsv)は 627 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
