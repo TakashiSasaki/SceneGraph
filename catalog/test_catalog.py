@@ -202,12 +202,34 @@ class Catalog(unittest.TestCase):
     def test_zip_and_local_records(self):
         packages = {p["package"] for p in self.d["packages"]}
         self.assertEqual(len(packages), len(source("archive_indices")))
-        self.assertEqual(len(source("archive_runs")), sum(r["source"] in packages for r in self.d["runs"]))
+        self.assertEqual({(x["source"],x["sha256"]) for x in source("archive_runs")},
+                         {(p,r["sha256"]) for r in self.d["runs"] for p in r["summary_packages"].split() if p!="-"})
         self.assertEqual(sum(int(x["summaries"]) for x in source("archive_indices")), len(source("archive_runs")))
         self.assertFalse({r["source"] for r in self.d["runs"]} - packages - {"local", "no-summary"})
         with self.assertRaises(ValueError):
             record("experiments/016/runs/test/summary.json",
                    b'{"logical_tasks":2,"states":{"planned":2},"outcomes":{"ok":1},"utc":"0"}', "local")
+
+    def test_identical_public_snapshots(self):
+        from ledgers import merge_copies
+        entries = list(filter(lambda r:r["path"].endswith("/household-repeat-v1/summary.json"),
+                              self.d["runs"]))
+        row, = entries
+        self.assertEqual(row["versions"],1)
+        self.assertEqual(row["summary_packages"].split(),
+                         ["016-snapshot-household-repeat-v1","016-observations"])
+        self.assertEqual(row["archive"],"016-snapshot-household-repeat-v1")
+        assets = {"za":{"bytes":70},"zb":{"bytes":100}}
+        a = dict(path="a/test/summary.json",study="original",source="za",sha256="a"*64,open="0")
+        b = dict(a,path="b/test/summary.json",study="other",source="zb")
+        cfg = [dict(root=p+"/test",sha256="b"*64) for p in ("a","b")]
+        merged, = merge_copies([b,a],cfg,[],assets)
+        self.assertEqual(merged["linked_studies"],"original other")
+        with self.assertRaisesRegex(ValueError,"conflicting duplicate"):
+            list(merge_copies([a,dict(b,open="1")],cfg,[],assets))
+        self.assertEqual(len(list(merge_copies([a,dict(b,sha256="c"*64)],cfg,[],assets))),2)
+        cfg[1]["sha256"]="d"*64
+        self.assertEqual(len(list(merge_copies([a,b],cfg,[],assets))),2)
 
     def test_snapshot_versions(self):
         from ledgers import journal

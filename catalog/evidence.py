@@ -344,10 +344,9 @@ def run_data(assets, studies):
         check(entry["archive_sha256"] == catalog[name]["sha256"] and
               int(entry["files"]) == catalog[name]["files"] and
               int(entry["summaries"]) == sum(s["source"] == name for s in history), name)
-    by_sha, mapping = defaultdict(set), defaultdict(set)
+    mapping = defaultdict(set)
     for row in history:
         check(row["source"] in catalog, row["source"])
-        by_sha[row["sha256"]].add(row["source"])
     for rule in source("zip_routes"):
         for pattern in rule["packages"].split():
             for name in fnmatch.filter(list(catalog), pattern):
@@ -364,15 +363,17 @@ def run_data(assets, studies):
                   int(d["tasks"]), d["path"])
             check(sum(int(d[k]) for k in ("ok", "invalid", "truncated", "other")) ==
                   int(d["tasks"]), d["path"])
-        if d["source"] in ("local", "no-summary") and sha in by_sha:
-            # The same summary can be published under a replay prefix.
-            continue
         runs.append(dict(study=study, **d))
     other = source("archive_other")
-    ledgers.attach(runs, source("archive_registrations"), other, source("workstation_registrations"), set(catalog))
+    registered, original = source("archive_registrations"), source("workstation_registrations")
+    runs = list(ledgers.merge_copies(runs, registered, original, catalog))
+    ledgers.attach(runs, registered, other, original, set(catalog))
     for row in runs:
         if row["archive"]!="-":
-            mapping[row["archive"]].add(row["study"])
+            mapping[row["archive"]].update(row["linked_studies"].split())
+        for package in row["summary_packages"].split():
+            if package!="-":
+                mapping[package].update(row["linked_studies"].split())
     packages = []
     for name, a in sorted(catalog.items()):
         check(mapping[name] and mapping[name] <= set(studies), f"Unassigned {name} {mapping[name]}")

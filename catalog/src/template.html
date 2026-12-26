@@ -388,7 +388,7 @@ function resultView(s){
         '<span class="path">'+esc(o.path)+'</span>'+remote(o.url,"GitHubで該当行を開く")+'</details></div>';
 }
 function studyView(s){
-    let runs=D.runs.filter(r=>r.study===s.id), pkgs=D.packages.filter(p=>fields(p.studies).includes(s.id));
+    let runs=D.runs.filter(r=>fields(r.linked_studies).includes(s.id)), pkgs=D.packages.filter(p=>fields(p.studies).includes(s.id));
     let view=heading(series(s.series),s.name,tag(s.kind,"go"))+resultView(s)+lead(s.reading)+
             '<div class="mainlink"><div><b>主な報告・手順</b>'+link(s.primary,documentByPath.get(s.primary).title)+'</div></div>'+
             '<h2>開くデータ</h2>'+s.tables.map(p=>file(p)).join("");
@@ -458,10 +458,12 @@ function runView(x){
     out+='<h2>記録の所在</h2>'+(pub?jump("packages",x.archive,x.archive+" →","btn"):note("記録した時点で同じハッシュの公開集計はありません。"))+
       '<span class="path">資料 SHA-256　'+esc(x.evidence_sha256)+'</span>'+
       '<span class="path">設定 SHA-256　'+esc(x.registration_sha256)+'</span>';
+    if(x.summary_packages!=="-"&&x.summary_packages!==x.archive)out+='<div class="actions">'+
+        fields(x.summary_packages).filter(k=>k!==x.archive).map(k=>jump("packages",k,"同じ集計を収録　"+k,"btn")).join("")+'</div>';
     if(x.registration_packages!=="-"&&x.registration_packages!==x.archive)out+='<div class="actions">'+
         fields(x.registration_packages).map(k=>jump("packages",k,"設定を収録　"+k,"btn")).join("")+'</div>';
     if(x.newest_archive!=="-"&&x.newest_archive!==x.archive)out+='<div class="actions">'+jump("packages",x.newest_archive,"この設定の最終公開版を開く","btn")+'</div>';
-    return out+'<h2>関連する分析</h2>'+studies([x.study]);
+    return out+'<h2>関連する分析</h2>'+studies(fields(x.linked_studies));
 }
 function packageView(p){
     let runs=D.runs.filter(r=>r.archive===p.package);

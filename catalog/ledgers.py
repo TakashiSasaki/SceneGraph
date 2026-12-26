@@ -107,6 +107,31 @@ def details(directory, kept, summaries):
     return anchors, extra
 
 
+def merge_copies(rows, registrations, originals, assets):
+    """One result per identical manifest and summary, regardless of extraction path."""
+    registered = {x["root"]:x["sha256"] for x in registrations}
+    local = {x["root"]:x["sha256"] for x in originals}
+    groups = defaultdict(list)
+    for row in rows:
+        root = row["path"].rsplit("/",1)[0]
+        token = (registered if row["source"] in assets else local)[root]
+        # Two absent summaries never constitute evidence of identical results.
+        key = (token,row["sha256"]) if row["sha256"]!="-" else ("missing",root)
+        groups[key].append(row)
+    for copies in groups.values():
+        first = copies[0]
+        for row in copies[1:]:
+            check(row["path"].split("/")[-2:] == first["path"].split("/")[-2:]
+                  and all(row[k]==first[k] for k in first if k not in ("path","source","study")),
+                  "conflicting duplicate summary")
+        ordered = sorted(copies, key=lambda r:(r["source"] not in assets,
+                                               assets.get(r["source"],{}).get("bytes",0),
+                                               r["source"],r["path"]))
+        packages = list(dict.fromkeys(r["source"] for r in ordered if r["source"] in assets))
+        links = list(dict.fromkeys(r["study"] for r in ordered))
+        yield dict(ordered[0],summary_packages=" ".join(packages) or "-",linked_studies=" ".join(links))
+
+
 def attach(runs, anchors, alternate, originals, packages):
     refs = {r["root"]:r for r in anchors}
     local = {r["root"]:r for r in originals}

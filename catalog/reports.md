@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 fa406112](https://github.com/TakashiSasaki/SceneGraph/tree/fa4061125dfb4e7e5be2f1d59455a0713e1c6e11)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 13863a12](https://github.com/TakashiSasaki/SceneGraph/tree/13863a12d3cefc074f346181ed072ba35466ee4e)
 
-報告・計画・追試の文書382件から807表、本文5,468行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書385件から810表、本文5,477行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -271,7 +271,7 @@ python -X utf8 catalog/query.py --report test-L13
 
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
-|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|49|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
+|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|50|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
 |[CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu)|4|26|物体候補 ／ モデルに渡した入力と辺の変化 ほか|
 |[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)|6|27|候補の時点で起きた変化 ／ 関係を判定したあと ほか|
 |[公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception)|2|7|GitとCPUだけで再採点する ／ 公開写真38枚の単語別検出|
@@ -296,9 +296,11 @@ python -X utf8 catalog/query.py --report test-L13
 |[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health)|6|19|単体の直接生成 R1 ／ 単体の説明文 R0 と時間 ほか|
 |[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|5|24|何を同じ条件にするか ／ どの成功を数えるか ほか|
 |[家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition)|3|15|反復を抑えたときに何が残るか ／ TUMの実写6枚 ほか|
-|[実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)|2|10|「箱を最後に見た場所」を質問した後に見る範囲 ／ EgoViz「箱を最後に見た場所」の結果|
+|[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery)|2|10|「箱を最後に見た場所」を質問した後に見る範囲 ／ EgoViz「箱を最後に見た場所」の結果|
+|[同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5)|1|2|机の動画で「箱を最後に見た場所」を聞くと、同じ箱が出てくるか|
 |[実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene)|2|22|1 物体候補から検索まで ／ 2 文字と物体を分けて点検する|
 |[5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage)|1|18|15問で何が返ったか|
 |[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired)|5|30|どの組み合わせで回収できたか ／ DINOで新たに拾えた関係 ほか|
 |[開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive)|1|3|何を分析できるか|
-|[公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases)|1|3|実験016 開封画像30枚と16条件の認識・検索を追試する|
+|[公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases)|2|7|実験016 開封画像30枚と16条件の認識・検索を追試する ／ 実験016 箱の再検索と生成設定を変更した反復試験|
+|[入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check)|1|2|合成の入れ子収納と室内画像で段階別の処理を追試する|
