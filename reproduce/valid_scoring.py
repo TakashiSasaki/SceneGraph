@@ -90,13 +90,13 @@ def registration(det):
     return cfg,jobs
 
 
-def tokenizer(det,cfg,offline):
+def tokenizer_file(detector,versions,offline):
     meta = read(BASE.parent/"001/results/dino-smoke/model.json")
     spec, = [x for x in meta["files"] if x["name"]=="tokenizer.json"]
     require(meta["repo"]=="IDEA-Research/grounding-dino-tiny" and
             meta["revision"]=="a2bb814dd30d776dcf7e30523b00659f4f141c71" and
-            cfg["versions"]["grounding-dino-tiny/tokenizer.json"]==spec["sha256"],"tokenizer registration")
-    path = Path(det.base.d.WEIGHTS)/"tokenizer.json"
+            versions["grounding-dino-tiny/tokenizer.json"]==spec["sha256"],"tokenizer registration")
+    path = Path(detector.WEIGHTS)/"tokenizer.json"
     require(path.resolve()==path and path.is_relative_to(ROOT/".local/weights"),"tokenizer destination")
     url = "https://huggingface.co/"+meta["repo"]+"/resolve/"+meta["revision"]+"/tokenizer.json"
     fetch(url,path,spec["bytes"],spec["sha256"],offline=offline)
@@ -108,7 +108,7 @@ def run(arrays=False,offline=False):
     det = s.v.det
     cfg,jobs = registration(det)
     if arrays:
-        tokenizer(det,cfg,offline)
+        tokenizer_file(det.base.d,cfg["versions"],offline)
         # Only the archived fingerprint table is used. The original config() still checks every input JPEG.
         with patch.object(det.old.r,"check_model_files",return_value=cfg["versions"]):
             require((cfg,jobs)==det.config(False), "different on-disk registration")

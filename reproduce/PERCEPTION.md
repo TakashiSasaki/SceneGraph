@@ -53,6 +53,25 @@ $p = '.venv/Scripts/python.exe'
 
 元動画の閲覧用には `restore.py 016-perception-video perception-valid-video` を使う。開発側のMP4のハッシュ、フレーム数、解像度も照合する場合は、復元後に `& $p -B -X utf8 experiments/016/perception_valid/search/check_train.py` を実行する。動画からの再抽出やモデルを動かす追試は[開発側の取得記録](../experiments/016/perception_media/CREDITS.md)、[検証側の取得記録](../experiments/016/perception_valid/media/README.md)、[検出と検索の再現](../experiments/016/perception_valid/README.md)、[動作の比較条件](../experiments/016/perception_eval/individual/PLAN.md)を参照する。再推論は検算用のコピーと分けて行う。
 
+## 公開写真38枚の単語別検出
+
+同じ配布回に含めた別の静止画試験。動画の検証側25本とは別に扱う。上記の `--arrays` と同じ環境を使い、`public_single.py` が含まれる版で実行する。
+
+~~~powershell
+& $p -B -X utf8 reproduce/restore.py 016-images public-single-v1 --link
+& $p -B -X utf8 reproduce/public_single.py
+& $p -B -X utf8 reproduce/public_single.py --offline
+~~~
+
+単語別に各50回、計1,900件の要求と検出配列から4条件×38枚の152件を再構成する。入力画像、保存したトークン列、しきい値の比較、領域の座標、語、重複除去と結果を照合する。初回に上記のトークナイザーがなければ取得する。CPUでスコアを計算し直し、許容差0.000001以内で両しきい値の判定が一致することを確認してから、同点付近の順序には保存時のGPUの値を使う。
+
+|検出語の扱い|0.30超|0.20超|
+|---|---:|---:|
+|検出器の復号語に基づき選別|2,379|3,671|
+|照会した単語を割り当てる|2,396|5,933|
+
+数値は38枚の重複整理後の候補数の合計。各条件で空の写真は0枚だった。該当する物品が実在したか、正しい名称だったか、収納場所が検索できるかの判定は含まない。
+
 ## 出典と加工
 
 [Perception Test](https://github.com/google-deepmind/perception_test) — Copyright 2022 DeepMind Technologies Limited. 動画と注釈は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。公式の [train 動画](https://storage.googleapis.com/dm-perception-test/zip_data/train_videos.zip)・[注釈](https://storage.googleapis.com/dm-perception-test/zip_data/train_annotations.zip)、[valid 動画](https://storage.googleapis.com/dm-perception-test/zip_data/valid_videos.zip)・[注釈](https://storage.googleapis.com/dm-perception-test/zip_data/valid_annotations.zip) から対象を選び、MP4を抽出し、フレームをJPEGへ変換した。時刻表、対象の動作と組に絞った参照注釈、検証側の選定経緯は [video-inputs.json.gz](video-inputs.json.gz) と [valid-inputs.json.gz](valid-inputs.json.gz) に分けて収録した。質問、方式、予測と採点は本実験で作成した。再利用時は出典、権利表示、ライセンスと加工内容を引き継ぐ。
