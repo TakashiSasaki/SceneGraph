@@ -1,6 +1,9 @@
 """The number of rows in a grid differs from the number of model invocations."""
 import unittest
-from verification_load import forecast, observed
+from verification_load import forecast, observed, remaining, cutoff
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
 
 
 def parent_case(*states):
@@ -31,6 +34,29 @@ class TestCalls(unittest.TestCase):
         result[1]["kind"]="upstream_failed"
         with self.assertRaises(ValueError):
             observed(data,result)
+
+    def test_earlier_stage(self):
+        a = parent_case(("invalid",0),("ok",0),("ok",2))
+        data = forecast(a+[dict(x,id="k") for x in a],2,dict(Q=1.,G=2.))
+        old = [r for r in data if r["task"].endswith("/k")]
+        self.assertEqual(remaining(data,old,1),[x for x in data if x not in old])
+        for wrong in [old[:7],old+[old[-1]],old[:7]+old[:1],data[:8]]:
+            with self.assertRaises(ValueError):
+                remaining(data,wrong,1)
+        with TemporaryDirectory() as t:
+            folder = Path(t)
+            records = [dict(run_id=folder.name,task_id=x["task"],condition_id=x["task"].split("/")[0],
+                            state="planned") for x in data]
+            saved = [dict(r,state="finished") for r in records if r["task_id"].endswith("/k")]
+            path = folder/"tasks.jsonl"
+            def write(items):
+                path.write_text("".join(json.dumps(r)+"\n" for r in items),encoding="utf8")
+            write(records+saved)
+            self.assertEqual({x["task"] for x in cutoff(folder,data,1)},{x["task"] for x in old})
+            for tail in (saved[:-1],saved+[dict(records[0],state="running")]):
+                write(records+tail)
+                with self.assertRaises(ValueError):
+                    cutoff(folder,data,1)
 
     def test_coverage(self):
         data = parent_case(("ok",1),("ok",1),("ok",1))

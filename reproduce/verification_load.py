@@ -10,7 +10,14 @@ from restore import ROOT, require
 TABLES = ROOT/"reproduce/inventory/recognition"
 SOURCE = ("R1-Q","R1-G","R2-D")
 SIZES = {"scene-v1":36, "storage-v1":54, "household-common-v1":24}
-FOLDERS = dict(zip(SIZES, ("scene-verify","storage-verify","household-verify")))
+FOLDERS = dict(zip(SIZES, ("scene-verify","storage-verify","household-verify"),strict=True))
+# Some R3/R4/R6 records were already terminal in a prior experiment on the same images.
+# Freeze that boundary before either verification stage. Count only subsequent calls.
+PRIOR = {"render-v1":7, "public-v1":10}
+SIZES.update({"render-v1":138,"extra-views-v1":54,"public-v1":38,
+              "synthetic-pilot-v1":8,"ego-pilot-v1":8,"box-anchor-v1":8})
+for run in SIZES:
+    FOLDERS.setdefault(run,run+"-verify")
 REFERENCE = {"tum-pilot-v1","render-pilot-v1","rack-common-v1","book-common-v1"}
 
 
@@ -76,6 +83,31 @@ def observed(estimates,table):
     return Counter(x["kind"] for x in table),sum(x["seconds"] for x in table if x["kind"]=="reply")
 
 
+def remaining(estimates,earlier,count):
+    ids = {x["task"].split("/",1)[1] for x in estimates}
+    covered = {x["task"].split("/",1)[1] for x in earlier}
+    done = {x["task"] for x in earlier}
+    require(len(covered)==count and covered<=ids and len(earlier)==len(done)==8*count and
+            done=={x["task"] for x in estimates if x["task"].split("/",1)[1] in covered},
+            "changed early verification set")
+    return [x for x in estimates if x["task"] not in done]
+
+
+def cutoff(path,estimates,count):
+    tasks = {x["task"] for x in estimates}
+    state = {}
+    for x in audit.rows(path/"tasks.jsonl"):
+        if x["task_id"] in tasks:
+            require(x["run_id"]==path.name and x["task_id"].split("/",1)[0]==x["condition_id"],
+                    "wrong prior task")
+            state[x["task_id"]] = x["state"]
+    require(state.keys()==tasks and set(state.values())<={"finished","upstream_failed","reused","planned"},
+            "unexpected verification stage")
+    earlier = [dict(task=k,state=v) for k,v in sorted(state.items()) if v!="planned"]
+    remaining(estimates,earlier,count)
+    return earlier
+
+
 def check(name,opt):
     price = prices()
     here = TABLES/"estimates"/name
@@ -86,12 +118,29 @@ def check(name,opt):
         with (here/"base.tsv").open(encoding="utf8",newline="") as f:
             data = list(csv.DictReader(f,delimiter="\t"))
     est = forecast(data,SIZES[name],price)
-    audit.compare(here,{"base.tsv":audit.tsv(data),"calls.tsv":audit.tsv(est)},save=opt.save)
+    all_est = est
+    files = {"base.tsv":audit.tsv(data)}
+    if name in PRIOR:
+        if opt.save or opt.source:
+            prior = cutoff(folder,est,PRIOR[name])
+        else:
+            with (here/"prior.tsv").open(encoding="utf8",newline="") as f:
+                prior = list(csv.DictReader(f,delimiter="\t"))
+        est = remaining(est,prior,PRIOR[name])
+        files["prior.tsv"] = audit.tsv(prior)
+    files["calls.tsv"] = audit.tsv(est)
+    audit.compare(here,files,save=opt.save)
     per = Counter((x["model"],x["branch"]) for x in est)
     print(name,dict(per),"estimated attempt seconds",round(sum(x["seconds"] for x in est),2))
     if opt.observed:
         all_rows = audit.from_table(TABLES/FOLDERS[name]/"tasks.tsv")
         require(all(x["run"]==name for x in all_rows),"wrong observed run")
+        observed(all_est,all_rows)
+        if name in PRIOR:
+            states = {x["task"]:x["state"] for x in all_rows}
+            require(all(states[x["task"]]==x["state"] for x in prior),"early state changed")
+            wanted = {x["task"] for x in est}
+            all_rows = [x for x in all_rows if x["task"] in wanted]
         counts,secs = observed(est,all_rows)
         print("matched observed",dict(counts),"reply seconds",round(secs,2))
 

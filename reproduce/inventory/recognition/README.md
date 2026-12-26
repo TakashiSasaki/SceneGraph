@@ -104,3 +104,22 @@ py -3.12 -B -X utf8 -S reproduce/diagnose_recognition.py --table-only --report $
 py -3.12 -B -X utf8 -S reproduce/verification_load.py storage-v1
 & $p -B -X utf8 reproduce/replay_recognition.py $d
 ~~~
+
+## 追加の併用推論は何回になるか
+
+12月26日18時45分 JST、各条件の併用をキューで開始する前に、前段3種類の記録を固定した。各画像につき8条件。R3はDINOの候補のみを各モデルが確認する。R4は同じモデルの単体結果とDINOの候補を併合する。R6は両モデルの単体結果を前提として、DINO候補を加える場合と加えない場合を各モデルが確認する。前提のどれかが失敗していればその入力では確認を呼ばない。前提が揃っても候補が0件の場合は別に数える。
+
+|対象|画像|比較する記録|前段欠損|候補0|Qwenへの要求|Gemmaへの要求|参考応答時間|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|[合成8場面の未処理分](estimates/render-v1/calls.tsv)|131|1,048|609|0|240|199|107.0分|
+|[合成の別資料](estimates/synthetic-pilot-v1/calls.tsv)|8|64|20|2|20|22|10.5分|
+|[箱の動画の代表コマ](estimates/box-anchor-v1/calls.tsv)|8|64|33|0|17|14|7.5分|
+
+- 合成8場面は144枚から予備6枚と[先に8条件を実行した7枚](estimates/render-v1/prior.tsv)を除いた。DINOの候補のみなら両モデルとも131枚、R4ではQwen 71枚・Gemma 30枚、R6ではどの条件も19枚。未処理分に対する呼び出し予測と最終的な全画像の採点は分ける。
+- 既存の4実行の平均応答秒数を適用した。先行3資料の呼び出し分岐は全件一致したが、予測秒数と実際は実写36枚で2,747秒と1,550秒、収納54枚で2,243秒と1,389秒、家庭用品24枚で1,441秒と1,144秒。起動、後処理や追加試行は別途必要。先行条件での誤差を新規条件の補正には使っていない。
+
+~~~powershell
+py -3.12 -B -X utf8 -S reproduce/test_verification_load.py
+py -3.12 -B -X utf8 -S reproduce/verification_load.py render-v1 synthetic-pilot-v1 box-anchor-v1
+py -3.12 -B -X utf8 -S reproduce/verification_load.py scene-v1 storage-v1 household-common-v1 --observed
+~~~
