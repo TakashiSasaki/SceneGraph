@@ -11,13 +11,27 @@ from credible import e
 ALL_PAIRS = tuple((a,b) for a in ("book","bottle","pen","bag") for b in ("bag","box"))
 
 
+def check_selection(records,times,meta,audit,ids):
+    """pick.py records the sampling method in selected and the family in round_order."""
+    labels = {x["video"]:x["family"] for x in records}
+    selected = audit["round_order"]
+    check(len(records)==len(labels)==len(ids)==len(times)==len(selected) and
+          sorted(labels)==ids and set(labels)==set(times),"validation video IDs")
+    check(meta["selected"]=={v:"valid-stratified" for v in ids},"sampling method")
+    check(labels==dict(selected) and all(v in audit["assigned"][family] for v,family in selected),
+          "validation families")
+
+
 def load_refs(times):
     p = MEDIA/".local/reference.jsonl"
     meta = read(MEDIA/"sampling.json")
     check(sha(p)==meta["reference"] and meta["split"]=="valid","wrong annotations")
     records = list(stream_rows(p))
-    labels = {x["video"]:x["family"] for x in records}
-    check(len(labels)==len(records) and set(labels)==set(times) and labels==meta["selected"],"selection")
+    audit = MEDIA/".local/selection_audit.json"
+    ids = MEDIA/"selected_ids.txt"
+    check(sha(audit)==meta["selection_audit_sha256"] and sha(ids)==meta["video_ids"],
+          "changed validation selection")
+    check_selection(records,times,meta,read(audit),ids.read_text(encoding="utf8").splitlines())
     for x in records:
         m = x["metadata"]
         check(m["video_id"]==x["video"] and not m["is_cup_game"] and m["split"]=="valid",
