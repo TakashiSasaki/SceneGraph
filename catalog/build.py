@@ -1,0 +1,279 @@
+"""Build the Japanese GitHub index, standalone HTML and normalized ledgers."""
+import argparse
+import base64
+import gzip
+import hashlib
+import json
+import re
+from collections import Counter
+from urllib.parse import quote
+
+from capture import HERE, tsv
+from evidence import BASE, GITHUB, KINDS, LEDGER, SCENES, SCENE_3D, SUBSETS, check, compact, git, make
+
+VERSIONS = HERE / "src" / "revision.txt"
+LABELS = {"experiments": "全体", "reproduce": "追試・追加分析"}
+
+
+def clean(text):
+    return re.sub(r"\s+", " ", text).replace("|", "&#124;").replace("[", "［").replace("]", "］").strip()
+
+
+def label(s):
+    return LABELS.get(s, "実験" + s)
+
+
+def link(path, title="", prefix="../"):
+    return f"[{clean(title or path.split('/')[-1])}]({prefix}{quote(path, safe='/._-')})"
+
+
+def study_link(s, short=False, prefix="series/"):
+    title = label(s['series']) if short else s['name']
+    return f"[{clean(title)}]({prefix}{s['series']}.md#{s['id']})"
+
+
+def src_link(s, prefix="../"):
+    return link(s["primary"], label(s["series"]) + "　" + s["name"], prefix)
+
+
+def table(rows):
+    return tsv(list(rows[0]), rows)
+
+
+def zipped(content):
+    return gzip.compress(content, compresslevel=7, mtime=0)
+
+
+def start(d):
+    rev = d["revision"]
+    return f"[収録した版 {rev[:8]}]({GITHUB}/tree/{rev})"
+
+
+def overview(d, studies):
+    qs = d["questions"]
+    sections = list(dict.fromkeys(q["area"] for q in qs))
+    links = " ｜ ".join(f"[{name}](#{'section-' + str(i)})" for i, name in enumerate(sections, 1))
+    lines = [
+        "# シーングラフ実験の結果カタログ",
+        "",
+        f"実験001〜016と公開後の追試から、**{len(qs)}の問い**を起点に **{len(studies)}項目**を探せます。"
+        "最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。",
+        "",
+        f"**[検索版を保存する]({GITHUB}/raw/refs/heads/master/catalog/index.html)**　"
+        "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
+        "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
+        "",
+        "**[8場面・日本語36問](cases.md)** ｜ [比較方法と限界](questions.md) ｜ "
+        "[実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
+        "",
+        "## 分析を始めるとき",
+        "",
+        "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
+        "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
+        "- **収納した物品**　[実写16枚と合成8枚](cases.md)で物品、直接の相手、指定した経路、一覧を分けます。"
+        "原画での確認には[追試手順](../reproduce/cases/location/README.md)が使えます。",
+        "- **過去の所在**　[別の公開動画25本](../experiments/016/perception_valid/RESULTS.md)で最後の目撃を、"
+        "[収納5収録](../reproduce/inventory/storage-v1/README.md)でその後の移動を調べます。",
+        "",
+        "同じ画像や応答を別方式で採点した行が含まれます。**条件数・応答数・質問数・独立した場面数を分けてください。** "
+        "全実験を通した一つの正解率にはできません。数値は各資料の収録範囲での観測です。",
+        "", links, "",
+    ]
+    for i, section in enumerate(sections, 1):
+        lines += [f'<a id="section-{i}"></a>', "", "## " + section, "",
+                  "|知りたいこと・比較の手順|最初の報告と原表|結果を読む手掛かり|",
+                  "|---|---|---|"]
+        for q in qs:
+            if q["area"] != section:
+                continue
+            s = studies[q["studies"][0]]
+            first = src_link(s) + " ／ " + link(s["tables"][0], "原表・資料")
+            lines.append(f"|[{q['question']}](questions.md#{q['id']})|{first}|{q['point']}|")
+        lines.append("")
+    lines += ['<a id="series"></a>', "", "## 実験番号から探す", "",
+              "|実験と関連資料|最初の参照先|項目|文書|Gitファイル|", "|---|---|---:|---:|---:|"]
+    cnt = Counter(x["series"] for x in d["files"])
+    for num in dict.fromkeys(s["series"] for s in studies.values()):
+        group = [s for s in studies.values() if s["series"] == num]
+        lines.append(f"|[{label(num)}](series/{num}.md)|{link(group[0]['primary'], group[0]['name'])}|"
+                     f"{len(group)}|{sum(len(x['docs']) for x in group)}|{cnt[num]:,}|")
+    lines += ["", "## 収録範囲", "",
+              f"{start(d)} の `experiments/` と `reproduce/` の全 {len(d['files']):,} ファイル、"
+              f"うち {len(d['docs'])} 文書。[分析用の表・資料](tables.tsv)は {len(d['tables'])} 件です。"
+              f"公開データは [{len(d['packages'])} 個の ZIP](packages.tsv) と、"
+              f"[実行集計の所在](runs.tsv)を照合しています。",
+              "",
+              "これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。"
+              "条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、"
+              "手元だけにある集計、集計なし、公開済みを区別します。"
+              "解析の再現には [収録方法と検算](METHOD.md) を参照してください。"]
+    return "\n".join(lines)
+
+
+def guide(d, studies):
+    lines = ["# 問いごとの分析手順", "", "[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ " + start(d),
+             "", "順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。"
+             "リンク先で実際の結果、指標、追加のデータを確認できます。", ""]
+    last = None
+    for q in d["questions"]:
+        if q["area"] != last:
+            last = q["area"]
+            lines += ["## " + last, ""]
+        s = studies[q["studies"][0]]
+        lines += ['<a id="' + q["id"] + '"></a>', "", "### " + q["question"], "",
+                  q["point"], "", "**最初に開く資料**　" + src_link(s) + " ／ " + link(s["tables"][0]), "",
+                  q["how"], "", "**解釈の範囲**　" + q["limit"], "",
+                  "**関連する分析**　" + " → ".join(study_link(studies[k]) for k in q["studies"]), ""]
+    return "\n".join(lines)
+
+
+def series_page(num, d, qmap):
+    lines = ["# " + label(num) + " の分析資料", "", "[総目次](../README.md) ｜ [問いから探す](../questions.md) ｜ " + start(d), ""]
+    selected = [s for s in d["studies"] if s["series"] == num]
+    lines += [" ｜ ".join(study_link(s, prefix="") for s in selected), ""]
+    titles = {x["path"]: x["title"] for x in d["docs"]}
+    columns = {x["path"]: x for x in d["tables"]}
+    for s in selected:
+        lines += [f'<a id="{s["id"]}"></a>', "", f'## {s["name"]}', "",
+                  f'**{s["kind"]}**　' + link(s["primary"], titles[s["primary"]], "../../"), "",
+                  s["reading"], "",
+                  "|分析用の資料|データ行|先頭の列・フィールド|", "|---|---:|---|"]
+        for p in s["tables"]:
+            data = columns[p]
+            headers = data["fields"].split()
+            fields = " ".join(headers[:16]) + (" …" if len(headers) > 16 else "")
+            path = p.removeprefix("experiments/" + num + "/").removeprefix(num + "/")
+            lines.append(f'|{link(p, path, "../../")}|{data["rows"]}|`{clean(fields)}`|')
+        if s["docs"][1:]:
+            lines += ["", "**関連文書**", ""] + [
+                "- " + link(p, titles[p], "../../") + "　`" + p.split("/")[-1] + "`" for p in s["docs"][1:]]
+        lines += ["", "**分析の問い**　" + " ｜ ".join(f"[{qmap[k]['question']}](../questions.md#{k})" for k in s["questions"]), ""]
+    return "\n".join(lines)
+
+
+def case_page(d):
+    lines = ["# 収納の静止画で実際に尋ねた36問", "", "[総目次](README.md) ｜ [設問の定義](../" + BASE +
+             "evaluation/queries.jsonl) ｜ [画像の出典](../" + BASE + "panel/catalog.jsonl) ｜ "
+             "[採点規則](../" + BASE + "metric.py)", "",
+             "実写16枚と合成8枚。所在24問、指定した収納先の一覧10問、中身の特定を控える2問があります。"
+             "設問ごとに基本14方式、検出4方式、転用12方式の記録を並べました。"
+             "検出4方式は基本14方式と予測・判定が同一です。**実質26条件×36問＝936件**。"
+             "同じ画像・同じ設問の反復を独立標本数に使わないでください。", "",
+             "一覧の「指定した収納先」は参照欄の `anchor` です。所在は `found` が対象を先頭に選べたか、"
+             "`first` が最初の関係の一致、`full` が指定経路の一致を表します。"
+             "実写には部分的な仮参照が含まれます。グラフ側の失敗と検索時の失敗は別の列です。", "",
+             "[再掲を除いた936行](unique-answers.tsv) ｜ [掲載順の全1,080行](answers.tsv) ｜ [元の写真を開くための準備](../reproduce/cases/location/README.md) ｜ "
+             "[画像を指定しない場合](../" + BASE + "search/across/README.md)", ""]
+    for key, name in SCENES.items():
+        lines += [f"## {name}", "", f"[比較手順](questions.md#{key}) ｜ 写真の分類 `{key}` ｜ [3Dの表]"
+                  f"(../reproduce/inventory/render-v1/questions.tsv.gz) では `{SCENE_3D.get(key, key)}`", "",
+                  "|質問ID・判定明細|資料|種類|質問|参照情報|", "|---|---|---|---|---|"]
+        for index, q in enumerate(d["cases"]):
+            if q["scene"] != key:
+                continue
+            first = 2 + index * 30
+            ref = json.loads(q["reference"])
+            where = " → ".join(ref["path"]) if "path" in ref else ref.get("anchor", "—")
+            medium = "実写" if q["medium"] == "real" else "合成"
+            lines.append(f"|[{q['question']}](answers.tsv#L{first}-L{first+29})|{medium}|"
+                         f"{KINDS[q['kind']]}|{q['ja']}|`{clean(where)}`|")
+        lines.append("")
+    return "\n".join(lines)
+def generate(d):
+    files = {}
+    studies = {s["id"]: s for s in d["studies"]}
+    qs = {q["id"]: q for q in d["questions"]}
+    case_order = {c["question"]: i for i, c in enumerate(d["cases"])}
+    d["answers"].sort(key=lambda a: (case_order[a["question"]], list(SUBSETS).index(a["family"]), a["condition"]))
+
+    def doc(path, text):
+        files[path] = (text.rstrip() + "\n").encode("utf-8")
+
+    doc("README.md", overview(d, studies))
+    doc("questions.md", guide(d, studies))
+    doc("cases.md", case_page(d))
+    for num in sorted({s["series"] for s in studies.values()}):
+        doc(f"series/{num}.md", series_page(num, d, qs))
+    for k in ("docs", "tables", "cases", "answers", "runs", "packages"):
+        files[k + ".tsv"] = table(d[k])
+    files["unique-answers.tsv"] = table([a for a in d["answers"] if a["duplicate_of"] == "-"])
+    files["files.tsv.gz"] = zipped(table(d["files"]))
+    files["routes.tsv"] = table([
+        dict(question=q["id"], rank=i, study=k, series=studies[k]["series"],
+             primary=studies[k]["primary"], data=" ".join(studies[k]["tables"]))
+        for q in d["questions"] for i, k in enumerate(q["studies"], 1)
+    ])
+    template = (HERE / "src" / "template.html").read_text(encoding="utf-8")
+    check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
+    view = {k: v for k, v in d.items() if k not in ("files", "panel")}
+    view.update(scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
+                fileCount=len(d["files"]), ledger=LEDGER)
+    data = compact(view).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    packed = base64.b64encode(files["files.tsv.gz"]).decode("ascii")
+    panel = base64.b64encode(zipped(compact(d["panel"]).encode("utf-8"))).decode("ascii")
+    check(template.count("<!--PANEL-->") == 1, "panel slot")
+    template = template.replace("<!--PANEL-->", panel)
+    doc("index.html", template.replace("<!--DATA-->", data).replace("<!--PATHS-->", packed))
+    norm = lambda b: b.replace(b"\r\n", b"\n")
+    receipt = dict(revision=d["revision"],
+                   counts={k: len(v) for k, v in d.items() if isinstance(v, list)},
+                   release_count=len({p["release"] for p in d["packages"]}),
+                   panel=dict(graphs=624, distinct_answers=936, duplicate_graphs=96, duplicate_answers=144),
+                   ledgers=dict(Counter(x["source"] if x["source"] in ("local", "no-summary") else "zip"
+                                        for x in d["runs"])),
+                   sources={f.name: hashlib.sha256(norm(f.read_bytes())).hexdigest()
+                            for f in sorted((HERE / "src").iterdir()) if f.is_file()},
+                   products={k: hashlib.sha256(gzip.decompress(v) if k.endswith(".gz") else v).hexdigest()
+                             for k, v in sorted(files.items()) if k != "index.html"})
+    # The HTML is checked byte-for-byte, apart from the lossless gzip encoding of the path list.
+    doc("receipt.json", json.dumps(receipt, ensure_ascii=False, indent=2, sort_keys=True))
+    return files
+
+
+def normalized(name, data):
+    if name.endswith(".gz"):
+        return gzip.decompress(data)
+    data = data.replace(b"\r\n", b"\n")
+    if name == "index.html":
+        def digest(match):
+            return hashlib.sha256(gzip.decompress(base64.b64decode(match[2], validate=True))).hexdigest().encode()
+        return re.sub(rb'(<script id="(?:paths|panel)" type="application/octet-stream">)([^<]+)</script>', digest, data)
+    return data
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--check", action="store_true", help="Verify the archived snapshot")
+    mode.add_argument("--write", action="store_true", help="Regenerate the archived snapshot")
+    mode.add_argument("--refresh", metavar="REV", help="Use another commit after updating the curated routes")
+    parser.add_argument("--current", action="store_true", help="Also require the evidence tree to match HEAD")
+    args = parser.parse_args()
+    rev = git("rev-parse", "--verify", args.refresh + "^{commit}").decode().strip() if args.refresh else (
+        VERSIONS.read_text(encoding="ascii").strip())
+    check(re.fullmatch("[0-9a-f]{40}", rev), "expected full git snapshot id")
+    if args.current:
+        changed = git("diff", "--name-only", rev, "HEAD", "--", "experiments", "reproduce").decode().splitlines()
+        check(not changed, f"Review {len(changed)} paths before refreshing: {changed[:5]}")
+    if args.refresh:
+        # Write the pin only once the new sources have passed validation.
+        d = make(rev)
+        VERSIONS.write_bytes((rev + "\n").encode("ascii"))
+    else:
+        d = make(rev)
+    out = generate(d)
+    errors = []
+    for name, data in out.items():
+        p = HERE / name
+        if args.check:
+            if not p.is_file() or normalized(name, p.read_bytes()) != normalized(name, data):
+                errors.append(name)
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+    check(not errors, f"catalog differs: {errors}")
+    print("OK", rev[:12], *(f"{k}={len(v)}" for k, v in d.items() if isinstance(v, list)))
+
+
+if __name__ == "__main__":
+    main()

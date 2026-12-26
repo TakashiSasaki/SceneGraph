@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src file: data: blob:; base-uri 'none'; form-action 'none'">
+<title>実験結果カタログ | SceneGraph</title>
+<style>
+:root{--ink:#162e35;--teal:#006a67;--light:#e4f2ef;--line:#d9e2e1;--faint:#f4f7f6;--sub:#52696d;--rust:#984526;--amber:#fff4e7;--paper:white;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.72 system-ui,-apple-system,"Segoe UI","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);background:var(--faint);font-feature-settings:"palt" 0}
+h1,h2,h3,p,ul{margin:0}
+button,select,input,a{font:inherit}
+button,select,input{color:inherit}
+button,select{cursor:pointer}
+a{color:var(--teal);text-underline-offset:3px;overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c97721;outline-offset:3px}
+button{padding:0;background:none;border:none;text-align:left}
+button:hover,a:hover{color:#94411c}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{width:min(1450px,94%);margin:auto}
+.brand{display:flex;align-items:center;gap:13px;padding:18px 0}
+.logo{width:42px;color:var(--teal);flex:none;display:block}
+.name{font-weight:770;font-size:21px;letter-spacing:-.6px}
+.title{border-left:1px solid var(--line);padding-left:14px;letter-spacing:.05em;font-size:17px;font-weight:650}
+.rev{margin-left:auto;color:var(--sub);font-size:13px}
+.rev a{font:13px var(--mono)}
+select,.btn{border:1px solid #c2d0ce;border-radius:7px;font-size:14px;padding:7px 11px;background:var(--paper);white-space:nowrap;min-height:40px}
+.btn:hover,select:hover{background:var(--faint)}
+#mode{font-size:13px;padding:6px 8px;min-height:34px}
+nav{display:flex;gap:clamp(14px,2.3vw,36px);overflow:auto;scrollbar-width:thin}
+nav button{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--sub);border-bottom:3px solid transparent;padding:9px 0 12px;font-weight:650}
+nav button[aria-current]{color:var(--teal);border-color:var(--teal)}
+nav small,.tag{border-radius:5px;padding:2px 7px;font-size:12px;line-height:1.6;background:#edf1f0;color:var(--sub);font-weight:600}
+nav button[aria-current] small,.tag.go{background:var(--light);color:var(--teal)}
+.tag.warn{background:var(--amber);color:var(--rust)}
+.note{color:var(--sub);font-size:13px;line-height:1.68}
+#tools{padding:20px 0 15px}
+.bar{display:flex;gap:10px;align-items:center}
+.search{display:flex;align-items:center;gap:12px;border:1px solid #b8c9c8;background:var(--paper);border-radius:9px;padding:0 13px;flex:1}
+.search:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #c6e9e5}
+.search input{padding:10px 0;min-width:1em;width:100%;border:none;outline:none;color:var(--ink);background:none;font-size:16px}
+.search svg{flex:none;color:var(--teal);width:20px}
+.keyboard{font:13px var(--mono);background:var(--faint);color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+#chips{display:flex;gap:7px;flex-wrap:wrap;padding-top:12px}
+#chips:empty{display:none}
+.chip{display:inline-block;font-size:13px;color:var(--sub);border:1px solid var(--line);font-weight:550;border-radius:18px;background:var(--paper);padding:5px 14px}
+.chip[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.chip:hover{border-color:var(--teal)}
+#reset{font-size:14px;color:var(--teal);font-weight:600;white-space:nowrap;padding:7px}
+#filters{display:flex;gap:9px}
+#filters:empty{display:none}
+#export{font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(285px,34%) minmax(0,1fr);gap:20px;align-items:start}
+.left,.paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 9px #1b414504}
+.left{overflow:hidden;position:sticky;top:10px}
+#head{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+#head b{color:var(--ink);font-weight:750}
+#list{position:relative;max-height:max(410px,calc(100vh - 346px));overflow:auto;scrollbar-width:thin;scrollbar-color:#c9d5d3 transparent;scroll-padding:5px}
+#list button{display:block;width:100%;padding:14px 19px;border-bottom:1px solid var(--line);position:relative}
+#list button:focus-visible{outline-offset:-4px}
+#list button:last-child{border:0}
+#list button:hover{background:#f1f7f6}
+#list button[aria-current]{background:var(--light);color:#005955;box-shadow:inset 4px 0 var(--teal)}
+#list button[aria-current] .id{color:var(--teal)}
+.id{font-size:12px;color:var(--sub);font-weight:550;display:flex;align-items:center;gap:7px}
+.id i{font:12px var(--mono);font-style:normal;letter-spacing:.05em;color:var(--teal)}
+.row-title{font-size:15px;line-height:1.53;font-weight:650;overflow-wrap:anywhere;display:block;margin-top:4px}
+.empty{padding:26px 18px;color:var(--sub)}
+.paper{padding:clamp(22px,3vw,43px);min-height:460px;scroll-margin-top:10px;overflow-wrap:anywhere}
+.paper:focus{outline:none}
+.eyebrow{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--teal);font-weight:650;margin-bottom:12px;flex-wrap:wrap}
+.eyebrow span:first-child{letter-spacing:.04em}
+h1{font-size:clamp(21px,2.1vw,29px);font-weight:740;line-height:1.46;letter-spacing:.01em;text-wrap:pretty}
+h2{font-size:17px;margin:25px 0 10px}
+.lead{font-size:16px;line-height:1.85;margin:14px 0 18px;color:#27484d}
+.mainlink{padding:16px 20px;border-radius:9px;background:#f0f7f5;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.mainlink b{font-size:12px;color:var(--teal);display:block;margin-bottom:4px}
+.mainlink a{font-weight:680;text-decoration:none}
+.mainlink a:hover{text-decoration:underline}
+.go-btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:var(--teal);color:white;border-radius:7px;padding:9px 14px;font-size:14px;text-decoration:none}
+.go-btn:hover{background:#004d4b;color:white}
+.method{border-left:3px solid #b86735;background:#fff8ee;color:#69401f;border-radius:0 7px 7px 0;padding:13px 16px;margin-top:15px;font-size:14px}
+.method b{margin-right:9px}
+.refs{list-style:none;padding:0;counter-reset:refs}
+.refs li{display:flex;align-items:flex-start;gap:13px;padding:13px 0;border-top:1px solid var(--line)}
+.refs li:before{counter-increment:refs;content:counter(refs,decimal-leading-zero);font:13px var(--mono);color:var(--teal);margin-top:5px}
+.refs div,.file div{flex:1;min-width:0}
+.refs button{font-weight:650;line-height:1.55;color:var(--ink)}
+.refs button:hover{text-decoration:underline}
+.refs a{font-size:13px;white-space:nowrap}
+.refs p{margin:4px 0 0}
+.refs .tag{margin-left:8px;font-size:11px}
+.file{padding:10px 0;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:14px}
+.path{font:13px/1.5 var(--mono);color:var(--sub);overflow-wrap:anywhere;display:block;margin-top:5px;white-space:pre-wrap;word-break:break-word}
+.file button,.linkbtn{color:var(--teal);font-size:13px}
+.linkbtn{font-weight:600;padding:3px 0}
+.linkbtn:hover,.file button:hover{text-decoration:underline}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.actions button{font-size:13px}
+.rule{height:1px;background:var(--line);margin:20px 0}
+.stats{display:flex;gap:9px;margin:15px 0;flex-wrap:wrap}
+.stats div{min-width:93px;flex:1;padding:10px 14px;background:var(--faint);border-radius:8px;font-size:12px;color:var(--sub)}
+.stats b{display:block;color:var(--ink);font-size:21px;font-variant-numeric:tabular-nums}
+#notice{position:fixed;inset:auto 20px 20px auto;background:var(--ink);border-radius:7px;color:white;padding:8px 18px;z-index:5}
+#notice:empty{display:none}
+.scroll{overflow:auto;border-radius:7px;border:1px solid var(--line);margin:12px 0}
+table{border-spacing:0;width:100%;font-size:13px;text-align:left;line-height:1.5}
+td,th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+th{background:#edf4f2;color:#385558}
+tr:last-child td{border:0}
+code,pre{font:13px/1.65 var(--mono);border-radius:4px;background:var(--faint);padding:2px 5px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:13px}
+details{padding:10px 0}
+summary{cursor:pointer;color:var(--teal);font-size:14px}
+footer{padding:24px 0 36px;display:flex;gap:18px;justify-content:space-between}
+#back{display:none}
+@media(max-width:850px){
+ .wrap{width:94%}.brand{padding:12px 0;gap:9px;flex-wrap:wrap}.name{font-size:18px}.logo{width:32px}.title{font-size:15px;padding-left:9px}
+ .rev{display:none}#mode{margin-left:auto}
+ #tools{padding:12px 0}.bar{flex-wrap:wrap;gap:8px}.search{flex:1 1 73%}
+ #filters{flex-wrap:wrap}.keyboard{display:none}#chips{gap:6px}.chip{font-size:13px;padding:4px 10px}
+ .grid{display:block}.left{position:static}#list{max-height:none}.paper{padding:19px;display:none}
+ body.focus .left,body.focus #tools{display:none}body.focus .paper{display:block;margin-top:12px}
+ #back{display:block;color:var(--teal);padding:0 0 15px;font-size:14px;font-weight:600}
+ .mainlink{display:block;padding:14px}.mainlink button{margin-top:9px}
+ .refs li{gap:8px}.refs a{font-size:12px}.go-btn{font-size:14px}
+ footer{display:block}.file{flex-wrap:wrap}.file a{font-size:14px}nav{gap:24px}
+ #list button{padding:11px 16px}
+}
+@media(max-width:440px){.brand{gap:6px}.name{font-size:16px}.title{font-size:13px;letter-spacing:0}#mode{font-size:12px;padding:5px;max-width:102px}.logo{width:28px}.bar select{max-width:calc(100vw - 35px)} .row-title{font-size:14px}}
+#graphPanel select{max-width:100%;min-width:0}
+.photo{border:1px solid var(--line);background-color:#17363d;border-radius:6px;position:relative;overflow:hidden;margin:12px auto 8px;max-width:100%;width:min(100%,610px)}
+.photo img,.photo svg{position:absolute;inset:0;width:100%;height:100%}
+.photo svg rect{pointer-events:stroke;cursor:pointer;filter:drop-shadow(0 0 1px #000)}
+#photoMissing{position:absolute;top:8px;left:10px;color:#ccdddb;font-size:12px}
+.photoFile{background:var(--faint);padding:13px 15px;margin:10px 0;font-size:13px}
+.photoFile label{cursor:pointer}.photoFile .actions:focus-within label{outline:2px solid #c97721}
+.pick{position:absolute;opacity:0;width:1px;height:1px}
+#graphPanel details{padding:6px 0}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="brand">
+<svg viewBox="0 0 48 48" aria-hidden="true" class="logo" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M23 10v12m-14 13V22h30v13M24 22v13"/><rect x="15" y="3" width="17" height="11" rx="3" fill="#d5ebe6"/><rect x="3" y="31" width="12" height="12" rx="3" fill="white"/><rect x="18" y="31" width="12" height="12" rx="3" fill="currentColor"/><rect x="33" y="31" width="12" height="12" rx="3" fill="white"/></svg>
+<span class="name">SceneGraph</span><span class="title">実験結果カタログ</span>
+<span class="rev" id="rev"></span>
+<select id="mode" aria-label="原資料を開く場所"><option value="git">GitHub で開く</option><option value="local">手元で開く</option></select>
+</div>
+<nav aria-label="索引の種類" id="tabs"></nav>
+</div>
+</header>
+<main class="wrap">
+<div id="tools">
+<div class="bar">
+<label class="search">
+<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+<input id="search" type="search" aria-label="キーワードを検索" autocomplete="off" spellcheck="false"><span class="keyboard">/</span>
+</label>
+<div id="filters"></div>
+<button id="reset">条件をクリア</button>
+</div>
+<div id="chips"></div>
+</div>
+<noscript>検索にはJavaScriptを使います。<a href="README.md">問い別の一覧</a>も利用できます。</noscript>
+<div class="grid">
+<section class="left" aria-label="検索結果一覧">
+<div id="head"><div id="count" role="status"></div><button id="export" class="linkbtn" title="絞り込んだ全件を書き出す">TSV保存 ↓</button></div>
+<div id="list"></div>
+</section>
+<article class="paper" tabindex="-1" id="paper" aria-label="選択した項目">
+<button id="back">← 一覧に戻る</button>
+<div id="detail"></div>
+</article>
+</div>
+<footer class="note"><span id="coverage"></span><span id="help"></span></footer>
+</main>
+<div id="notice" role="status"></div>
+<script id="data" type="application/json"><!--DATA--></script>
+<script id="panel" type="application/octet-stream"><!--PANEL--></script>
+<script id="paths" type="application/octet-stream"><!--PATHS--></script>
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const D = JSON.parse($('data').textContent);
+const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
+const T = new Map(D.tables.map(t=>[t.path,t]));
+const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
+const names = {questions:"問い",studies:"分析資料",cases:"収納の設問",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"旧条件台帳",files:"全ファイル"};
+const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　独立60枚　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"固定時点の条件名・状態・対象で検索",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:"31,394件のパス、拡張子、Git blob、対応資料を検索"};
+const nfmt = n=>Number(n).toLocaleString("ja-JP");
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
+const series = s=>D.labels[s] || "実験"+s;
+const fields = s=>Array.isArray(s)?s:s.split(" ");
+const tag = (x,type="")=>'<span class="tag '+type+'">'+esc(x)+'</span>';
+const warning = s=>'<div class="method"><b>読み方</b>'+esc(s)+'</div>';
+const jump = (tab,id,label,css="linkbtn")=>'<button class="'+css+'" data-to="'+tab+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+const heading = (sec,h,badge="")=>'<div class="eyebrow"><span>'+esc(sec)+'</span>'+badge+'</div><h1>'+esc(h)+'</h1>';
+const lead = text=>'<p class="lead">'+esc(text)+'</p>';
+const stats = items=>'<div class="stats">'+items.map(([k,v])=>'<div>'+esc(k)+'<b>'+esc(v)+'</b></div>').join("")+'</div>';
+const code = s=>'<code>'+esc(s)+'</code>';
+const note = s=>'<p class="note">'+esc(s)+'</p>';
+const remote = (url,text)=>'<a rel="noopener noreferrer" href="'+esc(url)+'" target="_blank">'+esc(text)+' ↗</a>';
+const url = path=>($('mode').value==="local"?"../":D.github+"/blob/"+D.revision+"/")+path.split("/").map(encodeURIComponent).join("/");
+const link = (path,label)=>remote(url(path),label||path.split("/").pop());
+const file = (path,label="",table=true)=>'<div class="file"><div>'+link(path,label)+'<span class="path">'+esc(path)+'</span></div>'+
+    (table&&T.has(path)?jump("tables",path,"列・行数"):"")+'<button data-copy="'+esc(path)+'">パスをコピー</button></div>';
+const linkList = (arr,tab="studies")=>'<div class="actions">'+arr.map(id=>jump(tab,id,tab==="questions"?Q.get(id).question:S.get(id).name,"btn")).join("")+'</div>';
+const studies = ids=>'<ol class="refs">'+ids.map(id=>{
+    let s=S.get(id);
+    return '<li><div>'+jump("studies",id,s.name,"")+tag(series(s.series))+'<p class="note">'+esc(s.reading)+'</p></div>'+link(s.primary,"報告")+'</li>';
+}).join("")+'</ol>';
+function table(head,rows){
+    return '<div class="scroll" tabindex="0"><table><thead><tr>'+head.map(v=>'<th scope="col">'+esc(v)+'</th>').join("")+'</tr></thead><tbody>'+
+        rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';
+}
+function relative(id,tab){
+    if(tab==="questions")return Q.get(id);
+    if(tab==="studies")return S.get(id);
+    return D[tab].find(x=>key(x,tab)===id);
+}
+function key(x,t){
+    switch(t){
+        case "conditions":return x.experiment+"/"+x.id;
+        case "runs":return x.source+"/"+x.path;
+        case "cases":return x.question;
+        default:return x.id||x.path||x.package;
+    }
+}
+const material = x=>x.medium==="real"?"実写":"合成";
+const scope = x=>x.source==="local"?"手元の集計":x.source==="no-summary"?"集計なし":"公開ZIP";
+const norm = s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s、。・＿_\-?？]/gu,"");
+const aliases = {shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
+const normCache = new WeakMap();
+function searchable(x,t){
+    if(normCache.has(x))return normCache.get(x);
+    let chain = "";
+    if(t==="questions"){
+        chain=(aliases[x.id]||"")+" "+x.studies.map(k=>S.get(k).name+" "+S.get(k).series).join(" ");
+    }else if(t==="cases"){
+        chain=material(x)+D.scenes[x.scene]+D.kinds[x.kind]+(aliases[x.scene]||"");
+    }else if(t==="runs"){
+        chain=scope(x)+S.get(x.study).name;
+    }else if(t!=="files"&&x.study){
+        chain=S.get(x.study).name;
+    }else if(t!=="files"&&x.studies){
+        chain=fields(x.studies).map(k=>S.get(k).name).join(" ");
+    }
+    const s=norm(Object.values(x).flat().join(" ")+chain);
+    normCache.set(x,s);return s;
+}
+const filterFields={
+    questions:[],studies:[["series","実験",series],["kind","区分"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
+    tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"]],packages:[["release","リリース"]],
+    conditions:[["experiment","実験",series],["status","状態"]],files:[["series","実験",series],["extension","拡張子"]]
+};
+const labelKey=(x,k)=>k==="provenance"?scope(x):x[k];
+const fmtArea=t=>t==="questions"?"area":t==="cases"?"scene":"";
+const initial=()=>({tab:"questions",item:"",text:"",area:"",filters:{},mobile:false});
+let state=initial(), filtered=[],shown=0,version=0,filePromise;
+const narrow=()=>window.matchMedia("(max-width:850px)").matches;
+async function files(){
+    if(D.files)return;
+    if(!filePromise) filePromise=(async()=>{
+        let b=Uint8Array.from(atob($("paths").textContent),v=>v.charCodeAt(0));
+        let stream=new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"));
+        let lines=(await new Response(stream).text()).trimEnd().split("\n"),cols=lines.shift().split("\t");
+        D.files=lines.map(line=>{let v=line.split("\t");return Object.fromEntries(cols.map((k,i)=>[k,v[i]]))});
+        if(D.files.length!==D.fileCount)throw Error("files");
+    })();
+    return filePromise;
+}
+function controls(){
+    let t=state.tab;
+    $('tabs').innerHTML=Object.entries(names).map(([k,name])=>'<button data-tab="'+k+'"'+(t===k?' aria-current="page"':'')+'>'+esc(name)+' <small>'+nfmt(k==="files"?D.fileCount:D[k].length)+'</small></button>').join("");
+    $('tabs').querySelector('[aria-current]').scrollIntoView({block:"nearest",inline:"nearest"});
+    $('search').placeholder=t==="files"?"パス、拡張子、Git blob、対応資料を検索":hints[t];
+    $('search').value=state.text;
+    $('filters').innerHTML=filterFields[t].map(([name,title,format=v=>v])=>{
+        let opts=[...new Set(D[t].map(x=>labelKey(x,name)))].sort();
+        return '<select aria-label="'+title+'" data-filter="'+name+'"><option value="">'+title+'すべて</option>'+
+            opts.map(v=>'<option value="'+esc(v)+'" '+(state.filters[name]===v?'selected':'')+'>'+esc(format(v))+'</option>').join("")+'</select>';
+    }).join("");
+    let k=fmtArea(t);
+    $('chips').innerHTML=!k?"":["",...new Set(D[t].map(x=>x[k]))].map(a=>'<button class="chip" data-area="'+esc(a)+'" aria-pressed="'+(a===state.area)+'">'+
+        (a?esc(D.scenes[a]||a):"すべて")+'</button>').join("");
+}
+function summary(x,t){
+    switch(t){
+        case "questions":return [x.area,x.question];
+        case "studies":return [series(x.series)+"　"+x.kind,x.name];
+        case "cases":return [x.question+"　"+D.scenes[x.scene]+" ／ "+material(x),x.ja];
+        case "tables":return [x.path.split("/").pop(),S.get(fields(x.studies)[0]).name];
+        case "docs":return [series(x.series)+"　"+x.role,x.title];
+        case "runs":return [scope(x)+"　"+(x.utc==="-"?"—":x.utc.slice(0,10)),x.path.split("/").at(-2)];
+        case "packages":return [size(x.bytes)+" ・ "+nfmt(x.files)+" ファイル",x.package];
+        case "conditions":return [series(x.experiment)+"　"+x.status,x.id];
+        case "files":return [series(x.series)+"　"+size(x.bytes),x.path];
+    }
+}
+function more(){
+    $('more')?.remove();
+    let limit=Math.min(shown+80,filtered.length),str="";
+    for(let i=shown;i<limit;i++){
+        let x=filtered[i], [label,title]=summary(x,state.tab);
+        str+='<button data-n="'+i+'"'+(key(x,state.tab)===state.item?' aria-current="true"':'')+'><span class="id"><i>'+String(i+1).padStart(2,"0")+'</i> '+esc(label)+'</span><span class="row-title">'+esc(title)+'</span></button>';
+    }
+    shown=limit;
+    if(shown<filtered.length)str+='<button class="linkbtn" id="more">さらに表示　残り '+nfmt(filtered.length-shown)+' 件</button>';
+    $('list').insertAdjacentHTML("beforeend",str);
+}
+
+function questionView(q){
+    const s=S.get(q.studies[0]), a=q.id;
+    let view=heading(q.area,q.question,tag(q.studies.length+" 項目","go"))+lead(q.point)+
+      '<div class="mainlink"><div><b>まず読む　'+series(s.series)+'</b>'+link(s.primary,s.name)+'</div>'+jump("studies",s.id,"原表を選ぶ →","go-btn")+'</div>';
+    if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
+    return view+'<h2>何を比較するか</h2><p>'+esc(q.how)+'</p>'+warning(q.limit)+
+       '<h2>分析の順序</h2>'+studies(q.studies);
+}
+function studyView(s){
+    let runs=D.runs.filter(r=>r.study===s.id), pkgs=D.packages.filter(p=>fields(p.studies).includes(s.id));
+    let view=heading(series(s.series),s.name,tag(s.kind,"go"))+lead(s.reading)+
+            '<div class="mainlink"><div><b>主な報告・手順</b>'+link(s.primary,documentByPath.get(s.primary).title)+'</div></div>'+
+            '<h2>開くデータ</h2>'+s.tables.map(p=>file(p)).join("");
+    if(s.docs.length>1)view+='<h2>関連文書</h2>'+s.docs.slice(1).map(p=>file(p,documentByPath.get(p).title,false)).join("");
+    if(runs.length)view+='<details><summary>実行集計　'+runs.length+'件</summary>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),scope(r)+" ／ "+r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("")+'</details>';
+    if(pkgs.length)view+='<details><summary>関連する公開ZIP　'+pkgs.length+'件</summary>'+note("必要なファイルの組み合わせは個別の追試手順で確認してください。")+pkgs.map(p=>'<div>'+jump("packages",p.package,p.package+"　"+size(p.bytes))+'</div>').join("")+'</details>';
+    return view+'<h2>この資料で調べられること</h2>'+linkList(s.questions,"questions");
+}
+const show = v=>v===true?"○":v===false?"×":v===undefined||v===null?"—":Array.isArray(v)?v.join(", ")||"なし":v;
+function caseView(c){
+    let ref=JSON.parse(c.reference), rows=D.answers.filter(a=>a.question===c.question&&a.duplicate_of==="-");
+    let cols=c.kind==="where"?[["found","対象1位"],["found3","上位3"],["first","直接"],["full","経路"]]:
+        c.kind==="list"?[["count","回答数"],["matched","一致数"],["count_ok","個数"],["members_ok","内訳"]]:[["children","中身の主張"]];
+    let summary=ref.path?ref.path.join(" → "):c.kind==="list"?"親 "+ref.anchor+" ／ "+ref.count+"点 ／ "+ref.members.join("、"):"中身は写真から判断できない";
+    let view=heading(c.question+" ／ "+D.scenes[c.scene],c.ja,tag(material(c),"go")+tag(D.kinds[c.kind]))+
+       lead("参照　"+summary)+note("写真 "+c.image+" ／ 元画像 "+c.source+" ／ 3D集計の場面名 "+c.scene_3d)+
+       '<div class="actions">'+jump("questions",c.scene,"場面別の分析手順","btn")+'<button class="btn" id="answerSave">判定26件をTSV保存 ↓</button></div>'+
+       '<div id="graphPanel"></div>'+warning("検出4方式は基本14方式に含まれるため再掲を除いています。○ は一致、× は不一致、— は該当する記録なし。「直接」は指定した最初の関係、「経路」は指定区間の一致です。実写の参照は画像の一部に限られます。グラフの失敗も残しています。");
+    for(const [k,v] of Object.entries(D.subsets)){
+        const block=rows.filter(r=>r.family===k);if(!block.length)continue;
+        view+='<h2>'+esc(v)+'</h2>'+table(["条件","生成状態","回答状態",...cols.map(x=>x[1]),"原表の行"],block.map(r=>{
+            let a=JSON.parse(r.answer);
+            return [r.condition,r.graph_status,r.answer_status,...cols.map(([key])=>show(a[key])),r.line];
+        }))+file(block[0].path,"原表を開く",false);
+    }
+    return view+'<details><summary>参照と判定をJSONで確認</summary><pre>'+esc(JSON.stringify({reference:ref,results:rows.map(a=>({...a,answer:JSON.parse(a.answer)}))},null,2))+'</pre></details>'+
+      linkList(["panel","transfer","where","across"]);
+}
+function tableView(x){
+    const cols=x.fields.split(" ");
+    return heading("分析用データ",x.path.split("/").pop())+file(x.path,"この資料を開く",false)+
+      stats([["データ行",x.rows==="-"?"—":nfmt(x.rows)],["資料との対応",fields(x.studies).length]])+
+      (x.fields!=="-"?'<h2>列・先頭レコードの項目</h2><div class="actions">'+cols.map(code).join("")+'</div>':"")+
+      '<div class="rule"></div>'+note("行数は標本数と異なります。TSV・CSV は見出しを除くレコード、JSONL は空でない行を数えます。— は集計対象外です。")+
+      '<h2>分析の入口</h2>'+studies(fields(x.studies));
+}
+function runView(x){
+    const pub=scope(x)==="公開ZIP", val=k=>x[k]==="-"?"—":nfmt(x[k]);
+    let out=heading("実行記録",x.path.split("/").at(-2),tag(scope(x),pub?"go":"warn"))+
+       '<span class="path">'+esc(x.path)+'</span>';
+    if(x.tasks==="-")return out+warning("manifest.json を確認した時点で summary.json は見つかりませんでした。独自形式の結果や実行記録を確認してください。")+studies([x.study]);
+    out+='<p class="note">集計時刻　'+esc(x.utc)+'</p>'+
+      stats([["論理タスク",val("tasks")],["試行",val("attempts")],["完了",val("finished")],["再利用",val("reused")],["前段失敗",val("upstream_failed")],["その他の状態",val("open")]])+
+      '<h2>出力の内訳</h2>'+table(["ok","invalid","truncated","その他・保留"],[[val("ok"),val("invalid"),val("truncated"),val("other")]])+
+      warning("ok はタスク側の出力判定です。物体の正解数や検索の成功数とは異なります。同じ実行の時点別記録や個別計時の子実行は加算しません。")+
+      '<h2>集計の所在</h2>'+(pub?jump("packages",x.source,x.source+" →","btn"):note("記録した時点で同じハッシュの公開集計はありません。"))+
+      '<span class="path">SHA-256　'+esc(x.sha256)+'</span>';
+    let others=D.runs.filter(v=>v!==x&&v.path.split("/").at(-2)===x.path.split("/").at(-2)&&v.study===x.study);
+    if(others.length)out+='<details><summary>同名の記録を確認</summary>'+others.map(r=>'<div>'+jump("runs",key(r,"runs"),scope(r)+"　"+r.utc+" "+r.source)+'</div>').join("")+'</details>';
+    return out+'<h2>関連する分析</h2>'+studies([x.study]);
+}
+function packageView(p){
+    let runs=D.runs.filter(r=>r.source===p.package);
+    let view=heading("配布ZIP",p.package+".zip")+stats([["圧縮",size(p.bytes)],["展開",size(p.expanded)],["格納先",nfmt(p.files)],["集計",runs.length]])+
+       '<p>'+remote(D.github+"/releases/tag/"+p.release,p.release)+'</p>'+
+       '<span class="path">SHA-256　'+esc(p.sha256)+'</span><h2>取得する前に</h2>'+
+       note("記録の出典、個別の依存関係、復元の手順はリリースまたは追試手順を確認してください。")+
+       file("reproduce/ARCHIVES.md","公開データの復元方法",false)+
+       '<h2>含まれる復元グループ</h2>'+code(p.groups);
+    if(runs.length)view+='<h2>収録した実行集計</h2>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("");
+    return view+'<h2>関連する分析</h2>'+studies(fields(p.studies));
+}
+function detail(x,t){
+    switch(t){
+        case "questions":return questionView(x);
+        case "studies":return studyView(x);
+        case "cases":return caseView(x);
+        case "tables":return tableView(x);
+        case "docs":return heading(series(x.series)+" ／ "+x.role,x.title)+file(x.path,"文書を開く",false)+'<h2>分析の入口</h2>'+studies([x.study]);
+        case "runs":return runView(x);
+        case "packages":return packageView(x);
+        case "conditions":return heading("過去の条件台帳 ／ "+series(x.experiment),x.id,tag(x.status,"warn"))+
+            lead([x.population,x.family,x.option].join(" ／ "))+warning("evidence-field-order-20261226 収録時点の状態です。現在の進捗や独立試験の完了を示すものではありません。")+
+            file(x.evidence,"当時の根拠")+file(D.ledger,"元の条件一覧",false)+linkList(["status","coverage","registry","snapshot"]);
+        case "files":return heading(series(x.series)+" ／ "+size(x.bytes),x.path.split("/").pop())+file(x.path,"ファイルを開く")+
+            '<span class="path">Git blob　'+esc(x.git_blob)+'</span><h2>分析資料との対応</h2>'+
+            note(({document:"文書からの直接対応",direct:"原表・データからの直接対応",directory:"同じディレクトリまたは上位からの案内。個別の資料との対応は未確定です。",series:"実験全体への案内。個別の資料との対応は未確定です。"})[x.match])+studies(fields(x.studies));
+    }
+}
+
+let panelPromise,photoURL;
+const zipImages=new Map();
+const imageArchive=D.packages.find(p=>p.package==="panel-images");
+async function payload(id){
+    const array=Uint8Array.from(atob($(id).textContent),c=>c.charCodeAt(0));
+    const stream=new Blob([array]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return await new Response(stream).text();
+}
+async function loadPanel(){
+    if(!panelPromise)panelPromise=payload("panel").then(json=>JSON.parse(json));
+    return panelPromise;
+}
+async function hashBlob(b){
+    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await b.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join("");
+}
+async function openZIP(f){
+    if(!f)return;
+    if(f.size!==imageArchive.bytes||await hashBlob(f)!==imageArchive.sha256)throw Error("panel-images.zip の照合値が違います");
+    const p=await loadPanel();
+    const extracted=[];
+    for(let [id,v] of Object.entries(p.photos)){
+        let slice=f.slice(v.offset,v.offset+v.length,v.path.endsWith(".png")?"image/png":"image/jpeg");
+        if(await hashBlob(slice)!==v.sha256)throw Error("元画像との照合に失敗しました");
+        extracted.push([id,slice]);
+    }
+    for(let [id,slice] of extracted)zipImages.set(id,slice);
+    toast("24枚の原画を照合しました");
+    if(state.tab==="cases")paint();
+}
+async function showGraph(q,selected=""){
+    const host=$('graphPanel');
+    if(!host)return;
+    try{
+        let data=await loadPanel();
+        if(host!==$('graphPanel'))return;
+        const pr=data.photos[q.image], ref=JSON.parse(q.reference);
+        const a=D.answers.filter(r=>r.question===q.question&&r.duplicate_of==="-");
+        const r=a.find(x=>x.condition===selected);
+        const row=r?JSON.parse(r.answer):null;
+        const image=q.image;
+        const graph=r?data.graphs[image][selected]:null;
+        const ids=ref.path||[ref.anchor,...(ref.members||[])];
+        let nodes=graph?graph.nodes:Object.fromEntries(ids.map(id=>[id,pr.nodes[id]]));
+        let list=Object.entries(nodes);
+        let names=Object.fromEntries(list.map(([k,[v]])=>[k,k+"　"+v]));
+        let main=graph?(row.candidate_order?.[0]||row.anchor):ids[0];
+        let options='<option value="">参照の位置と関係</option>'+a.map(v=>'<option value="'+esc(v.condition)+'" '+(v===r?'selected':'')+'>'+esc(v.condition)+"　"+esc(v.graph_status)+'</option>').join("");
+        let source=zipImages.has(image)?URL.createObjectURL(zipImages.get(image)):$("mode").value==="local"?"../"+pr.path:"";
+        if(photoURL)URL.revokeObjectURL(photoURL);
+        photoURL=source.startsWith("blob:")?source:null;
+        let edges=graph?graph.edges:(ref.path?ref.predicates.map((v,i)=>[ids[i],v,ids[i+1]]):[]);
+        let label=pr.basis==="draft"?"実写の仮参照":"合成の台帳";
+        let prompt='<div class="photoFile">'+note("原画は24枚の公開ZIPを選ぶか、リポジトリで画像を復元して「手元で開く」にします。選んだファイルは端末内だけで読みます。")+
+            '<div class="actions">'+remote(D.github+"/releases/download/"+imageArchive.release+"/panel-images.zip","画像ZIPを取得 "+size(imageArchive.bytes))+
+            '<label class="btn" for="photoZip">ZIPを選ぶ</label><input class="pick" id="photoZip" type="file" accept=".zip"></div></div>';
+        host.innerHTML='<div class="actions"><select id="layer" aria-label="参照または予測の方式">'+options+'</select><select id="onlyBox" aria-label="表示する枠"><option value="">全ての枠（'+list.length+'）</option>'+
+          list.map(([k])=>'<option value="'+esc(k)+'">'+esc(names[k])+'</option>').join("")+'</select></div>'+
+          '<div class="photo" style="aspect-ratio:'+pr.size.join("/")+'">'+
+          '<div id="photoMissing">位置のみ表示</div><img id="original" alt="'+esc(q.image+" "+D.scenes[q.scene])+'" hidden>'+
+          '<svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">'+
+          list.filter(([,v])=>v[1]).sort(([k],[j])=>Number(k===main)-Number(j===main)).map(([k,[v,[x,y,x2,y2]]])=>
+            '<rect data-node="'+esc(k)+'" x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="'+(y2-y)+'" fill="none" stroke="'+(k===main?'#ffbf29':'#29f4ee')+'" stroke-width="'+(k===main?3:2)+'" vector-effect="non-scaling-stroke"><title>'+esc(names[k])+'</title></rect>').join("")+
+          '</svg></div>'+note((graph?"予測　"+selected+" ／ "+list.length+"物体・"+edges.length+"辺":"参照　"+label)+"　黄は質問の対象または収納先の起点、水色は他の枠。選択して1枠ずつ確認できます。")+
+          '<div id="photoTools" '+(source?'hidden':'')+'>'+prompt+'</div>'+
+          (graph?'<div class="actions">'+tag(r.graph_status)+tag(r.answer_status)+jump("cases",q.question,"参照に戻す")+'</div>':"")+
+          (edges.length?'<details '+(!graph?'open':'')+'><summary>'+edges.length+'件の関係</summary>'+
+           table(["主語","関係","相手"],edges.map(([s,p,o])=>[names[s]||s,p,names[o]||o]))+'</details>':"")+
+          (graph?file(r.graph_path,"生成グラフの原表 "+r.graph_line+" 行目",false):"")+
+          '<div class="actions">'+link(pr.credits,"写真・素材の出典")+jump("packages","panel-images","ZIPの照合値")+'</div>';
+        const img=$("original");
+        if(source){
+            img.onload=()=>{img.hidden=false;host.querySelector('#photoMissing').hidden=true};
+            img.onerror=()=>{host.querySelector('#photoTools').hidden=false};
+            img.src=source;
+        }
+        $("photoZip").onchange=e=>openZIP(e.target.files[0]).catch(err=>toast(err.message));
+        $("layer").onchange=e=>showGraph(q,e.target.value);
+        $("onlyBox").onchange=e=>host.querySelectorAll("[data-node]").forEach(el=>el.style.display=(!e.target.value||el.dataset.node===e.target.value)?"":"none");
+        host.querySelectorAll('[data-node]').forEach(el=>el.onclick=()=>{
+            $('onlyBox').value=el.dataset.node;$('onlyBox').dispatchEvent(new Event("change"));
+        });
+    }catch(e){
+        host.innerHTML=note("枠の表示に必要な展開機能が使えません。判定と参照は下の表で確認できます。");
+    }
+}
+
+function saveHash(push=false){
+    let p=new URLSearchParams({tab:state.tab});
+    if(state.item)p.set("id",state.item);
+    if(state.text)p.set("q",state.text);
+    if(state.area)p.set("area",state.area);
+    for(const [k,v] of Object.entries(state.filters))if(v)p.set(k,v);
+    if(state.mobile)p.set("open","1");
+    const text="#"+p.toString();
+    if(location.hash!==text)history[push?"pushState":"replaceState"](null,"",text);
+}
+function readHash(){
+    const p=new URLSearchParams(location.hash.slice(1));
+    let s=initial();
+    if(Object.hasOwn(names,p.get("tab")))s.tab=p.get("tab");
+    s.item=p.get("id")||"";s.text=p.get("q")||"";s.area=p.get("area")||"";
+    s.mobile=p.get("open")==="1";
+    for(let [key] of filterFields[s.tab])if(p.get(key))s.filters[key]=p.get(key);
+    return s;
+}
+function paint(){
+    const x=filtered.find(v=>key(v,state.tab)===state.item);
+    document.body.classList.toggle("focus",state.mobile&&!!x);
+    $('detail').innerHTML=x?detail(x,state.tab):heading("検索結果","該当する項目がありません")+lead("キーワードを短くするか、分類を「すべて」に変更してください。");
+    if(x&&state.tab==="cases")showGraph(x);
+}
+function select(n,push){
+    if(!filtered[n])return;
+    state.item=key(filtered[n],state.tab);state.mobile=true;
+    $('list').querySelectorAll('[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
+    $('list').querySelector('[data-n="'+n+'"]')?.setAttribute("aria-current","true");
+    saveHash(push);paint();$('paper').focus({preventScroll:true});
+    if(narrow())window.scrollTo(0,0);else if($('paper').getBoundingClientRect().top<0)$('paper').scrollIntoView({block:"start"});
+}
+function filter(push=false){
+    let words=state.text.trim().split(/\s+/).map(norm).filter(Boolean);
+    const t=state.tab, by=fmtArea(t), constraints=Object.entries(state.filters).filter(([,v])=>v);
+    filtered=D[t].filter(x=>(!by||!state.area||x[by]===state.area)&&
+        constraints.every(([k,v])=>labelKey(x,k)===v)&&words.every(w=>searchable(x,t).includes(w)));
+    let n=filtered.findIndex(x=>key(x,t)===state.item);
+    if(n<0){state.item=filtered.length?key(filtered[0],t):"";n=0}
+    $('count').innerHTML='<b>'+nfmt(filtered.length)+' 件</b> ／ '+nfmt(D[t].length)+' 件';
+    $('export').disabled=!filtered.length;
+    $('list').innerHTML=filtered.length?"":'<p class="empty">一致する項目はありません。</p>';
+    shown=0;more();
+    while(shown<=n&&shown<filtered.length)more();
+    let el=$('list').querySelector('[aria-current]');
+    $('list').scrollTop=el?el.offsetTop-6:0;
+    saveHash(push);paint();
+}
+async function openView(next,push=false){
+    const v=++version;
+    if(next.tab==="files"){
+        $('count').textContent="ファイル索引を展開中…";
+        try{await files()}catch{
+            if(version===v){$('count').textContent="展開できませんでした";$('detail').innerHTML=warning("このブラウザーは gzip 展開に対応していません。手元の catalog/files.tsv.gz または catalog/query.py を利用できます。")}
+            return;
+        }
+    }
+    if(version!==v)return;
+    state=next;controls();filter(push);
+    if(push)window.scrollTo(0,0);
+}
+function toast(message){
+    $('notice').textContent=message;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('notice').textContent="",2200);
+}
+function exportTSV(rows,name){
+    if(!rows.length)return;
+    const keys=Object.keys(rows[0]);
+    const cell=value=>{
+        let s=Array.isArray(value)?value.join(" "):String(value??"");
+        if(/^[=+@-]/.test(s)&&s!=="-")s="'"+s;
+        return /["\t\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;
+    };
+    const lines=[keys.join("\t"),...rows.map(r=>keys.map(k=>cell(r[k])).join("\t"))];
+    let a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\r\n")+"\r\n"],{type:"text/tab-separated-values;charset=utf-8"}));
+    a.download="scenegraph-"+name+".tsv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+    toast(nfmt(rows.length)+"件をTSVに書き出しました");
+}
+function clear(){
+    state.text="";state.area="";state.item="";state.filters={};state.mobile=false;controls();filter();
+}
+document.addEventListener("click",async e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.tab)return openView({...initial(),tab:b.dataset.tab},true);
+    if(b.dataset.to)return openView({...initial(),tab:b.dataset.to,item:b.dataset.id,mobile:true},true);
+    if(b.dataset.scene)return openView({...initial(),tab:"cases",area:b.dataset.scene},true);
+    if(b.dataset.copy){
+        try{await navigator.clipboard.writeText(b.dataset.copy);toast("パスをコピーしました")}
+        catch{window.prompt("このパスをコピーしてください",b.dataset.copy)}
+        return;
+    }
+    if(Object.hasOwn(b.dataset,"area")){
+        state.area=b.dataset.area;state.item="";state.mobile=false;controls();return filter();
+    }
+    if(b.dataset.n!==undefined)return select(Number(b.dataset.n),true);
+    if(b.id==="more"){more();return}
+    if(b.id==="reset")return clear();
+    if(b.id==="export")return exportTSV(filtered,state.tab);
+    if(b.id==="answerSave")return exportTSV(D.answers.filter(a=>a.question===state.item&&a.duplicate_of==="-"),state.item);
+    if(b.id==="back"){
+        state.mobile=false;saveHash();paint();
+        $('list').querySelector('[aria-current]')?.focus();return;
+    }
+});
+document.addEventListener("keydown",e=>{
+    if(e.key==="/"&&!e.metaKey&&!e.altKey&&!e.ctrlKey&&!e.target.closest("input,select,textarea")){
+        e.preventDefault();state.mobile=false;document.body.classList.remove("focus");$('search').focus();
+    }
+    if(e.key==="Enter"&&e.target===$("search")&&!e.isComposing&&filtered.length)select(0,true);
+    if(e.key==="Escape"&&state.mobile&&narrow())$('back').click();
+    if(e.target.closest("#list")&&["ArrowDown","ArrowUp"].includes(e.key)){
+        e.preventDefault();(e.key==="ArrowDown"?e.target.nextElementSibling:e.target.previousElementSibling)?.focus();
+    }
+});
+$("search").addEventListener("input",()=>{state.text=$("search").value;state.mobile=false;state.item="";filter()});
+$("filters").addEventListener("change",e=>{state.filters[e.target.dataset.filter]=e.target.value;state.mobile=false;state.item="";filter()});
+$("mode").addEventListener("change",()=>{
+    paint();toast($("mode").value==="local"?"リポジトリの catalog 内で開いている場合に利用できます":"収録時点の GitHub を開きます");
+});
+window.addEventListener("popstate",()=>openView(readHash()));
+$('rev').innerHTML="収録版　"+remote(D.github+"/tree/"+D.revision,D.revision.slice(0,8));
+$('coverage').textContent="実験001〜016 と追試資料　／　"+nfmt(D.fileCount)+" ファイル　・　"+nfmt(D.answers.filter(a=>a.duplicate_of==="-").length)+" 判定　・　"+D.packages.length+" ZIP";
+$('help').innerHTML=remote(D.github+"/blob/master/catalog/METHOD.md","収録範囲と再集計")+"　"+remote(D.github+"/blob/master/experiments/PROGRESS.md","最新の進捗");
+if(location.protocol==="file:"&&location.pathname.endsWith("/catalog/index.html"))$("mode").value="local";
+openView(readHash());
+</script>
+</body>
+</html>

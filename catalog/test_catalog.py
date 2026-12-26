@@ -1,0 +1,148 @@
+import csv
+import gzip
+import hashlib
+import io
+import json
+import re
+import shlex
+import unittest
+from collections import Counter
+from contextlib import redirect_stdout
+from urllib.parse import unquote
+
+from build import generate, normalized
+from capture import HERE, record
+from evidence import SUBSETS, crosswalk, git, make, records, source
+from query import main as query
+
+
+class Catalog(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rev = (HERE / "src/revision.txt").read_text(encoding="ascii").strip()
+        cls.d = make(cls.rev)
+        cls.out = generate(cls.d)
+        cls.paths = set(r["path"] for r in cls.d["files"])
+
+    def source_table(self, path):
+        raw = git("cat-file", "blob", self.rev + ":" + path)
+        if path.endswith(".gz"):
+            raw = gzip.decompress(raw)
+        return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter="\t"))
+
+    def test_snapshot_current(self):
+        for name, data in self.out.items():
+            with self.subTest(name=name):
+                self.assertEqual(hashlib.sha256(normalized(name, (HERE / name).read_bytes())).hexdigest(),
+                                 hashlib.sha256(normalized(name, data)).hexdigest())
+
+    def test_no_orphan_docs(self):
+        docs = [x["path"] for x in self.d["docs"]]
+        self.assertCountEqual(docs, [p for p in self.paths if p.endswith(".md")])
+        self.assertEqual({s["id"] for s in self.d["studies"]},
+                         {k for q in self.d["questions"] for k in q["studies"]})
+        self.assertTrue(set(f"{n:03}" for n in range(1, 17)) <= {e["series"] for e in self.d["studies"]})
+
+    def test_fail_closed_for_new_or_lost_documents(self):
+        files = {x["path"]: x.copy() for x in self.d["files"]}
+        with self.assertRaisesRegex(ValueError, "review"):
+            crosswalk(files | {"experiments/016/new-report.md": {}})
+        del files["experiments/015/replication/INDEPENDENT.md"]
+        with self.assertRaisesRegex(ValueError, "duplicate|unmatched"):
+            crosswalk(files)
+        with self.assertRaisesRegex(ValueError, "data"):
+            crosswalk({p: {} for p in self.paths if not p.endswith("/conditions.tsv")})
+        with self.assertRaises(ValueError):
+            records([dict(id="dup"), dict(id="dup")])
+
+    def test_markdown_links_and_anchors(self):
+        # Generated documents link to the pinned tree or this catalog.
+        for file, content in self.out.items():
+            if not file.endswith(".md"):
+                continue
+            for url in re.findall(r"\]\(([^)\n]+)\)", content.decode()):
+                if url.startswith("https://"):
+                    continue
+                path, _, frag = url.partition("#")
+                absolute = (HERE / file).parent / unquote(path) if path else HERE / file
+                path = absolute.resolve().relative_to(HERE.parent).as_posix()
+                if not path.startswith("catalog/"):
+                    self.assertIn(path, self.paths, file)
+                    continue
+                key = path.removeprefix("catalog/")
+                self.assertTrue(key in self.out or (HERE / key).is_file(), f"{file} -> {url}")
+                if frag and key.endswith(".md"):
+                    self.assertIn(f'id="{frag}"', self.out[key].decode(), f"{file} -> {url}")
+
+    def test_gallery_lineage(self):
+        src = {p: git("cat-file", "blob", self.rev + ":" + p) for p in
+               set(row[k] for row in self.d["answers"] for k in ("path", "graph_path"))}
+        docs = {p: [json.loads(row) for row in gzip.decompress(data).splitlines()] for p, data in src.items()}
+        self.assertEqual(Counter(row["family"] for row in self.d["answers"]),
+                         dict(all=504, detector=144, transfer=432))
+        selected = [a for a in self.d["answers"] if a["duplicate_of"] == "-"]
+        self.assertEqual(len(selected), 936)
+        self.assertEqual(len(set((a["condition"], a["question"]) for a in selected)), 936)
+        for row in self.d["answers"]:
+            raw = docs[row["path"]][row["line"] - 1]
+            graph = docs[row["graph_path"]][row["graph_line"] - 1]
+            self.assertEqual((raw["condition"], raw["status"], raw["id"]),
+                             (graph["condition"], graph["outcome"], graph["id"]))
+            self.assertIn(json.loads(row["answer"]), raw["answers"])
+        for i, case in enumerate(self.d["cases"]):
+            group = self.d["answers"][i*30:(i+1)*30]
+            self.assertEqual({r["question"] for r in group}, {case["question"]})
+            self.assertEqual({r["family"] for r in group}, set(SUBSETS))
+            self.assertEqual(len(self.d["panel"]["graphs"][case["image"]]), 26)
+
+    def test_quoted_still_effect(self):
+        rows = self.source_table("experiments/015/replication/reports/test/conditions.tsv")
+        vals = {r["condition"]: (int(r["count"]), int(r["both"]), int(r["hit"])) for r in rows
+                if r["phase"] == "test" and r["view"] == "first" and r["scope"] == "all"}
+        self.assertEqual(len(vals), 36)
+        self.assertEqual([vals[k] for k in ("A-OQ-PQ", "A-OQD-PQ", "A-OG-PG", "A-OGD-PG")],
+                         [(60, 52, 14), (60, 57, 14), (60, 48, 6), (60, 58, 7)])
+
+    def test_quoted_grid_denominators(self):
+        cells = self.source_table("experiments/016/scope_grid/registration/design.tsv")
+        direct = self.source_table("reproduce/results/direct-edges.tsv")
+        self.assertEqual(len(cells), 72)
+        self.assertEqual(sum(int(x["frames"]) for x in cells), 432)
+        self.assertEqual(sum(int(x["n"]) for x in direct), 4752)
+        self.assertEqual(sum(int(x["hits"]) for x in direct), 0)
+        self.assertEqual(sum(int(x["n"]) for x in direct if x["group"] == "item_inside"), 1440)
+
+    def test_zip_and_local_records(self):
+        packages = {p["package"] for p in self.d["packages"]}
+        self.assertEqual(len(packages), len(source("archive_indices")))
+        self.assertEqual(len(source("archive_runs")), sum(r["source"] in packages for r in self.d["runs"]))
+        self.assertEqual(sum(int(x["summaries"]) for x in source("archive_indices")), len(source("archive_runs")))
+        self.assertFalse({r["source"] for r in self.d["runs"]} - packages - {"local", "no-summary"})
+        with self.assertRaises(ValueError):
+            record("experiments/016/runs/test/summary.json",
+                   b'{"logical_tasks":2,"states":{"planned":2},"outcomes":{"ok":1},"utc":"0"}', "local")
+
+    def test_cli(self):
+        def cli(*args):
+            stream = io.StringIO()
+            with redirect_stdout(stream):
+                query(args)
+            return stream.getvalue()
+        for command in (HERE / "METHOD.md").read_text(encoding="utf8").splitlines():
+            if command.startswith("python -X utf8 catalog/query.py "):
+                with self.subTest(command=command):
+                    self.assertGreater(len(cli(*shlex.split(command)[4:]).splitlines()), 1)
+        self.assertIn("A-OGD-PG", cli("--table", "experiments/015/replication/reports/test/conditions.tsv",
+                                      "--where", "view=first", "--where", "scope=all"))
+        self.assertIn("INDEPENDENT.md", cli("--guide", "add"))
+        self.assertIn("実験", cli("questions", "--search", "実験"))
+        rows = cli("answers", "--where", "question=p24-where", "--columns", "condition,answer")
+        self.assertEqual(len(list(csv.DictReader(io.StringIO(rows), delimiter="\t"))), 26)
+        with self.assertRaises(ValueError):
+            cli("studies", "--where", "typo=1")
+        with self.assertRaises(ValueError):
+            cli("--table", "../README.md")
+
+
+if __name__ == "__main__":
+    unittest.main()

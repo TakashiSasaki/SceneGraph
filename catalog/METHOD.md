@@ -1,0 +1,102 @@
+# カタログの見方と再生成
+
+[総目次](README.md) ｜ [問いと比較方法](questions.md) ｜ [収納の設問](cases.md) ｜ [収録版と件数](receipt.json)
+
+## 何を1件と数えるか
+
+- **問い**は知りたい内容です。**分析資料**は一つの比較や診断のまとまりです。実験番号とは異なり、同じ資料が複数の問いに出てきます。たどる順番は編集上の推奨です。
+- **文書**には計画、実測、未審査の記録、再集計、配布説明を含みます。主資料に付けた区分は読み始める目安です。「追試」には別の画像での再検証と、同じ保存データでの再現の両方があります。
+- **実行記録**の1行は特定時点の集計です。同じ実行の途中版と後続版、親と個別計時、共通の検出を使う複数の判定を重複して足しません。
+- **質問への判定**と、正解の物体・関係・時点・経路の数は別の単位です。1枚からいくつもの設問や候補枠が得られます。条件間の比較には同じ画像や収録、質問を対応付けて使います。
+
+### データの重複と限界
+
+1. 003〜014の多くと015の開発40枚は同じ画像を再利用します。開発8枚もその一部です。015の独立60枚と016の収納用品の別60枚は異なる評価です。指定の正例以外の辺を勝手に負例としません。
+2. 収納24枚のうち実写16枚の参照は部分的な仮記録です。合成8枚の台帳と分けます。写真内の直接の相手が合ったこと、指定された経路全段が合ったこと、現在の現物を保証できることは異なります。
+3. 収納の判定のうち検出専用4条件は、基本14方式の4条件と完全に同じでした。全24枚で元のグラフ96件、全36問で判定144件の一致を検査します。転用12方式を含めた **異なる26条件で936行** の [分析用判定](unique-answers.tsv) を優先してください。ほかの条件でも入力や検出候補を再利用しており、936独立例とはいえません。
+4. 複数の視点、同じ動画の隣接コマ、質問の言い換え、再採点や事後修復を独立試行にしません。動画の判定では、質問時刻以後の情報が使えたかを必ず区別します。
+5. 未実施、対象外、前段失敗、回答が打ち切られた場合、形式合格だが空の場合、位置や名称がずれた場合を分けます。実物の独立評価や人手審査の空欄はモデルの正誤に変換しません。[進捗](../experiments/PROGRESS.md) と [現物の確認票](../experiments/016/capture_plan/README.md) も参照してください。
+
+## 検索版を使う
+
+[HTMLを保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html) し、最近のChromeまたはEdgeで開きます。サーバーもPythonも不要です。選択中のタブが検索範囲です。複数の語は空白で区切るとすべてを含む項目に絞ります。「/」で検索欄に移動、Enterで先頭を表示。画面上の「TSV保存」は表示を絞った後の全行を書き出します。
+
+- 「問い」でテーマを選び、最初の報告から原表と関連文書に進みます。「原表・データ」ではファイル名や表の列名でも検索できます。「全ファイル」ではGitの完全なパスとblobを検索できます。
+- 「収納の設問」で参照と26条件の予測を切り替えます。参照には指定の経路または一覧に関係する枠を表示します。予測にはその条件の全候補を表示し、個々の枠を選べます。表示するのは保存済みの結果です。参照にない予測を自動的に誤り扱いしません。
+- 原画像を見たいときは [panel-images.zip](https://github.com/TakashiSasaki/SceneGraph/releases/download/evidence-panel-20261222/panel-images.zip) を取得し、展開せずに画面で選択します。ZIPのSHA-256と各画像のSHA-256を確認してから、端末内だけで画像を表示します。ファイルは送信しません。36問で使った画像は24枚で、[出典](../reproduce/releases/evidence-panel-20261222.md) と各画像の表示条件を確認できます。
+- 手元のリポジトリで画像を復元済みなら「手元で開く」で相対パスを使えます。単独で保存したHTMLでは「GitHub で開く」で収録時のコミットに移動します。表を開くときは `.gz` を展開する必要がある場合があります。GitHub上のHTMLファイル表示はソース表示です。
+- 原画なしでも質問、回答、関係、枠の位置が分かります。画像の追加取得は任意です。静止画の一般評価・動画・収納24枚の外にある個別の確認画面や大きな資料には、[個別の復元手順](../reproduce/ARCHIVES.md) が必要です。
+
+## 最小限の読み込みで分析する
+
+リポジトリ直下でPython 3.11以降を使います。カタログの検索にモデルやGPUは使いません。Gitの原表を読む場合は [収録コミット](src/revision.txt) が手元に必要です。浅い取得で履歴が欠ける場合はリポジトリの履歴も取得してください。
+
+~~~powershell
+# 調べたいテーマを検索し、比較順とファイル名を得る
+python -X utf8 catalog/query.py questions --search DINO --columns id,question
+python -X utf8 catalog/query.py --guide add
+python -X utf8 catalog/query.py routes --where question=nested --columns rank,study,primary
+
+# 独立60枚で、DINO候補の置換・追加を同じ判定器で比較
+python -X utf8 catalog/query.py --table experiments/015/replication/reports/test/contrasts.tsv --where view=first --where scope=all --where primary=1 --columns base,other,count,before,after,gain,loss,lower,upper
+
+# 両端と有向関係の回収、失敗を条件別に見る
+python -X utf8 catalog/query.py --table experiments/015/replication/reports/test/conditions.tsv --where view=first --where scope=all --columns condition,models,count,both,hit,forward_only,bidirectional,empty,failed
+
+# 多段収納の実際の設問から元のグラフ・判定の行へ
+python -X utf8 catalog/query.py cases --where scene=nested --columns question,medium,ja
+python -X utf8 catalog/query.py answers --where question=p24-where --columns condition,graph_status,answer_status,path,line,graph_line
+
+# 同一質問で条件と候補の出し方を比較する
+python -X utf8 catalog/query.py --table experiments/016/still_storage/search/reports/current/cases.tsv.gz --where question=p24-where --where family=all --where policy=top1 --columns family,condition,outcome,target,first,full
+
+# 合成3Dの倉庫で質問別の結果を見る
+python -X utf8 catalog/query.py --table reproduce/inventory/render-v1/questions.tsv.gz --where scene=warehouse --where form=queries --limit 5
+python -X utf8 catalog/query.py runs --search box-requery --columns source,path,utc,finished,tasks,open,ok
+~~~
+
+`--where` は列の完全一致、`--search` は部分一致で、複数指定時はANDです。該当行のない場合は見出しだけになります。原表の絞り込みは [登録された資料](tables.tsv) のうちTSV・CSV・JSONLとそのgzip形式に対応します。複雑なJSONは対応する報告内の定義を確認してください。
+
+## 機械可読の索引
+
+|ファイル|キーと用途|
+|---|---|
+|[問い](src/questions.tsv)・[資料](src/studies.tsv)・[対応](routes.tsv)|`question → rank → study`。最初に読む資料と実験番号を引く。文書とデータのリストは空白区切り|
+|[文書](docs.tsv)・[主要な原表と資料](tables.tsv)|報告・関連文書の正確なパス。CSV/TSVは見出しを除く行数と列、JSONLは行数と先頭のキー。Git上の3 MB未満の表が対象。空欄相当の `-` は未計測|
+|[全ファイル](files.tsv.gz)|収録時のパス、Git blob、サイズ、対応資料。`document` と `direct` は明示した対応。`directory` と `series` は近くの資料や実験全体を案内するだけで、個々のファイルがその分析で使われた保証はない|
+|[収納の設問](cases.tsv)・[重複除外](unique-answers.tsv)・[全掲載行](answers.tsv)|`question` と `condition` で対応付ける。後者は `family` も必要。`duplicate_of=all` は再掲。`line` と `graph_line` はそれぞれの圧縮JSONLを展開したときの1始まりの行番号。`answer` は保存時の判定オブジェクト|
+|[実行一覧](runs.tsv)・[公開分](src/archive_runs.tsv)・[手元の固定記録](src/workstation_runs.tsv)|実行別の `summary.json` を時点とハッシュで区別。公開ZIPの行は `source` から [配布一覧](packages.tsv) の `package` に結合|
+|[ZIPの検査記録](src/archive_indices.tsv)・[配布一覧](packages.tsv)|公開ファイルと展開時の大きさ、リリース、グループ、SHA-256。グループ間で同じZIPを参照するため重複に注意。関連ZIPは手順全体の依存一覧とは異なる|
+|[過去の条件台帳](../reproduce/inventory/evidence-field-order-20261226/conditions.tsv)|015の717行・016の501行。当時の計画と状態を参照するための固定版。後続の進捗を遡及して書き換えない|
+
+### 実行の所在と件数を解釈する
+
+- Gitの収録対象は指定コミットの `experiments/` と `reproduce/` 配下全体です。空の記録用テンプレートと索引自身は対象から外しています。001〜014は各実験の保存ファイル、015・016はこれに加えて実行台帳や公開ZIPをたどれます。全ファイルのうち分析の入口として選んだものが原表・資料の一覧です。
+- 配布ZIPの全 `index.json` の件数と展開サイズを確認し、共通スキーマの `summary.json` を内容の照合値から読みました。同名でも内容の違う記録は残します。計時の `conditions/` は親集計に含まれる個別実行です。ZIPにこの形式の集計がなくても、画像や別形式の結果が入ることがあります。
+- 作業端末の015・016の標準実行先と各補助試験の `runs/` を調査しました。SHA-256が公開集計と一致したものは [実行一覧](runs.tsv) では公開側を優先します。`local` は同じ集計の公開を確認できなかった時点の記録です。`no-summary` は実行設定があり共通集計がない記録です。これだけで失敗、停止、未公開のいずれも断定できません。ローカルの重み、画像キャッシュ、全ログや任意の一時ファイルを網羅したものではありません。
+- `tasks` は論理要求数、`attempts` は実試行数です。`finished`、`reused`、`upstream_failed`、その他の状態 `open` の和が論理要求数です。別の軸で `ok`、`invalid`、`truncated`、保留を含む `other` の和も同じです。二つの軸を合算しません。公開集計が一致しても、外部モデルやライセンス付き元動画が同梱されている意味ではありません。
+
+## 再構築と更新
+
+~~~powershell
+# 保存した時点を検査。元の実験ファイルを書き換えない
+python -B -X utf8 catalog/build.py --check
+python -B -X utf8 -m unittest discover -s catalog -p "test_*.py"
+# HEADに新しい実験ファイルが入ったかも確認
+python -B -X utf8 catalog/build.py --check --current
+~~~
+
+標準ライブラリとGitだけを使います。検査はGit上の固定版と収録済みの小さな台帳から再現できます。公開画像やZIPをすべて取得する必要はありません。`receipt.json` のgzip出力のハッシュは展開した内容を対象にします。HTMLは埋め込んだ圧縮部分を展開してからそれ以外の部分とともに照合します。
+
+新しい実験を取り込むときは、結果を先にコミットし、追加された報告・原表を `src/studies.tsv` と `src/questions.tsv` に関連付けます。各文書の登録先は一つにして、必要なだけ複数の問いから参照します。実行名と配布ファイルの分類は [実行の対応](src/run_routes.tsv) と [ZIPの対応](src/zip_routes.tsv) を確認します。
+
+~~~powershell
+# 新しい公開データを含むZIP一式がある場合。--write を外すと照合だけ
+python -B -X utf8 catalog/capture.py --archives .local/evidence --hash-zips --write
+# 元の実行端末で、手元の実行状態も更新したい場合だけ
+python -B -X utf8 catalog/capture.py --local --write
+python -B -X utf8 catalog/build.py --refresh HEAD
+python -B -X utf8 catalog/build.py --check --current
+~~~
+
+実行中の台帳は記録時刻が揃わないことがあります。新しい集計は公開用の固定版と比較し、差がある場合にどちらを分析するか決めます。過去のカタログの版はGitのコミットでたどれます。

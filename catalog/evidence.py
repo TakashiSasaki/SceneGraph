@@ -1,0 +1,346 @@
+"""Read immutable evidence and construct the cross-references used in all views."""
+import csv
+import fnmatch
+import gzip
+import io
+import json
+import re
+import subprocess
+from collections import Counter, defaultdict
+from pathlib import Path, PurePosixPath
+
+from capture import HERE, ROOT
+
+GITHUB = "https://github.com/TakashiSasaki/SceneGraph"
+BASE = "experiments/016/still_storage/"
+LEDGER = "reproduce/inventory/evidence-field-order-20261226/conditions.tsv"
+SCENES = {
+    "shelf": "棚", "crowded": "多数の物が入った箱", "room": "部屋", "desk": "机",
+    "books": "本棚", "warehouse": "倉庫", "boxes": "複数の箱", "nested": "多段収納",
+}
+SCENE_3D = {"crowded": "box", "books": "bookshelf"}
+SUBSETS = {"all": "基本14方式", "detector": "検出4方式", "transfer": "転用12方式"}
+KINDS = {"where": "所在", "list": "一覧", "unknown": "中身不明"}
+
+
+def check(test, reason):
+    if not test:
+        raise ValueError(reason)
+
+
+def read_tsv(raw):
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), delimiter="\t"))
+
+
+def source(name):
+    return read_tsv((HERE / "src" / (name + ".tsv")).read_bytes())
+
+
+def compact(x):
+    return json.dumps(x, separators=(",", ":"), ensure_ascii=False)
+
+
+def git(*args, data=None):
+    return subprocess.check_output(["git", *args], input=data, cwd=ROOT)
+
+
+def series(path):
+    parts = path.split("/")
+    return parts[1] if parts[0] == "experiments" and len(parts) > 2 else parts[0]
+
+
+def tree(rev):
+    files = {}
+    for row in git("ls-tree", "-rlz", rev, "--", "experiments", "reproduce").split(b"\0"):
+        if not row:
+            continue
+        info, path = row.decode("utf-8").split("\t", 1)
+        _, typ, blob, size = info.split()
+        check(typ == "blob", path)
+        files[path] = dict(path=path, series=series(path), bytes=int(size), git_blob=blob)
+    check({f"{i:03}" for i in range(1, 17)} | {"experiments", "reproduce"}
+          == {x["series"] for x in files.values()}, "check series coverage")
+    return files
+
+
+def batch(files, names):
+    names = sorted(set(names))
+    ids = [files[p]["git_blob"] for p in names]
+    raw = io.BytesIO(git("cat-file", "--batch", data=("\n".join(ids) + "\n").encode("ascii")))
+    result = {}
+    for path, blob in zip(names, ids):
+        head, typ, size = raw.readline().decode().split()
+        check(head == blob and typ == "blob", f"Git read failed {path}")
+        content = raw.read(int(size))
+        check(len(content) == files[path]["bytes"] and raw.read(1) == b"\n", path)
+        result[path] = gzip.decompress(content) if path.endswith(".gz") else content
+    return result
+
+
+def records(entries, strict=True):
+    out = {}
+    for row in entries:
+        key = row["id"]
+        check(key not in out and re.fullmatch("[a-z0-9-]+", key), key)
+        check(not strict or (all(row.values()) and None not in row), f"invalid line {key}")
+        out[key] = row
+    return out
+
+
+def crosswalk(files):
+    qs = records(source("questions"))
+    studies = records(source("studies"))
+    by_doc, by_table, folders = {}, defaultdict(list), defaultdict(set)
+    for key, s in studies.items():
+        s["docs"] = [s["primary"]] + ([] if s["also"] == "-" else s["also"].split())
+        s["tables"] = s["tables"].split()
+        s["questions"] = []
+        for p in s["docs"]:
+            check(p in files and p.endswith(".md") and p not in by_doc, f"unmatched or duplicate {p}")
+            check(s["series"] == series(p), f"wrong series {p}")
+            by_doc[p] = key
+            folders[p.rsplit("/", 1)[0]].add(key)
+        for p in s["tables"]:
+            check(p in files and not p.endswith(".md"), f"missing data {p}")
+            by_table[p].append(key)
+    diff = set(by_doc) ^ {p for p in files if p.lower().endswith(".md")}
+    check(not diff, f"documents to review: {sorted(diff)}")
+    for key, q in qs.items():
+        q["studies"] = q["studies"].split()
+        check(len(q["studies"]) == len(set(q["studies"])) > 0, key)
+        for name in q["studies"]:
+            check(name in studies, f"{key}: undefined reference {name}")
+            studies[name]["questions"].append(key)
+    check(all(s["questions"] for s in studies.values()), "unlinked study")
+    for p, row in files.items():
+        if p in by_doc:
+            mode, ids = "document", [by_doc[p]]
+        elif p in by_table:
+            mode, ids = "direct", by_table[p]
+        else:
+            d = p.rsplit("/", 1)[0]
+            while d and d not in folders:
+                d = d.rpartition("/")[0]
+            ids = sorted(folders[d])
+            # A nearby document is a navigation hint only. At broad roots
+            # prefer a series entry point to dozens of unrelated references.
+            mode = "directory"
+            root = {"experiments/015": "overview", "experiments/016": "search",
+                    "experiments": "status", "reproduce": "archive"}
+            if d in root:
+                ids, mode = [root[d]], "series"
+            if not ids:
+                ids = [next(k for k, s in studies.items() if s["series"] == series(p))]
+                mode = "series"
+        row.update(studies=" ".join(ids), match=mode,
+                   extension="".join(PurePosixPath(p).suffixes[-2:]) if p.endswith(".gz")
+                   else PurePosixPath(p).suffix or "-")
+    return qs, studies, by_doc, by_table
+
+
+def read_documents(blobs, by_doc, by_table, studies):
+    docs = []
+    for path, key in sorted(by_doc.items()):
+        text = blobs[path].decode("utf-8-sig")
+        title = next((v[2:].strip() for v in text.splitlines() if v.startswith("# ")), "")
+        title = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", title).replace("\t", " ").strip()
+        if path.startswith("reproduce/releases/") or not title:
+            title = PurePosixPath(path).stem
+        docs.append(dict(study=key, series=series(path), role="主資料" if studies[key]["primary"] == path
+                         else "関連", title=title, path=path))
+    meta = []
+    for path, keys in sorted(by_table.items()):
+        fields, n = "-", "-"
+        if path in blobs:
+            if path.removesuffix(".gz").endswith((".tsv", ".csv")):
+                stream = io.StringIO(blobs[path].decode("utf-8-sig"), newline="")
+                rows = csv.reader(stream, delimiter="\t" if ".tsv" in path else ",")
+                cols = next(rows)
+                fields = " ".join(cols) if not any("\n" in x for x in cols) else "-"
+                n = sum(1 for row in rows if row)
+            elif path.removesuffix(".gz").endswith(".jsonl"):
+                n = sum(1 for row in blobs[path].splitlines() if row)
+                row = json.loads(blobs[path].split(b"\n", 1)[0])
+                fields = " ".join(row.keys()) if isinstance(row, dict) else "-"
+        meta.append(dict(studies=" ".join(keys), path=path, rows=n, fields=fields or "-"))
+    return docs, meta
+
+
+def get_cases(blobs):
+    photos = records((json.loads(x) for x in blobs[BASE + "panel/catalog.jsonl"].splitlines()), strict=False)
+    questions = records((json.loads(x) for x in blobs[BASE + "evaluation/queries.jsonl"].splitlines()), strict=False)
+    check(len(photos) == 24 and Counter(p["scene"] for p in photos.values()) ==
+          Counter({k: 3 for k in SCENES}), "scene coverage changed")
+    check(Counter(x["kind"] for x in questions.values()) == {"where": 24, "list": 10, "unknown": 2},
+          "check changes to query design")
+    cases, details, seen = [], [], set()
+    for qid, q in questions.items():
+        photo = photos[q["image"]]
+        scene = photo["scene"]
+        cases.append(dict(question=qid, image=photo["id"], scene=scene, scene_3d=SCENE_3D.get(scene, scene),
+                          medium=photo["medium"], kind=q["kind"], ja=q["ja"], source=photo["source"],
+                          reference=compact({k: v for k, v in q.items() if k not in ("ja", "image", "kind", "id")})))
+    for family, expected in zip(SUBSETS, (14, 4, 12)):
+        n = Counter()
+        path = BASE + "reports/" + family + "/details.jsonl.gz"
+        for line, data in enumerate(blobs[path].splitlines(), 1):
+            g = json.loads(data)
+            photo = photos[g["id"]]
+            check((g["scene"], g["medium"]) == (photo["scene"], photo["medium"]), f"{path}:{line}")
+            for a in g["answers"]:
+                qid = a["id"]
+                key = (qid, family, g["condition"])
+                check(key not in seen and questions[qid]["image"] == g["id"], f"inconsistent case {key}")
+                n[qid] += 1
+                seen.add(key)
+                details.append(dict(question=qid, family=family, condition=g["condition"],
+                                    graph_status=g["status"], answer_status=a["status"],
+                                    path=path, line=line, answer=compact(a)))
+        check(n == Counter({k: expected for k in questions}), f"incomplete cases {family}")
+    return cases, details
+
+
+def graphs(blobs, cases, answers, files):
+    # Keep provenance even for the four R2 conditions printed twice.
+    inputs = {x["id"]: x for x in map(json.loads, blobs[BASE + "panel/inputs.jsonl"].splitlines())}
+    photos = {x["id"]: x for x in map(json.loads, blobs[BASE + "panel/catalog.jsonl"].splitlines())}
+    ref = {x["id"]: x for x in map(json.loads, blobs[BASE + "evaluation/reference.jsonl"].splitlines())}
+    check(set(inputs) == set(photos) == set(ref), "incomplete reference set")
+    ranges = {p["sha256"]: p for p in source("photo_ranges")}
+    check(set(ranges) == {p["sha256"] for p in inputs.values()}, "image offsets")
+    per_image = {}
+    for image, f in inputs.items():
+        nodes = ref[image]["nodes"]
+        check(".." not in f["path"].split("/") and
+              re.fullmatch(r"(?:\.local/data|experiments/016/\.local)/[A-Za-z0-9._/-]+\.(?:jpg|png)", f["path"]),
+              f["path"])
+        credits = "experiments/016/" + photos[image]["credits"]
+        check(credits in files, credits)
+        per_image[image] = dict(path=f["path"], sha256=f["sha256"], credits=credits,
+                                basis=ref[image]["edge_basis"], size=photos[image]["size"],
+                                offset=int(ranges[f["sha256"]]["offset"]), length=int(ranges[f["sha256"]]["length"]),
+                                nodes={k: [n["name"], n["bbox"]] for k, n in nodes.items()})
+    for row in cases:
+        photo = per_image[row["image"]]
+        row.update(path=photo["path"], sha256=photo["sha256"], credits=photo["credits"])
+        target = json.loads(row["reference"])
+        keys = target.get("path") or [target["anchor"], *target.get("members", [])]
+        check(all(k in photo["nodes"] for k in keys), row["question"])
+    models, indexed = {}, {}
+    for family, path in GRAPH_FILES.items():
+        for line, raw in enumerate(blobs[path].splitlines(), 1):
+            g = json.loads(raw)
+            image, name = g["id"], g["condition"]
+            check(g["image"] == inputs[image]["sha256"], f"wrong image {path}:{line}")
+            k = image, name
+            check((family == "detector") == (k in models), f"unexpected repetition {k}")
+            if family == "detector":
+                check(models[k] == g, f"detector input changed {k}")
+            models[k] = g
+            indexed[(family, *k)] = (path, line, g["outcome"])
+    unique = {}
+    image_ids = {c["question"]: c["image"] for c in cases}
+    for a in answers:
+        image = image_ids[a["question"]]
+        path, line, status = indexed[a["family"], image, a["condition"]]
+        check(a["graph_status"] == status, a["question"])
+        a.update(graph_path=path, graph_line=line, duplicate_of="-")
+        key = a["question"], a["condition"]
+        if key in unique:
+            first = unique[key]
+            check(a["family"] == "detector" and first["family"] == "all" and
+                  a["answer"] == first["answer"], f"answer mismatch {key}")
+            a["duplicate_of"] = "all"
+        else:
+            unique[key] = a
+    check(len(unique) == 936 and len(models) == 624, "check detector overlap")
+    prediction = {}
+    for (image, name), g in models.items():
+        nodes = {n["id"]: [n["label"], n["bbox"]] for n in g["nodes"]}
+        check(len(nodes) == len(g["nodes"]), f"duplicate ID {image} {name}")
+        edges = [[e["subject_id"], e["predicate"], e["object_id"]] for e in g["edges"]]
+        check(all(s in nodes and o in nodes for s, _, o in edges), f"bad edges {image} {name}")
+        prediction.setdefault(image, {})[name] = dict(nodes=nodes, edges=edges)
+    return dict(photos=per_image, graphs=prediction)
+
+
+GRAPH_FILES = {"all": BASE + "baseline/all/graphs.jsonl.gz",
+               "detector": BASE + "baseline/detector/graphs.jsonl.gz",
+               "transfer": BASE + "reports/transfer/graphs.jsonl.gz"}
+
+
+def assigned(path, rules):
+    for rule in rules:
+        if any(part in path for part in rule["path_parts"].split()):
+            return rule["study"]
+    raise ValueError(f"Unclassified run {path}")
+
+
+def run_data(assets, studies):
+    catalog = assets["files"]
+    counters = source("archive_indices")
+    history = source("archive_runs")
+    local = source("workstation_runs")
+    groups = assets["groups"]
+    check(sorted(x["package"] for x in counters) == sorted(catalog), "refresh ZIP index")
+    for entry in counters:
+        name = entry["package"]
+        check(entry["archive_sha256"] == catalog[name]["sha256"] and
+              int(entry["files"]) == catalog[name]["files"] and
+              int(entry["summaries"]) == sum(s["source"] == name for s in history), name)
+    by_sha, mapping = defaultdict(set), defaultdict(set)
+    for row in history:
+        check(row["source"] in catalog, row["source"])
+        by_sha[row["sha256"]].add(row["source"])
+    for rule in source("zip_routes"):
+        for pattern in rule["packages"].split():
+            for name in fnmatch.filter(list(catalog), pattern):
+                mapping[name].update(rule["studies"].split())
+    rules = source("run_routes")
+    runs = []
+    for d in history + local:
+        study, sha = assigned(d["path"], rules), d["sha256"]
+        check(study in studies, study)
+        if d["source"] in catalog:
+            mapping[d["source"]].add(study)
+        if sha != "-":
+            check(sum(int(d[k]) for k in ("finished", "reused", "upstream_failed", "open")) ==
+                  int(d["tasks"]), d["path"])
+            check(sum(int(d[k]) for k in ("ok", "invalid", "truncated", "other")) ==
+                  int(d["tasks"]), d["path"])
+        if d["source"] in ("local", "no-summary") and sha in by_sha:
+            # The same summary can be published under a replay prefix.
+            continue
+        runs.append(dict(study=study, **d))
+    packages = []
+    for name, a in sorted(catalog.items()):
+        check(mapping[name] and mapping[name] <= set(studies), f"Unassigned {name} {mapping[name]}")
+        packages.append(dict(package=name, release=a["release"], files=a["files"], bytes=a["bytes"],
+                             expanded=a["expanded"], studies=" ".join(sorted(mapping[name])),
+                             groups=" ".join(k for k, v in groups.items() if name in v) or "-",
+                             sha256=a["sha256"]))
+    return sorted(runs, key=lambda x: (x["study"], x["path"], x["utc"])), packages
+
+
+def make(rev):
+    files = tree(rev)
+    qs, studies, by_doc, by_table = crosswalk(files)
+    needed = set(by_doc) | {LEDGER, "reproduce/assets.json", BASE + "panel/catalog.jsonl",
+                             BASE + "evaluation/queries.jsonl"}
+    needed.update(BASE + "reports/" + f + "/details.jsonl.gz" for f in SUBSETS)
+    needed.update(p for p in by_table if p.removesuffix(".gz").endswith((".csv", ".tsv", ".jsonl"))
+                  and files[p]["bytes"] < 3_000_000)
+    needed.update(GRAPH_FILES.values())
+    needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
+    blobs = batch(files, needed)
+    docs, meta = read_documents(blobs, by_doc, by_table, studies)
+    cases, details = get_cases(blobs)
+    panel = graphs(blobs, cases, details, files)
+    assets = json.loads(blobs["reproduce/assets.json"])
+    runs, packages = run_data(assets, studies)
+    conditions = read_tsv(blobs[LEDGER])
+    check(all(c["evidence"] in files for c in conditions), "missing ledger")
+    check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
+    return dict(revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
+                docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
+                conditions=conditions, files=list(files.values()))

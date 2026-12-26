@@ -1,0 +1,617 @@
+# 問いごとの分析手順
+
+[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 2cf95e78](https://github.com/TakashiSasaki/SceneGraph/tree/2cf95e781d44b4c0de031636c167725b51ffcb10)
+
+順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。リンク先で実際の結果、指標、追加のデータを確認できます。
+
+## 場面から探す
+
+<a id="shelf"></a>
+
+### 棚の何段目にどの瓶や容器があるか
+
+p01〜p03 で紫のラベル、赤い蓋、P7を比較する。
+
+**最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
+
+写真ごとに対象の枠が合うか、棚板との向きが合うか、経路全段が残るかを順に見る。
+
+**解釈の範囲**　同じ種類の別の瓶も候補になる。段が正しくても対象物を取り違えていないか画像で確認。
+
+**関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [写真を指定せず全24枚から所在を探す](series/016.md#across) → [棚・箱・本の実写56枚で DINO の検出を比較](series/016.md#photos) → [別の実写60枚でも検出方法の順位が保たれるか](series/016.md#replica)
+
+<a id="crowded"></a>
+
+### 箱に多数の物が重なっていても、何個どこにあるか
+
+実写の同型品6枚では46個体に枠が当たった一方で候補は109枠あり、個数一致は0枚。
+
+**最初に開く資料**　[実験016 実写の箱で同型品と重なった日用品の位置・数を数える](../experiments/016/bin_media/RESULTS.md) ／ [details.jsonl](../experiments/016/bin_media/reports/bin-armbench-v1/details.jsonl)
+
+p04〜p06 と実写30枚から始め、別20配置・合成32枚で個体の回収、余分な枠、個数一致を分ける。
+
+**解釈の範囲**　同じ配置の別視点と独立した配置を区別。密度の違う資料を一つの率にまとめない。
+
+**関連する分析**　[実写の箱で同型品と重なった日用品の位置・数を数える](series/016.md#bin) → [DINO の既存候補から重複を抑えて数え直す](series/016.md#count) → [WISDOM の別20配置で直接個数と検出を照合](series/016.md#count-repeat) → [直接回答、位置検出、グラフからの個数](series/016.md#count-graph) → [個数を候補上限に使う効果と親箱の辺での脱落](series/016.md#count-cap) → [20点以上が重なる箱で個数・位置を比較](series/016.md#dense) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel)
+
+<a id="room"></a>
+
+### 部屋のどこに何があり、移動したか
+
+p07〜p09 の花瓶、ホワイトボード、小箱で位置と隣接・支持関係を確認。
+
+**最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
+
+静止画の直接の相手を見た後、合成の room で視点変更と物の移動を対応付ける。
+
+**解釈の範囲**　画像上の左右や近さと、部屋の座標や収納関係を区別。一定期間の実室内での保証は未確認。
+
+**関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [物品の候補を1件から3件に増やす](series/reproduce.md#location) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines) → [撮り直しで変わったのは視点か物の配置か](series/016.md#revisit) → [3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render) → [合成3Dの8場面24配置で物品・収納履歴を評価](series/016.md#synthetic) → [最後に見た写真から収納先までたどる](series/016.md#continuity)
+
+<a id="desk"></a>
+
+### 雑多な机の上の小物を個別に見つけられるか
+
+p10〜p12 のノートPC、キーボード、携帯電話で検出から案内まで追う。
+
+**最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
+
+写真内の重複した机や候補の統合前後を確認。TUMの映像は再確認できるコマと質問の対応から見る。
+
+**解釈の範囲**　机の候補を一つにまとめることと正しい品を選ぶことを別集計にする。
+
+**関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local)
+
+<a id="books"></a>
+
+### 本棚で書名、巻号、右隣の本まで探せるか
+
+開発8枚24問には「2」だけでは区別できない別の書名がある。
+
+**最初に開く資料**　[実験016 巻号の位置はグラフに残るか、周囲の語で絞れるか](../experiments/016/book_graphs/README.md) ／ [summary.tsv](../experiments/016/book_graphs/reports/summary.tsv)
+
+p13〜p15 と本棚専用資料で、背表紙の検出、文字の読み取り、候補の順位、隣の本まで順に比較。
+
+**解釈の範囲**　写真が合っても巻号を読めたとは限らない。指定語の位置と同点も調べる。
+
+**関連する分析**　[巻号の位置はグラフに残るか、周囲の語で絞れるか](series/016.md#book-graph) → [本棚の書名、巻号、ケースの印字で検索](series/016.md#book) → [DINO の切り出しと正解位置で文字の読み取りを比較](series/016.md#book-read) → [同種の本から指定の巻を選べるか](series/016.md#labels) → [写真を指定せず全24枚から所在を探す](series/016.md#across) → [1秒ごとの実写動画検索に OCR を加える](series/016.md#video-ocr)
+
+<a id="warehouse"></a>
+
+### 倉庫のコンテナと中身をどこまで記録できるか
+
+実写LOCOは6枚299枠・12問。p16 と p17 には中身を特定できるかを問う設問もある。
+
+**最初に開く資料**　[実験016 実写の倉庫ラックでコンテナ・パレットの位置と個数](../experiments/016/rack_eval/reports/gpu/REPORT.md) ／ [questions.jsonl](../experiments/016/rack_eval/reports/gpu/questions.jsonl)
+
+積み荷は位置、分類、個数の順に比較。中身の追跡は p18 と合成 warehouse の視点追加および収納履歴を使う。
+
+**解釈の範囲**　閉じた実物の中身は外観だけで断定できない。実写の外枠と合成の経路は別に報告。
+
+**関連する分析**　[実写の倉庫ラックでコンテナ・パレットの位置と個数](series/016.md#rack) → [倉庫写真の分割と小さい荷物の検出](series/016.md#rack-tile) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline)
+
+<a id="boxes"></a>
+
+### どの箱に何が入っているか、似た箱を区別できるか
+
+p19〜p21 で赤い菓子、曲がった金具、P7の直接の親を確認。
+
+**最初に開く資料**　[追試・追加分析 物品を列挙した候補が正しい所在案内につながるか](../reproduce/cases/location/inventory/links/RESULTS.md) ／ [trials.tsv](../reproduce/cases/location/inventory/links/trials.tsv)
+
+質問対象と相手が両方提示されたか、正しい相手と向きを選んだかを追い、候補を増やした効果を比較。
+
+**解釈の範囲**　箱があった場所、最後に見た中身、今の中身は異なる。全箱の在庫は一覧設問で別に検証。
+
+**関連する分析**　[物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [物品の候補を1件から3件に増やす](series/reproduce.md#location) → [両モデルの合意と物品・収納先の候補被覆](series/016.md#agree) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)
+
+<a id="nested"></a>
+
+### 多段の入れ子で物品から内箱・外箱までたどれるか
+
+合成6枚の72条件では全432グラフ中44件が完成。未完成も含め指定の直接辺は延べ0/4,752、2段は0/2,304。
+
+**最初に開く資料**　[追試・追加分析 入れ子収納で中身から直接の親箱まで残ったか](../reproduce/DIRECT_EDGES.md) ／ [direct-edges.tsv](../reproduce/results/direct-edges.tsv)
+
+p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこで途切れたかを確認。開封動画で別途照合。
+
+**解釈の範囲**　分母には同じ関係の繰り返しを含む。独立した数千個の物品を調べた結果として扱わない。
+
+**関連する分析**　[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [入れ子収納の全72条件をどう比較するか](series/016.md#grid) → [箱・中身を見つけ、同じ判定に入れられたか](series/016.md#grid-items) → [P7 ボトルと親箱を同時に見せたらどうなるか](series/reproduce.md#p7) → [P7 の入れ物を主語・目的語の順で取り違えるか](series/reproduce.md#p7-order) → [物品列挙・局所検出・関係確認を分けた段階方式](series/016.md#stage) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle) → [開封・包み・下段を日本語で探す](series/016.md#nested)
+
+## 静止画とモデル
+
+<a id="still"></a>
+
+### 静止画1枚から作ったシーングラフを何で比較するか
+
+一般の実写は015の独立60枚、収納の案内は016の24枚から始める。
+
+**最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
+
+1枚1正例の両端と有向辺は同じ画像の増減で比較。収納は対象、直接の相手、全段、一覧の指標を使い分ける。
+
+**解釈の範囲**　開発8枚は40枚に含まれる。実験番号をまたいで分母を加算しない。
+
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [一般画像で選んだ方式が収納写真で通用するか](series/016.md#transfer) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [固定36条件の動作確認、開発8枚・40枚と分離監査](series/015.md#batches) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev)
+
+<a id="qwen"></a>
+
+### Qwen 単体のどの作り方を比べるか
+
+独立60枚の conditions 表で models=Q を選ぶ。X01〜X12の詳細は単体追加表で読む。
+
+**最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
+
+直接出力、列挙からの関係判定、ペアごとの質問、自由記述を分ける。失敗、両端、正方向の一致、時間を並べる。
+
+**解釈の範囲**　4Bと35Bの比較には系列や量子化の差がある。正解枠を使う対照を単体の通常推論に含めない。
+
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [Qwen4 35B Q2_K と Qwen3-VL 4B Q4_K_M](series/007.md#qsize) → [候補の取りこぼしと関係の失敗を切り分ける](series/004.md#follow) → [全景と2〜4物体の切り出し](series/008.md#crop) → [関係列挙と述語・方向別の質問](series/009.md#yesno)
+
+<a id="gemma"></a>
+
+### Gemma 単体で枠と関係のどちらに改善の余地があるか
+
+独立60枚は models=G で抽出。013は指定80物体での枠の基準。
+
+**最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
+
+単体の関係の向きと空出力を見て、反復の抑制、品名の長さ、判定打ち切りの影響を同じ入力で確認。
+
+**解釈の範囲**　形式合格と物品が記録されたことを分ける。反復した例だけの救済率を全体に当てはめない。
+
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [Gemma 4 E4B・Qwen・DINO の枠を比較](series/013.md#three) → [品名を短く指定すると見落としは減るか](series/reproduce.md#brief) → [反復ペナルティで収納先の検出は良くなるか](series/reproduce.md#penalty-panel) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [Gemma の物品名の反復を抑える](series/016.md#retry)
+
+<a id="dino"></a>
+
+### Grounding DINO 単独で何が分かるか
+
+物体の検出、位置規則で辺を作ったグラフ、名前を使う検索を別に読む。
+
+**最初に開く資料**　[実験015 Grounding DINO 単独の検出とグラフ化](../experiments/015/DEV40_DETECTOR.md) ／ [dev40-v1-detector.json](../experiments/015/measurements/dev40-v1-detector.json)
+
+一般の開発40枚と収納用品56枚で検出を調べ、別の60枚と収納24枚で語彙、位置、種類、見逃しを追う。
+
+**解釈の範囲**　ここでのDINOは Grounding DINO Tiny。規則で付けた関係は検出器自体が回答した関係と分ける。
+
+**関連する分析**　[Grounding DINO 単独の検出とグラフ化](series/015.md#dino) → [DINO の閾値、候補上限、局所再検出の効果](series/015.md#detector) → [棚・箱・本の実写56枚で DINO の検出を比較](series/016.md#photos) → [別の実写60枚でも検出方法の順位が保たれるか](series/016.md#replica) → [DINO の照会語と規則で収納関係を増やす](series/016.md#vocab) → [登録語の選び方と日本語検索への影響](series/016.md#lexical) → [家庭用品の枠・名称・検索を通した再集計](series/reproduce.md#house)
+
+<a id="add"></a>
+
+### DINO を足すと Qwen や Gemma の何が改善するか
+
+独立60枚で両端はQwen 52→57、Gemma 48→58。指定関係は14→14、6→7。
+
+**最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
+
+判定器を固定し、候補を置換する比較と候補を追加する比較を分ける。増減、逆向き併記、区間、追加費用も確認。
+
+**解釈の範囲**　各画像の選定正例1件に限定。辺全体の適合率や収納検索の成功率を示す値ではない。
+
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [追加した単体・併用方式の比較と費用](series/015.md#extra) → [Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links)
+
+<a id="all-models"></a>
+
+### 3モデル全7通りで物品と収納先を両方見つけられるか
+
+収納の実写16問でDINOにQwenを加えると、両端を検出できた写真は7→9、選択肢に入った写真は6→7。
+
+**最初に開く資料**　[追試・追加分析 Qwen・Gemma・DINO の単独と全7組で検出](../reproduce/cases/location/inventory/RESULTS.md) ／ [totals.tsv](../reproduce/cases/location/inventory/totals.tsv)
+
+同じ写真で候補生成と選択までを追い、全7組の検出と判定モデルごとの結果を対応付ける。
+
+**解釈の範囲**　候補の組み合わせと後段で関係を決めたモデルを別々に記録。3モデル合流での改善は一律には認められない。
+
+**関連する分析**　[Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [物品の候補を1件から3件に増やす](series/reproduce.md#location) → [両モデルの合意と物品・収納先の候補被覆](series/016.md#agree) → [Qwen・Gemma の列挙で DINO の物品候補を絞る](series/016.md#fusion) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor)
+
+<a id="relay"></a>
+
+### Qwen と Gemma のどちらが説明を書き、どちらが辺を選ぶべきか
+
+014は40枚・1,102候補組。直接判定、全景記述、組別の記述からの抽出を比較できる。
+
+**最初に開く資料**　[実験014 Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md) ／ [analysis_v2.json](../experiments/014/analysis_v2.json)
+
+候補を揃え、記述側と抽出側の一方だけを変える。出力が途切れた件数と最終回収を両方示す。
+
+**解釈の範囲**　固定したQwen候補に基づく。自由文そのものの意味の判定は人手未審査。
+
+**関連する分析**　[Qwen と Gemma で記述・抽出・直接判定を分担](series/014.md#pipelines) → [静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [主語・述語・目的語の出力順を変えた比較](series/015.md#field) → [生成が打ち切られた記述の追跡](series/014.md#truncation)
+
+<a id="open-caption"></a>
+
+### 自由記述で物体数の指定や形式制約は必要か
+
+011と012は同一の342切り出しを質問の違いだけで比較できる。
+
+**最初に開く資料**　[実験012 同じ切り出しを物体数の指定なしで記述](../experiments/012/RESULTS.md) ／ [comparison.json](../experiments/012/comparison.json)
+
+正解枠由来40と検出枠由来302を分け、記述量、切れ、対応、後段の抽出を照合。X01は別資料で再解釈。
+
+**解釈の範囲**　空白の審査欄を不正解扱いしない。自由文の正答率を形式合格で代用しない。
+
+**関連する分析**　[同じ切り出しを物体数の指定なしで記述](series/012.md#no-count) → [個数だけ指定して切り出し画像を自由記述](series/011.md#with-count) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [014・015の人手審査の方法と負担](series/015.md#review) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [Qwen と Gemma で記述・抽出・直接判定を分担](series/014.md#pipelines)
+
+<a id="direction"></a>
+
+### 親子や主語・目的語が逆になる原因は何か
+
+開発40枚の44方式で項目順を比較し、正解枠、予測枠、収納24枚で再点検できる。
+
+**最初に開く資料**　[追試・追加分析 静止画40枚で項目順と関係判定器の効果を照合](../reproduce/order/PAIRED.md) ／ [contrasts.tsv](../reproduce/order/paired/contrasts.tsv)
+
+同じ画像・候補を維持して提示順、出力順、モデルを切り替える。両向き併記と逆向きだけの辺を別集計。
+
+**解釈の範囲**　単純に辺を反転する対照とも比べる。向きだけでは複数の親の問題が残る。
+
+**関連する分析**　[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired) → [主語・述語・目的語の出力順を変えた比較](series/015.md#field) → [正解枠で候補順と JSON キー順を交差](series/015.md#gold) → [予測枠での役割指定と辺の形式](series/015.md#pair) → [追加正例と切り出しで項目順・候補順を再点検](series/015.md#order) → [物品と親の逆転を主語先行の出力で減らせるか](series/016.md#subject) → [P7 の入れ物を主語・目的語の順で取り違えるか](series/reproduce.md#p7-order) → [入れ子収納・本棚・倉庫・日用品で出力順を変える](series/016.md#schema) → [ID順、正逆方向、質問表現による偏り](series/010.md#wording)
+
+<a id="input"></a>
+
+### 全景、切り出し、描画枠、数値座標のどれを渡すか
+
+候補数を揃えた006と同じ対象範囲を切り替える008から比較する。
+
+**最初に開く資料**　[実験006 候補を2件に揃えた枠の表示と重なり](../experiments/006/RESULTS.md) ／ [analysis.json](../experiments/006/analysis.json)
+
+枠の由来と候補数を固定し、両端の回収、関係が空の例、向き、生成費用を見る。座標の桁数も別途比較。
+
+**解釈の範囲**　切り出しで周囲の情報が消える。正解2枠と予測12枠の違いを表示効果と解釈しない。
+
+**関連する分析**　[候補を2件に揃えた枠の表示と重なり](series/006.md#overlap) → [枠・ラベル・数値座標の渡し方](series/005.md#bbox) → [全景と2〜4物体の切り出し](series/008.md#crop) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local) → [全景と局所で同じ候補の判定が変わるか](series/016.md#grid-views) → [座標の小数点以下5・3・2桁で選択が変わるか](series/reproduce.md#round) → [検出をやり直したときの収納先の再現性](series/reproduce.md#linked)
+
+<a id="negatives"></a>
+
+### 余計な物体や誤った関係をどこまで測れるか
+
+人が不在を確認したラベル、公開済みの追加正例、未審査の逆方向例を分ける。
+
+**最初に開く資料**　[実験015 人が不在を確認したラベルに反する予測](../experiments/015/negative_audit/RESULTS.md) ／ [by_class.tsv](../experiments/015/negative_audit/current/reports/dev40-v1/by_class.tsv)
+
+不在ラベルに対する出力、既知正例の回収、向きの矛盾をそれぞれ数える。全辺の適合率にはさらに人手確認が必要。
+
+**解釈の範囲**　未注釈は正誤不明。009と010の暫定負例を独立した人手評価として扱わない。
+
+**関連する分析**　[人が不在を確認したラベルに反する予測](series/015.md#neg) → [独立画像の追加正例・不在と誤りの再点検](series/015.md#public-audit) → [開発画像で複数の公開正例を評価](series/015.md#known) → [関係列挙と述語・方向別の質問](series/009.md#yesno) → [ID順、正逆方向、質問表現による偏り](series/010.md#wording) → [無情報画像や正解枠で何が残るか](series/015.md#controls) → [014・015の人手審査の方法と負担](series/015.md#review)
+
+## 見落としの原因
+
+<a id="dino-words"></a>
+
+### DINO に何語ずつ、どの名前で聞くか
+
+収納写真56枚で10語をまとめると、公開の不在ラベルに反する組は37→13。
+
+**最初に開く資料**　[実験016 DINO への単語のまとめ方と名称の扱い](../experiments/016/objects_transfer/batches/RESULTS.md) ／ [images.tsv](../experiments/016/objects_transfer/batches/reports/images.tsv)
+
+同じ語彙を一括と単語別で比較し、正例の喪失、不在時の提示、検索順位を追う。動画は同じ5語の対照を使う。
+
+**解釈の範囲**　語数、候補上限、照会回数も変わる比較と、語の渡し方だけの比較を分ける。
+
+**関連する分析**　[DINO への単語のまとめ方と名称の扱い](series/016.md#batches-d) → [同じ5語を一括または単語別に与える](series/016.md#five) → [関係を含む句を DINO に与える効果](series/015.md#phrase) → [箱と中身で語彙を使い分ける](series/016.md#expanded) → [人が不在を確認したラベルに反する予測](series/015.md#neg) → [登録語の選び方と日本語検索への影響](series/016.md#lexical)
+
+<a id="tiles"></a>
+
+### 小物や隠れた物に拡大やタイル分割は効くか
+
+独立試験にはタイル追加で両端を失った5枚の再生記録がある。
+
+**最初に開く資料**　[実験015 DINO の閾値、候補上限、局所再検出の効果](../experiments/015/detector_transfer/README.md) ／ [comparisons.tsv](../experiments/015/detector_transfer/reports/full/comparisons.tsv)
+
+全景と分割で同じ可視領域を比較。画素面積、位置、名前、重複除去、候補上限の順に失った段階を探す。
+
+**解釈の範囲**　見えていない対象と見えるが小さい対象を分ける。5枚は失敗を選んだ事例。
+
+**関連する分析**　[DINO の閾値、候補上限、局所再検出の効果](series/015.md#detector) → [タイル追加で正しい両端を失う原因](series/015.md#tile) → [小物・隠れた物と位置の許容範囲](series/016.md#small) → [倉庫写真の分割と小さい荷物の検出](series/016.md#rack-tile) → [段階認識で再分割の深さを変える](series/016.md#depth) → [R5 の語彙・再分割・閾値が中身に与える影響](series/016.md#proposals) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [3Dの可視領域で各検出器の候補消失を追う](series/016.md#render-d)
+
+<a id="detect-name"></a>
+
+### 物の位置は合うのに名前で見つからないのはなぜか
+
+日用品の一般名で位置は120件中90件、種類も一致したのは2件。
+
+**最初に開く資料**　[追試・追加分析 家庭用品の枠・名称・検索を通した再集計](../reproduce/inventory/household-v1/README.md) ／ [observation-pairs.tsv](../reproduce/inventory/household-v1/observation-pairs.tsv)
+
+同一の可視マスクと検出候補を使い、IoU、種類、入力名の引き継ぎ、再確認の変更、別名での検索を調べる。
+
+**解釈の範囲**　同一商品の別個体を区別。物品名の空白や位置説明を誤検出と一括にしない。
+
+**関連する分析**　[家庭用品の枠・名称・検索を通した再集計](series/reproduce.md#house) → [日用品の可視領域、検出、商品名による動画検索](series/016.md#home) → [DINO 候補を再確認するモデル、回答上限、欠落名の救済](series/016.md#home-recheck) → [位置の説明を含む品名と枠の失敗を分離](series/reproduce.md#name-check) → [候補を絞ると何を失うか、名称欠落を救えるか](series/016.md#inventory) → [同種の本から指定の巻を選べるか](series/016.md#labels) → [ボトルの候補枠を再確認する手順](series/016.md#bottle)
+
+<a id="pool"></a>
+
+### 物品と親箱は同じ質問に提示されていたか
+
+親の並べ方で同時提示が増えた例には、同じボトルを5回数えたものがある。
+
+**最初に開く資料**　[実験016 判定回数を揃えて物品と親を同時提示](../experiments/016/scope_grid/grouping/RESULTS.md) ／ [summary.tsv](../experiments/016/scope_grid/grouping/summary/Q-06/summary.tsv)
+
+両端の検出、同一入力での提示、正しい辺の採用を別段階とし、同一写真・物品でまとめ直す。
+
+**解釈の範囲**　候補提示の改善は正しい回答の必要条件の一つ。再生成をしていない組の改善を推定しない。
+
+**関連する分析**　[判定回数を揃えて物品と親を同時提示](series/016.md#grouping) → [親候補の並べ方と抑制で判定の機会が変わるか](series/016.md#layout) → [箱・中身を見つけ、同じ判定に入れられたか](series/016.md#grid-items) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [P7 ボトルと親箱を同時に見せたらどうなるか](series/reproduce.md#p7) → [親・左右・近傍だけに関係判定を絞れるか](series/016.md#prune) → [物品列挙・局所検出・関係確認を分けた段階方式](series/016.md#stage)
+
+<a id="budget"></a>
+
+### 関係を全ペアに聞かずに計算を減らせるか
+
+合成8枚の正解枠では3,925組を902組に減らして直接親子240組をすべて維持。
+
+**最初に開く資料**　[実験016 親・左右・近傍だけに関係判定を絞れるか](../experiments/016/pruning/storage/RESULTS.md) ／ [budget.tsv](../experiments/016/pruning/storage/reports/budget.tsv)
+
+親・左右・近傍の和集合をモデル枠でも照合。関係の喪失、減った要求数、重複整理、分割の代償を記録。
+
+**解釈の範囲**　正解枠での上限と実際の検出枠による結果を区別。候補削減率を推論時間の短縮率に置き換えない。
+
+**関連する分析**　[親・左右・近傍だけに関係判定を絞れるか](series/016.md#prune) → [重なる候補をまとめる利点と消える物品](series/016.md#dedup) → [判定回数を揃えて物品と親を同時提示](series/016.md#grouping) → [再分割費用と途中まで生成された辺](series/016.md#splits) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost)
+
+<a id="repetition"></a>
+
+### 反復や出力上限への対策で有用な情報が増えたか
+
+収納24枚でGemmaの反復ペナルティを1.0→1.1にすると完了20→24枚、実写の種類一致は21→5件。
+
+**最初に開く資料**　[追試・追加分析 反復ペナルティで収納先の検出は良くなるか](../reproduce/cases/location/inventory/penalty/RESULTS.md) ／ [totals.tsv](../reproduce/cases/location/inventory/penalty/totals.tsv)
+
+同じ要求で形式、物品あり、辺あり、正しい位置・種類を比較。途中出力の救済と新規再推論を別扱いにする。
+
+**解釈の範囲**　上限とプロンプトを同時変更した場合に一方だけの効果とは断定できない。
+
+**関連する分析**　[反復ペナルティで収納先の検出は良くなるか](series/reproduce.md#penalty-panel) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [反復を早く検知して短縮できるか](series/016.md#prefix) → [生成を開始できなかった入力と再確認の上限](series/016.md#reject) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma の物品名の反復を抑える](series/016.md#retry) → [Gemma の反復抑制を同じ入力で再検証](series/reproduce.md#penalty) → [品名を短く指定すると見落としは減るか](series/reproduce.md#brief) → [生成が打ち切られた記述の追跡](series/014.md#truncation)
+
+<a id="format"></a>
+
+### 実行成功のうち何件が検索に使えるグラフか
+
+実写36枚でQwenは36枚が形式合格、物体を持つのは4枚。Gemmaは形式合格17枚中16枚。
+
+**最初に開く資料**　[追試・追加分析 形式は正しいのに空のグラフが返る頻度](../reproduce/inventory/recognition/README.md) ／ [summary.tsv](../reproduce/inventory/recognition/reference/summary.tsv)
+
+未実施、前段失敗、形式不正、空の物品、辺なし、正解不一致を別集計。最初期と後続の判定規則も比較。
+
+**解釈の範囲**　処理が終わった件数は利用可能なグラフ数を表さない。空の回答を分母から除かない。
+
+**関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene)
+
+## 所在と検索
+
+<a id="guide"></a>
+
+### 候補を複数提示すると正解が増えるか、誤案内が増えるか
+
+実写16問で物品の候補を3件まで許すとQwenの直接の相手までの一致は2→5問。
+
+**最初に開く資料**　[追試・追加分析 物品の候補を1件から3件に増やす](../reproduce/cases/location/RESULTS.md) ／ [trials.tsv](../reproduce/cases/location/trials.tsv)
+
+1件と3件を質問単位で対応させ、対象、直接の相手、経路の完全一致、誤案内、見直し枚数を比較。
+
+**解釈の範囲**　正しい候補が含まれても首位とは限らない。合意で案内を控えた件数も分母に残す。
+
+**関連する分析**　[物品の候補を1件から3件に増やす](series/reproduce.md#location) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [両モデルの合意と物品・収納先の候補被覆](series/016.md#agree) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval)
+
+<a id="image-search"></a>
+
+### 写真を指定せずに日本語で過去の写真を探せるか
+
+収納24枚を横断した検索では百科事典の第5巻が通常31位から経路優先で2位になった例がある。
+
+**最初に開く資料**　[実験016 写真を指定せず全24枚から所在を探す](../experiments/016/still_storage/search/across/README.md) ／ [summary.tsv](../experiments/016/still_storage/search/across/reports/summary.tsv)
+
+写真を指定した条件、全写真の横断、実写36コマの枠付き検索で、先頭と上位3件、同点、位置の一致を追う。
+
+**解釈の範囲**　例示した順位の変化は1問。巻号そのものを読み取ったとは限らない。
+
+**関連する分析**　[写真を指定せず全24枚から所在を探す](series/016.md#across) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [同じ名称で同点の候補を並べ替える](series/016.md#ties) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval)
+
+<a id="absent"></a>
+
+### 見えていない物や存在しない物への誤案内を防げるか
+
+不在が注釈された種類、外から見えない中身、検出器が見落とした物を分ける。
+
+**最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
+
+p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベルと棄権条件で誤提示と見送りを確認。
+
+**解釈の範囲**　2問だけで不在一般を評価しない。見えないことは存在しないことの証拠にはならない。
+
+**関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval) → [人が不在を確認したラベルに反する予測](series/015.md#neg) → [独立画像の追加正例・不在と誤りの再点検](series/015.md#public-audit) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve)
+
+<a id="frame-search"></a>
+
+### 連続動画を日本語で探すと、元の場面に戻れるか
+
+11動画3,089枚では短い英語への変換で指定時刻±1秒が上位3件に6/36問。収録を教えると9問。
+
+**最初に開く資料**　[追試・追加分析 11動画を横断した時刻検索と収録内検索](../reproduce/cases/probes/RESULTS.md) ／ [summary.tsv](../reproduce/cases/probes/summary.tsv)
+
+同じ36問で検索対象を固定し、質問表現、画像・OCR・説明文、対象枠、正しい録画と時刻を比較。
+
+**解釈の範囲**　36コマだけから選ぶ試験は別の母集団。AIが選んだ参照時刻と人の所在台帳を区別。
+
+**関連する分析**　[11動画を横断した時刻検索と収録内検索](series/reproduce.md#probes) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval) → [1秒ごとの実写動画検索に OCR を加える](series/016.md#video-ocr) → [公開実写11動画・固定36コマと補助質問](series/016.md#media) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [検索結果から根拠の原画と動画時刻へ戻る](series/016.md#finder)
+
+<a id="last-seen"></a>
+
+### 最後に見た時刻と、その時の位置を同時に当てられるか
+
+別25動画で単語別に検出すると物と容器が揃う動作は15→21件、最後の時刻と位置の1位は18→14問。
+
+**最初に開く資料**　[実験016 別の公開動画25本で最終目撃と所在案内を検証](../experiments/016/perception_valid/RESULTS.md) ／ [clips.tsv](../experiments/016/perception_valid/search/tables/clips.tsv)
+
+68問のうち採用候補で変わった問いを追い、判定時刻、位置、別コマの裏付け、誤案内を確認。
+
+**解釈の範囲**　最後に直接見えた位置、最も新しい検索候補、現在地を混同しない。
+
+**関連する分析**　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [最後の目撃を裏付ける候補とペンの見落とし](series/016.md#last) → [同じ5語を一括または単語別に与える](series/016.md#five) → [映像内で商品が最後に見えたコマを探す](series/016.md#home-rank) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame)
+
+<a id="close"></a>
+
+### 箱を閉じて運んだ後、物品の履歴を復元できるか
+
+実写5収録・15問で直接目撃とその後の移動を分けて記録。
+
+**最初に開く資料**　[追試・追加分析 5収録で直接目撃と後続の根拠を同時検索](../reproduce/inventory/storage-v1/README.md) ／ [scores.tsv](../reproduce/inventory/storage-v1/scores.tsv)
+
+質問時刻までで観測を切り、最後に見えたコマと後続の出し入れを両方提示できるか、頭部と手首で比較。
+
+**解釈の範囲**　未来情報を使う対照を除く。容器の移動から推定した所在には最後の直接証拠を添える。
+
+**関連する分析**　[5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline) → [質問時刻までの記録で閉じた容器の移動を追う](series/016.md#cutoff) → [頭部に手首の映像を足す効果と自然文の先行生成](series/016.md#wrist) → [後から増えた映像が過去の検索に及ぼす影響](series/016.md#history) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle)
+
+<a id="action"></a>
+
+### 収納、取り出し、入れたふりを区別できるか
+
+開発25動画でGemma単体の取り出しは2/15件、入れるふりは0/9件。
+
+**最初に開く資料**　[実験016 出し入れの判定に DINO 候補を添える](../experiments/016/perception_eval/individual/RESULTS.md) ／ [paired.jsonl](../experiments/016/perception_eval/individual/assessment/all/paired.jsonl)
+
+動作の時刻、方向、物品と容器、最後の実際のイベントを照合し、候補を添える効果と比べる。
+
+**解釈の範囲**　物と容器の枠が同時に存在しても収納動作の成立を意味しない。検出だけの別動画試験と区別。
+
+**関連する分析**　[出し入れの判定に DINO 候補を添える](series/016.md#action-d) → [実物の出し入れと、入れたふりを見分ける](series/016.md#action) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid)
+
+<a id="track"></a>
+
+### カメラが動いた後も同じ個体として追跡できるか
+
+実写24コマで印字の効果、合成24配置で視点だけの変化と物品の移動を分けて確認。
+
+**最初に開く資料**　[実験016 カメラ移動と時間間隔をまたぐ追跡に印字を使う](../experiments/016/household_tracks/RESULTS.md) ／ [bands.csv](../experiments/016/household_tracks/reports/d-v1/evaluation/bands.csv)
+
+同一IDの維持、誤接続、再出現時の候補順位を記録。外見、文字、親容器の追加を同じ組で比較。
+
+**解釈の範囲**　往復一致だけで個体の同一性を保証しない。実写の正解可視範囲と合成の既知IDを分ける。
+
+**関連する分析**　[カメラ移動と時間間隔をまたぐ追跡に印字を使う](series/016.md#home-track) → [同一個体を追うときの DINO 閾値の影響](series/016.md#tracking) → [外見・印字・親容器を使う追跡と検索](series/016.md#context) → [移動後に同じ物を探し直す](series/016.md#reappear) → [同じフレーム列を順方向・逆方向にたどる](series/016.md#direction) → [撮り直しで変わったのは視点か物の配置か](series/016.md#revisit) → [最後に見た写真から収納先までたどる](series/016.md#continuity)
+
+<a id="unbox"></a>
+
+### 箱を開けている動画を横断し、どの包みだったか探せるか
+
+3本1,353コマの9問で±1秒以内が上位10件に入ったのは日本語0問、英語3問。
+
+**最初に開く資料**　[実験016 別の開封映像も含めて包装や前後の場面を探す](../experiments/016/nested_video/RESULTS.md) ／ [summary.tsv](../experiments/016/nested_video/results/summary.tsv)
+
+30枚からの選択、動画全体の検索を分け、物品そのものと入れ物が手掛かりになる設問を比較。
+
+**解釈の範囲**　見直す場面の検索と、全段の収納経路が正しいことは別。複数候補の同点も確認。
+
+**関連する分析**　[別の開封映像も含めて包装や前後の場面を探す](series/016.md#unbox) → [開封・包み・下段を日本語で探す](series/016.md#nested) → [同じ名称で同点の候補を並べ替える](series/016.md#ties)
+
+<a id="requery"></a>
+
+### 質問が来た時に再度画像を見る価値があるか
+
+箱と机で I5・I6 の入口、選べたコマ、照会内容、応答を対応付ける。
+
+**最初に開く資料**　[追試・追加分析 実写の箱と机で質問後に画像を再確認する](../reproduce/inventory/requery/README.md) ／ [inputs.tsv.gz](../reproduce/inventory/requery/box/inputs.tsv.gz)
+
+同一の画像・質問・時間制限で検出候補の有無を比較。直接対にできる要求と候補の差で進めない要求を分ける。
+
+**解釈の範囲**　有効なIDを返すことと正しい場所を示すことは別。未取得の回答を成功として扱わない。
+
+**関連する分析**　[実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup)
+
+<a id="sampling"></a>
+
+### どのコマを保存し、どの順に検索するか
+
+実写14収録の6選択法と、同じ候補を4方式で並べる K2 の結果を分けて使う。
+
+**最初に開く資料**　[実験016 実写14収録のコマ選択と DINO・Qwen・Gemma](../experiments/016/frame_mix/README.md) ／ [totals.tsv](../experiments/016/frame_inputs/reports/totals.tsv)
+
+候補生成を固定して索引の効果を比較し、次にコマ選択を変える。締切以前の最終時刻と重複、計算量を記録。
+
+**解釈の範囲**　全選択法が全録画で採点済みとは限らない。計画表、先頭コマ、最後まで処理した記録を区別。
+
+**関連する分析**　[実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload)
+
+## 比較の信頼性
+
+<a id="grid"></a>
+
+### 何を総当たりしていて、独立の試行はいくつか
+
+C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件。6枚で432件のグラフ処理。
+
+**最初に開く資料**　[追試・追加分析 グリッドサーチの組み合わせ数と実処理数](../reproduce/inventory/WORKLOAD.md) ／ [budget-20261226-1302.json](../reproduce/inventory/budget-20261226-1302.json)
+
+同一入力を固定した要因差を抽出。静止画は固定36方式と追加、動画は共通コマを使う論理条件と実処理を別計上。
+
+**解釈の範囲**　同一配置の条件反復は独立例を増やさない。試行回数、写真枚数、配置数を併記する。
+
+**関連する分析**　[グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納の全72条件をどう比較するか](series/016.md#grid) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames)
+
+<a id="generalize"></a>
+
+### 別の写真でも再現する効果はどれか
+
+015独立60枚、016収納用品の別60枚、WISDOM別20配置、別25動画を使い分ける。
+
+**最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
+
+事前に固定した主要比較の増減と区間から読み、開発群だけに出た差、重複、作者共通、事後診断を確認。
+
+**解釈の範囲**　データの選択、目的、正解の由来が異なる。現物を確認した独立収納試験は別途必要。
+
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [画像群と独立試験の事前登録](series/015.md#dataset) → [評価画像の出典と既存画像の類似](series/015.md#overlap-source) → [別の実写60枚でも検出方法の順位が保たれるか](series/016.md#replica) → [収納写真の重複と同じ作者を除いた感度分析](series/016.md#duplicate) → [WISDOM の別20配置で直接個数と検出を照合](series/016.md#count-repeat) → [別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [実際の収納場所と現物を照合する記録票](series/016.md#capture)
+
+<a id="cost"></a>
+
+### 同じ精度なら計算時間・GPU起動・保存量が少ない方式はどれか
+
+015の独立計時は5方式中4方式が有効。016には日用品の時刻台帳と要求ごとの費用がある。
+
+**最初に開く資料**　[実験015 方式ごとに個別起動した時間と再現性](../experiments/015/timing/test.md) ／ [test.json](../experiments/015/timing/test.json)
+
+モデル起動、推論、再試行、重複、保存量を分け、同じ画像・採点規則での1枚当たり費用と照合。
+
+**解釈の範囲**　処理時間の見積もりには未測定のジョブもある。実測と予定、コールド起動と常駐実行を区別。
+
+**関連する分析**　[方式ごとに個別起動した時間と再現性](series/015.md#time) → [日用品24枚で時間と保存量を監査](series/016.md#cost) → [形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost) → [実行枠と再利用する切り出しの容量](series/016.md#capacity) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)
+
+<a id="gaps"></a>
+
+### まだ結論を出せない部分と、残りの試験はどれか
+
+進捗を起点に015と016の条件台帳、未審査、独立の現物台帳、時刻不足の試行を点検。
+
+**最初に開く資料**　[全体 完了した範囲と速報](../experiments/PROGRESS.md) ／ [development-01.txt](../experiments/development-01.txt)
+
+条件の時点と入力範囲を確かめてから後続資料と突合。欠測、未選定、未審査、正解なし、採点不能を分ける。
+
+**解釈の範囲**　固定時点の状態を現在値として使わない。実際の24か所×3回の収録と未見の質問は公開素材の補助試験だけでは埋まらない。
+
+**関連する分析**　[完了した範囲と速報](series/experiments.md#status) → [調べ終えた問いと残る検証](series/experiments.md#roadmap) → [要求ごとの対象画像と実測状況](series/015.md#registry) → [016の要求、場面、条件と未完の対応](series/016.md#coverage) → [最初のファイル・条件・配布一覧の固定版](series/reproduce.md#snapshot) → [台本画像の不足時刻と情報を補う対照](series/016.md#script) → [実際の収納場所と現物を照合する記録票](series/016.md#capture) → [014・015の人手審査の方法と負担](series/015.md#review)
+
+<a id="history"></a>
+
+### 最初から現在まで問いと評価方法はどう変わったか
+
+001の予備試験、002の失敗調査、003〜014の同じ実写40枚、015の独立試験、016の所在探索の順にたどる。
+
+**最初に開く資料**　[実験001 Qwen 2B・4B、RelTR、PGSG、DINO の出発点](../experiments/001/RESULTS.md) ／ [model-sources.json](../experiments/001/results/model-sources.json)
+
+画像群と採点規則を固定できる行だけを比較。初期の実行失敗、形式の扱いの変更、共通の予測を特定。
+
+**解釈の範囲**　全実験を通じた一つの正答率やモデル総合順位を作らない。
+
+**関連する分析**　[Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [Qwen と Gemma で記述・抽出・直接判定を分担](series/014.md#pipelines) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [連続撮影から物品・時刻・収納先を探す](series/016.md#search) → [完了した範囲と速報](series/experiments.md#status)
+
+<a id="replay"></a>
+
+### GitHubからどの範囲を追試できるか
+
+集計だけならGitの表から、保存応答の照合はZIPから、再推論はCPUの1枚または個別手順から始める。
+
+**最初に開く資料**　[追試・追加分析 取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md) ／ [assets.json](../reproduce/assets.json)
+
+手順ごとに入力、公開データの分量と照合値、必要なモデル、再採点と再生成の区別を確認。
+
+**解釈の範囲**　モデルの重み、利用条件付きの元映像、進行中の生ログまで一括でGitに含まれるわけではない。
+
+**関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public)

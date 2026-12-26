@@ -1,0 +1,132 @@
+"""Search local ledgers or select rows from a catalogued table, without GPU or network."""
+import argparse
+import csv
+import gzip
+import io
+import json
+import subprocess
+import sys
+import unicodedata
+from contextlib import contextmanager
+
+from evidence import HERE, ROOT, LEDGER, compact, source
+
+COLLECTIONS = {
+    "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
+    "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
+    "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
+    "conditions": "../" + LEDGER,
+}
+
+
+def norm(value):
+    return unicodedata.normalize("NFKC", str(value)).casefold()
+
+
+def stringify(v):
+    return v if isinstance(v, str) else compact(v)
+
+
+def take(rows, fields, exact, words, columns, limit):
+    for k in (*exact, *columns):
+        if k not in fields:
+            raise ValueError(f"Unknown column {k}. Available: {', '.join(fields)}")
+    n = 0
+    for row in rows:
+        if any(stringify(row.get(k, "")) != v for k, v in exact.items()):
+            continue
+        if words:
+            text = norm(" ".join(stringify(x) for x in row.values()))
+            if not all(norm(w) in text for w in words):
+                continue
+        yield {k: stringify(row.get(k, "")) for k in (columns or fields)}
+        n += 1
+        if limit and n >= limit:
+            break
+
+
+@contextmanager
+def content(collection, path):
+    if path:
+        known = {r["path"] for r in csv.DictReader((HERE / "tables.tsv").read_text(encoding="utf8").splitlines(),
+                                                  delimiter="\t")}
+        if path not in known:
+            raise ValueError("Select a registered file from tables.tsv")
+        if not path.removesuffix(".gz").endswith((".tsv", ".csv", ".jsonl")):
+            raise ValueError("Row selection supports TSV, CSV and JSONL (also gzip)")
+        rev = (HERE / "src/revision.txt").read_text(encoding="ascii").strip()
+        # Resolve the table by the same Git snapshot as the guide, even after later additions.
+        command = ["git", "cat-file", "blob", rev + ":" + path]
+        with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE) as p:
+            stream = gzip.GzipFile(fileobj=p.stdout) if path.endswith(".gz") else p.stdout
+            with io.TextIOWrapper(stream, encoding="utf-8-sig", newline="") as f:
+                yield f, path
+                # Drain the pipe even after a small --limit.
+                while f.read(65536):
+                    pass
+            if p.wait():
+                raise ValueError(f"Git snapshot unavailable: {rev}")
+    else:
+        name = COLLECTIONS[collection]
+        op = gzip.open if name.endswith(".gz") else open
+        with op(HERE / name, "rt", encoding="utf-8-sig", newline="") as f:
+            yield f, name
+
+
+def rows_and_keys(f, filename):
+    if filename.removesuffix(".gz").endswith(".jsonl"):
+        rows = (json.loads(s) for s in f if s.strip())
+        first = next(rows, {})
+        if not isinstance(first, dict):
+            raise ValueError("JSONL rows must be objects")
+        # JSONL may have disjoint fields depending on the question type.
+        all_rows = [first, *rows] if first else []
+        keys = list(dict.fromkeys(k for r in all_rows for k in r))
+        return all_rows, keys
+    reader = csv.DictReader(f, delimiter="," if filename.removesuffix(".gz").endswith(".csv") else "\t")
+    return reader, reader.fieldnames or []
+
+
+def explain(key):
+    q = next((row for row in source("questions") if row["id"] == key), None)
+    if not q:
+        raise ValueError("Unknown question. List identifiers with query.py questions --columns id,question")
+    print(q["question"], q["point"], q["how"], q["limit"], sep="\n")
+    studies = {x["id"]: x for x in source("studies")}
+    for i, k in enumerate(q["studies"].split(), 1):
+        s = studies[k]
+        print(f"\n{i}. [{s['series']}] {s['name']}\n{s['reading']}\n  {s['primary']}")
+        for path in s["tables"].split():
+            print("  " + path)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("collection", choices=COLLECTIONS, nargs="?", default="questions")
+    parser.add_argument("--guide", metavar="ID", help="Print a question's ordered reading list")
+    parser.add_argument("--table", metavar="PATH", help="Filter a source table listed in tables.tsv")
+    parser.add_argument("--search", action="append", default=[], metavar="TERM", help="Substring. Repeat for AND")
+    parser.add_argument("--where", action="append", default=[], metavar="COLUMN=VALUE", help="Exact match")
+    parser.add_argument("--columns", help="Comma-separated projection")
+    parser.add_argument("--limit", type=int, default=0, metavar="N", help="0 prints all matches")
+    args = parser.parse_args(argv)
+    if args.guide:
+        explain(args.guide)
+        return
+    exact = dict(x.split("=", 1) for x in args.where)
+    if len(exact) != len(args.where) or args.limit < 0:
+        parser.error("Use distinct column names and a nonnegative limit")
+    with content(args.collection, args.table) as (f, filename):
+        rows, fields = rows_and_keys(f, filename)
+        columns = args.columns.split(",") if args.columns else fields
+        matches = take(rows, fields, exact, args.search, columns, args.limit)
+        writer = csv.DictWriter(sys.stdout, fieldnames=columns, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(matches)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, csv.Error) as exc:
+        sys.exit(str(exc))
