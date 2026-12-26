@@ -13,8 +13,14 @@ import re
 from restore import ROOT, require
 
 BASE = ROOT/"experiments/016"
-METHOD = re.compile(r"R(?:[0134]|6-(?:noD|withD))-[QG]")
+METHOD = re.compile(r"R(?:[01]-[QG](?:-(?:brief|penalty))?|(?:[34]|6-(?:noD|withD))-[QG])")
 DIRECT = {"R0-Q","R1-Q","R0-G","R1-G"}
+REPEATS = {f"{c}-{setting}" for c in DIRECT for setting in ("brief","penalty")}
+
+
+def model_of(condition):
+    require(METHOD.fullmatch(condition),"invalid visual condition")
+    return condition.split("-")[1] if condition in REPEATS else condition[-1]
 
 
 def run_path(name):
@@ -132,7 +138,7 @@ def measure(path,task,end,lookup,source,pixels):
         verify_pixels(source,req,obs["payload_sha256"])
     wire = json.loads(files["response.bin"])
     reply, = wire["choices"]
-    model = task["condition_id"][-1]
+    model = model_of(task["condition_id"])
     srv = obs["server"]
     require(re.fullmatch(model+"-[a-f0-9]{12}",srv) and req["model"]==model and
             data["response"]==obs["response_sha256"] and obs["finish_reason"]==reply["finish_reason"]
@@ -159,9 +165,9 @@ def inspect(path,scope,strict=False,pixels=False):
     require(pin==manifest["config_sha256"] and name==manifest["run_id"],"changed manifest")
     conditions = {s for s in manifest["config"]["conditions"] if METHOD.fullmatch(s)}
     if scope=="base":
-        conditions &= DIRECT
+        conditions &= DIRECT | REPEATS
     elif scope=="verify":
-        conditions -= DIRECT
+        conditions -= DIRECT | REPEATS
     tasks = {}
     for row in rows(path/"tasks.jsonl"):
         if row["condition_id"] in conditions:

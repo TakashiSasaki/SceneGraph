@@ -56,6 +56,17 @@ def message(request,wire):
     return result
 
 
+def direct_request(condition):
+    require(condition in audit.DIRECT | audit.REPEATS,"unexpected direct condition")
+    model = audit.model_of(condition)
+    spec = (r.v.request(model,r.DESCRIBE) if condition.startswith("R0") else r.graph_request(model,None))
+    if condition.endswith("-brief"):
+        spec["prompt"] += " Be concise. Mention each item and each relationship only once."
+    elif condition.endswith("-penalty"):
+        spec["settings"].update(repeat_penalty=1.10,repeat_last_n=128)
+    return spec
+
+
 def validate(data,table):
     images = {}
     replies = [x for x in table if x["kind"]=="reply"]
@@ -64,12 +75,12 @@ def validate(data,table):
         cond = x["condition"]
         raw = rec["raw"].encode()
         require(all(rec[k]==x[k] for k in ("run","task","attempt")) and digest(raw)==x["response"]
-                and re.fullmatch("[0-9a-f]{64}",rec["payload"]) and req["model"]==cond[-1],"reply association")
+                and re.fullmatch("[0-9a-f]{64}",rec["payload"]) and req["model"]==audit.model_of(cond),"reply association")
         frame = x["run"],x["task"].split("/",1)[1]
         require(re.fullmatch("[0-9a-f]{64}",req["image_sha256"]) and
                 images.setdefault(frame,req["image_sha256"])==req["image_sha256"],"different image")
-        if cond in audit.DIRECT:
-            spec = (r.v.request(cond[-1],r.DESCRIBE) if cond.startswith("R0") else r.graph_request(cond[-1],None))
+        if cond in audit.DIRECT | audit.REPEATS:
+            spec = direct_request(cond)
             require(req==dict(spec,image_sha256=req["image_sha256"]),"unexpected base prompt")
         else:
             require(req["source_scope"]==r.upstream(cond),"different candidate sources")
