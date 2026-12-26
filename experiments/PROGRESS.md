@@ -1784,3 +1784,10 @@ Gemmaの2枚目でR5の初回が3,110件続き、従来の末尾4 MiBでは15:09
 - [8本から各1コマの直接生成と説明](../reproduce/inventory/recognition/README.md)。32応答と入力が一致。Qwenの直接グラフは6件が正常で空、2件は上限で終了した。Gemmaは4件が正常で計32物体、28関係。形式不正4件では全品名が空だった。併用64条件中、モデルへの要求は34件の見込み。
 - [反復対策の公開版](../reproduce/inventory/repetition/README.md)を匿名取得し、180要求の処理・集計と36件のマスク採点を照合。検算後にGit管理ファイルの差分なし。
 - 19時32分に424番の箱の再検索を開始。先頭20コマで形式不正が偏ったため、[親の記入と親の枠・関係の食い違いを記録する診断](../reproduce/inventory/requery/README.md)を追加した。過去の試行と現在の実験設定はそのまま保存。
+
+### 2026-12-26 22:11 JST　箱の再検索6方式を完了
+
+- [EgoViz「箱を最後に見た場所」](../reproduce/inventory/requery/README.md)のQwen・Gemma各1,290要求と、両方で使った検出570件、初期2処理を確認。3,152タスクすべてが終了した。形式不正や上限終了があるため、6方式とも回答の状態は `incomplete`。現物を照合した独立の正解はない。
+- [候補を返したコマ](../reproduce/inventory/requery/box/windows.tsv)は、全コマの直接質問からDINOの検証を加えた方法でQwen 222→9枚、Gemma 28→3枚。最後の150枚では、同じ内容を送ったI5とI6の[応答本文300組](../reproduce/inventory/requery/box/paired.tsv)が一致した。DINO併用時の不正に含まれる親名の文字列 `unknown` を別途集計し、出力そのものは直さなかった。
+- [要求時間](../reproduce/inventory/requery/box/summary.tsv)は採用されたものと棄却されたものを含むVLM全体、共有したDINO、元の回答で採用した試行の和を区別した。22時11分27秒に426番のTUMのI5予備試験へ移った。
+- [カタログの抽出例](../catalog/examples.md)を全44問で照合し、[実行記録の版](../catalog/versions.md)で同じ設定に属する複数時点を区別した。[開封実験のZIP](../reproduce/NESTED.md)を匿名で取得し、検出150件と認識480件、検索4,704順位列と同点比較960順位列を照合した。公開24リリース120 ZIPの配布原本が匿名取得の照合値に一致した。

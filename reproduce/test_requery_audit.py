@@ -36,10 +36,17 @@ class Probes(unittest.TestCase):
                       overflow=0,seconds=.1),dict(method="I5-Q",frame="f2",time=110,status="invalid",
                                                  observations=0,parents=0,overflow=0,seconds=.3)]
         result = dict(method="I5-Q",ranked=[dict(last={"t_ms":100},sightings=1)],scope_frames=2,
-                      failed_seed_frames=["missing"],state="incomplete",selected_attempt_seconds=.4)
+                      failed_seed_frames=["missing"],state="incomplete",selected_attempt_seconds=.1)
         counts = qa.per_method(cases,result)
         self.assertEqual((counts["invalid"],counts["nonempty"],counts["latest_ms"]),(1,1,100))
-        for changed in (dict(state="candidate"),dict(ranked=[]),dict(scope_frames=1)):
+        self.assertEqual((counts["seconds"],counts["ranked_attempt_s"],counts["rejected_vlm_s"]),(.4,.1,.3))
+        guided = [dict(x,method="I6-D-Q") for x in cases]
+        times = qa.per_method(guided,dict(result,method="I6-D-Q",selected_attempt_seconds=.6),.5)
+        self.assertEqual((times["all_requests_s"],times["ranked_attempt_s"],times["detector_s"]),(.9,.6,.5))
+        with self.assertRaises(ValueError):
+            qa.per_method(cases,result,.3)
+        for changed in (dict(state="candidate"),dict(ranked=[]),dict(scope_frames=1),
+                        dict(selected_attempt_seconds=.4)):
             with self.assertRaises(ValueError):
                 qa.per_method(cases,dict(result,**changed))
 

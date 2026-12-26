@@ -123,7 +123,98 @@ def answer_items(plan,answers,frames):
                     "wrong accepted output count")
     return items
 
-def summaries(group,save):
+def windows(frames):
+    """Separate the shared I5 window from the earlier part of the same EgoViz video."""
+    inside = set(frames["I5-Q"])
+    entire = set(frames["I6-Q"])
+    outside = entire-inside
+    require(inside==set(frames["I5-G"]) and len(inside)==150 and len(outside)==420 and
+            inside<entire and all(set(records)==entire for method,records in frames.items()
+                                  if method.startswith("I6-")),"different time windows")
+    require(max(frames["I6-Q"][i]["time"] for i in outside)<14000==
+            min(frames["I6-Q"][i]["time"] for i in inside),"wrong window boundary")
+    parts, checks = [], []
+    for method in sorted(frames):
+        for label,ids in [("before",outside),("shared",inside)]:
+            if label=="before" and method.startswith("I5-"):
+                continue
+            records = [frames[method][i] for i in sorted(ids)]
+            states = Counter(r["status"] for r in records)
+            parts.append(dict(method=method,window=label,frames=len(records),
+                              first_ms=min(r["time"] for r in records),last_ms=max(r["time"] for r in records),
+                              valid=states["ok"],invalid=states["invalid"],truncated=states["truncated"],
+                              nonempty=sum(r["observations"]>0 for r in records),
+                              with_parent=sum(r["parents"]>0 for r in records),
+                              unknown_with_parent=sum(r["unknown_with_parent"]>0 for r in records),
+                              seconds=round(math.fsum(r["seconds"] for r in records),3)))
+    for m in "QG":
+        same = Counter()
+        for i in sorted(inside):
+            a,b = frames["I5-"+m][i],frames["I6-"+m][i]
+            require(a["wire"]==b["wire"] and a["attempt"]!=b["attempt"] and a["time"]==b["time"],
+                    "not a repeat request")
+            ok = a["status"]==b["status"]=="ok"
+            same.update(dict(text_equal=a["text"]==b["text"],state_equal=a["status"]==b["status"],
+                             both_ok=ok,same_list=ok and a["normalized"]==b["normalized"],
+                             only_i5=a["status"]=="ok" and not ok,only_i6=b["status"]=="ok" and not ok))
+        checks.append(dict(model=m,total=len(inside),**same))
+    return parts,checks
+
+
+def parent_fields(items):
+    """Describe literal placeholders in the original response. Never alter or rescore it."""
+    parents = {x["parent"].strip().casefold() for x in items if x["parent"].strip()}
+    if not parents:
+        return "unnamed"
+    if parents!={"unknown"}:
+        return "other_text"
+    if any(x["predicate"]!="unknown" for x in items):
+        return "literal_with_relation"
+    if any(x["parent_bbox"]!=[0,0,0,0] for x in items):
+        return "literal_with_box"
+    return "literal_zero_unknown"
+
+
+def literal_report(group,folder,plan,frames,original,save):
+    import hashlib
+    import re
+    from diagnose_recognition import ROOT
+    source = (ROOT/("experiments/016/runs" if group=="box" else "experiments/016/i5_bridge/.local/runs")
+              if original else ROOT/".local/recognition-016/runs")/plan["run"]
+    require(source==source.resolve() and hashlib.sha256((source/"manifest.json").read_bytes()).hexdigest()==
+            plan["manifest"],"wrong archived run")
+    totals = []
+    for method in plan["methods"]:
+        tally = Counter()
+        invalid = 0
+        for x in frames[method].values():
+            if x["status"]!="invalid":
+                continue
+            invalid += 1
+            aid = x["attempt"]
+            require(re.fullmatch("[0-9a-f]{32}",aid),"invalid attempt ID")
+            path = source/"raw"/aid[:2]/aid/"response.bin"
+            require(path.resolve()==path,"untrusted response path")
+            data = path.read_bytes()
+            require(hashlib.sha256(data).hexdigest()==x["response"],"changed raw response")
+            choice, = json.loads(data)["choices"]
+            text = choice["message"]["content"]
+            require(hashlib.sha256(text.encode()).hexdigest()==x["text"],"different model text")
+            if x["list_decoded"]:
+                items = json.loads(text)["items"]
+                require(isinstance(items,list) and len(items)==x["listed"] and
+                        sum(bool(o["parent"].strip()) for o in items)==x["named_parent"],"different item list")
+                tally[parent_fields(items)] += 1
+            else:
+                tally["undecoded"] += 1
+        require(sum(tally.values())==invalid,"incomplete invalid-response partition")
+        totals.append(dict(method=method,invalid=invalid,**{k:tally[k] for k in (
+            "literal_zero_unknown","literal_with_box","literal_with_relation","other_text","unnamed","undecoded")}))
+    compare(folder,{"parent_fields.tsv":tsv(totals)},save)
+    print(group,sum(x["invalid"] for x in totals),"invalid outputs checked for literal parent fields")
+
+
+def summaries(group,save,raw=False,original=False):
     folder,plan,answers,frames = validate_register(group)
     items = answer_items(plan,answers,frames)
     pairs,positions,errors = [],[],[]
@@ -142,7 +233,13 @@ def summaries(group,save):
                                lists=sum(x["list_decoded"] for x in lst),
                                **{k:sum(x[k]>0 for x in lst) for k in ISSUES}))
     require(len(positions)==(7 if group=="box" else 1) and len(pairs)==6*len(positions),"missing comparison")
-    compare(folder,{"method_pairs.tsv":tsv(pairs),"overlap.tsv":tsv(positions),"formats.tsv":tsv(errors)},save)
+    reports = {"method_pairs.tsv":tsv(pairs),"overlap.tsv":tsv(positions),"formats.tsv":tsv(errors)}
+    if group=="box":
+        parts, checks = windows(frames)
+        reports.update({"windows.tsv":tsv(parts),"repeat.tsv":tsv(checks)})
+    compare(folder,reports,save)
+    if raw:
+        literal_report(group,folder,plan,frames,original,save)
     print(group,len(pairs),"contrasts,",len(positions),"box comparisons,",len(errors),"format groups")
 
 
@@ -150,6 +247,9 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("groups",nargs="+",choices=("box","desk"))
     parser.add_argument("--save",action="store_true")
+    parser.add_argument("--raw",action="store_true",help="also verify the parent fields against raw responses")
+    parser.add_argument("--original",action="store_true",help="use the original run tree for --raw")
     opt = parser.parse_args()
+    require(not opt.original or opt.raw,"use --raw for the original trial")
     for group in opt.groups:
-        summaries(group,opt.save)
+        summaries(group,opt.save,opt.raw,opt.original)

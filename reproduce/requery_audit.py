@@ -5,6 +5,7 @@ from collections import Counter
 import csv
 import gzip
 import json
+import math
 from pathlib import Path
 import re
 from types import SimpleNamespace
@@ -268,9 +269,18 @@ def pair(a,b):
                 i6_count=b["observations"] if b["status"]=="ok" else "NA")
 
 
-def per_method(records,answer):
+def per_method(records,answer,detector_seconds=0.):
     methods = {x["method"] for x in records}
     require(methods=={answer["method"]} and len(records)==answer["scope_frames"],"method scope")
+    # The original ranker sums only accepted VLM requests plus any DINO stage.
+    # Preserve that quantity and separately account for failed / truncated work.
+    require(all(math.isfinite(r["seconds"]) and r["seconds"]>=0 for r in records) and
+            math.isfinite(detector_seconds) and detector_seconds>=0 and
+            (answer["method"].startswith("I6-D-") or detector_seconds==0),"invalid timing")
+    good = math.fsum(r["seconds"] for r in records if r["status"]=="ok")
+    bad = math.fsum(r["seconds"] for r in records if r["status"]!="ok")
+    require(math.isclose(good+detector_seconds,answer["selected_attempt_seconds"],
+                         rel_tol=1e-10,abs_tol=1e-6),"unexpected ranked attempt seconds")
     states = Counter(r["status"] for r in records)
     visible = [r for r in records if r["observations"]]
     ranked = answer["ranked"]
@@ -287,8 +297,9 @@ def per_method(records,answer):
                 latest_ms=latest if latest is not None else "NA",
                 ties=sum(x["last"]["t_ms"]==latest for x in ranked),state=answer["state"],
                 missing_seed=len(answer["failed_seed_frames"]),
-                seconds=round(sum(r["seconds"] for r in records),3),
-                detector_included_s=round(answer["selected_attempt_seconds"],3))
+                seconds=round(good+bad,3),valid_vlm_s=round(good,3),rejected_vlm_s=round(bad,3),
+                detector_s=round(detector_seconds,3),all_requests_s=round(good+bad+detector_seconds,3),
+                ranked_attempt_s=round(answer["selected_attempt_seconds"],3))
 
 
 def replay(stage,ctx,folder,requested,save):
@@ -315,7 +326,12 @@ def replay(stage,ctx,folder,requested,save):
     answers = [rq.result(reader,cfg,q,m) for m in cfg["methods"]]
     require(answers==list(rows(folder/"answers.jsonl")) and
             sum(x["scope_frames"] for x in answers)==len(requested),"different exported answers")
-    stats = [per_method([r for r in items if r["method"]==a["method"]],a) for a in answers]
+    dtime = {k:ends[t["selected_attempt_id"]]["duration_s"] for k,t in tasks.items() if k.startswith("D/")}
+    require(len(dtime)==(570 if stage=="box" else 0) and
+            all(math.isfinite(v) and v>=0 for v in dtime.values()),"incomplete detector time")
+    stats = [per_method([r for r in items if r["method"]==a["method"]],a,
+                        math.fsum(dtime.values()) if a["method"].startswith("I6-D-") else 0.)
+             for a in answers]
     outputs = {"summary.tsv":audit.tsv(stats)}
     if stage=="box":
         by_key = {(r["method"],r["frame"]):r for r in items}
