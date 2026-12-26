@@ -78,6 +78,8 @@ def overview(d, studies):
         "",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
         "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
+        "- **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、"
+        "対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。",
         "- **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。",
         "- **収納した物品**　[実写16枚と合成8枚](cases.md)で物品、直接の相手、指定した経路、一覧を分けます。"
         "原画での確認には[追試手順](../reproduce/cases/location/README.md)が使えます。",
@@ -299,6 +301,10 @@ def guide(d, studies):
             lines += ["[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/tum-stages/view.html) "
                       "／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)", ""]
+        if q["id"] in {"rank-photo","tie-order","direct-photo","fixed-words","dino-words","shelf","books","guide","tiles","detect-name","still"}:
+            lines += ["[静止画38枚で枠と順位を比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/view.html) "
+                      "／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)", ""]
         if q["id"] in {"cost","grid","gaps"}:
             lines += ["[集計後の変化と、時間を使った工程を確認する](journals.md)", ""]
         if q["id"] == "sampling":
@@ -389,6 +395,8 @@ def record_guide(d,studies):
     full = sum(r["planned"]==r["exported"] for r in methods)
     started = sum(r["exported"]>0 for r in methods)
     displayed = [
+        ("公開写真38枚で両モデルの直接生成に物体が入ったか","public-v1","R1-Q","R1-G","photo-direct"),
+        ("同じ38枚で位置や名前の差を調べる前に分割の効果を見る","public-tile-v1","R2-tile","R2-full-tile","photo-words"),
         ("本棚で正常終了が空のグラフを含むか","book-common-v1","R1-Q","R1-G","book-graph"),
         ("収納でDINOの候補を渡すとどう変わるか","storage-v1","R1-Q","R3-Q","storage"),
         ("同じ切り替えをGemmaで試すとどうか","storage-v1","R1-G","R3-G","storage"),

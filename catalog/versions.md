@@ -2,7 +2,7 @@
 
 [カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ [時点別の全記録](runs.tsv) ｜ [集計からログ末尾への変化](journals.md) ｜ [016の出力と未出力](records.md) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)
 
-実行記録227件のうち、設定ファイルが同じで収録時点が複数あるものは9組です。最も新しい記録を残すと218件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
+実行記録229件のうち、設定ファイルが同じで収録時点が複数あるものは11組です。最も新しい記録を残すと218件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
 
 最後の記録で共通集計があるものは203件です。共通集計がなくても、配布ZIPから10件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは0件です。
 
@@ -19,10 +19,12 @@
 |`extra-views-v1`|648 → 432|2026-12-26 10:07:07|公開済み|[016-snapshot-extra-views-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-direct-20261226)|
 |`household-common-v1`|192 → 0|2026-12-26 07:05:10|公開済み|[016-snapshot-household-common-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`i5-tum-q03-v1`|362 → 0|2026-12-26 13:31:02|公開済み|[016-snapshot-i5-tum-q03-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-requery-20261226)|
+|`public-v1`|356 → 224|2026-12-26 18:04:11|公開済み|[016-snapshot-public-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-stills-20261227)|
 |`render-pilot-v1`|40 → 0|2026-12-26 04:06:39|公開済み|[016-snapshot-render-pilot-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`render-v1`|1586 → 1048|2026-12-26 09:38:01|公開済み|[016-snapshot-render-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-direct-20261226)|
 |`scene-v1`|432 → 0|2026-12-26 06:21:49|公開済み|[016-snapshot-scene-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`storage-v1`|648 → 0|2026-12-26 06:45:38|公開済み|[016-snapshot-storage-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
+|`synthetic-pilot-v1`|64 → 56|2026-12-26 18:08:19|手元の集計|[016-inventory](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|
 
 ## 共通集計がない場合の読み方
 

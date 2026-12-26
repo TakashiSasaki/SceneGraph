@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 3a36aadd](https://github.com/TakashiSasaki/SceneGraph/tree/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 5f16bb8e](https://github.com/TakashiSasaki/SceneGraph/tree/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d)
 
-報告・計画・追試の文書392件から822表、本文5,559行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書395件から827表、本文5,584行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -272,7 +272,7 @@ python -X utf8 catalog/query.py --report test-L13
 
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
-|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|53|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
+|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|54|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
 |[CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu)|4|26|物体候補 ／ モデルに渡した入力と辺の変化 ほか|
 |[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)|6|27|候補の時点で起きた変化 ／ 関係を判定したあと ほか|
 |[公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception)|2|7|GitとCPUだけで再採点する ／ 公開写真38枚の単語別検出|
@@ -308,3 +308,6 @@ python -X utf8 catalog/query.py --report test-L13
 |[正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)|1|6|何を調べるかで選ぶ|
 |[終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints)|1|7|016の途中で保存した結果と未出力を区別する|
 |[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search)|4|22|知りたいことから表を選ぶ ／ 2 同じ場所で別の名前の枠を数える ほか|
+|[静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)|2|13|知りたいことから表を選ぶ ／ 位置と検索順位が別の方向に動いた例|
+|[DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words)|2|7|語彙に入っているか ／ 検出と大きさを比べる|
+|[公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct)|1|4|認識の結果と検索|

@@ -442,6 +442,22 @@ class Catalog(unittest.TestCase):
         cfg[1]["sha256"]="d"*64
         self.assertEqual(len(list(merge_copies([a,b],cfg,[],assets))),2)
 
+    def test_positive_query_ties(self):
+        from query import example_data
+        for key,count in (("direct-photo",16),("fixed-words",13),("rank-photo",11),("tie-order",6)):
+            rows,fields=example_data(key)
+            self.assertEqual(len(rows),count)
+            self.assertEqual(len(set(fields)),len(fields))
+        changes=example_data("tie-order")[0]
+        self.assertTrue(all(int(r["left_top_in_right"])<=int(r["right_first_tie"]) for r in changes))
+        book,=[r for r in changes if r["photo"]=="caa59ce4f210e906"]
+        self.assertEqual((book["right_hit"],book["right_numeric_hit"],book["right_confidence_hit"]),
+                         ("26","1","9"))
+        direct=example_data("direct-photo")[0]
+        for field,n in (("existing",252),("additional",132),("exported",384)):
+            self.assertEqual(sum(int(x[field])for x in direct),n)
+        self.assertIn("reproduce/inventory/public-stills/view.html",self.paths)
+
     def test_tum_search(self):
         d=self.d
         q={x["id"]:x for x in d["questions"]}

@@ -316,7 +316,7 @@ function key(x,t){
 const material = x=>x.medium==="real"?"実写":"合成";
 const scope = x=>x.source==="local"?"手元の集計":x.record_type==="events"?"公開・履歴":x.record_type==="seal"?"公開・完了記録":x.record_type==="registration"?"設定のみ":"公開ZIP";
 const norm = s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s、。・＿_\-?？]/gu,"");
-const aliases = {tum:"実写 TUM 第1候補 机 親 文字検索 SigLIP E5 検索結果の順位",reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
+const aliases = {"tie-order":"タイブレーク 同順位 文字順 数値順 信頼度 本はどこ n5 三十八枚","rank-photo":"検索 写真 検出 枠 日本語 top1 top3 IoU","fixed-words":"固定語彙 語彙外 辞書 大きさ 小物 50語 位置 名前","direct-photo":"38枚 Qwen Gemma 単体 キャプション JSON 記述 空グラフ",tum:"実写 TUM 第1候補 机 親 文字検索 SigLIP E5 検索結果の順位",reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
 const normCache = new WeakMap();
 function searchable(x,t){
     if(normCache.has(x))return normCache.get(x);
@@ -440,6 +440,11 @@ function questionView(q){
     if(["tum","alias-box","desk","room","image-search","last-seen","pool"].includes(q.id)){
         const file="reproduce/inventory/tum-stages/view.html";
         view+='<div class="actions">'+remote($("mode").value==="local"?url(file):D.github+"/raw/"+D.revision+"/"+file,"実写6枚で2方式の検索候補と親の枠を比較する（HTML）")+'</div>';
+    }
+    if(["rank-photo","tie-order","direct-photo","fixed-words","dino-words","shelf","books","guide","tiles","detect-name","still"].includes(q.id)){
+        const file="reproduce/inventory/public-stills/view.html";
+        const hash={"direct-photo":"#left=R1-Q&right=R1-G","fixed-words":"#q=still_25d2f50cc91acc29-q02&right=R2-single","shelf":"#q=still_25d2f50cc91acc29-q02&right=R2-single","dino-words":"#right=R2-single"}[q.id]||"";
+        view+='<div class="actions">'+remote($("mode").value==="local"?url(file)+hash:D.github+"/raw/"+D.revision+"/"+file,"静止画38枚で2方式の枠と検索順位を比較する（HTML）")+'</div>';
     }
     if(q.id==="sampling")view+=samplingView();
     if(["cost","gaps","grid"].includes(q.id))view+=timingLinks(q.id);
@@ -1082,14 +1087,14 @@ function modelStep(k){
 }
 function linkedOutputs(study){
     let ids=D.output_sets.filter(x=>x.study===study);
-    const related={"book-graph":"book-common-v1","book-read":"book-common-v1","stage-check":"render-stage-Q-v2",
+    const related={"photo-search":"public-tile-v1","photo-direct":"public-v1","photo-words":"public-single-v1","book-graph":"book-common-v1","book-read":"book-common-v1","stage-check":"render-stage-Q-v2",
         "stage-lookup":"render-stage-G-v2",checkpoints:"synthetic-all-v1",health:"storage-v1"};
     if(!ids.length&&Object.hasOwn(related,study)&&outputId.has(related[study]))ids=[outputId.get(related[study])];
     if(!ids.length)return "";
     return ids.length===1?'<div class="actions">'+outputLink(ids[0].id,"出力と未出力　"+ids[0].id+" →")+'</div>':
         '<details><summary>実行ごとの出力　'+ids.length+'件</summary>'+ids.map(x=>'<div>'+outputLink(x.id,x.id+"　"+nfmt(x.exported)+" / "+nfmt(x.planned),"linkbtn")+'</div>').join("")+'</details>';
 }
-const outputNav={books:"book-common-v1",warehouse:"rack-common-v1",format:"storage-v1",add:"storage-v1",
+const outputNav={"direct-photo":"public-v1","rank-photo":"public-tile-v1","tie-order":"public-tile-v1","fixed-words":"public-single-v1",books:"book-common-v1",warehouse:"rack-common-v1",format:"storage-v1",add:"storage-v1",
     room:"scene-v1","frame-search":"scene-v1",dino:"synthetic-all-v1",gaps:"synthetic-all-v1",
     nested:"render-v1",requery:"box-requery-v2",desk:"i5-tum-q03-v1",qwen:"book-common-v1",gemma:"book-common-v1",
     boxes:"box-anchor-v1","last-seen":"storage-v1",track:"storage-v1",sampling:"ego-pilot-v1"};

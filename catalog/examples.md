@@ -107,7 +107,7 @@
 
 **画像群と検出条件**　同じ対象で条件を替え、個体の位置一致、追加候補、写真ごとの個数一致を並べる。個体単位の回収と写真単位の成功を分ける。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/bin_media/RESULTS.md?plain=1#L15-L25) ／ bin-L15 15〜25行 ／ [注意点と関連資料](questions.md#crowded)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/bin_media/RESULTS.md?plain=1#L15-L25) ／ bin-L15 15〜25行 ／ [注意点と関連資料](questions.md#crowded)
 
 `python -X utf8 catalog/query.py --example crowded`
 
@@ -323,7 +323,7 @@
 
 **書籍とケースの24問**　写真、位置、小さな枠での位置の順に1位一致を比べる。OCR追加時は同じモデルと質問を対応付け、隣の本の関係は別の表で調べる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/book_graphs/README.md?plain=1#L77-L91) ／ book-graph-L77 77〜91行 ／ [注意点と関連資料](questions.md#books)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/book_graphs/README.md?plain=1#L77-L91) ／ book-graph-L77 77〜91行 ／ [注意点と関連資料](questions.md#books)
 
 `python -X utf8 catalog/query.py --example books`
 
@@ -353,7 +353,7 @@
 
 **倉庫の同じ6枚**　語彙ごとに位置だけ、標準語で種類も一致、拡張語で一致を順に確認する。容器が見つかっても内部を確認できたことにはならない。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/rack_eval/reports/gpu/REPORT.md?plain=1#L5-L18) ／ rack-L5 5〜18行 ／ [注意点と関連資料](questions.md#warehouse)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/rack_eval/reports/gpu/REPORT.md?plain=1#L5-L18) ／ rack-L5 5〜18行 ／ [注意点と関連資料](questions.md#warehouse)
 
 `python -X utf8 catalog/query.py --example warehouse`
 
@@ -382,7 +382,7 @@
 
 **物品候補の作り方と提示数**　同じ列挙方式と上限の行で、位置規則と両モデルによる直接の相手の選択を比べる。実写16問と合成8問を分ける。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L13-L27) ／ links-L13 13〜27行 ／ [注意点と関連資料](questions.md#boxes)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L13-L27) ／ links-L13 13〜27行 ／ [注意点と関連資料](questions.md#boxes)
 
 `python -X utf8 catalog/query.py --example boxes`
 
@@ -437,7 +437,7 @@
 
 **一般画像の指定関係と候補の変更**　開発と独立で同じ候補変更を照合する。増加と減少を相殺する前の数と辺数を併記する。画像全体の全辺の正解率は求められない。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/015/replication/INDEPENDENT.md?plain=1#L13-L18) ／ test-L13 13〜18行 ／ [注意点と関連資料](questions.md#still)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/015/replication/INDEPENDENT.md?plain=1#L13-L18) ／ test-L13 13〜18行 ／ [注意点と関連資料](questions.md#still)
 
 `python -X utf8 catalog/query.py --example still`
 
@@ -506,7 +506,7 @@
 
 **開発40枚の検出条件**　指定物体80件の位置・種類と、両端が同時に出た画像40枚の判定を分ける。誤検出は不在を比較できた範囲だけを読む。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/015/DEV40_DETECTOR.md?plain=1#L11-L24) ／ dino-L11 11〜24行 ／ [注意点と関連資料](questions.md#dino)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/015/DEV40_DETECTOR.md?plain=1#L11-L24) ／ dino-L11 11〜24行 ／ [注意点と関連資料](questions.md#dino)
 
 `python -X utf8 catalog/query.py --example dino`
 
@@ -550,13 +550,46 @@
 
 </details>
 
+<a id="direct-photo"></a>
+
+## 同じ写真で説明文と直接生成のどちらから探せるか
+
+**同じ38枚の基本8条件と先行10枚に限る8条件**　exported を existing と additional に分ける。ok と objects、relations、descriptions、empty を比較し、truncated と invalid を確認する。
+
+[snapshot.tsv](../reproduce/inventory/public-stills/direct/snapshot.tsv) ／ 元の全行 ／ [注意点と関連資料](questions.md#direct-photo)
+
+`python -X utf8 catalog/query.py --example direct-photo`
+
+<details><summary>16行 × 12列を開く</summary>
+
+|condition|exported|existing|additional|ok|objects|relations|descriptions|empty|truncated|invalid|upstream|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|R0-G|38|0|38|38|0|0|38|0|0|0|0|
+|R0-Q|38|0|38|13|0|0|13|0|25|0|0|
+|R1-G|38|10|28|12|12|12|0|0|19|7|0|
+|R1-Q|38|10|28|38|0|0|0|38|0|0|0|
+|R2-D|38|38|0|38|38|0|0|0|0|0|0|
+|R2-cap12|38|38|0|38|38|0|0|0|0|0|0|
+|R2-geo|38|38|0|38|38|12|0|0|0|0|0|
+|R2-low|38|38|0|38|38|0|0|0|0|0|0|
+|R3-G|10|10|0|10|10|9|0|0|0|0|0|
+|R3-Q|10|10|0|10|9|7|0|1|0|0|0|
+|R4-G|10|10|0|1|1|1|0|0|0|0|9|
+|R4-Q|10|10|0|10|9|7|0|1|0|0|0|
+|R6-noD-G|10|10|0|1|1|1|0|0|0|0|9|
+|R6-noD-Q|10|10|0|1|1|1|0|0|0|0|9|
+|R6-withD-G|10|10|0|1|1|1|0|0|0|0|9|
+|R6-withD-Q|10|10|0|1|1|1|0|0|0|0|9|
+
+</details>
+
 <a id="all-models"></a>
 
 ## 3モデル全7通りで物品と収納先を両方見つけられるか
 
 **実写16枚と7通りの列挙**　同じ行で物品、物品と相手の両方、選択肢への同時提示、直接関係の順に見る。仮注釈132件と所在16問では分母が違う。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/cases/location/inventory/RESULTS.md?plain=1#L11-L19) ／ seven-L11 11〜19行 ／ [注意点と関連資料](questions.md#all-models)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/cases/location/inventory/RESULTS.md?plain=1#L11-L19) ／ seven-L11 11〜19行 ／ [注意点と関連資料](questions.md#all-models)
 
 `python -X utf8 catalog/query.py --example all-models`
 
@@ -580,7 +613,7 @@
 
 **40枚で説明側と抽出側を変更**　全景と物体の組ごとに、説明役を固定して抽出役を替えた差を読む。1,102組は同じ画像から作られた候補で、画像数とは別に扱う。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/014/RESULTS_v2.md?plain=1#L5-L18) ／ pipelines-L5 5〜18行 ／ [注意点と関連資料](questions.md#relay)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/014/RESULTS_v2.md?plain=1#L5-L18) ／ pipelines-L5 5〜18行 ／ [注意点と関連資料](questions.md#relay)
 
 `python -X utf8 catalog/query.py --example relay`
 
@@ -609,7 +642,7 @@
 
 **同じ切り出しへの二つの指示**　正解枠とQwenの候補を分け、完了数と要求時間を見る。文章の正否は別に審査する。同じ切り出しの使い回しは011と012の画像重複表で確認できる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/012/RESULTS.md?plain=1#L9-L15) ／ no-count-L9 9〜15行 ／ [注意点と関連資料](questions.md#open-caption)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/012/RESULTS.md?plain=1#L9-L15) ／ no-count-L9 9〜15行 ／ [注意点と関連資料](questions.md#open-caption)
 
 `python -X utf8 catalog/query.py --example open-caption`
 
@@ -631,7 +664,7 @@
 
 **開発40枚での出力順変更**　同じ候補と判定器で主語から書く場合の獲得・喪失と逆方向の変化を併記する。対象が検出されなかった場合を向きの誤りに含めない。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/015/field_order/OBSERVATIONS.md?plain=1#L11-L16) ／ field-L11 11〜16行 ／ [注意点と関連資料](questions.md#direction)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/015/field_order/OBSERVATIONS.md?plain=1#L11-L16) ／ field-L11 11〜16行 ／ [注意点と関連資料](questions.md#direction)
 
 `python -X utf8 catalog/query.py --example direction`
 
@@ -652,7 +685,7 @@
 
 **2候補を渡す際の提示方法**　正解の両端を渡す場合とDINOの上位2件を分け、枠を数値にするか描画するかを比較する。全景と切り出しの差は008で別に調べる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/006/RESULTS.md?plain=1#L5-L10) ／ overlap-L5 5〜10行 ／ [注意点と関連資料](questions.md#input)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/006/RESULTS.md?plain=1#L5-L10) ／ overlap-L5 5〜10行 ／ [注意点と関連資料](questions.md#input)
 
 `python -X utf8 catalog/query.py --example input`
 
@@ -673,7 +706,7 @@
 
 **指定された不在7組の判定**　不在の組に出力したか、余分な枠が何個かを分け、既知の正例の両端と併記する。未注釈の全枠を誤検出として数えない。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/015/negative_audit/RESULTS.md?plain=1#L27-L38) ／ neg-L27 27〜38行 ／ [注意点と関連資料](questions.md#negatives)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/015/negative_audit/RESULTS.md?plain=1#L27-L38) ／ neg-L27 27〜38行 ／ [注意点と関連資料](questions.md#negatives)
 
 `python -X utf8 catalog/query.py --example negatives`
 
@@ -700,7 +733,7 @@
 
 **収納用品56枚での語彙提示**　冠詞を固定して1要求の語数と要求回数を変え、種類と位置、不在への出力、出力枠の集中を並べる。各列の分母を維持する。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/objects_transfer/batches/RESULTS.md?plain=1#L11-L24) ／ batches-d-L11 11〜24行 ／ [注意点と関連資料](questions.md#dino-words)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/objects_transfer/batches/RESULTS.md?plain=1#L11-L24) ／ batches-d-L11 11〜24行 ／ [注意点と関連資料](questions.md#dino-words)
 
 `python -X utf8 catalog/query.py --example dino-words`
 
@@ -729,7 +762,7 @@
 
 **独立60枚の保存済み検出**　先に全景とタイルで規則と上限をそろえ、両端の一致、組数、不在への出力を見る。失敗後に調整した規則は事後診断として分ける。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/015/replication/TILE_REPLAY.md?plain=1#L7-L15) ／ tile-L7 7〜15行 ／ [注意点と関連資料](questions.md#tiles)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/015/replication/TILE_REPLAY.md?plain=1#L7-L15) ／ tile-L7 7〜15行 ／ [注意点と関連資料](questions.md#tiles)
 
 `python -X utf8 catalog/query.py --example tiles`
 
@@ -753,7 +786,7 @@
 
 **日用品24枚の可視物体120件**　同一条件で位置だけ、一般の種類、商品語までの一致を順に比較する。未対応の予測枠と処理に失敗した写真も残す。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/inventory/household-v1/README.md?plain=1#L13-L28) ／ house-L13 13〜28行 ／ [注意点と関連資料](questions.md#detect-name)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/inventory/household-v1/README.md?plain=1#L13-L28) ／ house-L13 13〜28行 ／ [注意点と関連資料](questions.md#detect-name)
 
 `python -X utf8 catalog/query.py --example detect-name`
 
@@ -775,6 +808,36 @@
 |R6-noD-G|18|33|26|7|12|2|
 |R6-withD-Q|18|91|33|58|6|1|
 |R6-withD-G|18|91|33|58|6|1|
+
+</details>
+
+<a id="fixed-words"></a>
+
+## 名前を出せない物と、位置を見落とした物を分けられるか
+
+**語彙内の268枠を直接生成2条件とDINO 11条件で比較**　R2-Dに比べ位置と名前の両方が一致した枠の増減を named_gain と named_loss で比較。named_per_photo は正例のある写真を等重みで平均。
+
+[strata.tsv](../reproduce/inventory/public-stills/strata.tsv) ／ group=in_vocab ／ [注意点と関連資料](questions.md#fixed-words)
+
+`python -X utf8 catalog/query.py --example fixed-words`
+
+<details><summary>13行 × 9列を開く</summary>
+
+|condition|photos|classes|positive_boxes|position|named|named_gain|named_loss|named_per_photo|
+|---|---|---|---|---|---|---|---|---|
+|R2-D|27|12|268|85|66|0|0|0.268632|
+|R2-geo|27|12|268|85|66|0|0|0.268632|
+|R2-low|27|12|268|93|73|7|0|0.302341|
+|R2-cap12|27|12|268|62|42|0|24|0.203818|
+|R2-single|27|12|268|114|102|43|7|0.549507|
+|R2-single-low|27|12|268|132|109|46|3|0.580093|
+|R2-single-fixed|27|12|268|114|102|43|7|0.549507|
+|R2-single-fixed-low|27|12|268|162|125|60|1|0.613872|
+|R2-tile|27|12|268|93|72|13|7|0.277693|
+|R2-full-tile|27|12|268|105|79|13|0|0.304175|
+|R2-full-tile-low|27|12|268|131|96|30|0|0.338941|
+|R1-Q|27|12|268|0|0|0|66|0.000000|
+|R1-G|27|12|268|9|4|2|64|0.032407|
 
 </details>
 
@@ -807,7 +870,7 @@
 
 **物品と親を同時に提示できた組**　補助候補数をそろえて並べ方を替える。単体と併用の母数は異なり、同じ写真の物品が複数回含まれる。実際に正しい親を選んだかは別に調べる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/scope_grid/grouping/RESULTS.md?plain=1#L9-L20) ／ grouping-L9 9〜20行 ／ [注意点と関連資料](questions.md#pool)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/scope_grid/grouping/RESULTS.md?plain=1#L9-L20) ／ grouping-L9 9〜20行 ／ [注意点と関連資料](questions.md#pool)
 
 `python -X utf8 catalog/query.py --example pool`
 
@@ -834,7 +897,7 @@
 
 **関係判定に残す組の選択規則**　判定する組の数を減らすと、両端が残る数、正方向の一致、要確認の案内がどう変わるかを見る。同じ記録を使った再集計として読む。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/pruning/storage/RESULTS.md?plain=1#L28-L34) ／ prune-L28 28〜34行 ／ [注意点と関連資料](questions.md#budget)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/pruning/storage/RESULTS.md?plain=1#L28-L34) ／ prune-L28 28〜34行 ／ [注意点と関連資料](questions.md#budget)
 
 `python -X utf8 catalog/query.py --example budget`
 
@@ -856,7 +919,7 @@
 
 **収納24枚のモデルと指示**　同じモデルで指示と反復ペナルティの片方を固定し、正常終了、反復、残った物体数、応答秒数を比べる。物品名の正否は別の表で照合する。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L11-L20) ／ penalty-panel-L11 11〜20行 ／ [注意点と関連資料](questions.md#repetition)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L11-L20) ／ penalty-panel-L11 11〜20行 ／ [注意点と関連資料](questions.md#repetition)
 
 `python -X utf8 catalog/query.py --example repetition`
 
@@ -881,7 +944,7 @@
 
 **入力群ごとの直接グラフ生成**　全件を有効で物体あり、有効で空、不正、長さ上限に分ける。正常に終了した割合と検索対象の物品が残った割合を区別する。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/inventory/recognition/README.md?plain=1#L11-L16) ／ health-L11 11〜16行 ／ [注意点と関連資料](questions.md#format)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/inventory/recognition/README.md?plain=1#L11-L16) ／ health-L11 11〜16行 ／ [注意点と関連資料](questions.md#format)
 
 `python -X utf8 catalog/query.py --example format`
 
@@ -902,7 +965,7 @@
 
 **実写の所在16問での候補数**　同じ方式で先頭のみから複数候補に増やし、対象を含む問、指定区間の一致、確認すべき経路数を見る。経路数は設問数を超えうる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/still_storage/search/README.md?plain=1#L11-L20) ／ where-L11 11〜20行 ／ [注意点と関連資料](questions.md#guide)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/still_storage/search/README.md?plain=1#L11-L20) ／ where-L11 11〜20行 ／ [注意点と関連資料](questions.md#guide)
 
 `python -X utf8 catalog/query.py --example guide`
 
@@ -921,13 +984,64 @@
 
 </details>
 
+<a id="rank-photo"></a>
+
+## 1枚の写真で検出を増やすと「どこ」の1位は増えるか
+
+**同じ写真と日本語の質問を使ったDINO 11条件**　named は626枠、top1・top3・any_hit は42問、absent_return は12問。不在で候補を返す件数は少ない方がよい。
+
+[methods.tsv](../reproduce/inventory/public-stills/detectors/methods.tsv) ／ 元の全行 ／ [注意点と関連資料](questions.md#rank-photo)
+
+`python -X utf8 catalog/query.py --example rank-photo`
+
+<details><summary>11行 × 10列を開く</summary>
+
+|condition|boxes|named|positive|top1|top3|any_hit|absent|absent_return|unchecked_return|
+|---|---|---|---|---|---|---|---|---|---|
+|R2-D|626|66|42|21|23|23|12|6|33|
+|R2-geo|626|66|42|21|23|23|12|6|33|
+|R2-low|626|73|42|20|24|24|12|8|61|
+|R2-cap12|626|42|42|20|22|22|12|6|30|
+|R2-single|626|102|42|22|27|31|12|12|187|
+|R2-single-low|626|109|42|20|28|33|12|12|218|
+|R2-single-fixed|626|102|42|22|27|31|12|12|187|
+|R2-single-fixed-low|626|125|42|17|26|35|12|12|244|
+|R2-tile|626|72|42|14|20|23|12|7|60|
+|R2-full-tile|626|79|42|16|23|26|12|7|67|
+|R2-full-tile-low|626|96|42|16|26|26|12|8|111|
+
+</details>
+
+<a id="tie-order"></a>
+
+## 正例の枠が残っているのに「本」が26位になった理由は何か
+
+**全景＋4分割で検索1位が正例枠から外れた6問**　left_top_in_right は左1位と名前・座標が同じ右側の順位。right_first_tie は右の先頭同点数。right_hit は右の最初の一致。
+
+[changes.tsv](../reproduce/inventory/public-stills/detectors/changes.tsv) ／ right=R2-full-tile、top1_delta=-1 ／ [注意点と関連資料](questions.md#tie-order)
+
+`python -X utf8 catalog/query.py --example tie-order`
+
+<details><summary>6行 × 8列を開く</summary>
+
+|photo|query|left_hit|right_hit|left_top_in_right|right_first_tie|right_numeric_hit|right_confidence_hit|
+|---|---|---|---|---|---|---|---|
+|46b3ee69cede9f7c|モニターはどこ|1|5|6|6|1|2|
+|6261fb5e6bc208be|机はどこ|1|2|2|3|1|1|
+|6261fb5e6bc208be|キーボードはどこ|1|2|2|2|1|1|
+|caa59ce4f210e906|本はどこ|1|26|26|27|1|9|
+|e78393874387b718|机はどこ|1|3|3|3|1|1|
+|e78393874387b718|椅子はどこ|1|4|4|6|1|1|
+
+</details>
+
 <a id="image-search"></a>
 
 ## 写真を指定せずに日本語で過去の写真を探せるか
 
 **写真を指定しない実写16問**　全24枚の候補から選んだ写真、物品、経路がそろうかを段階別に比較する。並べ方に依存する一致と順序に依存しない一致を区別する。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/still_storage/search/across/README.md?plain=1#L11-L25) ／ across-L11 11〜25行 ／ [注意点と関連資料](questions.md#image-search)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/still_storage/search/across/README.md?plain=1#L11-L25) ／ across-L11 11〜25行 ／ [注意点と関連資料](questions.md#image-search)
 
 `python -X utf8 catalog/query.py --example image-search`
 
@@ -957,7 +1071,7 @@
 
 **既知の正例42問と不在12問**　しきい値と順位付けごとに正例の上位一致・保留と、不在なのに返した候補の数を見る。不在と容器に隠れて確認できない状態は別扱いにする。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/measurements/RETRIEVAL.md?plain=1#L14-L25) ／ retrieval-L14 14〜25行 ／ [注意点と関連資料](questions.md#absent)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/measurements/RETRIEVAL.md?plain=1#L14-L25) ／ retrieval-L14 14〜25行 ／ [注意点と関連資料](questions.md#absent)
 
 `python -X utf8 catalog/query.py --example absent`
 
@@ -984,7 +1098,7 @@
 
 **同じ36問に対する動画検索**　検索文を固定し、同じ時刻付近の候補の除外、収録をまたぐ選択、対象動画を指定した場合を比較する。正しい動画を先に与えた条件は診断に限る。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/cases/probes/RESULTS.md?plain=1#L11-L18) ／ probes-L11 11〜18行 ／ [注意点と関連資料](questions.md#frame-search)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/cases/probes/RESULTS.md?plain=1#L11-L18) ／ probes-L11 11〜18行 ／ [注意点と関連資料](questions.md#frame-search)
 
 `python -X utf8 catalog/query.py --example frame-search`
 
@@ -1032,7 +1146,7 @@
 
 **別の25動画の注釈がある68問**　先頭と上位3件の一致、候補がない場合と順位が低い場合を区別する。未注釈57問は提示数だけを記録し、正解数の分母に加えない。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/perception_valid/RESULTS.md?plain=1#L33-L37) ／ action-valid-L33 33〜37行 ／ [注意点と関連資料](questions.md#last-seen)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/perception_valid/RESULTS.md?plain=1#L33-L37) ／ action-valid-L33 33〜37行 ／ [注意点と関連資料](questions.md#last-seen)
 
 `python -X utf8 catalog/query.py --example last-seen`
 
@@ -1052,7 +1166,7 @@
 
 **5収録の締切付き15問**　最後に物品を直接見たコマが候補に残ったか、何位かを比べる。頭部だけと手首を含む場合、閉じた後の運搬は分けて調べる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/inventory/storage-v1/README.md?plain=1#L29-L48) ／ storage-L29 29〜48行 ／ [注意点と関連資料](questions.md#close)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/inventory/storage-v1/README.md?plain=1#L29-L48) ／ storage-L29 29〜48行 ／ [注意点と関連資料](questions.md#close)
 
 `python -X utf8 catalog/query.py --example close`
 
@@ -1087,7 +1201,7 @@
 
 **映像から提案した出し入れ動作**　入れる、取り出す、ふりを分けて確認し、提案した総数と最後の出し入れの一致を併記する。1動作と1問を同じ単位にしない。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/perception_eval/individual/RESULTS.md?plain=1#L9-L16) ／ action-d-L9 9〜16行 ／ [注意点と関連資料](questions.md#action)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/perception_eval/individual/RESULTS.md?plain=1#L9-L16) ／ action-d-L9 9〜16行 ／ [注意点と関連資料](questions.md#action)
 
 `python -X utf8 catalog/query.py --example action`
 
@@ -1110,7 +1224,7 @@
 
 **同じ物品を含むコマの対**　全個体の比較数に対する正しい接続と、両端で検出した後の継続率を分ける。誤接続と正誤不明の接続も併記する。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/household_tracks/RESULTS.md?plain=1#L11-L16) ／ home-track-L11 11〜16行 ／ [注意点と関連資料](questions.md#track)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/household_tracks/RESULTS.md?plain=1#L11-L16) ／ home-track-L11 11〜16行 ／ [注意点と関連資料](questions.md#track)
 
 `python -X utf8 catalog/query.py --example track`
 
@@ -1131,7 +1245,7 @@
 
 **3本の動画を横断して探す9問**　入力言語と手掛かりを替え、収録だけの一致、時刻の前後1秒、前後3秒の一致を比較する。30コマを事前に選んだ比較とは別に集計する。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/nested_video/RESULTS.md?plain=1#L11-L19) ／ unbox-L11 11〜19行 ／ [注意点と関連資料](questions.md#unbox)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/nested_video/RESULTS.md?plain=1#L11-L19) ／ unbox-L11 11〜19行 ／ [注意点と関連資料](questions.md#unbox)
 
 `python -X utf8 catalog/query.py --example unbox`
 
@@ -1155,7 +1269,7 @@
 
 **箱を最後に見た場所の照会**　I6とI6-Dは同じ570枚で、形式合格、候補あり、処理時間を見比べる。I5は末尾の150枚だけを見た。すべて一つの動画の同じ質問で、位置の正否は未判定。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/reproduce/inventory/requery/README.md?plain=1#L44-L51) ／ requery-L44 44〜51行 ／ [注意点と関連資料](questions.md#requery)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/reproduce/inventory/requery/README.md?plain=1#L44-L51) ／ requery-L44 44〜51行 ／ [注意点と関連資料](questions.md#requery)
 
 `python -X utf8 catalog/query.py --example requery`
 
@@ -1178,7 +1292,7 @@
 
 **コマの抽出法と検索への影響**　採用枚数、検出候補、追跡ID、親の数、候補が出た質問を比較する。同じ質問で候補があることと実際の所在が合うことを分ける。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/016/frame_mix/README.md?plain=1#L9-L15) ／ frames-L9 9〜15行 ／ [注意点と関連資料](questions.md#sampling)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/016/frame_mix/README.md?plain=1#L9-L15) ／ frames-L9 9〜15行 ／ [注意点と関連資料](questions.md#sampling)
 
 `python -X utf8 catalog/query.py --example sampling`
 
@@ -1289,7 +1403,7 @@
 
 **開発40枚と別の60枚の対応差**　同じ候補変更について増減の向きが別の画像群でも同じかを確認し、独立側の増減内訳と区間も示す。収納用品と動画はそれぞれの独立群で調べる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/015/replication/INDEPENDENT.md?plain=1#L13-L18) ／ test-L13 13〜18行 ／ [注意点と関連資料](questions.md#generalize)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/015/replication/INDEPENDENT.md?plain=1#L13-L18) ／ test-L13 13〜18行 ／ [注意点と関連資料](questions.md#generalize)
 
 `python -X utf8 catalog/query.py --example generalize`
 
@@ -1310,7 +1424,7 @@
 
 **方式別の計時と同一出力の確認**　通常実行と同じグラフが再現されたかを先に調べる。独立再計時の状態を見た上で指定関係、逆向き、辺数と所要秒を対応させる。
 
-[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300/experiments/015/timing/test.md?plain=1#L9-L15) ／ time-L9 9〜15行 ／ [注意点と関連資料](questions.md#cost)
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d/experiments/015/timing/test.md?plain=1#L9-L15) ／ time-L9 9〜15行 ／ [注意点と関連資料](questions.md#cost)
 
 `python -X utf8 catalog/query.py --example cost`
 

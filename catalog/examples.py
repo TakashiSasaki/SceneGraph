@@ -15,6 +15,10 @@ HISTORY = ("pilot failure base follow bbox overlap qsize crop yesno wording with
            "no-count three pipelines test panel").split()
 SINGLE = "method condition models count both hit forward_only reverse_only bidirectional edges failed empty"
 FILTERS = {
+    "direct-photo": ({}, "condition exported existing additional ok objects relations descriptions empty truncated invalid upstream"),
+    "fixed-words": (dict(group="in_vocab"), "condition photos classes positive_boxes position named named_gain named_loss named_per_photo"),
+    "rank-photo": ({}, "condition boxes named positive top1 top3 any_hit absent absent_return unchecked_return"),
+    "tie-order": (dict(right="R2-full-tile",top1_delta="-1"), "photo query left_hit right_hit left_top_in_right right_first_tie right_numeric_hit right_confidence_hit"),
     "alias-box": (dict(condition="R5-G-D-G-global"), "image status nodes labels overlap50 overlap85 different85 multiple_parents excluded"),
     "tum": (dict(condition="R1-G"), "condition level ranker ok with_objects with_candidates questions returned ranked_without_lexical with_parent"),
     "qwen": (dict(phase="test",view="first",scope="all",models="Q"), SINGLE),
