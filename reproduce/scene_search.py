@@ -67,7 +67,7 @@ def check_ranking(row,query,method,keys,index):
             require(type(v) is int and 0<=v<len(index[c][key]),"invalid candidate")
 
 
-def verify(folder,out):
+def verify(folder,out,collect=None):
     inputs,qs,methods = metadata()
     frozen = load(folder/"frozen.json")
     require(frozen["run"]==folder.name=="scene-v1" and frozen["plan_sha256"]==sha(plan.PLAN)
@@ -103,6 +103,8 @@ def verify(folder,out):
     require(packed(result)==(out/"evaluation.json").read_bytes() and len(stats)==462 and
             sum(x["logical"] for x in costs.values())==756,"evaluation mismatch")
     print("Reproduced",len(detail),"rankings scored,",len(stats),"batches,",len(comparisons),"paired summaries")
+    if collect is not None:
+        collect.extend(detail)
     return result
 
 
@@ -137,6 +139,40 @@ def tables(report):
     yield "paired.tsv.gz",summary.getvalue().encode()
 
 
+def question_tables(detail):
+    """Post-run breakdown. Keep every ranked question, including those with no region to score."""
+    from collections import defaultdict
+    keys = ("query","kind","form","method","expected","rank","returned","first_three",
+            "candidates","best_iou","chosen_iou","chosen_id","hit_1","hit_3","box_1","box_3")
+    output = io.StringIO()
+    w = csv.writer(output,delimiter="\t",lineterminator="\n")
+    w.writerow(keys)
+    groups = defaultdict(list)
+    for r in detail:
+        f = r["units"]["frame"]
+        b = r["box"]
+        fields = [b["candidates"],b["pool_max"],b["iou"],b["id"]] if b is not None else ["NA"]*4
+        correct = [int(score.box_hit(r,k)) for k in ("top1","top3")] if b is not None else ["NA"]*2
+        w.writerow([r["query_id"],r["kind"],r["form"],r["method"],r["expected"]["frame_id"],
+                    f["rank"],f["returned"]," ".join(f["first_three"]),*fields,
+                    int(f["top1"]),int(f["top3"]),*correct])
+        groups[r["form"],r["method"],r["kind"]].append(r)
+    yield "questions.tsv.gz",output.getvalue().encode()
+    counts = io.StringIO()
+    w = csv.writer(counts,delimiter="\t",lineterminator="\n")
+    w.writerow(["form","method","kind","n","frame_1","frame_3","box_pool","box_selected","joint_1","joint_3"])
+    registered = Counter(t["kind"] for t in rows(BASE.parent/"probes/candidates.jsonl"))
+    require(len(detail)==16632 and len(groups)==462*len(registered),"question count")
+    for (form,method,kind),g in sorted(groups.items()):
+        require(len(g)==registered[kind]==len({r["query_id"] for r in g}),"wrong category size")
+        boxes = g[0]["box"] is not None
+        require(all((x["box"] is not None)==boxes for x in g),"different candidate definitions")
+        values = [sum(score.box_hit(r,key) for r in g) for key in ("pool","selected","top1","top3")] if boxes else ["NA"]*4
+        w.writerow([form,method,kind,len(g),sum(x["units"]["frame"]["top1"] for x in g),
+                    sum(x["units"]["frame"]["top3"] for x in g),*values])
+    yield "by_kind.tsv",counts.getvalue().encode()
+
+
 def main(save):
     if save:
         folder,out = original()
@@ -156,7 +192,13 @@ def main(save):
         for root,names in ((folder,INPUTS),(out,SEARCH)):
             for name in names:
                 write_once(root/name,gzip.decompress((DEST/(name+".gz")).read_bytes()))
-        report = verify(folder,out)
+        detail = []
+        report = verify(folder,out,detail)
+        for name,raw in question_tables(detail):
+            if save and not (DEST/name).exists():
+                write_once(DEST/name,gzip.compress(raw,mtime=0) if name.endswith(".gz") else raw)
+            buf = (DEST/name).read_bytes()
+            require((gzip.decompress(buf) if name.endswith(".gz") else buf)==raw,"different question results")
         for name,raw in tables(report):
             existing = (DEST/name).read_bytes()
             require((gzip.decompress(existing) if name.endswith(".gz") else existing)==raw,"table differs")
