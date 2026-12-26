@@ -37,7 +37,7 @@ nav button[aria-current] small,.tag.go{background:var(--light);color:var(--teal)
 .tag.warn{background:var(--amber);color:var(--rust)}
 .note{color:var(--sub);font-size:13px;line-height:1.68}
 #tools{padding:20px 0 15px}
-.bar{display:flex;gap:10px;align-items:center}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .search{display:flex;align-items:center;gap:12px;border:1px solid #b8c9c8;background:var(--paper);border-radius:9px;padding:0 13px;flex:1}
 .search:focus-within{border-color:var(--teal);box-shadow:0 0 0 2px #c6e9e5}
 .search input{padding:10px 0;min-width:1em;width:100%;border:none;outline:none;color:var(--ink);background:none;font-size:16px}
@@ -49,7 +49,7 @@ nav button[aria-current] small,.tag.go{background:var(--light);color:var(--teal)
 .chip[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
 .chip:hover{border-color:var(--teal)}
 #reset{font-size:14px;color:var(--teal);font-weight:600;white-space:nowrap;padding:7px}
-#filters{display:flex;gap:9px}
+#filters{display:flex;gap:9px;flex-wrap:wrap}
 #filters:empty{display:none}
 #export{font-size:13px}
 .grid{display:grid;grid-template-columns:minmax(285px,34%) minmax(0,1fr);gap:20px;align-items:start}
@@ -75,6 +75,15 @@ nav button[aria-current] small,.tag.go{background:var(--light);color:var(--teal)
 h1{font-size:clamp(21px,2.1vw,29px);font-weight:740;line-height:1.46;letter-spacing:.01em;text-wrap:pretty}
 h2{font-size:17px;margin:25px 0 10px}
 .lead{font-size:16px;line-height:1.85;margin:14px 0 18px;color:#27484d}
+.finding{border:1px solid #b8d5ce;border-left:4px solid var(--teal);background:#f5faf8;padding:15px 17px;border-radius:5px;margin:16px 0}
+.finding b{display:block;color:var(--teal);font-size:13px}
+.finding p{margin:4px 0 10px;line-height:1.75}
+.finding details{font-size:13px;border:0;margin:0;padding:0}
+.finding details>summary{color:var(--teal)}
+.excerpt{margin:9px 0;background:#fff;max-height:320px;overflow:auto;border:1px solid var(--line);padding:8px}
+.excerpt div{display:grid;grid-template-columns:3.3em minmax(0,1fr);margin:3px 0}
+.excerpt span{font:12px/1.6 var(--mono);color:#5c7372}
+.excerpt code{font:13px/1.55 var(--mono);white-space:pre-wrap;background:none;padding:0;overflow-wrap:anywhere}
 .mainlink{padding:16px 20px;border-radius:9px;background:#f0f7f5;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .mainlink b{font-size:12px;color:var(--teal);display:block;margin-bottom:4px}
 .mainlink a{font-weight:680;text-decoration:none}
@@ -187,11 +196,16 @@ footer{padding:24px 0 36px;display:flex;gap:18px;justify-content:space-between}
 
 const $ = id => document.getElementById(id);
 const D = JSON.parse($('data').textContent);
+const O = new Map(D.observations.map(o=>[o.study,o]));
+for(const s of D.studies){
+    const o=O.get(s.id);
+    Object.assign(s,{topic:o.topic,finding:o.finding,lines:o.url});
+}
 const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
 const names = {questions:"問い",studies:"分析資料",cases:"収納の設問",cohorts:"画像の重複",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"旧条件台帳",files:"全ファイル"};
-const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　独立60枚　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"固定時点の条件名・状態・対象で検索",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
+const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"固定時点の条件名・状態・対象で検索",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -213,7 +227,7 @@ const file = (path,label="",table=true)=>'<div class="file"><div>'+link(path,lab
 const linkList = (arr,tab="studies")=>'<div class="actions">'+arr.map(id=>jump(tab,id,tab==="questions"?Q.get(id).question:S.get(id).name,"btn")).join("")+'</div>';
 const studies = ids=>'<ol class="refs">'+ids.map(id=>{
     let s=S.get(id);
-    return '<li><div>'+jump("studies",id,s.name,"")+tag(series(s.series))+'<p class="note">'+esc(s.reading)+'</p></div>'+link(s.primary,"報告")+'</li>';
+    return '<li><div>'+jump("studies",id,s.name,"")+tag(series(s.series))+'<p class="note">'+esc(s.finding)+'</p></div>'+link(s.primary,"報告")+'</li>';
 }).join("")+'</ol>';
 function table(head,rows){
     return '<div class="scroll" tabindex="0"><table><thead><tr>'+head.map(v=>'<th scope="col">'+esc(v)+'</th>').join("")+'</tr></thead><tbody>'+
@@ -256,7 +270,7 @@ function searchable(x,t){
     normCache.set(x,s);return s;
 }
 const filterFields={
-    questions:[],studies:[["series","実験",series],["kind","区分"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
+    questions:[],studies:[["series","実験",series],["kind","区分"],["topic","着眼点"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
     cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"]],packages:[["release","リリース"]],
     conditions:[["experiment","実験",series],["status","状態"]],files:[["series","実験",series],["extension","拡張子"]]
 };
@@ -326,9 +340,18 @@ function questionView(q){
     return view+'<h2>何を比較するか</h2><p>'+esc(q.how)+'</p>'+warning(q.limit)+
        '<h2>分析の順序</h2>'+studies(q.studies);
 }
+function resultView(s){
+    const o=O.get(s.id);
+    const nums=Array.from({length:o.last-o.first+1},(_,i)=>o.first+i);
+    const lines=D.excerpts[s.id].split("\n").map((str,n)=>'<div><span>'+nums[n]+'</span><code>'+esc(str)+'</code></div>').join("");
+    return '<div class="finding"><b>'+esc(o.topic)+'</b><p>'+esc(o.finding)+'</p>'+
+        '<details><summary>原文を確認　'+o.first+'〜'+o.last+'行</summary>'+
+        '<div class="excerpt" tabindex="0">'+lines+'</div>'+
+        '<span class="path">'+esc(o.path)+'</span>'+remote(o.url,"GitHubで該当行を開く")+'</details></div>';
+}
 function studyView(s){
     let runs=D.runs.filter(r=>r.study===s.id), pkgs=D.packages.filter(p=>fields(p.studies).includes(s.id));
-    let view=heading(series(s.series),s.name,tag(s.kind,"go"))+lead(s.reading)+
+    let view=heading(series(s.series),s.name,tag(s.kind,"go"))+resultView(s)+lead(s.reading)+
             '<div class="mainlink"><div><b>主な報告・手順</b>'+link(s.primary,documentByPath.get(s.primary).title)+'</div></div>'+
             '<h2>開くデータ</h2>'+s.tables.map(p=>file(p)).join("");
     if(s.docs.length>1)view+='<h2>関連文書</h2>'+s.docs.slice(1).map(p=>file(p,documentByPath.get(p).title,false)).join("");

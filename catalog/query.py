@@ -16,6 +16,7 @@ COLLECTIONS = {
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
     "conditions": "../" + LEDGER,
+    "observations": "observations.tsv",
     "cohorts": "cohorts.tsv", "overlap": "overlap.tsv", "members": "members.tsv.gz",
 }
 
@@ -94,9 +95,13 @@ def explain(key):
         raise ValueError("Unknown question. List identifiers with query.py questions --columns id,question")
     print(q["question"], q["point"], q["how"], q["limit"], sep="\n")
     studies = {x["id"]: x for x in source("studies")}
+    notes = {r["study"]: r for r in source("observations")}
     for i, k in enumerate(q["studies"].split(), 1):
-        s = studies[k]
-        print(f"\n{i}. [{s['series']}] {s['name']}\n{s['reading']}\n  {s['primary']}")
+        s, r = studies[k], notes[k]
+        print(f"\n{i}. [{s['series']}] {s['name']}\n{r['finding']}\n{s['reading']}")
+        print(f"  {r['path']}  L{r['first']}-L{r['last']}")
+        if s["primary"] != r["path"]:
+            print("  " + s["primary"])
         for path in s["tables"].split():
             print("  " + path)
 

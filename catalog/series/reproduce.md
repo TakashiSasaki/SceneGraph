@@ -10,6 +10,8 @@
 
 **追試**　[保存した推論を生の応答から追試する](../../reproduce/ARCHIVES.md)
 
+**追試**　認証情報とモデル重みのないクローンで保存記録を取得し検算。再現したい時点のタグと対応コードをそろえる。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/ARCHIVES.md?plain=1#L1-L5)
+
 Gitの集計、公開応答の再採点、素材からの推論を区別。配布単位、必要な依存、ファイルサイズ、照合値を確認する。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -31,6 +33,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[静止画1枚で推論をやり直したときの差](../../reproduce/results/CPU.md)
 
+**追試**　開発写真1枚の36方式中、GPUとCPUの両方で辺がないのは21方式。片方以上に辺のある15方式で対応する辺の全一致は1方式。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/results/CPU.md?plain=1#L1-L5)
+
 入力を固定した再生と最初からの生成を区別。動作確認の1枚は一般性能の根拠にできない。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -49,6 +53,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 入れ子収納で中身から直接の親箱まで残ったか
 
 **再集計**　[完成したグラフに物品と箱が残ったのに、なぜ探せなかったか](../../reproduce/DIRECT_EDGES.md)
+
+**収納**　入れ子432グラフのうち正式な採点に使えたのは44件。中身と箱がそろった延べ9件は全て同じP7で、これを主語にした辺はなかった。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/DIRECT_EDGES.md?plain=1#L1-L5)
 
 72条件で直接辺と2段経路を分け、位置、種類、同時提示、判定、時間を追う。全条件は同じ合成6枚を再利用。
 
@@ -73,6 +79,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[Gemmaの品名が途中で繰り返された1枚を検算する](../../reproduce/FIRST_RETRY.md)
 
+**追試**　1枚の打ち切り3領域と正常3領域に対し18要求を追加。正解台帳がないため生成の完了と検出の正否を分ける。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/FIRST_RETRY.md?plain=1#L1-L5)
+
 応答の終了と正しい物品名・位置を分ける。障害の出た限定入力の比較。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -86,6 +94,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 公開動画50本の検出・収納動作・所在を検算
 
 **追試**　[公開動画50本の判定を追試する](../../reproduce/PERCEPTION.md)
+
+**追試**　収納動作の開発25本と検証25本は別の動画。検証側で評価したのは検出と検索で、出し入れ6条件の反復は含まない。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/PERCEPTION.md?plain=1#L1-L5)
 
 開発25本と別25本で再生できる部分を確認。両群で実施した項目が異なる。
 
@@ -102,6 +112,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[物体検出、グラフの生成、日本語での検索を別々に検算する](../../reproduce/RECOGNITION.md)
 
+**追試**　4実行の120枚についてDINOの検出配列600件と条件別記録1,920件を照合。前段の失敗を含む。　[原文 1〜10行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/RECOGNITION.md?plain=1#L1-L10)
+
 保存済みモデル応答の検算、動画の復号、同じモデルでの新規生成の範囲を確認する。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -116,6 +128,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## P7 ボトルと親箱を同時に見せたらどうなるか
 
 **追試**　[親箱を候補に入れてもP7の収納関係は逆になった](../../reproduce/cases/box/RESULTS.md)
+
+**方向**　赤いボトルP7と正しい直接の親S2を候補に含む各8入力で、両モデルとも正しい収納関係の回収は0件。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/box/RESULTS.md?plain=1#L1-L7)
 
 1場面で、親箱の提示有無と入れ子関係の正否を比較。代表例の診断に限定。
 
@@ -137,6 +151,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[P7の親箱を正しく記録できた回数は、Gemmaで0件から4件に増えた](../../reproduce/cases/box/order/RESULTS.md)
 
+**方向**　同じ画像と候補で主語を先に書かせると、親S2を含む8入力でGemmaは0→4件、Qwenは0件のまま。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/box/order/RESULTS.md?plain=1#L1-L7)
+
 同一対象の出力順を変える。1本のボトルへの繰り返しであり、全物体の成功率ではない。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -157,6 +173,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[写真と動画の記録から、最後に見た物を探す](../../reproduce/cases/finder/README.md)
 
+**時刻**　同じ箱の検索で時刻上限なしの先頭候補は18.967秒、13秒までなら12.267秒。根拠枠と原画を開いて確かめられる。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/finder/README.md?plain=1#L1-L5)
+
 写真・動画の所在、照合用画像、再生できる範囲を確認。画面表示と予測精度を分ける。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -171,6 +189,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 物品の候補を1件から3件に増やす
 
 **追試**　[物品の候補を3件まで広げると、Qwenは実写で2問から5問に増えた](../../reproduce/cases/location/RESULTS.md)
+
+**収納**　物品候補を最大3件とし、実写16問の直接の相手等を照合。品名先行と関係のみでQwenは各5問、Gemmaは2問と3問。　[原文 7〜16行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/RESULTS.md?plain=1#L7-L16)
 
 実写16枚と合成8枚で物品・関係・直接の相手を照合。600行の繰り返しは写真単位で対応させる。
 
@@ -192,6 +212,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[検出をCPUでやり直したとき、同じ写真から同じ場所を案内できるか](../../reproduce/cases/location/detector/RESULTS.md)
 
+**追試**　DINOのCPU再検出後も位置規則の正誤は24枚で同じ。判定モデルに渡す140要求のうち、入力が同一だった例はない。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/detector/RESULTS.md?plain=1#L1-L5)
+
 同じ入力456件の位置、値、候補採否を比較。数値再現と探索の正解を分ける。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -211,6 +233,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## Qwen・Gemma・DINO の単独と全7組で検出
 
 **追試**　[物品と置き場所を一緒に検出できるか](../../reproduce/cases/location/inventory/RESULTS.md)
+
+**候補**　実写16問でDINOとQwenを組み合わせると両端を検出できたのは7→9枚、両方が選択肢に入ったのは6→7枚。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/inventory/RESULTS.md?plain=1#L1-L5)
 
 同じ24枚で物品と相手の両方が候補に入るかを確認。両端の存在と正しい関係の選択は別。
 
@@ -233,6 +257,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[短い品名を求めると物品と収納先を見つけやすいか](../../reproduce/cases/location/inventory/brief/RESULTS.md)
 
+**形式**　品名を1〜3語にする指示を足すとGemmaの打ち切りは24枚中4→8枚。Qwenの生成量は22,926→15,452トークン。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/inventory/brief/RESULTS.md?plain=1#L1-L5)
+
 同じ24枚で1〜3語指定と対照を比較。反復の抑制と正しい両端が見つかる効果を別に評価。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -252,6 +278,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 物品を列挙した候補が正しい所在案内につながるか
 
 **追試**　[候補が増えると所在を正しく答えられるか](../../reproduce/cases/location/inventory/links/RESULTS.md)
+
+**収納**　実写16問でDINOだけの候補から3モデルの統合候補に替えると、所在一致はQwen判定で5→4問、Gemma判定で3→2問。　[原文 5〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L5-L7)
 
 936判定で両端の提示、選択、回答、直接の相手の正解を追う。条件ごとに同じ写真を対応付ける。
 
@@ -273,6 +301,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **再集計**　[品名の位置説明と検出の失敗を切り分ける](../../reproduce/cases/location/inventory/names/README.md)
 
+**品名**　Gemmaの反復ペナルティ変更で位置と種類の一致は21→5件。品名から位置説明を分ける照合に替えると29→26件。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/inventory/names/README.md?plain=1#L1-L5)
+
 反復抑制の実行を再利用。表記の読み替え、位置のみ、名前付きの一致を比較。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -291,6 +321,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 反復ペナルティで収納先の検出は良くなるか
 
 **追試**　[反復を防ぐと、物品と収納先まで見つけやすくなるか](../../reproduce/cases/location/inventory/penalty/RESULTS.md)
+
+**形式**　Gemmaの反復ペナルティを1.0から1.1にすると生成完了は20→24/24枚。実写で物品と相手を両方提示した写真は2→0枚。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L1-L5)
 
 192要求・672行。写真ごとに生成失敗、検出した物品と相手、採用件数を比較。
 
@@ -313,6 +345,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[検出をやり直すと、同じ収納先を選べるか](../../reproduce/cases/location/linked/RESULTS.md)
 
+**追試**　検出をやり直すと実写16問の一致はQwenで5→3問、Gemmaで3→3問。Gemmaは一致した写真が入れ替わった。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/linked/RESULTS.md?plain=1#L1-L5)
+
 同じ質問216組、重複を除いた判定変化140組。検出の差とモデルの選択の変化を分ける。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -333,6 +367,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **追試**　[座標を小数点以下3桁で伝えると、実写の取り違えが一部減った](../../reproduce/cases/location/linked/rounding/RESULTS.md)
 
+**収納**　DINOのCPU検出を使い座標を小数点以下3桁で渡すと、実写16問でQwenは3→5問、Gemmaは3→4問一致。　[原文 1〜5行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/location/linked/rounding/RESULTS.md?plain=1#L1-L5)
+
 同じ物品と候補を指定した288判定。桁変更後の一致、正解、一意の要求をそれぞれ比較。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -351,6 +387,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 11動画を横断した時刻検索と収録内検索
 
 **追試**　[録画が分かれば、その中で時刻まで絞れるか](../../reproduce/cases/probes/RESULTS.md)
+
+**時刻**　日本語を短い英語の特徴記述に変換。上位3枚が指定時刻の前後1秒に届いたのは36問中6問、正しい録画を指定すると9問。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/probes/RESULTS.md?plain=1#L1-L7)
 
 毎秒1枚を対象に同じ質問で検索範囲を変更。2,160行は繰り返し。36枚の補助検索と範囲を区別。
 
@@ -372,6 +410,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **未審査**　[実験015の写真と関係を、方式名を伏せて確認する](../../reproduce/cases/review/README.md)
 
+**未審査**　方式名を伏せた独立60枚の確認対象は4,638項目。審査票の復元は可能で、人手による適合率は未確定。　[原文 1〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/cases/review/README.md?plain=1#L1-L9)
+
 開発・独立別の審査資料。入力を準備済みでも人手による適合率の測定が終わったことにはならない。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -386,6 +426,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 最初のファイル・条件・配布一覧の固定版
 
 **監査**　[実験001から016までの結果を分析する前の確認](../../reproduce/inventory/README.md)
+
+**記録**　実験001から016までの報告がそろった時点の索引。後続の実写、家庭用品、時刻指定の記録は追加資料を参照。　[原文 1〜7行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/README.md?plain=1#L1-L7)
 
 固定時点の1,218行に載る状態。最新の追試、ログ、進捗は後続資料と突合。過去版と現行版を合算しない。
 
@@ -402,6 +444,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **計時**　[どこを総当たりし、何を数えているか](../../reproduce/inventory/WORKLOAD.md)
 
+**記録**　入れ子の比較は単体24条件とDINO併用48条件。計72条件の432件で完成44件、未完成388件。　[原文 7〜17行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/WORKLOAD.md?plain=1#L7-L17)
+
 固定要因と入力再利用の関係を確認。予定、処理された要求、形式合格、採点成功を区別。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -416,6 +460,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 家庭用品の枠・名称・検索を通した再集計
 
 **再集計**　[家庭用品を探すときに、枠と名前はどこまで合うか](../../reproduce/inventory/household-v1/README.md)
+
+**品名**　一般名を使ったDINOで家庭用品の位置は90/120件が一致。位置に加えて種類まで合ったのは2件。　[原文 5〜13行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/household-v1/README.md?plain=1#L5-L13)
 
 同じ観測での位置と名称を確認してから質問別順位へ。対応する24コマを原表と二重に計上しない。
 
@@ -433,6 +479,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **監査**　[形式を通過したグラフと、物が記録されたグラフ](../../reproduce/inventory/recognition/README.md)
 
+**形式**　公開動画11本から36枚を直接グラフ化。有効で物体を含むのはQwenで4枚、Gemmaで16枚。有効で空は各32枚と1枚。　[原文 7〜14行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/recognition/README.md?plain=1#L7-L14)
+
 各実行で処理済み、形式合格、物品あり、関係ありを別集計。サーバー起動と推論所要時間を分離。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -448,6 +496,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 ## 3D全8場面の物品・時刻・経路と追加視点
 
 **再集計**　[合成した8場面で物品と経路の検索を比べる](../../reproduce/inventory/render-v1/README.md)
+
+**順位**　合成144枚でDINOの閾値を0.30→0.20にすると物品の位置一致は432件増加。I4で対象が1位の質問は11→7/120問。　[原文 54〜66行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/render-v1/README.md?plain=1#L54-L66)
 
 基本144枚と追加54枚を分け、位置、名称、個体、時刻、経路を順に確認。追加視点は同じ配置を再撮影。
 
@@ -466,6 +516,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **開発**　[反復を抑えたときに何が残るか](../../reproduce/inventory/repetition/README.md)
 
+**形式**　TUMの6枚でQwenに反復ペナルティを加えるとグラフ正常は3→6枚、処理時間は364.6→34.0秒。採用された関係は0本のまま。　[原文 33〜44行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/repetition/README.md?plain=1#L33-L44)
+
 同じ入力に対する再推論。形式、出力数、正しい位置や名称を順に比較。違う資料の要求をまとめて率にしない。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -482,6 +534,8 @@ Gitの集計、公開応答の再採点、素材からの推論を区別。配�
 
 **進行中**　[「箱を最後に見た場所」を質問した後に見る範囲](../../reproduce/inventory/requery/README.md)
 
+**設計**　箱は各モデルでI5の150枚とI6・I6-Dの各570枚、机はI5の181枚を登録。再検索の入力枚数と回答の正否を区別する。　[原文 9〜16行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/requery/README.md?plain=1#L9-L16)
+
 I5・I6への入力、候補、質問時刻を確認。対象に進めなかった例を区別し、入力数から成功率を求めない。
 
 |分析用の資料|データ行|先頭の列・フィールド|
@@ -496,6 +550,8 @@ I5・I6への入力、候補、質問時刻を確認。対象に進めなかっ�
 ## 実写36枚で質問の対象を写真と枠まで照合
 
 **再集計**　[実写36枚で質問の対象をコマと枠まで探せたか](../../reproduce/inventory/scene-v1/README.md)
+
+**順位**　36枚の日本語原文でDINO 0.30とDINOをGemmaで確認した場合を比較。コマ上位3枚の一致は5→12問、枠も要求すると2→3問。　[原文 9〜23行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/scene-v1/README.md?plain=1#L9-L23)
 
 固定36コマからの検索。候補画像の順位と同じ枠の一致を別に評価。AIによる参照を使用。
 
@@ -512,6 +568,8 @@ I5・I6への入力、候補、質問時刻を確認。対象に進めなかっ�
 ## 5収録で直接目撃と後続の根拠を同時検索
 
 **再集計**　[収納物を過去の画像から探す追加試験](../../reproduce/inventory/storage-v1/README.md)
+
+**時刻**　頭部と手首を合わせた15問で、最後の直接観測が上位3枚に入ったのはDINO履歴9問、新しい順8問、ハッシュ順10問。　[原文 21〜31行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/inventory/storage-v1/README.md?plain=1#L21-L31)
 
 15問。時刻制限、根拠が候補にあるか、順位、必要なコマを揃えたかを比較。仮の参照に基づく。
 
@@ -532,6 +590,8 @@ I5・I6への入力、候補、質問時刻を確認。対象に進めなかっ�
 ## 静止画40枚で項目順と関係判定器の効果を照合
 
 **再集計**　[同じ候補で関係を判定すると、どこで結果が変わったか](../../reproduce/order/PAIRED.md)
+
+**関係**　開発40枚でDINOを足した8組すべてに1〜9枚の回収増があった。重複を除くと増加があったのは11枚。　[原文 5〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/order/PAIRED.md?plain=1#L5-L9)
 
 44方式・1,760グラフ。同じ候補を使う比較を選び、項目順と判定モデルを分ける。独立60枚の検証結果とは区別。
 
@@ -554,6 +614,8 @@ I5・I6への入力、候補、質問時刻を確認。対象に進めなかっ�
 ## 公開時点ごとの収録内容・出典・制約
 
 **配布**　[evidence-render-direct-20261226](../../reproduce/releases/evidence-render-direct-20261226.md)
+
+**配布**　合成3Dの配布版では基本144枚の検索と、倉庫・多段収納に加えた54視点での見え方を別々に検算できる。　[原文 1〜9行](https://github.com/TakashiSasaki/SceneGraph/blob/2cf95e781d44b4c0de031636c167725b51ffcb10/reproduce/releases/evidence-render-direct-20261226.md?plain=1#L1-L9)
 
 各リリースの説明を確認。ZIPの分割・再収録による重複があるため、配布ファイル数を実験数としない。
 

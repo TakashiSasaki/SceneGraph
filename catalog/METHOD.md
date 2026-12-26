@@ -2,6 +2,17 @@
 
 [総目次](README.md) ｜ [問いと比較方法](questions.md) ｜ [収納の設問](cases.md) ｜ [収録版と件数](receipt.json)
 
+## 結果と根拠を照合する
+
+[結果から探す](observations.md) では「検出」「方向」「収納」「時刻」「費用」などを選べます。検索版の「分析資料」では、実験番号・区分・着眼点を組み合わせて絞り、「原文を確認」で報告の該当行をオフラインで読めます。各欄はその資料の一例です。元の報告にある全ての結果は資料名から開けます。
+
+~~~powershell
+python -X utf8 catalog/query.py observations --where topic=方向 --columns study,kind,finding,url
+python -X utf8 catalog/query.py observations --where series=015 --search DINO --columns study,finding
+~~~
+
+[選んだ行の記録](src/observations.tsv) は各分析項目と一対一です。ソースは収録版のGitの文書です。UTF-8で読み、1始まりの両端を含めて選択し、改行をLFで結び、末尾に改行を追加せずにSHA-256を計算します。検査は出典と本文の変更、記載した数字が選択範囲に含まれるかを確認します。数字の意味、分母、因果関係を自動で保証するものではありません。資料の更新で照合できなくなった場合は、元の見出しや表と照らして注記と範囲を再確認してください。
+
 ## 何を1件と数えるか
 
 - **問い**は知りたい内容です。**分析資料**は一つの比較や診断のまとまりです。実験番号とは異なり、同じ資料が複数の問いに出てきます。たどる順番は編集上の推奨です。
@@ -64,6 +75,7 @@ python -X utf8 catalog/query.py runs --search box-requery --columns source,path,
 |[問い](src/questions.tsv)・[資料](src/studies.tsv)・[対応](routes.tsv)|`question → rank → study`。最初に読む資料と実験番号を引く。文書とデータのリストは空白区切り|
 |[文書](docs.tsv)・[主要な原表と資料](tables.tsv)|報告・関連文書の正確なパス。CSV/TSVは見出しを除く行数と列、JSONLは行数と先頭のキー。Git上の3 MB未満の表が対象。空欄相当の `-` は未計測|
 |[全ファイル](files.tsv.gz)|収録時のパス、Git blob、サイズ、対応資料。`document` と `direct` は明示した対応。`pattern` は[実験名や保存場所の規則](src/file_routes.tsv)による分類。`directory` と `series` は近くの資料や実験全体を案内するだけで、個々のファイルがその分析で使われた保証はない|
+|[代表結果・前提](observations.tsv)|`study` は資料ID、`topic` は着眼点。`finding` は要約、`path`、`first`、`last`、`url` が根拠、`questions` は関連する問い|
 |[画像群](cohorts.tsv)・[重複](overlap.tsv)・[入力明細](members.tsv.gz)|[画像の再利用](cohorts.md)を調べる。`cohort` と `source` と `row` が出典の行。`sha256` は元の画像ファイル、`crop_sha256` は切り出しファイル、`rgb_sha256` は復号した画素の照合値。未取得を `-` で示す。追加視点のみ[原画の索引](src/extra_views.tsv)を公開ZIPから取得|
 |[収納の設問](cases.tsv)・[重複除外](unique-answers.tsv)・[全掲載行](answers.tsv)|`question` と `condition` で対応付ける。後者は `family` も必要。`duplicate_of=all` は再掲。`line` と `graph_line` はそれぞれの圧縮JSONLを展開したときの1始まりの行番号。`answer` は保存時の判定オブジェクト|
 |[実行一覧](runs.tsv)・[公開分](src/archive_runs.tsv)・[手元の固定記録](src/workstation_runs.tsv)|実行別の `summary.json` を時点とハッシュで区別。公開ZIPの行は `source` から [配布一覧](packages.tsv) の `package` に結合|

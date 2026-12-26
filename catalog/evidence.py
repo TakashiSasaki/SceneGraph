@@ -10,6 +10,7 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
+from urllib.parse import quote
 
 import cohorts
 from capture import HERE, ROOT
@@ -374,6 +375,38 @@ def run_data(assets, studies):
     return sorted(runs, key=lambda x: (x["study"], x["path"], x["utc"])), packages
 
 
+def observations(studies, blobs, rev, rows):
+    """Pin one editorial reading note per study to exact lines of a report."""
+    seen, notes, excerpts = set(), [], {}
+
+    def numbers(text):
+        return set(re.findall(r"[0-9]+(?:\.[0-9]+)?", text.replace(",", "")))
+
+    for r in rows:
+        key = r["study"]
+        check(key in studies and key not in seen and all(r.values()), f"observation: {key}")
+        seen.add(key)
+        s = studies[key]
+        path = r["path"]
+        check(path in s["docs"], f"wrong observation source: {key}")
+        lines = blobs[path].decode("utf-8-sig").splitlines()
+        start, end = int(r["first"]), int(r["last"])
+        check(1 <= start <= end <= len(lines), f"observation line range: {key}")
+        text = "\n".join(lines[start - 1:end])
+        checksum = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        check(text.strip() and checksum == r["excerpt_sha256"],
+              f"review observation: {key} {path} lines {start}-{end}")
+        extra = numbers(r["finding"]) - numbers(text)
+        check(not extra, f"unmatched numbers in {key}: {sorted(extra)}")
+        url = f"{GITHUB}/blob/{rev}/{quote(path, safe='/._-')}?plain=1#L{start}-L{end}"
+        notes.append(dict(study=key, series=s["series"], name=s["name"], kind=s["kind"],
+                          topic=r["topic"], finding=r["finding"], path=path, first=start,
+                          last=end, url=url, excerpt_sha256=checksum, questions=" ".join(s["questions"])))
+        excerpts[key] = text
+    check(seen == set(studies), f"missing observations: {sorted(set(studies) - seen)}")
+    return notes, excerpts
+
+
 def make(rev, fetch=False):
     sparse = partial_clone()
     files = tree(rev, sparse)
@@ -391,6 +424,7 @@ def make(rev, fetch=False):
     blobs = batch(files, needed)
     docs, meta = read_documents(blobs, by_doc, by_table, studies)
     cases, details = get_cases(blobs)
+    notes, excerpts = observations(studies, blobs, rev, source("observations"))
     panel = graphs(blobs, cases, details, files)
     csets, overlap, members = cohorts.inventory(blobs, source("extra_views"))
     check(all(x["study"] in studies for x in csets), "unknown cohort study")
@@ -399,7 +433,7 @@ def make(rev, fetch=False):
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
-    return dict(cohorts=csets, overlap=overlap, members=members,
+    return dict(cohorts=csets, overlap=overlap, members=members, observations=notes, excerpts=excerpts,
                 revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
                 conditions=conditions, files=list(files.values()))

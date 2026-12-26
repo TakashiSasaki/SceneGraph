@@ -64,7 +64,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[8場面・日本語36問](cases.md)** ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "## 分析を始めるとき",
@@ -111,6 +111,37 @@ def overview(d, studies):
     return "\n".join(lines)
 
 
+def observation_link(row):
+    return f"[原文 {row['first']}〜{row['last']}行]({row['url']})"
+
+
+def findings(d, studies):
+    notes = d["observations"]
+    preferred = ("検出", "候補", "品名", "関係", "方向", "収納", "個数", "時刻", "順位", "動作", "追跡",
+                 "不在", "文字", "視点", "可視性", "合意", "形式", "費用", "重複", "対照", "追試")
+    topics = list(dict.fromkeys(r["topic"] for r in notes))
+    topics.sort(key=lambda t: preferred.index(t) if t in preferred else len(preferred))
+    groups = {k: [r for r in notes if r["topic"] == k] for k in topics}
+    lines = ["# 結果から探す", "",
+             "[問いから選ぶ](questions.md) ｜ [画像の重複](cohorts.md) ｜ "
+             "[全項目の表](observations.tsv) ｜ " + start(d), "",
+             "各項目から、分析の手掛かりになる一つの結果や前提を選びました。"
+             "元の表を開くには資料名を、根拠の行を読むには右端を選びます。", "",
+             "数字の単位は写真、画像中の物体、質問、応答など、資料によって異なります。"
+             "1枚に正例を1件だけ指定した実験では、ほかに返した辺の正しさは未確定です。"
+             "未審査、撮影計画、配布範囲の説明も区別して載せています。", "",
+             " ｜ ".join(f"[{t} {len(groups[t])}](#metric-{i})" for i, t in enumerate(topics, 1)), ""]
+    for i, t in enumerate(topics, 1):
+        lines += [f'<a id="metric-{i}"></a>', "", "## " + t, "",
+                  "|資料|区分|観測内容または前提|該当箇所|", "|---|---|---|---|"]
+        for r in groups[t]:
+            s = studies[r["study"]]
+            lines += [f"|{label(s['series'])}　{study_link(s)}|{s['kind']}|"
+                      f"{clean(r['finding'])}|{observation_link(r)}|"]
+        lines += [""]
+    return "\n".join(lines)
+
+
 def guide(d, studies):
     lines = ["# 問いごとの分析手順", "", "[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ " + start(d),
              "", "順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。"
@@ -136,9 +167,12 @@ def series_page(num, d, qmap):
     lines += [" ｜ ".join(study_link(s, prefix="") for s in selected), ""]
     titles = {x["path"]: x["title"] for x in d["docs"]}
     columns = {x["path"]: x for x in d["tables"]}
+    notes = {r["study"]: r for r in d["observations"]}
     for s in selected:
+        obs = notes[s["id"]]
         lines += [f'<a id="{s["id"]}"></a>', "", f'## {s["name"]}', "",
                   f'**{s["kind"]}**　' + link(s["primary"], titles[s["primary"]], "../../"), "",
+                  f'**{obs["topic"]}**　{obs["finding"]}　{observation_link(obs)}', "",
                   s["reading"], "",
                   "|分析用の資料|データ行|先頭の列・フィールド|", "|---|---:|---|"]
         for p in s["tables"]:
@@ -194,11 +228,12 @@ def generate(d):
 
     doc("README.md", overview(d, studies))
     doc("questions.md", guide(d, studies))
+    doc("observations.md", findings(d, studies))
     doc("cases.md", case_page(d))
     doc("cohorts.md", cohorts.overview(d["cohorts"], d["overlap"], studies))
     for num in sorted({s["series"] for s in studies.values()}):
         doc(f"series/{num}.md", series_page(num, d, qs))
-    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap"):
+    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations"):
         files[k + ".tsv"] = table(d[k])
     files["unique-answers.tsv"] = table([a for a in d["answers"] if a["duplicate_of"] == "-"])
     for k in ("files", "members"):

@@ -81,6 +81,27 @@ class Catalog(unittest.TestCase):
                 if frag and key.endswith(".md"):
                     self.assertIn(f'id="{frag}"', self.out[key].decode(), f"{file} -> {url}")
 
+    def test_study_notes(self):
+        notes = self.d["observations"]
+        self.assertCountEqual((x["study"] for x in notes), (x["id"] for x in self.d["studies"]))
+        for item in notes:
+            key = item["study"]
+            quote = self.d["excerpts"][key]
+            self.assertIn(f'/{self.rev}/', item["url"])
+            self.assertTrue(item["url"].endswith(f'#L{item["first"]}-L{item["last"]}'))
+            self.assertEqual(hashlib.sha256(quote.encode("utf8")).hexdigest(), item["excerpt_sha256"])
+            self.assertEqual(len(quote.split("\n")), item["last"] - item["first"] + 1)
+        from evidence import observations
+        item = notes[0]
+        key = item["study"]
+        lookup = {key: {"docs": [item["path"]], "series": "test", "name": "test", "kind": "test",
+                        "questions": ["test"]}}
+        blob = {item["path"]: ("\n" * (item["first"] - 1) + self.d["excerpts"][key]).encode()}
+        with self.assertRaisesRegex(ValueError, "unmatched numbers"):
+            observations(lookup, blob, self.rev, [dict(item, finding="invented 987654321")])
+        with self.assertRaisesRegex(ValueError, "review observation"):
+            observations(lookup, blob, self.rev, [dict(item, excerpt_sha256="0" * 64)])
+
     def test_image_reuse(self):
         groups = {r["cohort"]: r for r in self.d["cohorts"]}
         pairs = {(r["left"], r["right"]): r for r in self.d["overlap"]}
