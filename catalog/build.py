@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from urllib.parse import quote
 
 import cohorts
+import basis
 import condition_index
 import early_benchmark
 import examples
@@ -69,7 +70,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
@@ -78,6 +79,9 @@ def overview(d, studies):
         "",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
         "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
+        "- **撮影途中の質問**　[机2本と箱1本の途中3時点](../reproduce/inventory/deadlines/first/README.md)で、"
+        "コマを選び直すと根拠の時刻が変わる例を調べます。"
+        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/first/view.html)",
         "- **中央の1枚と撮影履歴**　[動画14本の同じ質問](../reproduce/inventory/k2-detection/SEARCH.md)で、"
         "検索候補が増えたか、根拠の時刻だけ変わったかを比べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/k2-detection/view.html)",
@@ -294,7 +298,9 @@ def guide(d, studies):
             lines += ["## " + last, ""]
         s = studies[q["studies"][0]]
         lines += ['<a id="' + q["id"] + '"></a>', "", "### " + q["question"], "",
-                  q["point"], "", "**最初に開く資料**　" + src_link(s) + " ／ " + link(s["tables"][0]), "",
+                  q["point"], "", f"**抽出例の根拠**　{q['material']} ／ {q['basis']}　[ほかの根拠と比べる](basis.md)", "",
+                  f"**比較の単位**　{q['comparison_unit']}。{q['measure']}", "",
+                  "**最初に開く資料**　" + src_link(s) + " ／ " + link(s["tables"][0]), "",
                   q["how"], "", "**解釈の範囲**　" + q["limit"], "",
                   f"**[比較する行と列を確認](examples.md#{q['id']})**　"
                   f"`python -X utf8 catalog/query.py --example {q['id']}`", "",
@@ -311,6 +317,10 @@ def guide(d, studies):
             lines += ["[静止画38枚で枠と順位を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/view.html) "
                       "／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)", ""]
+        if q["id"] in {"cut-time","cut-shared","cut-ties","encoder-load","encoder-repeat","add-frames","last-seen"}:
+            lines += ["[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/deadlines/first/view.html) "
+                      "／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)", ""]
         if q["id"] in {"single-history","add-frames","dino-floor","dino-parent","detector-load","sampling","track","last-seen"}:
             lines += ["[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/k2-detection/view.html) "
@@ -882,6 +892,8 @@ def generate(d):
     doc("images.md", image_guide(d, studies))
     doc("records.md", record_guide(d,studies))
     doc("questions.md", guide(d, studies))
+    doc("basis.md", basis.document(d,clean))
+    files["basis.tsv"] = table(list(basis.rows(d)))
     doc("examples.md", example_page(d))
     doc("versions.md", version_page(d))
     doc("journals.md", journal_index.page(d))

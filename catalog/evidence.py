@@ -19,6 +19,7 @@ import graph_index
 import early_benchmark
 import record_index
 import examples
+import basis
 import ledgers
 import journal_index
 import report_tables
@@ -463,6 +464,7 @@ def make(rev, fetch=False):
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
                 conditions=conditions, files=list(files.values()), extra_records=extra_records)
     result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
+    basis.attach(result["questions"],result["examples"],source("basis"))
     result.update(early_benchmark.collect(files, blobs, trial_links, studies))
     result.update(record_index.collect(runs,packages))
     result.update(journal_index.collect(runs, source, assets['files'].keys()))

@@ -1,6 +1,6 @@
 # 問いごとの分析手順
 
-[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 0c29fd81](https://github.com/TakashiSasaki/SceneGraph/tree/0c29fd819d29ae84366f4ff8def4a38b9e233199)
+[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 ec006796](https://github.com/TakashiSasaki/SceneGraph/tree/ec00679645aca76879b1b2343bc213c6691d7868)
 
 順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。リンク先で実際の結果、指標、追加のデータを確認できます。
 
@@ -12,6 +12,10 @@
 
 p01〜p03 で紫のラベル、赤い蓋、P7を比較する。
 
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　写真ごとの指定物品と棚板。物品の順位、段との関係、指定経路の順に一致を見る。
+
 **最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
 
 写真ごとに対象の枠が合うか、棚板との向きが合うか、経路全段が残るかを順に見る。
@@ -22,15 +26,19 @@ p01〜p03 で紫のラベル、赤い蓋、P7を比較する。
 
 **関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [写真を指定せず全24枚から所在を探す](series/016.md#across) → [棚・箱・本の実写56枚で DINO の検出を比較](series/016.md#photos) → [別の実写60枚でも検出方法の順位が保たれるか](series/016.md#replica) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="crowded"></a>
 
 ### 箱に多数の物が重なっていても、何個どこにあるか
 
 実写の同型品6枚では46個体に枠が当たった一方で候補は109枠あり、個数一致は0枚。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ配置の各個体と写真単位の個数。枠の一対一照合と、総数が合う写真の数を分ける。
 
 **最初に開く資料**　[実験016 実写の箱で同型品と重なった日用品の位置・数を数える](../experiments/016/bin_media/RESULTS.md) ／ [details.jsonl](../experiments/016/bin_media/reports/bin-armbench-v1/details.jsonl)
 
@@ -42,13 +50,17 @@ p04〜p06 と実写30枚から始め、別20配置・合成32枚で個体の回�
 
 **関連する分析**　[実写の箱で同型品と重なった日用品の位置・数を数える](series/016.md#bin) → [DINO の既存候補から重複を抑えて数え直す](series/016.md#count) → [WISDOM の別20配置で直接個数と検出を照合](series/016.md#count-repeat) → [直接回答、位置検出、グラフからの個数](series/016.md#count-graph) → [個数を候補上限に使う効果と親箱の辺での脱落](series/016.md#count-cap) → [20点以上が重なる箱で個数・位置を比較](series/016.md#dense) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="room"></a>
 
 ### 部屋のどこに何があり、移動したか
 
 p07〜p09 の花瓶、ホワイトボード、小箱で位置と隣接・支持関係を確認。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　写真ごとの対象と家具。場所を示す関係を照合する。移動は別の時系列で調べる。
 
 **最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
 
@@ -60,15 +72,19 @@ p07〜p09 の花瓶、ホワイトボード、小箱で位置と隣接・支持�
 
 **関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [物品の候補を1件から3件に増やす](series/reproduce.md#location) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines) → [撮り直しで変わったのは視点か物の配置か](series/016.md#revisit) → [3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render) → [合成3Dの8場面24配置で物品・収納履歴を評価](series/016.md#synthetic) → [最後に見た写真から収納先までたどる](series/016.md#continuity) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="desk"></a>
 
 ### 雑多な机の上の小物を個別に見つけられるか
 
 p10〜p12 のノートPC、キーボード、携帯電話で検出から案内まで追う。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ質問の小物と机。先頭に来るか、どの机か、経路が合うかを分ける。
 
 **最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
 
@@ -80,17 +96,21 @@ p10〜p12 のノートPC、キーボード、携帯電話で検出から案内�
 
 **関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="books"></a>
 
 ### 本棚で書名、巻号、右隣の本まで探せるか
 
 開発8枚24問には「2」だけでは区別できない別の書名がある。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　書籍やケースの質問と指定位置。正しい写真を選べても、違う巻に枠を出す例を数える。
 
 **最初に開く資料**　[実験016 巻号の位置はグラフに残るか、周囲の語で絞れるか](../experiments/016/book_graphs/README.md) ／ [summary.tsv](../experiments/016/book_graphs/reports/summary.tsv)
 
@@ -102,15 +122,19 @@ p13〜p15 と本棚専用資料で、背表紙の検出、文字の読み取り�
 
 **関連する分析**　[巻号の位置はグラフに残るか、周囲の語で絞れるか](series/016.md#book-graph) → [本棚の書名、巻号、ケースの印字で検索](series/016.md#book) → [DINO の切り出しと正解位置で文字の読み取りを比較](series/016.md#book-read) → [同種の本から指定の巻を選べるか](series/016.md#labels) → [写真を指定せず全24枚から所在を探す](series/016.md#across) → [1秒ごとの実写動画検索に OCR を加える](series/016.md#video-ocr) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="warehouse"></a>
 
 ### 倉庫のコンテナと中身をどこまで記録できるか
 
 実写LOCOは6枚299枠・12問。p16 と p17 には中身を特定できるかを問う設問もある。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ6枚の容器の注釈枠。外枠と種類を照合する。内部の在庫は別の課題で調べる。
 
 **最初に開く資料**　[実験016 実写の倉庫ラックでコンテナ・パレットの位置と個数](../experiments/016/rack_eval/reports/gpu/REPORT.md) ／ [questions.jsonl](../experiments/016/rack_eval/reports/gpu/questions.jsonl)
 
@@ -122,13 +146,17 @@ p13〜p15 と本棚専用資料で、背表紙の検出、文字の読み取り�
 
 **関連する分析**　[実写の倉庫ラックでコンテナ・パレットの位置と個数](series/016.md#rack) → [倉庫写真の分割と小さい荷物の検出](series/016.md#rack-tile) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="boxes"></a>
 
 ### どの箱に何が入っているか、似た箱を区別できるか
 
 p19〜p21 で赤い菓子、曲がった金具、P7の直接の親を確認。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ物品と直接の親箱。提示する候補の数を揃えて親箱の選び方を比べる。
 
 **最初に開く資料**　[追試・追加分析 物品を列挙した候補が正しい所在案内につながるか](../reproduce/cases/location/inventory/links/RESULTS.md) ／ [trials.tsv](../reproduce/cases/location/inventory/links/trials.tsv)
 
@@ -140,13 +168,17 @@ p19〜p21 で赤い菓子、曲がった金具、P7の直接の親を確認。
 
 **関連する分析**　[物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [物品の候補を1件から3件に増やす](series/reproduce.md#location) → [両モデルの合意と物品・収納先の候補被覆](series/016.md#agree) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="nested"></a>
 
 ### 多段の入れ子で物品から内箱・外箱までたどれるか
 
 合成6枚の72条件では全432グラフ中44件が完成。未完成も含め指定の直接辺は延べ0/4,752、2段は0/2,304。
+
+**抽出例の根拠**　静止画 ／ 合成の台本　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ場面にある直接辺と2段の経路。一段ごとの正方向と経路全体を分け、未完成のグラフも残す。
 
 **最初に開く資料**　[追試・追加分析 入れ子収納で中身から直接の親箱まで残ったか](../reproduce/DIRECT_EDGES.md) ／ [direct-edges.tsv](../reproduce/results/direct-edges.tsv)
 
@@ -158,7 +190,7 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [入れ子収納の全72条件をどう比較するか](series/016.md#grid) → [箱・中身を見つけ、同じ判定に入れられたか](series/016.md#grid-items) → [P7 ボトルと親箱を同時に見せたらどうなるか](series/reproduce.md#p7) → [P7 の入れ物を主語・目的語の順で取り違えるか](series/reproduce.md#p7-order) → [物品列挙・局所検出・関係確認を分けた段階方式](series/016.md#stage) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle) → [開封・包み・下段を日本語で探す](series/016.md#nested) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 ## 静止画とモデル
 
@@ -167,6 +199,10 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 ### 静止画1枚から作ったシーングラフを何で比較するか
 
 一般の実写は015の独立60枚、収納の案内は016の24枚から始める。
+
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　一般画像ごとの指定正例1件。両端が見つかったか、向きまで合うかを開発と独立で分ける。
 
 **最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
 
@@ -178,13 +214,17 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [一般画像で選んだ方式が収納写真で通用するか](series/016.md#transfer) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [固定36条件の動作確認、開発8枚・40枚と分離監査](series/015.md#batches) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="qwen"></a>
 
 ### Qwen 単体のどの作り方を比べるか
 
 独立60枚の conditions 表で models=Q を選ぶ。X01〜X12の詳細は単体追加表で読む。
+
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　独立60枚の同じ正例。候補の出し方で両端の回収と指定関係がどう変わるかを見る。
 
 **最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
 
@@ -202,6 +242,10 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 独立60枚は models=G で抽出。013は指定80物体での枠の基準。
 
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　独立60枚の同じ正例。物体の欠落、関係の欠落、生成の失敗を区別する。
+
 **最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
 
 単体の関係の向きと空出力を見て、反復の抑制、品名の長さ、判定打ち切りの影響を同じ入力で確認。
@@ -217,6 +261,10 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 ### Grounding DINO 単独で何が分かるか
 
 物体の検出、位置規則で辺を作ったグラフ、名前を使う検索を別に読む。
+
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　開発40枚の指定物体80件。片側の検出と両端の検出を比べる。辺は別の判断を要する。
 
 **最初に開く資料**　[実験015 Grounding DINO 単独の検出とグラフ化](../experiments/015/DEV40_DETECTOR.md) ／ [dev40-v1-detector.json](../experiments/015/measurements/dev40-v1-detector.json)
 
@@ -234,6 +282,10 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 独立60枚で両端はQwen 52→57、Gemma 48→58。指定関係は14→14、6→7。
 
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ独立60枚、事前指定した4対。追加で拾えた画像と失った画像を両端・指定関係で分ける。
+
 **最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
 
 判定器を固定し、候補を置換する比較と候補を追加する比較を分ける。増減、逆向き併記、区間、追加費用も確認。
@@ -244,13 +296,17 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [追加した単体・併用方式の比較と費用](series/015.md#extra) → [Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="direct-photo"></a>
 
 ### 同じ写真で説明文と直接生成のどちらから探せるか
 
 Qwenで38枚に直接グラフを求めると正常終了38枚、物体がある写真は0枚。説明文は13枚で完了し、25枚は出力上限に達した。
+
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ写真への説明文と直接生成したグラフ。生成完了、空出力、検索できる候補を順に数える。
 
 **最初に開く資料**　[追試・追加分析 公開静止画の記述・直接生成と過去の10枚の重複](../reproduce/inventory/public-stills/direct/README.md) ／ [methods.tsv](../reproduce/inventory/public-stills/direct/methods.tsv)
 
@@ -262,13 +318,17 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 **関連する分析**　[公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="all-models"></a>
 
 ### 3モデル全7通りで物品と収納先を両方見つけられるか
 
 収納の実写16問でDINOにQwenを加えると、両端を検出できた写真は7→9、選択肢に入った写真は6→7。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　実写16問の物品と相手。単体3通りと併用4通りで両端の検出と同時提示を比べる。
 
 **最初に開く資料**　[追試・追加分析 Qwen・Gemma・DINO の単独と全7組で検出](../reproduce/cases/location/inventory/RESULTS.md) ／ [totals.tsv](../reproduce/cases/location/inventory/totals.tsv)
 
@@ -286,6 +346,10 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 014は40枚・1,102候補組。直接判定、全景記述、組別の記述からの抽出を比較できる。
 
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　開発40枚、固定した候補の組。説明側と判断側を入れ替え、同じ指定関係の回収を調べる。
+
 **最初に開く資料**　[実験014 Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md) ／ [analysis_v2.json](../experiments/014/analysis_v2.json)
 
 候補を揃え、記述側と抽出側の一方だけを変える。出力が途切れた件数と最終回収を両方示す。
@@ -301,6 +365,10 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 ### 自由記述で物体数の指定や形式制約は必要か
 
 011と012は同一の342切り出しを質問の違いだけで比較できる。
+
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ切り出しへの指示の対。物体数を指定したときの完了率と処理時間を比べる。
 
 **最初に開く資料**　[実験012 同じ切り出しを物体数の指定なしで記述](../experiments/012/RESULTS.md) ／ [comparison.json](../experiments/012/comparison.json)
 
@@ -318,6 +386,10 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 開発40枚の44方式で項目順を比較し、正解枠、予測枠、収納24枚で再点検できる。
 
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　開発40枚の同じ向き付き正例。候補を固定し、正方向の増減と逆方向の増減を別々に数える。
+
 **最初に開く資料**　[追試・追加分析 静止画40枚で項目順と関係判定器の効果を照合](../reproduce/order/PAIRED.md) ／ [contrasts.tsv](../reproduce/order/paired/contrasts.tsv)
 
 同じ画像・候補を維持して提示順、出力順、モデルを切り替える。両向き併記と逆向きだけの辺を別集計。
@@ -328,13 +400,17 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 **関連する分析**　[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired) → [主語・述語・目的語の出力順を変えた比較](series/015.md#field) → [正解枠で候補順と JSON キー順を交差](series/015.md#gold) → [予測枠での役割指定と辺の形式](series/015.md#pair) → [追加正例と切り出しで項目順・候補順を再点検](series/015.md#order) → [物品と親の逆転を主語先行の出力で減らせるか](series/016.md#subject) → [P7 の入れ物を主語・目的語の順で取り違えるか](series/reproduce.md#p7-order) → [入れ子収納・本棚・倉庫・日用品で出力順を変える](series/016.md#schema) → [ID順、正逆方向、質問表現による偏り](series/010.md#wording) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="diagram-items"></a>
 
 ### 8場面の合成図で物品の位置・名前・収納先のどこまで合うか
 
 同じ194物品で、位置と名前の一致は直接生成のQwenが1件、Gemmaが16件。DINOの低閾値では位置33件、名前0件。
+
+**抽出例の根拠**　静止画 ／ 合成の台本　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　合成図8枚に描いた194物品。位置、種類、親も検出できたかを照合する。
 
 **最初に開く資料**　[追試・追加分析 合成図の物品と親の位置、名前、関係の向きを照合する](../reproduce/inventory/diagrams/README.md) ／ [methods.tsv](../reproduce/inventory/diagrams/methods.tsv)
 
@@ -346,13 +422,17 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 **関連する分析**　[合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [台本画像の不足時刻と情報を補う対照](series/016.md#script) → [合成3Dの8場面24配置で物品・収納履歴を評価](series/016.md#synthetic) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="diagram-arrow"></a>
 
 ### 箱と中身が両方見つかっても矢印が逆になるか
 
 合成図では物品と親に重なる別の枠が延べ63件。物品から親への関係は0件で、逆向きは35件。白いアダプターと収納箱は名称が合っても向きが逆。
+
+**抽出例の根拠**　静止画 ／ 合成の台本　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　合成図の物品と指定した親。両端で別々の枠を拾えた組の正方向と逆方向を照合する。
 
 **最初に開く資料**　[追試・追加分析 合成図の物品と親の位置、名前、関係の向きを照合する](../reproduce/inventory/diagrams/README.md) ／ [methods.tsv](../reproduce/inventory/diagrams/methods.tsv)
 
@@ -364,13 +444,17 @@ R6-noD-Q の白いアダプターを開く。台本の経路と元の出力の�
 
 **関連する分析**　[合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired) → [主語・述語・目的語の出力順を変えた比較](series/015.md#field) → [入れ子収納・本棚・倉庫・日用品で出力順を変える](series/016.md#schema) → [台本画像の不足時刻と情報を補う対照](series/016.md#script)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="input"></a>
 
 ### 全景、切り出し、描画枠、数値座標のどれを渡すか
 
 候補数を揃えた006と同じ対象範囲を切り替える008から比較する。
+
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ画像の対象と候補数。画像の見せ方を変え、両端の有無と対象関係を確認する。
 
 **最初に開く資料**　[実験006 候補を2件に揃えた枠の表示と重なり](../experiments/006/RESULTS.md) ／ [analysis.json](../experiments/006/analysis.json)
 
@@ -387,6 +471,10 @@ R6-noD-Q の白いアダプターを開く。台本の経路と元の出力の�
 ### 余計な物体や誤った関係をどこまで測れるか
 
 人が不在を確認したラベル、公開済みの追加正例、未審査の逆方向例を分ける。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　明示的に不在とされた画像と種類の組。不在の種類を出した数を、注釈がない候補と切り離す。
 
 **最初に開く資料**　[実験015 人が不在を確認したラベルに反する予測](../experiments/015/negative_audit/RESULTS.md) ／ [by_class.tsv](../experiments/015/negative_audit/current/reports/dev40-v1/by_class.tsv)
 
@@ -406,6 +494,10 @@ R6-noD-Q の白いアダプターを開く。台本の経路と元の出力の�
 
 収納写真56枚で10語をまとめると、公開の不在ラベルに反する組は37→13。
 
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　収納写真56枚の指定した種類。語彙の渡し方で検出と既知の不在への応答を比べる。
+
 **最初に開く資料**　[実験016 DINO への単語のまとめ方と名称の扱い](../experiments/016/objects_transfer/batches/RESULTS.md) ／ [images.tsv](../experiments/016/objects_transfer/batches/reports/images.tsv)
 
 同じ語彙を一括と単語別で比較し、正例の喪失、不在時の提示、検索順位を追う。動画は同じ5語の対照を使う。
@@ -416,13 +508,17 @@ R6-noD-Q の白いアダプターを開く。台本の経路と元の出力の�
 
 **関連する分析**　[DINO への単語のまとめ方と名称の扱い](series/016.md#batches-d) → [同じ5語を一括または単語別に与える](series/016.md#five) → [関係を含む句を DINO に与える効果](series/015.md#phrase) → [箱と中身で語彙を使い分ける](series/016.md#expanded) → [人が不在を確認したラベルに反する予測](series/015.md#neg) → [登録語の選び方と日本語検索への影響](series/016.md#lexical) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="tiles"></a>
 
 ### 小物や隠れた物に拡大やタイル分割は効くか
 
 独立試験にはタイル追加で両端を失った5枚の再生記録がある。
+
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　独立60枚の指定物体の両端。分割で両端が揃う写真と候補の組数がどう変わるかを見る。
 
 **最初に開く資料**　[実験015 DINO の閾値、候補上限、局所再検出の効果](../experiments/015/detector_transfer/README.md) ／ [comparisons.tsv](../experiments/015/detector_transfer/reports/full/comparisons.tsv)
 
@@ -434,13 +530,17 @@ R6-noD-Q の白いアダプターを開く。台本の経路と元の出力の�
 
 **関連する分析**　[DINO の閾値、候補上限、局所再検出の効果](series/015.md#detector) → [タイル追加で正しい両端を失う原因](series/015.md#tile) → [小物・隠れた物と位置の許容範囲](series/016.md#small) → [倉庫写真の分割と小さい荷物の検出](series/016.md#rack-tile) → [段階認識で再分割の深さを変える](series/016.md#depth) → [R5 の語彙・再分割・閾値が中身に与える影響](series/016.md#proposals) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [3Dの可視領域で各検出器の候補消失を追う](series/016.md#render-d) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="detect-name"></a>
 
 ### 物の位置は合うのに名前で見つからないのはなぜか
 
 日用品の一般名で位置は120件中90件、種類も一致したのは2件。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　日用品24枚の可視物体120件。位置、一般名、商品を特定する語を段階ごとに照合する。
 
 **最初に開く資料**　[追試・追加分析 家庭用品の枠・名称・検索を通した再集計](../reproduce/inventory/household-v1/README.md) ／ [observation-pairs.tsv](../reproduce/inventory/household-v1/observation-pairs.tsv)
 
@@ -452,13 +552,17 @@ R6-noD-Q の白いアダプターを開く。台本の経路と元の出力の�
 
 **関連する分析**　[家庭用品の枠・名称・検索を通した再集計](series/reproduce.md#house) → [日用品の可視領域、検出、商品名による動画検索](series/016.md#home) → [DINO 候補を再確認するモデル、回答上限、欠落名の救済](series/016.md#home-recheck) → [位置の説明を含む品名と枠の失敗を分離](series/reproduce.md#name-check) → [候補を絞ると何を失うか、名称欠落を救えるか](series/016.md#inventory) → [同種の本から指定の巻を選べるか](series/016.md#labels) → [ボトルの候補枠を再確認する手順](series/016.md#bottle) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="fixed-words"></a>
 
 ### 名前を出せない物と、位置を見落とした物を分けられるか
 
 固定50語で名前を照合できるのは626枠中268枠。残り358枠は位置が正しくても、固定語彙では名前が一致しない。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　注釈のある626枠のうち語彙内の268枠。対象を固定し、位置を拾える場合と名前も合う場合を分ける。
 
 **最初に開く資料**　[追試・追加分析 DINOが名前を出せる範囲と、小物の検出・質問別の成績](../reproduce/inventory/public-stills/DETECTION.md) ／ [units.tsv](../reproduce/inventory/public-stills/units.tsv)
 
@@ -470,13 +574,17 @@ units.tsv の available と正例の面積で分ける。strata.tsv の in_vocab
 
 **関連する分析**　[DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINO への単語のまとめ方と名称の扱い](series/016.md#batches-d) → [棚・箱・本の実写56枚で DINO の検出を比較](series/016.md#photos) → [登録語の選び方と日本語検索への影響](series/016.md#lexical)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="alias-box"></a>
 
 ### 検出枠が増えたとき、別名の枠はどの程度重なるか
 
 Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU 0.85 以上で重なった。
+
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　各写真で名前の異なる予測枠。枠の重複を調べる。現物が幾つあるかは判定できない。
 
 **最初に開く資料**　[追試・追加分析 同じ机や戸棚で日本語の質問に対する順位と枠を比較する](../reproduce/inventory/tum-stages/README.md) ／ [methods.tsv](../reproduce/inventory/tum-stages/methods.tsv)
 
@@ -488,13 +596,17 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="pool"></a>
 
 ### 物品と親箱は同じ質問に提示されていたか
 
 親の並べ方で同時提示が増えた例には、同じボトルを5回数えたものがある。
+
+**抽出例の根拠**　静止画 ／ 合成の台本　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　両端の検出に成功した物品と親。並べ替えた選択肢に親を含められるかを見る。選択の成否は別。
 
 **最初に開く資料**　[実験016 判定回数を揃えて物品と親を同時提示](../experiments/016/scope_grid/grouping/RESULTS.md) ／ [summary.tsv](../experiments/016/scope_grid/grouping/summary/Q-06/summary.tsv)
 
@@ -506,13 +618,17 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[判定回数を揃えて物品と親を同時提示](series/016.md#grouping) → [親候補の並べ方と抑制で判定の機会が変わるか](series/016.md#layout) → [箱・中身を見つけ、同じ判定に入れられたか](series/016.md#grid-items) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [P7 ボトルと親箱を同時に見せたらどうなるか](series/reproduce.md#p7) → [親・左右・近傍だけに関係判定を絞れるか](series/016.md#prune) → [物品列挙・局所検出・関係確認を分けた段階方式](series/016.md#stage) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="budget"></a>
 
 ### 関係を全ペアに聞かずに計算を減らせるか
 
 合成8枚の正解枠では3,925組を902組に減らして直接親子240組をすべて維持。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　実写16枚の参照関係47本。候補を減らしたときに両端、正方向、案内が残るかを見る。
 
 **最初に開く資料**　[実験016 親・左右・近傍だけに関係判定を絞れるか](../experiments/016/pruning/storage/RESULTS.md) ／ [budget.tsv](../experiments/016/pruning/storage/reports/budget.tsv)
 
@@ -530,6 +646,10 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 収納24枚でGemmaの反復ペナルティを1.0→1.1にすると完了20→24枚、実写の種類一致は21→5件。
 
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　収納24枚の同じ入力と指示。反復と完了件数を比べる。名前が合うかは同じ資料の別表で見る。
+
 **最初に開く資料**　[追試・追加分析 反復ペナルティで収納先の検出は良くなるか](../reproduce/cases/location/inventory/penalty/RESULTS.md) ／ [totals.tsv](../reproduce/cases/location/inventory/penalty/totals.tsv)
 
 同じ要求で形式、物品あり、辺あり、正しい位置・種類を比較。途中出力の救済と新規再推論を別扱いにする。
@@ -546,6 +666,10 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 実写36枚でQwenは36枚が形式合格、物体を持つのは4枚。Gemmaは形式合格17枚中16枚。
 
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　写真ごとの応答1件。形式に合う応答のうち空のものと物体を含むものを分ける。
+
 **最初に開く資料**　[追試・追加分析 形式は正しいのに空のグラフが返る頻度](../reproduce/inventory/recognition/README.md) ／ [summary.tsv](../reproduce/inventory/recognition/reference/summary.tsv)
 
 未実施、前段失敗、形式不正、空の物品、辺なし、正解不一致を別集計。最初期と後続の判定規則も比較。
@@ -556,7 +680,7 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 ## 所在と検索
 
@@ -565,6 +689,10 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 ### 候補を複数提示すると正解が増えるか、誤案内が増えるか
 
 実写16問で物品の候補を3件まで許すとQwenの直接の相手までの一致は2→5問。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　実写16問の物品と指定経路。候補の上限を変え、正しい親の案内、保留、誤案内を分ける。
 
 **最初に開く資料**　[追試・追加分析 物品の候補を1件から3件に増やす](../reproduce/cases/location/RESULTS.md) ／ [trials.tsv](../reproduce/cases/location/trials.tsv)
 
@@ -576,13 +704,17 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[物品の候補を1件から3件に増やす](series/reproduce.md#location) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [両モデルの合意と物品・収納先の候補被覆](series/016.md#agree) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="rank-photo"></a>
 
 ### 1枚の写真で検出を増やすと「どこ」の1位は増えるか
 
 全景に4分割を足すと位置と名前が一致した枠は66→79。検索の1位一致は42問中21→16、順位を問わなければ23→26。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同一写真で正例枠のある42問。先頭、上位3件、全候補のどこに正例の枠が入るかを比べる。
 
 **最初に開く資料**　[追試・追加分析 静止画38枚で検出枠と日本語の検索順位を照合する](../reproduce/inventory/public-stills/README.md) ／ [view.html](../reproduce/inventory/public-stills/view.html)
 
@@ -594,13 +726,17 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval) → [収納・所在確認の公開写真と収録元](series/016.md#public)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="tie-order"></a>
 
 ### 正例の枠が残っているのに「本」が26位になった理由は何か
 
 1位から外れた6問とも、元の1位と同じ枠が先頭と同点で残っていた。本の例は27件が同点で、IDの文字順では26位、数値順では1位。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　先頭が正例枠から外れた6問。同じ候補が残るか、先頭と同点かを調べる。選んだ失敗例に限る。
 
 **最初に開く資料**　[追試・追加分析 静止画38枚で検出枠と日本語の検索順位を照合する](../reproduce/inventory/public-stills/README.md) ／ [view.html](../reproduce/inventory/public-stills/view.html)
 
@@ -612,13 +748,17 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval) → [同じ名称で同点の候補を並べ替える](series/016.md#ties)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="image-search"></a>
 
 ### 写真を指定せずに日本語で過去の写真を探せるか
 
 収納24枚を横断した検索では百科事典の第5巻が通常31位から経路優先で2位になった例がある。
+
+**抽出例の根拠**　静止画 ／ 所在の設問　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　実写の16問と横断検索する写真群。目的の写真と、その中の正しい物品がそれぞれ何位かを見る。
 
 **最初に開く資料**　[実験016 写真を指定せず全24枚から所在を探す](../experiments/016/still_storage/search/across/README.md) ／ [summary.tsv](../experiments/016/still_storage/search/across/reports/summary.tsv)
 
@@ -630,13 +770,17 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[写真を指定せず全24枚から所在を探す](series/016.md#across) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [同じ名称で同点の候補を並べ替える](series/016.md#ties) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="absent"></a>
 
 ### 見えていない物や存在しない物への誤案内を防げるか
 
 不在が注釈された種類、外から見えない中身、検出器が見落とした物を分ける。
+
+**抽出例の根拠**　静止画 ／ 物品の枠と不在　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　正例のある42問と不在の12問。正例の回収と、不在と分かる場面で回答を控えた数を分ける。
 
 **最初に開く資料**　[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [summary.tsv](../experiments/016/still_storage/reports/all/summary.tsv)
 
@@ -654,6 +798,10 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 11動画3,089枚では短い英語への変換で指定時刻±1秒が上位3件に6/36問。収録を教えると9問。
 
+**抽出例の根拠**　動画 ／ 時刻・個体・動作　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　11動画の36問と選定した参考時刻。時間差と上位何件で届くかを見る。参考時刻はAIによる選定。
+
 **最初に開く資料**　[追試・追加分析 11動画を横断した時刻検索と収録内検索](../reproduce/cases/probes/RESULTS.md) ／ [summary.tsv](../reproduce/cases/probes/summary.tsv)
 
 同じ36問で検索対象を固定し、質問表現、画像・OCR・説明文、対象枠、正しい録画と時刻を比較。
@@ -670,6 +818,10 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 実写の机で「本」を尋ねると、R1-G の文字検索は候補なし。統合検索の先頭には book_opencv_white_01 が残る。親の位置も原画で確認できる。
 
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　6収録から各1枚、1枚10問。同じ候補を4方式で並べ、先頭の物品名や根拠の違いを見る。
+
 **最初に開く資料**　[追試・追加分析 同じ机や戸棚で日本語の質問に対する順位と枠を比較する](../reproduce/inventory/tum-stages/README.md) ／ [methods.tsv](../reproduce/inventory/tum-stages/methods.tsv)
 
 実写6枚の比較画面で「文字検索と E5」を選ぶ。同じ認識結果で検索方式を変え、次に検索方式を固定して単体・DINO併用・全景・局所を比較する。
@@ -680,13 +832,17 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **関連する分析**　[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="ego-rank"></a>
 
 ### 実写の候補をE5・SigLIP・文字検索で並べると何が変わるか
 
 実写8枚で検索順を比べると文字で候補が出た延べ103件に対して、埋め込みは620件。文字の先頭と同じ候補を選ぶのはE5で74件、SigLIPで34件。
+
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　8収録から各1枚、同じ80問。文字と埋め込みが候補を返すか、どの物を選ぶかを比べる。
 
 **最初に開く資料**　[追試・追加分析 実写8収録で場所を尋ねたときの候補と順位を照合する](../reproduce/inventory/ego-search/README.md) ／ [methods.tsv](../reproduce/inventory/ego-search/methods.tsv)
 
@@ -704,6 +860,10 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 1枚の実写からGemmaが作ったグラフで「本」に親が11段連なる。検索の confirmed は実際の収納先の正しさを保証しない。
 
+**抽出例の根拠**　静止画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　1枚の同じ質問に付いた親の列。親が連なる経路と根拠を読む。実際の収納の深さは未確認。
+
 **最初に開く資料**　[追試・追加分析 実写8収録で場所を尋ねたときの候補と順位を照合する](../reproduce/inventory/ego-search/README.md) ／ [methods.tsv](../reproduce/inventory/ego-search/methods.tsv)
 
 実写比較画面の最初の「本」でモデルの関係を追い、観測時刻と各親の意味を原画で確認する。質問別の path は外側から読む。
@@ -720,6 +880,10 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 別25動画で単語別に検出すると物と容器が揃う動作は15→21件、最後の時刻と位置の1位は18→14問。
 
+**抽出例の根拠**　動画 ／ 時刻・個体・動作　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　別の25動画で注釈のある68問。最後の観測が時刻と位置の両方で一致するかを比べる。
+
 **最初に開く資料**　[実験016 別の公開動画25本で最終目撃と所在案内を検証](../experiments/016/perception_valid/RESULTS.md) ／ [clips.tsv](../experiments/016/perception_valid/search/tables/clips.tsv)
 
 68問のうち採用候補で変わった問いを追い、判定時刻、位置、別コマの裏付け、誤案内を確認。
@@ -728,19 +892,25 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **[比較する行と列を確認](examples.md#last-seen)**　`python -X utf8 catalog/query.py --example last-seen`
 
-**関連する分析**　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [最後の目撃を裏付ける候補とペンの見落とし](series/016.md#last) → [同じ5語を一括または単語別に与える](series/016.md#five) → [映像内で商品が最後に見えたコマを探す](series/016.md#home-rank) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
+**関連する分析**　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [最後の目撃を裏付ける候補とペンの見落とし](series/016.md#last) → [同じ5語を一括または単語別に与える](series/016.md#five) → [映像内で商品が最後に見えたコマを探す](series/016.md#home-rank) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="close"></a>
 
 ### 箱を閉じて運んだ後、物品の履歴を復元できるか
 
 実写5収録・15問で直接目撃とその後の移動を分けて記録。
+
+**抽出例の根拠**　動画 ／ 時刻・個体・動作　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　収納5収録の時刻を指定した15問。物品が直接見えるコマを照合し、その後の運搬を区別する。
 
 **最初に開く資料**　[追試・追加分析 5収録で直接目撃と後続の根拠を同時検索](../reproduce/inventory/storage-v1/README.md) ／ [scores.tsv](../reproduce/inventory/storage-v1/scores.tsv)
 
@@ -750,13 +920,17 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **[比較する行と列を確認](examples.md#close)**　`python -X utf8 catalog/query.py --example close`
 
-**関連する分析**　[5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline) → [質問時刻までの記録で閉じた容器の移動を追う](series/016.md#cutoff) → [頭部に手首の映像を足す効果と自然文の先行生成](series/016.md#wrist) → [後から増えた映像が過去の検索に及ぼす影響](series/016.md#history) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle)
+**関連する分析**　[5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline) → [質問時刻までの記録で閉じた容器の移動を追う](series/016.md#cutoff) → [頭部に手首の映像を足す効果と自然文の先行生成](series/016.md#wrist) → [後から増えた映像が過去の検索に及ぼす影響](series/016.md#history) → [外箱だけ見えるときに根拠が残る収納経路](series/016.md#oracle) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
 <a id="action"></a>
 
 ### 収納、取り出し、入れたふりを区別できるか
 
 開発25動画でGemma単体の取り出しは2/15件、入れるふりは0/9件。
+
+**抽出例の根拠**　動画 ／ 時刻・個体・動作　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　開発25動画の指定された動作。入れる、出す、ふりの各動作と、最後の出し入れを照合する。
 
 **最初に開く資料**　[実験016 出し入れの判定に DINO 候補を添える](../experiments/016/perception_eval/individual/RESULTS.md) ／ [paired.jsonl](../experiments/016/perception_eval/individual/assessment/all/paired.jsonl)
 
@@ -774,6 +948,10 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 箱の約19秒の映像でDINOの候補返却は末尾だけで10問中1問、8枚で6問。増えた5問は過去のフレームが根拠。
 
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　箱の1収録で同じ10問。末尾だけと全8枚で候補が出るかを見る。追跡は成立していない。
+
 **最初に開く資料**　[追試・追加分析 箱の約19秒で過去の画像を何枚使うと候補が変わるか](../reproduce/inventory/box-anchors/README.md) ／ [methods.tsv](../reproduce/inventory/box-anchors/methods.tsv)
 
 only8 と first8 を比べ、by-question の seen_ms と cites で画像と時刻を追う。同一物品を時刻間で結んだかは methods の accepted で確認。
@@ -782,13 +960,17 @@ only8 と first8 を比べ、by-question の seen_ms と cites で画像と時�
 
 **[比較する行と列を確認](examples.md#anchor-count)**　`python -X utf8 catalog/query.py --example anchor-count`
 
-**関連する分析**　[箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同一個体を追うときの DINO 閾値の影響](series/016.md#tracking) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay)
+**関連する分析**　[箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同一個体を追うときの DINO 閾値の影響](series/016.md#tracking) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
 <a id="track"></a>
 
 ### カメラが動いた後も同じ個体として追跡できるか
 
 実写24コマで印字の効果、合成24配置で視点だけの変化と物品の移動を分けて確認。
+
+**抽出例の根拠**　動画 ／ 時刻・個体・動作　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ物品を含む2コマの組。両端を検出できた場合に同じ物品を結ぶか、別の個体を結ぶかを見る。
 
 **最初に開く資料**　[実験016 カメラ移動と時間間隔をまたぐ追跡に印字を使う](../experiments/016/household_tracks/RESULTS.md) ／ [bands.csv](../experiments/016/household_tracks/reports/d-v1/evaluation/bands.csv)
 
@@ -798,15 +980,19 @@ only8 と first8 を比べ、by-question の seen_ms と cites で画像と時�
 
 **[比較する行と列を確認](examples.md#track)**　`python -X utf8 catalog/query.py --example track`
 
-**関連する分析**　[カメラ移動と時間間隔をまたぐ追跡に印字を使う](series/016.md#home-track) → [同一個体を追うときの DINO 閾値の影響](series/016.md#tracking) → [外見・印字・親容器を使う追跡と検索](series/016.md#context) → [移動後に同じ物を探し直す](series/016.md#reappear) → [同じフレーム列を順方向・逆方向にたどる](series/016.md#direction) → [撮り直しで変わったのは視点か物の配置か](series/016.md#revisit) → [最後に見た写真から収納先までたどる](series/016.md#continuity) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
+**関連する分析**　[カメラ移動と時間間隔をまたぐ追跡に印字を使う](series/016.md#home-track) → [同一個体を追うときの DINO 閾値の影響](series/016.md#tracking) → [外見・印字・親容器を使う追跡と検索](series/016.md#context) → [移動後に同じ物を探し直す](series/016.md#reappear) → [同じフレーム列を順方向・逆方向にたどる](series/016.md#direction) → [撮り直しで変わったのは視点か物の配置か](series/016.md#revisit) → [最後に見た写真から収納先までたどる](series/016.md#continuity) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="unbox"></a>
 
 ### 箱を開けている動画を横断し、どの包みだったか探せるか
 
 3本1,353コマの9問で±1秒以内が上位10件に入ったのは日本語0問、英語3問。
+
+**抽出例の根拠**　動画 ／ 時刻・個体・動作　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　開封3動画の9問と参考コマ。時刻を知らせずに、正しい収録の参考時刻付近に届くかを見る。
 
 **最初に開く資料**　[実験016 別の開封映像も含めて包装や前後の場面を探す](../experiments/016/nested_video/RESULTS.md) ／ [summary.tsv](../experiments/016/nested_video/results/summary.tsv)
 
@@ -824,6 +1010,10 @@ only8 と first8 を比べ、by-question の seen_ms と cites で画像と時�
 
 箱の再確認で全570枚を見た場合と索引周囲150枚を見た場合、両モデルとも最後の候補時刻は同じ。対象は1動画の1問。
 
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ箱の映像と同じ照会。見直すコマ数と最後の候補時刻を比較する。実物の所在は未判定。
+
 **最初に開く資料**　[追試・追加分析 動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](../reproduce/inventory/requery/README.md) ／ [summary.tsv](../reproduce/inventory/requery/box/summary.tsv)
 
 箱では直接質問、DINO併用、索引周辺の再確認を比較。机では両モデルの最後の候補時刻が同じ13秒でも、そこでの2つの物品枠が重ならない点を確認。
@@ -832,15 +1022,19 @@ only8 と first8 を比べ、by-question の seen_ms と cites で画像と時�
 
 **[比較する行と列を確認](examples.md#requery)**　`python -X utf8 catalog/query.py --example requery`
 
-**関連する分析**　[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
+**関連する分析**　[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="single-history"></a>
 
 ### 動画の1枚だけで探す場合と、撮影履歴まで使う場合の差は何か
 
 TUMの各収録で中央の1枚を使うと60問中15問、撮影履歴では43問に候補。28問で新たに現れた。EgoVizは80問中16問から56問。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ収録の終端に置いた質問。中央1枚と撮影履歴で、候補の有無と根拠の時刻を比べる。
 
 **最初に開く資料**　[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [sampling.tsv](../reproduce/inventory/k2-detection/tum/sampling.tsv)
 
@@ -850,15 +1044,19 @@ TUMの各収録で中央の1枚を使うと60問中15問、撮影履歴では43�
 
 **[比較する行と列を確認](examples.md#single-history)**　`python -X utf8 catalog/query.py --example single-history`
 
-**関連する分析**　[中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay)
+**関連する分析**　[中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="add-frames"></a>
 
 ### 毎秒の記録に変化の大きい時点を加えると何秒新しくなるか
 
 TUMで毎秒300枚からK2の1,185枚に増やすと候補のある問いは42問から43問へ。両方で返った42問のうち36問で先頭の観測時刻が新しくなる。EgoVizは44問から56問。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ動画の質問、検出条件、締切。どのコマを追加すると新しい候補や根拠に切り替わるかを見る。
 
 **最初に開く資料**　[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [sampling.tsv](../reproduce/inventory/k2-detection/tum/sampling.tsv)
 
@@ -868,15 +1066,21 @@ TUMで毎秒300枚からK2の1,185枚に増やすと候補のある問いは42�
 
 **[比較する行と列を確認](examples.md#add-frames)**　`python -X utf8 catalog/query.py --example add-frames`
 
-**関連する分析**　[中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay)
+**関連する分析**　[中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="dino-floor"></a>
 
 ### DINOのしきい値を下げると探せる候補と確定件数はどう変わるか
 
 TUMの最終時刻で検出のしきい値を0.30から0.20へ下げると、候補は60問中43問から51問に増える。規則上の確定はどちらも11問。EgoVizは候補56問から67問、確定17問から19問。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じコマと同じ語彙の検出。しきい値と上限による候補数と検索状態の変化を見る。
 
 **最初に開く資料**　[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [sampling.tsv](../reproduce/inventory/k2-detection/tum/sampling.tsv)
 
@@ -888,13 +1092,17 @@ TUMの最終時刻で検出のしきい値を0.30から0.20へ下げると、候
 
 **関連する分析**　[中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="dino-parent"></a>
 
 ### 検出枠の位置だけで推定した親は何問の検索に現れるか
 
 TUMの1,185枚で枠から1,221件の親を推定。60問のうち先頭に親が付いたのは4問。枠の出力量と検索結果での親の出現を区別。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じコマでの検出枠と推定した親。グラフで親を付けた数と、検索で親を示した数を分ける。
 
 **最初に開く資料**　[追試・追加分析 動画14本の検出枠・しきい値・上限・親の効果を見る](../reproduce/inventory/k2-detection/README.md) ／ [methods.tsv](../reproduce/inventory/k2-detection/tum/methods.tsv)
 
@@ -906,13 +1114,83 @@ R2-DとR2-geoで同じコマと枠を確認し、推定された箱の中に本�
 
 **関連する分析**　[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+
+<a id="cut-time"></a>
+
+### 後から撮った映像が、それ以前の物探しに影響するか
+
+先行3本で、終端まで見て選んだコマから後ろを切る場合と、質問時点までで選び直す場合を比較。順位統合の先頭は延べ90問中35問で変わった。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ動画の同じ質問時刻と検索条件。採用コマを選ぶ範囲だけを変え、先頭が新しいか古いかを見る。
+
+**最初に開く資料**　[追試・追加分析 途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](../reproduce/inventory/deadlines/first/README.md) ／ [pooled.tsv](../reproduce/inventory/deadlines/first/pooled.tsv)
+
+同じ物品と時刻をそろえ、追加されたコマへの交代、除外されたコマからの交代、両方にあったコマ間の交代を分ける。
+
+**解釈の範囲**　机2本と箱1本で、実際の最終位置の正解はない。新しい時刻の候補が優れるとは限らない。
+
+**[比較する行と列を確認](examples.md#cut-time)**　`python -X utf8 catalog/query.py --example cut-time`
+
+**関連する分析**　[途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time)
+
+[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+
+<a id="cut-shared"></a>
+
+### 両方に残るコマ同士でも順位は変わるか
+
+先行3本で順位統合の先頭が変わった35問中6問は、以前の先頭も新たな先頭も両方にあるコマだった。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ締切の両方式に残る先頭候補のコマ。共通のコマ内で時刻や先頭の物品が入れ替わる例を読む。
+
+**最初に開く資料**　[追試・追加分析 途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](../reproduce/inventory/deadlines/first/README.md) ／ [pooled.tsv](../reproduce/inventory/deadlines/first/pooled.tsv)
+
+元の候補ID、物品名、隣の観測、追跡の対応、親の経路、首位同点を比較する。
+
+**解釈の範囲**　候補集合や時系列の前後関係が変わる。どの処理が原因かはこの差だけで特定できない。
+
+**[比較する行と列を確認](examples.md#cut-shared)**　`python -X utf8 catalog/query.py --example cut-shared`
+
+**関連する分析**　[途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
+
+[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+
+<a id="cut-ties"></a>
+
+### 文と画像で変化の件数が同じでも、同点の影響は違うか
+
+先行3本ではE5もSigLIPも24問で先頭が変わったが、そのうち少なくとも片側が同点の例は21問と0問。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ90問と同じ候補集合。先頭の交代と、どちらかで首位が同点だった回数を分ける。
+
+**最初に開く資料**　[追試・追加分析 途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](../reproduce/inventory/deadlines/first/README.md) ／ [pooled.tsv](../reproduce/inventory/deadlines/first/pooled.tsv)
+
+候補あり・なしを分け、両方に候補があるときだけ同点、先頭の同一性、時刻差を数える。
+
+**解釈の範囲**　同点があることは先頭の変化が同点処理だけで起きたことを意味しない。時刻と所在の正誤は未確認。
+
+**[比較する行と列を確認](examples.md#cut-ties)**　`python -X utf8 catalog/query.py --example cut-ties`
+
+**関連する分析**　[途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
+
+[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="sampling"></a>
 
 ### どのコマを保存し、どの順に検索するか
 
 実写14収録の6選択法と、同じ候補を4方式で並べる K2 の結果を分けて使う。
+
+**抽出例の根拠**　動画 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ撮影区間と質問。コマ数、追跡ID、親、検索候補を各選び方で比較する。
 
 **最初に開く資料**　[実験016 実写14収録のコマ選択と DINO・Qwen・Gemma](../experiments/016/frame_mix/README.md) ／ [totals.tsv](../experiments/016/frame_inputs/reports/totals.tsv)
 
@@ -922,9 +1200,9 @@ R2-DとR2-geoで同じコマと枠を確認し、推定された箱の中に本�
 
 **[比較する行と列を確認](examples.md#sampling)**　`python -X utf8 catalog/query.py --example sampling`
 
-**関連する分析**　[実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
+**関連する分析**　[実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 [6選択法と収録別のコマの重複](sampling.md)
 
@@ -935,6 +1213,10 @@ R2-DとR2-geoで同じコマと枠を確認し、推定された箱の中に本�
 ### 何を総当たりしていて、独立の試行はいくつか
 
 C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件。6枚で432件のグラフ処理。
+
+**抽出例の根拠**　静止画 ／ 計画と来歴　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ6枚に適用する登録条件。どの因子の組を試す設計かを見る。実行と完了は別表で確認。
 
 **最初に開く資料**　[追試・追加分析 グリッドサーチの組み合わせ数と実処理数](../reproduce/inventory/WORKLOAD.md) ／ [budget-20261226-1302.json](../reproduce/inventory/budget-20261226-1302.json)
 
@@ -954,6 +1236,10 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 015独立60枚、016収納用品の別60枚、WISDOM別20配置、別25動画を使い分ける。
 
+**抽出例の根拠**　静止画 ／ 指定した関係　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　開発40枚と別の60枚で同じ条件対。条件間の差を画像群ごとに求め、符号と不確かさを比べる。
+
 **最初に開く資料**　[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv)
 
 事前に固定した主要比較の増減と区間から読み、開発群だけに出た差、重複、作者共通、事後診断を確認。
@@ -970,6 +1256,10 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 TUM 1,185枚のジョブは36分7秒。読み込みは1回で1.72秒。GPU使用率は約5秒ごとに417標本、平均60.9%で0%が18標本。
 
+**抽出例の根拠**　動画 ／ 処理時間　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　検出の4試行と時刻付きの記録。起動、推論、後処理の時間を分けて読み、GPUの標本を照合する。
+
 **最初に開く資料**　[追試・追加分析 検出11,385回を再構成し、読み込みと実行時間を切り分ける](../reproduce/K2.md) ／ [timing.tsv](../reproduce/inventory/k2-detection/timing.tsv)
 
 timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と detections の時刻を突き合わせる。検出5回で各フレームの出力を共有。
@@ -980,13 +1270,61 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **関連する分析**　[検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/0c29fd819d29ae84366f4ff8def4a38b9e233199/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+
+<a id="encoder-load"></a>
+
+### 各時刻でのCPUの検索計算は重みの読み込みに時間を使ったか
+
+机2本・14試行の要求時間の合計に占めるE5とSigLIPの読み込みは約1.92%。
+
+**抽出例の根拠**　動画 ／ 処理時間　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ条件での画像数とバッチごとの要求時間。検出済みのコマを検索用に符号化する際の読み込みの割合を求める。
+
+**最初に開く資料**　[追試・追加分析 動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](../reproduce/DEADLINES.md) ／ [repeat.tsv](../reproduce/inventory/deadlines/repeat.tsv)
+
+タスクの要求秒数に読み込みは含まれる。読み込み秒数の和を全要求秒数の和で割る。
+
+**解釈の範囲**　他の処理が並行した開発機での計測。動画の復号やDINOの検出を含めた全工程の比率とは区別。
+
+**[比較する行と列を確認](examples.md#encoder-load)**　`python -X utf8 catalog/query.py --example encoder-load`
+
+**関連する分析**　[動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [方式ごとに個別起動した時間と再現性](series/015.md#time)
+
+[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+
+<a id="encoder-repeat"></a>
+
+### 保存済みの検索順位をCPUで最初から符号化し直して再現できるか
+
+箱の4.741秒時点の2条件で、132ベクトルと320列の全順序が一致した。
+
+**抽出例の根拠**　動画 ／ 計画と来歴　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ登録と別々の符号化実行。新しい計算を行い、ベクトル、全順位、先頭がどこまで一致したかを見る。
+
+**最初に開く資料**　[追試・追加分析 動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](../reproduce/DEADLINES.md) ／ [repeat.tsv](../reproduce/inventory/deadlines/repeat.tsv)
+
+最初に画像と依頼を照合してから、元の実行と異なる試行IDでE5とSigLIPを動かし、数値と順位の差を確認する。
+
+**解釈の範囲**　2試行での照合で、DINOの再推論や他環境での一致を保証しない。性能評価の標本に加えない。
+
+**[比較する行と列を確認](examples.md#encoder-repeat)**　`python -X utf8 catalog/query.py --example encoder-repeat`
+
+**関連する分析**　[動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)
+
+[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/ec00679645aca76879b1b2343bc213c6691d7868/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="cost"></a>
 
 ### 同じ精度なら計算時間・GPU起動・保存量が少ない方式はどれか
 
 015の独立計時は5方式中4方式が有効。016には日用品の時刻台帳と要求ごとの費用がある。
+
+**抽出例の根拠**　静止画 ／ 処理時間　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　比較可能な同じ推論手順と入力。再実行で同じ出力が得られた条件に絞って計時値を比べる。
 
 **最初に開く資料**　[実験015 方式ごとに個別起動した時間と再現性](../experiments/015/timing/test.md) ／ [test.json](../experiments/015/timing/test.json)
 
@@ -996,7 +1334,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **[比較する行と列を確認](examples.md#cost)**　`python -X utf8 catalog/query.py --example cost`
 
-**関連する分析**　[方式ごとに個別起動した時間と再現性](series/015.md#time) → [日用品24枚で時間と保存量を監査](series/016.md#cost) → [形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost) → [実行枠と再利用する切り出しの容量](series/016.md#capacity) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay)
+**関連する分析**　[方式ごとに個別起動した時間と再現性](series/015.md#time) → [日用品24枚で時間と保存量を監査](series/016.md#cost) → [形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost) → [実行枠と再利用する切り出しの容量](series/016.md#capacity) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
 
 [集計後の変化と、時間を使った工程を確認する](journals.md)
 
@@ -1006,6 +1344,10 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 進捗を起点に015と016の条件台帳、未審査、独立の現物台帳、時刻不足の試行を点検。
 
+**抽出例の根拠**　横断 ／ 計画と来歴　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　計画にある要件ごとの証拠。実行済み、結果の未審査、独立した現物台帳の不足を区別する。
+
 **最初に開く資料**　[全体 完了した範囲と速報](../experiments/PROGRESS.md) ／ [development-01.txt](../experiments/development-01.txt)
 
 条件の時点と入力範囲を確かめてから後続資料と突合。欠測、未選定、未審査、正解なし、採点不能を分ける。
@@ -1014,7 +1356,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **[比較する行と列を確認](examples.md#gaps)**　`python -X utf8 catalog/query.py --example gaps`
 
-**関連する分析**　[完了した範囲と速報](series/experiments.md#status) → [調べ終えた問いと残る検証](series/experiments.md#roadmap) → [要求ごとの対象画像と実測状況](series/015.md#registry) → [016の要求、場面、条件と未完の対応](series/016.md#coverage) → [最初のファイル・条件・配布一覧の固定版](series/reproduce.md#snapshot) → [台本画像の不足時刻と情報を補う対照](series/016.md#script) → [実際の収納場所と現物を照合する記録票](series/016.md#capture) → [014・015の人手審査の方法と負担](series/015.md#review) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay)
+**関連する分析**　[完了した範囲と速報](series/experiments.md#status) → [調べ終えた問いと残る検証](series/experiments.md#roadmap) → [要求ごとの対象画像と実測状況](series/015.md#registry) → [016の要求、場面、条件と未完の対応](series/016.md#coverage) → [最初のファイル・条件・配布一覧の固定版](series/reproduce.md#snapshot) → [台本画像の不足時刻と情報を補う対照](series/016.md#script) → [実際の収納場所と現物を照合する記録票](series/016.md#capture) → [014・015の人手審査の方法と負担](series/015.md#review) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
 
 [集計後の変化と、時間を使った工程を確認する](journals.md)
 
@@ -1024,6 +1366,10 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 001の予備試験、002の失敗調査、003〜014の同じ実写40枚、015の独立試験、016の所在探索の順にたどる。
 
+**抽出例の根拠**　横断 ／ 計画と来歴　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　実験番号ごとの代表結果。同じ入力を引き継いだ条件と、新しく検証した対象をたどる。
+
 **最初に開く資料**　[実験001 Qwen 2B・4B、RelTR、PGSG、DINO の出発点](../experiments/001/RESULTS.md) ／ [model-sources.json](../experiments/001/results/model-sources.json)
 
 画像群と採点規則を固定できる行だけを比較。初期の実行失敗、形式の扱いの変更、共通の予測を特定。
@@ -1032,13 +1378,17 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **[比較する行と列を確認](examples.md#history)**　`python -X utf8 catalog/query.py --example history`
 
-**関連する分析**　[Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [Qwen と Gemma で記述・抽出・直接判定を分担](series/014.md#pipelines) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [連続撮影から物品・時刻・収納先を探す](series/016.md#search) → [完了した範囲と速報](series/experiments.md#status) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay)
+**関連する分析**　[Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [Qwen と Gemma で記述・抽出・直接判定を分担](series/014.md#pipelines) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [連続撮影から物品・時刻・収納先を探す](series/016.md#search) → [完了した範囲と速報](series/experiments.md#status) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
 
 <a id="replay"></a>
 
 ### GitHubからどの範囲を追試できるか
 
 集計だけならGitの表から、保存応答の照合はZIPから、再推論はCPUの1枚または個別手順から始める。
+
+**抽出例の根拠**　横断 ／ 計画と来歴　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　公表した版と照合用ハッシュ。表の再集計、保存出力からの再構成、新しい推論を区別する。
 
 **最初に開く資料**　[追試・追加分析 取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md) ／ [assets.json](../reproduce/assets.json)
 
@@ -1048,13 +1398,17 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **[比較する行と列を確認](examples.md#replay)**　`python -X utf8 catalog/query.py --example replay`
 
-**関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public) → [開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay)
+**関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public) → [開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
 
 <a id="reuse"></a>
 
 ### 同じ写真や切り出しを別の実験で何度使っているか
 
 011と012の記述は各342行で、同じ225種類の切り出しに対応。003と015の開発40枚も共通。
+
+**抽出例の根拠**　横断 ／ 計画と来歴　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　入力の集合と同じファイル・画素。共有した画像の範囲を特定し、繰り返し使った素材を除いて比べる。
 
 **最初に開く資料**　[実験011 個数だけ指定して切り出し画像を自由記述](../experiments/011/RESULTS.md) ／ [analysis.json](../experiments/011/analysis.json)
 
@@ -1064,6 +1418,6 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **[比較する行と列を確認](examples.md#reuse)**　`python -X utf8 catalog/query.py --example reuse`
 
-**関連する分析**　[個数だけ指定して切り出し画像を自由記述](series/011.md#with-count) → [同じ切り出しを物体数の指定なしで記述](series/012.md#no-count) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [評価画像の出典と既存画像の類似](series/015.md#overlap-source) → [収納写真の重複と同じ作者を除いた感度分析](series/016.md#duplicate) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay)
+**関連する分析**　[個数だけ指定して切り出し画像を自由記述](series/011.md#with-count) → [同じ切り出しを物体数の指定なしで記述](series/012.md#no-count) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [評価画像の出典と既存画像の類似](series/015.md#overlap-source) → [収納写真の重複と同じ作者を除いた感度分析](series/016.md#duplicate) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
 
 [画像群の交差表と元画像の明細](cohorts.md)

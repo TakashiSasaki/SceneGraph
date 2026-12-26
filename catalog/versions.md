@@ -2,9 +2,9 @@
 
 [カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ [時点別の全記録](runs.tsv) ｜ [集計からログ末尾への変化](journals.md) ｜ [016の出力と未出力](records.md) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)
 
-実行記録241件のうち、設定ファイルが同じで収録時点が複数あるものは12組です。最も新しい記録を残すと228件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
+実行記録251件のうち、設定ファイルが同じで収録時点が複数あるものは12組です。最も新しい記録を残すと238件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
 
-最後の記録で共通集計があるものは212件です。共通集計がなくても、配布ZIPから10件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは1件です。
+最後の記録で共通集計があるものは222件です。共通集計がなくても、配布ZIPから11件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは0件です。
 
 登録ファイルと共通集計が両方とも同じ場合、配布先が違っても1件です。[ZIP別の収録先](src/archive_runs.tsv)はすべて残し、実行一覧では小さいZIPを先に案内します。例えば家庭用品の反復24件は最初の台帳と個別の配布版で同じ試行です。
 
@@ -33,11 +33,14 @@
 
 |履歴|配布ZIP|全タスク|完了|正常出力|失敗出力|未終了|
 |---|---|---:|---:|---:|---:|---:|
+|`cut-ego-7115c084e3af-1-causal`|[deadline-recheck](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|7|7|7|0|0|
+|`cut-ego-7115c084e3af-1-control`|[deadline-recheck](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|6|6|6|0|0|
 |`fs-v1-ego-ego_7115c084e3af-k2-G`（抜粋）|[first-retry-source](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-field-order-20261226)|44|44|39|0|0|
 |`cut-ego-7115c084e3af-1-causal`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|7|7|7|0|0|
 |`cut-ego-7115c084e3af-1-control`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|6|6|6|0|0|
 |`cut-ego-7115c084e3af-3-causal`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|14|14|14|0|0|
 |`cut-ego-7115c084e3af-3-control`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|14|14|14|0|0|
+|`cut-freiburg1-desk-1-control`|[deadline-cpu-first](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|24|24|24|0|0|
 |`box-v1`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|27|27|27|0|0|
 |`causal-v1`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|9|9|9|0|0|
 |`ego-v1`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|13|13|13|0|0|

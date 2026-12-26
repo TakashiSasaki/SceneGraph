@@ -292,6 +292,30 @@ class Catalog(unittest.TestCase):
                 if frag and key.endswith(".md"):
                     self.assertIn(f'id="{frag}"', self.out[key].decode(), f"{file} -> {url}")
 
+    def test_basis(self):
+        import basis
+        rows=list(basis.rows(self.d))
+        self.assertEqual(len(rows),len(self.d["questions"]))
+        self.assertEqual({r["basis"]for r in rows},set(basis.SECTIONS))
+        self.assertEqual([r["id"]for r in rows],[t["id"]for t in self.d["examples"]])
+        self.assertEqual({r["material"]for r in rows},{"静止画","動画","横断"})
+        for r in rows:
+            self.assertIn(("](examples.md#"+r["id"]+")").encode(),self.out["basis.md"])
+        lookup={r["id"]:r for r in rows}
+        self.assertEqual(lookup["add"]["basis"],"指定した関係")
+        self.assertEqual(lookup["single-history"]["basis"],"出力の挙動")
+        self.assertEqual(lookup["rank-photo"]["basis"],"物品の枠と不在")
+        self.assertEqual(lookup["grid"]["basis"],"計画と来歴")
+        q=next(t for t in self.d["questions"]if t["id"]=="add")
+        e=next(t for t in self.d["examples"]if t["id"]=="add")
+        row=next(t for t in source("basis")if t["id"]=="add")
+        for changes in ({"ref":"other"},{"material":"-"},{"comparison_unit":" "},{"basis":"-"}):
+            with self.assertRaises(ValueError):
+                basis.attach([q],[e],[dict(row,**changes)])
+        for bad in ([],[row,row]):
+            with self.assertRaises(ValueError):
+                basis.attach([q],[e],bad)
+
     def test_report_tables(self):
         from report_tables import by_table, cells, collect, numbered_names
         reports = self.d["reports"]

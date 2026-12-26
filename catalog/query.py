@@ -18,7 +18,7 @@ COLLECTIONS = {
     "journals": "journals.tsv", "timings": "timings.tsv",
     "latest-runs": "latest-runs.tsv", "auxiliary": "src/archive_other.tsv",
     "examples": "examples.tsv", "example-rows": "example-rows.tsv.gz",
-    "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
+    "basis": "basis.tsv", "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
     "output-sets": "record-sets.tsv", "records": "record-images.tsv.gz", "record-methods": "record-methods.tsv",
@@ -116,7 +116,9 @@ def explain(key):
     q = next((row for row in source("questions") if row["id"] == key), None)
     if not q:
         raise ValueError("Unknown question. List identifiers with query.py questions --columns id,question")
-    print(q["question"], q["point"], q["how"], q["limit"], sep="\n")
+    b = next(row for row in source("basis") if row["id"] == key)
+    print(q["question"], q["point"], " ／ ".join((b["material"],b["basis"],b["comparison_unit"])),
+          b["measure"],q["how"], q["limit"], sep="\n")
     print("最初の比較　python -X utf8 catalog/query.py --example " + key)
     studies = {x["id"]: x for x in source("studies")}
     notes = {r["study"]: r for r in source("observations")}
