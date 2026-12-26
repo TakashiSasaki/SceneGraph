@@ -11,6 +11,7 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
+import cohorts
 from capture import HERE, ROOT
 
 GITHUB = "https://github.com/TakashiSasaki/SceneGraph"
@@ -383,6 +384,7 @@ def make(rev, fetch=False):
     needed.update(p for p in by_table if p.removesuffix(".gz").endswith((".csv", ".tsv", ".jsonl"))
                   and files[p]["bytes"] < 3_000_000)
     needed.update(GRAPH_FILES.values())
+    needed.update(cohorts.sources())
     needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
     if sparse:
         fetch_missing(files, needed, fetch)
@@ -390,11 +392,14 @@ def make(rev, fetch=False):
     docs, meta = read_documents(blobs, by_doc, by_table, studies)
     cases, details = get_cases(blobs)
     panel = graphs(blobs, cases, details, files)
+    csets, overlap, members = cohorts.inventory(blobs, source("extra_views"))
+    check(all(x["study"] in studies for x in csets), "unknown cohort study")
     assets = json.loads(blobs["reproduce/assets.json"])
     runs, packages = run_data(assets, studies)
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
-    return dict(revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
+    return dict(cohorts=csets, overlap=overlap, members=members,
+                revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
                 conditions=conditions, files=list(files.values()))

@@ -75,10 +75,31 @@ def archives(directory, verify):
                     count += 1
         receipts.append(dict(package=name, archive_sha256=asset["sha256"], files=len(items),
                              summaries=count, index_sha256=hashlib.sha256(index).hexdigest()))
-    return {"photo_ranges.tsv": offsets(directory, assets["panel-images"]),
+    return {"extra_views.tsv": extra_views(directory, assets["016-render-views"]),
+            "photo_ranges.tsv": offsets(directory, assets["panel-images"]),
             "archive_runs.tsv": tsv(HEAD, sorted(runs, key=lambda r: (r["source"], r["path"]))),
             "archive_indices.tsv": tsv(list(receipts[0]), receipts)}
 
+
+
+
+def extra_views(directory, asset):
+    """Read the 54 additional scene captures from the immutable image package."""
+    archive = directory / "016-render-views.zip"
+    images = []
+    with ZipFile(archive) as z:
+        if archive.stat().st_size != asset["bytes"]:
+            raise ValueError(archive.name)
+        for path, digest, _ in json.loads(z.read("index.json")):
+            key = Path(path).stem
+            if not re.fullmatch(r"r[0-9]{2}_[0-9]{8}\.png", Path(path).name):
+                continue
+            if hashlib.sha256(z.read("sha256/" + digest)).hexdigest() != digest:
+                raise ValueError(key)
+            images.append(dict(id=key, clip_id=key[:3], sha256=digest, path=path))
+    if len(images) != 54 or len({x["id"] for x in images}) != 54:
+        raise ValueError("extra view count")
+    return tsv(["id", "clip_id", "sha256", "path"], images)
 
 
 def offsets(directory, expected):

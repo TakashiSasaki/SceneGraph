@@ -1,10 +1,10 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**43の問い**を起点に **168項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**44の問い**を起点に **168項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
-**[8場面・日本語36問](cases.md)** ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
+**[8場面・日本語36問](cases.md)** ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
 
 ## 分析を始めるとき
 
@@ -93,6 +93,7 @@
 |[まだ結論を出せない部分と、残りの試験はどれか](questions.md#gaps)|[全体 完了した範囲と速報](../experiments/PROGRESS.md) ／ [原表・資料](../experiments/development-01.txt)|進捗を起点に015と016の条件台帳、未審査、独立の現物台帳、時刻不足の試行を点検。|
 |[最初から現在まで問いと評価方法はどう変わったか](questions.md#history)|[実験001 Qwen 2B・4B、RelTR、PGSG、DINO の出発点](../experiments/001/RESULTS.md) ／ [原表・資料](../experiments/001/results/model-sources.json)|001の予備試験、002の失敗調査、003〜014の同じ実写40枚、015の独立試験、016の所在探索の順にたどる。|
 |[GitHubからどの範囲を追試できるか](questions.md#replay)|[追試・追加分析 取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md) ／ [原表・資料](../reproduce/assets.json)|集計だけならGitの表から、保存応答の照合はZIPから、再推論はCPUの1枚または個別手順から始める。|
+|[同じ写真や切り出しを別の実験で何度使っているか](questions.md#reuse)|[実験011 個数だけ指定して切り出し画像を自由記述](../experiments/011/RESULTS.md) ／ [原表・資料](../experiments/011/analysis.json)|011と012の記述は各342行で、同じ225種類の切り出しに対応。003と015の開発40枚も共通。|
 
 <a id="series"></a>
 

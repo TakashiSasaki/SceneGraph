@@ -16,6 +16,7 @@ COLLECTIONS = {
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
     "conditions": "../" + LEDGER,
+    "cohorts": "cohorts.tsv", "overlap": "overlap.tsv", "members": "members.tsv.gz",
 }
 
 

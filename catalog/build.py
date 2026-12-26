@@ -8,6 +8,7 @@ import re
 from collections import Counter
 from urllib.parse import quote
 
+import cohorts
 from capture import HERE, tsv
 from evidence import BASE, GITHUB, KINDS, LEDGER, SCENES, SCENE_3D, SUBSETS, check, compact, git, make
 
@@ -63,7 +64,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[8場面・日本語36問](cases.md)** ｜ [比較方法と限界](questions.md) ｜ "
+        "**[8場面・日本語36問](cases.md)** ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "## 分析を始めるとき",
@@ -124,6 +125,8 @@ def guide(d, studies):
                   q["point"], "", "**最初に開く資料**　" + src_link(s) + " ／ " + link(s["tables"][0]), "",
                   q["how"], "", "**解釈の範囲**　" + q["limit"], "",
                   "**関連する分析**　" + " → ".join(study_link(studies[k]) for k in q["studies"]), ""]
+        if q["id"] == "reuse":
+            lines += ["[画像群の交差表と元画像の明細](cohorts.md)", ""]
     return "\n".join(lines)
 
 
@@ -192,12 +195,14 @@ def generate(d):
     doc("README.md", overview(d, studies))
     doc("questions.md", guide(d, studies))
     doc("cases.md", case_page(d))
+    doc("cohorts.md", cohorts.overview(d["cohorts"], d["overlap"], studies))
     for num in sorted({s["series"] for s in studies.values()}):
         doc(f"series/{num}.md", series_page(num, d, qs))
-    for k in ("docs", "tables", "cases", "answers", "runs", "packages"):
+    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap"):
         files[k + ".tsv"] = table(d[k])
     files["unique-answers.tsv"] = table([a for a in d["answers"] if a["duplicate_of"] == "-"])
-    files["files.tsv.gz"] = zipped(table(d["files"]))
+    for k in ("files", "members"):
+        files[k + ".tsv.gz"] = zipped(table(d[k]))
     files["routes.tsv"] = table([
         dict(question=q["id"], rank=i, study=k, series=studies[k]["series"],
              primary=studies[k]["primary"], data=" ".join(studies[k]["tables"]))
@@ -205,7 +210,7 @@ def generate(d):
     ])
     template = (HERE / "src" / "template.html").read_text(encoding="utf-8")
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
-    view = {k: v for k, v in d.items() if k not in ("files", "panel")}
+    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members")}
     view.update(scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
     data = compact(view).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")

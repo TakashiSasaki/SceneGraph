@@ -81,6 +81,31 @@ class Catalog(unittest.TestCase):
                 if frag and key.endswith(".md"):
                     self.assertIn(f'id="{frag}"', self.out[key].decode(), f"{file} -> {url}")
 
+    def test_image_reuse(self):
+        groups = {r["cohort"]: r for r in self.d["cohorts"]}
+        pairs = {(r["left"], r["right"]): r for r in self.d["overlap"]}
+        self.assertEqual(len(pairs), len(groups) * (len(groups) - 1) // 2)
+        self.assertEqual(sum(r["records"] for r in groups.values()), len(self.d["members"]))
+        self.assertEqual(len({(x["cohort"], x["source"], x["row"]) for x in self.d["members"]}),
+                         len(self.d["members"]))
+        for x in self.d["members"]:
+            self.assertTrue(x["source"] in self.paths or x["source"] == "catalog/src/extra_views.tsv")
+        for key in ("011", "012"):
+            self.assertEqual(groups[key]["crops"], 225)
+        self.assertEqual(pairs["011", "012"]["crops"], 225)
+        self.assertEqual(pairs["011", "014"]["crops"], 162)
+        self.assertEqual(pairs["003", "dev40"]["files"], 40)
+        self.assertEqual(pairs["dev40", "test60"]["files"], 0)
+        self.assertEqual(pairs["dev40", "test60"]["rgbs"], "-")
+        self.assertEqual(pairs["tum", "tum-q03"]["files"], 0)
+        self.assertEqual(pairs["tum", "tum-q03"]["rgbs"], 30)
+        self.assertEqual(pairs["ego", "ego-q03"]["rgbs"], 60)
+        self.assertEqual(pairs["render", "r22"]["files"], 6)
+        sources = ["public", "arm", "wisdom", "books", "rack", "render"]
+        inputs = {key: {x["sha256"] for x in self.d["members"] if x["cohort"] == key}
+                  for key in sources + ["panel"]}
+        self.assertEqual(len(inputs["panel"].intersection(set.union(*(inputs[key] for key in sources)))), 24)
+
     def test_gallery_lineage(self):
         src = {p: git("cat-file", "blob", self.rev + ":" + p) for p in
                set(row[k] for row in self.d["answers"] for k in ("path", "graph_path"))}

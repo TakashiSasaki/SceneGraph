@@ -615,3 +615,19 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 **解釈の範囲**　モデルの重み、利用条件付きの元映像、進行中の生ログまで一括でGitに含まれるわけではない。
 
 **関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public)
+
+<a id="reuse"></a>
+
+### 同じ写真や切り出しを別の実験で何度使っているか
+
+011と012の記述は各342行で、同じ225種類の切り出しに対応。003と015の開発40枚も共通。
+
+**最初に開く資料**　[実験011 個数だけ指定して切り出し画像を自由記述](../experiments/011/RESULTS.md) ／ [analysis.json](../experiments/011/analysis.json)
+
+画像群の交差表から両方の群を選び、明細のファイル、切り出し、復号RGBを別々に照合。検出条件やプロンプトの比較は同じ画像で対応を取る。
+
+**解釈の範囲**　共通するハッシュが0でも、別角度や再圧縮した写真、同じ物体の別時点を含み得る。独立性の確認には撮影元やシーンも必要。
+
+**関連する分析**　[個数だけ指定して切り出し画像を自由記述](series/011.md#with-count) → [同じ切り出しを物体数の指定なしで記述](series/012.md#no-count) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [評価画像の出典と既存画像の類似](series/015.md#overlap-source) → [収納写真の重複と同じ作者を除いた感度分析](series/016.md#duplicate) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)
+
+[画像群の交差表と元画像の明細](cohorts.md)

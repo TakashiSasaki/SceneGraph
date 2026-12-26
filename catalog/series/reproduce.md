@@ -489,7 +489,7 @@ I5・I6への入力、候補、質問時刻を確認。対象に進めなかっ�
 |[inventory/requery/box/inputs.tsv.gz](../../reproduce/inventory/requery/box/inputs.tsv.gz)|3150|`task milliseconds rgb png request wire proposals`|
 |[inventory/requery/desk/inputs.tsv.gz](../../reproduce/inventory/requery/desk/inputs.tsv.gz)|362|`task milliseconds rgb png request wire proposals`|
 
-**分析の問い**　[雑多な机の上の小物を個別に見つけられるか](../questions.md#desk) ｜ [どの箱に何が入っているか、似た箱を区別できるか](../questions.md#boxes) ｜ [質問が来た時に再度画像を見る価値があるか](../questions.md#requery)
+**分析の問い**　[雑多な机の上の小物を個別に見つけられるか](../questions.md#desk) ｜ [どの箱に何が入っているか、似た箱を区別できるか](../questions.md#boxes) ｜ [質問が来た時に再度画像を見る価値があるか](../questions.md#requery) ｜ [同じ写真や切り出しを別の実験で何度使っているか](../questions.md#reuse)
 
 <a id="scene"></a>
 

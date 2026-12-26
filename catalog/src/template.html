@@ -190,8 +190,8 @@ const D = JSON.parse($('data').textContent);
 const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
-const names = {questions:"問い",studies:"分析資料",cases:"収納の設問",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"旧条件台帳",files:"全ファイル"};
-const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　独立60枚　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"固定時点の条件名・状態・対象で検索",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:"31,394件のパス、拡張子、Git blob、対応資料を検索"};
+const names = {questions:"問い",studies:"分析資料",cases:"収納の設問",cohorts:"画像の重複",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"旧条件台帳",files:"全ファイル"};
+const hints = {questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　独立60枚　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"固定時点の条件名・状態・対象で検索",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -206,7 +206,7 @@ const stats = items=>'<div class="stats">'+items.map(([k,v])=>'<div>'+esc(k)+'<b
 const code = s=>'<code>'+esc(s)+'</code>';
 const note = s=>'<p class="note">'+esc(s)+'</p>';
 const remote = (url,text)=>'<a rel="noopener noreferrer" href="'+esc(url)+'" target="_blank">'+esc(text)+' ↗</a>';
-const url = path=>($('mode').value==="local"?"../":D.github+"/blob/"+D.revision+"/")+path.split("/").map(encodeURIComponent).join("/");
+const url = path=>($('mode').value==="local"?"../":D.github+"/blob/"+(path.startsWith("catalog/")?"master":D.revision)+"/")+path.split("/").map(encodeURIComponent).join("/");
 const link = (path,label)=>remote(url(path),label||path.split("/").pop());
 const file = (path,label="",table=true)=>'<div class="file"><div>'+link(path,label)+'<span class="path">'+esc(path)+'</span></div>'+
     (table&&T.has(path)?jump("tables",path,"列・行数"):"")+'<button data-copy="'+esc(path)+'">パスをコピー</button></div>';
@@ -228,6 +228,7 @@ function key(x,t){
     switch(t){
         case "conditions":return x.experiment+"/"+x.id;
         case "runs":return x.source+"/"+x.path;
+        case "cohorts":return x.cohort;
         case "cases":return x.question;
         default:return x.id||x.path||x.package;
     }
@@ -235,7 +236,7 @@ function key(x,t){
 const material = x=>x.medium==="real"?"実写":"合成";
 const scope = x=>x.source==="local"?"手元の集計":x.source==="no-summary"?"集計なし":"公開ZIP";
 const norm = s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s、。・＿_\-?？]/gu,"");
-const aliases = {shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
+const aliases = {reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
 const normCache = new WeakMap();
 function searchable(x,t){
     if(normCache.has(x))return normCache.get(x);
@@ -256,7 +257,7 @@ function searchable(x,t){
 }
 const filterFields={
     questions:[],studies:[["series","実験",series],["kind","区分"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
-    tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"]],packages:[["release","リリース"]],
+    cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"]],packages:[["release","リリース"]],
     conditions:[["experiment","実験",series],["status","状態"]],files:[["series","実験",series],["extension","拡張子"]]
 };
 const labelKey=(x,k)=>k==="provenance"?scope(x):x[k];
@@ -292,6 +293,7 @@ function controls(){
 }
 function summary(x,t){
     switch(t){
+        case "cohorts":return [x.cohort+"　"+nfmt(x.files)+"種類のファイル",x.name];
         case "questions":return [x.area,x.question];
         case "studies":return [series(x.series)+"　"+x.kind,x.name];
         case "cases":return [x.question+"　"+D.scenes[x.scene]+" ／ "+material(x),x.ja];
@@ -319,6 +321,7 @@ function questionView(q){
     const s=S.get(q.studies[0]), a=q.id;
     let view=heading(q.area,q.question,tag(q.studies.length+" 項目","go"))+lead(q.point)+
       '<div class="mainlink"><div><b>まず読む　'+series(s.series)+'</b>'+link(s.primary,s.name)+'</div>'+jump("studies",s.id,"原表を選ぶ →","go-btn")+'</div>';
+    if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
     if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
     return view+'<h2>何を比較するか</h2><p>'+esc(q.how)+'</p>'+warning(q.limit)+
        '<h2>分析の順序</h2>'+studies(q.studies);
@@ -331,6 +334,8 @@ function studyView(s){
     if(s.docs.length>1)view+='<h2>関連文書</h2>'+s.docs.slice(1).map(p=>file(p,documentByPath.get(p).title,false)).join("");
     if(runs.length)view+='<details><summary>実行集計　'+runs.length+'件</summary>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),scope(r)+" ／ "+r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("")+'</details>';
     if(pkgs.length)view+='<details><summary>関連する公開ZIP　'+pkgs.length+'件</summary>'+note("必要なファイルの組み合わせは個別の追試手順で確認してください。")+pkgs.map(p=>'<div>'+jump("packages",p.package,p.package+"　"+size(p.bytes))+'</div>').join("")+'</details>';
+    const inputs=D.cohorts.filter(c=>c.study===s.id);
+    if(inputs.length)view+='<h2>画像の重複</h2><div class="actions">'+inputs.map(c=>jump("cohorts",c.cohort,c.cohort+" ／ "+c.name,"btn")).join("")+'</div>';
     return view+'<h2>この資料で調べられること</h2>'+linkList(s.questions,"questions");
 }
 const show = v=>v===true?"○":v===false?"×":v===undefined||v===null?"—":Array.isArray(v)?v.join(", ")||"なし":v;
@@ -387,10 +392,28 @@ function packageView(p){
     if(runs.length)view+='<h2>収録した実行集計</h2>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("");
     return view+'<h2>関連する分析</h2>'+studies(fields(p.studies));
 }
+function cohortView(x){
+    const common=D.overlap.filter(o=>(o.left===x.cohort||o.right===x.cohort)&&[o.files,o.crops,o.rgbs].some(x=>x>0))
+        .map(o=>[o.left===x.cohort?o.right:o.left,o.files,o.crops,o.rgbs]);
+    const lookup=id=>D.cohorts.find(c=>c.cohort===id);
+    return heading("画像群　"+x.cohort,x.name,tag(x.basis,"go"))+
+        stats([["参照行",nfmt(x.records)],["画像ID",nfmt(x.ids)],["異なる画像ファイル",nfmt(x.files)],
+            ["切り出し",x.crops?nfmt(x.crops):"—"],["復号RGB",x.rgbs?nfmt(x.rgbs):"—"]])+
+        note("元の台帳にある参照行を数えています。モデル推論の成功数は分析資料で確認できます。")+
+        '<h2>共通する画像がある群</h2>'+
+        (common.length?table(["相手の群","画像ファイル","切り出し","復号RGB"],common)+
+        '<div class="actions">'+common.map(([id])=>jump("cohorts",id,id+" ／ "+lookup(id).name,"btn")).join("")+'</div>':
+         lead("取得できた照合値の範囲では他の群と一致しませんでした。"))+
+        warning("各列は一致した異なるハッシュの数です。列同士は加算できません。値がない欄は横棒で示します。別の視点や再圧縮した画像もあるため、同じ被写体かどうかは別に確認してください。")+
+        '<h2>分析の入口</h2>'+studies([x.study])+
+        '<h2>画像IDの出典</h2>'+fields(x.sources).map(p=>file(p)).join("")+
+        file("catalog/members.tsv.gz","すべての画像IDと照合値",false)+file("catalog/overlap.tsv","一致数が0の組も含める",false);
+}
 function detail(x,t){
     switch(t){
         case "questions":return questionView(x);
         case "studies":return studyView(x);
+        case "cohorts":return cohortView(x);
         case "cases":return caseView(x);
         case "tables":return tableView(x);
         case "docs":return heading(series(x.series)+" ／ "+x.role,x.title)+file(x.path,"文書を開く",false)+'<h2>分析の入口</h2>'+studies([x.study]);

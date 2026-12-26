@@ -64,6 +64,7 @@ python -X utf8 catalog/query.py runs --search box-requery --columns source,path,
 |[問い](src/questions.tsv)・[資料](src/studies.tsv)・[対応](routes.tsv)|`question → rank → study`。最初に読む資料と実験番号を引く。文書とデータのリストは空白区切り|
 |[文書](docs.tsv)・[主要な原表と資料](tables.tsv)|報告・関連文書の正確なパス。CSV/TSVは見出しを除く行数と列、JSONLは行数と先頭のキー。Git上の3 MB未満の表が対象。空欄相当の `-` は未計測|
 |[全ファイル](files.tsv.gz)|収録時のパス、Git blob、サイズ、対応資料。`document` と `direct` は明示した対応。`pattern` は[実験名や保存場所の規則](src/file_routes.tsv)による分類。`directory` と `series` は近くの資料や実験全体を案内するだけで、個々のファイルがその分析で使われた保証はない|
+|[画像群](cohorts.tsv)・[重複](overlap.tsv)・[入力明細](members.tsv.gz)|[画像の再利用](cohorts.md)を調べる。`cohort` と `source` と `row` が出典の行。`sha256` は元の画像ファイル、`crop_sha256` は切り出しファイル、`rgb_sha256` は復号した画素の照合値。未取得を `-` で示す。追加視点のみ[原画の索引](src/extra_views.tsv)を公開ZIPから取得|
 |[収納の設問](cases.tsv)・[重複除外](unique-answers.tsv)・[全掲載行](answers.tsv)|`question` と `condition` で対応付ける。後者は `family` も必要。`duplicate_of=all` は再掲。`line` と `graph_line` はそれぞれの圧縮JSONLを展開したときの1始まりの行番号。`answer` は保存時の判定オブジェクト|
 |[実行一覧](runs.tsv)・[公開分](src/archive_runs.tsv)・[手元の固定記録](src/workstation_runs.tsv)|実行別の `summary.json` を時点とハッシュで区別。公開ZIPの行は `source` から [配布一覧](packages.tsv) の `package` に結合|
 |[ZIPの検査記録](src/archive_indices.tsv)・[配布一覧](packages.tsv)|公開ファイルと展開時の大きさ、リリース、グループ、SHA-256。グループ間で同じZIPを参照するため重複に注意。関連ZIPは手順全体の依存一覧とは異なる|
