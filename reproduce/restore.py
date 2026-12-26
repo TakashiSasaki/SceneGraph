@@ -91,7 +91,14 @@ def destination(root, name):
                 p.rstrip(". ")==p and not PureWindowsPath(p).is_reserved() for p in parts), "unsafe path "+name)
     path = root.joinpath(*parts)
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
-    require(path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
+    household_source = name in {".local/data/household016/sources/LICENSE",
+                                ".local/data/household016/sources/classes.txt"}
+    if name.startswith(".local/data/household016/sources/"):
+        require(household_source,"unexpected household metadata")
+    if name.startswith(".local/data/household016/labels/"):
+        require(re.fullmatch(r"\.local/data/household016/labels/mask(?:_visib)?/"
+                             r"y0(?:49|50|59)_[0-9]{8}_00000[0-5]\.png",name),"unexpected mask")
+    require(household_source or path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
             ".jpg",".exr",".log",".md",".py",".mp4"}, "unexpected file type "+name)
     if name.startswith(".local/data/perception_valid016/videos/"):
         require(re.fullmatch(r"video_[0-9]+\.mp4",path.name) and len(parts)==5,"unexpected validation video")

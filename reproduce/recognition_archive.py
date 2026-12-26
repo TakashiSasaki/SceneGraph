@@ -7,9 +7,34 @@ import re
 import shutil
 
 import recognition_chain as chain
-from build_evidence import ROOT, OUT, journals, artifacts, make, plain, require, sha
+from build_evidence import ROOT, OUT, journals, artifacts, make, plain, rows, require, sha
 from extend_evidence import closed_logs, extend, read
 from restore import catalog, destination, restore
+
+
+def replay_vectors(folder,out):
+    """Recompute the original rankings with the recorded vectors, without loading media or model weights."""
+    import scene_search as scene
+    import numpy as np
+    inputs,qs,_ = scene.metadata()
+    data = scene.search.build_index(inputs,scene.rows(folder/"predictions.jsonl"))
+    require(read(out/"index.json")==data and read(out/"environment.json")["device"]=="cpu",
+            "index or search device differs")
+    counts = {"documents":len(data["passages"]),"e5_ja":len(qs),"e5_en":len(qs)}
+    vectors = {}
+    lengths = read(out/"tokens.json")
+    for name,n in counts.items():
+        a = np.load(out/(name+".npy"),allow_pickle=False)
+        require(len(lengths[name])==n and a.shape==(n,384) and np.isfinite(a).all() and
+                np.allclose(np.linalg.norm(a,axis=1),1,atol=1e-4),"invalid saved vectors")
+        vectors[name] = a
+    expected = scene.search.rankings(inputs,qs,data,vectors)
+    checked = 0
+    for row,other in zip(rows(out/"rankings.jsonl"),expected,strict=True):
+        require(row==other,"rank, candidate or score differs")
+        checked += 1
+    require(checked==16632,"incomplete vector replay")
+    print("Matched",checked,"rankings using",counts["documents"],"document vectors")
 
 
 def search_files(folder,pixels):
@@ -24,6 +49,8 @@ def search_files(folder,pixels):
     if pixels:
         inputs,qs,data,records = scene.score.replay(folder,out)
         require(len(records)==16632 and len(inputs)==36 and len(qs)==72,"search drift")
+    else:
+        replay_vectors(folder,out)
     return [out/k for k in sorted(scene.search.OUTPUTS|{"complete.json","matches.jsonl","evaluation.json"})]
 
 
@@ -101,7 +128,11 @@ def main():
                 "use a new destination and date")
         before = catalog()
         require(a.tag not in [r["release"] for r in before["files"].values()],"published tag")
-        after = extend(before,a.tag,(item for name in a.runs for item in package(name)))
+        additions = [item for name in a.runs for item in package(name)]
+        if "household-common-v1" in a.runs:
+            from household_masks import package as masks
+            additions.append(masks())
+        after = extend(before,a.tag,additions)
         with a.output.open("x",encoding="utf8",newline="\n") as file:
             json.dump(after,file,indent=2)
             file.write("\n")

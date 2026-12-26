@@ -61,6 +61,8 @@ PROBES = ("chunks-v1", "probe-v1", "translation-rank-long-v1", "translation-rank
 PROBE_ROOT = "016/independent_media/probe_eval/runs/"
 ALLOWED = (
     RECOGNITION,
+    ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",
+    ".local/data/household016/sources/LICENSE",
     "experiments/016/perception_eval/.local/runs/interactions-solo-v1/",
     "experiments/016/perception_eval/.local/runs/interactions-augmented-v1/",
     "experiments/016/perception_eval/individual/.local/runs/interactions-individual-v1/",

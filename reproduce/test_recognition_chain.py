@@ -53,6 +53,19 @@ class PoolTests(unittest.TestCase):
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_household_files(self):
+        with TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            prefix = ".local/data/household016/"
+            for name in ("sources/classes.txt","sources/LICENSE","labels/mask/y049_00000300_000003.png",
+                         "labels/mask_visib/y059_00000624_000005.png"):
+                self.assertEqual(destination(root,prefix+name),root/prefix/name)
+            for name in ("sources/LICENSE.json","sources/classes.txt/a.json","labels/mask/extra.png",
+                         "labels/mask/y049_00000300_000006.png","labels/mask/y060_00000300_000003.png",
+                         "sources/new.txt","labels/../sources/classes.txt"):
+                with self.assertRaises(ValueError,msg=name):
+                    destination(root,prefix+name)
+
     def test_scoped_targets(self):
         with TemporaryDirectory() as d:
             root = Path(d).resolve()
