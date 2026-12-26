@@ -123,3 +123,23 @@ py -3.12 -B -X utf8 -S reproduce/test_verification_load.py
 py -3.12 -B -X utf8 -S reproduce/verification_load.py render-v1 synthetic-pilot-v1 box-anchor-v1
 py -3.12 -B -X utf8 -S reproduce/verification_load.py scene-v1 storage-v1 household-common-v1 --observed
 ~~~
+
+## EgoVizの代表画像8枚
+
+[単体の集計](ego-pilot/summary.tsv) ｜ [各応答の採否](ego-pilot/tasks.tsv) ｜ [生応答](ego-pilot/responses.jsonl.gz) ｜ [準備時間](ego-pilot/servers.tsv) ｜ [前段から予測した併用の呼び出し](estimates/ego-pilot-v1/calls.tsv)
+
+2026年12月26日19時32分 JST、EgoVizの8動画から各1枚の単体認識が終了。質問を渡してから同じ動画の連続したコマに戻る[再検索](../requery/README.md)とは別の試験。
+
+|モデル|説明の正常 / 8|直接グラフの正常 / 8|正常で空|不正|上限で終了|採用した物体 / 関係|説明＋グラフの秒数|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|Qwen|4|6|6|0|2|0 / 0|402.3|
+|Gemma|8|4|0|4|0|32 / 28|142.9|
+
+「空」「不正」「上限」は直接グラフについて表示した。Qwenは説明4件とグラフ2件の上限終了に計374.8秒を使った。Gemmaの不正4件は全物品名が空。各1回の準備にQwenで5.59秒、Gemmaで5.20秒かかった。
+
+後続の併用64件のうち30件は前段欠損、34件をモデルに問い合わせる予定。R3は各8件、R4はQwen 6件、Gemma 4件。両モデルの単体出力が必要なR6は2枚だけが対象で、DINO候補の有無と判定モデルで各2件、計8件となる。全体でQwen計18件、Gemma計16件。呼び出し対象には空グラフの前段にDINOや他方のモデルから候補が加わる場合を含む。
+
+~~~powershell
+py -3.12 -B -X utf8 -S reproduce/diagnose_recognition.py --table-only --report reproduce/inventory/recognition/ego-pilot
+py -3.12 -B -X utf8 -S reproduce/verification_load.py ego-pilot-v1
+~~~
