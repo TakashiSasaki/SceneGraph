@@ -74,7 +74,9 @@ def raw_replay():
 
 def score():
     video.prepare()
-    with patch.object(s,"copy_sheets",check_views), redirect_stdout(io.StringIO()):
+    import alignment
+    require(Path(alignment.__file__).resolve()==video.MEDIA/"alignment.py","wrong alignment module")
+    with patch.object(alignment,"verify",return_value=video.aligned_records()), patch.object(s,"copy_sheets",check_views), redirect_stdout(io.StringIO()):
         compare.assess.main(False,False)
         compare.assess.main(True,False)
         compare.main("all",False)

@@ -16,7 +16,7 @@ $p = '.venv/Scripts/python.exe'
 & $p -B -X utf8 -S reproduce/video_pairs.py
 & $p -B -X utf8 reproduce/action_scoring.py
 & $p -B -X utf8 reproduce/valid_scoring.py --offline
-& $p -B -X utf8 experiments/016/perception_valid/search/check_train.py
+& $p -B -X utf8 reproduce/video.py --train-check
 & $p -B -X utf8 experiments/016/perception_valid/search/test_selection.py
 & $p -B -X utf8 reproduce/test_perception_replay.py
 ~~~
@@ -26,10 +26,10 @@ $p = '.venv/Scripts/python.exe'
 |`video_pairs.py`|標準ライブラリだけで条件ごとに拾えた動作を数え、候補を変えたときの質問ごとの得失と照合|
 |`action_scoring.py`|17,540コマ分の時刻表と参照注釈、8枚組204区間の抽出順、6条件の予測から78動作と最後の実動作を問う33問を再採点。対応のある18比較を照合|
 |`valid_scoring.py`|18,062コマ分の時刻表、選定記録、参照注釈、640枚への7,040件の検出要求と3,840件の出力を照合。通常1,500件と裏付け条件500件の順位、23表を再生成して比較|
-|`check_train.py`|同じ検索・採点コードを開発側にも適用し、順位と17表を検査。1表は行順だけを無視|
+|`video.py --train-check`|同じ検索・採点コードを開発側にも適用し、順位と17表を検査。1表は行順だけを無視|
 |テスト2本|選定層と出典の混同、時刻・画像の差し替え、誤った保存先、注釈の欠落・既存ファイルとの衝突等を検出|
 
-順位の件数には同じ問いの条件違いを含む。検証側の主比較の分母は68問。ここまでの採点は保存済みの予測を使う。画素、モデル本体、サーバーの応答を照合するには、さらに対応する入力や生記録を使う。
+順位の件数には同じ問いの条件違いを含む。検証側の主比較の分母は68問。ここまでの採点は保存済みの予測を使う。開発側の時刻検査は保存したPTSからサンプル位置と注釈の時刻誤差を再計算し、公式フレーム数と復号件数の既知の差1件を含めて照合する。MP4そのものや動画の解像度の再確認は含まない。画素、モデル本体、サーバーの応答を照合するには、さらに対応する入力や生記録を使う。
 
 ## 生記録と入力画像まで照合する
 
@@ -51,7 +51,7 @@ $p = '.venv/Scripts/python.exe'
 
 検証側の抽出済みJPEG 1,237枚のうち検出用640枚を照合し、7,040件の保存配列から出力を再構成する。初回は [Grounding DINO Tiny の tokenizer.json](https://huggingface.co/IDEA-Research/grounding-dino-tiny/blob/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json) だけを取得し、登録版のSHA-256を検査する。推論用の全重みは取得しない。配列の検算では登録時のモデルファイル一覧を使用し、重みそのものを検証しない。
 
-元動画の閲覧用には `restore.py 016-perception-video perception-valid-video` を使う。動画からの再抽出やモデルを動かす追試は[開発側の取得記録](../experiments/016/perception_media/CREDITS.md)、[検証側の取得記録](../experiments/016/perception_valid/media/README.md)、[検出と検索の再現](../experiments/016/perception_valid/README.md)、[動作の比較条件](../experiments/016/perception_eval/individual/PLAN.md)を参照する。再推論は検算用のコピーと分けて行う。
+元動画の閲覧用には `restore.py 016-perception-video perception-valid-video` を使う。開発側のMP4のハッシュ、フレーム数、解像度も照合する場合は、復元後に `& $p -B -X utf8 experiments/016/perception_valid/search/check_train.py` を実行する。動画からの再抽出やモデルを動かす追試は[開発側の取得記録](../experiments/016/perception_media/CREDITS.md)、[検証側の取得記録](../experiments/016/perception_valid/media/README.md)、[検出と検索の再現](../experiments/016/perception_valid/README.md)、[動作の比較条件](../experiments/016/perception_eval/individual/PLAN.md)を参照する。再推論は検算用のコピーと分けて行う。
 
 ## 出典と加工
 
