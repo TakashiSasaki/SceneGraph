@@ -30,6 +30,76 @@ class Catalog(unittest.TestCase):
             raw = gzip.decompress(raw)
         return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), delimiter="\t"))
 
+    def test_condition_definitions(self):
+        tags = {x["id"]: x for x in self.d["conditions"]}
+        counts = Counter((r["experiment"], r["cohort"]) for r in tags.values())
+        self.assertEqual(len(tags), 1218)
+        self.assertEqual(len(self.d["goals"]), 32)
+        self.assertEqual(counts["016", "independent"], 231)
+        self.assertEqual(counts["016", "development"], 270)
+        self.assertEqual(sum(r["cohort"] != r["population"] for r in tags.values()), 56)
+        self.assertEqual(tags["dev40/T02-Q-QG"]["cohort"], "dev8")
+        pilots = [r for r in tags.values() if r["followup"]]
+        self.assertEqual(len(pilots), 6)
+        self.assertEqual({r["cohort"] for r in pilots}, {"development"})
+        full = [r for r in pilots if r["index"] == "I6"]
+        self.assertEqual({(r["status"],r["new_frames"]) for r in full}, {("登録のみ","570")})
+        self.assertEqual({r["new_method"]:r["new_nonempty"] for r in full},
+                         {"I6-Q":"222", "I6-G":"28", "I6-D-Q":"9", "I6-D-G":"3"})
+        self.assertTrue(all(r["status"] == "独立実写不足" and not r["followup"]
+                            for r in tags.values() if r["cohort"] == "independent"))
+        for f in ("conditions.tsv", "goals.tsv", "condition-images.tsv.gz"):
+            self.assertIn(f, self.out)
+
+    def test_image_denominators(self):
+        data = self.d["trial_links"]
+        self.assertEqual(len(data), 21730)
+        self.assertEqual(len({(r["key"],r["image_id"]) for r in data}), len(data))
+        self.assertEqual(sum(x["usable"] for x in data), 20977)
+        self.assertEqual(sum(x["paired"] for x in data), 20960)
+        self.assertEqual(Counter(x["source"] for x in data),
+                         {"excluded":560, "output":21119, "upstream":39, "report":12})
+        self.assertEqual(Counter(x["status"] for x in data),
+                         {"ok":14755,"empty":6222,"partial":142,"failure":12,
+                          "upstream_failed":39,"not_selected":560})
+        ids = {x["attempt"]:x for x in data if x["attempt"]}
+        self.assertEqual(len(ids), 16096)
+        self.assertEqual(sum(x["references"] > 1 for x in ids.values()), 3517)
+        self.assertEqual(sum(x["different_views"] for x in ids.values()), 351)
+        self.assertEqual(Counter(x["payload"] for x in ids.values()),
+                         {"-":15233, "raw.npz":37, "response.bin":826})
+        differences = Counter()
+        for r in ids.values():
+            if r["different_views"]:
+                differences[tuple(sorted({k.rsplit("=",1)[1] for k in r["also_used"].split()}))] += 1
+        self.assertEqual(differences, {("empty","ok"):339, ("ok","partial"):12})
+        chosen = [x for x in data if x["key"] == "test/A-OG-FG"]
+        self.assertEqual((len(chosen), sum(r["usable"] for r in chosen), sum(r["paired"] for r in chosen)),
+                         (60,60,59))
+        tiles = [x for x in data if x["key"] in ("dev8/D07-D-full-tiles","dev8/D07-D-tiles")
+                 and x["image_id"] == "0be6fd5c4b8b2f0c"]
+        self.assertEqual({x["status"] for x in tiles}, {"ok", "partial"})
+        self.assertEqual(len({x["output_sha256"] for x in tiles}), 1)
+        self.assertEqual({x["packages"] for x in tiles}, {"dev8-v1-records"})
+
+    def test_reject_trial_identity_drift(self):
+        import condition_proof as proof
+        import condition_index as ci
+        item = dict(attempt="1"*32, first_attempt="1"*32, key="a", event="4", task_id="t",
+                    outcome="ok", first_outcome="ok", reused_from="", image_id="img")
+        self.assertEqual(len(proof.by_attempt([item, dict(item,key="b")])), 1)
+        for col, value in (("event","5"),("image_id","other"),("task_id","s"),("attempt","2"*32)):
+            with self.assertRaises(ValueError):
+                proof.by_attempt([item, dict(item, **{col:value})])
+        event = dict(state="finished", task_id="t", unit_id="img", event_seq=4,
+                     selected_attempt_id="1"*32, outcome="ok")
+        proof.ensure_link(item, event)
+        for col, value in (("event_seq",5),("outcome","failed"),("state","planned")):
+            with self.assertRaises(ValueError):
+                proof.ensure_link(item, dict(event, **{col:value}))
+        with self.assertRaises(ValueError):
+            ci.paired_sample(dict(key="a", phase="test", controls="nonexistent"), {"a":[]})
+
     def test_diagnostic_discovery(self):
         from capture import summary_candidates
         from pathlib import Path
@@ -341,7 +411,8 @@ class Catalog(unittest.TestCase):
             with redirect_stdout(stream):
                 query(args)
             return stream.getvalue()
-        for command in (HERE / "METHOD.md").read_text(encoding="utf8").splitlines():
+        for command in ((HERE / "METHOD.md").read_text(encoding="utf8").splitlines() +
+                            self.out["conditions.md"].decode().splitlines()):
             if command.startswith("python -X utf8 catalog/query.py "):
                 with self.subTest(command=command):
                     self.assertGreater(len(cli(*shlex.split(command)[4:]).splitlines()), 1)

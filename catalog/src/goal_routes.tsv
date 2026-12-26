@@ -1,0 +1,33 @@
+id	questions	studies	guidance
+G01	guide frame-search	where retrieval scene	物品から場所と原画を引けたかを同じ質問で評価。写真を指定した探索と複数動画を横断した探索は分ける。
+G02	generalize gaps	capture dataset overlap-source	場所・時点を単位に独立性を確認。合成や別視点を独立した実写の場所数に加算しない。
+G03	gaps negatives	review neg public-audit	未使用質問、正解ラベル、人による独立審査の有無を確認。未審査を正例・負例とみなさない。
+G04	last-seen requery	lookup requery desk-i5	出典の収録ID、時刻、フレームと枠を追う。候補の表示と、同一物品を特定できたかを区別する。
+G05	replay reuse	archive aux-raw stage-check	登録・試行・再利用・失敗を分離し、元応答と照合する。公開スナップショットの版違いに注意。
+G06	still guide	panel visible across	対象・名称・枠・親・経路のどこで失敗したかを場面別に確認。各場面の画像数を必ず添える。
+K01	unbox close	capture unbox storage	同じ収納の全景・接写・開封前後で必要な情報が初めて見えた時点を比較する。
+K02	sampling frame-search	frames rank indexes	同じ収録で選択されたコマと時間範囲を比較。全数と等枚数の対照を分ける。
+K03	sampling requery	frames bridge box	新しい番号や読取不一致の前後を見る条件と、質問時に候補周辺を再確認する条件を区別する。
+K04	sampling last-seen	last-frame action-valid frames	短い露出、遮蔽、切替をまたぐ事例は、観測可能だった時間と選択コマを照合する。
+R01	all-models still	baselines house recognition	同じ画像・コマで、単体と併用の候補、名称、辺を別々に比較。入力コストも記録する。
+R02	pool dino-words	stage stage-check proposals	段階方式の候補列挙と関係確認、自由語による再検出で失った物品を個別に追う。
+R03	input add	local home-recheck factor	全景と局所画像に渡した候補を揃え、追加の検出と同じ候補の再確認を分ける。
+R04	tiles pool	proposals grid-items rack-tile	重複除去や候補上限の前後で正解物品と親が残るかを確認。タイル数だけで評価しない。
+R05	books detect-name	book-read labels video-ocr	文字が読める対象に限定した値と、全対象の値を併記。巻・番号・別個体の誤認を分ける。
+R06	budget direction	prune grouping direct	親子が候補に残った割合、関係判定回数、取り違えを同じ対象で比較する。
+R07	last-seen track	baselines tracking context	単発の目撃を捨てたときに、正しい最後の時点まで消えた事例を確認する。
+H01	track boxes	home-track context reappear	個体と容器と位置を別IDとして扱う。同じ種類の別の物を再発見と数えない。
+H02	nested direction	direct grid where	直接の親、全祖先、逆向き、不明を別集計。親が正しくても経路全体は誤る場合がある。
+H03	action close	action-d storage timeline	収納・取出し・通過と容器自体の移動を分け、起きた時刻を元の画像で確認する。
+H04	close track	cutoff history rank	後続映像の利用可否を揃え、質問の時点より後の情報が混ざる影響を調べる。
+S01	frame-search image-search	indexes rank scene	同じ物品の同じ候補集合に対する索引・順位の差を比較。候補自体が欠けた例は別に示す。
+S02	image-search frame-search	indexes probes retrieval	文字列・画像・統合順位を同じ候補と質問で比較し、探索範囲と同順位の扱いを固定する。
+S03	requery sampling	requery desk-i5 bridge	質問後に見直す区間・全編と、先に保存した候補を区別。再検索の正解がない場合は応答状況まで。
+S04	frame-search generalize	retrieval probes lexical	新しい日本語・英語の質問、既知の辞書、登録時のラベルとの重なりを確認する。
+S06	dino-words absent	vocab expanded lexical	辞書拡大で増えた正しい候補と誤認した候補を同時に計数する。
+S05	guide detect-name	location visible continuity	説明語・名前・位置履歴のどれが対象物と枠の特定に役立ったかを比較する。
+E01	sampling detect-name	frames visible home	撮影済み、コマ採用、検出、名称一致を段階別に数える。後段に届いた例だけで評価しない。
+E02	guide requery	location render timeline	物品・経路・時刻・根拠を同時に満たしたかを問ごとに確認。部分成功と完全成功を分離。
+E03	crowded absent close	count-graph panel storage	一覧、個数、不在、中身不明、時系列で正解の定義を分ける。空回答は単独で不在の証拠にならない。
+E04	pool guide	oracle script direct	正解の枠、同一個体、親、履歴、質問解釈を順に置き換え、残る失敗を追う。
+E05	generalize grid	coverage overlap-source duplicate	同じ場所内の質問・コマを独立な場所として数えず、比較可能な対応組と不足数を示す。

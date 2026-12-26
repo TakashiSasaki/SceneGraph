@@ -9,6 +9,7 @@ from collections import Counter
 from urllib.parse import quote
 
 import cohorts
+import condition_index
 import examples
 import report_tables
 from capture import HERE, tsv
@@ -66,7 +67,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
@@ -361,6 +362,100 @@ def case_page(d):
                          f"{KINDS[q['kind']]}|{q['ja']}|`{clean(where)}`|")
         lines.append("")
     return "\n".join(lines)
+def condition_guide(d, studies):
+    lines = [
+        "# 条件から画像・対照・原記録を選ぶ",
+        "",
+        "[何を分析するか](questions.md) ｜ [問い別の抽出例](examples.md) ｜ [実行の版](versions.md) ｜ [照合の手順](METHOD.md)",
+        "",
+        "**[検索画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)** してブラウザーで開きます。「条件・画像別」で条件名を検索し、"
+        "「画像から試行をたどる」で対象を選びます。別の条件が同じ試行を使ったときは相手の判定も表示します。"
+        "「検証目的」では連続撮影を想定した32の要求から、問いと報告を引けます。",
+        "",
+        "|探すもの|入口|単位|", "|---|---|---|",
+        "|実験015の条件、対照、対象数と異常終了|[条件表](conditions.tsv) の `experiment=015`|717件。基本36方式のほか、同一結果の別集計、対照、費用、審査の項目も含む|",
+        "|同じ対象で比較できるか、どこで失敗したか|[画像別の表](condition-images.tsv.gz) の `key` と `image_id`|21,730行。元の試行と条件別の判定を分けて保存|",
+        "|実験016の登録条件と後続報告|[条件表](conditions.tsv) の `experiment=016`|開発270件と独立231件。後続資料の行番号と適用範囲は別列|",
+        "|連続撮影と探索のどの課題を扱ったか|[検証目的](goals.tsv) ／ [下の表](#purposes)|32件。目的の優先度・元の範囲・当時の不足も収録|",
+        "",
+        "登録時点の状態は[元台帳](../" + LEDGER + ")と同じです。"
+        "実験001〜014は[実験番号別](README.md#series)、収録後の追加実験は[実行記録](latest-runs.tsv)や[追試資料](series/reproduce.md)も確認してください。",
+        "",
+        "## 静止画で比較する前に",
+        "",
+        "1. **対象を揃える**　`population` は元台帳の実行区分、`cohort` は定義にある実際の対象です。"
+        "56条件で表記が異なります。例として `dev40/T02-Q-QG` は開発40枚の区分ですが実際の対象は8枚です。",
+        "2. **正常終了と正答を分ける**　`usable` は正常な空出力を含みます。`paired` はさらに指定された全対照でも正常だった共通画像の数です。"
+        "対照がない条件では両者が一致します。例えば `test/A-OG-FG` は正常60枚、全対照と比較可能59枚です。"
+        "比較対象を絞るときも、失敗込みの元の分母を併記します。",
+        "3. **試行の重複を除く**　同じ処理にかかった費用を数えるときは空でない `attempt` を一意にします。"
+        "条件の効果を比較するときは別々の判定を保持し、同じ `image_id` 同士で揃えます。"
+        "元試行の `outcome` と条件別の `status` は別の欄です。",
+        "",
+        "### 同じ試行でも判定が変わる例",
+        "",
+        "画像 `0be6fd5c4b8b2f0c` は全景とタイルを併用した `dev8/D07-D-full-tiles` では `ok`、"
+        "タイルのみの `dev8/D07-D-tiles` では `partial`。同じ検出処理の結果から別の項目を読みます。"
+        "この差は[判定処理](../experiments/015/coverage_plan/audit.py)と[タイルの比較](../experiments/015/replication/TILE_REPLAY.md)で追えます。",
+        "",
+        "~~~powershell",
+        "python -X utf8 catalog/query.py conditions --where id=test/A-OG-FG --columns id,cohort,expected,usable,paired,controls",
+        "python -X utf8 catalog/query.py condition-images --where key=test/A-OG-FG --where paired=0 --columns image_id,status,attempt,output_path",
+        "python -X utf8 catalog/query.py condition-images --where image_id=0be6fd5c4b8b2f0c --search D07-D --columns key,status,outcome,attempt",
+        "python -X utf8 catalog/query.py condition-images --where different_views=1 --columns key,image_id,status,also_used --limit 5",
+        "~~~",
+        "",
+        "### 分母の照合",
+        "",
+        "|何を数えるか|件数|注意|", "|---|---:|---|",
+        "|015の要求|717|計測済み632、一部未完了35、選外20、手動確認22、審査待ち8。後二者には個別画像の行がない|",
+        "|条件と画像の対応|21,730|出力あり14,755、正常な空6,222、一部142、失敗12、前段失敗39、選外560|",
+        "|全対照と比較可能な行|20,960|正常の20,977行から、指定された対照が揃わない17行を除いた数|",
+        "|試行IDのある行|21,119|選外560、前段失敗39、無情報画像の閾値別の集計値12は単独の試行IDなし|",
+        "|異なる試行ID|16,096|複数の条件から参照された3,517試行のうち351試行で条件別の判定が異なる。出力ありと空が339、一部との差が12|",
+        "",
+        "### 復元先を調べる",
+        "",
+        "`condition-images` の `packages` は該当する終了イベントと選択された出力を取得する最小限のZIP名です。"
+        "`journal` に入る `tasks.jsonl` の `event` 番号を確認します。"
+        "`output_path` は選択された出力の相対パス、前段失敗時は履歴、集計値では報告です。`output_sha256` は出力本体の照合値です。",
+        "",
+        "16,096試行のうち、サービスの応答を直接持つものは826件、DINOの生の配列を持つものは37件です。"
+        "残る15,233件はグラフ生成、後処理、合議などの結果です。"
+        "`raw_path` が空でも、`input.json` の依存先や `tasks.jsonl` の親を調べると上流の試行を特定できる場合があります。"
+        "表の `nodes` と `edges` は元の出力のリスト長です。同じ結果の一部を参照する条件では、条件別の採点値と一致するとは限りません。該当欄がない場合は `-` としています。",
+        "",
+        "~~~powershell",
+        "python -X utf8 catalog/query.py condition-images --where key=dev8/D07-D-full-tiles --where image_id=0be6fd5c4b8b2f0c --columns packages,event,attempt,output_path",
+        "python -S reproduce/restore.py --link dev8-v1-records",
+        "~~~",
+        "",
+        "選択された出力をZIPから全件検算するときは[照合の手順](METHOD.md)を参照。通常のカタログ閲覧にZIPの取得は不要です。",
+        "",
+        "## 連続撮影と質問後の探索",
+        "",
+        "016の501条件について、`status` は[旧台帳の判定06](../" + condition_index.LATER + ")、"
+        "`previous` は判定05。後続の[箱の再検索](../reproduce/inventory/requery/README.md)とは別欄にしています。"
+        "I6は4方式ごとに同じ開発1問の全570コマ。I5は候補周辺を見直した関連試験2方式です。"
+        "撮影した場所、質問、コマ、方式は異なる単位です。独立231条件には開発の成績を代入していません。",
+        "",
+        "~~~powershell",
+        "python -X utf8 catalog/query.py goals --where id=S03 --columns purpose,guidance,questions,studies",
+        "python -X utf8 catalog/query.py conditions --where experiment=016 --where index=I6 --where cohort=development --columns id,status,followup,new_method,new_frames,new_nonempty,new_source",
+        "~~~",
+        "",
+        '<a id="purposes"></a>', "## 検証したい目的と読む順序", "",
+        "下表は分析先の案内です。登録条件と直接対応しない要求もあります。例えば独立した審査の有無は、条件の数からは判断できません。",
+        "",
+        "|要求|何を調べるか|まず読む資料|分析時の注意|", "|---|---|---|---|",
+    ]
+    for r in d["goals"]:
+        lead = r["questions"].split()[0]
+        docs = " ／ ".join(study_link(studies[k]) for k in r["studies"].split())
+        lines.append(f"|{r['id']}|[{clean(r['purpose'])}](questions.md#{lead})|{docs}|{r['guidance']}|")
+    return "\n".join(lines)
+
+
 def generate(d):
     files = {}
     studies = {s["id"]: s for s in d["studies"]}
@@ -372,6 +467,7 @@ def generate(d):
         files[path] = (text.rstrip() + "\n").encode("utf-8")
 
     doc("README.md", overview(d, studies))
+    doc("conditions.md", condition_guide(d, studies))
     doc("questions.md", guide(d, studies))
     doc("examples.md", example_page(d))
     doc("versions.md", version_page(d))
@@ -385,6 +481,9 @@ def generate(d):
         doc(f"series/{num}.md", series_page(num, d, qs))
     for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports", "sampling", "examples"):
         files[k + ".tsv"] = table(d[k])
+    files["conditions.tsv"] = table(d["conditions"])
+    files["condition-images.tsv.gz"] = zipped(table(d["trial_links"]))
+    files["goals.tsv"] = table(d["goals"])
     files["report-rows.tsv.gz"] = zipped(table(d["report_rows"]))
     files["example-rows.tsv.gz"] = zipped(table(d["example_rows"]))
     files["unique-answers.tsv"] = table([a for a in d["answers"] if a["duplicate_of"] == "-"])
@@ -397,28 +496,34 @@ def generate(d):
     ])
     template = (HERE / "src" / "template.html").read_text(encoding="utf-8")
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
-    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows")}
+    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows", "trial_links")}
     view.update(exampleCells=examples.for_browser(d['example_rows']),
                 reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
     data = compact(view).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     packed = base64.b64encode(files["files.tsv.gz"]).decode("ascii")
     panel = base64.b64encode(zipped(compact(d["panel"]).encode("utf-8"))).decode("ascii")
+    trial = dict(columns=list(d["trial_links"][0]), rows=[list(r.values()) for r in d["trial_links"]])
+    check(all(list(r) == trial["columns"] for r in d["trial_links"]), "unexpected trial columns")
+    packed_trials = base64.b64encode(zipped(compact(trial).encode("utf-8"))).decode("ascii")
+    check(template.count("<!--TRIALS-->") == 1, "image trials slot")
+    template = template.replace("<!--TRIALS-->", packed_trials)
     check(template.count("<!--PANEL-->") == 1, "panel slot")
     template = template.replace("<!--PANEL-->", panel)
     doc("index.html", template.replace("<!--DATA-->", data).replace("<!--PATHS-->", packed))
-    norm = lambda b: b.replace(b"\r\n", b"\n")
+    norm = lambda f: (gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else
+                      f.read_bytes().replace(b"\r\n", b"\n"))
     receipt = dict(revision=d["revision"],
                    counts={k: len(v) for k, v in d.items() if isinstance(v, list)},
                    release_count=len({p["release"] for p in d["packages"]}),
                    panel=dict(graphs=624, distinct_answers=936, duplicate_graphs=96, duplicate_answers=144),
                    ledgers=dict(Counter(x["source"] if x["source"] in ("local", "no-summary") else "zip"
                                         for x in d["runs"])),
-                   sources={f.name: hashlib.sha256(norm(f.read_bytes())).hexdigest()
+                   sources={f.name: hashlib.sha256(norm(f)).hexdigest()
                             for f in sorted((HERE / "src").iterdir()) if f.is_file()},
                    products={k: hashlib.sha256(gzip.decompress(v) if k.endswith(".gz") else v).hexdigest()
                              for k, v in sorted(files.items()) if k != "index.html"})
-    # The HTML is checked byte-for-byte, apart from the lossless gzip encoding of the path list.
+    # The HTML is checked byte-for-byte, apart from the lossless gzip encoding of embedded data.
     doc("receipt.json", json.dumps(receipt, ensure_ascii=False, indent=2, sort_keys=True))
     return files
 
@@ -430,7 +535,7 @@ def normalized(name, data):
     if name == "index.html":
         def digest(match):
             return hashlib.sha256(gzip.decompress(base64.b64decode(match[2], validate=True))).hexdigest().encode()
-        return re.sub(rb'(<script id="(?:paths|panel)" type="application/octet-stream">)([^<]+)</script>', digest, data)
+        return re.sub(rb'(<script id="(?:paths|panel|trialData)" type="application/octet-stream">)([^<]+)</script>', digest, data)
     return data
 
 

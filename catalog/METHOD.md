@@ -55,7 +55,7 @@ python -X utf8 catalog/query.py latest-runs --where record_type=events --columns
 python -X utf8 catalog/query.py auxiliary --where kind=events --columns path,package,tasks,ok,failed,open
 ~~~
 
-- 実行設定は `manifest.json` のファイル全体のSHA-256で識別し、収納の2回のQAは `config.json` を使います。名前が同じでも内容が異なるものは別です。設定が同じで日時の違う集計があれば、UTCの集計日時で順序を決めます。アーカイブが公開された順ではありません。[ZIPに入っている設定](src/archive_registrations.tsv)と[端末で記録した設定](src/workstation_registrations.tsv)を参照できます。
+- 実行設定は `manifest.json` のファイル全体のSHA-256で識別し、収納のQA・引用指示などマニフェストを持たない実行は `config.json` を使います。名前が同じでも内容が異なるものは別です。設定が同じで日時の違う集計があれば、UTCの集計日時で順序を決めます。アーカイブが公開された順ではありません。[ZIPに入っている設定](src/archive_registrations.tsv)と[端末で記録した設定](src/workstation_registrations.tsv)を参照できます。
 - [時点別](runs.tsv)の `source` と `path` は共通の `summary.json` の参照先です。`no-summary` の `path` は調査した場所を示します。実際の記録は `archive` と `evidence_path`、設定を収録したZIPは `registration_packages` で確認します。`newest_archive` は同じ設定で最後に記録された公開版です。`latest=1` の行が[設定別](latest-runs.tsv)です。共通の集計がないときは元の集計欄を横線として残します。
 - [補助資料](src/archive_other.tsv)の `events` は公開されたタスク履歴の最終行をIDごとに取り、試行の終了記録と照合したものです。`finished` は処理が終了した数で、`outcome=failed` で終わったタスクを含む場合があります。`excerpt` は履歴の抜粋で、試行全体の照合はできません。`seal` は独自形式の完了記録が収録されていることを示します。予測の正しさ、全ファイルの内容、各モデルの新規実行までを保証するものではありません。同じ親実行に属する処理や再集計もあるため、実行記録の件数に足さないでください。
 
@@ -128,7 +128,23 @@ python -X utf8 catalog/query.py runs --search box-requery --columns source,path,
 |[収納の設問](cases.tsv)・[重複除外](unique-answers.tsv)・[全掲載行](answers.tsv)|`question` と `condition` で対応付ける。後者は `family` も必要。`duplicate_of=all` は再掲。`line` と `graph_line` はそれぞれの圧縮JSONLを展開したときの1始まりの行番号。`answer` は保存時の判定オブジェクト|
 |[実行一覧](runs.tsv)・[公開分](src/archive_runs.tsv)・[手元の固定記録](src/workstation_runs.tsv)|実行別の `summary.json` を時点とハッシュで区別。公開ZIPの行は `source` から [配布一覧](packages.tsv) の `package` に結合|
 |[ZIPの検査記録](src/archive_indices.tsv)・[配布一覧](packages.tsv)|公開ファイルと展開時の大きさ、リリース、グループ、SHA-256。グループ間で同じZIPを参照するため重複に注意。関連ZIPは手順全体の依存一覧とは異なる|
+|[条件・対照](conditions.tsv)・[画像別の行](condition-images.tsv.gz)・[検証目的](goals.tsv)|当時の状態、実際の対象、比較可能な組、元の出力へのリンク。[分母の説明](conditions.md)を参照|
 |[過去の条件台帳](../reproduce/inventory/evidence-field-order-20261226/conditions.tsv)|015の717行・016の501行。当時の計画と状態を参照するための固定版。後続の進捗を遡及して書き換えない|
+
+### 条件と試行の照合
+
+[条件から探す](conditions.md)では、015の画像別の行、対象の選定、元の試行、当時の判定を分離します。016は判定06の状態を保存し、後続の小規模試験の対象と照合できた範囲を別に示します。検証目的への案内は[手動で対応付けた表](src/goal_routes.tsv)を元にしています。
+
+- **通常の閲覧と再集計**　小さな[選択出力の索引](src/selected_outputs.tsv.gz)と当時のGitの表を照合します。`catalog/build.py --check` で画像の重複、対照との共通部分、前段失敗を含む件数、元台帳との対応、生成物を確認できます。質問や同じ条件に参照された回数を推論回数に加えません。
+- **配布物からの再確認**　[照合コード](condition_proof.py)は下記13 ZIPを展開せずに読みます。各ZIPと使用箇所のSHA-256を確認し、登録ハッシュと入力からリクエストのハッシュを再計算します。対応したイベント、選択された試行・出力、直接のサービス応答があればそのハッシュも照合します。別処理の親や全中間生成物の意味的な正しさは個別の追試で確認します。
+- **追加・更新**　新しい台帳を採用したときだけ検証対象と件数・文書・テストを見直し、保守者が `condition_proof.py` に `--write` を加えて索引を更新します。進行中の実験を理由に過去の台帳を変更する必要はありません。
+
+~~~powershell
+$packages = @("015-diagnostics","budget-dev8-v1","budget-test-v1","smoke-v1-records","smoke-v1-raw","dev8-v1-records","dev8-v1-raw","dev40-v1-records","dev40-v1-raw","test-v1-records","test-v1-raw","test-extra-v1-records","test-extra-v1-raw")
+python -S reproduce/estimate.py @packages
+python -S reproduce/restore.py --download-only @packages
+python -S -X utf8 catalog/condition_proof.py --archives .local/downloads
+~~~
 
 ### 実行の所在と件数を解釈する
 

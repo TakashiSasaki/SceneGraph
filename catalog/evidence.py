@@ -13,6 +13,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
 import cohorts
+import condition_index
 import examples
 import ledgers
 import report_tables
@@ -427,6 +428,7 @@ def make(rev, fetch=False):
                   and files[p]["bytes"] < 3_000_000)
     needed.update(GRAPH_FILES.values())
     needed.update(cohorts.sources())
+    needed.update(condition_index.NEEDED)
     needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
     if sparse:
         fetch_missing(files, needed, fetch)
@@ -444,7 +446,10 @@ def make(rev, fetch=False):
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
-    result = dict(sampling=cohorts.sampling(members), reports=report_index, report_rows=report_rows,
+    conditions, trial_links, goals = condition_index.join(
+        conditions, blobs, source("archive_registrations"), assets["files"].keys(), files,
+        qs, studies, source("goal_routes"))
+    result = dict(trial_links=trial_links, goals=goals, sampling=cohorts.sampling(members), reports=report_index, report_rows=report_rows,
                 cohorts=csets, overlap=overlap, members=members, observations=notes, excerpts=excerpts,
                 revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,

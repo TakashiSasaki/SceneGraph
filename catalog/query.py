@@ -19,7 +19,8 @@ COLLECTIONS = {
     "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
-    "conditions": "../" + LEDGER,
+    "conditions": "conditions.tsv", "conditions-fixed": "../" + LEDGER,
+    "condition-images": "condition-images.tsv.gz", "goals": "goals.tsv",
     "observations": "observations.tsv", "reports": "reports.tsv", "report-rows": "report-rows.tsv.gz",
     "sampling": "sampling.tsv", "cohorts": "cohorts.tsv", "overlap": "overlap.tsv", "members": "members.tsv.gz",
 }
