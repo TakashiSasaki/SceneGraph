@@ -13,6 +13,21 @@ OTHER = dict(id="n8",label="cup",bbox=[.1,.2,.7,.8])
 
 
 class PoolTests(unittest.TestCase):
+    def test_detector_manifest_checkout(self):
+        data = c.detector.ASSETS.read_bytes().replace(b"\r\n",b"\n")
+        crlf = data.replace(b"\n",b"\r\n")
+        with TemporaryDirectory() as d:
+            p = Path(d)/"model.json"
+            for raw in (data,crlf):
+                p.write_bytes(raw)
+                self.assertEqual(c.valid_scoring.detector_request_digest(p),
+                                 "3fec8603d1027bd9a3e3b74746a6a56cac74999446ba1658b5c56e1736c377f7")
+                self.assertEqual(p.read_bytes(),raw)
+            for raw in (data+b" ",crlf.replace(b"\r\n",b"\n",1),data[:-1]):
+                p.write_bytes(raw)
+                with self.assertRaises(ValueError):
+                    c.valid_scoring.detector_request_digest(p)
+
     def test_unboxing_completion(self):
         import nested_archive as study
         self.assertEqual(c.audit.run_path("nested-v1"),study.RUN)

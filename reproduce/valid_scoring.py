@@ -90,6 +90,19 @@ def registration(det):
     return cfg,jobs
 
 
+def detector_request_digest(path):
+    """Match only the two known checkouts of the original DINO request manifest."""
+    # Existing clones can retain a clean LF file when a new .gitattributes is pulled.
+    crlf = "3fec8603d1027bd9a3e3b74746a6a56cac74999446ba1658b5c56e1736c377f7"
+    lf = "ef307f990fe4d79db471f9faabbdf5d5a8305f74acb86fd4e0cbc246eb232415"
+    content = path.read_bytes()
+    found = hashlib.sha256(content).hexdigest()
+    if found==lf:
+        found = hashlib.sha256(content.replace(b"\n",b"\r\n")).hexdigest()
+    require(found==crlf,"unregistered DINO model manifest")
+    return found
+
+
 def tokenizer_file(detector,versions,offline):
     meta = read(BASE.parent/"001/results/dino-smoke/model.json")
     spec, = [x for x in meta["files"] if x["name"]=="tokenizer.json"]

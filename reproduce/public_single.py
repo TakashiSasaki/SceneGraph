@@ -77,7 +77,7 @@ def replay(offline=False):
     tok = reconstruct.native_tokenizer(detector)
     maximum = 0.
     totals,empty = Counter(),Counter()
-    manifest = sha(detector.ASSETS)
+    manifest = valid_scoring.detector_request_digest(detector.ASSETS)
     for src in cfg["sources"]:
         path = ROOT/src["path"]
         require(path.resolve()==path and path.is_relative_to(ROOT/".local/data/scene016")

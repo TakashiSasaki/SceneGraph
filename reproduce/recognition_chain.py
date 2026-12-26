@@ -175,7 +175,7 @@ def replay(folder,base=False,pixels=False,offline=False):
     counts = Counter(x["kind"] for x in audit_rows)
     seen = set()
     maximum = 0.
-    weights = sha(detector.ASSETS)
+    weights = valid_scoring.detector_request_digest(detector.ASSETS)
     for src in cfg["sources"]:
         if pixels:
             im = ROOT/src["path"]
