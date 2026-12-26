@@ -1,6 +1,6 @@
 # 問いごとの分析手順
 
-[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 2cf95e78](https://github.com/TakashiSasaki/SceneGraph/tree/2cf95e781d44b4c0de031636c167725b51ffcb10)
+[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 b943c517](https://github.com/TakashiSasaki/SceneGraph/tree/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0)
 
 順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。リンク先で実際の結果、指標、追加のデータを確認できます。
 
@@ -500,7 +500,7 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **解釈の範囲**　見直す場面の検索と、全段の収納経路が正しいことは別。複数候補の同点も確認。
 
-**関連する分析**　[別の開封映像も含めて包装や前後の場面を探す](series/016.md#unbox) → [開封・包み・下段を日本語で探す](series/016.md#nested) → [同じ名称で同点の候補を並べ替える](series/016.md#ties)
+**関連する分析**　[別の開封映像も含めて包装や前後の場面を探す](series/016.md#unbox) → [開封・包み・下段を日本語で探す](series/016.md#nested) → [同じ名称で同点の候補を並べ替える](series/016.md#ties) → [開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive)
 
 <a id="requery"></a>
 
@@ -616,7 +616,7 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 **解釈の範囲**　モデルの重み、利用条件付きの元映像、進行中の生ログまで一括でGitに含まれるわけではない。
 
-**関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public)
+**関連する分析**　[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu) → [24枚の DINO 検出を CPU と GPU で照合](series/reproduce.md#cpu-dino) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception) → [最後に見た原画を公開データで照合する](series/reproduce.md#lookup) → [方式名を隠して候補と辺を目視する](series/reproduce.md#blind) → [公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases) → [収納・所在確認の公開写真と収録元](series/016.md#public) → [開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive)
 
 <a id="reuse"></a>
 

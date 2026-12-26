@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**44の問い**を起点に **168項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**44の問い**を起点に **169項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -118,10 +118,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|94|349|4,033|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|31|86|561|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|32|88|565|
 
 ## 収録範囲
 
-[収録した版 2cf95e78](https://github.com/TakashiSasaki/SceneGraph/tree/2cf95e781d44b4c0de031636c167725b51ffcb10) の `experiments/` と `reproduce/` の全 31,394 ファイル、うち 565 文書。[分析用の表・資料](tables.tsv)は 426 件です。公開データは [117 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 b943c517](https://github.com/TakashiSasaki/SceneGraph/tree/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0) の `experiments/` と `reproduce/` の全 31,398 ファイル、うち 567 文書。[分析用の表・資料](tables.tsv)は 428 件です。公開データは [120 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、手元だけにある集計、集計なし、公開済みを区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
