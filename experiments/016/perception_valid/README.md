@@ -23,3 +23,5 @@ $x = 'experiments/016/perception_valid'
 初回のみ、動画と復号画像を用意して `check` の前に `freeze`、`check` の後に `D` を実行する。`derive` と2つの検索処理は初回に `--save` を付け、次に付けずに再実行する。推論するのは `D` のみ。台帳と生配列は `detector/.local/runs/detector-valid-v1`、試行の記録と採用した候補は `detector/predictions`。全スコアは `search/tables`。原順位は `search/rankings` に保存してから正解を開く。
 
 同じ時刻のどの枠を選んだかは `search_queries.tsv.gz` の動画、質問時点、品目、条件、順位規則から照合し、`orders.jsonl.gz` のノード、要求と生配列の行に戻る。裏付けの規則は `control_queries.tsv.gz` と `controls.jsonl.gz` に分離。動作の表は開発側と同じ5組だけの場合と、他の組も含めた `expanded_` を区別する。
+
+[検証25本の検索結果と採点の修正履歴](RESULTS.md)。選定記録の照合を検査するには `& $p -B "$x/search/test_selection.py"`。

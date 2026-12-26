@@ -34,3 +34,14 @@ py -3.12 -B -X utf8 -S reproduce/test_direct_edges.py
 ~~~
 
 [検算コード](direct_edges.py)は保存済みの物体対応に基づき、正解と予測グラフのID、画像、直接の関係、同じ要求に入った候補、反復要求を照合する。末尾は `9 typed item pairs, 8 same usable IDs, 4 distinct requests`。物体の割り当て自体を計算し直す場合は[再採点の手順](README.md)を使う。
+
+## 72条件の表も照合する
+
+2026年12月26日に全24試行の比較表が揃った。上記の手順に加え、[再採点用の環境](README.md)を用意する。次の `$p` は `reproduce/replay.txt` を導入したPythonを指す。通常のクローンでは最初の行を省ける。
+
+~~~powershell
+Get-Content -Encoding ascii -LiteralPath reproduce/sparse-grid.txt | git sparse-checkout add --stdin
+& $p -B -X utf8 reproduce/direct_edges.py --tables
+~~~
+
+[全条件の比較](../experiments/016/scope_grid/reports/REPORT.md)・集計・比較明細を元の集計関数で再作成し、保存された3ファイルと比較する。末尾が `72 conditions and 1,224 paired comparisons verified` なら一致。

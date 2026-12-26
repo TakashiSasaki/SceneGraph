@@ -41,3 +41,5 @@ $dir = 'experiments/016/perception_eval/individual'
 - [採点器](../assess.py)の判定を共用する。各条件で公開動作78件の厳密な一対一対応と、動画25本 × 4品目の最終動作100問を確認する。最後の実動作が注釈された33問を条件間の質問比較に使う。残り67問について注釈なしを物の不在と解釈しない。
 - `assessment/all/summary.json` の `comparisons` は同じ単位での維持、獲得、脱落、双方未回収、差。主比較は `QD/QS` と `GD/GS`。明細は `events.jsonl`、`presented.jsonl`、`last.jsonl`、`paired.jsonl` に保存する。
 - CPUテスト6件で、全204区間のヒント、上限、末尾の反復、空と失敗、模擬HTTP応答の保存と再生、時刻と応答の改変拒否、模擬6条件と既存4条件の採点の一致、登録と予測の照合を確認した。テスト用回答・台帳は一時領域で破棄する。
+
+[6条件の結果と追試](RESULTS.md)。
