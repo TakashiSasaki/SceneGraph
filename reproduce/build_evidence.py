@@ -328,6 +328,25 @@ def dispatch_snapshot():
         yield path,None,None
 
 
+def reviewed_aux_image(p, expected):
+    # Accept only the 94 original public inventory/order inputs in prior releases.
+    from evidence_layout import AUX_WIRE
+    if not p.relative_to(ROOT).as_posix().startswith(AUX_WIRE):
+        return False
+    if not hasattr(reviewed_aux_image, "approved"):
+        import csv
+        receipt = ROOT/"reproduce/inventory/auxiliary/images.tsv"
+        require(sha(receipt)=="d65e78b2121931d19bfe0f54d6c6556cd870086de13ceb0192fceb570432a0b2",
+                "different input inventory")
+        with receipt.open(encoding="utf8", newline="") as f:
+            source = [x for x in csv.DictReader(f, delimiter="\t")
+                      if x["package"] in ("016-images", "016-household-masks")]
+        require(len(source)==94 and all(sha(ROOT/x["path"])==x["image_sha256"] for x in source),
+                "different public input images")
+        reviewed_aux_image.approved = {x["image_sha256"] for x in source}
+    return expected in reviewed_aux_image.approved
+
+
 def reviewed_wire(p, data):
     # Publish only images already approved for this exact experiment.
     import base64
@@ -353,7 +372,8 @@ def reviewed_wire(p, data):
             p7 = (p.relative_to(ROOT).as_posix().startswith(".local/cpu-still/cpu-order-") and
                   expected=="ecf3933fc8d5898b905fd6c7dc4fbed27039ffde0198b763db7a5818fdce625d" and
                   sha(ROOT/"reproduce/cases/box/room.png")==expected)
-            require(expected in reviewed_wire.approved or p7 or (crop.is_file() and sha(crop)==expected),
+            require(expected in reviewed_wire.approved or p7 or (crop.is_file() and sha(crop)==expected) or
+                    reviewed_aux_image(p,expected),
                     "unapproved image in "+str(p))
             part["image_url"]["url"] = "validated release image"
             found += 1

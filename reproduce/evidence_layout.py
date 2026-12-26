@@ -115,12 +115,46 @@ REQUERY_CLIPS = (
     ".local/data/ego016/7115c084e3af17ba6cef28ed54e2f564.mp4",
 )
 
+# Nonstandard run directories, each frozen independently of the ongoing queue.
+# Prefixes include the trailing slash and never match a sibling.
+AUXILIARY = {
+    "015-diagnostics": {
+        "015/diagnostics/blank/blank-v1": 45,
+        "015/diagnostics/direction/direction-v1": 480,
+        "015/diagnostics/gold/gold-dev40-v1": 160,
+        "015/diagnostics/legacy/dog-horse-v1": 4,
+    },
+    "016-limit": {"016/limit_extension/.local/limit-extension-v1": 315},
+    "016-objects-inventory": {"016/objects_transfer/inventory/.local/objects-inventory-v1": 336},
+    "016-order": {
+        "016/photo_order/.local/photo-order-v1": 56,
+        "016/schema_order/.local/household-schema-rest-v1": 84,
+        "016/schema_order/.local/household-schema-v1": 18,
+    },
+    "016-ordered": {"016/storage_replay/prompt_trial/.local/ordered-v1": 40},
+}
+AUX_DIRS = tuple("experiments/"+p+"/" for roots in AUXILIARY.values() for p in roots)
+AUX_WIRE = tuple(p for p in AUX_DIRS if "/photo_order/" in p or "/schema_order/" in p or "/objects_transfer/" in p)
+AUX_RECORD = (
+    r"(?:(?:manifest|config|summary|report|assets)\.json|"
+    r"(?:tasks|attempts|artifacts|gpu|checks|predictions|detector_environment|baseline)\.jsonl|"
+    r"raw/([a-f0-9]{2})/\1[a-f0-9]{30}/(?:input\.json|output\.json|raw\.npz|"
+    r"(?:crop|panel)\.jpg|response\.bin|wire\.(?:bin|json))|"
+    r"inputs/(?:black_000|gray_128|synthetic_11)\.(?:jpg|png)|"
+    r"servers/[QG]-[0-9a-f]{12}/(?:(?:start|stop|ready|props)\.json|server\.log))"
+)
+AUX_RECIPE = (
+    r"recipe/(?:catalog|detector|evaluate_core|graphs|run_controls|run_core|run_detector|sg_log|vision|"
+    r"coverage_plan/(?:audit|ledger|legacy))\.py"
+)
+
 ALLOWED = (
+    *AUX_DIRS,
     *REQUERY_CLIPS,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",
-    ".local/data/household016/sources/LICENSE",
+    ".local/data/household016/sources/LICENSE", ".local/data/household016/sources/YCB_LICENSE.txt",
     "experiments/016/perception_eval/.local/runs/interactions-solo-v1/",
     "experiments/016/perception_eval/.local/runs/interactions-augmented-v1/",
     "experiments/016/perception_eval/individual/.local/runs/interactions-individual-v1/",

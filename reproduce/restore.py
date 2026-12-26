@@ -13,7 +13,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import (ALLOWED, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
+from evidence_layout import (ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
                              NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
 HERE = Path(__file__).resolve().parent
@@ -92,10 +92,17 @@ def destination(root, name):
                 p.rstrip(". ")==p and not PureWindowsPath(p).is_reserved() for p in parts), "unsafe path "+name)
     path = root.joinpath(*parts)
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
+    auxiliary = next((prefix for prefix in AUX_DIRS if name.startswith(prefix)), None)
+    if auxiliary:
+        tail = name[len(auxiliary):]
+        require(re.fullmatch(AUX_RECORD, tail) or
+                (auxiliary.startswith("experiments/015/diagnostics/") and re.fullmatch(AUX_RECIPE, tail)),
+                "unexpected diagnostic artifact "+name)
     if name.startswith(REQUERY_CLIPS):
         require(name in REQUERY_CLIPS,"unexpected video attachment")
     household_source = name in {".local/data/household016/sources/LICENSE",
-                                ".local/data/household016/sources/classes.txt"}
+                                ".local/data/household016/sources/classes.txt",
+                                ".local/data/household016/sources/YCB_LICENSE.txt"}
     if name.startswith(".local/data/household016/sources/"):
         require(household_source,"unexpected household metadata")
     if name.startswith(".local/data/household016/labels/"):
@@ -125,7 +132,7 @@ def destination(root, name):
     if path.suffix.lower()==".mp4" and name not in REQUERY_CLIPS:
         require(re.fullmatch(r"\.local/data/perception(?:_valid)?016/videos/video_[0-9]+\.mp4",name),"unexpected recording")
     if path.suffix.lower() in {".py",".md"}:
-        require("recipe" in parts and "runs" in parts, "unexpected source file "+name)
+        require("recipe" in parts and ("runs" in parts or auxiliary), "unexpected source file "+name)
     return path
 
 
