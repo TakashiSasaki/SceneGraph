@@ -6,7 +6,9 @@
 
 このページではGitだけで試せる再採点、2枚の推論例、CPUとGPUでモデルを動かす手順を説明します。実験用PCのフォルダーや認証情報は必要ありません。
 
-[静止画40枚の出力順とDINOの比較](order/README.md)もGitの記録だけで再採点できます。34通りで指定した関係の向き、獲得・喪失した画像、同じ試行の再利用を照合します。
+[静止画40枚の出力順とDINOの比較](order/README.md)もGitの記録だけで再採点できます。44通りで指定した関係の向き、獲得・喪失した画像、同じ試行の再利用を照合します。
+
+[公開動画の検出と最終目撃](../experiments/016/perception_valid/RESULTS.md)と[出し入れの6条件](../experiments/016/perception_eval/individual/RESULTS.md)の明細は、標準ライブラリだけで集計を確認できます。軽量クローンでは `Get-Content -Encoding ascii reproduce/sparse-video-pairs.txt | git sparse-checkout add --stdin` で明細を追加し、`py -3.12 -B -X utf8 -S reproduce/video_pairs.py` を実行します。
 
 ## 予測した物体と関係をCPUで採点し直す
 

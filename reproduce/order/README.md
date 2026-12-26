@@ -1,6 +1,6 @@
 # 静止画40枚で関係の向きを検算する
 
-[実験015の計画](../../experiments/015/field_order/PROTOCOL.md) ｜ [最初の30通り](../../experiments/015/field_order/reports/main/RESULTS.md) ｜ [DINOの4通り](../../experiments/015/field_order/reports/dino/RESULTS.md) ｜ [DINOを加えた効果の検討](../../experiments/015/order_check/DINO.md)
+[9種類の候補と2モデルを比較した結果](PAIRED.md) ｜ [後半の10通り](../../experiments/015/field_order/reports/relay/RESULTS.md) ｜ [実験015の計画](../../experiments/015/field_order/PROTOCOL.md) ｜ [最初の30通り](../../experiments/015/field_order/reports/main/RESULTS.md) ｜ [DINOの4通り](../../experiments/015/field_order/reports/dino/RESULTS.md) ｜ [DINOを加えた効果の検討](../../experiments/015/order_check/DINO.md)
 
 たとえば「人が犬を抱く」と「犬が人を抱く」は向きが違います。出力するJSONの欄の順を変えたとき、同じ画像の指定正例がどう変わったかを検算します。画像ごとに1件の正例を使い、両端の物体の種類と位置、述語、向きがすべて合えば回収です。
 
@@ -13,12 +13,12 @@
 ~~~powershell
 Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order.txt | git sparse-checkout add --stdin
 $p = ".\.venv\Scripts\python.exe"
-& $p -B -X utf8 reproduce/check_order.py main dino
+& $p -B -X utf8 reproduce/check_order.py main dino relay
 & $p -B -X utf8 experiments/015/order_check/paired_dino.py
 & $p -B -X utf8 reproduce/test_check_order.py
 ~~~
 
-1. [検算コード](../check_order.py)は `main` の1,200件と `dino` の160件を読みます。各比較で元の順、変更後の初回、変更後の採用結果を突き合わせます。開発40枚のうち先行8枚と残る32枚、関係群ごとの内訳、変化した画像のID、対応のある差の区間、各要求のキー順の集計も照合します。出力末尾は `distinct recorded attempts across these panels: 11574` です。
+1. [検算コード](../check_order.py)は `main` の1,200件、`dino` の160件、`relay` の400件を読みます。各比較で元の順、変更後の初回、変更後の採用結果を突き合わせます。開発40枚のうち先行8枚と残る32枚、関係群ごとの内訳、変化した画像のID、対応のある差の区間、各要求のキー順の集計も照合します。出力末尾は `distinct recorded attempts across these panels: 25176` です。
 2. [DINOとの組合せ](../../experiments/015/order_check/paired_dino.py)では、候補をDINOに置き換える場合と追加する場合を、出力順ごとに単体と比較します。元の40枚を4群内で10,000回復元抽出し、[公開値](../../experiments/015/order_check/reports/paired-dino.json)とバイト単位で照合します。
 3. [テスト](../test_check_order.py)では逆方向への書き替え、二重計上、候補外の物体ID、欠測の扱いなどを確かめます。
 
@@ -42,7 +42,7 @@ $p = ".\.venv\Scripts\python.exe"
 - [登録表](../../experiments/015/field_order/cells.tsv)から画像、方式、変更、依存する要求群を照合します。各フォルダーの `graphs.jsonl.gz` と `index.json.gz` は元のグラフと試行索引をそのまま圧縮したものです。展開後のSHA-256を当時の各 `summary.json` と照合します。採点済みの列は、物体と辺から採点し直した後に比較します。
 - 変更前の辺と枠は[開発40枚の予測](../graphs/dev40-v1.jsonl.gz)から読みます。変更前の構文エラーと欠測の内訳だけは[当時の集計](../../experiments/015/core_checkpoint/reports/dev40-v1.json)を使います。変更後の出力が得られなかった1件も分母に含めます。
 - `main` の実試行4,372件と `dino` の8,869件には共通する1,667件があり、試行IDで重複を除きます。照合対象はそれぞれ4,949要求、9,091要求です。2段階の数を単純に加算すると重複が生じます。
-- ここでは保存したグラフと試行索引を使います。生のHTTP応答からの再構築と、モデルを起動しての再推論は別の作業です。後続の `relay` 10通りはこの34通りに含めていません。
+- ここでは保存したグラフと試行索引を使います。生のHTTP応答からの再構築と、モデルを起動しての再推論は別の作業です。後半の `relay` 10通りは20,176要求、実試行18,266件。3段階を通して試行IDを数えると25,176件です。
 
 ## 追加注釈を含む72件で比べる
 
@@ -50,7 +50,7 @@ $p = ".\.venv\Scripts\python.exe"
 
 ~~~powershell
 Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order-labels.txt | git sparse-checkout add --stdin
-& $p -B -X utf8 reproduce/order_labels.py main dino
+& $p -B -X utf8 reproduce/order_labels.py main dino relay
 & $p -B -X utf8 reproduce/test_order_labels.py
 & $p -B -X utf8 experiments/015/order_check/test_score.py
 ~~~
@@ -65,13 +65,25 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order-labels.txt | git
 
 左は目的語先、右は主語先です。主語先でDINOを**追加**する効果を読むには、右側の値を縦に比べます。比較した40枚は同じなので、独立した画像が72枚に増えたわけではありません。別に[不在と明記された7組](absent.json)を使い、その種類を含む辺も集計します。未注釈の辺の正誤は不明です。
 
+### 同じ候補IDでQwenとGemmaの関係判定を比較する
+
+前節までのGitファイルを使います。候補9通り×判定2通りのほか、主語・述語・目的語の全てが一致する辺の共通部分と、両者の辺の和集合も集計します。
+
+~~~powershell
+& $p -B -X utf8 reproduce/pair_design.py
+& $p -B -X utf8 reproduce/pair_order.py
+& $p -B -X utf8 reproduce/test_pair_order.py
+~~~
+
+[比較表の作り方](PAIR_PLAN.md)と[結果](PAIRED.md)。画像別4,320行、比較303行、交互作用154行と入出力のハッシュが一致するかを確認します。テストでは不正なIDや逆向きも検査します。
+
 ### 配布元に戻って照合する
 
 次の1行目だけが[Open Imagesの公式配布元](https://storage.googleapis.com/openimages/web/download_v6.html)からCSVを4ファイル、合計約50.6 MiB取得します。各ファイルを[当時のSHA-256](../../experiments/015/known_relations/inputs.json)と照合し、元の行番号、枠、関係、不在の種類がGitの記録と一致することを確かめます。2行目は保存済みCSVを再検査します。古い配布URLを利用できない場合も、上のGitだけの検算は実行できます。
 
 ~~~powershell
-& $p -B -X utf8 reproduce/order_labels.py --source download main dino
-& $p -B -X utf8 reproduce/order_labels.py --source offline main dino
+& $p -B -X utf8 reproduce/order_labels.py --source download main dino relay
+& $p -B -X utf8 reproduce/order_labels.py --source offline main dino relay
 ~~~
 
 変更後の初回と採用時を合わせて `main` は2,400件、`dino` は320件の画像別の対応と、表の240行と32行を照合します。[各画像の対応](../../experiments/015/order_check/reports/dino/by_image.jsonl.gz)と[集計表](../../experiments/015/order_check/reports/dino/summary.tsv)を個別に確認できます。
@@ -88,4 +100,4 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order-raw.txt | git sp
 
 [登録コード](../../experiments/015/field_order/order_plan.py)を読み、元の条件ごとに物体候補の組を作り直します。全1,760件と、重複を整理した要求27,309件が登録時のSHA-256と一致することを確かめます。元の説明が打ち切られて抽出できなかった1件も登録に残ります。
 
-この検査は対象を決める手順までです。34通りの採点結果と、後続の10通りを含む登録数を区別してください。
+この検査は対象を決める手順までです。全44通りの採点は上の手順で実施します。
