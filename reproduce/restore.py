@@ -93,12 +93,17 @@ def destination(root, name):
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
     require(path.suffix.lower() in {".bin",".npy",".npz",".tsv",".jsonl",".json",".gz",".png",
             ".jpg",".exr",".log",".md",".py",".mp4"}, "unexpected file type "+name)
+    if name.startswith(".local/data/perception_valid016/videos/"):
+        require(re.fullmatch(r"video_[0-9]+\.mp4",path.name) and len(parts)==5,"unexpected validation video")
+    if name.startswith("experiments/016/perception_valid/media/.local/frames/"):
+        require(re.fullmatch(r"video_[0-9]+_[0-9]{6}\.jpg",path.name) and parts[-2]=="frames"
+                and len(parts)==7,"unexpected validation frame")
     if name.startswith(".local/cpu-still/"):
         require(len(parts)>=4 and re.fullmatch(r"cpu-[A-Za-z0-9_-]{1,32}", parts[2]) and
                 path.suffix.lower() in {".bin",".npz",".json",".jsonl",".jpg",".log"},
                 "unexpected CPU artifact")
     if path.suffix.lower()==".mp4":
-        require(re.fullmatch(r"\.local/data/perception016/videos/video_[0-9]+\.mp4",name),"unexpected recording")
+        require(re.fullmatch(r"\.local/data/perception(?:_valid)?016/videos/video_[0-9]+\.mp4",name),"unexpected recording")
     if path.suffix.lower() in {".py",".md"}:
         require("recipe" in parts and "runs" in parts, "unexpected source file "+name)
     return path

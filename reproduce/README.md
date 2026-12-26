@@ -10,6 +10,8 @@
 
 [公開動画の検出と最終目撃](../experiments/016/perception_valid/RESULTS.md)と[出し入れの6条件](../experiments/016/perception_eval/individual/RESULTS.md)の明細は、標準ライブラリだけで集計を確認できます。軽量クローンでは `Get-Content -Encoding ascii reproduce/sparse-video-pairs.txt | git sparse-checkout add --stdin` で明細を追加し、`py -3.12 -B -X utf8 -S reproduce/video_pairs.py` を実行します。
 
+[動画50本の再採点](PERCEPTION.md)では、動作の6条件、最終目撃の順位、時刻表と参照注釈もGitから照合できます。
+
 ## 予測した物体と関係をCPUで採点し直す
 
 Gitに含めた[予測グラフ](graphs/)から検出した物体、関係、向きを採点し、1件ごとに[015の記録](../experiments/015/measurements/)と[016の記録](../experiments/016/scope_grid/reports/)に照合します。Python 3.12で実行します。依存ライブラリの導入後、この検算はオフラインで動作します。GPU、モデル、元の実験を実行したPCのフォルダーは不要です。

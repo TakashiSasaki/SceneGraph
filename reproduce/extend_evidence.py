@@ -386,7 +386,10 @@ def detector_records(name):
 
 
 def packages(data, cpus, runs, fixed=(), p7=(), locate=(), ordered=(), panel=False, detector=(), linked=(), finder=False,
-             inventory=(), pools=(), rounding=(), brief=(), penalty=(), field_order=False, first_retry=False):
+             inventory=(), pools=(), rounding=(), brief=(), penalty=(), field_order=False, first_retry=False, perception=False):
+    if perception:
+        from perception_archive import packages as video_packages
+        yield from video_packages(data)
     if field_order:
         require("dispatch-359-361" in data["files"], "publish final grid run before field order")
         yield "field-order-v1", field_order_records(), ["field-order"]
@@ -487,6 +490,7 @@ def main():
     cli.add_argument("--finder",action="store_true")
     cli.add_argument("--field-order",action="store_true")
     cli.add_argument("--first-retry",action="store_true")
+    cli.add_argument("--perception",action="store_true")
     cli.add_argument("--inventory",action="append",default=[])
     cli.add_argument("--pool",action="append",default=[])
     cli.add_argument("--rounding",action="append",default=[])
@@ -502,7 +506,7 @@ def main():
     additions = []
     for name,records,groups in packages(prior,args.cpu,args.grid,args.fixed,args.p7,args.locate,args.ordered,
                                         args.panel,args.detector,args.linked,args.finder,args.inventory,args.pool,
-                                        args.rounding,args.brief,args.penalty,args.field_order,args.first_retry):
+                                        args.rounding,args.brief,args.penalty,args.field_order,args.first_retry,args.perception):
         require(name not in prior["files"],"already published "+name)
         make(name,records)
         meta = read(OUT/(name+".json"))

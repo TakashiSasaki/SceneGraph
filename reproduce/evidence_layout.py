@@ -48,6 +48,11 @@ PROBES = ("chunks-v1", "probe-v1", "translation-rank-long-v1", "translation-rank
           "video-index-v1", "video-ocr-v1", "video-search-long-v1", "video-search-v1")
 PROBE_ROOT = "016/independent_media/probe_eval/runs/"
 ALLOWED = (
+    "experiments/016/perception_eval/.local/runs/interactions-solo-v1/",
+    "experiments/016/perception_eval/.local/runs/interactions-augmented-v1/",
+    "experiments/016/perception_eval/individual/.local/runs/interactions-individual-v1/",
+    "experiments/016/perception_valid/detector/.local/runs/detector-valid-v1/",
+    "experiments/016/perception_valid/media/.local/frames/", ".local/data/perception_valid016/videos/",
     "experiments/015/runs/", "experiments/016/runs/", "experiments/015/dataset/images/",
     "experiments/016/storage_media/.local/frames/", "experiments/016/storage_media/.local/thumbs/",
     "experiments/016/storage_history/.local/", "experiments/016/perception_media/.local/frames/",
