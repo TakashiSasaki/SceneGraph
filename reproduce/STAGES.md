@@ -45,3 +45,24 @@ $packs = 'grid-config','render','render-r22','render-pilot-v1','016-inventory','
 ~~~
 
 `verified baseline tum 24 4` を確認する。これは各クリップの1枚に対して単体モデルから作った候補の再計算で、全コマの探索や収納先の正解率を検証する手順とは範囲が異なる。
+
+## 机・戸棚・オフィスの段階処理と日本語の検索を確かめる
+
+[実写6枚の比較](inventory/tum-stages/README.md)と[段階ごとの原表](../experiments/016/stage_audit/reports/tum/REPORT.md)が対象です。上記の準備を済ませてから、プロジェクトのルートで実行します。保存済みの応答・検出配列・埋め込みを使い、モデルを新たに起動せずに照合します。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/restore.py --link 016-observations 016-requery-media tum-stages
+& $p -B -X utf8 -S reproduce/restore.py --offline --verify 016-observations 016-requery-media tum-stages
+& $p -B -X utf8 -S reproduce/test_tum_lookup.py -q
+& $p -B -X utf8 -S reproduce/tum_cost.py
+& $p -B -X utf8 -S reproduce/tum_density.py
+& $p -B -X utf8 -S reproduce/tum_lookup.py
+& $p -B -X utf8 -S reproduce/tum_view.py
+& $p -B -X utf8 reproduce/stage_replay.py tum
+& $p -B -X utf8 reproduce/stage_replay.py tum --lookup both
+~~~
+
+- [処理費用](tum_cost.py)はモデルの終了、試行、GPUの観測、DINOの共通入力まで突き合わせます。[枠と再確認](tum_density.py)は120行の矩形・親の関係と64回の再確認の生応答を検査します。
+- [順位比較](tum_lookup.py)はGitに含まれる検索表だけで実行できます。32認識方式×60問×2段階×4検索方式の15,360行と、方式の組合せごとの増減を検算します。[比較画面](tum_view.py)は復元した画像の照合値を確認し、公開HTMLを再構成して比較します。
+- [元の集計器での追試](stage_replay.py)では、対照と中間段階を含む144行と内部2,088タスクを照合します。`--lookup both` では Qwen と Gemma の追加条件で各960件の文字検索と各480件の順位の入力、従来条件の2,880件を再生します。
+- [配布内容](releases/evidence-tum-stages-20261227.md)にある停止済みのサーバーログと実行順も調べる場合は、別途 `016-tum-service-logs` と `dispatch-399-442` を復元できます。HTMLに収録した6枚の出典は[映像台帳](../experiments/016/tum_sources.json)にあります。

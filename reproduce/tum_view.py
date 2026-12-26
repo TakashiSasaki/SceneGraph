@@ -91,6 +91,33 @@ def suite(folder, source, data):
     return coords
 
 
+def overlap_data():
+    """Use pre-search graphs here, to keep all regions including those with conflicting parents."""
+    from tum_density import geometry, P
+    audit=json.loads((P/"audit.json").read_bytes())
+    name="observations.jsonl.gz"
+    check(sha((P/name).read_bytes())==audit["files"][name],"different frames")
+    out=[]
+    for row in read_rows(P,"observations"):
+        if row["level"]=="reading":
+            continue
+        m,values=geometry(row)
+        # Keep one direction when two boxes select each other as nearest.
+        pairs={}
+        for n in values:
+            if not n["any85"] or n["same_label"]:
+                continue
+            key=tuple(sorted((n["node"],n["neighbor"])))
+            if key not in pairs:
+                pairs[key]=[n["node"],n["name"],json.loads(n["box"]),
+                            n["neighbor"],n["other"],json.loads(n["other_box"]),n["iou"]]
+        out.append(dict(method=row["condition"],clip=row["clip_id"],frame=row["id"],n=len(row["nodes"]),
+                        status=row["outcome"],close=m["overlap85"],other=m["different85"],
+                        conflicts=m["multiple_parents"],pairs=list(pairs.values())))
+    check(len(out)==120 and len(unique(out,"method","clip"))==120,"overlap grid")
+    return out
+
+
 def compose(prior=False):
     data={}
     coords=suite(SUITES["prior"],"prior",data)
@@ -111,7 +138,7 @@ def compose(prior=False):
           "question grid differs by clip")
     check(all(q["text"].endswith("を最後に見た場所") for q in qs),"query intent")
     check(len(data)==(24 if prior else 32), "recognition count")
-    return dict(credit=info["credit"],photos=photos,questions=qs,methods=data,rankers=RANKERS)
+    return dict(credit=info["credit"],photos=photos,questions=qs,methods=data,rankers=RANKERS,overlap=[] if prior else overlap_data())
 
 
 def html(model):

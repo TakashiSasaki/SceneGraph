@@ -64,6 +64,32 @@ class TUMPilot(unittest.TestCase):
         payload=tum_view.html({"marker":"</script><svg onload=1>"})
         self.assertNotIn(b"</script><svg",payload)
 
+    def test_geometry(self):
+        from tum_density import geometry, iou, normalized
+        box=[0,0,.4,.3]
+        self.assertEqual(iou(box,box),1.)
+        self.assertEqual(iou(box,[.4,.3,1,1]),0.)
+        self.assertAlmostEqual(iou(box,[0,0,.2,.3]),.5)
+        self.assertEqual(normalized("　Ａ  Box "),"a box")
+        nodes=[dict(id="n"+str(i),label=n,bbox=r) for i,(n,r) in enumerate(
+               [("case",box),("Book",box),("book",[.01,.01,.39,.29]),("shelf",[.7,.7,1,1])])]
+        edges=[dict(subject_id="n0",object_id=k)for k in ("n2","n3","n3")]
+        stats, detail=geometry({"nodes":nodes,"edges":edges})
+        self.assertEqual((stats["overlap85"],stats["different85"],stats["pairs85"]),(3,3,3))
+        self.assertEqual((stats["children"],stats["multiple_parents"],stats["labels"]),(1,1,3))
+        self.assertEqual(len(detail),3)
+        self.assertEqual(detail[0]["neighbor"],"n1")
+        self.assertEqual(geometry({"nodes":[],"edges":[]})[0]["overlap50"],0)
+
+    def test_dense_example(self):
+        import tum_view
+        data=tum_view.overlap_data()
+        x,=[r for r in data if r["clip"]=="freiburg2_desk" and r["method"]=="R5-G-D-G-global"]
+        self.assertEqual((x["n"],x["close"],x["other"]),(539,491,491))
+        a,=[v for v in x["pairs"]if v[0]=="n458"and v[3]=="n525"]
+        self.assertEqual((a[1],a[4]),("monitor","notebook"))
+        self.assertAlmostEqual(float(a[6]),.97784277,7)
+
     def test_ordered(self):
         for r in self.prior:
             if r["observation"]!="ok" or r["pool"]==0:

@@ -91,6 +91,24 @@ footer{font-size:.81rem;color:#51646c;margin-top:20px;padding-top:12px;border-to
 <p class="small">マスを押すと、その質問の画像に切り替わります。「両」は両方式、「A」「B」は片方だけ、「−」はどちらも候補なし。候補を返した回数に正誤の判定は含まれません。</p>
 <div class="scroll" id="matrix" tabindex="0" aria-label="質問ごとの候補の有無"></div>
 </section>
+<section id="regionStudy" hidden>
+<h2>同じ場所に別の名前が付いた枠を探す</h2>
+<p class="small">ここからは検索に渡す前のグラフを確認します。上の比較とは別に、画像と工程を選べます。予測枠の共通面積を合計領域の面積で割ると IoU になります。ほぼ同じ領域に別名があっても、同一物品かどうかは目視が必要です。</p>
+<div class="cols">
+<div>
+<div class="pick"><label>画像<select id="dClip"></select></label><label>認識・処理段階<select id="dMethod"></select></label></div>
+<p id="dCounts" class="foot" aria-live="polite"></p>
+<label>最も重なる相手が異なる名称で IoU が0.85以上の例<select id="dPair"></select></label>
+<div id="dLabels" class="foot" aria-live="polite"></div>
+<div class="row"><button type="button" id="dPrior">前の組</button><button type="button" id="dNext">次の組</button><button type="button" id="dReset">机の例に戻る</button></div>
+<p class="small">各枠につき最大の IoU を持つ相手を1件だけ選び、互いに選び合った組はまとめます。上の「異名と重なる枠」は相手を1つに絞る前の件数です。同じ場所を覆う別の枠をすべて重複として削除する基準には使えません。</p>
+</div>
+<div>
+<div id="dScene" class="scene"></div>
+<div class="legend"><span>最初の枠</span><span>最も重なる相手</span></div>
+</div>
+</div>
+</section>
 <section>
 <h2>比較するときに注意すること</h2>
 <p><strong>文字検索</strong>は物品名・別名や属性などの一致を使い、一致がなければ候補を返しません。<strong>E5</strong> は説明文、<strong>SigLIP</strong> は画像の切り出しを使います。<strong>統合</strong>は各方式の順位を組み合わせます。後の3方式は候補が1件でもあれば必ず順位が付きます。</p>
@@ -248,6 +266,45 @@ for(const [text,left,right,l="fusion",r="fusion"] of presets){
  };
  $("examples").append(b);
 }
+function initRegions(){
+ const v=d.overlap;
+ if(!v?.length)return;
+ $("regionStudy").hidden=false;
+ const btn=document.createElement("button");
+ btn.textContent="同じ場所の別名を確認 ↓";
+ btn.onclick=()=>$("regionStudy").scrollIntoView({block:"start"});
+ $("examples").append(btn);
+ const graph=()=>v.find(a=>a.clip===$("dClip").value&&a.method===$("dMethod").value);
+ const show=()=>{
+  const row=graph(),p=d.photos[row.clip],a=row.pairs[Number($("dPair").value)];
+  const label=a?'実線　'+a[0]+'　'+a[1]+'　／　破線　'+a[3]+'　'+a[4]+'　　IoU '+Number(a[6]).toFixed(4):"該当する組はありません。";
+  $("dLabels").textContent=label;
+  const draw=a?outline(a[2],p,false)+outline(a[5],p,true):"";
+  $("dScene").innerHTML='<img src="'+p.src+'" alt="'+html(short[row.clip]+'　'+label)+'"><svg viewBox="0 0 '+p.w+' '+p.h+'" aria-hidden="true">'+draw+'</svg>';
+ };
+ const change=(pick=false)=>{
+  const r=graph(),pairs=r.pairs;
+  $("dCounts").textContent=(states[r.status]||r.status)+"　／　採用 "+r.n+"枠　／　IoU 0.85以上の相手あり "+r.close+"枠　／　異名と重なる枠 "+r.other+"　／　親が複数の子 "+r.conflicts;
+  let ex=pick?pairs.findIndex(a=>a[0]==="n458"&&a[3]==="n525"):-1;
+  put("dPair",pairs.length?pairs.map((a,i)=>[String(i),(i+1)+"　"+a[1]+" × "+a[4]+"　"+Number(a[6]).toFixed(3)]):[["0","該当なし"]],String(Math.max(ex,0)));
+  $("dPair").disabled=!pairs.length;
+  for(const k of ["dPrior","dNext"])$(k).disabled=pairs.length<2;
+  show();
+ };
+ function reset(){
+  put("dClip",clips.map(c=>[c,short[c]+"　"+c]),"freiburg2_desk");
+  put("dMethod",[...new Set(v.map(r=>r.method))].map(m=>[m,m]),"R5-G-D-G-global");
+  change(true);
+ }
+ for(const k of ["dClip","dMethod"])$(k).onchange=()=>change();
+ $("dPair").onchange=show;
+ $("dReset").onclick=reset;
+ for(const [id,step]of [["dPrior",-1],["dNext",1]])$(id).onclick=()=>{
+  const s=$("dPair");s.selectedIndex=(s.selectedIndex+step+s.length)%s.length;show();
+ };
+ reset();
+}
+initRegions();
 $("credit").textContent=d.credit;
 $("scope").textContent=names.length+" 認識方式　／　4 検索方式　／　60 問";
 for(const id of fields)$(id).addEventListener("change",paint);
