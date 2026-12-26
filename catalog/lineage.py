@@ -132,7 +132,8 @@ PAIRS = [
 ]
 
 
-def attach(trials, packages, scores):
+def attach(trials, packages, scores, blobs):
+    import graph_index
     scored = {(r["archive_key"],r["image_id"]):r for r in scores if r["series"] == "015"}
     check(len(scored) == 3924, "core image scores")
     steps, index = load()
@@ -172,4 +173,5 @@ def attach(trials, packages, scores):
     check(all(p["stats"]["images"] for p in pairs), "no common images")
     totals = dict(steps=len(steps), references=frequency.total(),
                   shared=sum(n > 1 for n in frequency.values()), unique=unique, pairs=pairs)
-    return dict(inferences=list(traces.values()), dependency_summary=totals)
+    return dict(inferences=list(traces.values()), dependency_summary=totals,
+                **graph_index.collect(trials, steps, index, blobs))

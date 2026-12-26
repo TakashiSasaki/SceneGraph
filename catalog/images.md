@@ -1,6 +1,6 @@
 # 同じ画像で何が変わったか
 
-[問いから選ぶ](questions.md) ｜ [対象・対照・生出力](conditions.md) ｜ [収納の36問](cases.md) ｜ [撮影画像の重複](cohorts.md)
+[問いから選ぶ](questions.md) ｜ [対象・対照・生出力](conditions.md) ｜ [元画像に関係を重ねる](graphs.md) ｜ [収納の36問](cases.md) ｜ [撮影画像の重複](cohorts.md)
 
 **[検索画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)** して「画像別比較」を開きます。同じ実験と同じ対象区分に限定して、どの画像で両方が当たり、どの画像で片方だけが当たったかを確認できます。方式名と評価条件を変えるときは[実験別の案内](#sources)も参照してください。
 

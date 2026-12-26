@@ -27,6 +27,8 @@ COLLECTIONS = {
     "descriptions": "descriptions.tsv", "scored-images": "scored-images.tsv",
     "scores": "scores.tsv.gz", "methods": "score-methods.tsv", "pair-counts": "pair-counts.tsv.gz",
     "conditions": "conditions.tsv", "conditions-fixed": "../" + LEDGER,
+    "graph-results": "graph-results.tsv.gz", "graph-targets": "graph-targets.tsv",
+    "graph-edges": "graph-edges.tsv.gz", "graph-nodes": "graph-nodes.tsv.gz",
     "inferences": "inferences.tsv", "dependencies": "src/dependencies.tsv.gz",
     "condition-images": "condition-images.tsv.gz", "goals": "goals.tsv",
     "observations": "observations.tsv", "reports": "reports.tsv", "report-rows": "report-rows.tsv.gz",
@@ -192,7 +194,8 @@ def main(argv=None):
     mode.add_argument("--compare-records", nargs=3,metavar=("RUN","LEFT","RIGHT"),
                       help="Pair 016 export content or status on identical registered images")
     parser.add_argument("--presence",choices=record_index.CHECKS,help="016 output measure, default nodes")
-    parser.add_argument("--metric", choices=("hit","both","reverse"), help="Target edge, endpoints, or reverse edge")
+    parser.add_argument("--metric", choices=("hit","both","reverse","forward_only","both_directions","reverse_only"),
+                        help="Target edge, endpoints or its direction")
     mode.add_argument("--report", metavar="ID", help="Read a Markdown table listed in reports.tsv")
     parser.add_argument("--search", action="append", default=[], metavar="TERM", help="Substring. Repeat for AND")
     parser.add_argument("--where", action="append", default=[], metavar="COLUMN=VALUE", help="Exact match")

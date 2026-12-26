@@ -86,6 +86,7 @@ def archives(directory, verify):
             "retakes.tsv": retakes(directory, assets["016-inventory"]),
             "extra_views.tsv": extra_views(directory, assets["016-render-views"]),
             "photo_ranges.tsv": offsets(directory, assets["panel-images"]),
+            "test_ranges.tsv": offsets(directory, assets["test-images"], "test-images"),
             "archive_runs.tsv": tsv(HEAD, sorted(runs, key=lambda r: (r["source"], r["path"]))),
             "archive_indices.tsv": tsv(list(receipts[0]), receipts)}
 
@@ -151,10 +152,10 @@ def extra_views(directory, asset):
     return tsv(["id", "clip_id", "sha256", "path"], images)
 
 
-def offsets(directory, expected):
-    """Map only the verified uncompressed JPEG/PNG entries in panel-images.zip."""
+def offsets(directory, expected, name="panel-images"):
+    # Each member is independently verified after checking the archive.
     import struct
-    path = directory / "panel-images.zip"
+    path = directory / (name+".zip")
     rows = []
     with ZipFile(path) as archive, path.open("rb") as f:
         if hashlib.sha256(f.read()).hexdigest() != expected["sha256"]:

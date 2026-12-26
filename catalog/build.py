@@ -68,7 +68,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
@@ -474,7 +474,7 @@ def image_guide(d, studies):
     lines = [
         "# 同じ画像で何が変わったか",
         "",
-        "[問いから選ぶ](questions.md) ｜ [対象・対照・生出力](conditions.md) ｜ [収納の36問](cases.md) ｜ [撮影画像の重複](cohorts.md)",
+        "[問いから選ぶ](questions.md) ｜ [対象・対照・生出力](conditions.md) ｜ [元画像に関係を重ねる](graphs.md) ｜ [収納の36問](cases.md) ｜ [撮影画像の重複](cohorts.md)",
         "",
         "**[検索画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)** して「画像別比較」を開きます。"
         "同じ実験と同じ対象区分に限定して、どの画像で両方が当たり、どの画像で片方だけが当たったかを確認できます。"
@@ -556,6 +556,94 @@ def image_guide(d, studies):
     return "\n".join(lines)
 
 
+def graph_guide(d):
+    values = [r for r in d["score_methods"] if r["series"]=="015" and r["phase"]=="test"]
+    graph = d["graph_results"]
+    rows = {r["method"]:r for r in values}
+    lines = [
+        "# どこで関係の向きを取り違えたか",
+        "",
+        "[問いから選ぶ](questions.md) ｜ [画像別の採点](images.md) ｜ [推論の重複と件数](inferences.md) ｜ [元の評価方法](../experiments/015/evaluate_core.py)",
+        "",
+        f"**[検索画面を保存]({GITHUB}/raw/refs/heads/master/catalog/index.html)** して「画像別比較」から実験015の独立60枚を選びます。"
+        "左右の方式と判定を指定すると、両方・片方だけ・どちらにも該当しない画像に分けて確認できます。"
+        "矢印の色は緑が採点対象の向き、赤紫が逆向きです。破線は注釈、実線はモデルが提案した物体の枠を示します。",
+        "",
+        "## 最初に見る1枚",
+        "",
+        "左を `A-OG-PG`、右を `A-OGD-PG` にし、「選んだ関係の回収」で「右だけ」を選びます。"
+        "対象は `e1963f5e5265fab6` の「人が帽子をかぶっている」です。"
+        "Gemmaのペア判定にDINOの候補を加えたときの違いが分かります。",
+        "",
+        "|見るところ|Gemmaの候補|GemmaとDINOの候補|",
+        "|---|---|---|",
+        "|候補物体と記録された関係|3物体、3関係|10物体、12関係|",
+        "|帽子から人へ向いた関係|あり。処理115041|同じ処理115041を共有|",
+        "|人から帽子へ向いた関係|なし|あり。処理132505。人の枠はDINO、帽子はGemma|",
+        "|元の回収判定|未回収|回収。逆方向も残っている|",
+        "",
+        "この1枚の増加だけで方向の判定が改善したとはいえません。"
+        "「正しい向きのみ」に切り替えると両方式とも同じ6枚です。"
+        "Qwenの同様の比較では回収は同じ14枚、正向きのみは14枚から13枚に変わります。",
+        "",
+        "## 独立60枚での比較",
+        "",
+        "各方式の分母は60枚です。最初に両端の物体がそろったか、次に指定された関係がどちら向きに出たかを確認します。"
+        "「回収」は正向きのみと両方向の和です。「該当なし」は対象の関係が両方向ともない場合で、両端不足を含みます。"
+        "未生成は前段で止まりグラフがない場合です。未注釈の関係の正否や、全物体に対する適合率は判定できません。",
+        "",
+        "|方式|両端あり|回収|正向きのみ|両方向|逆向きのみ|該当なし|未生成|",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    check(len(rows)==36, "independent methods")
+    for k,r in rows.items():
+        freq = Counter(x["direction"] for x in graph if x["key"]=="test/"+k)
+        check(freq.total()==60 and freq["forward"]==r["forward_only"] and
+              freq["both"]==r["both_directions"] and freq["reverse"]==r["reverse_only"]
+              and freq["both"]+freq["forward"]==r["hit"], "orientation " + k)
+        lines.append(f"|`{k}`|{r['both']}|{r['hit']}|{freq['forward']}|{freq['both']}|{freq['reverse']}|{freq['neither']}|{freq['missing']}|")
+    lines += [
+        "",
+        "## 元画像を重ねる",
+        "",
+        "- 独立60枚は[公開画像ZIP]("+GITHUB+"/releases/download/evidence-20261221/test-images.zip)を保存し、"
+        "展開せずに「ZIPまたはJPEGを開く」で指定します。開発40枚はGitに含まれる対象のJPEGを選びます。"
+        "ファイルは端末内で照合します。途中の出力を切り替えても選択済みの原画はページを閉じるまで使えます。",
+        "- 100枚をまとめて持ち歩く場合は通常のGitチェックアウトで次のコマンドを実行します。"
+        "保存先の `.local/reports/catalog-photos.html` を開くと、上の比較が最初に表示されます。"
+        "100枚の写真は[開発40枚](../experiments/003/ATTRIBUTION.md)と[独立60枚](../experiments/015/dataset/ATTRIBUTION.md)の原画です。写真の出典と利用条件は画面でも確認できます。",
+        "",
+        "```text",
+        "python -S reproduce/restore.py --download-only test-images",
+        "python -B -S -X utf8 catalog/local_photos.py",
+        "python -B -S -X utf8 catalog/local_photos.py --check",
+        "```",
+        "",
+        "## グラフと判定を表で見る",
+        "",
+        f"- [画像別グラフ](graph-results.tsv.gz) は {len(graph):,}行。開発40枚、独立60枚、開発画像の部分集合8枚と動作確認1枚にそれぞれ基本36方式を対応させています。"
+        "実体のあるグラフは3,913件、前段失敗は11件です。候補の枠だけが別の方式で確認できた場合は `pool_attempt` から参照できます。",
+        f"- [候補物体](graph-nodes.tsv.gz) は {len(d['graph_nodes']):,}行。候補集合を共有する方式は `pool_id` で参照します。"
+        "座標は左上原点の0〜1です。[対象枠](graph-targets.tsv) と正規化した種類が一致し、枠の重なり（IoU）が0.5以上の候補を照合します。",
+        f"- [関係](graph-edges.tsv.gz) は {len(d['graph_edges']):,}行。`key` と `image_id` で絞り、"
+        "`subject_id` と `object_id` を候補集合内の `uid` につなぎます。"
+        "`source_step` と追加確認があれば `verification_step` を[処理履歴](inferences.md)で引けます。",
+        "- `forward` と `reverse` は指定された述語が一致した辺です。"
+        "`other_predicate` と `other_reverse` は対象の2物体に対して別の述語を使った辺、`other_pair` はそれ以外の物体を含む辺です。"
+        "これらを誤検出とは数えません。グラフ自体の `direction=both` は、指定関係が両方向で見つかったことを示します。",
+        "",
+        "```text",
+        "python -X utf8 catalog/query.py --compare 015 test A-OG-PG A-OGD-PG --metric both_directions --where result=right_only",
+        "python -X utf8 catalog/query.py graph-edges --where key=test/A-OGD-PG --where image_id=e1963f5e5265fab6",
+        "python -X utf8 catalog/query.py graph-nodes --where pool_id=test/OG+D/e1963f5e5265fab6",
+        "python -X utf8 catalog/trace.py test/A-OGD-PG e1963f5e5265fab6 --step 132505",
+        "```",
+        "",
+        "抽出・再検算の手順は[作成方法](METHOD.md)にあります。モデルの再ロードは不要です。"
+    ]
+    return "\n".join(lines)
+
+
 def inference_guide(d):
     agg = d["dependency_summary"]
     totals = agg["unique"]
@@ -592,8 +680,8 @@ def inference_guide(d):
                      f"{s['both']['calls']:,}|{adds['qwen']:,} / {adds['gemma']:,} / {adds['dino']:,}|{hits}|")
     lines += [
         "",
-        "- **ペア判定を増やす価値**　独立60枚で、Qwenの指定関係の回収は同じ14枚、Gemmaは6枚に1枚追加でした。追加分は `e1963f5e5265fab6` の `person → wearing → hat` です。"
-        "「—」はこの採点表で両方式の値がそろわない比較です。[画像別の採点理由](images.md)で物体段階と関係段階を分けます。",
+        "- **ペア判定を増やす価値**　独立60枚で、Qwenの指定関係の回収は同じ14枚、Gemmaは6枚から7枚になりました。追加分 `e1963f5e5265fab6` の `person → wearing → hat` には逆向きも含まれます。正しい向きだけを出した画像はQwenが14枚から13枚、Gemmaは両方6枚です。"
+        "「—」はこの採点表で両方式の値がそろわない比較です。[原画と関係の矢印](graphs.md)、[画像別の採点理由](images.md)で物体段階と関係段階を分けます。",
         "- **共有と独立性**　追加でモデルを呼ばずに同じグラフを別の観点で集計した例もあります。"
         "共有が0件でも、同じ画像や類似の設定は独立したデータの追加にはなりません。",
         "- **母数**　表の画像数は両条件で選択された画像です。正常終了に限定していません。"
@@ -755,6 +843,7 @@ def generate(d):
 
     doc("README.md", overview(d, studies))
     doc("conditions.md", condition_guide(d, studies))
+    doc("graphs.md", graph_guide(d))
     doc("inferences.md", inference_guide(d))
     doc("images.md", image_guide(d, studies))
     doc("records.md", record_guide(d,studies))
@@ -781,6 +870,14 @@ def generate(d):
     files["record-images.tsv.gz"] = zipped(table(d["record_images"]))
     files["scores.tsv.gz"] = zipped(table(d["scores"]))
     files["pair-counts.tsv.gz"] = zipped(table(d["pair_counts"]))
+    graph_sets = ("graph_results","graph_nodes","graph_edges","graph_targets")
+    for name in graph_sets:
+        content = table(d[name])
+        stem = name.replace("_","-")+".tsv"
+        if name == "graph_targets":
+            files[stem] = content
+        else:
+            files[stem+".gz"] = zipped(content)
     files["inferences.tsv"] = table(d["inferences"])
     files["conditions.tsv"] = table(d["conditions"])
     files["condition-images.tsv.gz"] = zipped(table(d["trial_links"]))
@@ -799,7 +896,7 @@ def generate(d):
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
     view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows", "trial_links",
                  "early", "descriptions", "scores", "missing_sources", "pair_counts",
-                 "record_images", "record_files")}
+                 "record_images", "record_files", *graph_sets)}
     view.update(exampleCells=examples.for_browser(d['example_rows']),
                 reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
@@ -811,6 +908,13 @@ def generate(d):
         cols = list(rows[0])
         check(all(list(r) == cols for r in rows), "inconsistent history fields")
         return dict(columns=cols, rows=[list(r.values()) for r in rows])
+    for suffix in ("js","css"):
+        marker = "/*GRAPHS."+suffix+"*/"
+        check(template.count(marker)==1,"overlay code "+suffix)
+        template = template.replace(marker,(HERE/"src"/("graphs."+suffix)).read_text(encoding="utf-8"))
+    graph_pack = compact({k:matrix(d[k]) for k in graph_sets})
+    check(template.count("<!--GRAPHS-->")==1, "graph data slot")
+    template = template.replace("<!--GRAPHS-->", base64.b64encode(zipped(graph_pack.encode())).decode("ascii"))
     check(template.count("<!--RECORDS-->")==1, "output inventory slot")
     records = base64.b64encode(zipped(compact(matrix(d["record_images"])).encode())).decode("ascii")
     template = template.replace("<!--RECORDS-->",records)
@@ -850,7 +954,7 @@ def normalized(name, data):
     if name == "index.html":
         def digest(match):
             return hashlib.sha256(gzip.decompress(base64.b64decode(match[2], validate=True))).hexdigest().encode()
-        return re.sub(rb'(<script id="(?:paths|panel|trialData|earlyData|recordData)" type="application/octet-stream">)([^<]+)</script>', digest, data)
+        return re.sub(rb'(<script id="(?:paths|panel|trialData|earlyData|recordData|graphData)" type="application/octet-stream">)([^<]+)</script>', digest, data)
     return data
 
 

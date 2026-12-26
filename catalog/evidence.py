@@ -15,6 +15,7 @@ from urllib.parse import quote
 import cohorts
 import condition_index
 import lineage
+import graph_index
 import early_benchmark
 import record_index
 import examples
@@ -433,6 +434,8 @@ def make(rev, fetch=False):
     needed.update(cohorts.sources())
     needed.update(condition_index.NEEDED)
     needed.update(early_benchmark.NEEDED)
+    needed.add(graph_index.ALIASES)
+    needed.add(early_benchmark.OTHERS+"sources.jsonl")
     needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
     if sparse:
         fetch_missing(files, needed, fetch)
@@ -461,5 +464,5 @@ def make(rev, fetch=False):
     result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
     result.update(early_benchmark.collect(files, blobs, trial_links, studies))
     result.update(record_index.collect(runs,packages))
-    result.update(lineage.attach(trial_links, assets['files'].keys(), result['scores']))
+    result.update(lineage.attach(trial_links, assets['files'].keys(), result['scores'], blobs))
     return result

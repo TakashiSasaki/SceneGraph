@@ -284,11 +284,12 @@ def aggregate(entries):
             return "-" if all(x[k]=="-" for x in rows) else sum(x[k] for x in rows)
         yield dict(series=series, phase=phase, method=method, kind=rows[0]["kind"], images=len(rows),
                    both=total("both"), hit=total("hit"), reverse=total("reverse"), outputs=total("outputs"),
-                   missing=total("missing"), source=rows[0]["source"])
+                   missing=total("missing"), **{k:total(k) for k in ORIENTATION}, source=rows[0]["source"])
 
 
 
-METRICS = {"hit", "both", "reverse"}
+ORIENTATION = ("forward_only", "both_directions", "reverse_only")
+METRICS = {"hit", "both", "reverse", *ORIENTATION}
 
 
 def compare(rows, images, series, phase, a, b, metric=None):
@@ -399,6 +400,10 @@ def collect(files, blobs, trial_links, studies):
     scores = list(decisions(data, pictures, blobs, trial_links))
     require(all(r["study"] in studies for r in batches), "unknown study")
     correspondence(data, missing, scores)
+    for r in scores:
+        h, v = r["hit"], r["reverse"]
+        r.update({k:int((h,v)==pair) if r["series"]=="015" else "-"
+                  for k,pair in zip(ORIENTATION, ((1,0),(1,1),(0,1)), strict=True)})
     methods = list(aggregate(scores))
     return dict(early=data, series_batches=batches, missing_sources=missing, descriptions=described,
                 pair_counts=list(pair_counts(scores,pictures)),

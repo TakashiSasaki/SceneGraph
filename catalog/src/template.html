@@ -205,6 +205,7 @@ footer{padding:24px 0 36px;display:flex;gap:18px;justify-content:space-between}
 .photoFile label{cursor:pointer}.photoFile .actions:focus-within label{outline:2px solid #c97721}
 .pick{position:absolute;opacity:0;width:1px;height:1px}
 #graphPanel details{padding:6px 0}
+/*GRAPHS.css*/
 </style>
 </head>
 <body>
@@ -246,6 +247,8 @@ footer{padding:24px 0 36px;display:flex;gap:18px;justify-content:space-between}
 </main>
 <div id="notice" role="status"></div>
 <script id="data" type="application/json"><!--DATA--></script>
+<!--LOCAL_PHOTOS-->
+<script id="graphData" type="application/octet-stream"><!--GRAPHS--></script>
 <script id="recordData" type="application/octet-stream"><!--RECORDS--></script>
 <script id="earlyData" type="application/octet-stream"><!--EARLY--></script>
 <script id="trialData" type="application/octet-stream"><!--TRIALS--></script>
@@ -611,6 +614,7 @@ const inferred=new Map(D.inferences.map(r=>[r.key,r]));
 function callStats(r){
     return stats([["Qwen",nfmt(r.qwen)],["Gemma",nfmt(r.gemma)],["DINO",nfmt(r.dino)]]);
 }
+/*GRAPHS.js*/
 function trialSummary(id){
     const r=inferred.get(id);
     return '<h2>この条件が参照した推論</h2>'+callStats(r)+
@@ -628,7 +632,7 @@ function overlapCalls(a,b){
 }
 function outcomeName(r){
     if(r.target_hit==="")return "採点なし";
-    return +r.target_hit?"回収":+r.endpoints?"両端のみ":"両端が不足";
+    return ({both:"両方向",forward:"正向きのみ",reverse:"逆向きのみ",missing:"出力なし"})[r.target_direction]||(+r.endpoints?"関係なし":"両端が不足");
 }
 function compareCalls(r,groups,old){
     const select=$("trialCompare"),host=$("callComparison");
@@ -660,7 +664,7 @@ function compareCalls(r,groups,old){
             for(const [a,b] of pairs)parts[(+a.target_hit?0:2)+(+b.target_hit?0:1)].push(a.image_id);
             const target=sourceImages.get(r.image_id);
             if(target)h+=note("この画像の採点対象　"+[target.subject,target.predicate,target.object].join(" → "));
-            h+='<h3>指定関係を回収した画像</h3>'+
+            h+='<h3>指定関係を回収した画像（両方向を含む）</h3>'+
              table(["両方","この条件のみ","比較先のみ","どちらもなし"],[parts.map(z=>z.length)])+
              '<div class="actions">'+[1,2].map(i=>parts[i].length?
                   '<button class="btn" data-next-hit="'+i+'">'+(i===1?"この条件":"比較先")+"だけ回収した画像へ"+'</button>':"").join("")+'</div>';
@@ -669,7 +673,8 @@ function compareCalls(r,groups,old){
         h+=note("同じ区分で選ばれた画像に限定。異常終了には出力上限や形式不正を含みます。")+
            '<div class="actions"><button class="btn" data-trial-key="'+esc(y.key)+'" data-image-key="'+esc(r.image_id)+'">比較先の同じ画像を開く →</button>'+
            '<button class="btn" data-copy="'+esc("python -X utf8 catalog/trace.py "+r.key+" --vs "+y.key)+'">共通画像の比較コマンド</button></div>';
-        host.innerHTML=h;
+        host.innerHTML=h+'<div class="sgMount"></div>';
+        attachOverlay(host.querySelector(".sgMount"),r.image_id,[r,y].filter(v=>v.target_hit!=="").map(v=>v.key));
         host.querySelectorAll("[data-next-hit]").forEach(btn=>btn.onclick=()=>{
             const choices=host._parts[+btn.dataset.nextHit],i=(choices.indexOf(r.image_id)+1)%choices.length;
             const s=$("imageSelect");
@@ -801,7 +806,7 @@ function trialView(r){
 }
 
 const pairLabels={both:"両方",left_only:"左だけ",right_only:"右だけ",neither:"どちらも該当せず"};
-const pairMetrics={hit:"選んだ関係の回収",both:"両端の物体がそろう",reverse:"逆方向の判定"};
+const pairMetrics={hit:"選んだ関係の回収",both:"両端の物体がそろう",reverse:"逆方向の判定",forward_only:"正しい向きのみ",both_directions:"両方向を出した",reverse_only:"逆向きのみ"};
 const present=v=>v!==undefined&&v!==null&&v!=="-"&&v!=="";
 const sourceImages=new Map(D.scored_images.map(x=>[x.image_id,x]));
 function entryPoints(s){
@@ -932,7 +937,7 @@ function armGuide(series,a,b){
     return '<div class="armGuide"><div><b>左</b>'+esc(left)+'</div><div><b>右</b>'+esc(right)+'</div></div>';
 }
 function compareView(node,data,x){
-    const methods=fields(x.methods).map(m=>[m,m]),metrics=(x.series==="013"?["both"]:x.series==="015"?["hit","both","reverse"]:["hit","both"]).map(k=>[k,pairMetrics[k]]);
+    const methods=fields(x.methods).map(m=>[m,m]),metrics=(x.series==="013"?["both"]:x.series==="015"?["hit","forward_only","both_directions","reverse_only","both","reverse"]:["hit","both"]).map(k=>[k,pairMetrics[k]]);
     const all=data.scores.filter(r=>r.series===x.series&&r.phase===x.phase);
     const v={...state.pair};
     if(![v.left,v.right].every(name=>methods.some(([m])=>m===name))||v.left===v.right){v.left=x.left;v.right=x.right}
@@ -956,7 +961,10 @@ function compareView(node,data,x){
         let category=restore&&Object.hasOwn(pairLabels,v.result)?v.result:"";
         let image=restore?v.image:"";
         const cmd="python -X utf8 catalog/query.py --compare "+[x.series,x.phase,a,b,"--metric",metric].join(" ");
-        const metricNote=metric==="reverse"?"逆方向と判定した枚数です。値が大きくても関係を正しく回収できたとは限りません。":
+        const metricNote=metric==="forward_only"?"指定の関係を正しい向きで回収し、逆向きを含まなかった画像です。":
+            metric==="both_directions"?"指定の関係を正しい向きと逆向きの両方で出した画像です。":
+            metric==="reverse_only"?"逆向きだけを出した画像です。正しい向きの回収はありません。":
+            metric==="reverse"?"逆方向と判定した枚数です。値が大きくても関係を正しく回収できたとは限りません。":
             metric==="both"?"対象の2物体がそろった枚数です。関係の向きと種類の正しさは含みません。":
             "画像ごとに選んだ1本の関係の回収を見ます。写真全体の正解を網羅していないため、適合率は求められません。";
         host.innerHTML=armGuide(x.series,a,b)+stats([["左に該当",nA+" / "+pairs.length],["右に該当",nB+" / "+pairs.length],["判定が異なる画像",counts[1][1]+counts[2][1]]])+note(metricNote)+
@@ -977,6 +985,11 @@ function compareView(node,data,x){
                 const {r,s,img}=rows[$("pairImage").selectedIndex];image=img.image_id;remember();
                 $("cmpDetail").innerHTML=imgSource(img)+'<div class="sideBySide"><div id="scoreA"></div><div id="scoreB"></div></div>';
                 scoreDetail($("scoreA"),data,r,"左");scoreDetail($("scoreB"),data,s,"右");
+                if(r.series==="015"){
+                    const host=document.createElement("div");
+                    $("cmpDetail").append(host);
+                    attachOverlay(host,img.image_id,[r.archive_key,s.archive_key],true);
+                }
             }
             $("pairImage").onchange=show;show();
         }
@@ -1427,6 +1440,9 @@ $('rev').innerHTML="収録版　"+remote(D.github+"/tree/"+D.revision,D.revision
 $('coverage').textContent="実験001〜016 と追試資料　／　"+nfmt(D.fileCount)+" ファイル　・　"+nfmt(D.answers.filter(a=>a.duplicate_of==="-").length)+" 判定　・　"+D.packages.length+" ZIP";
 $('help').innerHTML=remote(D.github+"/blob/master/catalog/METHOD.md","収録範囲と再集計")+"　"+remote(D.github+"/blob/master/experiments/PROGRESS.md","最新の進捗");
 if(location.protocol==="file:"&&location.pathname.endsWith("/catalog/index.html"))$("mode").value="local";
+if($("localPhotos")&&!location.hash){
+    history.replaceState(null,"","#tab=comparisons&id=015-test&open=1&left=A-OG-PG&right=A-OGD-PG&metric=hit&result=right_only&image=e1963f5e5265fab6");
+}
 openView(readHash());
 </script>
 </body>

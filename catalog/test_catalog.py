@@ -132,6 +132,55 @@ class Catalog(unittest.TestCase):
         with self.assertRaises(ValueError):
             lineage.selected(dict(row,image_id="moved"),steps,index)
 
+    def test_direction_breakdown(self):
+        g = self.d["graph_results"]
+        self.assertEqual((len(g),len(self.d["graph_nodes"]),len(self.d["graph_edges"])),
+                         (3924,9762,14297))
+        self.assertEqual(Counter(x["direction"] for x in g if x["phase"]=="test"),
+                         dict(neither=1315,reverse=591,forward=230,both=14,missing=10))
+        self.assertEqual(sum(x["selected_hit"] for x in g), sum(x["forward_only"]+x["both_directions"] for x in g))
+        self.assertEqual(sum(x["attempt"]=="" and bool(x["pool_attempt"]) for x in g),5)
+        self.assertEqual(len({r["pool_id"] for r in g}),981)
+        self.assertEqual(sum(bool(x["zip_length"]) for x in self.d["graph_targets"]),60)
+        self.assertEqual(len({x["image_sha256"] for x in self.d["graph_targets"]}),100)
+        self.assertEqual({x["license"] for x in self.d["graph_targets"]},
+                         {"https://creativecommons.org/licenses/by/2.0/"})
+        self.assertIn("graphData",self.out["index.html"].decode())
+        self.assertEqual(self.out["index.html"].count(b"<!--LOCAL_PHOTOS-->"),1)
+        self.assertNotIn(b"/*GRAPHS.",self.out["index.html"])
+        self.assertIn("132505",self.out["graphs.md"].decode())
+
+    def test_both_directions_not_forward_only(self):
+        from early_benchmark import compare
+        pics = {r["image_id"]:r for r in self.d["scored_images"]}
+        def counts(metric):
+            a = compare(self.d["scores"],pics,"015","test","A-OG-PG","A-OGD-PG",metric)
+            return Counter(r["result"] for r in a)
+        self.assertEqual(counts("forward_only"),{"both":6,"neither":54})
+        self.assertEqual(counts("both_directions"),{"right_only":1,"neither":59})
+        self.assertEqual(counts("hit"),{"both":6,"right_only":1,"neither":53})
+        edge = [r for r in self.d["graph_edges"] if r["key"]=="test/A-OGD-PG" and
+                r["image_id"]=="e1963f5e5265fab6" and r["role"] in ("forward","reverse")]
+        self.assertEqual({(e["role"],e["source_step"]) for e in edge},{("forward",132505),("reverse",115041)})
+        self.assertTrue(any(e["subject_id"]=="D/n7" and e["object_id"]=="OG/n1" for e in edge))
+        self.assertEqual(next(x for x in self.d["graph_targets"] if x["image_id"]=="e1963f5e5265fab6")["author"],
+                         "Adriano Farina")
+
+    def test_candidate_id_required(self):
+        import graph_index as gi
+        gt = {s:dict(label="person",bbox=[.5,.5,1.,1.]) for s in gi.SIDES}
+        single = [["s","woman",[.5,.5,.75,1.],None]]
+        ref = {k:dict(label="person",best_id="s",iou=.5,matches=["s"]) for k in gi.SIDES}
+        rows, matches, ids = gi.candidates(gt,single,dict(ref,n=1,both=False),
+                                           {"woman":"person"},"a","run")
+        self.assertEqual(matches,dict(subject={"s"},object={"s"}))
+        self.assertEqual(len(ids),1)
+        self.assertEqual(rows[0]["object_match"],1)
+        with self.assertRaises(ValueError):
+            gi.candidates(gt,single,dict(ref,n=1,both=True),{"woman":"person"},"a","run")
+        with self.assertRaises(ValueError):
+            gi.candidates(gt,single+single,dict(ref,n=2,both=False),{"woman":"person"},"a","run")
+
     def test_trace_guard(self):
         import lineage
         import tempfile
