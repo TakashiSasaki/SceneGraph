@@ -10,6 +10,9 @@
 
 |問いと実行|左 / 右|比較対象|両方|左のみ|右のみ|どちらもなし|左 / 右の関係あり|次に調べる資料|
 |---|---|---:|---:|---:|---:|---:|---:|---|
+|合成図でDINOの追加が候補再確認の成否を変えたか `synthetic-pilot-v1`|`R6-noD-Q` / `R6-withD-Q`|8|4|0|0|4|4 / 4|[合成図の物品と親の位置、名前、関係の向きを照合する](../reproduce/inventory/diagrams/README.md)|
+|実写8枚で直接生成と再確認の成否を比べる `ego-pilot-v1`|`R1-G` / `R4-G`|8|4|0|0|4|4 / 4|[実写8収録で場所を尋ねたときの候補と順位を照合する](../reproduce/inventory/ego-search/README.md)|
+|箱の8枚でどの時刻に物品を出力できたか `box-anchor-v1`|`R3-Q` / `R3-G`|8|5|0|3|0|5 / 8|[箱の約19秒で過去の画像を何枚使うと候補が変わるか](../reproduce/inventory/box-anchors/README.md)|
 |公開写真38枚で両モデルの直接生成に物体が入ったか `public-v1`|`R1-Q` / `R1-G`|38|0|0|12|26|0 / 12|[公開静止画の記述・直接生成と過去の10枚の重複](../reproduce/inventory/public-stills/direct/README.md)|
 |同じ38枚で位置や名前の差を調べる前に分割の効果を見る `public-tile-v1`|`R2-tile` / `R2-full-tile`|38|38|0|0|0|0 / 0|[DINOが名前を出せる範囲と、小物の検出・質問別の成績](../reproduce/inventory/public-stills/DETECTION.md)|
 |本棚で正常終了が空のグラフを含むか `book-common-v1`|`R1-Q` / `R1-G`|8|0|0|8|0|0 / 8|[巻号の位置はグラフに残るか、周囲の語で絞れるか](../experiments/016/book_graphs/README.md)|
@@ -24,28 +27,28 @@
 
 ## 数え方と収録範囲
 
-公開ZIPのうち、画像単位の出力か再検索の記録がある112件の収録元を照合しました。同じ設定と集計をまとめた[時点別の一覧](record-versions.tsv)から、登録内容ごとに最後の公開時点を選びます。公開コピーをまとめた後の各版を足すと15,138行になります。以前の版から継続した1,730行は、画像ごとの内容の一致を確認しました。画像別は98実行、599組の実行と方式です。全対象に記録がある方式は464組、一部のみは23組、未出力は112組です。これらは登録と確認できた出力の範囲です。今後のGPU処理の件数や、実験全体の進捗率には使えません。
+公開ZIPのうち、画像単位の出力か再検索の記録がある115件の収録元を照合しました。同じ設定と集計をまとめた[時点別の一覧](record-versions.tsv)から、登録内容ごとに最後の公開時点を選びます。公開コピーをまとめた後の各版を足すと15,522行になります。以前の版から継続した1,922行は、画像ごとの内容の一致を確認しました。画像別は98実行、599組の実行と方式です。全対象に記録がある方式は488組、一部のみは23組、未出力は88組です。これらは登録と確認できた出力の範囲です。今後のGPU処理の件数や、実験全体の進捗率には使えません。
 
 各入力ファイルのSHA-256で区別すると、予定3,682種類のうち1,655種類に出力があります。切り出しや違う時刻のコマを含みます。同じ場面や同じ物体を別の画像から見た場合は独立とみなさず、[入力の重複](cohorts.md)を参照してください。
 
 |表|何を取り出せるか|
 |---|---|
 |[実行別](record-sets.tsv)・[方式別](record-methods.tsv)|出力の予定、書き出し、正常終了、失敗、物体・関係の有無。画像と再検索を別に読む|
-|[画像別](record-images.tsv.gz)|34,578枠のうち書き出し13,408件、未出力21,170件。入力SHA-256と行番号、12,455件は選択された試行と応答ファイルも記録|
+|[画像別](record-images.tsv.gz)|34,578枠のうち書き出し13,600件、未出力20,978件。入力SHA-256と行番号、12,564件は選択された試行と応答ファイルも記録|
 |[再検索](record-queries.tsv)|設問と方式の組14件。書き出し8件。未出力の設問は旧設定も含む。同じ動画の[全コマの診断](../reproduce/inventory/requery/README.md)で候補を確認|
 |[照合対象](record-files.tsv)・[集計時点より後の履歴](record-tails.tsv)|ZIP、ファイル、照合値。bin-wisdom-transfer-v1は集計時点より検出の履歴が3行長く、出力を追加で確認できないため分離|
 
-画像別の結果で正常終了は11,295件です。以下の内訳は重複しません。文字だけ・個数だけを目的とする方法もあります。複数の方式で同じ候補や同じ前段を再利用するので、行数を推論回数には換算できません。
+画像別の結果で正常終了は11,403件です。以下の内訳は重複しません。文字だけ・個数だけを目的とする方法もあります。複数の方式で同じ候補や同じ前段を再利用するので、行数を推論回数には換算できません。
 
 |保存された内容|件数|画像別表の form|
 |---|---:|---|
-|物体と関係|2,324|`with_edges`|
-|物体だけ|7,037|`nodes_only`|
+|物体と関係|2,415|`with_edges`|
+|物体だけ|7,046|`nodes_only`|
 |説明や文字だけ|973|`text_only`|
 |個数だけ|268|`count_only`|
-|いずれもなし|693|`empty`|
+|いずれもなし|701|`empty`|
 
-ほかに前段失敗963件、不完全433件、形式不正354件、打ち切り363件があります。前段失敗のうち953件は対応する試行がありません。未出力（pending）では個数を欠測のまま保ちます。出力の有無を調べるときと、正誤を採点するときの分母を分けてください。
+ほかに前段失敗1,046件、不完全433件、形式不正355件、打ち切り363件があります。前段失敗のうち1,036件は対応する試行がありません。未出力（pending）では個数を欠測のまま保ちます。出力の有無を調べるときと、正誤を採点するときの分母を分けてください。
 
 ### 同じ画像で2方式を調べる
 
@@ -76,11 +79,13 @@ python -B -X utf8 catalog/read_record.py output book-common-v1 R1-Q photo_b1629e
 |---|---|---:|---:|---:|---:|---:|---:|
 |`storage-v1`|[5収録で直接目撃と後続の根拠を同時検索](../reproduce/inventory/storage-v1/README.md)|画像 54|16|864 / 864|491|367|171|
 |`book-common-v1`|[本棚の書名、巻号、ケースの印字で検索](../experiments/016/measurements/BOOKS.md)|画像 8|16|128 / 128|115|96|64|
+|`synthetic-pilot-v1`|[合成図の物品と親の位置、名前、関係の向きを照合する](../reproduce/inventory/diagrams/README.md)|画像 8|16|128 / 128|103|81|39|
+|`ego-pilot-v1`|[実写8収録で場所を尋ねたときの候補と順位を照合する](../reproduce/inventory/ego-search/README.md)|画像 8|16|128 / 128|88|70|44|
 |`public-v1`|[公開静止画の記述・直接生成と過去の10枚の重複](../reproduce/inventory/public-stills/direct/README.md)|画像 38|16|384 / 608|288|197|52|
 |`public-tile-v1`|[DINOが名前を出せる範囲と、小物の検出・質問別の成績](../reproduce/inventory/public-stills/DETECTION.md)|画像 38|3|114 / 114|114|114|0|
 |`scene-v1`|[実写36枚で質問の対象を写真と枠まで照合](../reproduce/inventory/scene-v1/README.md)|画像 36|16|576 / 576|444|331|200|
 |`synthetic-all-v1`|[台本画像の不足時刻と情報を補う対照](../experiments/016/synthetic_eval/PILOT.md)|画像 288|16|1152 / 4608|1152|1020|120|
-|`box-anchor-v1`|[箱の見落としと名称の読み替え、前後の映像](../experiments/016/measurements/BOX.md)|画像 8|16|64 / 128|49|35|8|
+|`box-anchor-v1`|[箱の約19秒で過去の画像を何枚使うと候補が変わるか](../reproduce/inventory/box-anchors/README.md)|画像 8|16|128 / 128|80|61|34|
 |`box-requery-v2`|[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](../reproduce/inventory/requery/README.md)|設問 1|6|6 / 6|0|-|-|
 |`i5-tum-q03-v1`|[同じ机で最後の候補時刻が合うと、物品の枠も合うか](../reproduce/inventory/requery/desk/RESULTS.md)|設問 1|2|2 / 2|0|-|-|
 |`bin-armbench-v1`|[実写の箱で同型品と重なった日用品の位置・数を数える](../experiments/016/bin_media/RESULTS.md)|画像 6|3|18 / 18|18|18|0|
@@ -101,7 +106,6 @@ python -B -X utf8 catalog/read_record.py output book-common-v1 R1-Q photo_b1629e
 |`cpu2-rack-single-v1`|[実写の倉庫ラックでコンテナ・パレットの位置と個数](../experiments/016/rack_eval/reports/gpu/REPORT.md)|画像 6|4|24 / 24|24|24|4|
 |`cpu2-revisit-v1`|[撮り直しで変わったのは視点か物の配置か](../experiments/016/revisit/RESULTS.md)|画像 160|4|640 / 640|640|640|115|
 |`dense-direct-v1`|[20点以上が重なる箱で個数・位置を比較](../experiments/016/dense_eval/RESULTS.md)|画像 32|4|128 / 128|128|0|0|
-|`ego-pilot-v1`|[連続撮影の予備試験と隣接・支持・項目順](../experiments/016/measurements/PILOT.md)|画像 8|16|64 / 128|54|36|10|
 |`extra-views-v1`|[3D全8場面の物品・時刻・経路と追加視点](../reproduce/inventory/render-v1/README.md)|画像 54|16|432 / 864|367|232|48|
 |`fs-v1-ego-ego_7115c084e3af-k2-G`|[実写14収録のコマ選択と DINO・Qwen・Gemma](../experiments/016/frame_mix/README.md)|画像 60|2|2 / 120|0|0|0|
 |`fs-v1-ego-ego_7115c084e3af-k2-Q`|[実写14収録のコマ選択と DINO・Qwen・Gemma](../experiments/016/frame_mix/README.md)|画像 60|2|2 / 120|2|2|2|
@@ -154,7 +158,6 @@ python -B -X utf8 catalog/read_record.py output book-common-v1 R1-Q photo_b1629e
 |`scope-grid-Q-t1-d1-b30-v1`|[入れ子収納の全72条件をどう比較するか](../experiments/016/scope_grid/RESULTS.md)|画像 6|2|12 / 12|0|0|0|
 |`scope-grid-Q-t1-d2-b20-v1`|[入れ子収納の全72条件をどう比較するか](../experiments/016/scope_grid/RESULTS.md)|画像 6|4|24 / 24|6|6|6|
 |`scope-grid-Q-t1-d2-b30-v1`|[入れ子収納の全72条件をどう比較するか](../experiments/016/scope_grid/RESULTS.md)|画像 6|2|12 / 12|0|0|0|
-|`synthetic-pilot-v1`|[台本画像の不足時刻と情報を補う対照](../experiments/016/synthetic_eval/PILOT.md)|画像 8|16|64 / 128|60|41|8|
 |`transfer-v1`|[一般画像で選んだ方式が収納写真で通用するか](../experiments/016/still_storage/TRANSFER_RESULTS.md)|画像 24|12|288 / 288|188|156|152|
 |`tum-local-v1`|[全景と切り出しで同じ対象の判定を比較](../experiments/016/local_compare/reports/tum-r6-v1/REPORT.md)|画像 6|8|48 / 48|35|34|26|
 |`tum-ocr-v1`|[全景と切り出しで同じ対象の判定を比較](../experiments/016/local_compare/reports/tum-r6-v1/REPORT.md)|画像 6|5|30 / 30|30|0|0|

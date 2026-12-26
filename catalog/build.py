@@ -78,6 +78,9 @@ def overview(d, studies):
         "",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
         "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
+        "- **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、"
+        "[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、"
+        "[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。",
         "- **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、"
         "対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。",
         "- **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。",
@@ -305,6 +308,10 @@ def guide(d, studies):
             lines += ["[静止画38枚で枠と順位を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/view.html) "
                       "／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)", ""]
+        if q["id"] in {"diagram-items","diagram-arrow","shelf","books","crowded","room","desk","warehouse","boxes","nested","direction"}:
+            lines += ["[原図と矢印で物品と収納先を確認する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/diagrams/view.html) "
+                      "／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)", ""]
         if q["id"] in {"cost","grid","gaps"}:
             lines += ["[集計後の変化と、時間を使った工程を確認する](journals.md)", ""]
         if q["id"] == "sampling":
@@ -395,6 +402,9 @@ def record_guide(d,studies):
     full = sum(r["planned"]==r["exported"] for r in methods)
     started = sum(r["exported"]>0 for r in methods)
     displayed = [
+        ("合成図でDINOの追加が候補再確認の成否を変えたか","synthetic-pilot-v1","R6-noD-Q","R6-withD-Q","diagram-links"),
+        ("実写8枚で直接生成と再確認の成否を比べる","ego-pilot-v1","R1-G","R4-G","ego-search"),
+        ("箱の8枚でどの時刻に物品を出力できたか","box-anchor-v1","R3-Q","R3-G","anchor-time"),
         ("公開写真38枚で両モデルの直接生成に物体が入ったか","public-v1","R1-Q","R1-G","photo-direct"),
         ("同じ38枚で位置や名前の差を調べる前に分割の効果を見る","public-tile-v1","R2-tile","R2-full-tile","photo-words"),
         ("本棚で正常終了が空のグラフを含むか","book-common-v1","R1-Q","R1-G","book-graph"),

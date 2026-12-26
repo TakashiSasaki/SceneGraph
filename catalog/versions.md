@@ -2,9 +2,9 @@
 
 [カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ [時点別の全記録](runs.tsv) ｜ [集計からログ末尾への変化](journals.md) ｜ [016の出力と未出力](records.md) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)
 
-実行記録229件のうち、設定ファイルが同じで収録時点が複数あるものは11組です。最も新しい記録を残すと218件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
+実行記録233件のうち、設定ファイルが同じで収録時点が複数あるものは12組です。最も新しい記録を残すと220件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
 
-最後の記録で共通集計があるものは203件です。共通集計がなくても、配布ZIPから10件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは0件です。
+最後の記録で共通集計があるものは205件です。共通集計がなくても、配布ZIPから10件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは0件です。
 
 登録ファイルと共通集計が両方とも同じ場合、配布先が違っても1件です。[ZIP別の収録先](src/archive_runs.tsv)はすべて残し、実行一覧では小さいZIPを先に案内します。例えば家庭用品の反復24件は最初の台帳と個別の配布版で同じ試行です。
 
@@ -14,8 +14,9 @@
 
 |実行名|古い時点からの未終了数|最後の記録日時（UTC）|最後の記録の公開状況|最も新しい公開版|
 |---|---|---|---|---|
-|`ego-pilot-v1`|96 → 64|2026-12-26 10:32:35|公開済み|[016-ego-base](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-checkpoints-20261227)|
+|`box-anchor-v1`|64 → 0|2026-12-26 18:34:47|公開済み|[016-snapshot-box-anchor-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|
 |`box-requery-v2`|2580 → 0|2026-12-26 13:11:26|公開済み|[016-snapshot-box-requery-v2](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-requery-20261226)|
+|`ego-pilot-v1`|96 → 64 → 0|2026-12-26 18:28:53|公開済み|[016-snapshot-ego-pilot-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|
 |`extra-views-v1`|648 → 432|2026-12-26 10:07:07|公開済み|[016-snapshot-extra-views-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-direct-20261226)|
 |`household-common-v1`|192 → 0|2026-12-26 07:05:10|公開済み|[016-snapshot-household-common-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`i5-tum-q03-v1`|362 → 0|2026-12-26 13:31:02|公開済み|[016-snapshot-i5-tum-q03-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-requery-20261226)|
@@ -24,7 +25,7 @@
 |`render-v1`|1586 → 1048|2026-12-26 09:38:01|公開済み|[016-snapshot-render-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-direct-20261226)|
 |`scene-v1`|432 → 0|2026-12-26 06:21:49|公開済み|[016-snapshot-scene-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`storage-v1`|648 → 0|2026-12-26 06:45:38|公開済み|[016-snapshot-storage-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
-|`synthetic-pilot-v1`|64 → 56|2026-12-26 18:08:19|手元の集計|[016-inventory](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|
+|`synthetic-pilot-v1`|64 → 0|2026-12-26 18:20:57|公開済み|[016-snapshot-synthetic-pilot-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|
 
 ## 共通集計がない場合の読み方
 

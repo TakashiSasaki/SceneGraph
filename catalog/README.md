@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**50の問い**を起点に **178項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**55の問い**を起点に **182項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -11,6 +11,7 @@
 ## 分析を始めるとき
 
 - **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。
+- **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。
 - **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。
 - **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。
 - **収納した物品**　[実写16枚と合成8枚](cases.md)で物品、直接の相手、指定した経路、一覧を分けます。原画での確認には[追試手順](../reproduce/cases/location/README.md)が使えます。
@@ -51,6 +52,8 @@
 |[Qwen と Gemma のどちらが説明を書き、どちらが辺を選ぶべきか](questions.md#relay)|[実験014 Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md) ／ [原表・資料](../experiments/014/analysis_v2.json)|014は40枚・1,102候補組。直接判定、全景記述、組別の記述からの抽出を比較できる。|
 |[自由記述で物体数の指定や形式制約は必要か](questions.md#open-caption)|[実験012 同じ切り出しを物体数の指定なしで記述](../experiments/012/RESULTS.md) ／ [原表・資料](../experiments/012/comparison.json)|011と012は同一の342切り出しを質問の違いだけで比較できる。|
 |[親子や主語・目的語が逆になる原因は何か](questions.md#direction)|[追試・追加分析 静止画40枚で項目順と関係判定器の効果を照合](../reproduce/order/PAIRED.md) ／ [原表・資料](../reproduce/order/paired/contrasts.tsv)|開発40枚の44方式で項目順を比較し、正解枠、予測枠、収納24枚で再点検できる。|
+|[8場面の合成図で物品の位置・名前・収納先のどこまで合うか](questions.md#diagram-items)|[追試・追加分析 合成図の物品と親の位置、名前、関係の向きを照合する](../reproduce/inventory/diagrams/README.md) ／ [原表・資料](../reproduce/inventory/diagrams/methods.tsv)|同じ194物品で、位置と名前の一致は直接生成のQwenが1件、Gemmaが16件。DINOの低閾値では位置33件、名前0件。|
+|[箱と中身が両方見つかっても矢印が逆になるか](questions.md#diagram-arrow)|[追試・追加分析 合成図の物品と親の位置、名前、関係の向きを照合する](../reproduce/inventory/diagrams/README.md) ／ [原表・資料](../reproduce/inventory/diagrams/methods.tsv)|合成図では物品と親に重なる別の枠が延べ63件。物品から親への関係は0件で、逆向きは35件。白いアダプターと収納箱は名称が合っても向きが逆。|
 |[全景、切り出し、描画枠、数値座標のどれを渡すか](questions.md#input)|[実験006 候補を2件に揃えた枠の表示と重なり](../experiments/006/RESULTS.md) ／ [原表・資料](../experiments/006/analysis.json)|候補数を揃えた006と同じ対象範囲を切り替える008から比較する。|
 |[余計な物体や誤った関係をどこまで測れるか](questions.md#negatives)|[実験015 人が不在を確認したラベルに反する予測](../experiments/015/negative_audit/RESULTS.md) ／ [原表・資料](../experiments/015/negative_audit/current/reports/dev40-v1/by_class.tsv)|人が不在を確認したラベル、公開済みの追加正例、未審査の逆方向例を分ける。|
 
@@ -83,9 +86,12 @@
 |[見えていない物や存在しない物への誤案内を防げるか](questions.md#absent)|[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [原表・資料](../experiments/016/still_storage/reports/all/summary.tsv)|不在が注釈された種類、外から見えない中身、検出器が見落とした物を分ける。|
 |[連続動画を日本語で探すと、元の場面に戻れるか](questions.md#frame-search)|[追試・追加分析 11動画を横断した時刻検索と収録内検索](../reproduce/cases/probes/RESULTS.md) ／ [原表・資料](../reproduce/cases/probes/summary.tsv)|11動画3,089枚では短い英語への変換で指定時刻±1秒が上位3件に6/36問。収録を教えると9問。|
 |[机や戸棚の同じ候補に対して、文字・E5・SigLIP・統合で何が変わるか](questions.md#tum)|[追試・追加分析 同じ机や戸棚で日本語の質問に対する順位と枠を比較する](../reproduce/inventory/tum-stages/README.md) ／ [原表・資料](../reproduce/inventory/tum-stages/methods.tsv)|実写の机で「本」を尋ねると、R1-G の文字検索は候補なし。統合検索の先頭には book_opencv_white_01 が残る。親の位置も原画で確認できる。|
+|[実写の候補をE5・SigLIP・文字検索で並べると何が変わるか](questions.md#ego-rank)|[追試・追加分析 実写8収録で場所を尋ねたときの候補と順位を照合する](../reproduce/inventory/ego-search/README.md) ／ [原表・資料](../reproduce/inventory/ego-search/methods.tsv)|実写8枚で検索順を比べると文字で候補が出た延べ103件に対して、埋め込みは620件。文字の先頭と同じ候補を選ぶのはE5で74件、SigLIPで34件。|
+|[「本」の所在が11段の経路で返るとき何を疑うか](questions.md#ego-route)|[追試・追加分析 実写8収録で場所を尋ねたときの候補と順位を照合する](../reproduce/inventory/ego-search/README.md) ／ [原表・資料](../reproduce/inventory/ego-search/methods.tsv)|1枚の実写からGemmaが作ったグラフで「本」に親が11段連なる。検索の confirmed は実際の収納先の正しさを保証しない。|
 |[最後に見た時刻と、その時の位置を同時に当てられるか](questions.md#last-seen)|[実験016 別の公開動画25本で最終目撃と所在案内を検証](../experiments/016/perception_valid/RESULTS.md) ／ [原表・資料](../experiments/016/perception_valid/search/tables/clips.tsv)|別25動画で単語別に検出すると物と容器が揃う動作は15→21件、最後の時刻と位置の1位は18→14問。|
 |[箱を閉じて運んだ後、物品の履歴を復元できるか](questions.md#close)|[追試・追加分析 5収録で直接目撃と後続の根拠を同時検索](../reproduce/inventory/storage-v1/README.md) ／ [原表・資料](../reproduce/inventory/storage-v1/scores.tsv)|実写5収録・15問で直接目撃とその後の移動を分けて記録。|
 |[収納、取り出し、入れたふりを区別できるか](questions.md#action)|[実験016 出し入れの判定に DINO 候補を添える](../experiments/016/perception_eval/individual/RESULTS.md) ／ [原表・資料](../experiments/016/perception_eval/individual/assessment/all/paired.jsonl)|開発25動画でGemma単体の取り出しは2/15件、入れるふりは0/9件。|
+|[末尾の画像だけを使う場合と過去の8枚を残す場合の差は何か](questions.md#anchor-count)|[追試・追加分析 箱の約19秒で過去の画像を何枚使うと候補が変わるか](../reproduce/inventory/box-anchors/README.md) ／ [原表・資料](../reproduce/inventory/box-anchors/methods.tsv)|箱の約19秒の映像でDINOの候補返却は末尾だけで10問中1問、8枚で6問。増えた5問は過去のフレームが根拠。|
 |[カメラが動いた後も同じ個体として追跡できるか](questions.md#track)|[実験016 カメラ移動と時間間隔をまたぐ追跡に印字を使う](../experiments/016/household_tracks/RESULTS.md) ／ [原表・資料](../experiments/016/household_tracks/reports/d-v1/evaluation/bands.csv)|実写24コマで印字の効果、合成24配置で視点だけの変化と物品の移動を分けて確認。|
 |[箱を開けている動画を横断し、どの包みだったか探せるか](questions.md#unbox)|[実験016 別の開封映像も含めて包装や前後の場面を探す](../experiments/016/nested_video/RESULTS.md) ／ [原表・資料](../experiments/016/nested_video/results/summary.tsv)|3本1,353コマの9問で±1秒以内が上位10件に入ったのは日本語0問、英語3問。|
 |[質問が来た時に再度画像を見る価値があるか](questions.md#requery)|[追試・追加分析 動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](../reproduce/inventory/requery/README.md) ／ [原表・資料](../reproduce/inventory/requery/box/summary.tsv)|箱の再確認で全570枚を見た場合と索引周囲150枚を見た場合、両モデルとも最後の候補時刻は同じ。対象は1動画の1問。|
@@ -127,11 +133,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,063|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|40|101|685|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,073|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|44|106|732|
 
 ## 収録範囲
 
-[収録した版 5f16bb8e](https://github.com/TakashiSasaki/SceneGraph/tree/5f16bb8e0f288d9ae8a2273ca3714f366d02f52d) の `experiments/` と `reproduce/` の全 31,548 ファイル、うち 581 文書。[分析用の表・資料](tables.tsv)は 520 件です。公開データは [153 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 ed3a5409](https://github.com/TakashiSasaki/SceneGraph/tree/ed3a5409fce38f3d3f294f60f07c7c9f8f1ba5f0) の `experiments/` と `reproduce/` の全 31,605 ファイル、うち 586 文書。[分析用の表・資料](tables.tsv)は 566 件です。公開データは [161 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

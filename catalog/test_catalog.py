@@ -442,6 +442,29 @@ class Catalog(unittest.TestCase):
         cfg[1]["sha256"]="d"*64
         self.assertEqual(len(list(merge_copies([a,b],cfg,[],assets))),2)
 
+    def test_pilot_questions(self):
+        from query import example_data
+        def data(key,n):
+            rows,fields=example_data(key)
+            self.assertEqual(len(rows),n)
+            self.assertEqual(len(set(fields)),len(fields))
+            return rows
+        diagrams=data("diagram-items",16)
+        self.assertEqual(sum(int(r["raw_pair"]) for r in diagrams if r["raw_pair"]!="-"),63)
+        self.assertEqual(sum(int(r["raw_reverse"]) for r in diagrams if r["raw_reverse"]!="-"),35)
+        arrows=data("diagram-arrow",3)
+        self.assertTrue(all(r["raw_reverse"]=="1"for r in arrows))
+        self.assertIn("白いアダプター",{r["name"]for r in arrows})
+        routes=data("ego-route",12)
+        self.assertEqual(max(int(r["depth"]) for r in routes),11)
+        ranks=data("ego-rank",16)
+        self.assertEqual(sum(int(r["lexical_return"]) for r in ranks),103)
+        self.assertEqual(sum(int(r["returned"]) for r in ranks),620)
+        count=data("anchor-count",16)
+        baseline,=[r for r in count if r["condition"]=="R2-D"]
+        self.assertEqual((baseline["left"],baseline["right"],int(baseline["right_only"])),("only8","first8",5))
+        self.assertIn("reproduce/inventory/diagrams/view.html",self.paths)
+
     def test_positive_query_ties(self):
         from query import example_data
         for key,count in (("direct-photo",16),("fixed-words",13),("rank-photo",11),("tie-order",6)):

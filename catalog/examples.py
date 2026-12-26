@@ -15,6 +15,11 @@ HISTORY = ("pilot failure base follow bbox overlap qsize crop yesno wording with
            "no-count three pipelines test panel").split()
 SINGLE = "method condition models count both hit forward_only reverse_only bidirectional edges failed empty"
 FILTERS = {
+    "diagram-items": ({}, "condition ok nodes edges position named raw_pair raw_reverse typed_link"),
+    "diagram-arrow": (dict(condition="R6-noD-Q",raw_reverse="1"), "scene unit name parent_name predicate event possible_parents raw_reverse stage"),
+    "ego-rank": (dict(level="I4",ranker="e5"), "condition ok with_candidates returned lexical_return comparable same_first lexical_in_first3"),
+    "ego-route": (dict(level="I4",question="ego_3c98e43f3b38-q01"), "condition observation state returned label depth path issues"),
+    "anchor-count": (dict(left="only8",right="first8"), "condition left right questions both left_only right_only neither earlier_on_right"),
     "direct-photo": ({}, "condition exported existing additional ok objects relations descriptions empty truncated invalid upstream"),
     "fixed-words": (dict(group="in_vocab"), "condition photos classes positive_boxes position named named_gain named_loss named_per_photo"),
     "rank-photo": ({}, "condition boxes named positive top1 top3 any_hit absent absent_return unchecked_return"),
