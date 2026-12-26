@@ -75,6 +75,15 @@ def journal(folder,base):
     expected = {c+"/"+x["id"] for c in r.CONDITIONS for x in images}
     expected.update(f"D/{x['id']}/{k}" for k in range(len(r.VOCAB)) for x in images)
     require(expected==tasks.keys() and len(tasks)==21*count,"task coverage")
+    ends,files = closed_attempts(folder,tasks,history)
+    if not base:
+        require(read(folder/"summary.json")["first_open"] is None,"unfinished recognition")
+    return common,cfg,tasks,ends,files
+
+
+def closed_attempts(folder,tasks,history):
+    """Check complete request attempts and attachments at any sealed stage boundary."""
+    name = folder.name
     starts,ends,files = {},{},defaultdict(dict)
     for row in rows(folder/"attempts.jsonl"):
         k = row["attempt_id"]
@@ -100,9 +109,7 @@ def journal(folder,base):
             summary["states"]==dict(Counter(t["state"] for t in tasks.values())) and
             summary["outcomes"]==dict(Counter(t.get("outcome","pending") for t in tasks.values())),
             "open or inconsistent journal")
-    if not base:
-        require(summary["first_open"] is None,"unfinished recognition")
-    return common,cfg,tasks,ends,files
+    return ends,files
 
 
 def attempt(folder,task,req,ends,files,tasks):
