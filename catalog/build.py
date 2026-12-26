@@ -9,6 +9,7 @@ from collections import Counter
 from urllib.parse import quote
 
 import cohorts
+import examples
 import report_tables
 from capture import HERE, tsv
 from evidence import BASE, GITHUB, KINDS, LEDGER, SCENES, SCENE_3D, SUBSETS, check, compact, git, make
@@ -65,7 +66,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "## 分析を始めるとき",
@@ -176,6 +177,38 @@ def findings(d, studies):
     return "\n".join(lines)
 
 
+def example_page(d):
+    samples = examples.for_browser(d["example_rows"])
+    report_rows = {r["id"]:r for r in d["reports"]}
+    lines = ["# 問いごとの最初の比較", "", "[総目次](README.md) ｜ [比較手順と制約](questions.md) ｜ "
+             "[選択規則](src/examples.tsv) ｜ [列と抽出条件](examples.tsv) ｜ [検算方法](METHOD.md)", "",
+             "問いごとに最初に比較する表を一つ選びました。全行を開くと出典と同じ並びの値、"
+             "または指定した列の抜粋が読めます。同じ原表を別の問いに使うことがあります。"
+             "表の行数は標本数と一致するとは限りません。", "",
+             "リポジトリ直下で各コマンドを実行すると、その問いの表をTSVで出力します。"
+             "検索版HTMLの「問い」からも保存できます。", ""]
+    for q, x in zip(d["questions"],d["examples"],strict=True):
+        key = q["id"]
+        fields = json.loads(x["fields"])
+        rows = samples[key]
+        if x["type"] == "report":
+            original = "[掲載箇所](" + report_rows[x["ref"]]["url"] + ")"
+        else:
+            original = link(x["path"])
+        lines += [f'<a id="{key}"></a>', "", f"## {q['question']}", "",
+                  "**" + x["unit"] + "**　" + x["read"], "",
+                  f"{original} ／ {clean(x['selection'])} ／ [注意点と関連資料](questions.md#{key})", "",
+                  f"`python -X utf8 catalog/query.py --example {key}`", "",
+                  f"<details><summary>{len(rows)}行 × {len(fields)}列を開く</summary>", ""]
+        def safe(s):
+            s = clean(s).replace("&", "&amp;").replace("&amp;#124;", "&#124;")
+            return s.replace("<", "&lt;").replace(">", "&gt;").replace("`", "&#96;")
+        lines += ["|"+"|".join(map(safe,fields))+"|", "|"+"---|"*len(fields)]
+        lines += ["|"+"|".join(map(safe,row))+"|" for row in rows]
+        lines += ["", "</details>", ""]
+    return "\n".join(lines)
+
+
 def guide(d, studies):
     lines = ["# 問いごとの分析手順", "", "[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ " + start(d),
              "", "順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。"
@@ -189,6 +222,8 @@ def guide(d, studies):
         lines += ['<a id="' + q["id"] + '"></a>', "", "### " + q["question"], "",
                   q["point"], "", "**最初に開く資料**　" + src_link(s) + " ／ " + link(s["tables"][0]), "",
                   q["how"], "", "**解釈の範囲**　" + q["limit"], "",
+                  f"**[比較する行と列を確認](examples.md#{q['id']})**　"
+                  f"`python -X utf8 catalog/query.py --example {q['id']}`", "",
                   "**関連する分析**　" + " → ".join(study_link(studies[k]) for k in q["studies"]), ""]
         if q["id"] == "sampling":
             lines += ["[6選択法と収録別のコマの重複](sampling.md)", ""]
@@ -272,6 +307,7 @@ def generate(d):
 
     doc("README.md", overview(d, studies))
     doc("questions.md", guide(d, studies))
+    doc("examples.md", example_page(d))
     doc("observations.md", findings(d, studies))
     doc("reports.md", report_index(d, studies))
     doc("cases.md", case_page(d))
@@ -279,9 +315,10 @@ def generate(d):
     doc("cohorts.md", cohorts.overview(d["cohorts"], d["overlap"], studies))
     for num in sorted({s["series"] for s in studies.values()}):
         doc(f"series/{num}.md", series_page(num, d, qs))
-    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports", "sampling"):
+    for k in ("docs", "tables", "cases", "answers", "runs", "packages", "cohorts", "overlap", "observations", "reports", "sampling", "examples"):
         files[k + ".tsv"] = table(d[k])
     files["report-rows.tsv.gz"] = zipped(table(d["report_rows"]))
+    files["example-rows.tsv.gz"] = zipped(table(d["example_rows"]))
     files["unique-answers.tsv"] = table([a for a in d["answers"] if a["duplicate_of"] == "-"])
     for k in ("files", "members"):
         files[k + ".tsv.gz"] = zipped(table(d[k]))
@@ -292,8 +329,9 @@ def generate(d):
     ])
     template = (HERE / "src" / "template.html").read_text(encoding="utf-8")
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
-    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows")}
-    view.update(reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
+    view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows")}
+    view.update(exampleCells=examples.for_browser(d['example_rows']),
+                reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
     data = compact(view).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     packed = base64.b64encode(files["files.tsv.gz"]).decode("ascii")

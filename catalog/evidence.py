@@ -13,6 +13,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
 import cohorts
+import examples
 import report_tables
 from capture import HERE, ROOT
 
@@ -436,8 +437,10 @@ def make(rev, fetch=False):
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
-    return dict(sampling=cohorts.sampling(members), reports=report_index, report_rows=report_rows,
+    result = dict(sampling=cohorts.sampling(members), reports=report_index, report_rows=report_rows,
                 cohorts=csets, overlap=overlap, members=members, observations=notes, excerpts=excerpts,
                 revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
                 conditions=conditions, files=list(files.values()))
+    result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
+    return result

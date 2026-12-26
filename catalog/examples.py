@@ -1,0 +1,123 @@
+"""Select a small, deterministic first comparison per question from the pinned inputs."""
+import csv
+import io
+import json
+from hashlib import sha256
+from collections import Counter
+
+from report_tables import numbered_names, by_table
+
+
+PAIR_IDS = (("003","dev40"), ("003","test60"), ("011","012"), ("dev40","test60"),
+            ("objects56","objects60"), ("head","combined"), ("wrist10","combined"),
+            ("scene","video"), ("ego-q03","ego-all"), ("tum-q03","tum-all"))
+HISTORY = ("pilot failure base follow bbox overlap qsize crop yesno wording with-count "
+           "no-count three pipelines test panel").split()
+SINGLE = "method condition models count both hit forward_only reverse_only bidirectional edges failed empty"
+FILTERS = {
+    "qwen": (dict(phase="test",view="first",scope="all",models="Q"), SINGLE),
+    "gemma": (dict(phase="test",view="first",scope="all",models="G"), SINGLE),
+    "add": (dict(phase="test",view="first",scope="all",primary="1"),
+            "base other labels count before after gain loss new_pair_gain existing_pair_gain edge_delta"),
+    "nested": ({}, "group model n complete positions child_typed both_typed hits reverse"),
+    "grid": ({}, "model tiles max_depth box mode frames reused condition run_id"),
+    "gaps": ({"優先":"P0"}, "ID 判定したいこと 現在確認可能な範囲 未達部分 次の作業"),
+}
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def value(x):
+    return x if isinstance(x, str) else json.dumps(x, ensure_ascii=False, separators=(",",":"))
+
+
+def subset(rows, fields):
+    keys = fields.split()
+    return keys, [[value(row[k]) for k in keys] for row in rows]
+
+
+def panel(d, scene):
+    targets = {c["question"]: c for c in d["cases"] if c["kind"]=="where" and c["scene"]==scene}
+    require(len(targets)==3, scene)
+    output = []
+    for a in d["answers"]:
+        q = a["question"]
+        if q not in targets or a["duplicate_of"]!="-":
+            continue
+        content = json.loads(a["answer"])
+        require(content["id"]==q and content["status"]==a["answer_status"], q)
+        output.append(dict(question=q, medium=targets[q]["medium"], family=a["family"], condition=a["condition"],
+                           graph=a["graph_status"], status=content["status"],
+                           **{k:content[k] for k in ("first","found","found3","guide","full","wrong_chain",
+                                                    "misdirected")}, source=a["path"], line=a["line"]))
+    require(Counter(x["question"] for x in output)=={q:26 for q in targets} and
+            len({(x["question"],x["condition"]) for x in output})==len(output), "overlapping answers")
+    fields = "question medium family condition graph status found found3 guide first full wrong_chain misdirected source line"
+    return subset(output, fields)
+
+
+def selection(rule, question, d, blobs, reports, cells):
+    key, mode, ref = rule["id"], rule["type"], rule["ref"]
+    if mode=="report":
+        rep = reports[ref]
+        require(rep["study"] in question["studies"], "unrelated report "+ref)
+        fields = numbered_names(json.loads(rep["fields"]))
+        return fields, cells[ref], rep["path"], f"{ref}　{rep['first']}〜{rep['last']}行"
+    if mode=="table":
+        table, = [x for x in d["tables"] if x["path"]==ref]
+        require(set(table["studies"].split()) & set(question["studies"]), "unrelated table "+ref)
+        filters, columns = FILTERS[key]
+        raw = csv.DictReader(io.StringIO(blobs[ref].decode("utf-8-sig"), newline=""), delimiter="\t")
+        require(set(filters) | set(columns.split()) <= set(raw.fieldnames), "unknown field "+key)
+        rows = [r for r in raw if all(r[k]==v for k,v in filters.items())]
+        if key in {"qwen","gemma"}:
+            require({r["method"] for r in rows}=={f"S{i}" for i in range(1,8)} and
+                    {r["count"] for r in rows}=={"60"}, "different single-model test")
+            rows.sort(key=lambda r:r["method"])
+        clause = "、".join(k+"="+v for k,v in filters.items()) or "元の全行"
+        return *subset(rows, columns), ref, clause
+    if mode=="panel" and ref==key:
+        return *panel(d,ref), "catalog/unique-answers.tsv", ("所在の設問のみ、重複した検出4条件を除外。found は物品が1位、found3 は上位3件、"
+                "guide は案内あり、first は直接の相手と関係が一致、full は指定経路の一致。"
+                "実写は指定区間を照合し、要確認の案内は needs_review に残す。")
+    if mode=="history" and ref=="observations.tsv":
+        notes = {r["study"]:r for r in d["observations"]}
+        chosen = [notes[k] for k in HISTORY]
+        require([r["series"] for r in chosen]==[f"{i:03}" for i in range(1,17)],"series coverage")
+        return *subset(chosen,"series study name topic finding path first last"), "catalog/"+ref, "001〜016から各1件"
+    if mode=="pairs" and ref=="overlap.tsv":
+        pairs = {(p["left"],p["right"]):p for p in d["overlap"]}
+        return (*subset([pairs[k] for k in PAIR_IDS],"left right files crops rgbs"),
+                "catalog/"+ref,"比較する画像群の組を指定")
+    if mode=="releases" and ref=="packages.tsv":
+        subset_rows = [p for p in d["packages"] if p["package"].startswith("016-nested-")]
+        return *subset(subset_rows,"package release bytes files sha256"),"catalog/"+ref,"016-nested- で始まるZIP"
+    raise ValueError("unknown comparison "+key)
+
+
+def collect(d, blobs, rules):
+    require([r["id"] for r in rules]==[q["id"] for q in d["questions"]],"one example per question in order")
+    reports = {r["id"]:r for r in d["reports"]}
+    cells = by_table(d["report_rows"])
+    examples, raw = [], []
+    for rule, question in zip(rules,d["questions"],strict=True):
+        k = rule["id"]
+        require(all(rule.values()) and None not in rule, "empty rule "+k)
+        fields, values, path, selection_text = selection(rule,question,d,blobs,reports,cells)
+        require(len(values)==int(rule["n"])>0 and len(fields)==len(set(fields)) and
+                all(len(row)==len(fields) and all(isinstance(x,str) for x in row) for row in values),
+                "source or row count changed for "+k)
+        digest = sha256(value([fields,values]).encode("utf8")).hexdigest()
+        examples.append(dict(**rule, path=path, selection=selection_text, fields=value(fields), sha256=digest))
+        raw.extend(dict(example=k, row=i, cells=value(row)) for i,row in enumerate(values,1))
+    return examples, raw
+
+
+def for_browser(rows):
+    out = {}
+    for r in rows:
+        out.setdefault(r["example"],[]).append(json.loads(r["cells"]))
+    return out

@@ -2,6 +2,7 @@
 import argparse
 import csv
 import gzip
+import hashlib
 import io
 import json
 import subprocess
@@ -13,6 +14,7 @@ from report_tables import numbered_names
 from evidence import HERE, ROOT, LEDGER, compact, source
 
 COLLECTIONS = {
+    "examples": "examples.tsv", "example-rows": "example-rows.tsv.gz",
     "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
@@ -95,6 +97,7 @@ def explain(key):
     if not q:
         raise ValueError("Unknown question. List identifiers with query.py questions --columns id,question")
     print(q["question"], q["point"], q["how"], q["limit"], sep="\n")
+    print("最初の比較　python -X utf8 catalog/query.py --example " + key)
     studies = {x["id"]: x for x in source("studies")}
     notes = {r["study"]: r for r in source("observations")}
     for i, k in enumerate(q["studies"].split(), 1):
@@ -123,6 +126,23 @@ def report_data(key):
     return data, header
 
 
+def example_data(key):
+    with content("examples", None) as (f, filename):
+        rows, _ = rows_and_keys(f, filename)
+        info = next((r for r in rows if r["id"] == key), None)
+    if not info:
+        raise ValueError("Unknown question example. See query.py examples --columns id,unit")
+    fields = json.loads(info["fields"])
+    with content("example-rows", None) as (f, filename):
+        rows, _ = rows_and_keys(f, filename)
+        subset = [r for r in rows if r["example"] == key]
+    values = [json.loads(r["cells"]) for r in subset]
+    digest = hashlib.sha256(compact([fields, values]).encode("utf8")).hexdigest()
+    if digest != info["sha256"] or [int(r["row"]) for r in subset] != list(range(1, int(info["n"])+1)):
+        raise ValueError("Check selected example: " + key)
+    return [dict(zip(fields, row, strict=True)) for row in values], fields
+
+
 def emit(args, rows, fields, exact):
     columns = args.columns.split(",") if args.columns else fields
     matches = take(rows, fields, exact, args.search, columns, args.limit)
@@ -136,6 +156,7 @@ def main(argv=None):
     parser.add_argument("collection", choices=COLLECTIONS, nargs="?", default="questions")
     parser.add_argument("--guide", metavar="ID", help="Print a question's ordered reading list")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--example", metavar="ID", help="Show one selected comparison for a question")
     mode.add_argument("--table", metavar="PATH", help="Filter a source table listed in tables.tsv")
     mode.add_argument("--report", metavar="ID", help="Read a Markdown table listed in reports.tsv")
     parser.add_argument("--search", action="append", default=[], metavar="TERM", help="Substring. Repeat for AND")
@@ -149,7 +170,10 @@ def main(argv=None):
     exact = dict(x.split("=", 1) for x in args.where)
     if len(exact) != len(args.where) or args.limit < 0:
         parser.error("Use distinct column names and a nonnegative limit")
-    if args.report:
+    if args.example:
+        data, fields = example_data(args.example)
+        emit(args, data, fields, exact)
+    elif args.report:
         data, fields = report_data(args.report)
         emit(args, data, fields, exact)
     else:

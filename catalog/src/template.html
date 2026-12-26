@@ -102,6 +102,15 @@ h2{font-size:17px;margin:25px 0 10px}
 .refs p{margin:4px 0 0}
 .reportRef{padding:9px 0;border-bottom:1px solid var(--line)}
 .reportRef small{display:block;overflow-wrap:anywhere;color:#506968;font:12px/1.6 var(--mono)}
+.chosen{border:1px solid var(--line);border-radius:10px;margin:20px 0;padding:0 16px 4px;min-width:0}
+.chosen h2{margin:14px 0 8px}
+.chosen summary{font-weight:650;padding:4px 0}
+.chosen details[open] summary{margin-bottom:8px}
+.chosen .reported .scroll{max-height:46vh}
+.chosen[data-tight] .reported :is(th,td){white-space:nowrap;overflow-wrap:normal;width:auto;max-width:none;min-width:4em}
+.chosen[data-tight] .reported :is(th,td):first-child{min-width:5em}
+.chosen .close-table,.chosen [open] .open-table{display:none}
+.chosen [open] .close-table{display:inline}
 .reported .scroll{max-height:56vh}
 .reported td,.reported th{white-space:normal;min-width:6.2em;max-width:25em;overflow-wrap:anywhere;line-height:1.6}
 .reported tr:nth-child(even) td{background:#f8fbfa}
@@ -206,6 +215,7 @@ footer{padding:24px 0 36px;display:flex;gap:18px;justify-content:space-between}
 
 const $ = id => document.getElementById(id);
 const D = JSON.parse($('data').textContent);
+const X = new Map(D.examples.map(x=>[x.id,x]));
 const O = new Map(D.observations.map(o=>[o.study,o]));
 for(const s of D.studies){
     const o=O.get(s.id);
@@ -266,7 +276,7 @@ function searchable(x,t){
     if(normCache.has(x))return normCache.get(x);
     let chain = "";
     if(t==="questions"){
-        chain=(aliases[x.id]||"")+" "+x.studies.map(k=>S.get(k).name+" "+S.get(k).series).join(" ");
+        chain=[aliases[x.id]||"",X.get(x.id).fields,X.get(x.id).unit,X.get(x.id).read,""].join(" ")+x.studies.map(k=>S.get(k).name+" "+S.get(k).series).join(" ");
     }else if(t==="cases"){
         chain=material(x)+D.scenes[x.scene]+D.kinds[x.kind]+(aliases[x.scene]||"");
     }else if(t==="reports"){
@@ -344,6 +354,18 @@ function more(){
     $('list').insertAdjacentHTML("beforeend",str);
 }
 
+function exampleView(key){
+    const x=X.get(key), rows=D.exampleCells[key], head=JSON.parse(x.fields);
+    const button=x.type==="report"?jump("reports",x.ref,"報告と元の表","btn"):
+        (T.has(x.path)?jump("tables",x.path,"元の列を確認","btn"):link(x.path,"元の一覧"));
+    const tight=x.type==="panel"||["add","qwen","gemma","nested","grid","reuse"].includes(key);
+    return '<section class="chosen"'+(tight?' data-tight':'')+'><h2>最初に比べる表</h2><b>'+esc(x.unit)+'</b><p>'+esc(x.read)+'</p>'+
+        '<div class="actions"><button class="btn" id="exampleSave">この比較をTSV保存 ↓</button>'+
+        '<button class="btn" data-copy="'+esc("python -X utf8 catalog/query.py --example "+key)+'">抽出コマンドをコピー</button>'+
+        button+'</div><details><summary>'+rows.length+'行 × '+head.length+'列<span class="open-table">を開く</span><span class="close-table">を閉じる</span></summary>'+
+        note(x.selection+"　／　行数と独立した標本数は異なる場合があります。")+
+        '<div class="reported">'+table(head,rows)+'</div></details></section>';
+}
 function questionView(q){
     const s=S.get(q.studies[0]), a=q.id;
     let view=heading(q.area,q.question,tag(q.studies.length+" 項目","go"))+lead(q.point)+
@@ -351,7 +373,7 @@ function questionView(q){
     if(q.id==="sampling")view+=samplingView();
     if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
     if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
-    return view+'<h2>何を比較するか</h2><p>'+esc(q.how)+'</p>'+warning(q.limit)+
+    return view+'<h2>何を比較するか</h2><p>'+esc(q.how)+'</p>'+warning(q.limit)+exampleView(q.id)+
        '<h2>分析の順序</h2>'+studies(q.studies);
 }
 function resultView(s){
@@ -686,6 +708,7 @@ document.addEventListener("click",async e=>{
     if(b.id==="reset")return clear();
     if(b.id==="export")return exportTSV(filtered,state.tab);
     if(b.id==="sampleSave")return exportTSV(D.sampling,"sampling");
+    if(b.id==="exampleSave")return saveData(JSON.parse(X.get(state.item).fields),D.exampleCells[state.item],"example-"+state.item);
     if(b.id==="tableSave")return saveData(JSON.parse(relative(state.item,"reports").fields),D.reportCells[state.item],state.item);
     if(b.id==="answerSave")return exportTSV(D.answers.filter(a=>a.question===state.item&&a.duplicate_of==="-"),state.item);
     if(b.id==="back"){

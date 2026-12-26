@@ -1,0 +1,1384 @@
+# 問いごとの最初の比較
+
+[総目次](README.md) ｜ [比較手順と制約](questions.md) ｜ [選択規則](src/examples.tsv) ｜ [列と抽出条件](examples.tsv) ｜ [検算方法](METHOD.md)
+
+問いごとに最初に比較する表を一つ選びました。全行を開くと出典と同じ並びの値、または指定した列の抜粋が読めます。同じ原表を別の問いに使うことがあります。表の行数は標本数と一致するとは限りません。
+
+リポジトリ直下で各コマンドを実行すると、その問いの表をTSVで出力します。検索版HTMLの「問い」からも保存できます。
+
+<a id="shelf"></a>
+
+## 棚の何段目にどの瓶や容器があるか
+
+**所在3問と26条件**　同じ設問の中で物品の先頭一致、直接の相手、指定した経路の一致を順に比べる。1写真を26回数えず、実写と合成を分ける。
+
+[unique-answers.tsv](../catalog/unique-answers.tsv) ／ 所在の設問のみ、重複した検出4条件を除外。found は物品が1位、found3 は上位3件、guide は案内あり、first は直接の相手と関係が一致、full は指定経路の一致。実写は指定区間を照合し、要確認の案内は needs_review に残す。 ／ [注意点と関連資料](questions.md#shelf)
+
+`python -X utf8 catalog/query.py --example shelf`
+
+<details><summary>78行 × 15列を開く</summary>
+
+|question|medium|family|condition|graph|status|found|found3|guide|first|full|wrong_chain|misdirected|source|line|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|p01-where|real|all|R2-D|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|1|
+|p01-where|real|all|R2-geo|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|2|
+|p01-where|real|all|R2-low|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|3|
+|p01-where|real|all|R2-geo-low|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|4|
+|p01-where|real|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|5|
+|p01-where|real|all|R1-G|truncated|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|6|
+|p01-where|real|all|R3-Q|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|7|
+|p01-where|real|all|R3-G|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|8|
+|p01-where|real|all|R4-Q|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|9|
+|p01-where|real|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|10|
+|p01-where|real|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|11|
+|p01-where|real|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|12|
+|p01-where|real|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|13|
+|p01-where|real|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|14|
+|p02-where|real|all|R2-D|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|15|
+|p02-where|real|all|R2-geo|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|16|
+|p02-where|real|all|R2-low|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|17|
+|p02-where|real|all|R2-geo-low|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|18|
+|p02-where|real|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|19|
+|p02-where|real|all|R1-G|truncated|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|20|
+|p02-where|real|all|R3-Q|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|21|
+|p02-where|real|all|R3-G|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|22|
+|p02-where|real|all|R4-Q|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|23|
+|p02-where|real|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|24|
+|p02-where|real|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|25|
+|p02-where|real|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|26|
+|p02-where|real|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|27|
+|p02-where|real|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|28|
+|p03-where|synthetic|all|R2-D|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|29|
+|p03-where|synthetic|all|R2-geo|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|30|
+|p03-where|synthetic|all|R2-low|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|31|
+|p03-where|synthetic|all|R2-geo-low|ok|answered|false|false|true|false|false|true|true|experiments/016/still_storage/reports/all/details.jsonl.gz|32|
+|p03-where|synthetic|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|33|
+|p03-where|synthetic|all|R1-G|truncated|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|34|
+|p03-where|synthetic|all|R3-Q|ok|answered|false|false|true|false|false|true|true|experiments/016/still_storage/reports/all/details.jsonl.gz|35|
+|p03-where|synthetic|all|R3-G|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|36|
+|p03-where|synthetic|all|R4-Q|ok|answered|false|false|true|false|false|true|true|experiments/016/still_storage/reports/all/details.jsonl.gz|37|
+|p03-where|synthetic|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|38|
+|p03-where|synthetic|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|39|
+|p03-where|synthetic|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|40|
+|p03-where|synthetic|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|41|
+|p03-where|synthetic|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|42|
+|p01-where|real|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|1|
+|p01-where|real|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|2|
+|p01-where|real|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|3|
+|p01-where|real|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|4|
+|p01-where|real|transfer|Q+G/plain|ok|ambiguous|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|5|
+|p01-where|real|transfer|Q+G/recover|ok|ambiguous|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|6|
+|p01-where|real|transfer|Q+D/plain|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|7|
+|p01-where|real|transfer|Q+D/recover|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|8|
+|p01-where|real|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|9|
+|p01-where|real|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|10|
+|p01-where|real|transfer|Q+G+D/plain|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|11|
+|p01-where|real|transfer|Q+G+D/recover|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|12|
+|p02-where|real|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|13|
+|p02-where|real|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|14|
+|p02-where|real|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|15|
+|p02-where|real|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|16|
+|p02-where|real|transfer|Q+G/plain|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|17|
+|p02-where|real|transfer|Q+G/recover|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|18|
+|p02-where|real|transfer|Q+D/plain|ok|needs_review|true|true|true|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|19|
+|p02-where|real|transfer|Q+D/recover|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|20|
+|p02-where|real|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|21|
+|p02-where|real|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|22|
+|p02-where|real|transfer|Q+G+D/plain|ok|needs_review|true|true|true|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|23|
+|p02-where|real|transfer|Q+G+D/recover|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|24|
+|p03-where|synthetic|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|25|
+|p03-where|synthetic|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|26|
+|p03-where|synthetic|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|27|
+|p03-where|synthetic|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|28|
+|p03-where|synthetic|transfer|Q+G/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|29|
+|p03-where|synthetic|transfer|Q+G/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|30|
+|p03-where|synthetic|transfer|Q+D/plain|ok|answered|false|false|true|false|false|true|true|experiments/016/still_storage/reports/transfer/details.jsonl.gz|31|
+|p03-where|synthetic|transfer|Q+D/recover|ok|answered|false|false|true|false|false|true|true|experiments/016/still_storage/reports/transfer/details.jsonl.gz|32|
+|p03-where|synthetic|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|33|
+|p03-where|synthetic|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|34|
+|p03-where|synthetic|transfer|Q+G+D/plain|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|35|
+|p03-where|synthetic|transfer|Q+G+D/recover|ok|unknown|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|36|
+
+</details>
+
+<a id="crowded"></a>
+
+## 箱に多数の物が重なっていても、何個どこにあるか
+
+**画像群と検出条件**　同じ対象で条件を替え、個体の位置一致、追加候補、写真ごとの個数一致を並べる。個体単位の回収と写真単位の成功を分ける。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/bin_media/RESULTS.md?plain=1#L15-L25) ／ bin-L15 15〜25行 ／ [注意点と関連資料](questions.md#crowded)
+
+`python -X utf8 catalog/query.py --example crowded`
+
+<details><summary>9行 × 8列を開く</summary>
+
+|対象|条件|候補|位置一致 / 公開個体|未対応候補|個数一致 / 画像|全件一致 / 画像|MAE|
+|---|---|---|---|---|---|---|---|
+|日用品・高解像度|R2-D|108|41 / 79|67|2 / 12|0 / 12|3.08|
+|同上|R2-low|164|52 / 79|112|0 / 12|0 / 12|7.08|
+|同上|R2-cap12|105|40 / 79|65|2 / 12|0 / 12|2.83|
+|日用品・低解像度|R2-D|101|35 / 80|66|1 / 12|0 / 12|3.75|
+|同上|R2-low|207|49 / 80|158|0 / 12|0 / 12|10.58|
+|同上|R2-cap12|101|35 / 80|66|1 / 12|0 / 12|3.75|
+|同型品|R2-D|109|46 / 46|63|0 / 6|0 / 6|10.50|
+|同上|R2-low|144|46 / 46|98|0 / 6|0 / 6|16.33|
+|同上|R2-cap12|69|43 / 46|26|1 / 6|1 / 6|3.83|
+
+</details>
+
+<a id="room"></a>
+
+## 部屋のどこに何があり、移動したか
+
+**所在3問と26条件**　同じ写真の家具と小物について先頭候補と経路を確認する。移動は一枚で判定できないため時系列の追加資料で調べる。
+
+[unique-answers.tsv](../catalog/unique-answers.tsv) ／ 所在の設問のみ、重複した検出4条件を除外。found は物品が1位、found3 は上位3件、guide は案内あり、first は直接の相手と関係が一致、full は指定経路の一致。実写は指定区間を照合し、要確認の案内は needs_review に残す。 ／ [注意点と関連資料](questions.md#room)
+
+`python -X utf8 catalog/query.py --example room`
+
+<details><summary>78行 × 15列を開く</summary>
+
+|question|medium|family|condition|graph|status|found|found3|guide|first|full|wrong_chain|misdirected|source|line|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|p07-where|real|all|R2-D|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|85|
+|p07-where|real|all|R2-geo|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|86|
+|p07-where|real|all|R2-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|87|
+|p07-where|real|all|R2-geo-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|88|
+|p07-where|real|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|89|
+|p07-where|real|all|R1-G|truncated|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|90|
+|p07-where|real|all|R3-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|91|
+|p07-where|real|all|R3-G|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|92|
+|p07-where|real|all|R4-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|93|
+|p07-where|real|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|94|
+|p07-where|real|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|95|
+|p07-where|real|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|96|
+|p07-where|real|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|97|
+|p07-where|real|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|98|
+|p08-where|real|all|R2-D|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|99|
+|p08-where|real|all|R2-geo|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|100|
+|p08-where|real|all|R2-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|101|
+|p08-where|real|all|R2-geo-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|102|
+|p08-where|real|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|103|
+|p08-where|real|all|R1-G|truncated|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|104|
+|p08-where|real|all|R3-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|105|
+|p08-where|real|all|R3-G|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|106|
+|p08-where|real|all|R4-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|107|
+|p08-where|real|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|108|
+|p08-where|real|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|109|
+|p08-where|real|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|110|
+|p08-where|real|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|111|
+|p08-where|real|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|112|
+|p09-where|synthetic|all|R2-D|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|113|
+|p09-where|synthetic|all|R2-geo|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|114|
+|p09-where|synthetic|all|R2-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|115|
+|p09-where|synthetic|all|R2-geo-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|116|
+|p09-where|synthetic|all|R1-Q|invalid|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|117|
+|p09-where|synthetic|all|R1-G|invalid|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|118|
+|p09-where|synthetic|all|R3-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|119|
+|p09-where|synthetic|all|R3-G|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|120|
+|p09-where|synthetic|all|R4-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|121|
+|p09-where|synthetic|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|122|
+|p09-where|synthetic|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|123|
+|p09-where|synthetic|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|124|
+|p09-where|synthetic|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|125|
+|p09-where|synthetic|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|126|
+|p07-where|real|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|73|
+|p07-where|real|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|74|
+|p07-where|real|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|75|
+|p07-where|real|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|76|
+|p07-where|real|transfer|Q+G/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|77|
+|p07-where|real|transfer|Q+G/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|78|
+|p07-where|real|transfer|Q+D/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|79|
+|p07-where|real|transfer|Q+D/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|80|
+|p07-where|real|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|81|
+|p07-where|real|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|82|
+|p07-where|real|transfer|Q+G+D/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|83|
+|p07-where|real|transfer|Q+G+D/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|84|
+|p08-where|real|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|85|
+|p08-where|real|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|86|
+|p08-where|real|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|87|
+|p08-where|real|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|88|
+|p08-where|real|transfer|Q+G/plain|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|89|
+|p08-where|real|transfer|Q+G/recover|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|90|
+|p08-where|real|transfer|Q+D/plain|ok|ambiguous|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|91|
+|p08-where|real|transfer|Q+D/recover|ok|ambiguous|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|92|
+|p08-where|real|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|93|
+|p08-where|real|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|94|
+|p08-where|real|transfer|Q+G+D/plain|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|95|
+|p08-where|real|transfer|Q+G+D/recover|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|96|
+|p09-where|synthetic|transfer|Q/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|97|
+|p09-where|synthetic|transfer|Q/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|98|
+|p09-where|synthetic|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|99|
+|p09-where|synthetic|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|100|
+|p09-where|synthetic|transfer|Q+G/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|101|
+|p09-where|synthetic|transfer|Q+G/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|102|
+|p09-where|synthetic|transfer|Q+D/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|103|
+|p09-where|synthetic|transfer|Q+D/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|104|
+|p09-where|synthetic|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|105|
+|p09-where|synthetic|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|106|
+|p09-where|synthetic|transfer|Q+G+D/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|107|
+|p09-where|synthetic|transfer|Q+G+D/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|108|
+
+</details>
+
+<a id="desk"></a>
+
+## 雑多な机の上の小物を個別に見つけられるか
+
+**所在3問と26条件**　机上の物品が候補に入った後、どの段で案内に失敗したかを設問別に調べる。重複した机の扱いは個別のグラフで確認する。
+
+[unique-answers.tsv](../catalog/unique-answers.tsv) ／ 所在の設問のみ、重複した検出4条件を除外。found は物品が1位、found3 は上位3件、guide は案内あり、first は直接の相手と関係が一致、full は指定経路の一致。実写は指定区間を照合し、要確認の案内は needs_review に残す。 ／ [注意点と関連資料](questions.md#desk)
+
+`python -X utf8 catalog/query.py --example desk`
+
+<details><summary>78行 × 15列を開く</summary>
+
+|question|medium|family|condition|graph|status|found|found3|guide|first|full|wrong_chain|misdirected|source|line|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|p10-where|real|all|R2-D|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|127|
+|p10-where|real|all|R2-geo|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|128|
+|p10-where|real|all|R2-low|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|129|
+|p10-where|real|all|R2-geo-low|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|130|
+|p10-where|real|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|131|
+|p10-where|real|all|R1-G|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|132|
+|p10-where|real|all|R3-Q|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|133|
+|p10-where|real|all|R3-G|ok|ambiguous|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|134|
+|p10-where|real|all|R4-Q|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|135|
+|p10-where|real|all|R4-G|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|136|
+|p10-where|real|all|R6-noD-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|137|
+|p10-where|real|all|R6-noD-G|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|138|
+|p10-where|real|all|R6-withD-Q|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|139|
+|p10-where|real|all|R6-withD-G|ok|unknown|false|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|140|
+|p11-where|real|all|R2-D|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|141|
+|p11-where|real|all|R2-geo|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|142|
+|p11-where|real|all|R2-low|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|143|
+|p11-where|real|all|R2-geo-low|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|144|
+|p11-where|real|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|145|
+|p11-where|real|all|R1-G|truncated|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|146|
+|p11-where|real|all|R3-Q|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|147|
+|p11-where|real|all|R3-G|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|148|
+|p11-where|real|all|R4-Q|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|149|
+|p11-where|real|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|150|
+|p11-where|real|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|151|
+|p11-where|real|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|152|
+|p11-where|real|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|153|
+|p11-where|real|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|154|
+|p12-where|synthetic|all|R2-D|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|155|
+|p12-where|synthetic|all|R2-geo|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|156|
+|p12-where|synthetic|all|R2-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|157|
+|p12-where|synthetic|all|R2-geo-low|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|158|
+|p12-where|synthetic|all|R1-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|159|
+|p12-where|synthetic|all|R1-G|invalid|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|160|
+|p12-where|synthetic|all|R3-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|161|
+|p12-where|synthetic|all|R3-G|invalid|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|162|
+|p12-where|synthetic|all|R4-Q|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|163|
+|p12-where|synthetic|all|R4-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|164|
+|p12-where|synthetic|all|R6-noD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|165|
+|p12-where|synthetic|all|R6-noD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|166|
+|p12-where|synthetic|all|R6-withD-Q|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|167|
+|p12-where|synthetic|all|R6-withD-G|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/all/details.jsonl.gz|168|
+|p10-where|real|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|109|
+|p10-where|real|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|110|
+|p10-where|real|transfer|G/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|111|
+|p10-where|real|transfer|G/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|112|
+|p10-where|real|transfer|Q+G/plain|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|113|
+|p10-where|real|transfer|Q+G/recover|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|114|
+|p10-where|real|transfer|Q+D/plain|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|115|
+|p10-where|real|transfer|Q+D/recover|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|116|
+|p10-where|real|transfer|G+D/plain|ok|ambiguous|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|117|
+|p10-where|real|transfer|G+D/recover|ok|ambiguous|false|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|118|
+|p10-where|real|transfer|Q+G+D/plain|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|119|
+|p10-where|real|transfer|Q+G+D/recover|ok|needs_review|true|true|true|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|120|
+|p11-where|real|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|121|
+|p11-where|real|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|122|
+|p11-where|real|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|123|
+|p11-where|real|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|124|
+|p11-where|real|transfer|Q+G/plain|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|125|
+|p11-where|real|transfer|Q+G/recover|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|126|
+|p11-where|real|transfer|Q+D/plain|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|127|
+|p11-where|real|transfer|Q+D/recover|ok|ambiguous|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|128|
+|p11-where|real|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|129|
+|p11-where|real|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|130|
+|p11-where|real|transfer|Q+G+D/plain|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|131|
+|p11-where|real|transfer|Q+G+D/recover|ok|unknown|true|true|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|132|
+|p12-where|synthetic|transfer|Q/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|133|
+|p12-where|synthetic|transfer|Q/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|134|
+|p12-where|synthetic|transfer|G/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|135|
+|p12-where|synthetic|transfer|G/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|136|
+|p12-where|synthetic|transfer|Q+G/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|137|
+|p12-where|synthetic|transfer|Q+G/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|138|
+|p12-where|synthetic|transfer|Q+D/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|139|
+|p12-where|synthetic|transfer|Q+D/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|140|
+|p12-where|synthetic|transfer|G+D/plain|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|141|
+|p12-where|synthetic|transfer|G+D/recover|upstream_failed|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|142|
+|p12-where|synthetic|transfer|Q+G+D/plain|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|143|
+|p12-where|synthetic|transfer|Q+G+D/recover|ok|not_found|false|false|false|false|false|false|false|experiments/016/still_storage/reports/transfer/details.jsonl.gz|144|
+
+</details>
+
+<a id="books"></a>
+
+## 本棚で書名、巻号、右隣の本まで探せるか
+
+**書籍とケースの24問**　写真、位置、小さな枠での位置の順に1位一致を比べる。OCR追加時は同じモデルと質問を対応付け、隣の本の関係は別の表で調べる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/book_graphs/README.md?plain=1#L77-L91) ／ book-graph-L77 77〜91行 ／ [注意点と関連資料](questions.md#books)
+
+`python -X utf8 catalog/query.py --example books`
+
+<details><summary>13行 × 6列を開く</summary>
+
+|方法|候補あり|写真1位|位置1位|小さめの枠で位置1位|位置上位3|
+|---|---|---|---|---|---|
+|Qwen 単体 R1|0|0|0|0|0|
+|DINO → Qwen R3|11|10|4|2|5|
+|Qwen と DINO → Qwen R4|11|10|4|2|5|
+|Gemma 単体 R1|13|12|11|8|12|
+|DINO → Gemma R3|5|5|0|0|1|
+|Gemma と DINO → Gemma R4|9|8|4|3|5|
+|両モデル → Qwen R6|3|2|1|0|1|
+|両モデルと DINO → Qwen R6|6|5|4|3|4|
+|両モデル → Gemma R6|12|11|9|7|9|
+|両モデルと DINO → Gemma R6|9|8|4|3|5|
+|OCR 単体|10|5|2|2|2|
+|Gemma R1 ＋ OCR|16|12|10|9|11|
+|DINO → Qwen R3 ＋ OCR|17|12|6|5|8|
+
+</details>
+
+<a id="warehouse"></a>
+
+## 倉庫のコンテナと中身をどこまで記録できるか
+
+**倉庫の同じ6枚**　語彙ごとに位置だけ、標準語で種類も一致、拡張語で一致を順に確認する。容器が見つかっても内部を確認できたことにはならない。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/rack_eval/reports/gpu/REPORT.md?plain=1#L5-L18) ／ rack-L5 5〜18行 ／ [注意点と関連資料](questions.md#warehouse)
+
+`python -X utf8 catalog/query.py --example warehouse`
+
+<details><summary>12行 × 10列を開く</summary>
+
+|条件|正常 / 6|候補|位置のみ|標準語|拡張語|パレット|小型|スチレージ|拡張語の未対応候補|
+|---|---|---|---|---|---|---|---|---|---|
+|common/R2-D|6|40|5|0|5|0|5|0|35|
+|common/R2-geo|6|40|5|0|5|0|5|0|35|
+|common/R2-low|6|88|16|0|14|0|14|0|74|
+|common/R2-cap12|6|31|5|0|5|0|5|0|26|
+|logistics/R2-D|6|38|11|3|9|3|6|0|29|
+|logistics/R2-geo|6|38|11|3|9|3|6|0|29|
+|logistics/R2-low|6|64|17|3|15|3|11|1|49|
+|logistics/R2-cap12|6|32|11|3|9|3|6|0|23|
+|single/R2-D|6|161|30|11|29|9|19|1|132|
+|single/R2-geo|6|161|30|11|29|9|19|1|132|
+|single/R2-low|6|261|42|13|42|10|31|1|219|
+|single/R2-cap12|6|72|12|4|11|4|6|1|61|
+
+</details>
+
+<a id="boxes"></a>
+
+## どの箱に何が入っているか、似た箱を区別できるか
+
+**物品候補の作り方と提示数**　同じ列挙方式と上限の行で、位置規則と両モデルによる直接の相手の選択を比べる。実写16問と合成8問を分ける。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/cases/location/inventory/links/RESULTS.md?plain=1#L13-L27) ／ links-L13 13〜27行 ／ [注意点と関連資料](questions.md#boxes)
+
+`python -X utf8 catalog/query.py --example boxes`
+
+<details><summary>13行 × 8列を開く</summary>
+
+|列挙|上限|実写で位置規則 / 16|Gemma / 16|Qwen / 16|合成で位置規則 / 8|Gemma / 8|Qwen / 8|
+|---|---|---|---|---|---|---|---|
+|D|共通|4|3|5|1|1|1|
+|Q|12|1|0|1|0|0|0|
+|Q|24|1|0|1|0|0|0|
+|G|12|0|1|1|0|0|0|
+|G|24|2|2|2|0|0|0|
+|Q＋G|12|1|0|2|0|0|0|
+|Q＋G|24|4|3|4|0|0|0|
+|D＋Q|12|5|3|**6**|0|0|0|
+|D＋Q|24|5|3|**6**|1|1|1|
+|D＋G|12|4|3|4|1|1|1|
+|D＋G|24|2|2|3|1|1|1|
+|D＋Q＋G|12|5|3|5|0|0|0|
+|D＋Q＋G|24|3|2|4|1|1|1|
+
+</details>
+
+<a id="nested"></a>
+
+## 多段の入れ子で物品から内箱・外箱までたどれるか
+
+**関係の種類と判定モデル**　物品から箱はitem_inside、箱から外箱はbox_insideを選ぶ。全件nから完成、位置、両端の種類、正方向の一致へとどこで減るかを追う。
+
+[direct-edges.tsv](../reproduce/results/direct-edges.tsv) ／ 元の全行 ／ [注意点と関連資料](questions.md#nested)
+
+`python -X utf8 catalog/query.py --example nested`
+
+<details><summary>8行 × 9列を開く</summary>
+
+|group|model|n|complete|positions|child_typed|both_typed|hits|reverse|
+|---|---|---|---|---|---|---|---|---|
+|box_inside|G|864|24|24|24|24|0|0|
+|item_inside|G|720|30|24|0|0|0|0|
+|located_in|G|216|6|6|0|0|0|0|
+|on|G|576|12|12|12|0|0|0|
+|box_inside|Q|864|142|142|128|115|0|13|
+|item_inside|Q|720|140|112|9|9|0|0|
+|located_in|Q|216|38|28|6|0|0|0|
+|on|Q|576|93|93|79|18|0|3|
+
+</details>
+
+<a id="still"></a>
+
+## 静止画1枚から作ったシーングラフを何で比較するか
+
+**一般画像の指定関係と候補の変更**　開発と独立で同じ候補変更を照合する。増加と減少を相殺する前の数と辺数を併記する。画像全体の全辺の正解率は求められない。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/015/replication/INDEPENDENT.md?plain=1#L13-L18) ／ test-L13 13〜18行 ／ [注意点と関連資料](questions.md#still)
+
+`python -X utf8 catalog/query.py --example still`
+
+<details><summary>4行 × 6列を開く</summary>
+
+|比較|開発40枚|独立60枚|独立の増加・減少|差の95%区間|出力した辺の総数|
+|---|---|---|---|---|---|
+|Qの候補をDに置換|6→5|14→12|+5、−7|−15.0〜+8.3|226→235|
+|QにDを追加|6→9|14→14|+0、−0|0〜0|226→382|
+|Gの候補をDに置換|1→6|6→7|+4、−3|−6.7〜+10.0|169→398|
+|GにDを追加|1→2|6→7|+1、−0|0〜+5.0|169→656|
+
+</details>
+
+<a id="qwen"></a>
+
+## Qwen 単体のどの作り方を比べるか
+
+**独立60枚のQwen単体**　同じ60枚でS1からS7の指定関係の一致、逆向きだけ、空出力、失敗を見比べる。両端が出た画像だけに分母を狭めない。
+
+[conditions.tsv](../experiments/015/replication/reports/test/conditions.tsv) ／ phase=test、view=first、scope=all、models=Q ／ [注意点と関連資料](questions.md#qwen)
+
+`python -X utf8 catalog/query.py --example qwen`
+
+<details><summary>7行 × 12列を開く</summary>
+
+|method|condition|models|count|both|hit|forward_only|reverse_only|bidirectional|edges|failed|empty|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|S1|C-JQ|Q|60|53|0|0|0|0|0|0|60|
+|S2|A-OQ-FQ|Q|60|52|1|1|26|0|110|0|20|
+|S3|A-OQ-PQ|Q|60|52|14|14|18|0|226|0|3|
+|S4|C-FQ|Q|60|53|1|1|19|0|70|0|30|
+|S5|B-JQ-PQ|Q|60|53|12|12|21|0|279|0|1|
+|S6|C-TQ|Q|60|52|0|0|4|0|27|4|36|
+|S7|C-VQ|Q|60|52|1|1|13|0|33|0|31|
+
+</details>
+
+<a id="gemma"></a>
+
+## Gemma 単体で枠と関係のどちらに改善の余地があるか
+
+**独立60枚のGemma単体**　方式ごとに両端の検出、一致、向き、辺数と失敗を見る。複数方式へ同じ前段の失敗が波及するため、方式の行を独立標本として合算しない。
+
+[conditions.tsv](../experiments/015/replication/reports/test/conditions.tsv) ／ phase=test、view=first、scope=all、models=G ／ [注意点と関連資料](questions.md#gemma)
+
+`python -X utf8 catalog/query.py --example gemma`
+
+<details><summary>7行 × 12列を開く</summary>
+
+|method|condition|models|count|both|hit|forward_only|reverse_only|bidirectional|edges|failed|empty|
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|S1|C-JG|G|60|41|1|1|6|0|72|1|28|
+|S2|A-OG-FG|G|60|48|3|3|22|0|112|0|6|
+|S3|A-OG-PG|G|60|48|6|6|22|0|169|0|5|
+|S4|C-FG|G|60|41|5|5|16|0|102|1|8|
+|S5|B-JG-PG|G|60|41|6|6|16|0|118|1|9|
+|S6|C-TG|G|60|48|6|6|8|0|51|0|22|
+|S7|C-VG|G|60|48|1|1|18|0|53|0|13|
+
+</details>
+
+<a id="dino"></a>
+
+## Grounding DINO 単独で何が分かるか
+
+**開発40枚の検出条件**　指定物体80件の位置・種類と、両端が同時に出た画像40枚の判定を分ける。誤検出は不在を比較できた範囲だけを読む。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/015/DEV40_DETECTOR.md?plain=1#L11-L24) ／ dino-L11 11〜24行 ／ [注意点と関連資料](questions.md#dino)
+
+`python -X utf8 catalog/query.py --example dino`
+
+<details><summary>12行 × 6列を開く</summary>
+
+|条件|物体 / 80|両端 / 40|D00から増・減|全ペア|不在注釈に反した組 / 比較できた組|
+|---|---|---|---|---|---|
+|D00 標準|66|28|基準|2,022|3/7|
+|D01 一括入力、正順|57|22|+1 −7|648|2/7|
+|D02 一括入力の文字閾値0.35|52|18|+0 −10|363|0/7|
+|D02 冠詞なし|64|28|+4 −4|1,114|3/7|
+|D03 検出閾値0.20|68|29|+1 −0|2,640|6/7|
+|D03 検出閾値0.40|57|24|+0 −4|808|3/7|
+|D04 クラス内の抑制なし|66|28|+0 −0|2,137|3/7|
+|D05 異なる名前の競合で下位を抑制|63|26|+0 −2|742|1/7|
+|D06 上限6|57|22|+0 −6|600|3/7|
+|D06 上限なし|66|28|+0 −0|2,291|3/7|
+|D07 タイルのみ|20|2|+0 −26|1,980|4/6|
+|D07 全景からタイルの順|60|25|+0 −3|2,376|4/6|
+
+</details>
+
+<a id="add"></a>
+
+## DINO を足すと Qwen や Gemma の何が改善するか
+
+**独立60枚の事前指定4対**　primary_addは候補追加、primary_replaceは置換。判定器を固定し、gainとloss、両端が元からあった場合と増えた場合、辺数の差を並べる。
+
+[contrasts.tsv](../experiments/015/replication/reports/test/contrasts.tsv) ／ phase=test、view=first、scope=all、primary=1 ／ [注意点と関連資料](questions.md#add)
+
+`python -X utf8 catalog/query.py --example add`
+
+<details><summary>4行 × 11列を開く</summary>
+
+|base|other|labels|count|before|after|gain|loss|new_pair_gain|existing_pair_gain|edge_delta|
+|---|---|---|---|---|---|---|---|---|---|---|
+|A-OQ-PQ|A-D-PQ|primary_replace|60|14|12|5|7|1|4|9|
+|A-OQ-PQ|A-OQD-PQ|primary_add&#124;add_D|60|14|14|0|0|0|0|156|
+|A-OG-PG|A-D-PG|primary_replace|60|6|7|4|3|0|4|229|
+|A-OG-PG|A-OGD-PG|primary_add&#124;add_D|60|6|7|1|0|0|1|487|
+
+</details>
+
+<a id="all-models"></a>
+
+## 3モデル全7通りで物品と収納先を両方見つけられるか
+
+**実写16枚と7通りの列挙**　同じ行で物品、物品と相手の両方、選択肢への同時提示、直接関係の順に見る。仮注釈132件と所在16問では分母が違う。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/cases/location/inventory/RESULTS.md?plain=1#L11-L19) ／ seven-L11 11〜19行 ／ [注意点と関連資料](questions.md#all-models)
+
+`python -X utf8 catalog/query.py --example all-models`
+
+<details><summary>7行 × 6列を開く</summary>
+
+|実写16枚|種類と位置が一致 / 仮注釈132件|質問の物品 / 16|物品と相手 / 16|両方を提示 / 16|位置規則で直接関係が一致 / 16|
+|---|---|---|---|---|---|
+|D|46|12|7|6|4|
+|Q|27|4|1|1|1|
+|G|21|4|3|2|2|
+|Q＋G|37|6|5|4|4|
+|D＋Q|62|13|9|7|5|
+|D＋G|48|12|7|6|2|
+|D＋Q＋G|63|13|9|7|3|
+
+</details>
+
+<a id="relay"></a>
+
+## Qwen と Gemma のどちらが説明を書き、どちらが辺を選ぶべきか
+
+**40枚で説明側と抽出側を変更**　全景と物体の組ごとに、説明役を固定して抽出役を替えた差を読む。1,102組は同じ画像から作られた候補で、画像数とは別に扱う。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/014/RESULTS_v2.md?plain=1#L5-L18) ／ pipelines-L5 5〜18行 ／ [注意点と関連資料](questions.md#relay)
+
+`python -X utf8 catalog/query.py --example relay`
+
+<details><summary>12行 × 4列を開く</summary>
+
+|方法|両端あり|対象関係回収|出力状態|
+|---|---|---|---|
+|direct_qwen|34/40|19/40|{"ok": 40}|
+|choice_qwen|34/40|19/40|{"ok": 1102}|
+|full_qwen_to_qwen|34/40|14/40|{"ok": 38, "missing": 2}|
+|pair_qwen_to_qwen|34/40|4/40|{"ok": 1085, "missing": 17}|
+|full_qwen_to_gemma|34/40|13/40|{"ok": 38, "missing": 2}|
+|pair_qwen_to_gemma|34/40|18/40|{"ok": 1085, "missing": 17}|
+|direct_gemma|34/40|9/40|{"ok": 40}|
+|choice_gemma|34/40|23/40|{"ok": 1102}|
+|full_gemma_to_qwen|34/40|7/40|{"ok": 40}|
+|pair_gemma_to_qwen|34/40|11/40|{"ok": 1102}|
+|full_gemma_to_gemma|34/40|12/40|{"ok": 40}|
+|pair_gemma_to_gemma|34/40|16/40|{"ok": 1102}|
+
+</details>
+
+<a id="open-caption"></a>
+
+## 自由記述で物体数の指定や形式制約は必要か
+
+**同じ切り出しへの二つの指示**　正解枠とQwenの候補を分け、完了数と要求時間を見る。文章の正否は別に審査する。同じ切り出しの使い回しは011と012の画像重複表で確認できる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/012/RESULTS.md?plain=1#L9-L15) ／ no-count-L9 9〜15行 ／ [注意点と関連資料](questions.md#open-caption)
+
+`python -X utf8 catalog/query.py --example open-caption`
+
+<details><summary>5行 × 3列を開く</summary>
+
+|対応する同一crop|物体数あり（011）|物体数なし（012）|
+|---|---|---|
+|正解2物体crop：完了|40/40|38/40|
+|Qwen候補crop：完了|301/302|290/302|
+|全342件：途中終了|1|14|
+|正解2物体crop：HTTP要求時間中央値|1.87秒|3.95秒|
+|Qwen候補crop：HTTP要求時間中央値|2.05秒|4.25秒|
+
+</details>
+
+<a id="direction"></a>
+
+## 親子や主語・目的語が逆になる原因は何か
+
+**開発40枚での出力順変更**　同じ候補と判定器で主語から書く場合の獲得・喪失と逆方向の変化を併記する。対象が検出されなかった場合を向きの誤りに含めない。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/015/field_order/OBSERVATIONS.md?plain=1#L11-L16) ／ field-L11 11〜16行 ／ [注意点と関連資料](questions.md#direction)
+
+`python -X utf8 catalog/query.py --example direction`
+
+<details><summary>4行 × 6列を開く</summary>
+
+|候補と判定|両端のある画像|正解 /40|獲得・喪失|逆向き /40|出力辺数|
+|---|---|---|---|---|---|
+|Qwenが列挙し、Qwenが全ペア判定|30|6→16|+10、−0|7→1|203→207|
+|Gemmaが列挙し、Gemmaが全ペア判定|22|1→11|+11、−1|10→1|116→114|
+|Qwenの同時生成の物体からQwenが全ペア判定|31|7→17|+13、−3|10→4|212→221|
+|Gemmaの同時生成の物体からGemmaが全ペア判定|17|5→10|+5、−0|5→0|103→102|
+
+</details>
+
+<a id="input"></a>
+
+## 全景、切り出し、描画枠、数値座標のどれを渡すか
+
+**2候補を渡す際の提示方法**　正解の両端を渡す場合とDINOの上位2件を分け、枠を数値にするか描画するかを比較する。全景と切り出しの差は008で別に調べる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/006/RESULTS.md?plain=1#L5-L10) ／ overlap-L5 5〜10行 ／ [注意点と関連資料](questions.md#input)
+
+`python -X utf8 catalog/query.py --example input`
+
+<details><summary>4行 × 6列を開く</summary>
+
+|入力候補|BBoxの提示|回収|対象両ノードあり|関係が空|holding / person_on / wearing / object_on|
+|---|---|---|---|---|---|
+|正解の両端|数値|20/40|40/40|8/40|4 / 2 / 10 / 4|
+|正解の両端|枠とIDを描画|21/40|40/40|2/40|5 / 3 / 9 / 4|
+|DINO上位2件|数値|9/40|10/40|18/40|0 / 0 / 9 / 0|
+|同じDINO上位2件|枠とIDを描画|9/40|10/40|18/40|0 / 0 / 9 / 0|
+
+</details>
+
+<a id="negatives"></a>
+
+## 余計な物体や誤った関係をどこまで測れるか
+
+**指定された不在7組の判定**　不在の組に出力したか、余分な枠が何個かを分け、既知の正例の両端と併記する。未注釈の全枠を誤検出として数えない。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/015/negative_audit/RESULTS.md?plain=1#L27-L38) ／ neg-L27 27〜38行 ／ [注意点と関連資料](questions.md#negatives)
+
+`python -X utf8 catalog/query.py --example negatives`
+
+<details><summary>10行 × 8列を開く</summary>
+
+|条件|選定物体 / 80|両端 / 40|不在へ出力 / 7|不在の枠数|不明の枠数|全枠|空画像数|
+|---|---|---|---|---|---|---|---|
+|Qwen|73|34|4|5|71|267|0|
+|Gemma|59|20|2|2|26|174|0|
+|DINO 基準|66|28|3|3|278|417|0|
+|DINO 上位6|57|22|3|3|141|240|0|
+|DINO 0.40超|57|24|3|3|161|261|0|
+|DINO 0.50超|50|18|2|2|79|151|0|
+|DINO 0.60超|43|15|0|0|42|96|5|
+|DINO 0.70超|36|12|0|0|28|71|9|
+|Qwen＋DINO 基準|75|35|6|7|330|550|0|
+|Gemma＋DINO 基準|71|32|4|5|298|502|0|
+
+</details>
+
+<a id="dino-words"></a>
+
+## DINO に何語ずつ、どの名前で聞くか
+
+**収納用品56枚での語彙提示**　冠詞を固定して1要求の語数と要求回数を変え、種類と位置、不在への出力、出力枠の集中を並べる。各列の分母を維持する。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/objects_transfer/batches/RESULTS.md?plain=1#L11-L24) ／ batches-d-L11 11〜24行 ／ [注意点と関連資料](questions.md#dino-words)
+
+`python -X utf8 catalog/query.py --example dino-words`
+
+<details><summary>12行 × 9列を開く</summary>
+
+|冠詞|1要求の語数|1枚の要求数|出力枠|種類と位置 /127|全枠 /42枚|不在 /42組|不在の枠数|5種類以上の枠が集中 /56枚|
+|---|---|---|---|---|---|---|---|---|
+|なし|1、指定語|10|700|68|24|37|54|30|
+|なし|1、復号|10|700|68|24|37|54|30|
+|なし|2|5|538|63|22|32|44|10|
+|なし|5|2|342|42|12|15|19|0|
+|なし|10|1|292|38|10|13|16|0|
+|なし|10 逆順|1|292|38|10|13|16|0|
+|あり|1、指定語|10|659|56|18|40|50|40|
+|あり|1、復号|10|659|56|18|40|50|40|
+|あり|2|5|470|51|17|34|40|10|
+|あり|5|2|208|29|8|12|14|0|
+|あり|10|1|131|22|6|9|11|0|
+|あり|10 逆順|1|131|22|6|9|11|0|
+
+</details>
+
+<a id="tiles"></a>
+
+## 小物や隠れた物に拡大やタイル分割は効くか
+
+**独立60枚の保存済み検出**　先に全景とタイルで規則と上限をそろえ、両端の一致、組数、不在への出力を見る。失敗後に調整した規則は事後診断として分ける。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/015/replication/TILE_REPLAY.md?plain=1#L7-L15) ／ tile-L7 7〜15行 ／ [注意点と関連資料](questions.md#tiles)
+
+`python -X utf8 catalog/query.py --example tiles`
+
+<details><summary>7行 × 8列を開く</summary>
+
+|検出|規則|上限|有効な写真|両端 IoU 0.5|両端 IoU 0.7|全ペア数|不在への出力|
+|---|---|---|---|---|---|---|---|
+|全景|元の規則|12|60|57|55|3,062|3/7|
+|全景|元の規則|24|60|57|55|3,922|3/7|
+|全景＋タイル|元の規則|12|55|52|50|3,630|2/6|
+|全景＋タイル|除外・補正とも|12|60|57|55|3,960|3/7|
+|全景＋タイル|除外|24|60|58|56|16,366|3/7|
+|全景＋タイル|補正|24|60|58|56|16,560|4/7|
+|全景＋タイル|除外|なし|60|58|56|54,771|5/7|
+
+</details>
+
+<a id="detect-name"></a>
+
+## 物の位置は合うのに名前で見つからないのはなぜか
+
+**日用品24枚の可視物体120件**　同一条件で位置だけ、一般の種類、商品語までの一致を順に比較する。未対応の予測枠と処理に失敗した写真も残す。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/inventory/household-v1/README.md?plain=1#L13-L28) ／ house-L13 13〜28行 ／ [注意点と関連資料](questions.md#detect-name)
+
+`python -X utf8 catalog/query.py --example detect-name`
+
+<details><summary>14行 × 7列を開く</summary>
+
+|条件|失敗した画像 / 24|予測枠|位置一致 / 120|未対応の予測枠|位置と種類 / 120|位置と商品語 / 120|
+|---|---|---|---|---|---|---|
+|R1-Q|12|17|5|12|2|1|
+|R1-G|11|63|53|10|25|6|
+|R2-D|0|241|90|151|2|0|
+|R2-low|0|354|100|254|1|0|
+|R2-cap12|0|238|90|148|2|0|
+|R2-geo|0|241|90|151|2|0|
+|R3-Q|0|241|90|151|2|0|
+|R3-G|0|240|90|150|2|0|
+|R4-Q|12|130|53|77|2|1|
+|R4-G|11|188|64|124|14|5|
+|R6-noD-Q|19|32|25|7|12|2|
+|R6-noD-G|18|33|26|7|12|2|
+|R6-withD-Q|18|91|33|58|6|1|
+|R6-withD-G|18|91|33|58|6|1|
+
+</details>
+
+<a id="pool"></a>
+
+## 物品と親箱は同じ質問に提示されていたか
+
+**物品と親を同時に提示できた組**　補助候補数をそろえて並べ方を替える。単体と併用の母数は異なり、同じ写真の物品が複数回含まれる。実際に正しい親を選んだかは別に調べる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/scope_grid/grouping/RESULTS.md?plain=1#L9-L20) ／ grouping-L9 9〜20行 ／ [注意点と関連資料](questions.md#pool)
+
+`python -X utf8 catalog/query.py --example pool`
+
+<details><summary>10行 × 5列を開く</summary>
+
+|並べ方|補助候補|単体 /21|併用0.20 /8|併用0.30 /8|
+|---|---|---|---|---|
+|元の上下順|元の数以内|9|0|0|
+|固定したランダム順|元の数以内|6|0|0|
+|モートン順|元の数以内|10|0|0|
+|近くの親と続けて配置|元の数以内|12|2|2|
+|検出スコアも反映した親と配置|元の数以内|12|0|1|
+|元の上下順|投票で最大3件|10|3|4|
+|固定したランダム順|投票で最大3件|11|2|3|
+|モートン順|投票で最大3件|10|3|5|
+|近くの親と続けて配置|投票で最大3件|12|2|3|
+|検出スコアも反映した親と配置|投票で最大3件|12|2|3|
+
+</details>
+
+<a id="budget"></a>
+
+## 関係を全ペアに聞かずに計算を減らせるか
+
+**関係判定に残す組の選択規則**　判定する組の数を減らすと、両端が残る数、正方向の一致、要確認の案内がどう変わるかを見る。同じ記録を使った再集計として読む。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/pruning/storage/RESULTS.md?plain=1#L28-L34) ／ prune-L28 28〜34行 ／ [注意点と関連資料](questions.md#budget)
+
+`python -X utf8 catalog/query.py --example budget`
+
+<details><summary>5行 × 7列を開く</summary>
+
+|選ぶ組|組数|両端を残した関係 /19|正方向の一致 /47|複数の親が出た物体|指定区間一致 /16|案内の要確認|
+|---|---|---|---|---|---|---|
+|全組|2,968|19|18|121|2|2|
+|近傍3|616|7|6|30|1|1|
+|親3|424|15|15|18|2|1|
+|親3＋左右|629|17|16|36|3|1|
+|親3＋左右＋近傍3|950|18|17|66|2|1|
+
+</details>
+
+<a id="repetition"></a>
+
+## 反復や出力上限への対策で有用な情報が増えたか
+
+**収納24枚のモデルと指示**　同じモデルで指示と反復ペナルティの片方を固定し、正常終了、反復、残った物体数、応答秒数を比べる。物品名の正否は別の表で照合する。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/cases/location/inventory/penalty/RESULTS.md?plain=1#L11-L20) ／ penalty-panel-L11 11〜20行 ／ [注意点と関連資料](questions.md#repetition)
+
+`python -X utf8 catalog/query.py --example repetition`
+
+<details><summary>8行 × 7列を開く</summary>
+
+|モデル|条件|正常終了 / 24|反復信号|生成トークン数|保持した物体数|応答時間の和（秒）|
+|---|---|---|---|---|---|---|
+|G|original|20|4|33,731|320|2,470.9|
+|G|brief|16|7|47,413|258|3,757.1|
+|G|penalty|24|0|18,166|301|1,457.6|
+|G|both|17|4|44,716|252|3,516.6|
+|Q|original|24|0|22,926|383|2,220.4|
+|Q|brief|24|0|15,452|291|2,036.0|
+|Q|penalty|23|0|18,150|236|2,531.0|
+|Q|both|24|0|11,078|206|1,689.1|
+
+</details>
+
+<a id="format"></a>
+
+## 実行成功のうち何件が検索に使えるグラフか
+
+**入力群ごとの直接グラフ生成**　全件を有効で物体あり、有効で空、不正、長さ上限に分ける。正常に終了した割合と検索対象の物品が残った割合を区別する。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/inventory/recognition/README.md?plain=1#L11-L16) ／ health-L11 11〜16行 ／ [注意点と関連資料](questions.md#format)
+
+`python -X utf8 catalog/query.py --example format`
+
+<details><summary>4行 × 9列を開く</summary>
+
+|入力|判定器|全件|有効で物体あり|有効で空|不正|上限で終了|物体の延べ数|採用した辺の延べ数|
+|---|---|---|---|---|---|---|---|---|
+|公開動画11本から36枚|Qwen|36|4|32|0|0|12|7|
+|同上|Gemma|36|16|1|15|4|69|54|
+|箱の動画1本から8枚|Qwen|8|1|4|0|3|2|0|
+|同上|Gemma|8|2|0|6|0|14|11|
+
+</details>
+
+<a id="guide"></a>
+
+## 候補を複数提示すると正解が増えるか、誤案内が増えるか
+
+**実写の所在16問での候補数**　同じ方式で先頭のみから複数候補に増やし、対象を含む問、指定区間の一致、確認すべき経路数を見る。経路数は設問数を超えうる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/still_storage/search/README.md?plain=1#L11-L20) ／ where-L11 11〜20行 ／ [注意点と関連資料](questions.md#guide)
+
+`python -X utf8 catalog/query.py --example guide`
+
+<details><summary>8行 × 7列を開く</summary>
+
+|方式|表示|候補数|対象を含む問|経路を示した問|指定区間が一致した問|要確認の経路数|
+|---|---|---|---|---|---|---|
+|Qwen＋DINO|先頭|10|5|1|0|1|
+|同上|上位3件まで|29|7|1|0|1|
+|DINO追加語・0.30|先頭|15|7|15|3|12|
+|同上|上位3件まで|34|9|15|3|29|
+|同上|上位3件で経路を示せる候補が1件だけ|5|4|5|3|2|
+|同上|先頭で指定の色・コードも要求|6|3|6|2|4|
+|DINO追加語・0.20|先頭|15|5|15|0|15|
+|同上|上位3件まで|41|10|15|1|39|
+
+</details>
+
+<a id="image-search"></a>
+
+## 写真を指定せずに日本語で過去の写真を探せるか
+
+**写真を指定しない実写16問**　全24枚の候補から選んだ写真、物品、経路がそろうかを段階別に比較する。並べ方に依存する一致と順序に依存しない一致を区別する。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/still_storage/search/across/README.md?plain=1#L11-L25) ／ across-L11 11〜25行 ／ [注意点と関連資料](questions.md#image-search)
+
+`python -X utf8 catalog/query.py --example image-search`
+
+<details><summary>13行 × 7列を開く</summary>
+
+|物品の候補と関係判定|並べ方|写真 /16|物品 /16|順序に依存せず /16|経路 /16|要確認|
+|---|---|---|---|---|---|---|
+|Qwen一括|通常|0|0|0|0|0|
+|Gemma一括|通常|1|1|1|0|2|
+|DINO＋幾何規則、基本語0.30|通常|5|4|2|0|2|
+|Gemma＋DINO、Gemmaが主語先|通常|2|1|1|0|6|
+|Qwen＋DINO、Qwenが主語先|通常|6|6|4|1|6|
+|Qwen＋DINO、Gemmaが従来順|通常|6|6|4|0|5|
+|Qwen＋DINO、Gemmaが主語先|通常|6|6|4|2|22|
+|同上|写真を分散|7|5|4|2|20|
+|同上|経路を優先|7|7|5|3|26|
+|同上|色・文字必須、通常|5|4|4|2|10|
+|DINO＋位置規則、追加語をまとめて0.30|通常|9|8|6|2|34|
+|同上|写真を分散|11|8|7|3|33|
+|同上|色・文字必須、通常|2|2|2|2|4|
+
+</details>
+
+<a id="absent"></a>
+
+## 見えていない物や存在しない物への誤案内を防げるか
+
+**既知の正例42問と不在12問**　しきい値と順位付けごとに正例の上位一致・保留と、不在なのに返した候補の数を見る。不在と容器に隠れて確認できない状態は別扱いにする。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/measurements/RETRIEVAL.md?plain=1#L14-L25) ／ retrieval-L14 14〜25行 ／ [注意点と関連資料](questions.md#absent)
+
+`python -X utf8 catalog/query.py --example absent`
+
+<details><summary>10行 × 6列を開く</summary>
+
+|箱のしきい値|順位付け|1位で一致 / 42|上位3件で一致 / 42|正例があるが回答を控えた件数 / 42|不在でも候補を返した件数 / 12|
+|---|---|---|---|---|---|
+|0.30|日本語別名に変換し検出順|21|21|16|6|
+|0.30|multilingual-e5-small|19|19|0|12|
+|0.30|SigLIP|20|23|0|12|
+|0.30|3方式の順位を統合|22|24|0|12|
+|0.30|別名一致と画像分類1位の両方を要求|21|21|16|4|
+|0.20|日本語別名に変換し検出順|22|22|14|8|
+|0.20|multilingual-e5-small|17|19|0|12|
+|0.20|SigLIP|16|23|0|12|
+|0.20|3方式の順位を統合|22|23|0|12|
+|0.20|別名一致と画像分類1位の両方を要求|19|22|14|6|
+
+</details>
+
+<a id="frame-search"></a>
+
+## 連続動画を日本語で探すと、元の場面に戻れるか
+
+**同じ36問に対する動画検索**　検索文を固定し、同じ時刻付近の候補の除外、収録をまたぐ選択、対象動画を指定した場合を比較する。正しい動画を先に与えた条件は診断に限る。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/cases/probes/RESULTS.md?plain=1#L11-L18) ／ probes-L11 11〜18行 ／ [注意点と関連資料](questions.md#frame-search)
+
+`python -X utf8 catalog/query.py --example frame-search`
+
+<details><summary>6行 × 6列を開く</summary>
+
+|検索文|元の上位|同じ動画で前後3秒を除外|1位の動画から3枚|異なる動画から1枚ずつ|指定動画の中だけ|
+|---|---|---|---|---|---|
+|日本語原文|3|1|2|0|4|
+|固定英訳|7|5|7|3|9|
+|Qwenで英訳|3|3|3|2|7|
+|Gemmaで英訳|4|3|4|2|8|
+|Qwenで特徴記述|6|5|4|5|9|
+|Gemmaで特徴記述|7|5|6|3|10|
+
+</details>
+
+<a id="last-seen"></a>
+
+## 最後に見た時刻と、その時の位置を同時に当てられるか
+
+**別の25動画の注釈がある68問**　先頭と上位3件の一致、候補がない場合と順位が低い場合を区別する。未注釈57問は提示数だけを記録し、正解数の分母に加えない。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/perception_valid/RESULTS.md?plain=1#L33-L37) ／ action-valid-L33 33〜37行 ／ [注意点と関連資料](questions.md#last-seen)
+
+`python -X utf8 catalog/query.py --example last-seen`
+
+<details><summary>3行 × 6列を開く</summary>
+
+|候補|1位 / 68|上位3件 / 68|一致する候補なし|一致候補が2位以下|未注釈57問への提示|
+|---|---|---|---|---|---|
+|5語一括|18|37|26|24|53|
+|単語別|14|35|24|30|56|
+|単語別に裏付けあり|19|38|25|24|54|
+
+</details>
+
+<a id="close"></a>
+
+## 箱を閉じて運んだ後、物品の履歴を復元できるか
+
+**5収録の締切付き15問**　最後に物品を直接見たコマが候補に残ったか、何位かを比べる。頭部だけと手首を含む場合、閉じた後の運搬は分けて調べる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/inventory/storage-v1/README.md?plain=1#L29-L48) ／ storage-L29 29〜48行 ／ [注意点と関連資料](questions.md#close)
+
+`python -X utf8 catalog/query.py --example close`
+
+<details><summary>18行 × 7列を開く</summary>
+
+|方式|直接コマが候補にある|1位|上位3枚|全参照が上位5枚|頭部のみで上位3枚|4枚以上の10問で上位3枚|
+|---|---|---|---|---|---|---|
+|新しい順|15|8|8|5|6|3|
+|古い順|15|3|9|5|11|4|
+|固定したハッシュ順|15|3|10|7|10|5|
+|Qwenの説明|6|1|3|3|3|1|
+|Gemmaの説明|15|3|8|6|7|3|
+|Qwen単体のグラフ|0|0|0|0|0|0|
+|Gemma単体のグラフ|2|1|2|0|0|2|
+|DINO 0.30|15|4|9|6|10|4|
+|DINO 0.20|15|2|9|7|9|4|
+|DINO 上位12枠|15|4|9|6|10|4|
+|DINO 幾何による関係|15|3|8|6|9|3|
+|DINO → Qwenが確認|14|6|8|6|8|3|
+|DINO → Gemmaが確認|13|4|9|6|8|4|
+|QwenとDINOの単純併合|9|3|7|4|7|4|
+|上記をQwenが確認|9|4|8|4|8|5|
+|GemmaとDINOの単純併合|2|0|2|0|0|2|
+|上記をGemmaが確認|2|0|2|0|0|2|
+|Qwen・Gemmaを併合、DINOの有無、確認役2種の計4方式|0|0|0|0|0|0|
+
+</details>
+
+<a id="action"></a>
+
+## 収納、取り出し、入れたふりを区別できるか
+
+**映像から提案した出し入れ動作**　入れる、取り出す、ふりを分けて確認し、提案した総数と最後の出し入れの一致を併記する。1動作と1問を同じ単位にしない。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/perception_eval/individual/RESULTS.md?plain=1#L9-L16) ／ action-d-L9 9〜16行 ／ [注意点と関連資料](questions.md#action)
+
+`python -X utf8 catalog/query.py --example action`
+
+<details><summary>6行 × 7列を開く</summary>
+
+|方式|提案動作数|入れる / 54|取り出す / 15|ふり / 9|計 / 78|最後の出し入れ / 33|
+|---|---|---|---|---|---|---|
+|Qwen単体 Q|52|9|1|0|10|0|
+|Qwen＋10語ずつ QD|21|7|0|0|7|1|
+|Qwen＋単語別 QS|19|7|1|0|8|3|
+|Gemma単体 G|865|34|2|0|36|2|
+|Gemma＋10語ずつ GD|153|12|0|0|12|3|
+|Gemma＋単語別 GS|456|31|1|0|32|2|
+
+</details>
+
+<a id="track"></a>
+
+## カメラが動いた後も同じ個体として追跡できるか
+
+**同じ物品を含むコマの対**　全個体の比較数に対する正しい接続と、両端で検出した後の継続率を分ける。誤接続と正誤不明の接続も併記する。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/household_tracks/RESULTS.md?plain=1#L11-L16) ／ home-track-L11 11〜16行 ／ [注意点と関連資料](questions.md#track)
+
+`python -X utf8 catalog/query.py --example track`
+
+<details><summary>4行 × 7列を開く</summary>
+
+|コマ列|個体の比較数|両端検出|正しい接続|両端検出後の継続|別個体に接続|接続の正誤が判定不能|
+|---|---|---|---|---|---|---|
+|近接、33～34ミリ秒|60|43|38|88.4%|0|68|
+|保存順の2コマおき、8.7～28.4秒|90|58|10|17.2%|1|33|
+|目標15秒、実際は13.766～15.967秒|22|13|2|15.4%|0|9|
+|全8コマの時刻順|105|73|42|57.5%|1|85|
+
+</details>
+
+<a id="unbox"></a>
+
+## 箱を開けている動画を横断し、どの包みだったか探せるか
+
+**3本の動画を横断して探す9問**　入力言語と手掛かりを替え、収録だけの一致、時刻の前後1秒、前後3秒の一致を比較する。30コマを事前に選んだ比較とは別に集計する。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/nested_video/RESULTS.md?plain=1#L11-L19) ／ unbox-L11 11〜19行 ／ [注意点と関連資料](questions.md#unbox)
+
+`python -X utf8 catalog/query.py --example unbox`
+
+<details><summary>7行 × 7列を開く</summary>
+
+|入力|収録|±1秒 1位|±1秒 上位3件|±1秒 上位10件|±3秒 上位3件|±3秒 上位10件|
+|---|---|---|---|---|---|---|
+|日本語原文|4|0|0|0|1|1|
+|日本語の言い換え|3|0|0|0|0|1|
+|英訳|6|0|1|3|2|3|
+|時刻の早い順|3|0|0|0|0|0|
+|時刻の遅い順|3|0|0|0|0|0|
+|各収録の中間に近い順|3|0|0|0|0|0|
+|画像のハッシュ順|3|0|0|0|0|1|
+
+</details>
+
+<a id="requery"></a>
+
+## 質問が来た時に再度画像を見る価値があるか
+
+**箱と机の再確認に登録した要求**　箱のI5は索引を起点にした一部、I6とI6-Dは同じ全コマの比較。机は予備試験。まず要求の母数を読み、完了、有効、回答の正しさを分ける。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/reproduce/inventory/requery/README.md?plain=1#L9-L14) ／ requery-L9 9〜14行 ／ [注意点と関連資料](questions.md#requery)
+
+`python -X utf8 catalog/query.py --example requery`
+
+<details><summary>4行 × 3列を開く</summary>
+
+|動画と比較方法|1モデルあたりの対象|両モデルへの要求|
+|---|---|---|
+|［EgoViz］(box/protocol.json) I5 索引上位3件の前後3秒を統合|150枚|300|
+|同じ動画 I6 質問を全コマに直接適用|570枚|1,140|
+|同じ動画 I6-D 質問の別名でDINOが見つけた枠を各モデルが確認|570枚|1,140|
+|［TUM］(desk/protocol.json) I5 索引を1枚だけ使う予備試験|181枚|362|
+
+</details>
+
+<a id="sampling"></a>
+
+## どのコマを保存し、どの順に検索するか
+
+**コマの抽出法と検索への影響**　採用枚数、検出候補、追跡ID、親の数、候補が出た質問を比較する。同じ質問で候補があることと実際の所在が合うことを分ける。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/016/frame_mix/README.md?plain=1#L9-L15) ／ frames-L9 9〜15行 ／ [注意点と関連資料](questions.md#sampling)
+
+`python -X utf8 catalog/query.py --example sampling`
+
+<details><summary>5行 × 6列を開く</summary>
+
+|コマ選択|枚数|DINOの候補数|追跡後のID数|位置から付けた親の数|候補が出た質問 / 10|
+|---|---|---|---|---|---|
+|K0 毎秒|19|104|69|23|6|
+|K1 変化点|45|272|142|47|7|
+|K1_equal 同じ枚数で等間隔|45|251|126|76|7|
+|K2 毎秒と変化点の和集合|60|346|156|69|7|
+|K3 全コマ|570|3,214|352|794|8|
+
+</details>
+
+<a id="grid"></a>
+
+## 何を総当たりしていて、独立の試行はいくつか
+
+**同じ6枚を使う条件の組み合わせ**　行をmodel、tiles、max_depth、box、modeで区別する。framesは条件ごとの対象枚数で、各行の合算は固有画像数にならない。reusedで再使用を確認する。
+
+[design.tsv](../experiments/016/scope_grid/registration/design.tsv) ／ 元の全行 ／ [注意点と関連資料](questions.md#grid)
+
+`python -X utf8 catalog/query.py --example grid`
+
+<details><summary>72行 × 9列を開く</summary>
+
+|model|tiles|max_depth|box|mode|frames|reused|condition|run_id|
+|---|---|---|---|---|---|---|---|---|
+|Q|0|0|0.20|r1-global|6|0|R1-Q-staged-global|scope-grid-Q-t0-d0-b20-v1|
+|Q|0|0|0.20|r1-local|6|0|R1-Q-staged-local|scope-grid-Q-t0-d0-b20-v1|
+|Q|0|0|0.20|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t0-d0-b20-v1|
+|Q|0|0|0.20|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t0-d0-b20-v1|
+|Q|0|0|0.30|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t0-d0-b30-v1|
+|Q|0|0|0.30|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t0-d0-b30-v1|
+|Q|0|1|0.20|r1-global|6|0|R1-Q-staged-global|scope-grid-Q-t0-d1-b20-v1|
+|Q|0|1|0.20|r1-local|6|0|R1-Q-staged-local|scope-grid-Q-t0-d1-b20-v1|
+|Q|0|1|0.20|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t0-d1-b20-v1|
+|Q|0|1|0.20|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t0-d1-b20-v1|
+|Q|0|1|0.30|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t0-d1-b30-v1|
+|Q|0|1|0.30|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t0-d1-b30-v1|
+|Q|0|2|0.20|r1-global|6|1|R1-Q-staged-global|render-stage-Q-v2|
+|Q|0|2|0.20|r1-local|6|1|R1-Q-staged-local|render-stage-Q-v2|
+|Q|0|2|0.20|r5-global|6|1|R5-Q-D-Q-global|render-stage-Q-v2|
+|Q|0|2|0.20|r5-local|6|1|R5-Q-D-Q-local|render-stage-Q-v2|
+|Q|0|2|0.30|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t0-d2-b30-v1|
+|Q|0|2|0.30|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t0-d2-b30-v1|
+|Q|1|0|0.20|r1-global|6|0|R1-Q-staged-global|scope-grid-Q-t1-d0-b20-v1|
+|Q|1|0|0.20|r1-local|6|0|R1-Q-staged-local|scope-grid-Q-t1-d0-b20-v1|
+|Q|1|0|0.20|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t1-d0-b20-v1|
+|Q|1|0|0.20|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t1-d0-b20-v1|
+|Q|1|0|0.30|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t1-d0-b30-v1|
+|Q|1|0|0.30|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t1-d0-b30-v1|
+|Q|1|1|0.20|r1-global|6|0|R1-Q-staged-global|scope-grid-Q-t1-d1-b20-v1|
+|Q|1|1|0.20|r1-local|6|0|R1-Q-staged-local|scope-grid-Q-t1-d1-b20-v1|
+|Q|1|1|0.20|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t1-d1-b20-v1|
+|Q|1|1|0.20|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t1-d1-b20-v1|
+|Q|1|1|0.30|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t1-d1-b30-v1|
+|Q|1|1|0.30|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t1-d1-b30-v1|
+|Q|1|2|0.20|r1-global|6|0|R1-Q-staged-global|scope-grid-Q-t1-d2-b20-v1|
+|Q|1|2|0.20|r1-local|6|0|R1-Q-staged-local|scope-grid-Q-t1-d2-b20-v1|
+|Q|1|2|0.20|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t1-d2-b20-v1|
+|Q|1|2|0.20|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t1-d2-b20-v1|
+|Q|1|2|0.30|r5-global|6|0|R5-Q-D-Q-global|scope-grid-Q-t1-d2-b30-v1|
+|Q|1|2|0.30|r5-local|6|0|R5-Q-D-Q-local|scope-grid-Q-t1-d2-b30-v1|
+|G|0|0|0.20|r1-global|6|0|R1-G-staged-global|scope-grid-G-t0-d0-b20-v1|
+|G|0|0|0.20|r1-local|6|0|R1-G-staged-local|scope-grid-G-t0-d0-b20-v1|
+|G|0|0|0.20|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t0-d0-b20-v1|
+|G|0|0|0.20|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t0-d0-b20-v1|
+|G|0|0|0.30|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t0-d0-b30-v1|
+|G|0|0|0.30|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t0-d0-b30-v1|
+|G|0|1|0.20|r1-global|6|0|R1-G-staged-global|scope-grid-G-t0-d1-b20-v1|
+|G|0|1|0.20|r1-local|6|0|R1-G-staged-local|scope-grid-G-t0-d1-b20-v1|
+|G|0|1|0.20|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t0-d1-b20-v1|
+|G|0|1|0.20|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t0-d1-b20-v1|
+|G|0|1|0.30|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t0-d1-b30-v1|
+|G|0|1|0.30|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t0-d1-b30-v1|
+|G|0|2|0.20|r1-global|6|1|R1-G-staged-global|render-stage-G-v2|
+|G|0|2|0.20|r1-local|6|1|R1-G-staged-local|render-stage-G-v2|
+|G|0|2|0.20|r5-global|6|1|R5-G-D-G-global|render-stage-G-v2|
+|G|0|2|0.20|r5-local|6|1|R5-G-D-G-local|render-stage-G-v2|
+|G|0|2|0.30|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t0-d2-b30-v1|
+|G|0|2|0.30|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t0-d2-b30-v1|
+|G|1|0|0.20|r1-global|6|0|R1-G-staged-global|scope-grid-G-t1-d0-b20-v1|
+|G|1|0|0.20|r1-local|6|0|R1-G-staged-local|scope-grid-G-t1-d0-b20-v1|
+|G|1|0|0.20|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t1-d0-b20-v1|
+|G|1|0|0.20|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t1-d0-b20-v1|
+|G|1|0|0.30|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t1-d0-b30-v1|
+|G|1|0|0.30|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t1-d0-b30-v1|
+|G|1|1|0.20|r1-global|6|0|R1-G-staged-global|scope-grid-G-t1-d1-b20-v1|
+|G|1|1|0.20|r1-local|6|0|R1-G-staged-local|scope-grid-G-t1-d1-b20-v1|
+|G|1|1|0.20|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t1-d1-b20-v1|
+|G|1|1|0.20|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t1-d1-b20-v1|
+|G|1|1|0.30|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t1-d1-b30-v1|
+|G|1|1|0.30|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t1-d1-b30-v1|
+|G|1|2|0.20|r1-global|6|0|R1-G-staged-global|scope-grid-G-t1-d2-b20-v1|
+|G|1|2|0.20|r1-local|6|0|R1-G-staged-local|scope-grid-G-t1-d2-b20-v1|
+|G|1|2|0.20|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t1-d2-b20-v1|
+|G|1|2|0.20|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t1-d2-b20-v1|
+|G|1|2|0.30|r5-global|6|0|R5-G-D-G-global|scope-grid-G-t1-d2-b30-v1|
+|G|1|2|0.30|r5-local|6|0|R5-G-D-G-local|scope-grid-G-t1-d2-b30-v1|
+
+</details>
+
+<a id="generalize"></a>
+
+## 別の写真でも再現する効果はどれか
+
+**開発40枚と別の60枚の対応差**　同じ候補変更について増減の向きが別の画像群でも同じかを確認し、独立側の増減内訳と区間も示す。収納用品と動画はそれぞれの独立群で調べる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/015/replication/INDEPENDENT.md?plain=1#L13-L18) ／ test-L13 13〜18行 ／ [注意点と関連資料](questions.md#generalize)
+
+`python -X utf8 catalog/query.py --example generalize`
+
+<details><summary>4行 × 6列を開く</summary>
+
+|比較|開発40枚|独立60枚|独立の増加・減少|差の95%区間|出力した辺の総数|
+|---|---|---|---|---|---|
+|Qの候補をDに置換|6→5|14→12|+5、−7|−15.0〜+8.3|226→235|
+|QにDを追加|6→9|14→14|+0、−0|0〜0|226→382|
+|Gの候補をDに置換|1→6|6→7|+4、−3|−6.7〜+10.0|169→398|
+|GにDを追加|1→2|6→7|+1、−0|0〜+5.0|169→656|
+
+</details>
+
+<a id="cost"></a>
+
+## 同じ精度なら計算時間・GPU起動・保存量が少ない方式はどれか
+
+**方式別の計時と同一出力の確認**　通常実行と同じグラフが再現されたかを先に調べる。独立再計時の状態を見た上で指定関係、逆向き、辺数と所要秒を対応させる。
+
+[掲載箇所](https://github.com/TakashiSasaki/SceneGraph/blob/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0/experiments/015/timing/test.md?plain=1#L9-L15) ／ time-L9 9〜15行 ／ [注意点と関連資料](questions.md#cost)
+
+`python -X utf8 catalog/query.py --example cost`
+
+<details><summary>5行 × 10列を開く</summary>
+
+|方式|秒|基準比|独立再計時|通常との一致|正例回収|逆向き|辺数|形式指摘|採取時の最大GPU使用MiB|
+|---|---|---|---|---|---|---|---|---|---|
+|A-OQ-PQ|927.8|1.000|基準|60/60|14|18|226|31|5059|
+|B-JG-PQ|620.7|0.669|対象|59/60|8|17|148|6|5059|
+|A-OG-PG|663.0|1.000|基準|60/60|6|22|169|26|4483|
+|A-OGD-FG|521.3|0.786|対象|60/60|6|19|151|22|5135|
+|A-OQD-FG|529.0|0.798|対象|60/60|8|16|122|29|5135|
+
+</details>
+
+<a id="gaps"></a>
+
+## まだ結論を出せない部分と、残りの試験はどれか
+
+**最優先の要件と不足資料**　優先度P0の当初の要件から、利用できる証拠と残された課題を取り出す。作成後の進展は進捗記録で確認し、全行を現在の未完了数とは扱わない。
+
+[requirements.tsv](../experiments/016/coverage_plan/requirements.tsv) ／ 優先=P0 ／ [注意点と関連資料](questions.md#gaps)
+
+`python -X utf8 catalog/query.py --example gaps`
+
+<details><summary>10行 × 5列を開く</summary>
+
+|ID|判定したいこと|現在確認可能な範囲|未達部分|次の作業|
+|---|---|---|---|---|
+|G01|保存記録から日本語で所在を調べる|時刻を数値で与える索引・検索と根拠復元|全地点横断、現物台帳での同一個体・経路の検証|D01|
+|G02|8種類の3時点を独立した実写で検証|開発外の映像と補助質問、場面別の対応はscenes.tsv|開発8・独立24場面、別場所と現物、同配置の再訪・更新撮影|D01|
+|G03|未使用質問と人による独立審査|AIの画面上の正例と確認待ちの問い|独立240問と各場面10問、許容集合、二重確認と合議|D02|
+|G04|時刻と原本への復元|相対時刻・PTSと画素照合、TUMと公開静止画の点検画面|全回答と全親子関係の監査、人が確認するまでの秒数・候補数|D03|
+|G05|予定・試行・失敗・再開・再現|論理タスク、応答、再試行、出力固定。一部の再集計|501行から全試行と根拠への直接リンク、全条件の再集計|A01|
+|G06|場面別の採用判断と失敗分析|開発と補助試験で部分的な回収と失敗例|現物を基準に全比較を終えた場面別推奨・精度・運用上の制限|D01|
+|H01|個体・容器・固定位置、異時点の同一性|同一クリップの独立・位置・文字付き前向き追跡|外観と親の組合せ、双方向対応、カット後の複数仮説と誤結合|A09|
+|H02|直接の親、祖先、方向と不明|直接の4述語、経路、循環・矛盾の保留。隣接を保持|前後奥行き、基準視点、隣接と方向による実検索|A10|
+|H03|収納・取出し・通過、容器と物品の履歴|状態付き履歴の規則、頭部と手首を比べた15問のAI分類照合|自動イベント化と別々の最終目視・所在確認・移動時刻区間の保存|A11|
+|H04|回顧検索と期限時点で再構築する検索|期限再選定と時刻上限、対象動画でのI4再構築|後日同定と当時の根拠を分ける回顧処理、全キャッシュの未来混入検査|A12|
+
+</details>
+
+<a id="history"></a>
+
+## 最初から現在まで問いと評価方法はどう変わったか
+
+**実験番号ごとの代表例**　各番号の代表的な観測または制約を一つずつ示す。評価単位が切り出し、物体、関係、所在へと変化するので、数値の大小で通算順位を付けない。
+
+[observations.tsv](../catalog/observations.tsv) ／ 001〜016から各1件 ／ [注意点と関連資料](questions.md#history)
+
+`python -X utf8 catalog/query.py --example history`
+
+<details><summary>16行 × 8列を開く</summary>
+
+|series|study|name|topic|finding|path|first|last|
+|---|---|---|---|---|---|---|---|
+|001|pilot|Qwen 2B・4B、RelTR、PGSG、DINO の出発点|記録|36件で異なる原画は34種類。DINO・Qwen・RelTRなどの単独出力を保存。PGSGのトークン対応は未検証。|experiments/001/RESULTS.md|5|17|
+|002|failure|有効な出力を形式判定で落としていないか|形式|Qwen 2Bの36件中21件はJSON配列。4Bでは23件がJSONとして読めた。指定の構造に合うかは別の判定。|experiments/002/FAILURE_ANALYSIS.md|5|9|
+|003|base|実写40枚で物体と有向関係を照合する基準|関係|選定した有向関係の回収は40枚中、Qwen単体19枚、DINOからQwenに渡すと8枚、RelTR単体15枚。|experiments/003/RESULTS.md|5|15|
+|004|follow|候補の取りこぼしと関係の失敗を切り分ける|関係|同じ40枚でQwenの上限を768から1536にすると、形式正常は27→40枚、関係回収は19→21枚。|experiments/004/RESULTS.md|3|11|
+|005|bbox|枠・ラベル・数値座標の渡し方|関係|同じDINO候補から関係を回収したのは座標を数値で渡すと10/40枚、枠とIDを描画すると4/40枚。|experiments/005/RESULTS.md|5|13|
+|006|overlap|候補を2件に揃えた枠の表示と重なり|関係|候補を2件に限定。正解枠では数値20/40枚、描画21/40枚。DINO上位2件では両方式が同じ9枚で回収。|experiments/006/RESULTS.md|3|12|
+|007|qsize|Qwen4 35B Q2_K と Qwen3-VL 4B Q4_K_M|関係|Qwen4-35B-A3B Q2_Kで16/40枚、Qwen3-VL 4B Q4_K_Mで21/40枚。世代と量子化も異なる。|experiments/007/RESULTS.md|5|12|
+|008|crop|全景と2〜4物体の切り出し|関係|DINO候補を2〜4個ずつ組み合わせると、374要求ずつで原画17/40枚、切り出し18/40枚の関係を回収。|experiments/008/RESULTS.md|9|17|
+|009|yesno|関係列挙と述語・方向別の質問|関係|Qwen自身の候補では関係列挙で15/40枚、個別質問で21/40枚。逆方向への肯定も別途調べる。|experiments/009/RESULTS.md|3|10|
+|010|wording|ID順、正逆方向、質問表現による偏り|方向|20枚でIDを入れ替えて確認。質問文Aでは正方向と逆方向の両方で40回答中38件が肯定。|experiments/010/RESULTS.md|3|13|
+|011|with-count|個数だけ指定して切り出し画像を自由記述|形式|物体数を指定した自由記述では、Qwenの4物体候補25組中24組が完了。残る1組は反復し上限に到達。|experiments/011/RESULTS.md|7|14|
+|012|no-count|同じ切り出しを物体数の指定なしで記述|形式|同じ342組の自由記述で物体数ありの途中終了は1件、なしは14件。記述内容の人手評価とは別。|experiments/012/RESULTS.md|9|17|
+|013|three|Gemma 4 E4B・Qwen・DINO の枠を比較|検出|選定した2物体がそろったのは40枚中Gemmaで20枚、Qwenで34枚、DINOで28枚。|experiments/013/RESULTS.md|3|11|
+|014|pipelines|Qwen と Gemma で記述・抽出・直接判定を分担|関係|両端がそろうのは34/40枚。Gemmaの直接判定は9枚、ペア選択は23枚で正しく回収。各画像1正例を採点。|experiments/014/RESULTS_v2.md|1|14|
+|015|test|独立60枚で DINO の候補置換と追加を検証|関係|独立60枚でDINO追加時の回収はQwenで14→14枚、Gemmaで6→7枚。Gemmaの予測辺は169→656本。|experiments/015/replication/INDEPENDENT.md|11|22|
+|016|panel|棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較|収納|収納の実写で種類と位置が一致したのは121枠中Qwen一括0件、Gemma一括3件、DINOと包含規則18件。関係は各0/47本。|experiments/016/still_storage/BASE_RESULTS.md|7|16|
+
+</details>
+
+<a id="replay"></a>
+
+## GitHubからどの範囲を追試できるか
+
+**開封実験の匿名取得に必要なファイル**　写真と認識記録の2本で検索順位を再計算できる。サーバーログは任意。ZIP名、圧縮バイト数、SHA-256を確認し、ほかの試験は配布一覧から選ぶ。
+
+[packages.tsv](../catalog/packages.tsv) ／ 016-nested- で始まるZIP ／ [注意点と関連資料](questions.md#replay)
+
+`python -X utf8 catalog/query.py --example replay`
+
+<details><summary>3行 × 5列を開く</summary>
+
+|package|release|bytes|files|sha256|
+|---|---|---|---|---|
+|016-nested-images|evidence-nested-20261226|3085721|30|ddc81151fe0ca902f2e6165d10e06ec6089de2d637bc7d949ad3df825b06d963|
+|016-nested-logs|evidence-nested-20261226|55354|4|79e119fff4e873de84710c5a48131e6b6f3aa2869e572cfd270bfa1689f11ebb|
+|016-nested-records|evidence-nested-20261226|15516649|1573|14964afd8b6a0492b88187269a09b533360e3d75e6a169689a1a02ced7a8c14b|
+
+</details>
+
+<a id="reuse"></a>
+
+## 同じ写真や切り出しを別の実験で何度使っているか
+
+**開発群と検証群など代表的な10組**　同じファイル、同じ切り出し、復号後の同じRGBを分ける。横線は比較値なし。重複ゼロの組でも似た別コマや同じ部屋までは除外できない。
+
+[overlap.tsv](../catalog/overlap.tsv) ／ 比較する画像群の組を指定 ／ [注意点と関連資料](questions.md#reuse)
+
+`python -X utf8 catalog/query.py --example reuse`
+
+<details><summary>10行 × 5列を開く</summary>
+
+|left|right|files|crops|rgbs|
+|---|---|---|---|---|
+|003|dev40|40|-|-|
+|003|test60|0|-|-|
+|011|012|40|225|-|
+|dev40|test60|0|-|-|
+|objects56|objects60|0|-|-|
+|head|combined|44|-|-|
+|wrist10|combined|10|-|-|
+|scene|video|-|-|11|
+|ego-q03|ego-all|570|-|570|
+|tum-q03|tum-all|0|-|181|
+
+</details>

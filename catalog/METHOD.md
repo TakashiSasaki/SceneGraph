@@ -2,6 +2,24 @@
 
 [総目次](README.md) ｜ [問いと比較方法](questions.md) ｜ [収納の設問](cases.md) ｜ [収録版と件数](receipt.json)
 
+## 問いから比較する行と列を取り出す
+
+[問いごとの最初の比較](examples.md)では、各問いに対して原表・絞り込み・単位を指定しています。HTMLでは「問い」から「最初に比べる表」を開いて行を確認し、TSVで保存できます。以下のコマンドはカタログだけで利用できます。出力全体をファイルに保存する場合はPowerShell 7で `| Set-Content -Encoding utf8 結果.tsv` を末尾に加えます。
+
+~~~powershell
+python -X utf8 catalog/query.py examples --columns id,unit,n,selection
+python -X utf8 catalog/query.py --example qwen --columns method,count,both,hit,reverse_only,failed,empty
+python -X utf8 catalog/query.py --example gemma --columns method,count,both,hit,reverse_only,failed,empty
+python -X utf8 catalog/query.py --example add --where "labels=primary_add|add_D"
+python -X utf8 catalog/query.py --example shelf --where question=p03-where --columns condition,graph,status,found,first,full
+python -X utf8 catalog/query.py --example nested --where group=item_inside
+python -X utf8 catalog/query.py --example reuse --where left=011
+~~~
+
+- 単体比較の `count` は同じ画像群の枚数、`both` は指定した両端が出た画像数、`hit` は指定関係と向きが合った画像数です。`failed` や `empty` を除いて分母を変えると、失敗の多い方式に有利になります。
+- 棚・部屋・机は、[重複を除いた回答](unique-answers.tsv)と[設問](cases.tsv)を設問IDで対応付けます。`found` は物品が1位、`found3` は上位3件、`guide` は案内あり、`first` は相手と関係までの最初の1段が一致、`full` は指定した経路が一致です。実写では指定区間以外の正しさは不明です。`needs_review` を誤案内確定にも成功にも含めません。[判定コード](../experiments/016/still_storage/metric.py)
+- [例の指定](src/examples.tsv)と[取り出す手順](examples.py)は、引用する報告表のID、必須列、対象とする条件、重複、行数を検査します。[選択結果の索引](examples.tsv)にあるSHA-256は列名の配列と行の配列を順にまとめた配列をUTF-8のJSONにした値です。空白を付けずUnicodeをそのまま使います。`--example` は[表の値](example-rows.tsv.gz)と索引を照合してから絞り込みます。ブラウザーのTSV保存時だけ、数式に解釈されうる先頭記号にアポストロフィを付けます。
+
 ## 結果と根拠を照合する
 
 [結果から探す](observations.md) では「検出」「方向」「収納」「時刻」「費用」などを選べます。検索版の「分析資料」では、実験番号・区分・着眼点を組み合わせて絞り、「原文を確認」で報告の該当行をオフラインで読めます。各欄はその資料の一例です。元の報告にある全ての結果は資料名から開けます。

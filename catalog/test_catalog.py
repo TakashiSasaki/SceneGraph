@@ -209,6 +209,56 @@ class Catalog(unittest.TestCase):
             record("experiments/016/runs/test/summary.json",
                    b'{"logical_tasks":2,"states":{"planned":2},"outcomes":{"ok":1},"utc":"0"}', "local")
 
+    def test_first_comparisons(self):
+        import examples
+        from query import example_data, report_data
+        rules = source("examples")
+        self.assertEqual([x["id"] for x in self.d["questions"]], [x["id"] for x in rules])
+        with self.assertRaises(ValueError):
+            examples.collect(self.d, {}, rules[:-1])
+        with self.assertRaisesRegex(ValueError, "Unknown question"):
+            example_data("missing")
+        for item in self.d["examples"]:
+            key = item["id"]
+            with self.subTest(key):
+                rows, fields = example_data(key)
+                self.assertEqual(len(rows), int(item["n"]))
+                self.assertEqual(fields, json.loads(item["fields"]))
+                if item["type"] == "report":
+                    self.assertEqual((rows,fields), report_data(item["ref"]))
+                if item["type"] == "table":
+                    ref = self.source_table(item["ref"])
+                    raw = Counter(tuple(r[k] for k in fields) for r in ref)
+                    self.assertFalse(Counter(tuple(r[k] for k in fields) for r in rows) - raw)
+                if item["type"] == "panel":
+                    self.assertEqual(len(rows), 78)
+                    self.assertEqual(set(Counter(r["question"] for r in rows).values()), {26})
+                    answers = {(r["question"],r["condition"]):r for r in self.d["answers"]
+                               if r["duplicate_of"]=="-"}
+                    for r in rows:
+                        a = answers[r["question"],r["condition"]]
+                        self.assertEqual((r["source"],r["line"]),(a["path"],str(a["line"])))
+                        self.assertEqual(r["status"],a["answer_status"])
+                        self.assertNotEqual(r["family"],"detector")
+                        for field in ("found","found3","first","guide","full","wrong_chain","misdirected"):
+                            self.assertIs(json.loads(r[field]), json.loads(a["answer"])[field])
+
+    def test_example_denominators(self):
+        from query import example_data
+        for key, name in [("qwen","Q"), ("gemma","G")]:
+            rows, _ = example_data(key)
+            self.assertEqual({(r["models"],r["count"]) for r in rows}, {(name,"60")})
+            self.assertEqual([r["method"] for r in rows],[f"S{i}" for i in range(1,8)])
+        variants = example_data("add")[0]
+        self.assertEqual(Counter(r["labels"] for r in variants),{"primary_replace":2,"primary_add|add_D":2})
+        for row in variants:
+            self.assertEqual(int(row["after"])-int(row["before"]),int(row["gain"])-int(row["loss"]))
+        self.assertEqual(sum(int(x["frames"]) for x in example_data("grid")[0]),432)
+        reuse = {(x["left"],x["right"]): x for x in example_data("reuse")[0]}
+        self.assertEqual(reuse["011","012"]["crops"],"225")
+        self.assertEqual(reuse["tum-q03","tum-all"]["rgbs"],"181")
+        self.assertEqual([r["series"] for r in example_data("history")[0]],[f"{n:03}" for n in range(1,17)])
+
     def test_cli(self):
         def cli(*args):
             stream = io.StringIO()
