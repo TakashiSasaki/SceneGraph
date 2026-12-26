@@ -145,11 +145,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,171|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,367|
 |[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|49|113|826|
 
 ## 収録範囲
 
-[収録した版 d26140ca](https://github.com/TakashiSasaki/SceneGraph/tree/d26140caa4a81d3a5d411e7058b087acb6fee8d2) の `experiments/` と `reproduce/` の全 31,797 ファイル、うち 593 文書。[分析用の表・資料](tables.tsv)は 627 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 1e7541c7](https://github.com/TakashiSasaki/SceneGraph/tree/1e7541c79b995d4a9cc1276b6ee19854749eacb3) の `experiments/` と `reproduce/` の全 31,993 ファイル、うち 593 文書。[分析用の表・資料](tables.tsv)は 627 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
