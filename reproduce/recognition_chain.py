@@ -24,7 +24,7 @@ RUNS = {"scene-v1":("independent",36), "storage-v1":("storage",54),
 EARLIER = {"tum-pilot-v1":("tum",6), "book-common-v1":("books",8), "rack-common-v1":("racks",6),
            "nested-v1":("nested",30)}
 BASE_RUNS = {"render-v1":("render3d",138), "extra-views-v1":("render3d-extra",54)}
-KNOWN = {**EARLIER,**RUNS,**BASE_RUNS}
+KNOWN = {**EARLIER,**RUNS,**BASE_RUNS,"public-v1":("public",38)}
 DINO = [c for c in r.BASE if c.startswith("R2")]
 EXPORTED = ("id","clip_id","frame_id","time_s","t_ms","sha256")
 

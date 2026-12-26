@@ -235,7 +235,7 @@ def changes(groups,inputs):
     return changes
 
 
-def matching(condition, data, images, truth, qs, absent):
+def matching(condition, data, images, truth, qs, absent, *, compare_release=True):
     caption=condition.startswith("R0-")
     frame_stats=[]
     by_question=[]
@@ -320,7 +320,7 @@ def matching(condition, data, images, truth, qs, absent):
           top1=score(pos,"hit1"),top3=score(pos,"hit3"),any_hit=score(pos,"hit_any"),
           absent=len(neg),absent_return=sum(r["returned"] for r in neg),
           unchecked_return=sum(r["returned"] for r in by_question if r["case"]=="unchecked"))
-    if condition in CONDITIONS["public-v1"]:
+    if compare_release and condition in CONDITIONS["public-v1"]:
         original=read(PRIOR)["summary"][condition]
         i4=original["search"]["I4"]
         probe=original["positive_probes"]
@@ -364,13 +364,13 @@ def diffs(left,right,a,b):
         yield from comparison(left,right,qa,qb,["question"],metrics)
 
 
-def compute(input_rows,expected,gold,pairs):
+def compute(input_rows,expected,gold,pairs,*,compare_release=True):
     data=validate(input_rows,expected)
     images=photos()
     qs=questions()
     truth=gold["boxes"]
     check(len(unique(truth,"unit_id"))==626 and gold["absent"]==read(LABELS)["negatives"],"source counts")
-    groups={k:matching(k,data,images,truth,qs,gold["absent"]) for k in expected}
+    groups={k:matching(k,data,images,truth,qs,gold["absent"],compare_release=compare_release) for k in expected}
     summaries=[r[0] for r in groups.values()]
     detail=[row for left,right in pairs for row in diffs(left,right,groups[left],groups[right])]
     files={"methods.tsv":tsv(summaries),"pairs.tsv":tsv(detail)}

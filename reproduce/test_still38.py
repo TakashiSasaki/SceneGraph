@@ -107,5 +107,79 @@ class Scores(unittest.TestCase):
             view.load_group(data,s.DATA/"detectors",["R2-D"])
 
 
+    def test_inference_entry(self):
+        import sys
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import repeat_still38 as repeat
+        import recognition
+        import extended
+        import infer
+        for invalid in ("../outside","name/here","Upper","", "x"*25):
+            with self.assertRaises(ValueError):
+                repeat.labels(invalid)
+        self.assertEqual(len(repeat.ALL_PAIRS),78)
+        arguments=[]
+        fake=SimpleNamespace(cuda=SimpleNamespace(is_available=lambda:True))
+        with patch.dict(sys.modules,torch=fake),patch.object(infer,"portable") as portable, \
+             patch.object(repeat,"inputs"),patch.object(recognition,"run",side_effect=arguments.append), \
+             patch.object(extended,"run",side_effect=arguments.append):
+            for step in repeat.STEPS:
+                repeat.regenerate("check99",step)
+        self.assertEqual(portable.call_count,4)
+        self.assertEqual([(a.dataset,a.selection)for a in arguments],[("public","all")]*4)
+        self.assertEqual([a.run for a in arguments],["repeat-public-check99-"+s for s in
+                         ("base","single","tile","base")])
+        self.assertEqual([a.stages if hasattr(a,"stages") else a.mode for a in arguments],
+                         [["D"],"single","tile",["Q","G"]])
+
+    def test_fixed_vocabulary(self):
+        import still_strata as strata
+        import csv
+        import io
+        docs=strata.summary()
+        def rows(name):
+            return list(csv.DictReader(io.StringIO(docs[name+".tsv"].decode()),delimiter="\t"))
+        units=rows("units")
+        self.assertEqual(Counter(v["available"]for v in units),{"yes":268,"no":358})
+        self.assertEqual(len({r["name"] for r in units if r["available"]=="yes"}),12)
+        self.assertEqual(len(rows("by-class")),11*63)
+        self.assertEqual(len(rows("by-target")),11*10)
+        for r in rows("strata"):
+            if r["group"]=="outside_vocab":
+                self.assertEqual(r["named"],"0")
+        for r in rows("by-target"):
+            self.assertEqual(sum(int(r[k]) for k in ("positive","absent","unchecked")),38)
+        for r in rows("stages"):
+            self.assertEqual(sum(int(r[k])for k in ("failed","no_nodes","no_return","no_overlap",
+                                                    "later","top3_only","top1")),42)
+        rack,=[x for x in rows("paths") if x["condition"]=="R2-D" and
+               x["question"]=="still_25d2f50cc91acc29-q02"]
+        self.assertEqual([rack[k]for k in ("label_raw","detection_name","search_name","named","first")],
+                         ["rack","rack","棚","0","1"])
+
+    def test_direct(self):
+        import still_strata as strata
+        direct=s.DATA/"direct"
+        self.assertEqual(len(view.table(direct,"against-dino.tsv")),132)
+        self.assertEqual(len(view.table(direct,"pairs.tsv")),6)
+        questions=view.table(direct,"queries.tsv.gz")
+        self.assertEqual(len(questions),1520)
+        captions=[r for r in questions if r["level"]=="I0"]
+        self.assertEqual(len(captions),760)
+        self.assertTrue(all(v["hit1"]=="-" for v in captions))
+        methods=view.table(direct,"methods.tsv")
+        r,=[r for r in methods if r["condition"]=="R1-Q"]
+        self.assertEqual((r["ok"],r["events"],r["top1"]),("38","0","0"))
+        phases=view.table(direct,"versions.tsv")
+        self.assertEqual(Counter(x["phase"]for x in phases),{"existing":252,"additional":132})
+        tables=strata.summary(direct=True)
+        self.assertEqual(len(tables["paths.tsv"].splitlines()),42*13+1)
+        self.assertEqual(len(tables["by-target.tsv"].splitlines()),10*15+1)
+        payload=view.media(False)
+        view.load_group(payload,direct,s.DIRECT)
+        self.assertEqual(len(payload["summary"]),4)
+
+
 if __name__=="__main__":
     unittest.main()
