@@ -59,6 +59,57 @@ class EgoLookup(unittest.TestCase):
 
 
 class Regeneration(unittest.TestCase):
+    def test_detector_exits_before_language_models(self):
+        import repeat_pilots as cli
+        from unittest.mock import patch
+        with patch.object(cli.subprocess,"run")as runner:
+            cli.generate("trial","diagrams",cli.ORDER)
+        self.assertEqual(runner.call_count,2)
+        first,second=runner.call_args_list
+        self.assertEqual(first.args[0][-5:],["run","trial","diagrams","prepare","D"])
+        self.assertEqual(second.args[0][-7:],["run","trial","diagrams","Q","G","verifyQ","verifyG"])
+        for cmd in first,second:
+            self.assertTrue(cmd.kwargs["check"])
+            self.assertEqual(cmd.kwargs["cwd"],cli.d.ROOT)
+        with patch.object(cli.subprocess,"run",side_effect=cli.subprocess.CalledProcessError(1,["child"]))as run:
+            self.assertRaises(cli.subprocess.CalledProcessError,cli.generate,"trial","ego",cli.ORDER)
+            self.assertEqual(run.call_count,1)
+        for stages in (("prepare","D"),("D",),("Q","G","verifyQ","verifyG")):
+            self.assertEqual(cli.batches(stages),(stages,))
+
+    def test_underlying_guard_without_loading_models(self):
+        import repeat_pilots as cli
+        from contextlib import nullcontext
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from io import StringIO
+        from contextlib import redirect_stdout
+        from argparse import Namespace
+        m=cli.model
+        class Fixed:
+            parent=m.HERE.parent
+            def __init__(self,root):
+                self.root=root
+            def __truediv__(self,key):
+                if key!="runs":
+                    raise ValueError(key)
+                return self.root/key
+        actual=[]
+        def process(j,source,stage):
+            actual.append(stage)
+        with TemporaryDirectory()as temp,patch.object(m,"HERE",Fixed(Path(temp))), \
+                patch.object(m,"ROOT",Path(temp)),patch.object(m,"sources",return_value=[self._sample()]), \
+                patch.object(m,"check_model_files",return_value={}),patch.object(m,"monitor",return_value=nullcontext()), \
+                patch.object(m,"process",side_effect=process),patch.object(m,"export",return_value=None),redirect_stdout(StringIO()):
+            for batch in cli.batches(cli.ORDER):
+                m.run(Namespace(run="pilot-boundary",selection="pilot",dataset="ego",stages=list(batch)))
+        self.assertEqual(tuple(actual),cli.ORDER)
+
+    @staticmethod
+    def _sample():
+        return dict(id="frame001",sha256="a"*64)
+
     def test_recipe(self):
         import repeat_pilots as cli
         from unittest.mock import Mock,patch
@@ -70,13 +121,13 @@ class Regeneration(unittest.TestCase):
              patch.object(cli,"inputs"),patch.object(cli.trajectory,"run")as timeline, \
              patch.object(cli.model,"run")as predict:
             for k in cli.RUNS:
-                cli.generate("check-4",k,cli.ORDER)
+                cli.generate("check-4",k,cli.ORDER[2:])
         self.assertEqual([r.args[0].dataset for r in predict.call_args_list],["synthetic","ego"])
         self.assertEqual([r.args[0].run for r in predict.call_args_list],
                          ["repeat-diagrams-check-4","repeat-ego-check-4"])
         self.assertEqual(timeline.call_args.args[0].sampling,"anchor")
         self.assertEqual(timeline.call_args.args[0].clip,b.CLIP)
-        self.assertEqual(timeline.call_args.args[0].stages,list(cli.ORDER))
+        self.assertEqual(timeline.call_args.args[0].stages,list(cli.ORDER[2:]))
         for bad in ("../d",".","c:/dir","A","q"*30):
             self.assertRaises(Exception,cli.labels,bad)
         for invalid in (["D","D"],["verifyQ","Q"],["test"],[]):

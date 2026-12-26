@@ -70,11 +70,15 @@ $p = '.venv\Scripts\python.exe'
 & $gpu -B -X utf8 reproduce/models.py D Q G runtime
 & $gpu -B -X utf8 reproduce/repeat_pilots.py inputs
 foreach ($sample in 'diagrams', 'ego', 'anchors') {
-    & $gpu -B -X utf8 reproduce/repeat_pilots.py run sample01 $sample
+    & $gpu -B -X utf8 reproduce/repeat_pilots.py run sample01 $sample prepare D
+    if ($LASTEXITCODE) { throw "Failed to detect $sample" }
+    & $gpu -B -X utf8 reproduce/repeat_pilots.py run sample01 $sample Q G verifyQ verifyG
     if ($LASTEXITCODE) { throw "Failed to infer $sample" }
 }
 & $gpu -B -X utf8 reproduce/repeat_pilots.py score sample01
 ```
+
+検出器はそのプロセスの最後で動かす必要があります。上の2コマンドに分けた書き方は公開当初のタグでも使えます。修正版は段階を省略した場合もこの2組に分割し、先の実行が失敗した場合はそこで止まります。
 
 別の実行名を使う場合は `sample01` を小文字の英字で始まる24文字以内の英数字・ハイフンに置き換えてください。結果は `experiments/016/runs/repeat-<sample>-sample01`、出力の照合値と採点は `.local/reports/pilots/sample01` に分かれます。同じ名前で再開できます。写真の検出、記述と直接生成、候補再確認を試行単位で続けて実行するため、初回の実験とは処理順や起動回数が異なる場合があります。実写の埋め込み順位は手順2の保存ベクトルを使った検証に限ります。
 

@@ -1,5 +1,7 @@
 # 実験016　物品と収納先の向き・実写の検索順位・過去の記録の効果
 
+**GPUで別の推論を行う場合の訂正**　このタグでは段階を省略せず、各試行で `run sample01 $sample prepare D`、続いて別プロセスで `run sample01 $sample Q G verifyQ verifyG` を実行してください。[修正済みのコマンド](https://github.com/TakashiSasaki/SceneGraph/blob/master/reproduce/PILOTS.md)を掲載しました。保存データを使う手順1・2には影響しません。
+
 [図と矢印を重ねた比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/evidence-pilots-20261227/reproduce/inventory/diagrams/view.html) ｜ [追試の3段階](https://github.com/TakashiSasaki/SceneGraph/blob/evidence-pilots-20261227/reproduce/PILOTS.md) ｜ [ファイル数と照合値](https://github.com/TakashiSasaki/SceneGraph/blob/evidence-pilots-20261227/reproduce/assets.json)
 
 - [合成図8枚](https://github.com/TakashiSasaki/SceneGraph/blob/evidence-pilots-20261227/reproduce/inventory/diagrams/README.md)の194物品を枠と親子関係で照合。物品と親の両方に候補枠があっても矢印が逆の例を確認できます。

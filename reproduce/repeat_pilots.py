@@ -1,5 +1,8 @@
 """Run the registered three eight-frame samples under new IDs, then compare on identical scoring rules."""
 import argparse
+from pathlib import Path
+import subprocess
+import sys
 import re
 from unittest.mock import patch
 
@@ -49,13 +52,28 @@ def schedule(label,which,stages):
     return args
 
 
+def batches(stages):
+    """The detector must be the last stage of its interpreter. Release its CUDA context before Q/G."""
+    stages=tuple(stages)
+    if "D" in stages and stages[-1]!="D":
+        pos=stages.index("D")+1
+        return (stages[:pos],stages[pos:])
+    return (stages,)
+
+
 def generate(label,which,stages):
+    args=schedule(label,which,stages)
+    batches_to_run=batches(args.stages)
+    if len(batches_to_run)>1:
+        for part in batches_to_run:
+            subprocess.run([sys.executable,"-B","-X","utf8",str(Path(__file__).resolve()),
+                            "run",label,which,*part],cwd=d.ROOT,check=True)
+        return
     import infer
     import torch
     check(torch.cuda.is_available(),"generation requires a CUDA environment")
     infer.portable()
     inputs()
-    args=schedule(label,which,stages)
     if which=="anchors":
         trajectory.run(args)
     else:
