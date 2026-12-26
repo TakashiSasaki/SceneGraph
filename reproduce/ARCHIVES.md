@@ -20,6 +20,8 @@
 
 2026年12月26日、[合成8場面の基本144枚と追加54視点](releases/evidence-render-direct-20261226.md)を追加。[再計算](inventory/render-v1/README.md)に使う7 ZIPは220,613,647バイト。全23リリースの117 ZIPは17,043,542,932バイトです。索引1,446,959件の重複2,930件を除くと1,444,029ファイル、40,619,540,602バイトになります。
 
+2026年12月26日、[開封の30コマと認識記録](releases/evidence-nested-20261226.md)を追加。全24リリースの120 ZIPは17,062,200,656バイトです。索引1,448,566件の重複2,930件を除くと1,445,636ファイル、40,643,142,504バイトになります。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -60,6 +62,7 @@
 |入れ子収納、Gemmaの初期分割あり・再分割2段・0.20|[evidence-g12-20-20261224](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-20-20261224)|`scope-grid-G-t1-d2-b20-v1`|[合成6枚の物体、関係、打ち切りと空欄を検算](releases/evidence-g12-20-20261224.md)|
 |入れ子収納、Gemmaの初期分割あり・再分割2段・0.30|[evidence-g12-30-20261225](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-30-20261225)|`scope-grid-G-t1-d2-b30-v1`|[全景・局所の2条件を検算](releases/evidence-g12-30-20261225.md)|
 |出力順44通りとGemmaの品名の反復|[evidence-field-order-20261226](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-field-order-20261226)|`dev40 field-order`、`first-retry`|[生応答からの検算](releases/evidence-field-order-20261226.md)|
+|開封画像30枚と16条件の認識記録|[evidence-nested-20261226](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-nested-20261226)|`016-nested 016-nested-logs`|[検出・グラフ・検索と同点の扱いを検算](NESTED.md)|
 
 ## 最初に1枚を試す
 

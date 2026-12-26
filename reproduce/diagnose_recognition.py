@@ -25,7 +25,7 @@ def model_of(condition):
 
 def run_path(name):
     require(re.fullmatch(r"[a-z0-9][a-z0-9-]{1,63}",name),"unexpected run")
-    parent = BASE/"independent_media/scene_probe" if name=="scene-v1" else BASE
+    parent = BASE/{"scene-v1":"independent_media/scene_probe", "nested-v1":"nested_media"}.get(name,".")
     path = parent/"runs"/name
     require(path==path.resolve(),"redirected run")
     return path

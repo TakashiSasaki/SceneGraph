@@ -1,4 +1,12 @@
 """Reviewed run and image directories outside the main 015 / 016 run trees."""
+NESTED_FRAMES = "experiments/016/nested_media/.local/frames/"
+NESTED_RUN = "experiments/016/nested_media/runs/nested-v1/"
+NESTED_RECORD = (
+    r"(?:(?:manifest|summary)\.json|(?:checks|artifacts|attempts|conditions|sources|gpu|model|"
+    r"tasks|predictions)\.jsonl|recipe/recognition\.py|"
+    r"servers/[QG]-[a-f0-9]{12}/(?:(?:start|stop|ready|props)\.json|server\.log)|"
+    r"raw/([a-f0-9]{2})/\1[a-f0-9]{30}/(?:input\.json|output\.json|response\.bin|raw\.npz))"
+)
 RECOGNITION = ".local/recognition-016/runs/"
 RECOGNITION_FILES = (
     r"(?:(?:scene-v1|storage-v1|household-common-v1|render-pilot-v1|render-v1|extra-views-v1)/"
@@ -103,7 +111,7 @@ def render_views():
 
 RENDER_VIEWS = tuple(render_views())
 ALLOWED = (
-    *LOOKUP_FILES, *RENDER_VIEWS,
+    *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",
     ".local/data/household016/sources/LICENSE",

@@ -13,7 +13,8 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import ALLOWED, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS
+from evidence_layout import (ALLOWED, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
+                             NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -105,6 +106,10 @@ def destination(root, name):
     if name.startswith("experiments/016/perception_valid/media/.local/frames/"):
         require(re.fullmatch(r"video_[0-9]+_[0-9]{6}\.jpg",path.name) and parts[-2]=="frames"
                 and len(parts)==7,"unexpected validation frame")
+    if name.startswith(NESTED_FRAMES):
+        require(re.fullmatch(r"n0[1-3]_[0-9]{8}\.png",name[len(NESTED_FRAMES):]),"unexpected unboxing frame")
+    if name.startswith(NESTED_RUN):
+        require(re.fullmatch(NESTED_RECORD,name[len(NESTED_RUN):]),"unexpected unboxing record")
     if name.startswith(RENDER_VIEWS):
         require(name in RENDER_VIEWS,"unexpected view attachment")
     if name.startswith(LOOKUP_FILES):

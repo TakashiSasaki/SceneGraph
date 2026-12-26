@@ -51,6 +51,21 @@ class Archive(unittest.TestCase):
         self.assertEqual((self.root/two).read_bytes(),b"local work")
         self.assertEqual((self.root/one).read_bytes(),DATA)
 
+    def test_unboxing_files(self):
+        run = restore.NESTED_RUN
+        frames = restore.NESTED_FRAMES
+        good = ("n01_00000150.png","n03_00000000.png")
+        record = "raw/ab/ab"+"c"*30+"/raw.npz"
+        for key in [frames+x for x in good]+[run+"servers/G-012345abcabc/server.log",
+                                            run+"recipe/recognition.py",run+record]:
+            self.assertEqual(restore.destination(self.root,key),self.root/key)
+        for name in (frames+"n10_00000150.png",frames+"sub/"+good[0],frames+"n01_0000015.png",
+                     frames+"n02_00000150.jpg",run+"recipe/other.py",run+"servers/X-012345abcabc/start.json",
+                     run+"raw/00/"+record[7:],run+record[:-3]+"png",run+"extra/raw.npz",
+                     run.replace("/nested-v1/","/nested-v2/")+"manifest.json"):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                restore.destination(self.root,name)
+
     def test_paths(self):
         for name in ("../x.json", ".git/config", "README.md", "C:/outside.json",
                      PREFIX+"../outside.json",PREFIX+"file:ads",PREFIX+"a\\.git",

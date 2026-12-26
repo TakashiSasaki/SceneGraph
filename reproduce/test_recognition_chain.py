@@ -13,6 +13,23 @@ OTHER = dict(id="n8",label="cup",bbox=[.1,.2,.7,.8])
 
 
 class PoolTests(unittest.TestCase):
+    def test_unboxing_completion(self):
+        import nested_archive as study
+        self.assertEqual(c.audit.run_path("nested-v1"),study.RUN)
+        self.assertEqual(c.KNOWN["nested-v1"],("nested",30))
+        counts = dict(ok=373,invalid=15,truncated=17,upstream_failed=75)
+        predictions = [{"outcome":k} for k,n in counts.items() for _ in range(n)]
+        summary = dict(run_id="nested-v1",first_open=None,logical_tasks=630,attempts=555,attempt_ends=555,
+                       states=dict(finished=555,upstream_failed=75),
+                       outcomes=dict(ok=523,invalid=15,truncated=17,pending=75))
+        study.terminal(summary,predictions)
+        with self.assertRaises(ValueError):
+            study.terminal(dict(summary,first_open="Q/image"),predictions)
+        with self.assertRaises(ValueError):
+            study.terminal(summary,predictions[:-75])
+        with self.assertRaises(ValueError):
+            study.terminal(summary,predictions[:-1]+[dict(outcome="pending")])
+
     def test_direct(self):
         for name in c.audit.DIRECT:
             spec = c.input_for(name,SRC,[])
