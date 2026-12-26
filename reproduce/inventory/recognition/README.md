@@ -60,3 +60,23 @@ $p = '.venv/Scripts/python.exe'
 ~~~
 
 保存対象は指定した範囲で確定済みの試行。実行中の照会には `--report` を付けず、未着手と実行中をまとめて `pending` に残す。後続の併用では候補なし、再利用、前段の失敗などもモデルの生応答と別に数える。
+
+## 併用を始める前の所要時間の見積もり
+
+2026年12月26日14時21分 JST に予測を保存。**1枚につき8条件を登録しても、8回ともモデルを呼ぶとは限らない。** R3 は DINO、R4 は同じモデルの R1 と DINO、R6 は両モデルの R1 を要求し、withD では DINO も使う。どれかが失敗したら前段欠損。すべて有効で全親の物品数がゼロなら候補なし。1件でもあれば、併合の先頭は必ず残る。応答が空になるかどうかは別の問題として残る。
+
+|対象と事前の予測|登録|前段欠損|候補なし|Qwenの呼び出し対象|Gemmaの呼び出し対象|応答待ちの試算|
+|---|---:|---:|---:|---:|---:|---:|
+|[実写36枚](estimates/scene-v1/calls.tsv)|288|95|5|103|85|45.8分|
+|[家庭用品24枚](estimates/household-common-v1/calls.tsv)|192|95|0|48|49|24.0分|
+
+- 所要時間には[既存4実行の試行記録](reference/tasks.tsv)から、実写 TUM 6枚、3Dの6枚、本8枚、棚6枚の R3・R4・R6 系の実測を利用。計208条件のうち前段の失敗81件を除いた127応答は Qwen 66件で平均12.51秒、Gemma 61件で平均17.16秒。形式不正の応答も時間に含む。全体の231応答には単体104件も含む。
+- 登録に対して何度実際に呼ばれたかは再利用、失敗と再試行で変わり得る。画像や入力候補数の違い、サーバー準備、台帳の書込み、集計時間は上の試算に反映していない。終端でも前段が失敗した結果は検索評価の分母から外さない。 `summary.json` の `outcomes.pending` には前段欠損も入るため、実行待ちの有無は `states` と `first_open` で確認する。
+- [計算手順](../../verification_load.py)は各画像について単体2方式とDINOの出力だけを読み、質問、正解や併用の成績を使わずに分岐を決める。処理時間の予測に使用した26枚のデータと、これから測る対象の母集団は別に集計する。
+
+~~~powershell
+py -3.12 -B -X utf8 -S reproduce/verification_load.py scene-v1 household-common-v1
+py -3.12 -B -X utf8 -S reproduce/test_verification_load.py
+& $p -B -X utf8 reproduce/replay_recognition.py reproduce/inventory/recognition/reference
+& $p -B -X utf8 reproduce/test_recognition_chain.py
+~~~

@@ -7,7 +7,7 @@ import re
 import shutil
 
 import recognition_chain as chain
-from build_evidence import ROOT, OUT, journals, artifacts, make, plain, rows, require, sha
+from build_evidence import ROOT, OUT, journals, artifacts, make, plain, require, sha
 from extend_evidence import closed_logs, extend, read
 from restore import catalog, destination, restore
 
@@ -30,7 +30,8 @@ def search_files(folder,pixels):
 def verify(folder,pixels,offline):
     chain.replay(folder,pixels=pixels,offline=offline)
     servers = list((folder/"servers").glob("*/stop.json"))
-    require(len(servers)==4 and Counter(p.parent.name[0] for p in servers)=={"Q":2,"G":2},
+    n = 3 if folder.name=="render-pilot-v1" else 2
+    require(len(servers)==2*n and Counter(p.parent.name[0] for p in servers)=={"Q":n,"G":n},
             "missing or extra server sessions")
     if folder.name=="scene-v1":
         search_files(folder,pixels)

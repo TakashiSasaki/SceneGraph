@@ -20,7 +20,9 @@ import reconstruct
 
 SNAPSHOTS = ROOT/".local/recognition-016/runs"
 RUNS = {"scene-v1":("independent",36), "storage-v1":("storage",54),
-        "household-common-v1":("ycb-video",24)}
+        "household-common-v1":("ycb-video",24), "render-pilot-v1":("render3d",6)}
+EARLIER = {"tum-pilot-v1":("tum",6), "book-common-v1":("books",8), "rack-common-v1":("racks",6)}
+KNOWN = {**EARLIER,**RUNS}
 DINO = [c for c in r.BASE if c.startswith("R2")]
 EXPORTED = ("id","clip_id","frame_id","time_s","t_ms","sha256")
 
@@ -51,7 +53,7 @@ def journal(folder,base):
     cfg = meta["config"]
     images = cfg["sources"]
     count = len(images)
-    require(name in RUNS and meta["run_id"]==name and (cfg["dataset"],count)==RUNS[name]
+    require(name in KNOWN and meta["run_id"]==name and (cfg["dataset"],count)==KNOWN[name]
             and len({x["id"] for x in images})==count and digest(cfg)==meta["config_sha256"]
             and cfg["conditions"]==r.CONDITIONS and cfg["queries"]==r.VOCAB,"wrong selection or settings")
     common = dict(run_id=name,schema_version=meta["schema_version"])
@@ -228,12 +230,12 @@ def replay(folder,base=False,pixels=False,offline=False):
 
 if __name__=="__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("runs",nargs="+",choices=tuple(RUNS))
+    cli.add_argument("runs",nargs="+",choices=tuple(KNOWN))
     cli.add_argument("--offline",action="store_true",help="require cached detector tokenizer")
     cli.add_argument("--pixels",action="store_true",help="also reconstruct serialized image requests")
     cli.add_argument("--original",action="store_true",help="use the original local journals")
     cli.add_argument("--base-only",action="store_true",help="only DINO and individual model stages")
     opts = cli.parse_args()
     for name in opts.runs:
-        replay(audit.run_path(name) if opts.original else SNAPSHOTS/name,
+        replay(audit.run_path(name) if opts.original or name in EARLIER else SNAPSHOTS/name,
                opts.base_only,opts.pixels,opts.offline)

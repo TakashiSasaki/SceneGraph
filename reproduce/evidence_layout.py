@@ -1,7 +1,7 @@
 """Reviewed run and image directories outside the main 015 / 016 run trees."""
 RECOGNITION = ".local/recognition-016/runs/"
 RECOGNITION_FILES = (
-    r"(?:(?:scene-v1|storage-v1|household-common-v1)/"
+    r"(?:(?:scene-v1|storage-v1|household-common-v1|render-pilot-v1)/"
     r"(?:(?:manifest|sampling|summary)\.json|(?:checks|artifacts|attempts|conditions|sources|gpu|model|"
     r"tasks|predictions)\.jsonl|recipe/recognition\.py|"
     r"servers/[QG]-[a-f0-9]{12}/(?:(?:start|stop|ready|props)\.json|server\.log)|"
