@@ -10,6 +10,7 @@
 
 |確かめたいこと|使う記録と手順|
 |---|---|
+|写真を別の角度から追加すると何が見つかるか|[合成8場面144枚の単体比較と追加54視点](reproduce/inventory/render-v1/README.md)。同じ240問で6方式を比較し、物品と収納経路を別に採点。|
 |DINOの候補をQwenやGemmaが確認すると品物を探しやすくなるか|[実写の物体枠と商品検索](reproduce/inventory/household-v1/README.md)、[収納の最終目撃](reproduce/inventory/storage-v1/README.md)、[生の応答と検索順位の検算](reproduce/RECOGNITION.md)|
 |録画の候補を絞ると見つかるか|[公開動画11本・3,089枚・36問の結果](reproduce/cases/probes/RESULTS.md)。[動画なし約40.9 MiBで追試する](reproduce/cases/probes/README.md)|
 |「箱を最後に見た場所」などを時刻を指定して探せるか|[3,349件をGitから検索する](reproduce/cases/finder/README.md)。根拠画像181枚と、配布元から29映像を復元する手順も用意|

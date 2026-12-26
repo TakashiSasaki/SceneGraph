@@ -97,3 +97,47 @@ py -3.12 -B -X utf8 -S reproduce/render_observations.py --dino-only
 py -3.12 -B -X utf8 -S reproduce/render_queries.py
 py -3.12 -B -X utf8 -S reproduce/render_observations.py --primary-only
 ~~~
+
+## 別の角度から54枚を追加した場合
+
+[各時点の可視性と対応](supplementary.tsv) ｜ [単体の全明細](../../../experiments/016/measurements/extra-views-all-7f58a231.json) ｜ [DINOの全明細](../../../experiments/016/measurements/extra-views-all-81073566.json)
+
+各時点で、同じ品が一度でも条件を満たすかを数える。矢印の左は元の2視点、右は追加視点を含む結果。分母は写っていない物も含む台本上の物品。種類も一致の列では、種類一致を要求して位置を対応し直す。T0とT2の物品には重複がある。撮影方向だけを変える間は物を動かしていない。
+
+|場面 / 物品数|画素あり|Qwen 位置|Qwen 種類も一致|Gemma 位置|Gemma 種類も一致|DINO 0.30 位置|DINO 0.30 種類も一致|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|倉庫 初回 / 105|42→105|8→45|4→16|6→11|0→0|26→101|0→0|
+|倉庫 最後 / 105|42→105|8→52|4→18|0→0|0→0|29→101|0→0|
+|入れ子 初回 / 21|19→21|0→0|0→0|0→0|0→0|15→17|0→0|
+|入れ子 最後 / 21|19→21|0→0|0→0|0→0|0→0|15→17|0→0|
+
+- 倉庫でDINO 0.20を使うと、位置は初回32→103、最後31→103。種類も一致したのは両時点で0→1。別角度で広く見渡せた効果と品名を判断できた効果は異なる。
+- 追加54枚のQwenは直接の生成43件が正常で、そのうち28件は空。物体150件、採用した関係は0本。上限終了11件にはすべて自己参照があった。Gemmaは正常1件、形式不正53件。53件すべてで空の物品名があり、そのうち44件では全物品名が空だった。[画像別の記録](../recognition/render-extra/tasks.tsv)と[生応答](../recognition/render-extra/responses.jsonl.gz)は基本138枚と追加54枚。残りの[予備6枚](../recognition/reference/tasks.tsv)と合わせて読む。
+- 次に予定している併用は、[基本の残り131枚](../recognition/estimates/render-v1/calls.tsv)で1,048件のうち439件、[追加54枚](../recognition/estimates/extra-views-v1/calls.tsv)で432件のうち156件に推論が必要と予測した。前段失敗で残りの呼び出しは生じない見込み。単体の結果に予測件数を加算しない。
+
+### 画像・検出配列・生応答から検算する
+
+[この段階の配布版](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-direct-20261226)を固定して使う場合は、[軽量取得の手順1と2](../../MINIMAL.md)でクローン時に `--branch evidence-render-direct-20261226` を指定する。Windows、PowerShell、Python 3.12用。フルクローンでは先頭2行を省く。
+
+~~~powershell
+$lists = 'sparse-render','sparse-perception'
+$lists | ForEach-Object { Get-Content -Encoding ascii "reproduce/$_.txt" } | git sparse-checkout add --stdin
+$p = '.venv/Scripts/python.exe'
+& $p -m pip install -r reproduce/perception.txt
+& $p -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0+cpu torchvision==0.21.0+cpu
+$packs = @('render','016-snapshot-render-pilot-v1','016-render-direct',
+           '016-snapshot-render-v1-logs','016-snapshot-extra-views-v1-logs')
+& $p -B -X utf8 -S reproduce/estimate.py @packs
+& $p -B -X utf8 -S reproduce/restore.py --link @packs
+& $p -B -X utf8 -S reproduce/restore.py --offline --verify @packs
+& $p -B -X utf8 reproduce/render_direct.py
+& $p -B -X utf8 -S reproduce/render_queries.py --source
+& $p -B -X utf8 -S reproduce/render_observations.py
+& $p -B -X utf8 -S reproduce/verification_load.py render-v1 extra-views-v1 --source
+& $p -B -X utf8 -S reproduce/diagnose_recognition.py --table-only --report reproduce/inventory/recognition/render-extra
+& $p -B -X utf8 reproduce/replay_recognition.py reproduce/inventory/recognition/render-extra
+~~~
+
+- 入力は基本144枚、追加54枚のカラー画像、可視マスク、台本。浮動小数点の中間画像（EXR）とモデル重みは不要。初回だけDINOのトークナイザーを取得し、その後は `render_direct.py --offline` を使える。
+- 記録の復元先は `.local/recognition-016/runs`。初めの6枚は既存の `016-snapshot-render-pilot-v1` を参照。残り138枚と追加54枚は直接生成が終わった時点を使う。先に処理された7枚の併用記録を含むが、今回の6方式の採点には加えない。
+- 各画像のDINOの5組の出力、VLMの依頼内容・送信画像・生応答、グラフの復号、マスクとの対応、追加視点を加えたときの変化、検索順位・採点までを調べる。モデルを再度読み込んで同じ文が返ることを検証する手順とは区別する。
