@@ -26,6 +26,8 @@
 
 2026年12月26日、[実験015・016の診断10実行](releases/evidence-diagnostics-20261226.md)を追加。全26リリースの137 ZIPは17,380,133,055バイトです。索引1,465,552件の重複2,936件を除くと1,462,616ファイル、41,078,975,421バイトになります。
 
+2026年12月27日、[実験016の途中の記録8実行](releases/evidence-checkpoints-20261227.md)を追加。全27リリースの144 ZIPは17,535,358,032バイトです。索引1,473,460件の重複2,936件を除くと1,470,524ファイル、41,273,315,175バイトになります。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -69,6 +71,7 @@
 |開封画像30枚と16条件の認識記録|[evidence-nested-20261226](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-nested-20261226)|`016-nested 016-nested-logs`|[検出・グラフ・検索と同点の扱いを検算](NESTED.md)|
 |箱と机の再検索・生成設定の反復|[evidence-requery-20261226](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-requery-20261226)|`016-requery 016-repeat 016-requery-media`|[入力・生応答・候補・失敗](inventory/requery/README.md) ／ [室内の6枚で対照を追試](STAGES.md)|
 |正解枠・回答上限・候補列挙・出力順・引用指示|[evidence-diagnostics-20261226](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-diagnostics-20261226)|`diagnostics` ／ ログは `diagnostics-logs`|[1,538試行を個別に追う](EXTRA_RUNS.md)|
+|台本、合成DINO、実写初回、先頭コマ、旧登録|[evidence-checkpoints-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-checkpoints-20261227)|`checkpoints` ／ ログは `016-checkpoint-logs`|[出力済みと未出力を分ける](inventory/checkpoints/README.md)|
 
 ## 最初に1枚を試す
 
