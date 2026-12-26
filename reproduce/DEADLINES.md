@@ -101,12 +101,12 @@ $inputSets = '016-inventory','016-requery-media','k2-videos-tum','k2-detector-tu
 
 ## 入力の重複と順位の変化を分けて調べる
 
-先行3収録を対象に、保存した画像候補と観測記録から各条件で必要な入力を組み直し、登録した処理計画とハッシュを照合します。モデルの重みや写真の復元は不要です。上記の実行環境で以下を実行します。
+先行3収録を対象に、保存した画像候補と観測記録から各条件で必要な入力を組み直し、登録した処理計画とハッシュを照合します。モデルの重みや写真の復元は不要です。この節には先行3本を公開した後に追加したスクリプトを使います。新しい場所で第1節の取得手順の `--branch evidence-deadline-first-20261227` を `--branch master` に変え、同じ範囲を部分取得して第1節のライブラリを導入してください。公開時のコードは [b4b88664](https://github.com/TakashiSasaki/SceneGraph/tree/b4b886642a6cba564109bacf8d1659409ff080ce) で確認できます。
 
 ~~~powershell
-python -B -X utf8 reproduce/cut_workload.py --first
-python -B -X utf8 reproduce/cut_reuse.py --first
-python -B -X utf8 reproduce/test_cut_plan.py
+& $p -B -X utf8 reproduce/cut_workload.py --first
+& $p -B -X utf8 reproduce/cut_reuse.py --first
+& $p -B -X utf8 reproduce/test_cut_plan.py
 ~~~
 
 - `--plan-only` を `cut_workload.py` に付けると、検索完了を待たずに検出記録から計算量を見積もれます。範囲指定を外すと14本すべてです。事後の試行台帳との突き合わせは行いません。
