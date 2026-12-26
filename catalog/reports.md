@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 b943c517](https://github.com/TakashiSasaki/SceneGraph/tree/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 fa406112](https://github.com/TakashiSasaki/SceneGraph/tree/fa4061125dfb4e7e5be2f1d59455a0713e1c6e11)
 
-報告・計画・追試の文書382件から806表、本文5,462行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書382件から807表、本文5,468行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -296,7 +296,7 @@ python -X utf8 catalog/query.py --report test-L13
 |[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health)|6|19|単体の直接生成 R1 ／ 単体の説明文 R0 と時間 ほか|
 |[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|5|24|何を同じ条件にするか ／ どの成功を数えるか ほか|
 |[家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition)|3|15|反復を抑えたときに何が残るか ／ TUMの実写6枚 ほか|
-|[実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)|1|4|「箱を最後に見た場所」を質問した後に見る範囲|
+|[実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)|2|10|「箱を最後に見た場所」を質問した後に見る範囲 ／ EgoViz「箱を最後に見た場所」の結果|
 |[実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene)|2|22|1 物体候補から検索まで ／ 2 文字と物体を分けて点検する|
 |[5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage)|1|18|15問で何が返ったか|
 |[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired)|5|30|どの組み合わせで回収できたか ／ DINOで新たに拾えた関係 ほか|

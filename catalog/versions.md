@@ -2,7 +2,7 @@
 
 [カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ [時点別の全記録](runs.tsv) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)
 
-実行記録211件のうち、設定ファイルが同じで収録時点が複数あるものは8組です。最も新しい記録を残すと203件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
+実行記録212件のうち、設定ファイルが同じで収録時点が複数あるものは9組です。最も新しい記録を残すと203件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
 
 最後の記録で共通集計があるものは189件です。共通集計がなくても、配布ZIPから9件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは0件です。
 
@@ -18,7 +18,8 @@
 |`render-v1`|1586 → 1048|2026-12-26 09:38:01|公開済み|[016-snapshot-render-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-direct-20261226)|
 |`scene-v1`|432 → 0|2026-12-26 06:21:49|公開済み|[016-snapshot-scene-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`storage-v1`|648 → 0|2026-12-26 06:45:38|公開済み|[016-snapshot-storage-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
-|`box-requery-v2`|2580 → 210|2026-12-26 12:58:52|手元の集計|[016-inventory](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|
+|`i5-tum-q03-v1`|362 → 262|2026-12-26 13:15:26|手元の集計|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|
+|`box-requery-v2`|2580 → 0|2026-12-26 13:11:26|手元の集計|[016-inventory](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|
 |`ego-pilot-v1`|96 → 64|2026-12-26 10:32:35|手元の集計|[016-observations](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|
 
 ## 共通集計がない場合の読み方

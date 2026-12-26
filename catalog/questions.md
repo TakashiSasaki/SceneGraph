@@ -1,6 +1,6 @@
 # 問いごとの分析手順
 
-[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 b943c517](https://github.com/TakashiSasaki/SceneGraph/tree/b943c517dfb54f0f6769a5f3cec739cf1eaf39e0)
+[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 fa406112](https://github.com/TakashiSasaki/SceneGraph/tree/fa4061125dfb4e7e5be2f1d59455a0713e1c6e11)
 
 順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。リンク先で実際の結果、指標、追加のデータを確認できます。
 
@@ -214,7 +214,7 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **[比較する行と列を確認](examples.md#add)**　`python -X utf8 catalog/query.py --example add`
 
-**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [追加した単体・併用方式の比較と費用](series/015.md#extra) → [Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links)
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [追加した単体・併用方式の比較と費用](series/015.md#extra) → [Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)
 
 <a id="all-models"></a>
 
@@ -424,7 +424,7 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **[比較する行と列を確認](examples.md#format)**　`python -X utf8 catalog/query.py --example format`
 
-**関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene)
+**関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)
 
 ## 所在と検索
 
@@ -506,7 +506,7 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **[比較する行と列を確認](examples.md#last-seen)**　`python -X utf8 catalog/query.py --example last-seen`
 
-**関連する分析**　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [最後の目撃を裏付ける候補とペンの見落とし](series/016.md#last) → [同じ5語を一括または単語別に与える](series/016.md#five) → [映像内で商品が最後に見えたコマを探す](series/016.md#home-rank) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame)
+**関連する分析**　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [最後の目撃を裏付ける候補とペンの見落とし](series/016.md#last) → [同じ5語を一括または単語別に与える](series/016.md#five) → [映像内で商品が最後に見えたコマを探す](series/016.md#home-rank) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)
 
 <a id="close"></a>
 
@@ -576,9 +576,9 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 ### 質問が来た時に再度画像を見る価値があるか
 
-箱と机で I5・I6 の入口、選べたコマ、照会内容、応答を対応付ける。
+箱の再確認で全570枚を見た場合と索引周囲150枚を見た場合、両モデルとも最後の候補時刻は同じ。対象は1動画の1問。
 
-**最初に開く資料**　[追試・追加分析 実写の箱と机で質問後に画像を再確認する](../reproduce/inventory/requery/README.md) ／ [inputs.tsv.gz](../reproduce/inventory/requery/box/inputs.tsv.gz)
+**最初に開く資料**　[追試・追加分析 実写の箱と机で質問後に画像を再確認する](../reproduce/inventory/requery/README.md) ／ [summary.tsv](../reproduce/inventory/requery/box/summary.tsv)
 
 同一の画像・質問・時間制限で検出候補の有無を比較。直接対にできる要求と候補の差で進めない要求を分ける。
 
@@ -654,7 +654,7 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 **[比較する行と列を確認](examples.md#cost)**　`python -X utf8 catalog/query.py --example cost`
 
-**関連する分析**　[方式ごとに個別起動した時間と再現性](series/015.md#time) → [日用品24枚で時間と保存量を監査](series/016.md#cost) → [形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost) → [実行枠と再利用する切り出しの容量](series/016.md#capacity) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)
+**関連する分析**　[方式ごとに個別起動した時間と再現性](series/015.md#time) → [日用品24枚で時間と保存量を監査](series/016.md#cost) → [形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost) → [実行枠と再利用する切り出しの容量](series/016.md#capacity) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [実写の箱と机で質問後に画像を再確認する](series/reproduce.md#requery)
 
 <a id="gaps"></a>
 
