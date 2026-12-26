@@ -83,7 +83,7 @@
 |机・戸棚・オフィスの段階処理と順位|[evidence-tum-stages-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-tum-stages-20261227)|`tum-stages` ／ 画像・対照は `016-observations 016-requery-media`|[実写6枚と60問を比較](inventory/tum-stages/README.md)|
 |静止画38枚の記述・直接生成・DINO検索|[evidence-stills-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-stills-20261227)|`still-photos` ／ 画像と既存の試行は `016-images 016-observations public-single-v1`|[正例枠と順位、同点の影響](inventory/public-stills/README.md)|
 |合成図と実写の検索・箱の時系列|[evidence-pilots-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|`pilots-8` ／ 原画は `016-demo-inputs finder-evidence`|[3試行の追試と別名での再推論](PILOTS.md)|
-|動画14本の検出・検索と実行時間|[evidence-k2-detection-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-k2-detection-20261227)|`k2-detection` ／ 動画は `k2-video` と `016-requery-media` ／ [追試](K2.md)|
+|動画14本の検出・検索と実行時間|[evidence-k2-detection-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-k2-detection-20261227)|`k2-detection` ／ 動画は `k2-video` と `016-requery-media`|[検出・検索を追試](K2.md)|
 
 ## 最初に1枚を試す
 
