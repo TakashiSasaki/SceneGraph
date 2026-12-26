@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: file: 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>質問した時点までの映像を比べる｜シーングラフ実験016</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142c3d;--mute:#486173;--teal:#076c61;--gold:#985014;--line:#d4e0e5;--base:#f2f6f7;--blue:#244a88}
+body{font:14px/1.55 system-ui,"Yu Gothic UI",sans-serif;margin:0;background:var(--base);color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,header>div,footer{max-width:1460px;padding:16px 22px;margin:auto}
+header{background:#142e41;color:white;border-bottom:4px solid #2eb49d}
+header>div,.flex{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}
+header>div{justify-content:space-between}
+header span,.eyebrow{font-size:12px;letter-spacing:.07em;font-weight:700}
+header p{color:#e3eef3;font-size:13px;max-width:525px}
+header span{color:#97ecde}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(19px,2.25vw,28px);letter-spacing:.01em}
+h2{font-size:19px;line-height:1.5}
+h3{font-size:15px}
+a{color:#21559b;text-underline-offset:.16em}
+button,select,input{font:inherit;max-width:100%;min-width:0;border:1px solid #b2c4cc;border-radius:6px;background:white;color:var(--ink);padding:6px 9px}
+select,button,summary{cursor:pointer}
+button:hover,select:hover{border-color:var(--teal);background:#edf8f3}
+:focus-visible{outline:3px solid #1d7bc8;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{color:#778995;border-color:#cedadd;cursor:default;background:#f8fafb}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;min-width:0;padding:14px}
+main{display:grid;gap:13px}
+small,.hint,.meta,summary,footer{font-size:12.5px;color:var(--mute)}
+.mono,code{font-family:Consolas,monospace;font-size:12px}
+summary{font-weight:700}
+.tops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tops>div{border-left:3px solid #afc3d1;padding-left:11px}
+.tops>div:nth-child(2){border-color:var(--teal)}
+.tops b{display:block;font-size:23px;line-height:1.25;margin-top:3px}
+.tops span{color:var(--mute);font-size:13px}
+.scope{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.scope label,.controls label{display:grid;gap:3px;font-size:13px;color:var(--mute);font-weight:600;min-width:0}
+.scope select,.controls input,.controls select{font-size:14px;font-weight:400}
+.scope{align-items:end}
+.grow{flex:1}
+#examples{padding:0 2px}
+#examples button{background:transparent;border-color:transparent;color:#155579;padding:3px;text-decoration:underline;text-underline-offset:3px}
+#examples button:hover{background:white;border-color:var(--line)}
+#workspace{display:grid;grid-template-columns:minmax(244px,300px) minmax(0,1fr);gap:14px;align-items:start}
+aside{display:grid;gap:10px}
+.controls{display:grid;gap:8px}
+#list{height:min(64vh,730px);overflow:auto;border-block:1px solid var(--line);scrollbar-gutter:stable}
+#list button{border:0;border-bottom:1px solid var(--line);border-radius:0;display:block;text-align:left;padding:9px;width:100%;font-size:13px}
+#list b{display:block;font-size:14px;line-height:1.45}
+#list span{font-size:12px;display:block;color:var(--mute)}
+#list button[aria-pressed=true] span{color:#d9edfa}
+#list button[aria-pressed=true] b{color:white}
+#list i,.label{font-size:12px;font-style:normal;border-radius:4px;display:inline-block;padding:1px 6px;background:#ecf2f5;color:#415765}
+#list .change i,.label.change{background:#dcf4ec;color:#075b51}
+#list .flip i,.label.flip{background:#fef0dc;color:#834207}
+#list .final i{background:#dceaff;color:#204679}
+#detail{display:grid;gap:12px;min-width:0}
+#detail[hidden],[hidden]{display:none!important}
+.right{margin-left:auto}
+#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:11px}
+#steps button{padding:7px 3px;font-size:12px}
+#steps b{font-size:14px;display:block}
+#steps span{display:block}
+#guide{border-left:3px solid var(--teal);background:#eef8f5;padding:9px 11px;margin-top:11px}
+#guide strong{color:var(--teal)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cards.solo{grid-template-columns:minmax(0,1fr)}
+.solo article{max-width:650px;width:100%;margin:auto}
+article.panel{padding:12px;display:flex;flex-direction:column;gap:7px;border-top:4px solid var(--gold)}
+article.panel:last-child{border-top-color:var(--teal)}
+article h3{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+article h3 b,.l{color:var(--gold)}
+article:last-child h3 b,.r{color:var(--teal)}
+.lead{font-size:18px;font-weight:700}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#162f40;display:grid;place-items:center;color:#d5e2e8;font-size:13px;width:100%;border-radius:6px;isolation:isolate}
+.pic.wide{aspect-ratio:8/5}
+.pic img{display:block;width:100%;height:100%;position:absolute;inset:0}
+.pic .mark{position:absolute;box-shadow:0 0 0 1.2px #0009,0 0 0 1000px #00162745;border:2px solid #ffce54;z-index:1}
+article:last-child .pic .mark{border-color:#5ffdd7}
+.pic .nofile{position:absolute;bottom:6px;left:6px;background:#0c263cde;padding:3px 6px;z-index:3;color:#e9f7ff;font-size:12px;border-radius:3px}
+.pic .bglines{width:100%;height:100%;background-image:linear-gradient(90deg,#385267 1px,transparent 1px),linear-gradient(#385267 1px,transparent 1px);background-size:10% 10%}
+.pic a{position:absolute;inset:0;z-index:5}
+.pic a:focus-visible{outline-offset:-4px}
+.route{font-weight:600}
+#track{margin-top:7px}
+#timeplot{display:block;width:100%;height:78px;cursor:crosshair;touch-action:pan-y}
+#inspect{display:grid;grid-template-columns:minmax(130px,240px) minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--teal);padding:0;margin:5px 0}
+#cross{display:grid;grid-template-columns:108px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch;margin-top:10px;font-size:13px}
+#cross>div{align-self:center}
+#cross>span{text-align:center;font-weight:600}
+#cross button{padding:6px 2px;font-size:12px}
+#cross button b{display:block;font-size:13px}
+#cross button.change:not([aria-pressed=true]){background:#eef9f6;color:#066753;border-color:#abdacf}
+#cross button.flip:not([aria-pressed=true]){background:#fff6ea;color:#874610;border-color:#ecd1ad}
+#matrix>p,#track>p,details>p,footer p{margin-top:7px}
+#scopeNote{margin-top:10px}
+#empty{min-height:170px}
+footer{padding-top:0;padding-bottom:38px}
+@media(max-width:1000px){main,header>div,footer{padding-inline:12px}#workspace{grid-template-columns:minmax(210px,25%) minmax(0,1fr)}.panel{padding:10px}#steps span{font-size:11.5px}.cards{gap:8px}.scope .grow{flex-basis:235px}.tops{gap:8px}.tops>div{padding-left:7px}}
+@media(max-width:830px){#workspace{grid-template-columns:minmax(0,1fr)}#list{height:148px}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}#list button{display:inline-block;width:50%;vertical-align:top}.tops{grid-template-columns:1fr 1fr}.scope label{flex:auto}.scope .grow{flex:1 1 100%}}
+@media(max-width:580px){.cards,#inspect{grid-template-columns:minmax(0,1fr)}#cross{grid-template-columns:54px repeat(4,minmax(0,1fr));gap:4px;font-size:12px}#cross button,#cross button b{font-size:11.5px}.tops b{font-size:20px}#steps{grid-template-columns:1fr 1fr}#steps span{font-size:12px}#list button{width:100%}#examples{gap:4px}.scope{gap:8px}#list{height:126px}#steps button{padding-block:4px}#inspect .pic{max-width:300px}#inspect>div{min-width:0}main,header>div,footer{padding-inline:9px}}
+</style>
+</head>
+<body>
+<header><div>
+  <div><span>実験016　/　撮影履歴の検索</span><h1>質問した時点までの映像を比べる</h1></div>
+  <p>録画全体から選んで後で区切る方法と、その時点までに撮れた映像で選び直す方法を比較します。どちらも質問時刻を過ぎたコマは検索に使いません。</p>
+</div></header>
+<main>
+<section class="panel" aria-label="比較条件">
+  <div class="flex scope">
+    <label>収録元<select id="set"><option value="">両方</option><option value="tum">TUM RGB-D</option><option value="ego">EgoViz-120</option></select></label>
+    <label class="grow">動画<select id="clip"></select></label>
+    <label>検出した物の関係<select id="condition"><option value="R2-geo">R2-geo　位置から親を推定</option><option value="R2-D">R2-D　検出のみ</option></select></label>
+    <label>検索の種類<select id="level"><option value="I4">I4　最後の観測</option><option value="I2">I2　物品を探す</option></select></label>
+    <label>順位の付け方<select id="method"><option value="fusion">順位統合</option><option value="lexical">文字一致</option><option value="e5">文 E5</option><option value="siglip">画像 SigLIP</option></select></label>
+    <button id="reset">初期表示</button>
+  </div>
+  <div class="tops" id="numbers" aria-live="polite"></div>
+  <p id="scopeNote" class="hint"></p>
+</section>
+<div class="flex" id="examples"><b>例から開く</b><button data-demo="1/01">加わったコマが先頭になる</button><button data-demo="1/08">両方に残るコマの順位が変わる</button><button data-demo="2/07">同じモニターの質問で時刻が変わる</button></div>
+<div id="workspace">
+<aside class="panel">
+  <div class="controls">
+    <label>質問や候補を絞り込む<input id="search" type="search" placeholder="例　キーボード" autocomplete="off"></label>
+    <label>質問時点<select id="quarter"><option value="">途中の3時点</option><option value="1">最初の25%</option><option value="2">半分の50%</option><option value="3">途中の75%</option><option value="4">終端の記録</option></select></label>
+    <label>先頭の変化<select id="status">
+      <option value="">すべて</option><option value="diff">変わった</option>
+      <option value="added">追加から選択</option><option value="removed">前の先頭が外れた</option><option value="shared_shared">共通コマ内</option>
+      <option value="later">より新しい</option><option value="earlier">より古い</option><option value="parent">親の経路が変化</option>
+      <option value="tie">首位に同点</option><option value="flip">片側のみ</option><option value="empty">両方なし</option><option value="same">両方同じ</option>
+    </select></label>
+  </div>
+  <div class="flex"><b id="badge"></b><div class="right flex"><button id="prev" aria-label="前の質問">←</button><button id="next" aria-label="次の質問">→</button></div></div>
+  <div id="list" aria-label="条件に合う質問"></div>
+  <button id="download">この一覧をTSVで保存</button>
+  <p class="hint">上の集計も一覧の絞り込みに連動します。同じ10問を各時点で繰り返しています。先頭の変化は正誤の判定ではありません。</p>
+</aside>
+<section id="empty" hidden class="panel"><h2>該当する質問がありません</h2><p>動画や時点を替えるか、絞り込みを解除してください。</p><button id="clear">絞り込みを解除</button></section>
+<div id="detail">
+  <section class="panel">
+    <div id="note" class="meta"></div>
+    <div class="flex"><h2 id="question"></h2><div id="type" class="right"></div></div>
+    <div id="steps" aria-label="同じ質問で時点を切り替える"></div>
+    <div id="guide"></div>
+  </section>
+  <div class="cards" id="cards"></div>
+  <section id="timeline" class="panel">
+    <div class="flex"><h3>どのコマが入れ替わったか</h3><div class="right" id="counts"></div></div>
+    <div id="track">
+      <svg id="timeplot" viewBox="0 0 1000 78" preserveAspectRatio="none" role="img" aria-label="質問時刻までのコマの採否。丸は先頭候補"></svg>
+      <div class="flex hint"><span>0秒</span><b class="l">上段　全編から区切る</b><b class="r">下段　その時点で選ぶ</b><span id="bound" class="right"></span></div>
+      <p>薄い線は両方で選んだコマ、濃い線は片側のみ、丸は各方法の先頭候補です。図を押すかスライダーでコマを選べます。</p>
+      <input type="range" id="cursor" min="0" max="1" step="1" aria-label="コマを選ぶ">
+      <div class="flex"><button id="previousShot">前のコマ</button><button id="followingShot">次のコマ</button><button id="deltaShot">次の片側のみ</button><span id="position" class="right"></span></div>
+      <div id="inspect"></div>
+    </div>
+  </section>
+  <section class="panel" id="matrix">
+    <h3>同じ質問を16条件で見比べる</h3>
+    <div id="cross"></div>
+    <p class="hint">各欄は選び直したときの先頭観測の時刻差です。終端では1回分の観測時刻を示します。条件を押すと上の比較が切り替わります。</p>
+  </section>
+  <details class="panel"><summary>元の登録・写真・試行名</summary><div id="provenance"></div></details>
+</div>
+</div>
+</main>
+<footer>
+<details open><summary>この比較で分かること</summary>
+<p>4分の1、半分、4分の3の時点で、先頭候補の物品、枠、時刻がどれだけ変わるかを測りました。終端では2通りの選び方が一致するので、同じ結果を二度数えません。各動画の時計は独立しています。</p>
+<p>I4は追跡ごとの最後の観測を扱い、利用できる親を観測時点でたどります。別のコマで同じ物に見えても、同一個体かどうかは未判定です。I2は物品の検索用で「最後に見た場所」には答えません。R2-geoで付く親は画像上の位置からの推定です。</p>
+<p>文字一致では一致候補がないときは空欄です。文・画像・順位統合では候補がある限り先頭が決まります。順位統合は文字、文、画像の各順位から 1 / (60 ＋ 順位) を合計します。候補の有無や新しさだけでは、実際の所在や時刻が正しいとはいえません。</p>
+<p id="availability"></p></details>
+<div id="credits"></div>
+</footer>
+<script id="records" type="application/json">CUT_DATA_HERE</script>
+<script>
+"use strict";
+const d=JSON.parse(document.getElementById("records").textContent);
+const $=k=>document.getElementById(k), val=k=>$(k).value;
+const esc=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+const sec=x=>(x/1000).toFixed(3).replace(/\.?0+$/,"")+"秒";
+const dsName={ego:"EgoViz",tum:"TUM"}, methods={lexical:"文字一致",e5:"文 E5",siglip:"画像 SigLIP",fusion:"順位統合"};
+const desc={shared_added:"共通のコマから、選び直して加わったコマへ移りました。",
+ removed_shared:"以前の先頭のコマが外れ、両方にあるコマが先頭になりました。",
+ removed_added:"以前の先頭のコマが外れ、新しく加わったコマが先頭になりました。",
+ shared_shared:"どちらの先頭も両方に残ったコマの中にあります。候補の構成や過去との対応も順位に影響します。"};
+const display={changed:"先頭が変化",same:"先頭は同じ",left:"全編からのみ",right:"選び直しのみ",empty:"両方に候補なし",final:"終端の記録"};
+const readMode=()=>d.modes.findIndex(([c,l,m])=>val("condition")===c&&val("level")===l&&val("method")===m);
+const applyMode=i=>[$("condition").value,$("level").value,$("method").value]=d.modes[i];
+let index=0,chosen="",visible=[],current,mode;
+const id=(block,q)=>q.id+"/"+block.quarter;
+const all=d.blocks.flatMap(b=>b.questions.map(q=>({block:b,q,key:id(b,q)})));
+const lookup=new Map(all.map(x=>[x.key,x]));
+function unpack(a){
+ if(!a)return null;
+ const [ptr,pool,n,tie,literal,match,state,route,issues]=a;
+ const [fid,event,name,bbox]=ptr===null?[]:d.events[ptr];
+ return {ptr,pool,n,tie,literal,match,state,route,issues,fid,event,name,bbox,t:fid?d.frames[fid].t:null};
+}
+function compare(x,i){
+ const [left,right,trans]=x.q.ranks[i],a=unpack(left),b=unpack(right);
+ const both=!!(a?.fid&&b.fid),final=!a,changed=both&&trans!=="-";
+ const label=final?"final":both?(changed?"changed":"same"):a.fid?"left":b.fid?"right":"empty";
+ const cls=changed?"change":final?"final":["left","right"].includes(label)?"flip":"";
+ const delta=both?b.t-a.t:null;
+ const time=both?delta?(delta>0?"+":"−")+sec(Math.abs(delta)):changed?"同じコマ":"±0秒":final?(b.fid?sec(b.t):"候補なし"):"—";
+ const parent=both&&JSON.stringify(a.route)!==JSON.stringify(b.route);
+ const tie=(a?.tie??0)>1||b.tie>1;
+ return {...x,a,b,trans,both,final,changed,label,cls,delta,time,parent,tie};
+}
+function accepts(x){
+ const [c,l,m]=d.modes[mode];
+ if(val("set")&&d.clips[x.block.clip].set!==val("set"))return false;
+ if(val("clip")&&x.block.clip!==val("clip"))return false;
+ if(val("quarter")?Number(val("quarter"))!==x.block.quarter:x.final)return false;
+ const filter=val("status"), pass={
+  diff:x.changed,added:x.changed&&x.trans.endsWith("_added"),removed:x.changed&&x.trans.startsWith("removed_"),
+  shared_shared:x.trans==="shared_shared",later:x.delta>0,earlier:x.delta<0,
+  parent:x.parent,tie:x.tie,flip:x.cls==="flip",empty:x.label==="empty",same:x.label==="same"};
+ if(filter&&!pass[filter])return false;
+ const hay=[x.q.text,x.q.id,x.a?.name,x.b.name,x.a?.event,x.b.event,x.a?.route,x.b.route,x.block.clip,x.block.control,x.block.causal].join(" ").toLowerCase();
+ return val("search").trim().toLowerCase().split(/\s+/).every(t=>hay.includes(t));
+}
+function clipOptions(pref){
+ const ids=Object.keys(d.clips).filter(k=>!val("set")||d.clips[k].set===val("set"));
+ $("clip").innerHTML='<option value="">すべての動画</option>'+ids.map(k=>'<option>'+esc(k)+'</option>').join("");
+ if(ids.includes(pref))$("clip").value=pref;
+}
+function line(x){
+ const diff=x.changed?"　"+x.time:"";
+ return '<b>'+esc(x.q.text)+'</b><span>'+esc(x.block.clip)+'　'+25*x.block.quarter+'%</span><i>'+display[x.label]+diff+'</i>';
+}
+function update(){
+ mode=readMode();
+ const final=val("quarter")==="4";
+ if(final)$("status").value="";
+ $("status").disabled=final;
+ visible=all.map(x=>compare(x,mode)).filter(accepts);
+ const n=visible.length,num=f=>visible.reduce((s,t)=>s+(+!!f(t)),0);
+ const cuts=new Set(visible.map(t=>t.block.clip+"/"+t.block.quarter)).size;
+ const diff=num(x=>x.changed),both=num(x=>x.both);
+ const stats=final?[[n+"問","終端で検索した延べ質問"],[num(x=>x.b.fid)+"問","候補あり"],[num(x=>x.b.match)+"問","先頭が文字の候補にも入る"],[num(x=>x.tie)+"問","先頭に同点あり"]]:
+ [[n+"問","選んだ延べ質問　"+cuts+"時点"],[diff+" / "+both+"問","先頭の変化 ／ 両方に候補"],[num(x=>x.delta>0)+"問・"+num(x=>x.delta<0)+"問","より新しい・より古い"],[num(x=>x.label==="left")+"問・"+num(x=>x.label==="right")+"問","片側のみ　全編・選び直し"]];
+ $("numbers").innerHTML=stats.map(([txt,k])=>'<div><b>'+txt+'</b><span>'+k+'</span></div>').join("");
+ const intro=val("level")==="I2"?"I2は物品検索の補助比較です。":"";
+ $("scopeNote").textContent=intro+(final?"終端は両方で採用コマが同じです。比較の母数に含めません。":
+  "変化したうち、新たに加わったコマが先頭 "+num(t=>t.changed&&t.trans.endsWith("_added"))+"問、前の先頭が外れて共通コマへ "+num(t=>t.trans==="removed_shared")+"問、共通コマ内で交代 "+num(t=>t.trans==="shared_shared")+"問。両方に候補がない質問は "+num(t=>t.label==="empty")+"問です。");
+ index=Math.max(0,visible.findIndex(x=>x.key===chosen));
+ $("list").innerHTML=visible.map((x,i)=>'<button data-index="'+i+'" aria-pressed="false" class="'+x.cls+'">'+line(x)+'</button>').join("");
+ $("download").disabled=!n;
+ select(index);
+}
+function select(i){
+ const n=visible.length;
+ index=Math.min(Math.max(0,i),Math.max(0,n-1));
+ $("badge").textContent=(n?index+1:0)+" / "+n+"問";
+ $("prev").disabled=index===0;
+ $("next").disabled=index>=n-1;
+ $("detail").hidden=!n;$("empty").hidden=!!n;
+ current=visible[index];
+ if(!current){history.replaceState(null,"",location.href.split("#")[0]);return}
+ const parent=$("list"),sel=parent.children[index];
+ parent.querySelector('[aria-pressed="true"]')?.setAttribute("aria-pressed","false");
+ sel.setAttribute("aria-pressed","true");
+ if(sel.getBoundingClientRect().top<parent.getBoundingClientRect().top||sel.getBoundingClientRect().bottom>parent.getBoundingClientRect().bottom)
+  parent.scrollTop+=sel.getBoundingClientRect().top-parent.getBoundingClientRect().top-parent.clientHeight/2+sel.clientHeight/2;
+ chosen=current.key;
+ const hash="#"+[val("method"),val("level"),val("condition"),chosen].join("/");
+ if(location.hash!==hash)history.replaceState(null,"",hash);
+ detail(current);
+}
+function go(key,i=mode,reset=false){
+ const t=lookup.get(key);
+ if(!t)return;
+ chosen=key;
+ applyMode(i);
+ if(reset){$("set").value="";clipOptions("")}
+ $("quarter").value=t.block.quarter===4?"4":reset||!val("quarter")?"":t.block.quarter;
+ $("status").value="";$("search").value="";
+ update();
+}
+function demo(cut,q){go("freiburg1_desk-q"+q+"/"+cut,d.modes.findIndex(v=>v.join("/")==="R2-geo/I4/fusion"),true)}
+function fromHash(){
+ const [m,l,c,q,k]=location.hash.slice(1).split("/");
+ const i=d.modes.findIndex(t=>t.join("/")===[c,l,m].join("/"));
+ if(i>=0&&lookup.has(q+"/"+k))go(q+"/"+k,i,true);
+ else demo(1,"01");
+}
+function picture(fid,bbox){
+ const pix=d.frames[fid];
+ const [x,y,u,v]=bbox??[0,0,0,0];
+ const mark=bbox?'<div class="mark" style="left:'+x*100+'%;top:'+y*100+'%;width:'+(u-x)*100+'%;height:'+(v-y)*100+'%"></div>':"";
+ const bg=pix.src?'<img src="'+esc(pix.src)+'" alt="'+esc(fid)+"　"+sec(pix.t)+'"><a href="'+esc(pix.src)+'" download="'+esc(fid.replace(":","_"))+'.png" aria-label="このコマの原画を保存" title="原画を保存"></a>':
+  '<div class="bglines"></div><span class="nofile">'+(bbox?"枠の位置のみ":"写真は復元版に収録")+'</span>';
+ return '<div class="pic'+(fid.startsWith("ego_")?' wide':'')+'">'+bg+mark+'</div>';
+}
+function card(t,side,x){
+ const a=side==="a", b=x.block;
+ const title=x.final?"終端の共通結果":a?"全編から区切る":"その時点で選ぶ";
+ const cnt=b.series.length-(a?b.right:b.left).length;
+ let view='<article class="panel"><h3><b>'+title+'</b><span>'+cnt+'枚</span></h3>';
+ if(!t.fid)return view+'<div class="pic">候補なし</div><div>'+(t.pool?"文字で一致する候補なし":"追跡候補なし")+'</div><p class="hint">候補集合 '+t.pool+'件</p></article>';
+ const pos=b.left.includes(t.fid)?"全編からの選定のみ":b.right.includes(t.fid)?"選び直しのみ":"共通コマ";
+ const parent=t.route?.length?[t.name,...t.route].map(esc).join(" → "):"";
+ view+='<div class="flex"><strong class="lead">'+esc(t.name)+'</strong><span class="right">'+sec(t.t)+'　'+sec(b.limit-t.t)+'前</span></div>';
+ view+=picture(t.fid,t.bbox);
+ view+='<div class="flex"><span class="label">'+pos+'</span><span class="label'+(t.match?" change":"")+'">'+(t.match?"文字でも該当":"文字では該当せず")+'</span>'+(t.tie>1?'<span class="label flip">首位同点 '+t.tie+'件</span>':"")+'</div>';
+ view+='<div class="route">'+(parent||(t.route===null?"I2では経路を調べません":"親への経路なし"))+'</div>';
+ if(t.issues!=="-")view+='<div class="hint">位置に関する記録　'+esc(t.issues)+'</div>';
+ return view+'<div class="hint">順位付き '+t.n+'件 ／ 追跡候補 '+t.pool+'件</div><div class="mono">'+esc(t.event)+'</div></article>';
+}
+function sourceInfo(x){
+ const clip=d.clips[x.block.clip],ref=clip.set==="ego"?"EgoViz　"+esc(clip.source):'<a href="'+esc(clip.source)+'">TUM RGB-D 元動画</a>';
+ $("provenance").innerHTML='<p>'+ref+'</p><p>質問ID　<code>'+esc(x.q.id)+'</code></p>'+
+ [x.block.control,x.block.causal].filter(Boolean).map(k=>'<p>試行　<code>'+esc(k)+'</code></p>').join("")+
+ [x.a,x.b].filter(t=>t?.fid).map(t=>'<p><code>'+esc(d.frames[t.fid].file)+'</code><br>SHA-256　<code>'+d.frames[t.fid].hash+'</code></p>').join("");
+}
+function detail(x){
+ const block=x.block;
+ const {a,b,final}=x;
+ $("note").textContent=dsName[d.clips[block.clip].set]+"　"+block.clip+"　/　"+25*block.quarter+"%　"+sec(block.limit)+"まで";
+ $("question").textContent=x.q.text;
+ $("type").innerHTML='<span class="label '+x.cls+'">'+display[x.label]+'</span>';
+ $("steps").innerHTML=[1,2,3,4].map(k=>{
+  const y=compare(lookup.get(x.q.id+"/"+k),mode);
+  return '<button data-step="'+k+'" aria-pressed="'+(k===block.quarter)+'"><b>'+(k<4?k*25+"%":"終端")+'　'+sec(y.block.limit)+'</b><span>'+(y.final?(y.b.fid?esc(y.b.name):"候補なし"):display[y.label]+(y.changed?" "+y.time:""))+'</span></button>';
+ }).join("");
+ let guide=final?"動画の末尾まで見た場合の共通結果です。":x.changed?desc[x.trans]:x.both?"同じコマの同じ物品候補が先頭です。":x.label==="empty"?"どちらの方法でも候補はありません。":"片側だけが候補を返しました。先頭の交代や時刻差の集計には含みません。";
+ if(x.changed&&x.delta)guide="<strong>"+sec(Math.abs(x.delta))+(x.delta>0?" 新しい":" 古い")+"観測へ</strong>　"+guide;
+ if(x.parent)guide+=" 親の経路も変わりました。";
+ if(x.tie)guide+=" 同点の候補があります。";
+ if(val("level")==="I2")guide+=" I2は物品候補の検索だけを評価します。";
+ $("guide").innerHTML=guide;
+ $("cards").classList.toggle("solo",final);
+ $("cards").innerHTML=(a?card(a,"a",x):"")+card(b,"b",x);
+ $("cross").innerHTML='<div></div>'+Object.values({lex:"文字",e:"E5",s:"SigLIP",f:"統合"}).map(m=>'<span>'+m+'</span>').join("")+
+ d.modes.map(([c,l,m],i)=>{
+   const y=compare(lookup.get(x.key),i);
+   const title=y.final?(y.b.fid?esc(y.b.name):"候補なし"):({left:"全編のみ",right:"選び直しのみ",empty:"両方なし",changed:"変化",same:"同じ"})[y.label];
+   return (i%4?"":'<div>'+c+'　'+l+'</div>')+'<button data-mode="'+i+'" aria-pressed="'+(mode===i)+'" aria-label="'+c+' '+l+' '+methods[m]+' '+title+' '+y.time+'" class="'+y.cls+'"><b>'+title+'</b>'+y.time+'</button>';
+ }).join("");
+ sourceInfo(x);
+ timeline(x);
+}
+function timeline(x){
+ const block=x.block;
+ $("counts").innerHTML='<b class="l">全編からのみ '+block.left.length+'</b>　共通 '+(block.series.length-block.left.length-block.right.length)+'　<b class="r">選び直しのみ '+block.right.length+'</b>';
+ $("bound").textContent=sec(block.limit);
+ $("cursor").max=block.series.length-1;
+ $("deltaShot").disabled=!block.left.length&&!block.right.length;
+ const focus=x.b.fid??x.a?.fid??block.right[0]??block.left[0]??block.series[0];
+ inspect(block.series.indexOf(focus));
+}
+function inspect(i){
+ const {a,b,block}=current;
+ const ids=block.series;
+ i=Math.min(ids.length-1,Math.max(0,i));
+ const fid=ids[i],frame=d.frames[fid];
+ $("cursor").value=i;
+ $("cursor").setAttribute("aria-valuetext",sec(frame.t));
+ $("previousShot").disabled=i<=0;
+ $("followingShot").disabled=i>=ids.length-1;
+ $("position").textContent=(i+1)+" / "+ids.length+"枚";
+ const sid=f=>12+d.frames[f].t/block.limit*976;
+ const bars=(f,top,col,w)=>'<path d="M'+sid(f)+' '+top+'v23" stroke="'+col+'" stroke-width="'+w+'"/>';
+ const point=(t,y,col)=>t?.fid?'<circle cx="'+sid(t.fid)+'" cy="'+y+'" r="8" fill="'+col+'" stroke="#fff" stroke-width="2"/>':"";
+ const lt="#a55514",rt="#087664";
+ $("timeplot").innerHTML='<rect width="1000" height="78" fill="#f1f5f7" rx="6"/>'+
+  ids.map(f=>block.left.includes(f)?bars(f,9,lt,4):block.right.includes(f)?bars(f,46,rt,4):bars(f,9,"#9babb4",2)+bars(f,46,"#9babb4",2)).join("")+
+  '<path d="M'+sid(fid)+' 0v78" stroke="#163149" stroke-width="2.5" stroke-dasharray="5 2"/>'+
+  point(a,20,lt)+point(b,57,rt);
+ const side=block.left.includes(fid)?"全編から区切る方法だけで採用":block.right.includes(fid)?"その時点で選び直す方法だけで採用":"両方で採用";
+ $("inspect").innerHTML=(frame.src?picture(fid):"")+'<div'+(!frame.src?' style="grid-column:1/-1"':'')+'><b>'+sec(frame.t)+'　'+side+'</b><p class="hint">'+esc(fid)+'</p><p>'+
+ (fid===a?.fid?"全編から区切ったときの先頭。":"")+(fid===b.fid?(current.final?"終端の先頭。":"その時点で選び直したときの先頭。"):"")+'</p><p class="hint">'+(frame.src?"原画を押すと保存できます。":"原画は復元した写真を使う版で確認できます。")+'</p></div>';
+}
+function download(){
+ const first=["source","clip","question","text","quarter","at_ms","condition","level","ranker","shared","omitted","added","transition","change","delta_ms"];
+ const fields=["trial","frame","event","seen_ms","name","bbox","pool","candidates","tied","in_lexical","route","issues"];
+ const header=first.concat(...["control","causal"].map(k=>fields.map(f=>k+"_"+f)));
+ const body=visible.map(x=>{
+  const {block,q,a,b}=x;
+  const side=(t,trial)=>t?[trial,t.fid,t.event,t.t,t.name,t.bbox?JSON.stringify(t.bbox):null,t.pool,t.n,t.tie,t.match,t.route?JSON.stringify(t.route):null,t.issues]:fields.map(()=>"");
+  return [d.clips[block.clip].set,block.clip,q.id,q.text,block.quarter,block.limit,...d.modes[mode],
+   block.series.length-block.left.length-block.right.length,block.left.length,block.right.length,
+   x.trans,x.label,x.delta,...side(a,block.control),...side(b,block.causal)];
+ });
+ const clean=v=>v==null?"":String(v).replaceAll('"','""');
+ const txt=[header,...body].map(row=>row.map(v=>typeof v==="number"?String(v):'"'+clean(v)+'"').join("\t")).join("\r\n");
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob(["\ufeff"+txt+"\r\n"],{type:"text/tab-separated-values;charset=utf-8"}));
+ link.download="scenegraph-deadline-"+d.modes[mode].join("-")+".tsv";
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+$("set").onchange=()=>{clipOptions(val("clip"));update()};
+$("search").oninput=update;
+$("clear").onclick=()=>{$("status").value="";$("search").value="";update()};
+for(const k of ["clip","status","condition","method","level"])$(k).onchange=update;
+$("quarter").onchange=()=>{
+ if(current&&val("quarter"))chosen=current.q.id+"/"+val("quarter");
+ update();
+};
+$("list").onclick=e=>{const b=e.target.closest("button");if(b)select(+b.dataset.index)};
+$("steps").onclick=e=>{const b=e.target.closest("button");if(b)go(current.q.id+"/"+b.dataset.step)};
+$("cross").onclick=e=>{const b=e.target.closest("button");if(b)go(current.key,+b.dataset.mode)};
+$("examples").onclick=e=>{const b=e.target.closest("button");if(b)demo(...b.dataset.demo.split("/"))};
+$("reset").onclick=()=>demo(1,"01");
+$("prev").onclick=()=>select(index-1);
+$("next").onclick=()=>select(index+1);
+$("cursor").oninput=()=>inspect(+val("cursor"));
+$("timeplot").onclick=e=>{
+ const {series,limit}=current.block;
+ const rect=$("timeplot").getBoundingClientRect();
+ const seek=limit*((e.clientX-rect.left)*1000/rect.width-12)/976;
+ const dist=k=>Math.abs(d.frames[series[k]].t-seek);
+ inspect(series.reduce((k,_,j)=>dist(j)<dist(k)?j:k,0));
+};
+$("previousShot").onclick=()=>inspect(+val("cursor")-1);
+$("followingShot").onclick=()=>inspect(+val("cursor")+1);
+$("deltaShot").onclick=()=>{
+ const {series,left,right}=current.block;
+ const ids=series.map((f,k)=>left.includes(f)||right.includes(f)?k:null).filter(i=>i!==null);
+ inspect(ids.find(i=>i>+val("cursor"))??ids[0]);
+};
+$("download").onclick=download;
+window.addEventListener("hashchange",fromHash);
+$("availability").textContent=d.rankings.toLocaleString("ja-JP")+"件の順位を収録。"+(d.local?"手元で照合した原画 "+Object.keys(d.frames).length.toLocaleString("ja-JP")+" 枚を相対パスで開きます。":"このファイルにはTUMの5枚を収録しました。ほかの観測は枠と時刻を表示します。全コマを表示する手順は reproduce/DEADLINES.md にあります。");
+$("credits").innerHTML=Object.values(d.credit).map(([title,url,lic])=>'<p>'+esc(title)+'　<a href="'+esc(url)+'">収録元</a>　<a href="'+esc(lic)+'">CC BY 4.0</a></p>').join("")+'<p>元動画から静止画を抽出し、表示時に検出枠を重ねています。</p>';
+fromHash();
+</script>
+</body>
+</html>

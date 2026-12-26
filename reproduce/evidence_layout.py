@@ -117,6 +117,36 @@ REQUERY_CLIPS = (
     ".local/data/ego016/7115c084e3af17ba6cef28ed54e2f564.mp4",
 )
 
+CUT_RECHECK = ".local/deadline-repeats/trial261227/"
+CUT_CONTROL = ("cut-ego-7115c084e3af-1-causal","cut-ego-7115c084e3af-1-control")
+CUT_VERIFIED_FILES = (r"(?:comparison\.json|registry\.json|(?:groups|observations|ranks)\.jsonl\.gz|"
+                      r"plan\.json\.gz|receipt\.json|vectors\.npz)")
+
+DEADLINE_CODES = (
+    "ego-3c98e43f3b38",
+    "ego-548ffd5a1110",
+    "ego-5bfeca930b5b",
+    "ego-6f90e1a282fc",
+    "ego-98db41049fc1",
+    "ego-f050810aa8ba",
+    "ego-f537360837b8",
+    "freiburg1-desk",
+    "freiburg1-desk2",
+    "freiburg2-desk",
+    "freiburg3-cabinet",
+    "freiburg3-cabinet-validation",
+    "freiburg3-long-office-household",
+)
+DEADLINE_ROOTS = tuple(
+    f"experiments/016/k2_deadline/.local/runs/cut-{cid}-{cut}-{mode}/"
+    for cid in DEADLINE_CODES for cut in (1,2,3,4)
+    for mode in (("causal","control") if cut<4 else ("causal",))
+)
+DEADLINE_FILES = (
+    r"(?:(?:tasks|attempts|artifacts|load)\.jsonl|(?:manifest|summary)\.json|"
+    r"raw/([a-f0-9]{2})/\1[a-f0-9]{30}/(?:input\.json|output\.json|embeddings\.npy))"
+)
+
 # Additional K2 videos. The desk and the monitored box are already in REQUERY_CLIPS.
 K2_CLIPS = (
     ".local/data/tum016/freiburg1_desk2.avi",
@@ -203,7 +233,7 @@ STAGE_SEARCH_FILES = (
 ALLOWED = (
     STAGE_SEARCH, CHECKPOINT, DEMO,
     *AUX_DIRS,
-    *RGB_CLIPS, K2_STAGE,
+    CUT_RECHECK, *DEADLINE_ROOTS, *RGB_CLIPS, K2_STAGE,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",

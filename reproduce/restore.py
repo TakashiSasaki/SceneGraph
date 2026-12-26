@@ -13,7 +13,8 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import (RGB_CLIPS, K2_STAGE, K2_FILES, STAGE_SEARCH, STAGE_SEARCH_FILES, CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
+from evidence_layout import (CUT_RECHECK, CUT_CONTROL, CUT_VERIFIED_FILES,
+                             DEADLINE_ROOTS, DEADLINE_FILES, RGB_CLIPS, K2_STAGE, K2_FILES, STAGE_SEARCH, STAGE_SEARCH_FILES, CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
                              ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
                              NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
@@ -107,6 +108,14 @@ def destination(root, name):
         require(re.fullmatch(AUX_RECORD, tail) or
                 (auxiliary.startswith("experiments/015/diagnostics/") and re.fullmatch(AUX_RECIPE, tail)),
                 "unexpected diagnostic artifact "+name)
+    if name.startswith(CUT_RECHECK):
+        data=name[len(CUT_RECHECK):].split("/",2)
+        require(len(data)==3 and data[0]in ("runs","reports") and data[1]in CUT_CONTROL and
+                re.fullmatch(DEADLINE_FILES if data[0]=="runs" else CUT_VERIFIED_FILES,data[2]),
+                "unexpected repeat file")
+    if name.startswith(DEADLINE_ROOTS):
+        base=next(root for root in DEADLINE_ROOTS if name.startswith(root))
+        require(re.fullmatch(DEADLINE_FILES,name[len(base):]),"unexpected deadline file")
     if name.startswith(K2_STAGE):
         require(re.fullmatch(K2_FILES,name[len(K2_STAGE):]),"unexpected K2 detector file")
     if name.startswith(RGB_CLIPS):
