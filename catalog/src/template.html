@@ -268,7 +268,7 @@ function key(x,t){
     }
 }
 const material = x=>x.medium==="real"?"実写":"合成";
-const scope = x=>x.source==="local"?"手元の集計":x.source==="no-summary"?"集計なし":"公開ZIP";
+const scope = x=>x.source==="local"?"手元の集計":x.record_type==="events"?"公開・履歴":x.record_type==="seal"?"公開・完了記録":x.record_type==="registration"?"設定のみ":"公開ZIP";
 const norm = s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s、。・＿_\-?？]/gu,"");
 const aliases = {reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
 const normCache = new WeakMap();
@@ -293,10 +293,10 @@ function searchable(x,t){
 }
 const filterFields={
     questions:[],studies:[["series","実験",series],["kind","区分"],["topic","着眼点"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
-    reports:[["series","実験",series],["role","主資料・関連"]],cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"]],packages:[["release","リリース"]],
+    reports:[["series","実験",series],["role","主資料・関連"]],cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"],["edition","収録時点"]],packages:[["release","リリース"]],
     conditions:[["experiment","実験",series],["status","状態"]],files:[["series","実験",series],["extension","拡張子"]]
 };
-const labelKey=(x,k)=>k==="provenance"?scope(x):x[k];
+const labelKey=(x,k)=>k==="provenance"?scope(x):k==="edition"?(x.latest?"最新の記録":"以前の記録"):x[k];
 const fmtArea=t=>t==="questions"?"area":t==="cases"?"scene":"";
 const initial=()=>({tab:"questions",item:"",text:"",area:"",filters:{},mobile:false});
 let state=initial(), filtered=[],shown=0,version=0,filePromise;
@@ -336,7 +336,7 @@ function summary(x,t){
         case "cases":return [x.question+"　"+D.scenes[x.scene]+" ／ "+material(x),x.ja];
         case "tables":return [x.path.split("/").pop(),S.get(fields(x.studies)[0]).name];
         case "docs":return [series(x.series)+"　"+x.role,x.title];
-        case "runs":return [scope(x)+"　"+(x.utc==="-"?"—":x.utc.slice(0,10)),x.path.split("/").at(-2)];
+        case "runs":return [(x.versions>1?(x.latest?"最新 ／ ":"以前 ／ "):"")+scope(x)+"　"+(x.utc==="-"?"—":x.utc.slice(0,10)),x.path.split("/").at(-2)];
         case "packages":return [size(x.bytes)+" ・ "+nfmt(x.files)+" ファイル",x.package];
         case "conditions":return [series(x.experiment)+"　"+x.status,x.id];
         case "files":return [series(x.series)+"　"+size(x.bytes),x.path];
@@ -429,29 +429,49 @@ function tableView(x){
       '<h2>分析の入口</h2>'+studies(fields(x.studies));
 }
 function runView(x){
-    const pub=scope(x)==="公開ZIP", val=k=>x[k]==="-"?"—":nfmt(x[k]);
+    const pub=x.archive!=="-", val=k=>x[k]==="-"?"—":nfmt(x[k]);
     let out=heading("実行記録",x.path.split("/").at(-2),tag(scope(x),pub?"go":"warn"))+
-       '<span class="path">'+esc(x.path)+'</span>';
-    if(x.tasks==="-")return out+warning("manifest.json を確認した時点で summary.json は見つかりませんでした。独自形式の結果や実行記録を確認してください。")+studies([x.study]);
-    out+='<p class="note">集計時刻　'+esc(x.utc)+'</p>'+
-      stats([["論理タスク",val("tasks")],["試行",val("attempts")],["完了",val("finished")],["再利用",val("reused")],["前段失敗",val("upstream_failed")],["その他の状態",val("open")]])+
-      '<h2>出力の内訳</h2>'+table(["ok","invalid","truncated","その他・保留"],[[val("ok"),val("invalid"),val("truncated"),val("other")]])+
-      warning("ok はタスク側の出力判定です。物体の正解数や検索の成功数とは異なります。同じ実行の時点別記録や個別計時の子実行は加算しません。")+
-      '<h2>集計の所在</h2>'+(pub?jump("packages",x.source,x.source+" →","btn"):note("記録した時点で同じハッシュの公開集計はありません。"))+
-      '<span class="path">SHA-256　'+esc(x.sha256)+'</span>';
-    let others=D.runs.filter(v=>v!==x&&v.path.split("/").at(-2)===x.path.split("/").at(-2)&&v.study===x.study);
-    if(others.length)out+='<details><summary>同名の記録を確認</summary>'+others.map(r=>'<div>'+jump("runs",key(r,"runs"),scope(r)+"　"+r.utc+" "+r.source)+'</div>').join("")+'</details>';
+       '<span class="path">'+esc(x.evidence_path)+'</span>';
+    const history=D.runs.filter(r=>r.registration_sha256===x.registration_sha256).sort((a,b)=>b.version-a.version);
+    if(history.length>1){
+        out+='<h2>同じ実行の収録時点</h2>'+
+            note("日付が新しい順に表示します。同じ設定で得た時点別の記録です。件数を合算しないでください。")+
+            '<div class="actions">'+history.map(r=>{
+                const line=(r.latest?"最新　":"以前　")+r.utc.substring(0,16).replace("T"," ")+" UTC　"+scope(r)+"　未終了 "+nfmt(r.open);
+                return r===x?tag(line,"go"):jump("runs",key(r,"runs"),line,"btn");
+            }).join("")+'</div>';
+    }
+    if(x.record_type==="summary"){
+        out+='<p class="note">集計時刻　'+esc(x.utc)+'</p>'+
+          stats([["論理タスク",val("tasks")],["試行",val("attempts")],["完了",val("finished")],["再利用",val("reused")],["前段失敗",val("upstream_failed")],["その他の状態",val("open")]])+
+          '<h2>出力の内訳</h2>'+table(["ok","invalid","truncated","その他・保留"],[[val("ok"),val("invalid"),val("truncated"),val("other")]])+
+          warning("ok はタスク側の出力判定です。物体の正解数や検索の成功数とは異なります。対象外の工程が残る場合もあり、未終了の件数だけでは実行状況は分かりません。");
+    }else if(x.record_type==="events"){
+        const r=D.extra_records.find(z=>z.path===x.evidence_path);
+        out+='<h2>タスク履歴から再集計</h2>'+
+          stats([["登録",nfmt(r.tasks)],["完了",nfmt(r.finished)],["正常出力",nfmt(r.ok)],["失敗出力",nfmt(r.failed)],["未終了",nfmt(r.open)],["試行",nfmt(r.attempts)]])+
+          note("最終イベント　"+r.utc)+warning("各タスクの最終状態を集計し、終了した試行と照合しました。未終了は収録時点の件数です。");
+    }else if(x.record_type==="seal"){
+        out+='<h2>別形式の完了記録</h2>'+note(x.extra_n==="-"?"処理固有の完了記録を確認できます。":nfmt(x.extra_n)+" "+x.extra_unit+" を記録。")+
+         warning("この処理には共通のタスク集計がありません。完了記録の値を物体数や正解数と混同しないでください。");
+    }else out+=warning("設定を確認しました。対応する集計や履歴の公開は確認できていません。");
+    out+='<h2>記録の所在</h2>'+(pub?jump("packages",x.archive,x.archive+" →","btn"):note("記録した時点で同じハッシュの公開集計はありません。"))+
+      '<span class="path">資料 SHA-256　'+esc(x.evidence_sha256)+'</span>'+
+      '<span class="path">設定 SHA-256　'+esc(x.registration_sha256)+'</span>';
+    if(x.registration_packages!=="-"&&x.registration_packages!==x.archive)out+='<div class="actions">'+
+        fields(x.registration_packages).map(k=>jump("packages",k,"設定を収録　"+k,"btn")).join("")+'</div>';
+    if(x.newest_archive!=="-"&&x.newest_archive!==x.archive)out+='<div class="actions">'+jump("packages",x.newest_archive,"この設定の最終公開版を開く","btn")+'</div>';
     return out+'<h2>関連する分析</h2>'+studies([x.study]);
 }
 function packageView(p){
-    let runs=D.runs.filter(r=>r.source===p.package);
+    let runs=D.runs.filter(r=>r.archive===p.package);
     let view=heading("配布ZIP",p.package+".zip")+stats([["圧縮",size(p.bytes)],["展開",size(p.expanded)],["格納先",nfmt(p.files)],["集計",runs.length]])+
        '<p>'+remote(D.github+"/releases/tag/"+p.release,p.release)+'</p>'+
        '<span class="path">SHA-256　'+esc(p.sha256)+'</span><h2>取得する前に</h2>'+
        note("記録の出典、個別の依存関係、復元の手順はリリースまたは追試手順を確認してください。")+
        file("reproduce/ARCHIVES.md","公開データの復元方法",false)+
        '<h2>含まれる復元グループ</h2>'+code(p.groups);
-    if(runs.length)view+='<h2>収録した実行集計</h2>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("");
+    if(runs.length)view+='<h2>収録した実行記録</h2>'+runs.map(r=>'<div>'+jump("runs",key(r,"runs"),r.path.split("/").at(-2)+"　"+r.utc.slice(0,10))+'</div>').join("");
     return view+'<h2>関連する分析</h2>'+studies(fields(p.studies));
 }
 function reportLinks(rows){

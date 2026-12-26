@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 import cohorts
 import examples
+import ledgers
 import report_tables
 from capture import HERE, ROOT
 
@@ -367,6 +368,11 @@ def run_data(assets, studies):
             # The same summary can be published under a replay prefix.
             continue
         runs.append(dict(study=study, **d))
+    other = source("archive_other")
+    ledgers.attach(runs, source("archive_registrations"), other, source("workstation_registrations"), set(catalog))
+    for row in runs:
+        if row["archive"]!="-":
+            mapping[row["archive"]].add(row["study"])
     packages = []
     for name, a in sorted(catalog.items()):
         check(mapping[name] and mapping[name] <= set(studies), f"Unassigned {name} {mapping[name]}")
@@ -374,7 +380,7 @@ def run_data(assets, studies):
                              expanded=a["expanded"], studies=" ".join(sorted(mapping[name])),
                              groups=" ".join(k for k, v in groups.items() if name in v) or "-",
                              sha256=a["sha256"]))
-    return sorted(runs, key=lambda x: (x["study"], x["path"], x["utc"])), packages
+    return sorted(runs, key=lambda x: (x["study"], x["path"], x["utc"])), packages, other
 
 
 def observations(studies, blobs, rev, rows):
@@ -433,7 +439,7 @@ def make(rev, fetch=False):
                                                    source("video_frames"))
     check(all(x["study"] in studies for x in csets), "unknown cohort study")
     assets = json.loads(blobs["reproduce/assets.json"])
-    runs, packages = run_data(assets, studies)
+    runs, packages, extra_records = run_data(assets, studies)
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
@@ -441,6 +447,6 @@ def make(rev, fetch=False):
                 cohorts=csets, overlap=overlap, members=members, observations=notes, excerpts=excerpts,
                 revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
-                conditions=conditions, files=list(files.values()))
+                conditions=conditions, files=list(files.values()), extra_records=extra_records)
     result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
     return result

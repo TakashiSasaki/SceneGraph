@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 from zipfile import ZipFile
 
+import ledgers
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 HEAD = "source path utc tasks finished reused upstream_failed open attempts ok invalid truncated other sha256".split()
@@ -48,7 +50,7 @@ def record(path, body, source):
 
 def archives(directory, verify):
     assets = json.loads((ROOT / "reproduce/assets.json").read_bytes())["files"]
-    receipts, runs = [], []
+    receipts, runs, kept = [], [], {}
     for name, asset in sorted(assets.items()):
         path = directory / (name + ".zip")
         if path.stat().st_size != asset["bytes"]:
@@ -61,6 +63,7 @@ def archives(directory, verify):
         with ZipFile(path) as archive:
             index = archive.read("index.json")
             items = json.loads(index)
+            ledgers.retain(kept, name, items)
             if len(items) != asset["files"] or sum(row[2] for row in items) != asset["expanded"]:
                 raise ValueError(f"Index differs from assets.json for {name}")
             for rel, digest, size in items:
@@ -75,7 +78,10 @@ def archives(directory, verify):
                     count += 1
         receipts.append(dict(package=name, archive_sha256=asset["sha256"], files=len(items),
                              summaries=count, index_sha256=hashlib.sha256(index).hexdigest()))
-    return {"video_frames.tsv": video_frames(directory, assets["016-retrieval"]),
+    anchors, extra = ledgers.details(directory, kept, runs)
+    return {"archive_registrations.tsv": tsv(list(anchors[0]), anchors),
+            "archive_other.tsv": tsv(list(extra[0]), extra),
+            "video_frames.tsv": video_frames(directory, assets["016-retrieval"]),
             "retakes.tsv": retakes(directory, assets["016-inventory"]),
             "extra_views.tsv": extra_views(directory, assets["016-render-views"]),
             "photo_ranges.tsv": offsets(directory, assets["panel-images"]),
@@ -193,7 +199,14 @@ def live():
             rows.append(item)
     if not rows:
         raise ValueError("No original run trees on this machine")
-    return {"workstation_runs.tsv": tsv(HEAD, rows)}
+    anchors = []
+    for x in rows:
+        manifest = (ROOT / x["path"]).with_name("manifest.json")
+        if manifest != manifest.resolve() or not manifest.is_relative_to(ROOT):
+            raise ValueError(manifest)
+        anchors.append(dict(root=manifest.parent.relative_to(ROOT).as_posix(),
+                            sha256=hashlib.sha256(manifest.read_bytes()).hexdigest()))
+    return {"workstation_runs.tsv": tsv(HEAD, rows), "workstation_registrations.tsv": tsv(["root","sha256"], anchors)}
 
 
 def main():

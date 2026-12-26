@@ -45,6 +45,20 @@ python -X utf8 catalog/query.py --report transfer-L9 --limit 2
 
 表のIDは資料ID、関連文書ならパスの照合値の先頭8桁、見出し行番号で構成します。原文の変更で行番号も変わるため、記録には `url` またはカタログの収録版を含めてください。SHA-256は表の見出しから最後のデータ行までをLFで結び、末尾に改行を加えないUTF-8の値です。
 
+## 実行時点と別の記録形式を区別する
+
+[実行記録の版](versions.md)に同じ設定の新旧と、共通の集計ファイルがない結果の所在を示します。検索用HTMLの「実行記録」で「最新の記録」に絞ると、**収録した範囲内で**最後の記録が1設定につき1件残ります。最新の記録が手元だけにあるときは、その前の公開ZIPも表示します。
+
+~~~powershell
+python -X utf8 catalog/query.py runs --search household-common-v1 --columns source,utc,open,version,versions,latest,newest_archive
+python -X utf8 catalog/query.py latest-runs --where record_type=events --columns study,evidence_path,archive
+python -X utf8 catalog/query.py auxiliary --where kind=events --columns path,package,tasks,ok,failed,open
+~~~
+
+- 実行設定は `manifest.json` のファイル全体のSHA-256で識別し、収納の2回のQAは `config.json` を使います。名前が同じでも内容が異なるものは別です。設定が同じで日時の違う集計があれば、UTCの集計日時で順序を決めます。アーカイブが公開された順ではありません。[ZIPに入っている設定](src/archive_registrations.tsv)と[端末で記録した設定](src/workstation_registrations.tsv)を参照できます。
+- [時点別](runs.tsv)の `source` と `path` は共通の `summary.json` の参照先です。`no-summary` の `path` は調査した場所を示します。実際の記録は `archive` と `evidence_path`、設定を収録したZIPは `registration_packages` で確認します。`newest_archive` は同じ設定で最後に記録された公開版です。`latest=1` の行が[設定別](latest-runs.tsv)です。共通の集計がないときは元の集計欄を横線として残します。
+- [補助資料](src/archive_other.tsv)の `events` は公開されたタスク履歴の最終行をIDごとに取り、試行の終了記録と照合したものです。`finished` は処理が終了した数で、`outcome=failed` で終わったタスクを含む場合があります。`excerpt` は履歴の抜粋で、試行全体の照合はできません。`seal` は独自形式の完了記録が収録されていることを示します。予測の正しさ、全ファイルの内容、各モデルの新規実行までを保証するものではありません。同じ親実行に属する処理や再集計もあるため、実行記録の件数に足さないでください。
+
 ## 何を1件と数えるか
 
 - **問い**は知りたい内容です。**分析資料**は一つの比較や診断のまとまりです。実験番号とは異なり、同じ資料が複数の問いに出てきます。たどる順番は編集上の推奨です。

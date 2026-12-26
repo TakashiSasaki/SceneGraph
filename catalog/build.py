@@ -67,7 +67,7 @@ def overview(d, studies):
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
         "**[結果から探す](observations.md)** ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
-        "[実験番号から探す](#series) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
+        "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "## 分析を始めるとき",
         "",
@@ -108,7 +108,7 @@ def overview(d, studies):
               "",
               "これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。"
               "条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、"
-              "手元だけにある集計、集計なし、公開済みを区別します。"
+              "[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。"
               "解析の再現には [収録方法と検算](METHOD.md) を参照してください。"]
     return "\n".join(lines)
 
@@ -174,6 +174,63 @@ def findings(d, studies):
             lines += [f"|{label(s['series'])}　{study_link(s)}|{s['kind']}|"
                       f"{clean(r['finding'])}|{observation_link(r)}|"]
         lines += [""]
+    return "\n".join(lines)
+
+
+def version_page(d):
+    runs, extra = d["runs"], d["extra_records"]
+    published = {p["package"]:p["release"] for p in d["packages"]}
+    def pack(name):
+        if name=="-":
+            return "同じ記録の配布未確認"
+        return f"[{name}]({GITHUB}/releases/tag/{published[name]})"
+
+    latest = [x for x in runs if x["latest"]]
+    repeated = [x for x in latest if x["versions"]>1]
+    by_type = Counter(x["record_type"] for x in latest)
+    lines = ["# 実行記録の版と公開範囲", "", "[カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ "
+             "[時点別の全記録](runs.tsv) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)", "",
+             f"実行記録{len(runs):,}件のうち、設定ファイルが同じで収録時点が複数あるものは{len(repeated)}組です。"
+             f"最も新しい記録を残すと{len(latest):,}件です。設定が違えば同名でも別々にしています。"
+             "条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。", "",
+             f"最後の記録で共通集計があるものは{by_type['summary']}件です。"
+             f"共通集計がなくても、配布ZIPから{by_type['events']}件のタスク履歴と"
+             f"{by_type['seal']}件の別形式の完了記録を確認できます。"
+             f"設定以外を確認できなかったものは{by_type['registration']}件です。", "",
+             "## 同じ設定を何度か収録したもの", "",
+             "一番右は記録を収録したZIPです。復元できる範囲はその時点までで、追試に画像など別のZIPを使う場合があります。"
+             "件数は各時点の共通集計に残った未終了タスクです。対象を絞った実験では使わない段階が残るため、"
+             "未終了タスクと今後の実行予定は一致しません。", "",
+             "|実行名|古い時点からの未終了数|最後の記録日時（UTC）|最後の記録の公開状況|最も新しい公開版|",
+             "|---|---|---|---|---|"]
+    for x in sorted(repeated,key=lambda r:r["path"]):
+        entries = sorted((r for r in runs if r["registration_sha256"]==x["registration_sha256"]),
+                         key=lambda r:r["version"])
+        name = x["path"].split("/")[-2]
+        counts = " → ".join(r["open"] for r in entries)
+        state = "公開済み" if x["archive"]!="-" else "手元の集計"
+        lines.append(f"|`{name}`|{counts}|{x['utc'][:19].replace('T',' ')}|{state}|{pack(x['newest_archive'])}|")
+    lines += ["", "## 共通集計がない場合の読み方", "",
+              "タスク履歴では各IDの最終状態を使い、完了時の応答状態と選択された試行を突き合わせました。"
+              "抜粋はタスク履歴のみの照合です。元の44件すべての生応答を配布しているわけではありません。"
+              "結果の数値を読む際は、正しさを示す指標と処理状態を区別してください。", "",
+              "|履歴|配布ZIP|全タスク|完了|正常出力|失敗出力|未終了|",
+              "|---|---|---:|---:|---:|---:|---:|"]
+    for x in extra:
+        if x["kind"] not in ("events","excerpt"):
+            continue
+        suffix = "（抜粋）" if x["kind"]=="excerpt" else ""
+        lines.append(f"|`{x['root'].split('/')[-1]}`{suffix}|{pack(x['package'])}|{x['tasks']}|"
+                     f"{x['finished']}|{x['ok']}|{x['failed']}|{x['open']}|")
+    lines += ["", "## 検索・画像の別形式の完了記録", "",
+              "個別の実行のほか、検索の後処理や視点の追加なども含みます。"
+              "表には記録自体に明記された数値を載せました。空欄は対象数を表示していない記録です。"
+              "同じ画像や同じ検索要求を別の条件で数えた行を合算しないでください。", "",
+              "|実行または処理|完了記録|収録数|配布ZIP|","|---|---|---|---|"]
+    for x in extra:
+        if x["kind"]=="seal":
+            count = f"{int(x['n']):,} {x['measure']}" if x["n"]!="-" else ""
+            lines.append(f"|`{x['root'].split('/')[-1]}`|`{x['path'].split('/')[-1]}`|{count}|{pack(x['package'])}|")
     return "\n".join(lines)
 
 
@@ -308,6 +365,8 @@ def generate(d):
     doc("README.md", overview(d, studies))
     doc("questions.md", guide(d, studies))
     doc("examples.md", example_page(d))
+    doc("versions.md", version_page(d))
+    files["latest-runs.tsv"] = table([r for r in d["runs"] if r["latest"]])
     doc("observations.md", findings(d, studies))
     doc("reports.md", report_index(d, studies))
     doc("cases.md", case_page(d))

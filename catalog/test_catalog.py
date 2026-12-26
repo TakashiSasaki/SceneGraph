@@ -209,6 +209,34 @@ class Catalog(unittest.TestCase):
             record("experiments/016/runs/test/summary.json",
                    b'{"logical_tasks":2,"states":{"planned":2},"outcomes":{"ok":1},"utc":"0"}', "local")
 
+    def test_snapshot_versions(self):
+        from ledgers import journal
+        runs = self.d["runs"]
+        latest = [r for r in runs if r["latest"]]
+        self.assertEqual(len(latest),len({r["registration_sha256"] for r in runs}))
+        self.assertEqual(len(latest),len(list(csv.DictReader(
+            io.StringIO(self.out["latest-runs.tsv"].decode("utf8")), delimiter="\t"))))
+        for r in latest:
+            group = [x for x in runs if x["registration_sha256"] == r["registration_sha256"]]
+            self.assertEqual(r["version"],len(group))
+            self.assertEqual(r["utc"],max(x["utc"] for x in group))
+            self.assertEqual(sorted(x["version"] for x in group),list(range(1,len(group)+1)))
+        same_name = [x for x in runs if x["path"].endswith("/inference/summary.json")]
+        self.assertGreater(len({x["registration_sha256"] for x in same_name}),1)
+        current, = [x for x in latest if x["path"].endswith("/household-common-v1/summary.json")]
+        self.assertEqual((current["archive"],current["open"]),("016-snapshot-household-common-v1","0"))
+        alt, = [x for x in latest if x["path"].endswith("/public-rank-v1/summary.json")]
+        self.assertEqual((alt["source"],alt["archive"],alt["record_type"]),
+                         ("no-summary","016-observations","events"))
+        extra, = [x for x in self.d["extra_records"] if x["path"]==alt["evidence_path"]]
+        self.assertEqual([extra[k] for k in ("tasks","ok","failed","open")],["82","7","1","74"])
+        self.assertEqual(alt["evidence_sha256"],extra["sha256"])
+        with self.assertRaisesRegex(ValueError,"event gap"):
+            journal(b'{"event_seq":2}',b"")
+        with self.assertRaisesRegex(ValueError,"inconsistent attempts"):
+            journal(b'{"event_seq":1,"task_id":"a","state":"planned"}',
+                    b'{"event":"end","attempt_id":"x"}')
+
     def test_first_comparisons(self):
         import examples
         from query import example_data, report_data
