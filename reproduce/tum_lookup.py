@@ -238,7 +238,7 @@ def write_or_verify(dest,outputs,save):
                 path.write_bytes(data)
         old=gzip.decompress(path.read_bytes()) if packed else path.read_bytes().replace(b"\r\n",b"\n")
         check(old==data,"different table "+name)
-        print(name,len(data.splitlines())-1,sha(data))
+        print(name,len(data.splitlines())-int(name.endswith((".tsv",".tsv.gz"))),sha(data))
 
 
 def main():
