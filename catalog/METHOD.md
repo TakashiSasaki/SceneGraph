@@ -166,6 +166,22 @@ python -S reproduce/restore.py --download-only @packages
 python -S -X utf8 catalog/condition_proof.py --archives .local/downloads
 ~~~
 
+### 前段の入力・応答から画像別の処理を検算する
+
+[実験015の推論の比較](inferences.md)は [trace_capture.py](trace_capture.py) を使って、上記の13個と切り出し5個の計18個の公開ZIPから構築します。追加のZIPは次の手順で取得できます。表を閲覧するだけの場合は不要です。
+
+~~~powershell
+$crops = @("smoke-v1-crops","dev8-v1-crops","dev40-v1-crops","test-v1-crops","test-extra-v1-crops")
+python -S reproduce/estimate.py @crops
+python -S reproduce/restore.py --download-only @crops
+python -S -X utf8 catalog/trace_capture.py --archives .local/downloads
+~~~
+
+- ZIP全体の照合値、登録設定、履歴の順番、依頼と処理結果、応答と切り出しの参照先を確認します。組み立て前の履歴だけでは省かれる入力もあるため、依頼の `dependencies`、前段失敗理由の参照、集計時の親、実行をまたぐ応答の参照も調べます。別実行から再利用した応答は親実行の照合値を検証し、親子の依頼と結果を照合します。
+- `trace_capture.py --write` は元の実験台帳か配布物が変わった場合だけ使います。通常の再構築は [依存関係の表](src/dependencies.tsv.gz) の照合値と構造を確認し、各画像から依存する処理を一度ずつたどります。未選択画像では推論を数えません。失敗した参照元も使用記録として数えます。
+- `call_steps` は保存されたモデル処理の集合です。モデルや要求内容が一致する別の試行は別件です。異なる条件同士を比べるときは対象を共通画像にそろえ、集合の共通部分を取ります。同じIDを使う別処理、1つのグラフを複数の観点で集計した場合を区別できます。
+- 履歴に記録されたつながりから分かるのは入力と結果の対応です。記録されなかった参照や未採用の全試行は自動補完しません。各入力が最終回答を変えたかは、該当する比較実験の採点から判断します。
+
 ### 実行の所在と件数を解釈する
 
 - Gitの収録対象は指定コミットの `experiments/` と `reproduce/` 配下全体です。空の記録用テンプレートと索引自身は対象から外しています。001〜014は各実験の保存ファイル、015・016はこれに加えて実行台帳や公開ZIPをたどれます。全ファイルのうち分析の入口として選んだものが原表・資料の一覧です。

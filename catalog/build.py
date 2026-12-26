@@ -5,7 +5,7 @@ import gzip
 import hashlib
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from urllib.parse import quote
 
 import cohorts
@@ -68,7 +68,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
@@ -77,6 +77,7 @@ def overview(d, studies):
         "",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
         "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
+        "- **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。",
         "- **収納した物品**　[実写16枚と合成8枚](cases.md)で物品、直接の相手、指定した経路、一覧を分けます。"
         "原画での確認には[追試手順](../reproduce/cases/location/README.md)が使えます。",
         "- **過去の所在**　[別の公開動画25本](../experiments/016/perception_valid/RESULTS.md)で最後の目撃を、"
@@ -555,6 +556,98 @@ def image_guide(d, studies):
     return "\n".join(lines)
 
 
+def inference_guide(d):
+    agg = d["dependency_summary"]
+    totals = agg["unique"]
+    lines = [
+        "# 実験015で、どの推論を共有したか調べる",
+        "",
+        "[問いから探す](questions.md) ｜ [同一画像での採点](images.md) ｜ [条件と対象の選び方](conditions.md) ｜ [取得方法](../reproduce/ARCHIVES.md)",
+        "",
+        f"**[検索画面を保存]({GITHUB}/raw/refs/heads/master/catalog/index.html)** して「条件・画像別」で条件を選びます。"
+        "画像の下で比較相手を選ぶと、両方が参照した推論、各条件だけの推論、途中で正常に終わらなかった件数を確認できます。",
+        "",
+        "## 分析したい問いと比較する条件",
+        "",
+        "数値は同じ対象画像で各条件が参照した**実際のモデル呼び出し**です。"
+        "関係の回収は画像ごとに照合しました。"
+        "一方の条件が別の条件の入力も参照する場合があります。",
+        "",
+        "|調べたいこと|左 / 右|画像|推論 左 / 右|共通|右のみ Qwen / Gemma / DINO|指定関係の回収 両方 / 左だけ / 右だけ|",
+        "|---|---|---:|---:|---:|---:|---:|",
+    ]
+    cases = defaultdict(dict)
+    for x in d["scores"]:
+        if x["archive_key"] not in ("","-"):
+            cases[x["archive_key"]][x["image_id"]] = int(x["hit"])
+    for p in agg["pairs"]:
+        a, b, s = p["left"], p["right"], p["stats"]
+        adds = s["right_only"]
+        hits = "—"
+        if a in cases and b in cases:
+            check(cases[a].keys() == cases[b].keys() and len(cases[a]) == s["images"], "same images " + a)
+            c = Counter((v,cases[b][k]) for k,v in cases[a].items())
+            hits = f"{c[1,1]} / {c[1,0]} / {c[0,1]}"
+        lines.append(f"|{p['question']}|`{a}` / `{b}`|{s['images']}|{s['left']['calls']:,} / {s['right']['calls']:,}|"
+                     f"{s['both']['calls']:,}|{adds['qwen']:,} / {adds['gemma']:,} / {adds['dino']:,}|{hits}|")
+    lines += [
+        "",
+        "- **ペア判定を増やす価値**　独立60枚で、Qwenの指定関係の回収は同じ14枚、Gemmaは6枚に1枚追加でした。追加分は `e1963f5e5265fab6` の `person → wearing → hat` です。"
+        "「—」はこの採点表で両方式の値がそろわない比較です。[画像別の採点理由](images.md)で物体段階と関係段階を分けます。",
+        "- **共有と独立性**　追加でモデルを呼ばずに同じグラフを別の観点で集計した例もあります。"
+        "共有が0件でも、同じ画像や類似の設定は独立したデータの追加にはなりません。",
+        "- **母数**　表の画像数は両条件で選択された画像です。正常終了に限定していません。"
+        "対象ごとに指定された関係の回収だけを数えています。すべての関係の精度、収納先の正答率、推論時間の実測差には使えません。",
+        "",
+        "## 原表までたどる",
+        "",
+        f"1. [条件別の集計](inferences.tsv) に画像のある {len(d['inferences']):,} 条件を載せました。"
+        "手動確認・審査など画像行を持たない項目を含む一覧は[条件表](conditions.tsv)です。",
+        "2. [画像別の表](condition-images.tsv.gz) の `roots` は最終処理、`call_steps` は参照した推論の番号です。"
+        "`shared_calls` はほかの条件でも使った推論の件数です。`packages` は選択結果、`dependencies` は前段と生応答込み、`crop_packages` は切り出し画像を含むZIPです。",
+        f"3. [依存関係の表](src/dependencies.tsv.gz) の `step` で検索します。{agg['steps']:,}行あります。"
+        "`parents` が入力、`alias` が同じ試行の再利用（reuse）または別実行の保存済み応答（external）です。"
+        "番号はこの版の表内で有効です。別の版との照合には `run`、`task_id`、`attempt` を使います。",
+        "4. `record_zip` には依頼と処理結果、`raw_zip` には応答、`crop_zip` には切り出しが入ります。"
+        "番号からファイルを読む例を下に示します。ダウンロード前の推論数の比較にはカタログだけで足ります。基本36方式では `target_hit` が指定関係、`endpoints` が両端の物体の回収です。空欄はこの採点の対象外です。",
+        "",
+        "## 再集計の例",
+        "",
+        "```text",
+        "python -X utf8 catalog/trace.py test/A-OQ-PQ --vs test/A-OQD-PQ",
+        "python -X utf8 catalog/trace.py test/A-OQD-PQ 02faf16985aa399a",
+        "python -X utf8 catalog/trace.py test/A-OQD-PQ 02faf16985aa399a --steps --model Q",
+        "python -X utf8 catalog/query.py dependencies --where step=109820",
+        "```",
+        "",
+        "この画像での77回はQwenが67、DINOが10です。最初の物体検出の依頼と応答は次のコマンドで読めます。"
+        "リポジトリ直下で必要な2つのZIPを取得します。実行済みのモデルやGPUは不要です。",
+        "",
+        "```text",
+        "python -S reproduce/restore.py --download-only test-v1-records test-v1-raw",
+        "python -X utf8 catalog/trace.py test/A-OQD-PQ 02faf16985aa399a --step 109820 --read input",
+        "python -X utf8 catalog/trace.py test/A-OQD-PQ 02faf16985aa399a --step 109820 --read raw",
+        "```",
+        "",
+        "`--read output` で処理済みの結果も読めます。DINO配列と切り出し画像の場合は、照合値とファイル情報を返します。"
+        "全ファイルの復元には [restore.py](../reproduce/restore.py) を使います。",
+        "",
+        "## 数え方",
+        "",
+        f"- 対象は[実験015の照合表](../{condition_index.TASKS})で選ばれた処理から、記録された入力と参照をたどれる範囲です。"
+        "未採用の試行、別の診断や本体に含まれない再実行は対象外です。空白対照の集計は10個のDINO問い合わせまでたどります。",
+        f"- 各条件内で重複を除いた合計は延べ **{agg['references']:,}件**。"
+        f"条件間でも重複を除いた **{totals['calls']:,}件** のうち、{agg['shared']:,}件は複数の条件で参照されています。"
+        f"Qwen {totals['qwen']:,}件、Gemma {totals['gemma']:,}件、Grounding DINO {totals['dino']:,}件。"
+        f"途中終了と不正形式も計{totals['non_ok']:,}件含めました。",
+        f"- `reused` {totals['reused']:,}件、`external` {totals['external']:,}件は参照元の実行だけを数えます。"
+        "検出後のしきい値変更、組み立て、投票は `compute` です。前段で失敗した処理は `upstream` として保持します。",
+        "- `call_us` は採用したモデル試行ごとの記録時間をマイクロ秒へ丸めてから足した値です。"
+        "モデルのロード、待ち時間や別処理を含む経過時間とは異なります。`generated` はQwenとGemmaで記録された生成トークン数です。",
+    ]
+    return "\n".join(lines)
+
+
 def condition_guide(d, studies):
     lines = [
         "# 条件から画像・対照・原記録を選ぶ",
@@ -568,6 +661,7 @@ def condition_guide(d, studies):
         "|探すもの|入口|単位|", "|---|---|---|",
         "|実験015の条件、対照、対象数と異常終了|[条件表](conditions.tsv) の `experiment=015`|717件。基本36方式のほか、同一結果の別集計、対照、費用、審査の項目も含む|",
         "|同じ対象で比較できるか、どこで失敗したか|[画像別の表](condition-images.tsv.gz) の `key` と `image_id`|21,730行。元の試行と条件別の判定を分けて保存|",
+        "|同じ応答の再利用と追加推論の数|[入力まで追跡](inferences.md) ｜ [条件別の集計](inferences.tsv)|前段の応答にもさかのぼって重複を除去|",
         "|実験016の登録条件と後続報告|[条件表](conditions.tsv) の `experiment=016`|開発270件と独立231件。後続資料の行番号と適用範囲は別列|",
         "|連続撮影と探索のどの課題を扱ったか|[検証目的](goals.tsv) ／ [下の表](#purposes)|32件。目的の優先度・元の範囲・当時の不足も収録|",
         "",
@@ -661,6 +755,7 @@ def generate(d):
 
     doc("README.md", overview(d, studies))
     doc("conditions.md", condition_guide(d, studies))
+    doc("inferences.md", inference_guide(d))
     doc("images.md", image_guide(d, studies))
     doc("records.md", record_guide(d,studies))
     doc("questions.md", guide(d, studies))
@@ -686,6 +781,7 @@ def generate(d):
     files["record-images.tsv.gz"] = zipped(table(d["record_images"]))
     files["scores.tsv.gz"] = zipped(table(d["scores"]))
     files["pair-counts.tsv.gz"] = zipped(table(d["pair_counts"]))
+    files["inferences.tsv"] = table(d["inferences"])
     files["conditions.tsv"] = table(d["conditions"])
     files["condition-images.tsv.gz"] = zipped(table(d["trial_links"]))
     files["goals.tsv"] = table(d["goals"])

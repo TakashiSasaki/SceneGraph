@@ -82,6 +82,72 @@ class Catalog(unittest.TestCase):
         self.assertEqual(len({x["output_sha256"] for x in tiles}), 1)
         self.assertEqual({x["packages"] for x in tiles}, {"dev8-v1-records"})
 
+    def test_call_overlap(self):
+        result = self.d["dependency_summary"]
+        calls = result["unique"]
+        self.assertEqual((result["steps"], result["references"], result["shared"]), (162725,670553,83495))
+        self.assertEqual([calls[k] for k in ("calls","qwen","gemma","dino","non_ok","external","reused")],
+                         [127044,59864,56432,10748,135,3907,16473])
+        self.assertEqual(sum(r["calls"] for r in self.d["inferences"]), result["references"])
+        self.assertEqual(len(self.d["inferences"]), 687)
+        pairs = {r["right"]:r["stats"] for r in result["pairs"]}
+        self.assertEqual(pairs["test/A-OQD-PQ"]["both"]["calls"],1301)
+        self.assertEqual(pairs["test/A-OQD-PQ"]["right_only"]["qwen"],4044)
+        self.assertEqual(pairs["test/A-OGD-PG"]["right_only"]["dino"],600)
+        self.assertEqual(pairs["test/H02-Q-P@Q"]["right_only"]["calls"],0)
+        self.assertEqual(pairs["test/H05-Q-D-static"]["right_only"]["qwen"],0)
+        self.assertEqual(pairs["test/H05-Q-D-static"]["both"]["qwen"],1301)
+        rows = self.d["trial_links"]
+        self.assertEqual(sum(x["target_hit"]!="" for x in rows),3924)
+        self.assertEqual(sum(not x["calls"] for x in rows),560)
+        self.assertTrue(all(x["source"]=="excluded" or x["roots"] for x in rows))
+        self.assertTrue(all(x["calls"]==10 for x in rows if x["source"]=="report"))
+        self.assertTrue(all(x["calls"]==len(x["call_steps"].split()) for x in rows))
+        self.assertTrue(all(x["calls"]==len(set(x["call_steps"].split())) for x in rows))
+        self.assertIn("4,044 / 0 / 600|14 / 0 / 0",self.out["inferences.md"].decode())
+        for method, hit in (("test/A-OGD-PG",1),("test/A-OG-PG",0)):
+            x, = [t for t in rows if t["key"]==method and t["image_id"]=="e1963f5e5265fab6"]
+            self.assertEqual(int(x["target_hit"]),hit)
+
+    def test_dependency_readback(self):
+        import lineage
+        import trace
+        steps, index = lineage.load()
+        roots = trace.manifest_roots()
+        row, = [r for r in self.d["trial_links"]
+                if r["key"]=="test/A-OQD-PQ" and r["image_id"]=="02faf16985aa399a"]
+        first = steps[109820]
+        self.assertEqual((first.stage, first.kind, first.image_id), ("objects","Q",row["image_id"]))
+        self.assertEqual((first.record_zip,first.raw_zip),("test-v1-records","test-v1-raw"))
+        self.assertTrue(trace.prefix(first,roots).endswith("/raw/cb/cbf5e214886849d88abf583bed933c46/"))
+        graph = lineage.closure(lineage.selected(row,steps,index), steps)
+        self.assertIn(first.step,graph)
+        self.assertEqual((row["qwen"],row["dino"],row["calls"],row["with_crop"]),(67,10,77,66))
+        ids = [s for s in steps.values() if s.kind=="external"]
+        self.assertEqual(len(ids),3907)
+        self.assertTrue(all(steps[s.alias].run=="test-v1" and s.run=="test-extra-v1" for s in ids))
+        self.assertTrue(all(steps[s.alias].kind in ("Q","G") for s in ids))
+        with self.assertRaises(ValueError):
+            lineage.selected(dict(row,attempt="0"*32),steps,index)
+        with self.assertRaises(ValueError):
+            lineage.selected(dict(row,image_id="moved"),steps,index)
+
+    def test_trace_guard(self):
+        import lineage
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td)/"broken.tsv.gz"
+            with gzip.open(lineage.FIXTURE,"rt",encoding="utf8") as f:
+                header = f.readline()
+                first = f.readline().rstrip("\n").split("\t")
+            for field, value in (("parents","1"),("alias","1"),("step","2"),("kind","missing")):
+                edit = first.copy()
+                edit[lineage.FIELDS.index(field)] = value
+                path.write_bytes(gzip.compress((header+"\t".join(edit)+"\n").encode()))
+                with self.assertRaises(ValueError):
+                    lineage.load(path)
+
     def test_reject_trial_identity_drift(self):
         import condition_proof as proof
         import condition_index as ci

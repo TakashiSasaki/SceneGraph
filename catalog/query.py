@@ -27,6 +27,7 @@ COLLECTIONS = {
     "descriptions": "descriptions.tsv", "scored-images": "scored-images.tsv",
     "scores": "scores.tsv.gz", "methods": "score-methods.tsv", "pair-counts": "pair-counts.tsv.gz",
     "conditions": "conditions.tsv", "conditions-fixed": "../" + LEDGER,
+    "inferences": "inferences.tsv", "dependencies": "src/dependencies.tsv.gz",
     "condition-images": "condition-images.tsv.gz", "goals": "goals.tsv",
     "observations": "observations.tsv", "reports": "reports.tsv", "report-rows": "report-rows.tsv.gz",
     "sampling": "sampling.tsv", "cohorts": "cohorts.tsv", "overlap": "overlap.tsv", "members": "members.tsv.gz",

@@ -81,7 +81,14 @@ nav button[aria-current] small,.tag.go{background:var(--light);color:var(--teal)
 #trialBody .file>.path{min-width:0;overflow-wrap:anywhere}
 #imageTrials .actions{margin:.8em 0}
 #trialBody .path{display:block;overflow-wrap:anywhere}
-#imageSelect{padding:8px;width:100%}
+#imageSelect,#trialCompare{padding:8px;width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+#compareRow[hidden]{display:none}
+#trialCompare{margin:.55em 0;color:var(--ink)}
+#compareRow label{font-weight:650}
+#callComparison :is(td,th){white-space:normal;word-break:normal}
+@media(max-width:540px){#callComparison :is(td,th){padding:7px 5px;font-size:12px}}
+.rawSources{margin:15px 0;padding:10px 14px;border:1px solid var(--line);border-radius:9px}
+.rawSources summary{font-weight:650;cursor:pointer}
 #export{font-size:13px}
 .grid{display:grid;grid-template-columns:minmax(285px,34%) minmax(0,1fr);gap:20px;align-items:start}
 .left,.paper{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 9px #1b414504}
@@ -600,6 +607,96 @@ function goalView(x){
         note("問い・資料との対応は分析先の案内です。要求がすべて達成されたかは対象のデータと評価方法で判断してください。");
 }
 const conditionButton=k=>jump("conditions","015/"+k,k,"btn");
+const inferred=new Map(D.inferences.map(r=>[r.key,r]));
+function callStats(r){
+    return stats([["Qwen",nfmt(r.qwen)],["Gemma",nfmt(r.gemma)],["DINO",nfmt(r.dino)]]);
+}
+function trialSummary(id){
+    const r=inferred.get(id);
+    return '<h2>この条件が参照した推論</h2>'+callStats(r)+
+       note('選択した'+nfmt(r.selected)+'枚で計'+nfmt(r.calls)+'件。ほかの条件と共有 '+nfmt(r.shared_calls)+
+            '件、正常終了以外 '+nfmt(r.non_ok)+'件。画像から前段の応答まで確認できます。');
+}
+function callIDs(row){
+    return row.call_steps?row.call_steps.split(" "):[];
+}
+function overlapCalls(a,b){
+    const aa=new Set(a.flatMap(callIDs)),bb=new Set(b.flatMap(callIDs));
+    let n=0;
+    for(const k of aa)if(bb.has(k))n++;
+    return [nfmt(n),nfmt(aa.size-n),nfmt(bb.size-n)];
+}
+function outcomeName(r){
+    if(r.target_hit==="")return "採点なし";
+    return +r.target_hit?"回収":+r.endpoints?"両端のみ":"両端が不足";
+}
+function compareCalls(r,groups,old){
+    const select=$("trialCompare"),host=$("callComparison");
+    if(!select||!host)return;
+    const xs=groups.get(r.key), eligible=v=>v.source!=="excluded";
+    const related=D.dependency_summary.pairs.find(p=>p.left===r.key||p.right===r.key);
+    const priority=[old,related&&(related.left===r.key?related.right:related.left),...r.also_used.split(" ").map(k=>k.split("=")[0])];
+    const matches=[];
+    for(const [k,ys] of groups){
+        if(k===r.key||k.split("/")[0]!==r.key.split("/")[0])continue;
+        const y=ys.find(y=>y.image_id===r.image_id&&eligible(y));
+        if(y)matches.push(y);
+    }
+    const rank=x=>priority.includes(x.key)?priority.indexOf(x.key):999;
+    matches.sort((u,v)=>rank(u)-rank(v)||u.key.localeCompare(v.key));
+    if(!matches.length){$("compareRow").hidden=true;return}
+    select.innerHTML=matches.map(y=>'<option value="'+esc(y.key)+'">'+esc(y.key+'　'+outcomeName(y))+'</option>').join("");
+    const show=()=>{
+        const y=matches[select.selectedIndex];
+        const ym=new Map(groups.get(y.key).filter(eligible).map(x=>[x.image_id,x]));
+        const left=xs.filter(x=>eligible(x)&&ym.has(x.image_id)),right=left.map(x=>ym.get(x.image_id));
+        const pairs=left.map((v,i)=>[v,right[i]]).filter(([a,b])=>a.target_hit!==""&&b.target_hit!=="");
+        let h=table(["推論の件数","両方で使用","この条件のみ","比較先のみ"],[
+            ["選択中の1枚",...overlapCalls([r],[y])],["共通の"+left.length+"枚",...overlapCalls(left,right)]]);
+        h+=table(["この画像","Qwen / Gemma / DINO","異常終了","指定関係"],[[r,"この条件"],[y,"比較先"]].map(([v,k])=>[
+            k,[v.qwen,v.gemma,v.dino].join(' / '),v.non_ok,outcomeName(v)]));
+        if(pairs.length){
+            const parts=[[],[],[],[]];
+            for(const [a,b] of pairs)parts[(+a.target_hit?0:2)+(+b.target_hit?0:1)].push(a.image_id);
+            const target=sourceImages.get(r.image_id);
+            if(target)h+=note("この画像の採点対象　"+[target.subject,target.predicate,target.object].join(" → "));
+            h+='<h3>指定関係を回収した画像</h3>'+
+             table(["両方","この条件のみ","比較先のみ","どちらもなし"],[parts.map(z=>z.length)])+
+             '<div class="actions">'+[1,2].map(i=>parts[i].length?
+                  '<button class="btn" data-next-hit="'+i+'">'+(i===1?"この条件":"比較先")+"だけ回収した画像へ"+'</button>':"").join("")+'</div>';
+            host._parts=parts;
+        }
+        h+=note("同じ区分で選ばれた画像に限定。異常終了には出力上限や形式不正を含みます。")+
+           '<div class="actions"><button class="btn" data-trial-key="'+esc(y.key)+'" data-image-key="'+esc(r.image_id)+'">比較先の同じ画像を開く →</button>'+
+           '<button class="btn" data-copy="'+esc("python -X utf8 catalog/trace.py "+r.key+" --vs "+y.key)+'">共通画像の比較コマンド</button></div>';
+        host.innerHTML=h;
+        host.querySelectorAll("[data-next-hit]").forEach(btn=>btn.onclick=()=>{
+            const choices=host._parts[+btn.dataset.nextHit],i=(choices.indexOf(r.image_id)+1)%choices.length;
+            const s=$("imageSelect");
+            s.selectedIndex=xs.findIndex(q=>q.image_id===choices[i]);s.dispatchEvent(new Event("change"));
+            $("trialCompare")?.focus({preventScroll:true});
+        });
+    };
+    select.onchange=show;
+    show();
+}
+function traceView(r){
+    const cmd="python -X utf8 catalog/trace.py "+r.key+" "+r.image_id+" --steps";
+    const zips=fields(r.dependencies).filter(Boolean);
+    let h='<h2>前段の推論と指定関係</h2>'+callStats(r)+
+        note("ほかの条件と共有 "+nfmt(r.shared_calls)+"件、正常終了以外 "+r.non_ok+"件。切り出しを使った推論 "+r.with_crop+"件。")+
+        '<div id="compareRow"><label for="trialCompare">同じ画像で比較する条件</label><select id="trialCompare"></select>'+
+        '<div id="callComparison"></div></div>'+
+        '<details class="rawSources"><summary>この画像の推論をたどる</summary>'+
+        note("結果の処理番号 "+r.roots+"。推論の記録時間の合計は "+(r.call_us/1e6).toFixed(2)+" 秒。共有分を含み、モデルのロード時間は含みません。")+
+        code(cmd)+'<div class="actions"><button class="btn" data-copy="'+esc(cmd)+'">推論一覧のコマンド</button></div>'+
+        note("前段を含む記録と応答。ファイルを読むときだけ取得します。")+
+        '<div class="actions">'+zips.map(k=>jump("packages",k,k,"btn")).join("")+
+        '<button class="btn" data-copy="'+esc("python -S reproduce/restore.py --download-only "+r.dependencies)+'">ZIP取得コマンド</button></div>';
+    if(r.crop_packages)h+=note("切り出し画像は別途こちらで確認できます。")+
+        '<div class="actions">'+fields(r.crop_packages).map(k=>jump("packages",k,k,"btn")).join("")+'</div>';
+    return h+file("catalog/inferences.md","共有の読み方と生応答を開く手順",false)+'</details>';
+}
 function conditionView(x){
     const first=x.experiment==="015", phases=x.population+"/";
     let h=heading(series(x.experiment)+" ／ 条件と対象",x.id,tag(statusName(x.status),"warn"))+
@@ -612,6 +709,7 @@ function conditionView(x){
             h+=stats([["対象",x.expected],["正常・空含む",x.usable],["全対照共通",x.paired]])+
               table(["出力あり","正常・空","一部","失敗","前段失敗","選外"],[[x.ok,x.empty,x.partial,x.failure,x.upstream_failed,x.not_selected]])+
               note("元の試行は"+x.attempts+"件。ほかの条件と共通の試行は"+x.shared+"件で、うち"+x.different_views+"件は条件により判定が異なります。");
+            h+=trialSummary(x.id);
             if(x.controls)h+='<h2>同じ区分の対照条件</h2><div class="actions">'+x.controls.split("|").map(k=>conditionButton(phases+k)).join("")+'</div>';
             h+='<h2>画像から試行をたどる</h2><div id="imageTrials">'+note("画像別の記録を開いています…")+'</div>';
         }else{
@@ -651,7 +749,7 @@ async function showCondition(x){
     if(!host)return;
     displayedTrials=[];
     try{
-        const rows=(await trials()).get(x.id);
+        const groups=await trials(),rows=groups.get(x.id);
         if(host!==$("imageTrials"))return;
         if(rows.length!==+x.expected)throw Error("画像数の不一致");
         displayedTrials=rows;
@@ -662,7 +760,12 @@ async function showCondition(x){
         const select=$("imageSelect");
         const start=state.image?rows.findIndex(r=>r.image_id===state.image):rows.findIndex(r=>r.different_views);
         if(start>=0)select.selectedIndex=start;
-        const render=()=>{const r=rows[select.selectedIndex];$("trialBody").innerHTML=trialView(r);state.image=r.image_id;saveHash()};
+        const render=()=>{
+            const r=rows[select.selectedIndex],prior=$("trialCompare")?.value;
+            $("trialBody").innerHTML=trialView(r);
+            compareCalls(r,groups,prior);
+            state.image=r.image_id;saveHash();
+        };
         select.addEventListener("change",render);
         render();
     }catch{
@@ -686,6 +789,7 @@ function trialView(r){
             return jump("conditions","015/"+k,k+"　"+statusName(s.slice(i+1)),"btn");
         }).join("")+'</div>';
     }
+    v+=traceView(r)+'<h2>選択した処理の記録</h2>';
     v+='<div class="actions">'+r.packages.split(" ").map(k=>jump("packages",k,k,"btn")).join("")+'</div>'+
        code("python -S reproduce/restore.py --link "+r.packages)+
        '<div class="actions"><button class="btn" data-copy="'+esc("python -S reproduce/restore.py --link "+r.packages)+'">復元コマンドをコピー</button></div>';
