@@ -31,24 +31,24 @@ select,.btn{border:1px solid #c2d0ce;border-radius:7px;font-size:14px;padding:7p
 #detail .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #mode{font-size:13px;padding:6px 8px;min-height:34px}
 nav{display:flex;gap:clamp(12px,1.05vw,22px);overflow:auto;scrollbar-width:thin}
-@media(min-width:1100px){nav{display:grid;grid-template-columns:repeat(7,max-content);column-gap:clamp(24px,3vw,60px);row-gap:0}nav button{justify-self:start;padding:6px 0 8px;font-size:14px}}
-@media(min-width:1400px){nav{display:flex;justify-content:space-between;gap:4px}nav button{font-size:13px;gap:4px}nav small{padding:2px 4px;font-size:11px}}
+@media(min-width:1100px){nav{display:grid;grid-template-columns:repeat(8,max-content);column-gap:clamp(17px,2vw,34px);row-gap:0}nav button{justify-self:start;padding:6px 0 8px;font-size:14px}}
+@media(min-width:1530px){nav{display:flex;justify-content:space-between;gap:4px}nav button{font-size:13px;gap:4px}nav small{padding:2px 4px;font-size:11px}}
 .armGuide{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px}
 .armGuide div{flex:1 1 235px;min-width:0}
 .armGuide b{margin-right:.7em;color:var(--teal)}
 .armGuide div+div b{color:#9e5a17}
-#earlyHost select,#earlyHost label,.sideBySide>div{max-width:100%;min-width:0}
-#earlyHost select{width:100%;display:block;text-overflow:ellipsis;color:var(--ink);margin-top:4px}
-#earlyHost .selectors,.sideBySide{display:flex;flex-wrap:wrap;gap:13px;margin:14px 0}
-#earlyHost label{flex:1 1 170px;font-size:13px;color:var(--sub)}
-#earlyHost .path{overflow-wrap:anywhere;display:block}
-#earlyHost .actions{margin:12px 0}
+:is(#earlyHost,#recordHost) select,:is(#earlyHost,#recordHost) label,.sideBySide>div{max-width:100%;min-width:0}
+:is(#earlyHost,#recordHost) select{width:100%;display:block;text-overflow:ellipsis;color:var(--ink);margin-top:4px}
+:is(#earlyHost,#recordHost) .selectors,.sideBySide{display:flex;flex-wrap:wrap;gap:13px;margin:14px 0}
+:is(#earlyHost,#recordHost) label{flex:1 1 170px;font-size:13px;color:var(--sub)}
+:is(#earlyHost,#recordHost) .path{overflow-wrap:anywhere;display:block}
+:is(#earlyHost,#recordHost) .actions{margin:12px 0}
 .sideBySide>div{flex:1 1 225px;border:1px solid var(--line);padding:15px;border-radius:10px}
 .sideBySide>div:first-child{border-top:3px solid var(--teal)}
 .sideBySide>div:last-child{border-top:3px solid #bc7130}
 .sideBySide>div select{font-size:13px}
-#earlyHost .rawEntry{padding:8px 0}
-#earlyHost .rawEntry details{font-size:13px}
+:is(#earlyHost,#recordHost) .rawEntry{padding:8px 0}
+:is(#earlyHost,#recordHost) .rawEntry details{font-size:13px}
 nav button{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--sub);border-bottom:3px solid transparent;padding:9px 0 12px;font-weight:650}
 nav button[aria-current]{color:var(--teal);border-color:var(--teal)}
 nav small,.tag{border-radius:5px;padding:2px 7px;font-size:12px;line-height:1.6;background:#edf1f0;color:var(--sub);font-weight:600}
@@ -239,6 +239,7 @@ footer{padding:24px 0 36px;display:flex;gap:18px;justify-content:space-between}
 </main>
 <div id="notice" role="status"></div>
 <script id="data" type="application/json"><!--DATA--></script>
+<script id="recordData" type="application/octet-stream"><!--RECORDS--></script>
 <script id="earlyData" type="application/octet-stream"><!--EARLY--></script>
 <script id="trialData" type="application/octet-stream"><!--TRIALS--></script>
 <script id="panel" type="application/octet-stream"><!--PANEL--></script>
@@ -257,8 +258,8 @@ for(const s of D.studies){
 const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
-const names = {questions:"問い",studies:"分析資料",comparisons:"画像別比較",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
-const hints = {comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
+const names = {questions:"問い",studies:"分析資料",comparisons:"画像別比較",output_sets:"016の出力",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
+const hints = {output_sets:"例　本棚　storage-v1　DINO　R3-Q　未出力",comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、配布元、パスで検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -314,6 +315,8 @@ function searchable(x,t){
         chain=material(x)+D.scenes[x.scene]+D.kinds[x.kind]+(aliases[x.scene]||"");
     }else if(t==="reports"){
         chain=S.get(x.study).name+" "+D.reportCells[x.id].flat().join(" ");
+    }else if(t==="output_sets"){
+        chain=completion(x)+" "+outputKinds(x.kind)+" "+S.get(x.study).name+" "+fields(x.methods).map(modelStep).join(" ")+(x.pending?" 未出力":"");
     }else if(t==="conditions"){
         chain=[statusName(x.status),modelNames(x.models),...fields(x.studies).map(k=>S.get(k).name),
                ...fields(x.questions).map(k=>Q.get(k).question)].join(" ");
@@ -328,12 +331,13 @@ function searchable(x,t){
     normCache.set(x,s);return s;
 }
 const filterFields={
+    output_sets:[["kind","単位",v=>outputKinds(v)],["completion","出力"],["study","分析資料",v=>S.get(v).name]],
     comparisons:[["series","実験",series],["cohort","対象"]],series_batches:[["series","実験",series],["model","モデル"],["purpose","目的"],["mode","方式"]],
     questions:[],studies:[["series","実験",series],["kind","区分"],["topic","着眼点"]],cases:[["kind","設問の種類",x=>D.kinds[x]],["medium","資料",v=>v==="real"?"実写":"合成"]],
     reports:[["series","実験",series],["role","主資料・関連"]],cohorts:[["basis","照合の根拠"]],tables:[],docs:[["series","実験",series],["role","主資料・関連"]],runs:[["provenance","公開状況"],["edition","収録時点"]],packages:[["release","リリース"]],
     goals:[],conditions:[["experiment","実験",series],["status","状態",v=>statusName(v)],["cohort","対象"],["family","系列"],["goals","目的",v=>v+"　"+Goal.get(v).purpose],["questions","問い",v=>Q.get(v).question]],files:[["series","実験",series],["extension","拡張子"]]
 };
-const labelKey=(x,k)=>k==="provenance"?scope(x):k==="edition"?(x.latest?"最新の記録":"以前の記録"):x[k];
+const labelKey=(x,k)=>k==="completion"?completion(x):k==="provenance"?scope(x):k==="edition"?(x.latest?"最新の記録":"以前の記録"):x[k];
 const fmtArea=t=>t==="questions"?"area":t==="cases"?"scene":"";
 const initial=()=>({tab:"questions",item:"",text:"",area:"",filters:{},mobile:false});
 let state=initial(), filtered=[],shown=0,version=0,filePromise;
@@ -367,6 +371,7 @@ function controls(){
 }
 function summary(x,t){
     switch(t){
+        case "output_sets":return [outputKinds(x.kind)+"　"+nfmt(x.exported)+" / "+nfmt(x.planned)+"　"+S.get(x.study).name,x.id];
         case "comparisons":return [series(x.series)+"　"+x.cohort+"　"+fields(x.methods).length+"方式",x.name];
         case "series_batches":return [x.id+"　"+x.purpose+"　"+nfmt(x.records)+"件",x.model+" ／ "+x.mode+(present(x.candidate)?" ・ "+x.candidate:"")+"　"+x.batch];
         case "reports":return [series(x.series)+"　"+x.id+"　"+x.rows+"行",x.heading];
@@ -419,6 +424,7 @@ function questionView(q){
     if(["desk","add","last-seen","requery","format"].includes(q.id))view+=boxViewer();
     const destination=({qwen:"015-test",gemma:"014-dev40",add:"015-test",dino:"013-dev40",still:"015-test",direction:"015-test","all-models":"013-dev40",relay:"014-dev40",input:"008-dev40","dino-words":"005-dev40","open-caption":"014-dev40",format:"014-dev40","detect-name":"013-dev40",pool:"015-test"})[q.id];
     if(destination)view+='<div class="actions">'+jump("comparisons",destination,series(destination.slice(0,3))+" ／ 同じ画像で2方式を比較 →","btn")+'</div>';
+    if(Object.hasOwn(outputNav,q.id))view+='<div class="actions">'+outputLink(outputNav[q.id],"016　出力の内訳を確認　"+outputNav[q.id]+" →")+'</div>';
     if(q.id==="sampling")view+=samplingView();
     if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
     if(D.scenes[a])view+='<div class="actions"><button class="btn" data-scene="'+a+'">この場面の設問と判定を見る　'+D.cases.filter(c=>c.scene===a).length+'問 →</button></div>';
@@ -444,7 +450,7 @@ function studyView(s){
     let view=heading(series(s.series),s.name,tag(s.kind,"go"))+resultView(s)+lead(s.reading)+
             '<div class="mainlink"><div><b>主な報告・手順</b>'+link(s.primary,documentByPath.get(s.primary).title)+'</div></div>'+
             '<h2>開くデータ</h2>'+s.tables.map(p=>file(p)).join("");
-    view+=entryPoints(s);
+    view+=entryPoints(s)+linkedOutputs(s.id);
     if(["desk-i5","requery"].includes(s.id))view+=boxViewer();
     view+=reportLinks(D.reports.filter(r=>r.study===s.id));
     if(s.docs.length>1)view+='<h2>関連文書</h2>'+s.docs.slice(1).map(p=>file(p,documentByPath.get(p).title,false)).join("");
@@ -495,6 +501,8 @@ function runView(x){
                 return r===x?tag(line,"go"):jump("runs",key(r,"runs"),line,"btn");
             }).join("")+'</div>';
     }
+    const latestOutputs=D.output_sets.find(t=>t.run_key===key(x,"runs"));
+    if(latestOutputs)out+='<div class="actions">'+outputLink(latestOutputs.id,"最終記録の出力　"+latestOutputs.exported+" / "+latestOutputs.planned+" →")+'</div>';
     if(x.record_type==="summary"){
         out+='<p class="note">集計時刻　'+esc(x.utc)+'</p>'+
           stats([["論理タスク",val("tasks")],["試行",val("attempts")],["完了",val("finished")],["再利用",val("reused")],["前段失敗",val("upstream_failed")],["その他の状態",val("open")]])+
@@ -884,8 +892,187 @@ async function showEarly(x,t){
         console.error(e);
     }
 }
+const resultNames={pending:"未出力",ok:"正常",incomplete:"不完全",invalid:"形式不正",truncated:"打ち切り",upstream_failed:"前段失敗",
+    with_edges:"物体と関係",nodes_only:"物体だけ",text_only:"記述・文字だけ",count_only:"個数だけ",empty:"正常・空"};
+const measureLabels={nodes:"物体あり",edges:"関係あり",ok:"正常終了",empty:"正常・空",text:"記述・文字あり",count:"個数あり",exported:"書き出し済み"};
+const passName={both:"両方",left_only:"左だけ",right_only:"右だけ",neither:"どちらも該当せず",pending:"未出力を含む"};
+const outputId=new Map(D.output_sets.map(x=>[x.id,x]));
+const outputKinds=v=>v==="answer"?"再検索":"画像別";
+const completion=x=>+x.exported===0?"出力なし":+x.exported===+x.planned?"全枠に出力":"一部出力";
+function outputLink(id,title,kind="btn"){
+    return outputId.has(id)?jump("output_sets",id,title,kind):"";
+}
+function modelStep(k){
+    const model=k.endsWith("-Q")?"Qwen":k.endsWith("-G")?"Gemma":"";
+    const fixed={"R2-D":"DINO 標準","R2-geo":"DINO ＋ 位置規則","R2-low":"DINO しきい値を下げる","R2-cap12":"DINO 上限12候補"};
+    if(Object.hasOwn(fixed,k))return fixed[k];
+    if(model){
+        const desc={R0:"画像の記述",R1:"直接生成",R3:"DINOの候補を確認",R4:"自分とDINOの候補を統合","R6-noD":"両モデルの候補を統合","R6-withD":"両モデルとDINOを統合"};
+        const part=k.slice(0,-2);
+        if(Object.hasOwn(desc,part))return model+"　"+desc[part];
+    }
+    return k;
+}
+function linkedOutputs(study){
+    let ids=D.output_sets.filter(x=>x.study===study);
+    const related={"book-graph":"book-common-v1","book-read":"book-common-v1","stage-check":"render-stage-Q-v2",
+        "stage-lookup":"render-stage-G-v2",checkpoints:"synthetic-all-v1",health:"storage-v1"};
+    if(!ids.length&&Object.hasOwn(related,study)&&outputId.has(related[study]))ids=[outputId.get(related[study])];
+    if(!ids.length)return "";
+    return ids.length===1?'<div class="actions">'+outputLink(ids[0].id,"出力と未出力　"+ids[0].id+" →")+'</div>':
+        '<details><summary>実行ごとの出力　'+ids.length+'件</summary>'+ids.map(x=>'<div>'+outputLink(x.id,x.id+"　"+nfmt(x.exported)+" / "+nfmt(x.planned),"linkbtn")+'</div>').join("")+'</details>';
+}
+const outputNav={books:"book-common-v1",warehouse:"rack-common-v1",format:"storage-v1",add:"storage-v1",
+    room:"scene-v1","frame-search":"scene-v1",dino:"synthetic-all-v1",gaps:"synthetic-all-v1",
+    nested:"render-v1",requery:"box-requery-v2",desk:"i5-tum-q03-v1",qwen:"book-common-v1",gemma:"book-common-v1",
+    boxes:"box-anchor-v1","last-seen":"storage-v1",track:"storage-v1",sampling:"ego-pilot-v1"};
+function outputView(x){
+    const set=x.id, image=x.kind==="image";
+    const original=Object.hasOwn({book:"",script:""},x.study)?(x.study==="book"?"book-graph":"checkpoints"):x.study;
+    const versions=D.record_versions.filter(a=>a.id===set);
+    let h=heading("実験016 ／ "+outputKinds(x.kind)+"　"+set,S.get(x.study).name,tag(completion(x),"go"))+
+        note("公開版の集計時刻　"+x.utc.slice(0,16).replace("T"," ")+" UTC　／　"+(image?"入力 ":"設問 ")+x.units+"件 × "+fields(x.methods).length+"方式")+
+        stats([["登録",nfmt(x.planned)],["書き出し",nfmt(x.exported)],["未出力",nfmt(x.pending)],["正常終了",nfmt(x.ok)]]);
+    if(image){
+        h+=warning("物体や関係を返したかを比べます。正誤は対象ごとの採点で確認します。未出力は、片側だけが成功した画像に数えません。")+
+          '<div id="recordHost">'+note("出力と画像を照合しています…")+'</div>';
+    }else{
+        const rows=D.record_queries.filter(r=>r.run===set);
+        h+=warning("全コマの処理が終わった場合も、読み取りや前段の失敗で回答は不完全になることがあります。候補数からは正誤を判定できません。")+
+           table(["設問","方式","対象コマ","保留コマ","状態","順位候補"],rows.map(r=>[r.query,r.method,r.planned_frames,r.pending_frames,resultNames[r.status],r.candidates]))+
+           '<div class="actions"><button class="btn" id="saveQuery">設問別TSV　'+rows.length+'件</button>'+jump("packages",x.package,"該当するZIP","btn")+'</div>';
+        if(+x.exported)h+='<details><summary>公開ZIPから回答を取り出す</summary>'+note("該当のZIPを .local/downloads に取得した後で使います。")+
+           rows.filter(r=>r.line!=="-").map(r=>'<button class="btn" data-copy="'+esc("python -B -X utf8 catalog/read_record.py answer "+[set,r.method,r.query].join(" "))+'">'+esc(r.method)+"　回答の抽出をコピー</button>").join(" ")+'</details>';
+    }
+    h+='<h2>分析・採点と出典</h2>'+studies([...new Set([original,x.study])])+
+        '<div class="actions">'+jump("runs",x.run_key,"実行時の処理数と版","btn")+jump("packages",x.package,x.package,"btn")+link("catalog/records.md","内容の分類と比較の例")+'</div>';
+    if(versions.length>1)h+='<h2>途中の版との関係</h2>'+note("同じ登録内容の時点別記録です。以前の出力を今回の結果に加算しません。")+
+        table(["版","集計 UTC","記録済み","未出力"],versions.map(r=>[r.version,r.utc.slice(0,16).replace("T"," "),r.exported,r.pending]));
+    if(D.record_tails.some(r=>r.run===set))h+=warning("集計時点の後に検出処理の履歴が残っています。追記された行はこの画像別集計の対象外です。")+link("catalog/record-tails.tsv","後続の履歴");
+    return h;
+}
+let outputPromise;
+async function outputRecords(){
+    if(!outputPromise)outputPromise=payload("recordData").then(raw=>{
+        const data=JSON.parse(raw),byRun=new Map();
+        for(const fields of data.rows){
+            const r=Object.fromEntries(fields.map((v,i)=>[data.columns[i],v]));
+            if(!byRun.has(r.run))byRun.set(r.run,new Map());
+            const methods=byRun.get(r.run);
+            if(!methods.has(r.method))methods.set(r.method,[]);
+            methods.get(r.method).push(r);
+        }
+        return byRun;
+    });
+    return outputPromise;
+}
+function hasResult(r,metric){
+    if(metric==="exported")return r.status!=="pending";
+    if(metric==="ok")return r.status==="ok";
+    if(metric==="nodes")return +r.nodes>0;
+    return r.form===({edges:"with_edges",text:"text_only",count:"count_only",empty:"empty"})[metric];
+}
+function outputPairs(byMethod,left,right,metric){
+    const a=byMethod.get(left),b=byMethod.get(right);
+    return a.map((r,i)=>{
+        const s=b[i];
+        if(r.image_id!==s.image_id||r.image_sha256!==s.image_sha256)throw Error("unexpected input pair");
+        let result=["neither","right_only","left_only","both"][Number(hasResult(r,metric))*2+Number(hasResult(s,metric))];
+        if(metric!=="exported"&&[r.status,s.status].includes("pending"))result="pending";
+        return {r,s,result};
+    });
+}
+function renderItem(r,side){
+    const label=resultNames[r.form];
+    let text='<b>'+esc(side+"　"+r.method)+'</b>'+note(modelStep(r.method))+'<p>'+tag(label,r.status==="ok"?"go":"warn")+'</p>';
+    if(r.status==="pending")return text+note("この版に出力はありません。");
+    const cmd=k=>"python -B -X utf8 catalog/read_record.py "+[k,r.run,r.method,r.image_id].join(" ");
+    return text+note(["物体 "+r.nodes,"関係 "+r.edges,+r.text_chars?"文字 "+r.text_chars:"",r.direct_count!=="-"?"個数 "+r.direct_count:""].filter(Boolean).join("　"))+
+        '<details><summary>元の記録を確認</summary>'+note("必要なZIPを取得した後で、コピーしたコマンドを使えます。")+
+        '<div class="actions">'+jump("packages",r.package,r.package)+"　"+'<button class="btn" data-copy="'+esc(cmd("prediction"))+'">最終記録の抽出をコピー</button></div>'+
+        '<span class="path">'+esc(r.file+"　"+r.line+"行目")+'</span>'+
+        (r.attempt==="-"?note("前段の失敗により対応する試行はありません。"):
+        '<div class="actions">'+(r.output_package!==r.package?jump("packages",r.output_package,r.output_package):"")+
+        '<button class="btn" data-copy="'+esc(cmd("output"))+'">処理結果の抽出をコピー</button></div><span class="path">'+esc(r.output_path)+'</span>')+'</details>';
+}
+function outputSelection(x,host,data){
+    const group=D.record_methods.filter(r=>r.run===x.id);
+    const labels=group.map(r=>[r.method,r.method+"　"+(modelStep(r.method)!==r.method?modelStep(r.method)+"　":"")+r.exported+"/"+r.planned]);
+    const opts=state.out||{};
+    const choices=x.id==="storage-v1"?["R1-Q","R3-Q"]:["R1-Q","R1-G"];
+    const valid=pair=>pair.every(k=>data.has(k))&&pair[0]!==pair[1];
+    const a=[opts.a,opts.b];
+    const priorities=[a,...(x.id==="synthetic-all-v1"?[["R2-D","R2-low"]]:[]),choices,["R2-D","R2-low"],[...group].sort((x,y)=>y.exported-x.exported).slice(0,2).map(r=>r.method)];
+    const start=priorities.find(valid);
+    if(!start)throw Error("expected two methods");
+    host.innerHTML='<details><summary>全'+group.length+'方式の出力内訳</summary>'+
+        table(["方式","登録","出力","正常","物体あり","関係あり","記述・文字","個数","正常・空","打ち切り","形式不正","前段失敗","不完全"],
+            group.map(r=>[r.method,r.planned,r.exported,r.ok,r.nonempty_nodes,r.with_edges,r.text_only,r.count_only,r.empty,r.truncated,r.invalid,r.upstream_failed,r.incomplete]))+
+            '<div class="actions"><button class="btn" id="saveMethods">全方式の内訳を保存</button></div></details>'+
+        '<div class="selectors">'+picker("outputA","左の方式",labels,start[0])+picker("outputB","右の方式",labels,start[1])+picker("outputMeasure","比較する内容",Object.entries(measureLabels),opts.measure)+'</div><div id="outputList"></div>';
+    $("saveMethods").onclick=()=>exportTSV(group,"methods-"+x.id);
+    function render(restore){
+        const a=$("outputA").value,b=$("outputB").value,measure=$("outputMeasure").value;
+        const body=$("outputList");
+        if(a===b){body.innerHTML=note("左右で異なる方式を選んでください。");return}
+        const rows=outputPairs(data,a,b,measure),counts=Object.fromEntries(Object.keys(passName).map(k=>[k,rows.filter(p=>p.result===k).length]));
+        const n=rows.length-counts.pending;
+        let cat=restore&&Object.hasOwn(passName,opts.show)?opts.show:"",photo=restore?opts.photo:"";
+        const remember=()=>{state.out={a,b,measure,show:cat,photo};saveHash()};
+        body.innerHTML='<div class="armGuide"><div><b>左</b>'+esc(modelStep(a))+'</div><div><b>右</b>'+esc(modelStep(b))+'</div></div>'+
+            stats([["左に該当",n?counts.both+counts.left_only+" / "+n:"—"],["右に該当",n?counts.both+counts.right_only+" / "+n:"—"],["片方だけ",n?counts.left_only+counts.right_only:"—"]])+
+            '<div class="actions" id="outputFilters">'+[["",rows.length],...Object.entries(counts).filter(([k,n])=>n||k!=="pending")].map(([k,t])=>
+            '<button class="chip" data-outcome="'+k+'">'+(passName[k]||"すべて")+" "+nfmt(t)+'</button>').join("")+'</div>'+
+            (counts.pending?note("未出力を含む "+nfmt(counts.pending)+"枚は比較の分母から外しています。「書き出し済み」では登録済みのすべての枠を比較します。"):"")+
+            '<div id="outputChosen"></div>';
+        const tags=[...$("outputFilters").querySelectorAll("button")];
+        function change(){
+            for(let btn of tags)btn.setAttribute("aria-pressed",String(btn.dataset.outcome===cat));
+            const chosen=cat?rows.filter(p=>p.result===cat):rows;
+            if(!chosen.length){$("outputChosen").innerHTML=note("この区分に該当する画像はありません。");photo="";remember();return}
+            if(!chosen.some(p=>p.r.image_id===photo))photo=(chosen.find(p=>p.result.endsWith("_only"))||chosen[0]).r.image_id;
+            const cmd="python -X utf8 catalog/query.py --compare-records "+[x.id,a,b,"--presence",measure].join(" ")+(cat?" --where result="+cat:"");
+            $("outputChosen").innerHTML='<div class="selectors">'+picker("outputImage","入力と結果",chosen.map(({r,s})=>[r.image_id,[r.image_id,resultNames[r.form]+" / "+resultNames[s.form]].join("　")]),photo)+'</div>'+
+                '<div class="actions"><button class="btn" id="saveOutputPairs">比較をTSV保存　'+chosen.length+'枚</button>'+
+                '<button class="btn" data-copy="'+esc(cmd)+'">抽出コマンドをコピー</button><button class="btn" id="saveOutputCells">左右の保存先と判定</button></div>'+
+                '<div id="outputItem"></div>';
+            $("saveOutputPairs").onclick=()=>exportTSV(chosen.map(({r,s,result})=>({
+                run:x.id,metric:measure,left:a,right:b,image_id:r.image_id,clip:r.clip,t_ms:r.t_ms,image_sha256:r.image_sha256,
+                result,left_form:r.form,right_form:s.form,left_nodes:r.nodes,right_nodes:s.nodes,left_edges:r.edges,
+                right_edges:s.edges,left_attempt:r.attempt,right_attempt:s.attempt})),"compare-"+x.id+"-"+measure);
+            $("saveOutputCells").onclick=()=>exportTSV(chosen.flatMap(p=>[p.r,p.s]),"records-"+x.id);
+            function selectPair(){
+                const {r,s} = chosen[$("outputImage").selectedIndex];
+                photo=r.image_id;remember();
+                $("outputItem").innerHTML='<div class="sideBySide">'+[renderItem(r,"左"),renderItem(s,"右")].map(v=>'<div>'+v+'</div>').join("")+'</div>'+
+                    (r.clip!=="-"?note("収録・場面 "+r.clip+"　"+(r.t_ms!=="-"?r.t_ms+" ms":"")):"")+
+                    '<span class="path">'+esc(r.input_path)+'</span><div class="actions"><button class="btn" data-copy="'+esc(r.input_path)+'">入力パスをコピー</button>'+
+                    '<button class="btn" data-copy="'+esc("python -X utf8 catalog/query.py records --where image_sha256="+r.image_sha256+" --columns run,method,image_id,form")+'">同じ入力での比較をコピー</button></div>';
+            }
+            $("outputImage").onchange=selectPair;selectPair();
+        }
+        for(let btn of tags)btn.onclick=()=>{cat=btn.dataset.outcome;change()};
+        change();
+    }
+    $("outputA").onchange=$("outputB").onchange=$("outputMeasure").onchange=()=>render(false);
+    render(true);
+}
+async function showOutputs(x){
+    if(x.kind==="answer"){
+        $("saveQuery").onclick=()=>exportTSV(D.record_queries.filter(v=>v.run===x.id),"query-"+x.id);return;
+    }
+    const host=$("recordHost");
+    try{
+        const groups=await outputRecords();if(host!==$("recordHost"))return;
+        outputSelection(x,host,groups.get(x.id));
+    }catch(e){
+        if(host===$("recordHost"))host.innerHTML=warning("この環境で画像の記録を開けません。records.md から表を参照できます。");
+        console.error(e);
+    }
+}
 function detail(x,t){
     switch(t){
+        case "output_sets":return outputView(x);
         case "comparisons":case "series_batches":return earlyView(x,t);
         case "questions":return questionView(x);
         case "studies":return studyView(x);
@@ -998,6 +1185,7 @@ function saveHash(push=false){
     for(const [k,v] of Object.entries(state.filters))if(v)p.set(k,v);
     if(state.mobile)p.set("open","1");
     if(state.tab==="conditions"&&state.image)p.set("image",state.image);
+    if(state.tab==="output_sets"&&state.out)for(const [k,v] of Object.entries(state.out))if(v)p.set(k,v);
     if(state.tab==="comparisons"&&state.pair)for(const [k,v] of Object.entries(state.pair))if(v)p.set(k,v);
     const text="#"+p.toString();
     if(location.hash!==text)history[push?"pushState":"replaceState"](null,"",text);
@@ -1009,6 +1197,7 @@ function readHash(){
     s.item=p.get("id")||"";s.text=p.get("q")||"";s.area=p.get("area")||"";
     s.mobile=p.get("open")==="1";
     if(s.tab==="conditions")s.image=p.get("image")||"";
+    if(s.tab==="output_sets")s.out=Object.fromEntries(["a","b","measure","show","photo"].map(k=>[k,p.get(k)||""]));
     if(s.tab==="comparisons")s.pair=Object.fromEntries(["left","right","metric","result","image"].map(k=>[k,p.get(k)||""]));
     for(let [key] of filterFields[s.tab])if(p.get(key))s.filters[key]=p.get(key);
     return s;
@@ -1017,13 +1206,14 @@ function paint(){
     const x=filtered.find(v=>key(v,state.tab)===state.item);
     document.body.classList.toggle("focus",state.mobile&&!!x);
     $('detail').innerHTML=x?detail(x,state.tab):heading("検索結果","該当する項目がありません")+lead("キーワードを短くするか、分類を「すべて」に変更してください。");
+    if(x&&state.tab==="output_sets")showOutputs(x);
     if(x&&["comparisons","series_batches"].includes(state.tab))showEarly(x,state.tab);
     if(x&&state.tab==="cases")showGraph(x);
     if(x&&state.tab==="conditions"&&+x.expected)showCondition(x);
 }
 function select(n,push){
     if(!filtered[n])return;
-    if(state.item!==key(filtered[n],state.tab)){state.pair=null;state.image=""}
+    if(state.item!==key(filtered[n],state.tab)){state.pair=null;state.image="";state.out=null}
     state.item=key(filtered[n],state.tab);state.mobile=true;
     $('list').querySelectorAll('[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
     $('list').querySelector('[data-n="'+n+'"]')?.setAttribute("aria-current","true");
@@ -1036,7 +1226,7 @@ function filter(push=false){
     filtered=D[t].filter(x=>(!by||!state.area||x[by]===state.area)&&
         constraints.every(([k,v])=>["questions","goals"].includes(k)?wordsOf(x[k],v):labelKey(x,k)===v)&&words.every(w=>searchable(x,t).includes(w)));
     let n=filtered.findIndex(x=>key(x,t)===state.item);
-    if(n<0){state.pair=null;state.image="";state.item=filtered.length?key(filtered[0],t):"";n=0}
+    if(n<0){state.pair=null;state.image="";state.out=null;state.item=filtered.length?key(filtered[0],t):"";n=0}
     $('count').innerHTML='<b>'+nfmt(filtered.length)+' 件</b> ／ '+nfmt(D[t].length)+' 件';
     $('export').disabled=!filtered.length;
     $('list').innerHTML=filtered.length?"":'<p class="empty">一致する項目はありません。</p>';

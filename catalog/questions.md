@@ -1,6 +1,6 @@
 # 問いごとの分析手順
 
-[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 bfa74486](https://github.com/TakashiSasaki/SceneGraph/tree/bfa74486eba6ffac9b7f11ef1042c0e39ad1470f)
+[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 b5419312](https://github.com/TakashiSasaki/SceneGraph/tree/b5419312433e027adaf0bbcc9ca2114858c27b94)
 
 順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。リンク先で実際の結果、指標、追加のデータを確認できます。
 
@@ -70,7 +70,7 @@ p10〜p12 のノートPC、キーボード、携帯電話で検出から案内�
 
 **関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/bfa74486eba6ffac9b7f11ef1042c0e39ad1470f/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/b5419312433e027adaf0bbcc9ca2114858c27b94/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="books"></a>
 
@@ -218,7 +218,7 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [追加した単体・併用方式の比較と費用](series/015.md#extra) → [Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/bfa74486eba6ffac9b7f11ef1042c0e39ad1470f/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/b5419312433e027adaf0bbcc9ca2114858c27b94/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="all-models"></a>
 
@@ -430,7 +430,7 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/bfa74486eba6ffac9b7f11ef1042c0e39ad1470f/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/b5419312433e027adaf0bbcc9ca2114858c27b94/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 ## 所在と検索
 
@@ -514,7 +514,7 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **関連する分析**　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [最後の目撃を裏付ける候補とペンの見落とし](series/016.md#last) → [同じ5語を一括または単語別に与える](series/016.md#five) → [映像内で商品が最後に見えたコマを探す](series/016.md#home-rank) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [コマの残し方で最後に見た時刻が変わるか](series/016.md#last-frame) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/bfa74486eba6ffac9b7f11ef1042c0e39ad1470f/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/b5419312433e027adaf0bbcc9ca2114858c27b94/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="close"></a>
 
@@ -596,7 +596,7 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **関連する分析**　[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/bfa74486eba6ffac9b7f11ef1042c0e39ad1470f/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/b5419312433e027adaf0bbcc9ca2114858c27b94/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="sampling"></a>
 

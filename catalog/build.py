@@ -68,7 +68,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[結果から探す](observations.md)** ｜ [同じ画像の2方式比較](images.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行記録の版](versions.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
@@ -193,7 +193,7 @@ def version_page(d):
     repeated = [x for x in latest if x["versions"]>1]
     by_type = Counter(x["record_type"] for x in latest)
     lines = ["# 実行記録の版と公開範囲", "", "[カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ "
-             "[時点別の全記録](runs.tsv) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)", "",
+             "[時点別の全記録](runs.tsv) ｜ [016の出力と未出力](records.md) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)", "",
              f"実行記録{len(runs):,}件のうち、設定ファイルが同じで収録時点が複数あるものは{len(repeated)}組です。"
              f"最も新しい記録を残すと{len(latest):,}件です。設定が違えば同名でも別々にしています。"
              "条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。", "",
@@ -363,6 +363,111 @@ def case_page(d):
                          f"{KINDS[q['kind']]}|{q['ja']}|`{clean(where)}`|")
         lines.append("")
     return "\n".join(lines)
+def record_guide(d,studies):
+    from record_index import paired, population
+    images = d["record_images"]
+    sets = d["output_sets"]
+    image_sets = [x for x in sets if x["kind"]=="image"]
+    methods = d["record_methods"]
+    queries = d["record_queries"]
+    versions = [r for r in d["record_versions"] if r["kind"]=="image"]
+    stats = population(images)
+    summary = {(r["run"],r["method"]):r for r in methods}
+    physical = sum(1 for f in d["record_files"] if f["path"].endswith("/summary.json"))
+    observed = len({r["image_sha256"] for r in images if r["status"]!="pending"})
+    source_count = len({r["image_sha256"] for r in images})
+    emitted = sum(int(x["status"]!="pending") for x in queries)
+    raw_n = sum(x["attempt"]!="-" for x in images)
+    full = sum(r["planned"]==r["exported"] for r in methods)
+    started = sum(r["exported"]>0 for r in methods)
+    displayed = [
+        ("本棚で正常終了が空のグラフを含むか","book-common-v1","R1-Q","R1-G","book-graph"),
+        ("収納でDINOの候補を渡すとどう変わるか","storage-v1","R1-Q","R3-Q","storage"),
+        ("同じ切り替えをGemmaで試すとどうか","storage-v1","R1-G","R3-G","storage"),
+        ("実写36枚で候補を返す写真は同じか","scene-v1","R1-Q","R1-G","scene"),
+        ("合成の同じ画像でしきい値を下げる効果はあるか","synthetic-all-v1","R2-D","R2-low","script")]
+    lines = [
+        "# 実験016で画像ごとの出力を調べる","",
+        "[問い別の案内](questions.md) ｜ [画像別の採点は003〜015](images.md) ｜ [36問の所在検索](cases.md) ｜ "
+        "[登録条件の範囲](conditions.md) ｜ [版の違い](versions.md)","",
+        "**[検索画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)** して「016の出力」を開きます。"
+        "たとえば本棚は `book-common-v1`、収納は `storage-v1` です。方法を選び、同じ画像で片方だけが物体を返す例を開けます。","",
+        "## 知りたいことと分析の入口","",
+        "最初の2列は比較する実行と方法です。物体を1件以上含む画像を左右で突き合わせ、両方、片方だけ、どちらにもない場合を数えます。"
+        "最後の列から対象ごとの評価や失敗の中身を読めます。","",
+        "|問いと実行|左 / 右|比較対象|両方|左のみ|右のみ|どちらもなし|左 / 右の関係あり|次に調べる資料|",
+        "|---|---|---:|---:|---:|---:|---:|---:|---|"]
+    for label,name,a,b,k in displayed:
+        counts = Counter(r["result"] for r in paired(images,name,a,b))
+        check(not counts["pending"], "incomplete example "+name)
+        x,y = summary[name,a],summary[name,b]
+        ref = studies[k]
+        lines.append(f"|{label} `{name}`|`{a}` / `{b}`|{sum(counts.values())}|{counts['both']}|"
+                     f"{counts['left_only']}|{counts['right_only']}|{counts['neither']}|{x['with_edges']} / "
+                     f"{y['with_edges']}|[{ref['name']}](../{ref['primary']})|")
+    lines += ["",
+        "- **本棚**　両モデルとも8件の処理が正常終了しました。Qwenは8件すべてで記録に物体がなく、Gemmaは8件とも物体と関係を返しました。"
+        "本を区別して見つけられるかは[タイトル・背表紙と検索](../experiments/016/book_graphs/README.md)で確認します。",
+        "- **収納**　R1はモデルが直接作成、R3はDINOの候補をモデルが再確認。R4はR1とDINOの候補を合わせます。"
+        "物体数の増加から収納先が正しいとは判断できません。[移動後の所在の採点](../reproduce/inventory/storage-v1/README.md)を確認します。",
+        "- **DINO**　上の合成試験では0.30と0.20を比較します。関係を付けないR2-D、R2-lowと、位置規則を使うR2-geoを分けます。"
+        "[生成・再確認手順](../experiments/016/recognition.py)と[再構成手順](../reproduce/inventory/checkpoints/README.md)があります。","",
+        "## 数え方と収録範囲","",
+        f"公開ZIPのうち、画像単位の出力か再検索の記録がある{physical}件の収録元を照合しました。"
+        f"同じ設定と集計をまとめた[時点別の一覧](record-versions.tsv)から、登録内容ごとに最後の公開時点を選びます。"
+        f"公開コピーをまとめた後の各版を足すと{sum(x['exported'] for x in versions):,}行になります。"
+        f"以前の版から継続した{sum(x['exported'] for x in versions)-stats['exported']:,}行は、画像ごとの内容の一致を確認しました。"
+        f"画像別は{len(image_sets)}実行、{len(methods):,}組の実行と方式です。"
+        f"全対象に記録がある方式は{full:,}組、一部のみは{started-full:,}組、未出力は{len(methods)-started:,}組です。"
+        "これらは登録と確認できた出力の範囲です。今後のGPU処理の件数や、実験全体の進捗率には使えません。","",
+        f"各入力ファイルのSHA-256で区別すると、予定{source_count:,}種類のうち{observed:,}種類に出力があります。"
+        "切り出しや違う時刻のコマを含みます。同じ場面や同じ物体を別の画像から見た場合は独立とみなさず、[入力の重複](cohorts.md)を参照してください。","",
+        "|表|何を取り出せるか|","|---|---|",
+        f"|[実行別](record-sets.tsv)・[方式別](record-methods.tsv)|出力の予定、書き出し、正常終了、失敗、物体・関係の有無。画像と再検索を別に読む|",
+        f"|[画像別](record-images.tsv.gz)|{stats['planned']:,}枠のうち書き出し{stats['exported']:,}件、未出力{stats['pending']:,}件。"
+        f"入力SHA-256と行番号、{raw_n:,}件は選択された試行と応答ファイルも記録|",
+        f"|[再検索](record-queries.tsv)|設問と方式の組{len(queries)}件。書き出し{emitted}件。"
+        "未出力の設問は旧設定も含む。同じ動画の[全コマの診断](../reproduce/inventory/requery/README.md)で候補を確認|",
+        f"|[照合対象](record-files.tsv)・[集計時点より後の履歴](record-tails.tsv)|ZIP、ファイル、照合値。"
+        "bin-wisdom-transfer-v1は集計時点より検出の履歴が3行長く、出力を追加で確認できないため分離|","",
+        f"画像別の結果で正常終了は{stats['ok']:,}件です。以下の内訳は重複しません。"
+        "文字だけ・個数だけを目的とする方法もあります。複数の方式で同じ候補や同じ前段を再利用するので、行数を推論回数には換算できません。","",
+        "|保存された内容|件数|画像別表の form|","|---|---:|---|"]
+    for title,field in (("物体と関係","with_edges"),("物体だけ","nodes_only"),("説明や文字だけ","text_only"),
+                        ("個数だけ","count_only"),("いずれもなし","empty")):
+        lines.append(f"|{title}|{stats[field]:,}|`{field}`|")
+    lines += ["",f"ほかに前段失敗{stats['upstream_failed']:,}件、不完全{stats['incomplete']:,}件、形式不正{stats['invalid']:,}件、"
+              f"打ち切り{stats['truncated']:,}件があります。前段失敗のうち{stats['exported']-raw_n:,}件は対応する試行がありません。"
+              "未出力（pending）では個数を欠測のまま保ちます。出力の有無を調べるときと、正誤を採点するときの分母を分けてください。","",
+              "### 同じ画像で2方式を調べる","",
+              "`--presence` に nodes（物体）、edges（関係）、text（文字）、count（個数）、ok（処理正常）、empty（正常かつ空）、"
+              "exported（書き出し済み）を指定できます。exported以外で未出力を含む比較は pending に分けます。","",
+              "~~~powershell",
+              "python -X utf8 catalog/query.py record-methods --where run=storage-v1 --columns method,planned,ok,nonempty_nodes,with_edges",
+              "python -X utf8 catalog/query.py --compare-records storage-v1 R1-Q R3-Q --presence edges --where result=right_only --columns image_id,left_form,right_form --limit 4",
+              "python -X utf8 catalog/query.py records --where run=book-common-v1 --where method=R1-Q --columns image_id,form,package,line,output_package",
+              "python -X utf8 catalog/query.py record-queries --where run=box-requery-v2 --columns method,planned_frames,status,candidates",
+              "~~~","",
+              "### 一つの記録を公開ZIPから読む","",
+              "必要なファイルは `package`（最終記録）または `output_package`（その前の処理結果）で選びます。次は本棚の例です。"
+              "ZIPを展開せずインデックス、指定されたファイル、JSONLの該当行を照合します。保存場所を変えた場合は `--archives` を付けます。","",
+              "~~~powershell",
+              "python -B -X utf8 reproduce/restore.py --download-only 016-inventory",
+              "python -B -X utf8 catalog/read_record.py prediction book-common-v1 R1-Q photo_b1629e82d64_00000000",
+              "python -B -X utf8 catalog/read_record.py output book-common-v1 R1-Q photo_b1629e82d64_00000000",
+              "~~~","",
+              "本棚の1件は処理上は正常で物体数は0です。保存された応答のどこで情報が失われるかを確認する入口になります。"
+              "再検索では `answer`、実行名、方式、設問IDの順に指定します。全件を照合する方法は[再構築手順](METHOD.md)にあります。","",
+              "### 実行を選ぶ","",
+              "|実行|分析資料|対象|方式|出力 / 登録|正常|物体あり|関係あり|","|---|---|---:|---:|---:|---:|---:|---:|"]
+    for x in sets:
+        ref = studies[x["study"]]
+        units = "画像" if x["kind"]=="image" else "設問"
+        lines.append(f"|`{x['id']}`|[{ref['name']}](../{ref['primary']})|{units} {x['units']}|"
+                     f"{len(x['methods'].split())}|{x['exported']} / {x['planned']}|{x['ok']}|{x['nonempty_nodes']}|{x['with_edges']}|")
+    return "\n".join(lines)
+
+
 def image_guide(d, studies):
     lookup = {(r["series"],r["phase"],r["left"],r["right"]):r for r in d["pair_counts"]}
     lines = [
@@ -557,6 +662,7 @@ def generate(d):
     doc("README.md", overview(d, studies))
     doc("conditions.md", condition_guide(d, studies))
     doc("images.md", image_guide(d, studies))
+    doc("records.md", record_guide(d,studies))
     doc("questions.md", guide(d, studies))
     doc("examples.md", example_page(d))
     doc("versions.md", version_page(d))
@@ -574,6 +680,10 @@ def generate(d):
                       ("scored_images","scored-images"), ("score_methods","score-methods"),
                       ("missing_sources","omitted")):
         files[name+".tsv"] = table(d[src])
+    for name in ("methods","versions","queries","files","tails"):
+        files["record-"+name+".tsv"] = table(d["record_"+name])
+    files["record-sets.tsv"] = table(d["output_sets"])
+    files["record-images.tsv.gz"] = zipped(table(d["record_images"]))
     files["scores.tsv.gz"] = zipped(table(d["scores"]))
     files["pair-counts.tsv.gz"] = zipped(table(d["pair_counts"]))
     files["conditions.tsv"] = table(d["conditions"])
@@ -592,7 +702,8 @@ def generate(d):
     template = (HERE / "src" / "template.html").read_text(encoding="utf-8")
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
     view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows", "trial_links",
-                 "early", "descriptions", "scores", "missing_sources", "pair_counts")}
+                 "early", "descriptions", "scores", "missing_sources", "pair_counts",
+                 "record_images", "record_files")}
     view.update(exampleCells=examples.for_browser(d['example_rows']),
                 reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
@@ -604,6 +715,9 @@ def generate(d):
         cols = list(rows[0])
         check(all(list(r) == cols for r in rows), "inconsistent history fields")
         return dict(columns=cols, rows=[list(r.values()) for r in rows])
+    check(template.count("<!--RECORDS-->")==1, "output inventory slot")
+    records = base64.b64encode(zipped(compact(matrix(d["record_images"])).encode())).decode("ascii")
+    template = template.replace("<!--RECORDS-->",records)
     embedded = {name:matrix(d[name]) for name in fields}
     block = base64.b64encode(zipped(compact(embedded).encode("utf-8"))).decode("ascii")
     check(template.count("<!--EARLY-->") == 1, "missing early results slot")
@@ -640,7 +754,7 @@ def normalized(name, data):
     if name == "index.html":
         def digest(match):
             return hashlib.sha256(gzip.decompress(base64.b64decode(match[2], validate=True))).hexdigest().encode()
-        return re.sub(rb'(<script id="(?:paths|panel|trialData|earlyData)" type="application/octet-stream">)([^<]+)</script>', digest, data)
+        return re.sub(rb'(<script id="(?:paths|panel|trialData|earlyData|recordData)" type="application/octet-stream">)([^<]+)</script>', digest, data)
     return data
 
 

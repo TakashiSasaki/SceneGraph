@@ -1,5 +1,6 @@
 """Search local ledgers or select rows from a catalogued table, without GPU or network."""
 import argparse
+import record_index
 import csv
 import gzip
 import hashlib
@@ -19,6 +20,9 @@ COLLECTIONS = {
     "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
+    "output-sets": "record-sets.tsv", "records": "record-images.tsv.gz", "record-methods": "record-methods.tsv",
+    "record-versions": "record-versions.tsv", "record-files": "record-files.tsv",
+    "record-tails": "record-tails.tsv", "record-queries": "record-queries.tsv",
     "early": "src/early_records.tsv.gz", "batches": "early-batches.tsv", "omitted": "omitted.tsv",
     "descriptions": "descriptions.tsv", "scored-images": "scored-images.tsv",
     "scores": "scores.tsv.gz", "methods": "score-methods.tsv", "pair-counts": "pair-counts.tsv.gz",
@@ -184,6 +188,9 @@ def main(argv=None):
     mode.add_argument("--table", metavar="PATH", help="Filter a source table listed in tables.tsv")
     mode.add_argument("--compare", nargs=4, metavar=("SERIES","PHASE","LEFT","RIGHT"),
                       help="Paired outcomes across identical images within one study, see methods")
+    mode.add_argument("--compare-records", nargs=3,metavar=("RUN","LEFT","RIGHT"),
+                      help="Pair 016 export content or status on identical registered images")
+    parser.add_argument("--presence",choices=record_index.CHECKS,help="016 output measure, default nodes")
     parser.add_argument("--metric", choices=("hit","both","reverse"), help="Target edge, endpoints, or reverse edge")
     mode.add_argument("--report", metavar="ID", help="Read a Markdown table listed in reports.tsv")
     parser.add_argument("--search", action="append", default=[], metavar="TERM", help="Substring. Repeat for AND")
@@ -199,7 +206,14 @@ def main(argv=None):
         parser.error("Use distinct column names and a nonnegative limit")
     if args.metric and not args.compare:
         parser.error("--metric requires --compare")
-    if args.compare:
+    if args.presence and not args.compare_records:
+        parser.error("--presence requires --compare-records")
+    if args.compare_records:
+        with content("records",None) as (f,filename):
+            rows,fields = rows_and_keys(f,filename)
+            result = list(record_index.paired(rows,*args.compare_records,args.presence or "nodes"))
+        emit(args,result,list(result[0]),exact)
+    elif args.compare:
         data, fields = same_image_comparison(args.compare, args.metric)
         emit(args, data, fields, exact)
     elif args.example:

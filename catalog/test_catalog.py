@@ -461,6 +461,79 @@ class Catalog(unittest.TestCase):
             with self.assertRaises(ValueError):
                 paired(*bad)
 
+    def test_public_record_sets(self):
+        import record_index as ix
+        from record_proof import PAYLOAD
+        z = self.d
+        self.assertEqual(len(z["output_sets"]),len({r["id"] for r in z["output_sets"]}))
+        self.assertTrue(all(r["study"] in {s["id"] for s in z["studies"]} for r in z["output_sets"]))
+        zip_versions = json.loads(gzip.decompress(PAYLOAD.read_bytes()))
+        files = z["record_files"]
+        self.assertEqual(len(files),sum(len(x["inputs"]) for x in zip_versions))
+        self.assertEqual(len(z["output_sets"]),sum(x["last_public"] for x in z["record_versions"]))
+        images = z["record_images"]
+        unique = {(r["run"],r["method"],r["image_id"]) for r in images}
+        self.assertEqual(len(unique),len(images))
+        self.assertEqual(len({x["attempt"] for x in images if x["attempt"]!="-"}),
+                         sum(x["attempt"]!="-" for x in images))
+        totals = ix.population(images)
+        for k,n in totals.items():
+            self.assertEqual(n,sum(r[k] for r in z["record_methods"]))
+            self.assertEqual(n,sum(r[k] for r in z["output_sets"] if r["kind"]=="image"))
+        self.assertEqual(totals["ok"],sum(totals[k] for k in ix.FORMS))
+        self.assertEqual(totals["planned"],totals["exported"]+totals["pending"])
+        self.assertEqual({r["status"] for r in images if r["attempt"]=="-"},{"pending","upstream_failed"})
+        for r in z["record_queries"]:
+            self.assertEqual(r["status"]=="pending",r["line"]=="-")
+        self.assertEqual([r["event"] for r in z["record_tails"] if r["run"]=="bin-wisdom-transfer-v1"],
+                         [399,400,401])
+
+    def test_matching_public_images(self):
+        from record_index import paired
+        rows = self.d["record_images"]
+        def counts(*args):
+            return Counter(r["result"] for r in paired(rows,*args))
+        self.assertEqual(counts("storage-v1","R1-Q","R3-Q"),
+                         dict(left_only=1,right_only=43,both=2,neither=8))
+        self.assertEqual(counts("storage-v1","R1-G","R3-G","edges"),
+                         dict(right_only=40,both=8,neither=6))
+        self.assertEqual(counts("book-common-v1","R1-Q","R1-G"),dict(right_only=8))
+        self.assertEqual(counts("book-common-v1","R1-Q","R1-G","ok"),dict(both=8))
+        self.assertEqual(counts("synthetic-all-v1","R2-D","R2-low"),dict(both=244,right_only=44))
+        self.assertEqual(counts("render-stage-G-v1","R1-G-staged-global","R1-G-staged-local"),
+                         dict(pending=6))
+        self.assertEqual(counts("render-stage-G-v1","R1-G-staged-global","R1-G-staged-local","exported"),
+                         dict(neither=6))
+        for args in (("synthetic-all-v1","R2-D","R2-D"), ("not-a-run","R0-Q","R0-G"),
+                     ("book-common-v1","R1-Q","absent"), ("book-common-v1","R1-Q","R1-G","unknown")):
+            with self.assertRaises(ValueError):
+                counts(*args)
+        example = [dict(r) for r in rows if r["run"]=="book-common-v1" and r["method"] in ("R1-Q","R1-G")]
+        example[0].update(image_sha256="different")
+        with self.assertRaisesRegex(ValueError,"changed input"):
+            list(paired(example,"book-common-v1","R1-Q","R1-G"))
+
+    def test_record_joins_reject_drift(self):
+        from record_proof import raw_link, compact, sha
+        from record_index import form
+        aid = "a"*32
+        path = "raw/aa/"+aid+"/output.json"
+        event = dict(selected_attempt_id=aid,response_artifact_id=sha(compact([aid,path])),
+                     outcome="ok",state="finished")
+        row = dict(outcome="ok",source_ref=path)
+        self.assertEqual(raw_link(event,row),path)
+        with self.assertRaises(ValueError):
+            raw_link(event,dict(row,source_ref="wrong"))
+        with self.assertRaises(ValueError):
+            raw_link(event,dict(row,outcome="invalid"))
+        with self.assertRaises(ValueError):
+            raw_link(dict(state="upstream_failed"),dict(row,outcome="upstream_failed"))
+        with self.assertRaises(ValueError):
+            form("invalid",1,0,0,"-")
+        with self.assertRaises(ValueError):
+            form("ok",0,1,0,"-")
+        self.assertEqual(form("ok",0,0,0,0),"count_only")
+
     def test_cli(self):
         def cli(*args):
             stream = io.StringIO()
@@ -469,7 +542,8 @@ class Catalog(unittest.TestCase):
             return stream.getvalue()
         for command in ((HERE / "METHOD.md").read_text(encoding="utf8").splitlines() +
                             self.out["conditions.md"].decode().splitlines() +
-                            self.out["images.md"].decode().splitlines()):
+                            self.out["images.md"].decode().splitlines() +
+                            self.out["records.md"].decode().splitlines()):
             if command.startswith("python -X utf8 catalog/query.py "):
                 with self.subTest(command=command):
                     self.assertGreater(len(cli(*shlex.split(command)[4:]).splitlines()), 1)
