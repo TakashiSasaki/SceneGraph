@@ -13,7 +13,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-from evidence_layout import (CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
+from evidence_layout import (STAGE_SEARCH, STAGE_SEARCH_FILES, CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
                              ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
                              NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
@@ -93,6 +93,9 @@ def destination(root, name):
                 p.rstrip(". ")==p and not PureWindowsPath(p).is_reserved() for p in parts), "unsafe path "+name)
     path = root.joinpath(*parts)
     require(path.resolve()==path and path.is_relative_to(root) and not path.is_symlink(), "redirected path "+name)
+    if name.startswith(STAGE_SEARCH):
+        require(re.fullmatch(STAGE_SEARCH_FILES, name[len(STAGE_SEARCH):]),
+                "unexpected TUM search artifact")
     if name.startswith(CHECKPOINT):
         require(name == FIXTURE_MOVIE or re.fullmatch(CHECKPOINT_FILES, name[len(CHECKPOINT):]),
                 "unexpected checkpoint artifact")

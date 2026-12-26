@@ -167,8 +167,15 @@ DEMO_FILES = (
     r"(?:media/s[0-9]{2}_t[0-9]_[0-9]{2}\.png|evaluation/(?:answers|detection)\.jsonl|"
     r"questions\.jsonl|scripted_events\.jsonl|sources\.json)"
 )
+# Encoder evidence for the two fixed TUM pilot searches. No runnable scripts.
+STAGE_SEARCH = "experiments/016/stage_lookup/.local/runs/"
+STAGE_SEARCH_FILES = (
+    r"tum-staged-[qg]-v2-search/(?:(?:manifest|summary)\.json|"
+    r"(?:artifacts|attempts|load|tasks)\.jsonl|"
+    r"raw/([0-9a-f]{2})/\1[0-9a-f]{30}/(?:input\.json|output\.json|embeddings\.npy))"
+)
 ALLOWED = (
-    CHECKPOINT, DEMO,
+    STAGE_SEARCH, CHECKPOINT, DEMO,
     *AUX_DIRS,
     *REQUERY_CLIPS,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
