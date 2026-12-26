@@ -76,6 +76,23 @@ python -X utf8 catalog/query.py runs --search box-requery --columns source,path,
 - 作業端末の015・016の標準実行先と各補助試験の `runs/` を調査しました。SHA-256が公開集計と一致したものは [実行一覧](runs.tsv) では公開側を優先します。`local` は同じ集計の公開を確認できなかった時点の記録です。`no-summary` は実行設定があり共通集計がない記録です。これだけで失敗、停止、未公開のいずれも断定できません。ローカルの重み、画像キャッシュ、全ログや任意の一時ファイルを網羅したものではありません。
 - `tasks` は論理要求数、`attempts` は実試行数です。`finished`、`reused`、`upstream_failed`、その他の状態 `open` の和が論理要求数です。別の軸で `ok`、`invalid`、`truncated`、保留を含む `other` の和も同じです。二つの軸を合算しません。公開集計が一致しても、外部モデルやライセンス付き元動画が同梱されている意味ではありません。
 
+### 軽量に取得して検査する場合
+
+公開版には写真や推論の生データもあります。文書・索引と検算に使う原表だけなら、次のように取得できます。初回の検査で `--fetch-sources` を指定すると、不足する原表をまとめて取得します。リポジトリ全体のダウンロードは不要です。
+
+~~~powershell
+git clone --no-checkout --depth 1 --filter=blob:none https://github.com/TakashiSasaki/SceneGraph.git SceneGraph-catalog
+Set-Location SceneGraph-catalog
+git sparse-checkout set --no-cone '/catalog/' '/README.md' '/reproduce/inventory/evidence-field-order-20261226/conditions.tsv'
+git checkout --detach HEAD
+$rev = (Get-Content -Raw catalog/src/revision.txt).Trim()
+git fetch --depth 1 --filter=blob:none --no-tags origin $rev
+python -B -X utf8 catalog/build.py --check --fetch-sources
+python -B -X utf8 catalog/test_catalog.py -q
+~~~
+
+Gitの部分取得では全パスとGit blob IDを収録時のツリーに照合します。原表と文書の読込時には内容とサイズも照合し、それ以外のサイズは公開した集計値を用います。`--fetch-sources` を省略すると入力が欠けている場合は停止します。大きな画像を含む全ファイルのサイズをGitから改めて算出する場合や、新しい収録版を作る場合は完全なリポジトリを使用します。
+
 ## 再構築と更新
 
 ~~~powershell

@@ -248,19 +248,20 @@ def main():
     mode.add_argument("--write", action="store_true", help="Regenerate the archived snapshot")
     mode.add_argument("--refresh", metavar="REV", help="Use another commit after updating the curated routes")
     parser.add_argument("--current", action="store_true", help="Also require the evidence tree to match HEAD")
+    parser.add_argument("--fetch-sources", action="store_true", help="Batch download missing inputs on a filtered clone")
     args = parser.parse_args()
     rev = git("rev-parse", "--verify", args.refresh + "^{commit}").decode().strip() if args.refresh else (
         VERSIONS.read_text(encoding="ascii").strip())
     check(re.fullmatch("[0-9a-f]{40}", rev), "expected full git snapshot id")
     if args.current:
-        changed = git("diff", "--name-only", rev, "HEAD", "--", "experiments", "reproduce").decode().splitlines()
+        changed = git("diff", "--name-only", "--no-renames", rev, "HEAD", "--", "experiments", "reproduce").decode().splitlines()
         check(not changed, f"Review {len(changed)} paths before refreshing: {changed[:5]}")
     if args.refresh:
         # Write the pin only once the new sources have passed validation.
         d = make(rev)
         VERSIONS.write_bytes((rev + "\n").encode("ascii"))
     else:
-        d = make(rev)
+        d = make(rev, fetch=args.fetch_sources)
     out = generate(d)
     errors = []
     for name, data in out.items():

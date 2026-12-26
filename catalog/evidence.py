@@ -2,6 +2,8 @@
 import csv
 import fnmatch
 import gzip
+import hashlib
+import os
 import io
 import json
 import re
@@ -49,18 +51,61 @@ def series(path):
     return parts[1] if parts[0] == "experiments" and len(parts) > 2 else parts[0]
 
 
-def tree(rev):
-    files = {}
-    for row in git("ls-tree", "-rlz", rev, "--", "experiments", "reproduce").split(b"\0"):
+def partial_clone():
+    result = subprocess.run(["git", "config", "--local", "--get-regexp", r"^remote\..*\.promisor$"],
+                            cwd=ROOT, stdout=subprocess.PIPE, check=False)
+    check(result.returncode in (0, 1), "cannot read Git promisor configuration")
+    return any(line.lower().split()[-1] == b"true" for line in result.stdout.splitlines() if line.strip())
+
+
+def tree(rev, sparse=None):
+    files, cached = {}, {}
+    if sparse is None:
+        sparse = partial_clone()
+    if sparse:
+        # Asking ls-tree for -l on a filtered clone would fetch every blob.
+        # Reuse published sizes after verifying the exact path and blob in Git.
+        receipt = json.loads((HERE / "receipt.json").read_bytes())
+        check(receipt["revision"] == rev, "Refresh only from the complete evidence repository")
+        ledger = gzip.decompress((HERE / "files.tsv.gz").read_bytes())
+        check(hashlib.sha256(ledger).hexdigest() == receipt["products"]["files.tsv.gz"], "file sizes")
+        cached = {r["path"]: (r["git_blob"], r["bytes"]) for r in read_tsv(ledger)}
+    for row in git("ls-tree", "-rz" if sparse else "-rlz", rev, "--", "experiments", "reproduce").split(b"\0"):
         if not row:
             continue
         info, path = row.decode("utf-8").split("\t", 1)
-        _, typ, blob, size = info.split()
+        if sparse:
+            _, typ, blob = info.split()
+            stored, size = cached.pop(path)
+            check(blob == stored, f"Blob changed: {path}")
+        else:
+            _, typ, blob, size = info.split()
         check(typ == "blob", path)
         files[path] = dict(path=path, series=series(path), bytes=int(size), git_blob=blob)
+    check(not cached, "file list changed")
     check({f"{i:03}" for i in range(1, 17)} | {"experiments", "reproduce"}
           == {x["series"] for x in files.values()}, "check series coverage")
     return files
+
+
+def fetch_missing(files, names, fetch):
+    ids = sorted({files[p]["git_blob"] for p in names})
+    result = subprocess.check_output(
+        ["git", "cat-file", "--batch-check=%(objecttype)"], cwd=ROOT,
+        input=("\n".join(ids) + "\n").encode("ascii"), env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
+    states = result.splitlines()
+    check(len(states) == len(ids), "failed to inspect locally available tables")
+    missing = [sha for sha, state in zip(ids, states) if state != b"blob"]
+    if not missing:
+        return
+    check(fetch, f"{len(missing)} sources missing. Use build.py --check --fetch-sources")
+    check(git("remote", "get-url", "origin").decode().strip().removesuffix(".git") == GITHUB,
+          "Only the SceneGraph public repository is supported by --fetch-sources")
+    total = sum({f["git_blob"]: f["bytes"] for f in files.values() if f["git_blob"] in missing}.values())
+    print(f"Fetching {len(missing)} source blobs ({total:,} bytes uncompressed)")
+    git("-c", "credential.helper=", "-c", "fetch.negotiationAlgorithm=noop", "fetch", "origin",
+        "--no-tags", "--no-write-fetch-head", "--recurse-submodules=no", "--filter=blob:none", "--stdin",
+        data=("\n".join(missing) + "\n").encode("ascii"))
 
 
 def batch(files, names):
@@ -322,8 +367,9 @@ def run_data(assets, studies):
     return sorted(runs, key=lambda x: (x["study"], x["path"], x["utc"])), packages
 
 
-def make(rev):
-    files = tree(rev)
+def make(rev, fetch=False):
+    sparse = partial_clone()
+    files = tree(rev, sparse)
     qs, studies, by_doc, by_table = crosswalk(files)
     needed = set(by_doc) | {LEDGER, "reproduce/assets.json", BASE + "panel/catalog.jsonl",
                              BASE + "evaluation/queries.jsonl"}
@@ -332,6 +378,8 @@ def make(rev):
                   and files[p]["bytes"] < 3_000_000)
     needed.update(GRAPH_FILES.values())
     needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
+    if sparse:
+        fetch_missing(files, needed, fetch)
     blobs = batch(files, needed)
     docs, meta = read_documents(blobs, by_doc, by_table, studies)
     cases, details = get_cases(blobs)

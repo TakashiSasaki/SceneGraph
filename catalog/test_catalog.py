@@ -12,7 +12,7 @@ from urllib.parse import unquote
 
 from build import generate, normalized
 from capture import HERE, record
-from evidence import SUBSETS, crosswalk, git, make, records, source
+from evidence import SUBSETS, crosswalk, git, make, records, source, tree
 from query import main as query
 
 
@@ -35,6 +35,13 @@ class Catalog(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(hashlib.sha256(normalized(name, (HERE / name).read_bytes())).hexdigest(),
                                  hashlib.sha256(normalized(name, data)).hexdigest())
+
+    def test_sparse_tree_ids_and_sizes(self):
+        items = tree(self.rev, sparse=True)
+        self.assertEqual(len(items), len(self.d["files"]))
+        for f in self.d["files"]:
+            self.assertEqual((items[f["path"]]["bytes"], items[f["path"]]["git_blob"]),
+                             (f["bytes"], f["git_blob"]))
 
     def test_no_orphan_docs(self):
         docs = [x["path"] for x in self.d["docs"]]
