@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 0f1ca419](https://github.com/TakashiSasaki/SceneGraph/tree/0f1ca419545c799575e9ad114495ebb2d949e0de)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 3a36aadd](https://github.com/TakashiSasaki/SceneGraph/tree/3a36aadda33a7a7f3baa6d1caac4fbb6e65c0300)
 
-報告・計画・追試の文書389件から814表、本文5,505行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書392件から822表、本文5,559行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -264,6 +264,7 @@ python -X utf8 catalog/query.py --report test-L13
 |[台本画像の不足時刻と情報を補う対照](series/016.md#script)|7|41|何を固定するか ／ 補助40問の厳密一致数 ほか|
 |[同じフレーム列を順方向・逆方向にたどる](series/016.md#direction)|6|42|同じ観測間を結ぶ直接リンク数 ／ 位置のみと比べた一致リンクの変化 ほか|
 |[1秒ごとの実写動画検索に OCR を加える](series/016.md#video-ocr)|2|16|検索方式 ／ 原文と別表現|
+|[机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare)|3|26|TUM の段階別比較 ／ 文字領域|
 
 <a id="r-reproduce"></a>
 
@@ -271,7 +272,7 @@ python -X utf8 catalog/query.py --report test-L13
 
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
-|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|52|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
+|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|53|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
 |[CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu)|4|26|物体候補 ／ モデルに渡した入力と辺の変化 ほか|
 |[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)|6|27|候補の時点で起きた変化 ／ 関係を判定したあと ほか|
 |[公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception)|2|7|GitとCPUだけで再採点する ／ 公開写真38枚の単語別検出|
@@ -302,7 +303,8 @@ python -X utf8 catalog/query.py --report test-L13
 |[5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage)|1|18|15問で何が返ったか|
 |[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired)|5|30|どの組み合わせで回収できたか ／ DINOで新たに拾えた関係 ほか|
 |[開封の30コマと保存した16条件で検索を検算](series/reproduce.md#unbox-archive)|1|3|何を分析できるか|
-|[公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases)|4|20|016の途中の記録と出力の照合 ／ 追加の診断10実行を保存した版 ほか|
+|[公開時点ごとの収録内容・出典・制約](series/reproduce.md#releases)|5|25|016の途中の記録と出力の照合 ／ 追加の診断10実行を保存した版 ほか|
 |[入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check)|1|2|合成の入れ子収納と室内画像で段階別の処理を追試する|
 |[正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw)|1|6|何を調べるかで選ぶ|
 |[終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints)|1|7|016の途中で保存した結果と未出力を区別する|
+|[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search)|4|22|知りたいことから表を選ぶ ／ 2 同じ場所で別の名前の枠を数える ほか|

@@ -15,6 +15,8 @@ HISTORY = ("pilot failure base follow bbox overlap qsize crop yesno wording with
            "no-count three pipelines test panel").split()
 SINGLE = "method condition models count both hit forward_only reverse_only bidirectional edges failed empty"
 FILTERS = {
+    "alias-box": (dict(condition="R5-G-D-G-global"), "image status nodes labels overlap50 overlap85 different85 multiple_parents excluded"),
+    "tum": (dict(condition="R1-G"), "condition level ranker ok with_objects with_candidates questions returned ranked_without_lexical with_parent"),
     "qwen": (dict(phase="test",view="first",scope="all",models="Q"), SINGLE),
     "gemma": (dict(phase="test",view="first",scope="all",models="G"), SINGLE),
     "add": (dict(phase="test",view="first",scope="all",primary="1"),

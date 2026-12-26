@@ -295,6 +295,10 @@ def guide(d, studies):
             lines += ["[箱の候補と応答の状態を2方式で比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/requery/view.html) "
                       "／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)", ""]
+        if q["id"] in {"tum","alias-box","desk","room","image-search","last-seen","pool"}:
+            lines += ["[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/tum-stages/view.html) "
+                      "／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)", ""]
         if q["id"] in {"cost","grid","gaps"}:
             lines += ["[集計後の変化と、時間を使った工程を確認する](journals.md)", ""]
         if q["id"] == "sampling":

@@ -284,7 +284,9 @@ const stats = items=>'<div class="stats">'+items.map(([k,v])=>'<div>'+esc(k)+'<b
 const code = s=>'<code>'+esc(s)+'</code>';
 const note = s=>'<p class="note">'+esc(s)+'</p>';
 const remote = (url,text)=>'<a rel="noopener noreferrer" href="'+esc(url)+'" target="_blank">'+esc(text)+' ↗</a>';
-const url = path=>($('mode').value==="local"?"../":D.github+"/blob/"+(path.startsWith("catalog/")?"master":D.revision)+"/")+path.split("/").map(encodeURIComponent).join("/");
+const photoCopy=location.protocol==="file:"&&location.pathname.endsWith("/.local/reports/catalog-photos.html");
+const projectPath=photoCopy?"../../":"../";
+const url = path=>($('mode').value==="local"?projectPath:D.github+"/blob/"+(path.startsWith("catalog/")?"master":D.revision)+"/")+path.split("/").map(encodeURIComponent).join("/");
 const link = (path,label)=>remote(url(path),label||path.split("/").pop());
 const file = (path,label="",table=true)=>'<div class="file"><div>'+link(path,label)+'<span class="path">'+esc(path)+'</span></div>'+
     (table&&T.has(path)?jump("tables",path,"列・行数"):"")+'<button data-copy="'+esc(path)+'">パスをコピー</button></div>';
@@ -314,7 +316,7 @@ function key(x,t){
 const material = x=>x.medium==="real"?"実写":"合成";
 const scope = x=>x.source==="local"?"手元の集計":x.record_type==="events"?"公開・履歴":x.record_type==="seal"?"公開・完了記録":x.record_type==="registration"?"設定のみ":"公開ZIP";
 const norm = s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s、。・＿_\-?？]/gu,"");
-const aliases = {reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
+const aliases = {tum:"実写 TUM 第1候補 机 親 文字検索 SigLIP E5 検索結果の順位",reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
 const normCache = new WeakMap();
 function searchable(x,t){
     if(normCache.has(x))return normCache.get(x);
@@ -424,7 +426,7 @@ function exampleView(key){
 }
 function boxViewer(){
     const f="reproduce/inventory/requery/view.html";
-    return '<div class="actions">'+remote($('mode').value==="local"?"../"+f:D.github+"/raw/"+D.revision+"/"+f,
+    return '<div class="actions">'+remote($('mode').value==="local"?projectPath+f:D.github+"/raw/"+D.revision+"/"+f,
         "動画の同じコマで候補を比べる（HTML）")+link("reproduce/inventory/requery/README.md","使い方と元データ")+'</div>';
 }
 function questionView(q){
@@ -435,6 +437,10 @@ function questionView(q){
     const destination=({qwen:"015-test",gemma:"014-dev40",add:"015-test",dino:"013-dev40",still:"015-test",direction:"015-test","all-models":"013-dev40",relay:"014-dev40",input:"008-dev40","dino-words":"005-dev40","open-caption":"014-dev40",format:"014-dev40","detect-name":"013-dev40",pool:"015-test"})[q.id];
     if(destination)view+='<div class="actions">'+jump("comparisons",destination,series(destination.slice(0,3))+" ／ 同じ画像で2方式を比較 →","btn")+'</div>';
     if(Object.hasOwn(outputNav,q.id))view+='<div class="actions">'+outputLink(outputNav[q.id],"016　出力の内訳を確認　"+outputNav[q.id]+" →")+'</div>';
+    if(["tum","alias-box","desk","room","image-search","last-seen","pool"].includes(q.id)){
+        const file="reproduce/inventory/tum-stages/view.html";
+        view+='<div class="actions">'+remote($("mode").value==="local"?url(file):D.github+"/raw/"+D.revision+"/"+file,"実写6枚で2方式の検索候補と親の枠を比較する（HTML）")+'</div>';
+    }
     if(q.id==="sampling")view+=samplingView();
     if(["cost","gaps","grid"].includes(q.id))view+=timingLinks(q.id);
     if(q.id==="reuse")view+='<div class="actions">'+jump("cohorts","011","画像の重複を調べる →","btn")+'</div>';
@@ -1299,7 +1305,7 @@ async function showGraph(q,selected=""){
         let names=Object.fromEntries(list.map(([k,[v]])=>[k,k+"　"+v]));
         let main=graph?(row.candidate_order?.[0]||row.anchor):ids[0];
         let options='<option value="">参照の位置と関係</option>'+a.map(v=>'<option value="'+esc(v.condition)+'" '+(v===r?'selected':'')+'>'+esc(v.condition)+"　"+esc(v.graph_status)+'</option>').join("");
-        let source=zipImages.has(image)?URL.createObjectURL(zipImages.get(image)):$("mode").value==="local"?"../"+pr.path:"";
+        let source=zipImages.has(image)?URL.createObjectURL(zipImages.get(image)):$("mode").value==="local"?projectPath+pr.path:"";
         if(photoURL)URL.revokeObjectURL(photoURL);
         photoURL=source.startsWith("blob:")?source:null;
         let edges=graph?graph.edges:(ref.path?ref.predicates.map((v,i)=>[ids[i],v,ids[i+1]]):[]);
@@ -1477,13 +1483,13 @@ document.addEventListener("keydown",e=>{
 $("search").addEventListener("input",()=>{state.text=$("search").value;state.mobile=false;state.item="";filter()});
 $("filters").addEventListener("change",e=>{state.filters[e.target.dataset.filter]=e.target.value;state.mobile=false;state.item="";filter()});
 $("mode").addEventListener("change",()=>{
-    paint();toast($("mode").value==="local"?"リポジトリの catalog 内で開いている場合に利用できます":"収録時点の GitHub を開きます");
+    paint();toast($("mode").value==="local"?"リポジトリの catalog 内か、原画入りHTMLの標準の保存先で利用できます":"収録時点の GitHub を開きます");
 });
 window.addEventListener("popstate",()=>openView(readHash()));
 $('rev').innerHTML="収録版　"+remote(D.github+"/tree/"+D.revision,D.revision.slice(0,8));
 $('coverage').textContent="実験001〜016 と追試資料　／　"+nfmt(D.fileCount)+" ファイル　・　"+nfmt(D.answers.filter(a=>a.duplicate_of==="-").length)+" 判定　・　"+D.packages.length+" ZIP";
 $('help').innerHTML=remote(D.github+"/blob/master/catalog/METHOD.md","収録範囲と再集計")+"　"+remote(D.github+"/blob/master/experiments/PROGRESS.md","最新の進捗");
-if(location.protocol==="file:"&&location.pathname.endsWith("/catalog/index.html"))$("mode").value="local";
+if(photoCopy||(location.protocol==="file:"&&location.pathname.endsWith("/catalog/index.html")))$("mode").value="local";
 if($("localPhotos")&&!location.hash){
     history.replaceState(null,"","#tab=comparisons&id=015-test&open=1&left=A-OG-PG&right=A-OGD-PG&metric=hit&result=right_only&image=e1963f5e5265fab6");
 }

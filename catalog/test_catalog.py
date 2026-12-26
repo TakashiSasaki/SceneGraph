@@ -442,6 +442,22 @@ class Catalog(unittest.TestCase):
         cfg[1]["sha256"]="d"*64
         self.assertEqual(len(list(merge_copies([a,b],cfg,[],assets))),2)
 
+    def test_tum_search(self):
+        d=self.d
+        q={x["id"]:x for x in d["questions"]}
+        for key,count in (("tum",8),("alias-box",6)):
+            self.assertIn("tum-search",q[key]["studies"])
+            example,=[r for r in d["examples"] if r["id"]==key]
+            self.assertEqual(int(example["n"]),count)
+        rows={r["name"]:r for r in d["journals"] if r["selected"]}
+        self.assertEqual(rows["tum-staged-Q-v2"]["finished"],829)
+        self.assertEqual(rows["tum-staged-G-v2"]["finished"],1259)
+        search=rows["tum-staged-g-v2-search"]
+        self.assertEqual((search["summary_open"],search["open"],search["ends"]),(9,0,166))
+        events,=[r for r in d["runs"] if r["path"].endswith("/tum-staged-q-v2-search/summary.json")]
+        self.assertEqual((events["record_type"],int(events["extra_n"])),("events",11))
+        self.assertIn("reproduce/inventory/tum-stages/view.html",self.paths)
+
     def test_journal_tail_and_time(self):
         rows = self.d["journals"]
         self.assertEqual(len(rows),len(source("archive_runs")))
