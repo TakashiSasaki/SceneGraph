@@ -2,6 +2,8 @@
 
 写真や動画から物品と収納先を記録し、「いつ、どこに、何があったか」を日本語で探すための実験です。Qwen、Gemma、Grounding DINOを単独または組み合わせて検証しています。
 
+[実験001〜016の結果一覧と、分析に必要な残りの記録](reproduce/inventory/README.md) ｜ [進捗](experiments/PROGRESS.md) ｜ [直近の集計](experiments/RESULTS_IN_PROGRESS.md)
+
 ## 公開版で追試する
 
 **初めての方は[軽量な追試手順](reproduce/MINIMAL.md)から始められます。** GitHubへのログインは不要です。静止画100枚の再採点や、P7ボトルの収納先を記録できなかった例の検算には、モデルもGPUも使いません。
