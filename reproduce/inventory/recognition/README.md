@@ -80,3 +80,27 @@ py -3.12 -B -X utf8 -S reproduce/test_verification_load.py
 & $p -B -X utf8 reproduce/replay_recognition.py reproduce/inventory/recognition/reference
 & $p -B -X utf8 reproduce/test_recognition_chain.py
 ~~~
+
+## 収納54枚と家庭用品24枚の単体結果
+
+[単体の出力表](storage-household/summary.tsv) ｜ [画像ごと](storage-household/tasks.tsv) ｜ [準備にかかった秒数](storage-household/servers.tsv) ｜ [収納での次段の予測](estimates/storage-v1/calls.tsv) ｜ [時刻付き検索の計画](../storage-v1/PLAN.md)
+
+|画像|R1|物体あり|空|形式不正|上限|物体の延べ数|採用した辺の延べ数|R0説明文の上限|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|収納54枚|Qwen|3|23|0|28|10|7|16|
+|同上|Gemma|8|0|45|1|44|36|0|
+|家庭用品24枚|Qwen|2|10|0|12|17|0|17|
+|同上|Gemma|13|0|9|2|63|57|1|
+
+- それぞれ「物体あり」「空」「形式不正」「上限」の合計が対象枚数。説明とグラフは別々の要求。同じ収録内で重複した物体が写る。物品名、枠、関係、同一性が正しいかはこの表から判断できない。
+- 収納ではQwenだけから物体を得た3枚、Gemmaだけの8枚、どちらからも得られなかった43枚。家庭用品では順に2枚、13枚、9枚。両方が有効な非空のグラフを出したものはいずれも0枚。一方、有効な空グラフを含めると両方成功はそれぞれ3枚、6枚になる。両方の単体結果を要求するR6では、前段が欠けたコマを後からDINOで救えない。
+- 収納ではGemmaの形式不正45件すべてに品名の空欄があり、43件は全品名が空欄だった。家庭用品の9件は一部だけが空欄。どちらの集合もID重複は0。Qwenの上限に達したグラフは全件に自己参照があった。収納の28件中26件は同じ辺が37回、残る2件は19回出ていた。
+- 収納の説明とグラフを合わせたQwen 108件の応答に3,017.24秒。上限に達した44件が2,786.77秒で92.4%を占めた。準備は4.70秒。Gemmaの108件は981.01秒と準備11.78秒。いずれもモデルを一度ずつ起動した。
+- 2026年12月26日14時56分 JST、収納の併用処理開始前に次段を試算。計432件のうち前段欠損278件。Qwen対象86件、Gemma対象68件、候補ゼロ0件。4実行の平均を用いた応答時間は約37.4分。R3はどちらも54枚、R4はQwenが26枚、Gemmaが8枚、R6はDINOを加える場合と加えない場合で各モデル3枚ずつが呼び出し対象。
+
+~~~powershell
+$d = 'reproduce/inventory/recognition/storage-household'
+py -3.12 -B -X utf8 -S reproduce/diagnose_recognition.py --table-only --report $d
+py -3.12 -B -X utf8 -S reproduce/verification_load.py storage-v1
+& $p -B -X utf8 reproduce/replay_recognition.py $d
+~~~
