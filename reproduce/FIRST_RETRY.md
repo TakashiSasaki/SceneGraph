@@ -6,7 +6,7 @@
 
 ## 元の応答を調べる
 
-以下は `first-retry-source` を含む公開版での手順。配布されている版は[台帳](assets.json)で確認できる。
+[保存済みの18応答と元の6応答を配布中](releases/evidence-field-order-20261226.md)。[実測した改善と限界](../experiments/016/frame_stage/first_retry/RESULTS.md)。配布されている版は[台帳](assets.json)で確認できる。
 
 [軽量クローンの手順1〜3](MINIMAL.md)で用意したフォルダーで実行する。最初の行は軽量クローン専用。1枚の画像、元の要求と応答の6組、元の設定、先頭画像の終了までの台帳を復元する。元動画やモデルの重みは不要。
 

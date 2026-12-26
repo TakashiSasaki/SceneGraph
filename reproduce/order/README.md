@@ -101,3 +101,7 @@ Get-Content -Encoding ascii -LiteralPath reproduce/sparse-order-raw.txt | git sp
 [登録コード](../../experiments/015/field_order/order_plan.py)を読み、元の条件ごとに物体候補の組を作り直します。全1,760件と、重複を整理した要求27,309件が登録時のSHA-256と一致することを確かめます。元の説明が打ち切られて抽出できなかった1件も登録に残ります。
 
 この検査は対象を決める手順までです。全44通りの採点は上の手順で実施します。
+
+## 生の応答からグラフを再構築する
+
+[配布版の手順](../releases/evidence-field-order-20261226.md)で `dev40` と `field-order` を復元します。台帳に記録されたハッシュを照合して、送信本文と切り出し画像だけを再作成します。モデルを起動せずに、実試行25,176件の保存済み応答をたどれます。

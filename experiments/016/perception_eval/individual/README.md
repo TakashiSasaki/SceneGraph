@@ -2,7 +2,7 @@
 
 [追加計画](PLAN.md) ｜ [元の4条件](../ACTIONS.md) ｜ [登録した408要求](registration/individual/tasks.jsonl) ｜ [設定と入力指紋](registration/individual/config.json) ｜ [素材と出典](../../perception_media/CREDITS.md)
 
-2026年12月15日 JST に QS と GS を実行前登録した。DINO での同時検出結果を見て追加した開発用の探索である。今回の作業は実入力の登録と CPU 上の検査まで。実モデルの動作回答は採点していない。
+2026年12月15日 JST に QS と GS を実行前登録した。DINO での同時検出結果を見て追加した開発用の探索である。2026年12月26日 JST に全6条件の推論と採点が完了した。
 
 |質問に添える情報|Qwen|Gemma|候補0件の時点|提示する枠|
 |---|---|---|---:|---:|

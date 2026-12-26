@@ -1,8 +1,14 @@
 # 収納した物を後から探す実験の中間報告
 
-2026年12月25日更新、開発中。[静止画を優先した残りの実験](REMAINING.md) ｜ [ゴール文](GOAL.md) ｜ [計画](ROADMAP.md) ｜ [進捗と再開方法](PROGRESS.md) ｜ [素材一覧と出典](016/MATERIALS.md)
+2026年12月26日更新、開発中。[静止画を優先した残りの実験](REMAINING.md) ｜ [ゴール文](GOAL.md) ｜ [計画](ROADMAP.md) ｜ [進捗と再開方法](PROGRESS.md) ｜ [素材一覧と出典](016/MATERIALS.md)
 
 [8場面の判断と次の撮り方](CONCLUSIONS.md) ｜ [015の実行結果](015/RESULTS.md) ｜ [016の開発結果](016/RESULTS.md) ｜ [根拠映像を開く検索画面の復元](../reproduce/cases/finder/README.md) ｜ [同じ写真で方式を比較する](016/still_storage/search/inspect/index.html)
+
+## 12月26日の到達点
+
+- [静止画で候補と判定を分けた303比較](../reproduce/order/PAIRED.md)。出力順を主語先に固定し、物体候補にDINOを加えた8比較の延べ34獲得中30件は、それまで片方以上の物体がなかった。獲得のあった写真は11枚。未注釈の辺が増えたため全体の適合率は判定できない。
+- [動作を認識した6方式](016/perception_eval/individual/RESULTS.md)で、最後の出し入れと容器、時刻が揃ったのは33問中最大3問。[別の25本の最終目撃](016/perception_valid/RESULTS.md)では1位が5語一括18/68、単語別14/68、単語別を別の検出や前の時点で裏付けると19/68。問いと対象の違う2試験を区別する。
+- [品名の反復](016/frame_stage/first_retry/RESULTS.md)は完了した回答にも長い物品名が残った。[全72条件の入れ子収納](016/scope_grid/reports/REPORT.md)の直接関係については、未完成を分母に残した全432グラフで一致0/4,752本。独立した収納実写での案内精度は未評価。
 
 ## 12月25日の到達点
 

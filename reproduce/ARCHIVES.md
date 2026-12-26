@@ -12,6 +12,8 @@
 
 2026年12月25日、[Gemmaの再分割2段・0.30](releases/evidence-g12-30-20261225.md)までで入れ子収納の全72条件がそろいました。台帳は19リリース、87 ZIP、計15,100,714,923バイト。全索引1,300,458件のうち同内容で重複する2,905件を除くと1,297,553ファイル、38,307,271,299バイトです。
 
+2026年12月26日、[静止画の出力順と品名の反復試験](releases/evidence-field-order-20261226.md)を追加。20リリース、94 ZIPで15,219,199,523バイトです。索引1,401,321件のうち同内容で重複する2,906件を除いて1,398,415ファイル、38,651,366,621バイトです。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -51,6 +53,7 @@
 |品名の指示と反復ペナルティを分けた96要求|[evidence-penalty-20261223](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-penalty-20261223)|`panel-images cpu-inventory-first cpu-brief-first cpu-penalty-first`|[4条件192要求と672行の比較](cases/location/inventory/penalty/RESULTS.md)|
 |入れ子収納、Gemmaの初期分割あり・再分割2段・0.20|[evidence-g12-20-20261224](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-20-20261224)|`scope-grid-G-t1-d2-b20-v1`|[合成6枚の物体、関係、打ち切りと空欄を検算](releases/evidence-g12-20-20261224.md)|
 |入れ子収納、Gemmaの初期分割あり・再分割2段・0.30|[evidence-g12-30-20261225](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-g12-30-20261225)|`scope-grid-G-t1-d2-b30-v1`|[全景・局所の2条件を検算](releases/evidence-g12-30-20261225.md)|
+|出力順44通りとGemmaの品名の反復|[evidence-field-order-20261226](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-field-order-20261226)|`dev40 field-order`、`first-retry`|[生応答からの検算](releases/evidence-field-order-20261226.md)|
 
 ## 最初に1枚を試す
 
