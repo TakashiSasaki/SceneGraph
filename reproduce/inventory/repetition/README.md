@@ -52,3 +52,34 @@ py -3.12 -B -X utf8 -S reproduce/compare_repetition.py household
 ~~~powershell
 py -3.12 -B -X utf8 -S reproduce/compare_repetition.py household tum
 ~~~
+
+## 合成の入れ子収納6枚
+
+[元の応答と変更時の集計](render/totals.tsv) ｜ [画像別の採点](render/masks.tsv) ｜ [対比較](render/pairs.tsv) ｜ [変更後の生応答](render/responses.jsonl.gz) ｜ [元の台帳からの採点](../../../experiments/016/render3d_eval/reports/repeat-r22-v1/REPORT.md)
+
+**6通りとも、物品の位置一致は延べ20件中0件、直接関係の一致は66本中0本だった。** 画像に写っていても、前段で無効になったものを分母に残した。
+
+|モデル・変更|説明が正常 / 6|グラフが正常で空 / 6|グラフが形式不正|グラフが上限終了|説明＋グラフの処理秒数|
+|---|---:|---:|---:|---:|---:|
+|Qwen 元の依頼|4|3|0|3|302.6|
+|Qwen 簡潔にする指示|5|3|2|1|147.1|
+|Qwen 反復ペナルティ|6|3|3|0|43.9|
+|Gemma 元の依頼|6|0|6|0|73.5|
+|Gemma 簡潔にする指示|6|0|6|0|62.4|
+|Gemma 反復ペナルティ|6|0|6|0|69.7|
+
+Qwenの形式を通過した画像は3条件で同じ3枚で、物体が1件以上入った画像はなかった。残る3枚は元の依頼で上限終了し、反復ペナルティで全件が形式不正に変わった。Gemmaのグラフは全件が形式不正。元の採点は有効画像の可視物品数を分母とするため、Qwenの変更条件の物品位置は0/11、Gemmaは有効画像0枚で採点対象なし。表の `eligible` と `edge_eligible` には有効画像の分母も残した。
+
+### 3資料の再計算
+
+~~~powershell
+py -3.12 -B -X utf8 -S reproduce/compare_repetition.py household tum render
+~~~
+
+[合成8場面のCPU環境](../render-v1/README.md)と、同じ軽量クローンでカラー画像・マスク・台本の `render` を復元済みなら、以下で元の解析処理と入れ子6枚のマスクを使った検算もできる。全体で元の60応答と追加120応答の計180件。延べ36グラフ分のマスク採点は同じ6枚に対する条件の繰り返し。
+
+~~~powershell
+$p = '.venv/Scripts/python.exe'
+& $p -B -X utf8 -S reproduce/restore.py --link render
+& $p -B -X utf8 reproduce/compare_repetition.py household tum render --decode --masks
+~~~
