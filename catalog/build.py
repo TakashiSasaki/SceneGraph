@@ -93,6 +93,9 @@ def overview(d, studies):
         "- **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ "
         "[グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ "
         "[2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)",
+        "- **立体の8場面で、検出が増えても探しやすくならない理由**　[14方式と240問](../reproduce/inventory/render-v1/refine/README.md) ／ "
+        "[収納経路のどこで失敗したか](questions.md#view-path) ／ [倉庫と入れ子の追撮54枚](../reproduce/inventory/render-v1/refine/views/README.md) ／ "
+        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/render-v1/refine/view.html)",
         "- **同じ物を12コマ撮ると、何が残るか**　[8場面の単体・併用の収録状況](../reproduce/inventory/diagram-trials/README.md) ／ "
         "[質問した時刻と、枠を拾えたコマの違い](../reproduce/inventory/diagram-trials/Q/README.md#検出と質問の時刻がずれる例) ／ "
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-trials/view.html)",
@@ -448,8 +451,9 @@ def case_page(d):
              "[再掲を除いた936行](unique-answers.tsv) ｜ [掲載順の全1,080行](answers.tsv) ｜ [元の写真を開くための準備](../reproduce/cases/location/README.md) ｜ "
              "[画像を指定しない場合](../" + BASE + "search/across/README.md)", ""]
     for key, name in SCENES.items():
-        lines += [f"## {name}", "", f"[比較手順](questions.md#{key}) ｜ 写真の分類 `{key}` ｜ [3Dの表]"
-                  f"(../reproduce/inventory/render-v1/questions.tsv.gz) では `{SCENE_3D.get(key, key)}`", "",
+        lines += [f"## {name}", "", f"[比較手順](questions.md#{key}) ｜ 写真の分類 `{key}` ｜ [3Dの6方式]"
+                  "(../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式]"
+                  f"(../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `{SCENE_3D.get(key, key)}`", "",
                   "|質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|", "|---|---|---|---|---|---|"]
         for index, q in enumerate(d["cases"]):
             if q["scene"] != key:

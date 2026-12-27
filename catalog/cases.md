@@ -12,7 +12,7 @@
 
 ## 棚
 
-[比較手順](questions.md#shelf) ｜ 写真の分類 `shelf` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `shelf`
+[比較手順](questions.md#shelf) ｜ 写真の分類 `shelf` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `shelf`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|
@@ -23,7 +23,7 @@
 
 ## 多数の物が入った箱
 
-[比較手順](questions.md#crowded) ｜ 写真の分類 `crowded` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `box`
+[比較手順](questions.md#crowded) ｜ 写真の分類 `crowded` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `box`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|
@@ -36,7 +36,7 @@
 
 ## 部屋
 
-[比較手順](questions.md#room) ｜ 写真の分類 `room` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `room`
+[比較手順](questions.md#room) ｜ 写真の分類 `room` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `room`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|
@@ -47,7 +47,7 @@
 
 ## 机
 
-[比較手順](questions.md#desk) ｜ 写真の分類 `desk` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `desk`
+[比較手順](questions.md#desk) ｜ 写真の分類 `desk` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `desk`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@
 
 ## 本棚
 
-[比較手順](questions.md#books) ｜ 写真の分類 `books` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `bookshelf`
+[比較手順](questions.md#books) ｜ 写真の分類 `books` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `bookshelf`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|
@@ -69,7 +69,7 @@
 
 ## 倉庫
 
-[比較手順](questions.md#warehouse) ｜ 写真の分類 `warehouse` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `warehouse`
+[比較手順](questions.md#warehouse) ｜ 写真の分類 `warehouse` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `warehouse`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|
@@ -82,7 +82,7 @@
 
 ## 複数の箱
 
-[比較手順](questions.md#boxes) ｜ 写真の分類 `boxes` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `boxes`
+[比較手順](questions.md#boxes) ｜ 写真の分類 `boxes` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `boxes`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@
 
 ## 多段収納
 
-[比較手順](questions.md#nested) ｜ 写真の分類 `nested` ｜ [3Dの表](../reproduce/inventory/render-v1/questions.tsv.gz) では `nested`
+[比較手順](questions.md#nested) ｜ 写真の分類 `nested` ｜ [3Dの6方式](../reproduce/inventory/render-v1/questions.tsv.gz)・[14方式](../reproduce/inventory/render-v1/refine/questions.tsv.gz) では `nested`
 
 |質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|
 |---|---|---|---|---|---|

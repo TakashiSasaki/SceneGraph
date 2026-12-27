@@ -2,14 +2,14 @@
 
 [問いから探す](questions.md) ｜ [結果カタログ](README.md) ｜ [実行元の予定表](../experiments/development-01.txt) ｜ [工程ごとの完了記録](queue.tsv) ｜ [目的別集計](queue-groups.tsv) ｜ [開始と終了](queue-attempts.tsv) ｜ [一時停止など](queue-events.tsv)
 
-**予定1,854工程のうち、公開ZIPで完了を確認したのは468工程です。** 最後に収録した終了は2026年12月28日 02時17分 JST。実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。
+**予定1,854工程のうち、公開ZIPで完了を確認したのは471工程です。** 最後に収録した終了は2026年12月28日 04時53分 JST。実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。
 
-92分類のうち78分類は全工程、6分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は297.30時間、失敗した10回は16.9分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
+94分類のうち81分類は全工程、5分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は299.91時間、失敗した10回は16.9分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
 
 |対象|予定|完了記録あり|完了記録なし|完了分の時間|
 |---|---:|---:|---:|---:|
 |実験015|73|73|0|35.51時間|
-|実験016|1,781|395|1,386|261.79時間|
+|実験016|1,781|398|1,383|264.39時間|
 
 - **完了記録あり**　開始と終了が同じコマンド、実行キー、プロセス、ログ名に対応し、終了値が0の工程です。認識が成功した数や正解数は各結果表で調べます。
 - **完了記録なし**　収録時点では終了を裏付けるログを公開していません。実行中の処理やすでに一部の結果がある処理も含みます。進行中の様子は[進捗の末尾](../experiments/PROGRESS.md)に残しています。
@@ -32,7 +32,6 @@
 |016 [コマ選択別の段階認識の検索](questions.md#frame-search)|0 / 8|[1094](../experiments/development-01.txt#L1113)|[実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup)|
 |016 [段階ごとの検出容量の確認と実行](questions.md#cost)|0 / 8|[1104](../experiments/development-01.txt#L1124)|[実行枠と再利用する切り出しの容量](series/016.md#capacity)|
 |016 [箱、机などの時系列索引](questions.md#frame-search)|0 / 4|[473](../experiments/development-01.txt#L489)|[同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes)|
-|016 [立体の収納場面の画像と角度](questions.md#still)|12 / 15|[469](../experiments/development-01.txt#L485)|[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|
 |016 [同じ箱の観測と補完コマ](questions.md#close)|2 / 3|[482](../experiments/development-01.txt#L498)|[箱の見落としと名称の読み替え、前後の映像](series/016.md#box)|
 |016 [TUM の保存コマ全体](questions.md#single-history)|1 / 2|[472](../experiments/development-01.txt#L488)|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|
 |016 [EgoViz の保存コマ全体](questions.md#single-history)|1 / 2|[477](../experiments/development-01.txt#L493)|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|
@@ -49,6 +48,7 @@
 |016 [箱を閉じた後の所在](questions.md#close)|3 / 3|-|[5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage)|
 |016 [手首の映像と説明文](questions.md#close)|2 / 2|-|[頭部に手首の映像を足す効果と自然文の先行生成](series/016.md#wrist)|
 |016 [文字、上下左右と項目順の予備試験](questions.md#input)|3 / 3|-|[連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines)|
+|016 [立体の収納場面の画像と角度](questions.md#still)|11 / 11|-|[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|
 |016 [瓶を識別するための判定と生成上限](questions.md#shelf)|4 / 4|-|[ボトルの候補枠を再確認する手順](series/016.md#bottle)|
 |016 [日用品の認識、検索の曖昧さと失敗](questions.md#desk)|21 / 21|-|[日用品の可視領域、検出、商品名による動画検索](series/016.md#home)|
 |016 [本の領域、巻号と検索](questions.md#books)|5 / 5|-|[本棚の書名、巻号、ケースの印字で検索](series/016.md#book)|
@@ -101,6 +101,7 @@
 |016 [1語ずつの検出と動作判定](questions.md#action)|7 / 7|-|[出し入れの判定に DINO 候補を添える](series/016.md#action-d)|
 |016 [別の25動画での最終目撃](questions.md#last-seen)|8 / 8|-|[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid)|
 |016 [同じ箱から時刻を離して選んだ画像](questions.md#anchor-count)|2 / 2|-|[箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time)|
+|016 [3D基本144枚の再判定](questions.md#view-top)|2 / 2|-|[3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)|
 |016 [合成図288枚の全時点の検出と関係](questions.md#series-recall)|1 / 1|-|[合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series)|
 |016 [日用品の候補と順位](questions.md#image-search)|7 / 7|-|[映像内で商品が最後に見えたコマを探す](series/016.md#home-rank)|
 |016 [TUM の同じ要求に再度回答](questions.md#repetition)|1 / 1|-|[重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost)|
@@ -114,6 +115,7 @@
 |016 [箱で候補の順位を比較](questions.md#box-rank)|2 / 2|-|[箱1本で索引の作り方と検索候補の順位を切り分ける](series/reproduce.md#box-orders)|
 |016 [静止画の候補を2モデルで再判定](questions.md#refine-photo)|1 / 1|-|[静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine)|
 |016 [合成図288枚の説明・直接生成と候補再判定](questions.md#trial-q)|1 / 1|-|[連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials)|
+|016 [倉庫と多段収納の追撮54枚の再判定](questions.md#camera-angle)|2 / 2|-|[倉庫と多段収納の追撮54枚で新たに見つかった物品を確かめる](series/reproduce.md#render-views)|
 
 ## 途中のエラーの確認
 

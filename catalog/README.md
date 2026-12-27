@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**120の問い**を起点に **207項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**130の問い**を起点に **209項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -15,6 +15,7 @@
 - **同じ箱の動画にQwenやGemmaを加えた効果**　[60枚での検索と順位](../reproduce/inventory/box-history/README.md) ／ [単体と併用の出力・所要時間](../reproduce/inventory/box-history/service/README.md) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/view.html)
 - **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)
 - **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ [グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ [2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)
+- **立体の8場面で、検出が増えても探しやすくならない理由**　[14方式と240問](../reproduce/inventory/render-v1/refine/README.md) ／ [収納経路のどこで失敗したか](questions.md#view-path) ／ [倉庫と入れ子の追撮54枚](../reproduce/inventory/render-v1/refine/views/README.md) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/render-v1/refine/view.html)
 - **同じ物を12コマ撮ると、何が残るか**　[8場面の単体・併用の収録状況](../reproduce/inventory/diagram-trials/README.md) ／ [質問した時刻と、枠を拾えたコマの違い](../reproduce/inventory/diagram-trials/Q/README.md#検出と質問の時刻がずれる例) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-trials/view.html)
 - **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)
 - **撮影途中の質問**　[14本の途中3時点](../reproduce/inventory/deadlines/README.md)で、コマを選び直すと根拠の時刻が変わる例を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/view.html)
@@ -146,6 +147,16 @@
 |[再判定の前から物品の候補がなかったのか、Qwenが採用しなかったのか](questions.md#trial-loss-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|DINOだけの候補では延べ4,656件中、候補が空で946件、枠が重ならず3,597件。物品に重なる枠があっても41件で採用されなかった。|
 |[Qwenの再判定で親子関係が正しくても物品名が違う例はあるか](questions.md#trial-r4-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|多物体の箱の白いアダプターと仮置き皿で正しい向きの inside が1件あったが、物品側も仮置き皿と呼んだ。|
 |[Qwenの出力が4,096トークンより短いのに打ち切られたのはなぜか](questions.md#trial-caps-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|打ち切り21件のうち9件は入力と出力の合計が8,192トークンに達した。9件とも倉庫ラック。出力だけの上限に達したのは12件。|
+|[3Dの棚、箱、部屋、机などで、最初の候補に目当ての物品が来る方式はどれか](questions.md#view-top)|[追試・追加分析 3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](../reproduce/inventory/render-v1/refine/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/assessments.jsonl.gz)|120問中、元の文とI4ではGemma単体14問、DINOの候補上限12で12問、標準DINOで11問。Qwen単体は0問、DINOとQwenの併用で8問。|
+|[DINOの設定や再判定で見つかる物品が増えると、検索の1位も増えるか](questions.md#view-detect)|[追試・追加分析 3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](../reproduce/inventory/render-v1/refine/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/assessments.jsonl.gz)|DINOのしきい値を0.30から0.20に下げると位置が合う延べ件数は761から1,193へ増えたが、物品検索の1位正解は11から7に減った。|
+|[3D画像で両モデルの候補がそろわず、再判定へ進めなかった枚数はどれくらいか](questions.md#view-blocked)|[追試・追加分析 3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](../reproduce/inventory/render-v1/refine/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/assessments.jsonl.gz)|R6は144枚中125枚が前段で止まり、各方式19枚だけ再判定できた。R3は144枚すべてに応答があり、Gemmaはそのうち59枚が形式不正。|
+|[物品が1位で見つかるのに、部屋から収納先までの完全な経路が出ないのはなぜか](questions.md#view-path)|[追試・追加分析 3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](../reproduce/inventory/render-v1/refine/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/assessments.jsonl.gz)|120問中117問で上位の全階層が見えるコマがあった。一方、対象の種類と経路上の全枠が正しく対応した質問は全14方式で0問。|
+|[最上位の部屋を除き、机や箱などの直接の収納先だけなら分かるか](questions.md#view-parent)|[追試・追加分析 3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](../reproduce/inventory/render-v1/refine/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/assessments.jsonl.gz)|1位が時点も合い、直近の親と関係まで正しかったのは一部のQwen再判定で各1問。全部が同じ机の携帯電話で、部屋までの完全一致は0問。|
+|[最後に直接見えた時点と、それより前の正しい物品の画像を区別できるか](questions.md#view-last)|[追試・追加分析 3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](../reproduce/inventory/render-v1/refine/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/assessments.jsonl.gz)|Gemma単体では1位で物品を当てた14問のうち、時点の条件まで満たしたのは13問。部屋の配置3で0.7秒の同じ小箱を選び、正しい60.7秒とずれた。|
+|[3Dの質問で箱の中身を過不足なく返せたか。入れ子と直下を分けて調べたい](questions.md#view-contents)|[追試・追加分析 3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](../reproduce/inventory/render-v1/refine/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/assessments.jsonl.gz)|直下と入れ子を合わせた48問で、どの方式でも中身をすべて一致させた質問は0問。移動24問でも両端の経路が合ったものは0問。|
+|[倉庫のコンテナを別方向から撮り足すと、同じ物品を何件見つけられるか](questions.md#camera-angle)|[追試・追加分析 倉庫と多段収納の追撮54枚で新たに見つかった物品を確かめる](../reproduce/inventory/render-v1/refine/views/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/views/calls.tsv)|最後の時点の105件で、DINO標準の位置一致は29件から101件、低しきい値は31件から103件になった。|
+|[多段収納では別の角度から撮ると、物品が見えても種類は分からないままか](questions.md#camera-nested)|[追試・追加分析 倉庫と多段収納の追撮54枚で新たに見つかった物品を確かめる](../reproduce/inventory/render-v1/refine/views/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/views/calls.tsv)|最初の時点で21件中19件が元から見え、追加で全件が見えた。DINO標準で位置は15件から17件に増え、種類を要求すると0件。|
+|[別の角度から撮影したのに、再判定がほとんど動かなかった条件はあるか](questions.md#camera-blocked)|[追試・追加分析 倉庫と多段収納の追撮54枚で新たに見つかった物品を確かめる](../reproduce/inventory/render-v1/refine/views/README.md) ／ [原表・資料](../reproduce/inventory/render-v1/refine/views/calls.tsv)|追加54枚中、R4-G と R6 の4方式では各53枚が前段失敗で再判定に至らなかった。再判定8方式で実際の呼び出しは合計156件。|
 |[連写した合成図で、物品の位置・名前・正しい収納先が最も多く合う方式は同じか](questions.md#trial-matrix)|[追試・追加分析 合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](../reproduce/inventory/diagram-trials/verifyG/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyG/additional.tsv)|位置が合う区間はR4-Gの250、名前まで合うのはR6-noD-Qの178が最多。正しい収納先と関係はR4-Qの1区間だけで、物品名は誤り。|
 |[同じ候補、同じ指示文を送ったとき、QwenとGemmaは同じ枠を採用するか](questions.md#trial-same)|[追試・追加分析 合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](../reproduce/inventory/diagram-trials/verifyG/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyG/additional.tsv)|DINO候補を両方が正常に処理した235コマで、783枠中359枠は共に採用、3枠はQwenのみ、417枠はGemmaのみ、4枠はどちらも不採用。|
 |[Gemmaで再判定する場合、両モデルの候補にDINOを追加する効果は場面で変わるか](questions.md#trial-dino-g)|[追試・追加分析 合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](../reproduce/inventory/diagram-trials/verifyG/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyG/additional.tsv)|全388区間で名前の一致は136から124に減った。両方で処理できたコマでは128と124で、多物体の箱の8区間が差を広げていた。|
@@ -208,11 +219,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,721|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|69|142|1,170|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,722|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|71|146|1,211|
 
 ## 収録範囲
 
-[収録した版 7d7d46c4](https://github.com/TakashiSasaki/SceneGraph/tree/7d7d46c4a7e0377b6063ef1eb442f1e0716fb595) の `experiments/` と `reproduce/` の全 32,691 ファイル、うち 622 文書。[分析用の表・資料](tables.tsv)は 908 件です。公開データは [183 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 50e77033](https://github.com/TakashiSasaki/SceneGraph/tree/50e770335f14d1772e5e307476b601bb15086d1b) の `experiments/` と `reproduce/` の全 32,733 ファイル、うち 626 文書。[分析用の表・資料](tables.tsv)は 938 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
