@@ -54,9 +54,9 @@ single-history	table	reproduce/inventory/k2-detection/tum/history-summary.tsv	2	
 add-frames	table	reproduce/inventory/k2-detection/tum/paired.tsv.gz	10	机の収録の10問で毎秒抽出とK2を比べた結果	両側に候補がある場合だけ delta_ms を算出。before と after はコマと枠のID。changed_top には時刻が同じでも別の枠になった場合が入る。
 dino-floor	table	reproduce/inventory/k2-detection/tum/sampling.tsv	4	同じ1,185枚で候補数と状態を比べる4条件	returned は候補がある問数。confirmed は検索規則が確定とした問数。unknown_with_candidate は未確定でも候補が残る問数。
 dino-parent	table	reproduce/inventory/k2-detection/tum/methods.tsv	4	TUMの検出枠と幾何関係を集計した4条件	with_parent は推定関係を持つ画像数、edges は延べ関係数。質問で採用された親は sampling の with_parent で別に集計。
-cut-time	table	reproduce/inventory/deadlines/first/clip.tsv	3	同じ3収録の途中時点、各30問	R2-geo・I4・順位統合。同じ10問を各3回尋ねた。以前の先頭が外れた場合と追加が先頭になった場合は重なり得る。
-cut-shared	table	reproduce/inventory/deadlines/first/questions.tsv.gz	6	共通コマ間で首位が動いた6問	選び直した側の時刻から対照の時刻を引いた値が delta_ms。負なら先頭の観測は古くなった。
-cut-ties	table	reproduce/inventory/deadlines/first/pooled.tsv	4	親を推定した同じ途中90問の順位付け4方式	tie_either は先頭が変わり、片側以上で首位同点があった件数。候補なし同士は先頭一致に含めない。
+cut-time	table	reproduce/inventory/deadlines/clip.tsv	14	14収録の途中3時点、各30問	R2-geo・I4・順位統合。同じ10問を各3回尋ねた。以前の先頭が外れた場合と追加が先頭になった場合は重なり得る。
+cut-shared	table	reproduce/inventory/deadlines/questions.tsv.gz	21	両方式に残るコマ間で先頭が替わった21問	選び直した側の時刻から対照の時刻を引いた値が delta_ms。負なら先頭の観測は古くなった。
+cut-ties	table	reproduce/inventory/deadlines/pooled.tsv	4	親を推定した同じ延べ420問の順位付け4方式	tie_either は先頭が変わり、片側以上で首位同点があった件数。候補なし同士は先頭一致に含めない。
 sampling	report	frames-L9	5	コマの抽出法と検索への影響	採用枚数、検出候補、追跡ID、親の数、候補が出た質問を比較する。同じ質問で候補があることと実際の所在が合うことを分ける。
 grid	table	experiments/016/scope_grid/registration/design.tsv	72	同じ6枚を使う条件の組み合わせ	行をmodel、tiles、max_depth、box、modeで区別する。framesは条件ごとの対象枚数で、各行の合算は固有画像数にならない。reusedで再使用を確認する。
 generalize	report	test-L13	4	開発40枚と別の60枚の対応差	同じ候補変更について増減の向きが別の画像群でも同じかを確認し、独立側の増減内訳と区間も示す。収納用品と動画はそれぞれの独立群で調べる。
@@ -64,7 +64,10 @@ server-load	table	reproduce/inventory/server-times/duration.tsv	4	GPU設定の�
 gpu-use	table	reproduce/inventory/server-times/model.tsv	2	GPU設定でのQwenとGemmaの2行	sampled は標本がある起動数、samples は標本数。max_gap_s は測れた起動内で、受付開始と停止の境界も含めた最長間隔。
 handover	table	reproduce/inventory/server-times/transitions.tsv	4	隣接するGPU設定の2起動を、登録とモデルの変更で分類	same_run は同じ登録、new_run は登録が異なる。switch はモデルが変わる。stage_d は工程 D で採取した標本数。
 detector-load	table	reproduce/inventory/k2-detection/timing.tsv	4	主要2試行と締切用の追加2試行の計算時間	秒単位。job_s は起動から終了、stage_s は検出段階、load_s は検出器の読み込み。gpu_zero は使用率0%の標本数。
-encoder-load	table	reproduce/inventory/deadlines/first/cost.tsv	14	机2本の各7試行	バッチ数、延べ画像入力、モデルごとの起動回数と秒数を比較。割合は全要求時間で重み付けする。
+encoder-load	table	reproduce/inventory/deadlines/cost.tsv	98	TUM 6本とEgoViz 8本の各7試行	バッチ数、延べ画像入力、モデルごとの起動回数と秒数を比較。割合は全要求時間で重み付けする。
+encoder-cache	table	reproduce/inventory/deadlines/reuse.tsv	3	14本の入力を文、説明、画像に分けた3行	new_keys は収録ごとの初出。repeated は2回目以降で、different は初出と値の差があった反復。same_batch はバッチの入力全体が同じ場合。
+encoder-order	table	reproduce/inventory/deadlines/reuse-effects.tsv	4	14本、7試行、2条件、2段階、10問を順位付け4方式で照合	rows は空の候補を含む全列。changed_order は一か所以上順位が替わった列、changed_top はそのうち先頭が交代した列。
+encoder-top3	table	reproduce/inventory/deadlines/reuse-prefix.tsv	4	動画14本、各順位付けにつき3,920列	three_plus は3件以上の候補がある列。first_difference は変化した最上位の順位。changed_top3 には上位のうち1か所でも順序が変わった列を含める。
 encoder-repeat	table	reproduce/inventory/deadlines/repeat.tsv	2	同じ箱の質問時刻を固定した2試行	バッチ、文、画像の数を確認してからベクトルの一致、全順位と先頭の一致を比べる。実行記録のハッシュは別。
 cost	report	time-L9	5	方式別の計時と同一出力の確認	通常実行と同じグラフが再現されたかを先に調べる。独立再計時の状態を見た上で指定関係、逆向き、辺数と所要秒を対応させる。
 gaps	table	experiments/016/coverage_plan/requirements.tsv	10	最優先の要件と不足資料	優先度P0の当初の要件から、利用できる証拠と残された課題を取り出す。作成後の進展は進捗記録で確認し、全行を現在の未完了数とは扱わない。

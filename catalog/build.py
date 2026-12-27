@@ -87,9 +87,9 @@ def overview(d, studies):
         "- **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、"
         "新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)",
-        "- **撮影途中の質問**　[机2本と箱1本の途中3時点](../reproduce/inventory/deadlines/first/README.md)で、"
+        "- **撮影途中の質問**　[14本の途中3時点](../reproduce/inventory/deadlines/README.md)で、"
         "コマを選び直すと根拠の時刻が変わる例を調べます。"
-        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/first/view.html)",
+        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/view.html)",
         "- **中央の1枚と撮影履歴**　[動画14本の同じ質問](../reproduce/inventory/k2-detection/SEARCH.md)で、"
         "検索候補が増えたか、根拠の時刻だけ変わったかを比べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/k2-detection/view.html)",
@@ -335,8 +335,12 @@ def guide(d, studies):
             lines += ["[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/box-history/control/view.html) "
                       "／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)", ""]
-        if q["id"] in {"cut-time","cut-shared","cut-ties","encoder-load","encoder-repeat","add-frames","last-seen"}:
-            lines += ["[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）]"
+        if q["id"] in {"cut-time","cut-shared","cut-ties","encoder-load","encoder-cache","encoder-order","encoder-top3","encoder-repeat","add-frames","last-seen"}:
+            lines += ["[14収録の先頭候補と時刻を比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/deadlines/view.html) "
+                      "／ [全体集計](../reproduce/inventory/deadlines/README.md) "
+                      "／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) "
+                      "／ [先行の机2本と箱1本（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/deadlines/first/view.html) "
                       "／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)", ""]
         if q["id"] in {"single-history","add-frames","dino-floor","dino-parent","detector-load","sampling","track","last-seen"}:

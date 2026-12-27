@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**72の問い**を起点に **189項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**75の問い**を起点に **191項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -13,7 +13,7 @@
 - **実用上の判断**　[10指標と分析先の早見表](targets.md)で、暫定目標、分母、比較する表、まだ足りない評価を確認します。
 - **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。
 - **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)
-- **撮影途中の質問**　[机2本と箱1本の途中3時点](../reproduce/inventory/deadlines/first/README.md)で、コマを選び直すと根拠の時刻が変わる例を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/first/view.html)
+- **撮影途中の質問**　[14本の途中3時点](../reproduce/inventory/deadlines/README.md)で、コマを選び直すと根拠の時刻が変わる例を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/view.html)
 - **中央の1枚と撮影履歴**　[動画14本の同じ質問](../reproduce/inventory/k2-detection/SEARCH.md)で、検索候補が増えたか、根拠の時刻だけ変わったかを比べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/k2-detection/view.html)
 - **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。
 - **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。
@@ -108,9 +108,9 @@
 |[毎秒の記録に変化の大きい時点を加えると何秒新しくなるか](questions.md#add-frames)|[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [原表・資料](../reproduce/inventory/k2-detection/tum/sampling.tsv)|TUMで毎秒300枚からK2の1,185枚に増やすと候補のある問いは42問から43問へ。両方で返った42問のうち36問で先頭の観測時刻が新しくなる。EgoVizは44問から56問。|
 |[DINOのしきい値を下げると探せる候補と確定件数はどう変わるか](questions.md#dino-floor)|[追試・追加分析 中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](../reproduce/inventory/k2-detection/SEARCH.md) ／ [原表・資料](../reproduce/inventory/k2-detection/tum/sampling.tsv)|TUMの最終時刻で検出のしきい値を0.30から0.20へ下げると、候補は60問中43問から51問に増える。規則上の確定はどちらも11問。EgoVizは候補56問から67問、確定17問から19問。|
 |[検出枠の位置だけで推定した親は何問の検索に現れるか](questions.md#dino-parent)|[追試・追加分析 動画14本の検出枠・しきい値・上限・親の効果を見る](../reproduce/inventory/k2-detection/README.md) ／ [原表・資料](../reproduce/inventory/k2-detection/tum/methods.tsv)|TUMの1,185枚で枠から1,221件の親を推定。60問のうち先頭に親が付いたのは4問。枠の出力量と検索結果での親の出現を区別。|
-|[後から撮った映像が、それ以前の物探しに影響するか](questions.md#cut-time)|[追試・追加分析 途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](../reproduce/inventory/deadlines/first/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/first/pooled.tsv)|先行3本で、終端まで見て選んだコマから後ろを切る場合と、質問時点までで選び直す場合を比較。順位統合の先頭は延べ90問中35問で変わった。|
-|[両方に残るコマ同士でも順位は変わるか](questions.md#cut-shared)|[追試・追加分析 途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](../reproduce/inventory/deadlines/first/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/first/pooled.tsv)|先行3本で順位統合の先頭が変わった35問中6問は、以前の先頭も新たな先頭も両方にあるコマだった。|
-|[文と画像で変化の件数が同じでも、同点の影響は違うか](questions.md#cut-ties)|[追試・追加分析 途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](../reproduce/inventory/deadlines/first/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/first/pooled.tsv)|先行3本ではE5もSigLIPも24問で先頭が変わったが、そのうち少なくとも片側が同点の例は21問と0問。|
+|[後から撮った映像が、それ以前の物探しに影響するか](questions.md#cut-time)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|14収録で、撮影終了後に選んだコマから後ろを切る場合と質問時点までで選び直す場合を比較。順位統合の先頭は延べ420問中112問で変わり、83問では新しく、29問では古くなった。|
+|[両方に残るコマ同士でも順位は変わるか](questions.md#cut-shared)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|14収録の順位統合で、先頭が変わった112問中21問は、前後どちらの先頭も両方式に残るコマだった。|
+|[文と画像で先頭が替わるとき、首位の同点はどの程度あるか](questions.md#cut-ties)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|E5で先頭が替わった81問のうち少なくとも一方で同点だったのは52問。SigLIPでは77問中3問。|
 |[どのコマを保存し、どの順に検索するか](questions.md#sampling)|[実験016 実写14収録のコマ選択と DINO・Qwen・Gemma](../experiments/016/frame_mix/README.md) ／ [原表・資料](../experiments/016/frame_inputs/reports/totals.tsv)|実写14収録の6選択法と、同じ候補を4方式で並べる K2 の結果を分けて使う。|
 
 <a id="section-5"></a>
@@ -125,7 +125,10 @@
 |[GPUは推論中にどれくらい使われ、どこに観測の空白があるか](questions.md#gpu-use)|[追試・追加分析 QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](../reproduce/inventory/server-times/README.md) ／ [原表・資料](../reproduce/inventory/server-times/duration.tsv)|GPU設定268起動のうち207回で受付開始後の176,962標本があり、平均87.174%。0%は518標本、記録のない61起動は集計から除外。|
 |[QwenとGemmaを交代するとき、次の起動までどれくらい間が空くか](questions.md#handover)|[追試・追加分析 QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](../reproduce/inventory/server-times/README.md) ／ [原表・資料](../reproduce/inventory/server-times/duration.tsv)|同じ登録で交代した98区間の中央値は0.061秒で73区間が5秒未満。全267区間のうち85区間でGPU標本があり、検出工程も記録された。|
 |[長い動画のDINO処理はモデルの読み直しで遅くなっているか](questions.md#detector-load)|[追試・追加分析 検出11,385回を再構成し、読み込みと実行時間を切り分ける](../reproduce/K2.md) ／ [原表・資料](../reproduce/inventory/k2-detection/timing.tsv)|TUM 1,185枚のジョブは36分7秒。読み込みは1回で1.72秒。GPU使用率は約5秒ごとに417標本、平均60.9%で0%が18標本。|
-|[各時刻でのCPUの検索計算は重みの読み込みに時間を使ったか](questions.md#encoder-load)|[追試・追加分析 動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](../reproduce/DEADLINES.md) ／ [原表・資料](../reproduce/inventory/deadlines/repeat.tsv)|机2本・14試行の要求時間の合計に占めるE5とSigLIPの読み込みは約1.92%。|
+|[各時刻でのCPUの検索計算は重みの読み込みに時間を使ったか](questions.md#encoder-load)|[追試・追加分析 98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](../reproduce/DEADLINE_ALL.md) ／ [原表・資料](../reproduce/inventory/deadlines/cost.tsv)|14収録・98試行でCPUの符号化要求時間の合計に占めるE5とSigLIPの読み込みは約1.87%。|
+|[同じ画像や文の計算をどれだけ繰り返しているか](questions.md#encoder-cache)|[追試・追加分析 98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](../reproduce/DEADLINE_ALL.md) ／ [原表・資料](../reproduce/inventory/deadlines/cost.tsv)|同じ収録内で入力と設定をそろえると、画像の延べ51,680件中37,222件は以前に符号化した切り出しと同一。|
+|[同じ入力のベクトルを最初の値に置き換えると、順位や先頭が変わるか](questions.md#encoder-order)|[追試・追加分析 98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](../reproduce/DEADLINE_ALL.md) ／ [原表・資料](../reproduce/inventory/deadlines/cost.tsv)|同じ候補を並べた延べ15,680列で順位が変わったのは26列、先頭が変わったのは0列。|
+|[計算したベクトルを再利用すると上位3件の並びまで変わるか](questions.md#encoder-top3)|[追試・追加分析 98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](../reproduce/DEADLINE_ALL.md) ／ [原表・資料](../reproduce/inventory/deadlines/cost.tsv)|文、画像、統合の11,760列はすべて3件以上あり、上位3件の順序は変わらなかった。最も上の変化は画像で4位、統合で13位。|
 |[保存済みの検索順位をCPUで最初から符号化し直して再現できるか](questions.md#encoder-repeat)|[追試・追加分析 動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](../reproduce/DEADLINES.md) ／ [原表・資料](../reproduce/inventory/deadlines/repeat.tsv)|箱の4.741秒時点の2条件で、132ベクトルと320列の全順序が一致した。|
 |[同じ精度なら計算時間・GPU起動・保存量が少ない方式はどれか](questions.md#cost)|[実験015 方式ごとに個別起動した時間と再現性](../experiments/015/timing/test.md) ／ [原表・資料](../experiments/015/timing/test.json)|015の独立計時は5方式中4方式が有効。016には日用品の時刻台帳と要求ごとの費用がある。|
 |[まだ結論を出せない部分と、残りの試験はどれか](questions.md#gaps)|[全体 完了した範囲と速報](../experiments/PROGRESS.md) ／ [原表・資料](../experiments/development-01.txt)|進捗を起点に015と016の条件台帳、未審査、独立の現物台帳、時刻不足の試行を点検。|
@@ -155,11 +158,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,563|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|51|115|850|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,710|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|53|118|868|
 
 ## 収録範囲
 
-[収録した版 7f4593d7](https://github.com/TakashiSasaki/SceneGraph/tree/7f4593d76991de784ca08d9b572becd3912a6a2e) の `experiments/` と `reproduce/` の全 32,213 ファイル、うち 595 文書。[分析用の表・資料](tables.tsv)は 641 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 9861cee7](https://github.com/TakashiSasaki/SceneGraph/tree/9861cee7d1afe7324c49622449e2f6a813db4c60) の `experiments/` と `reproduce/` の全 32,378 ファイル、うち 598 文書。[分析用の表・資料](tables.tsv)は 656 件です。公開データは [173 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

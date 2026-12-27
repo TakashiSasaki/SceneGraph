@@ -28,7 +28,7 @@
 
 ## 映像から見える物品を拾えるか
 
-**暫定目標　95%以上**　原映像で判別できる個体と所在区間の組を分母にする。区間内の同じコマで種別が正しく、枠のIoUが0.5以上になった組を一度だけ数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L61) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L57)
+**暫定目標　95%以上**　原映像で判別できる個体と所在区間の組を分母にする。区間内の同じコマで種別が正しく、枠のIoUが0.5以上になった組を一度だけ数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L61) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L57)
 
 **最初に開く表**　[日用品24枚の可視物体120件](examples.md#detect-name)　静止画で位置だけ合う数と品種まで合う数を比べ、次に動画で抽出コマ、同じ個体のつながり、短くしか見えない例を調べる。
 
@@ -50,7 +50,7 @@ python -X utf8 catalog/query.py --example detect-name
 
 ## 最初の案内だけで所在と時刻が分かるか
 
-**暫定目標　90%以上**　回答可能な単一対象の所在・時刻問が分母。1位が正しい個体を指し、指定時点の経路と根拠区間もすべて合った問を数える。棄権と欠測を分母に残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L58)
+**暫定目標　90%以上**　回答可能な単一対象の所在・時刻問が分母。1位が正しい個体を指し、指定時点の経路と根拠区間もすべて合った問を数える。棄権と欠測を分母に残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L58)
 
 **最初に開く表**　[実写の所在16問での候補数](examples.md#guide)　静止画で物品、直接の親、経路を順に照合する。次に動画で最終観測区間への命中と原画への移動を点検する。
 
@@ -72,15 +72,15 @@ python -X utf8 catalog/query.py --example guide
 
 ## 3候補を確認すれば正解に着けるか
 
-**暫定目標　95%以上**　Top 1と同じ全設問を使う。同一個体・時区間・経路の別コマを重複排除した上で、3位までに個体・経路・根拠区間が同時に合う問を数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L59)
+**暫定目標　95%以上**　Top 1と同じ全設問を使う。同一個体・時区間・経路の別コマを重複排除した上で、3位までに個体・経路・根拠区間が同時に合う問を数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L59)
 
 **最初に開く表**　[同じ写真と日本語の質問を使ったDINO 11条件](examples.md#rank-photo)　1位、上位3件、全順位のどこかで正例枠に届いた問を比較する。候補自体の欠落と、同点や重複による順位の差を分ける。
 
-分析に使う資料　[静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [11動画を横断した時刻検索と収録内検索](series/reproduce.md#probes) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)
+分析に使う資料　[静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [11動画を横断した時刻検索と収録内検索](series/reproduce.md#probes) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](series/reproduce.md#deadline-audit)
 
-関連する問い　[1枚の写真で検出を増やすと「どこ」の1位は増えるか](questions.md#rank-photo) ／ [正例の枠が残っているのに「本」が26位になった理由は何か](questions.md#tie-order) ／ [候補を複数提示すると正解が増えるか、誤案内が増えるか](questions.md#guide) ／ [連続動画を日本語で探すと、元の場面に戻れるか](questions.md#frame-search) ／ [実写の候補をE5・SigLIP・文字検索で並べると何が変わるか](questions.md#ego-rank)
+関連する問い　[1枚の写真で検出を増やすと「どこ」の1位は増えるか](questions.md#rank-photo) ／ [正例の枠が残っているのに「本」が26位になった理由は何か](questions.md#tie-order) ／ [候補を複数提示すると正解が増えるか、誤案内が増えるか](questions.md#guide) ／ [連続動画を日本語で探すと、元の場面に戻れるか](questions.md#frame-search) ／ [実写の候補をE5・SigLIP・文字検索で並べると何が変わるか](questions.md#ego-rank) ／ [計算したベクトルを再利用すると上位3件の並びまで変わるか](questions.md#encoder-top3)
 
-**読み方**　同じ物の似た3コマは3つの案内に数えない。候補が出た、正しい枠があった、正しい経路まで示した、の3段階は別々に扱う。
+**読み方**　同じ物の似た3コマは3つの案内に数えない。計算を再利用したときの上位3件の一致も、検索の正解率とは分ける。候補が出た、正しい枠があった、正しい経路まで示した、の3段階は別々に扱う。
 
 **実用判定に必要なもの**　候補ごとの個体と時区間、経路、評価前に固定した重複排除規則、全候補の順位が必要。
 
@@ -94,7 +94,7 @@ python -X utf8 catalog/query.py --example rank-photo
 
 ## 箱や棚の直下の物品を列挙できるか
 
-**暫定目標　90%以上**　指定収納先の直下の物品集合を照合する。正しく含めた件数をTP、余分をFP、漏れをFNとして F1 = 2TP / (2TP + FP + FN)。空集合同士の一致は別に示す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L60)
+**暫定目標　90%以上**　指定収納先の直下の物品集合を照合する。正しく含めた件数をTP、余分をFP、漏れをFNとして F1 = 2TP / (2TP + FP + FN)。空集合同士の一致は別に示す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L60)
 
 **最初に開く表**　[指定した収納先の直下を尋ねる10問。各26方式](examples.md#contents)　一覧を作れたかを確認し、物品と親の両方に枠があるときの逆向き、誤接続、未接続を物品別に調べる。
 
@@ -116,7 +116,7 @@ python -X utf8 catalog/query.py --example contents
 
 ## 内箱や袋をたどって中身を漏れなく列挙できるか
 
-**暫定目標　90%以上**　収納先から下位の容器を再帰的にたどった対象物品の集合を照合する。直接と同じ式でF1を別に計算し、重複物品と空集合同士を分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L60)
+**暫定目標　90%以上**　収納先から下位の容器を再帰的にたどった対象物品の集合を照合する。直接と同じ式でF1を別に計算し、重複物品と空集合同士を分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L60)
 
 **最初に開く表**　[関係の種類と判定モデル](examples.md#nested)　合成の多段収納で親子の辺、2段経路、探索方向の順に見る。枠、品名、向きのどこで途切れるかを調べる。
 
@@ -138,7 +138,7 @@ python -X utf8 catalog/query.py --example nested
 
 ## 所在を断定した案内に誤りはどれだけあるか
 
-**暫定目標　2%以下**　所在を断定した回答が分母。個体、所在、時刻の一つ以上を誤った回答を一度だけ数える。断定が0件なら率は算出できない。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L61)
+**暫定目標　2%以下**　所在を断定した回答が分母。個体、所在、時刻の一つ以上を誤った回答を一度だけ数える。断定が0件なら率は算出できない。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L61)
 
 **最初に開く表**　[実写の所在16問での候補数](examples.md#guide)　実写の所在問で回答を控えた件数と誤った経路を確認し、不在問と証拠不足問も別に調べる。回答率と併読する。
 
@@ -160,7 +160,7 @@ python -X utf8 catalog/query.py --example guide
 
 ## どれだけの質問に回答できたか
 
-**併記する指標　設定なし**　対象とする質問群の全問に対し、回答した問の割合を示す。回答可能、不明、不在を分け、保留、候補のみ、欠測、処理失敗の件数も残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L63)
+**併記する指標　設定なし**　対象とする質問群の全問に対し、回答した問の割合を示す。回答可能、不明、不在を分け、保留、候補のみ、欠測、処理失敗の件数も残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L63)
 
 **最初に開く表**　[実写の所在16問での候補数](examples.md#guide)　1候補と複数候補にしたときの表示件数を比べる。次に収納一覧でグラフの失敗、収納先の見落とし、空の回答を切り分ける。
 
@@ -182,7 +182,7 @@ python -X utf8 catalog/query.py --example guide
 
 ## 見えない中身や根拠の弱い所在を断定していないか
 
-**併記する指標　設定なし**　証拠が足りず答えを決められない問が分母。その中で具体的な答えを断定した問を数える。確認済みの不在とは分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L63)
+**併記する指標　設定なし**　証拠が足りず答えを決められない問が分母。その中で具体的な答えを断定した問を数える。確認済みの不在とは分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L63)
 
 **最初に開く表**　[倉庫で中身が見えない2問。各26方式](examples.md#opaque)　閉じた容器の例で、容器に枠があり主張を控えた場合と、生成や検出ができなかった場合を分ける。不在の写真と対照する。
 
@@ -204,7 +204,7 @@ python -X utf8 catalog/query.py --example opaque
 
 ## 中身の個数をいくつ間違えるか
 
-**併記する指標　設定なし**　各問で回答個数と正解個数の差の絶対値を取り、平均する。直下と再帰を別にし、計算対象数と無回答数、過大・過小の内訳を並べる。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/ROADMAP.md#L63)
+**併記する指標　設定なし**　各問で回答個数と正解個数の差の絶対値を取り、平均する。直下と再帰を別にし、計算対象数と無回答数、過大・過小の内訳を並べる。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/ROADMAP.md#L63)
 
 **最初に開く表**　[画像群と検出条件](examples.md#crowded)　密集した物品の写真で正解数、候補数、重複を確認する。次に一覧の expected、reported、absolute_error、members_ok を同じ設問・方式で比べる。
 
@@ -226,11 +226,11 @@ python -X utf8 catalog/query.py --example crowded
 
 ## 最後に直接見えた時刻へ戻れるか
 
-**併記する指標　設定なし**　最終直接観測が判定できる問について、提示した根拠コマが参照区間に入ったかを見る。順位別に命中数、時間誤差、移動後に古い所在を示した数を併記する。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/7f4593d76991de784ca08d9b572becd3912a6a2e/experiments/016/SEARCH.md#L65)
+**併記する指標　設定なし**　最終直接観測が判定できる問について、提示した根拠コマが参照区間に入ったかを見る。順位別に命中数、時間誤差、移動後に古い所在を示した数を併記する。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/9861cee7d1afe7324c49622449e2f6a813db4c60/experiments/016/SEARCH.md#L65)
 
 **最初に開く表**　[別の25動画の注釈がある68問](examples.md#last-seen)　別収録での最後の位置と時刻、収納前の直接観測、質問時点までのコマだけで再構築したときの変化を順に調べる。
 
-分析に使う資料　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage) → [出し入れの判定に DINO 候補を添える](series/016.md#action-d) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
+分析に使う資料　[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid) → [5収録で直接目撃と後続の根拠を同時検索](series/reproduce.md#storage) → [出し入れの判定に DINO 候補を添える](series/016.md#action-d) → [動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
 
 関連する問い　[最後に見た時刻と、その時の位置を同時に当てられるか](questions.md#last-seen) ／ [箱を閉じて運んだ後、物品の履歴を復元できるか](questions.md#close) ／ [収納、取り出し、入れたふりを区別できるか](questions.md#action) ／ [後から撮った映像が、それ以前の物探しに影響するか](questions.md#cut-time) ／ [毎秒の記録に変化の大きい時点を加えると何秒新しくなるか](questions.md#add-frames)
 

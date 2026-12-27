@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 7f4593d7](https://github.com/TakashiSasaki/SceneGraph/tree/7f4593d76991de784ca08d9b572becd3912a6a2e)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 9861cee7](https://github.com/TakashiSasaki/SceneGraph/tree/9861cee7d1afe7324c49622449e2f6a813db4c60)
 
-報告・計画・追試の文書404件から849表、本文5,731行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書406件から856表、本文5,774行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -272,7 +272,7 @@ python -X utf8 catalog/query.py --report test-L13
 
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
-|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|57|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
+|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|58|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
 |[CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu)|4|26|物体候補 ／ モデルに渡した入力と辺の変化 ほか|
 |[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)|6|27|候補の時点で起きた変化 ／ 関係を判定したあと ほか|
 |[公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception)|2|7|GitとCPUだけで再採点する ／ 公開写真38枚の単語別検出|
@@ -320,3 +320,5 @@ python -X utf8 catalog/query.py --report test-L13
 |[途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)|3|13|どの質問で変わったか ／ 順位の付け方を変える ほか|
 |[箱の動画で検出結果を固定し、末尾1枚、8枚、60枚で候補を比べる](series/reproduce.md#box-control)|1|11|箱の動画で、使うコマを1枚、8枚、60枚に増やすと何が変わるか|
 |[QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost)|2|6|起動の負担が大きい条件 ／ 使用率を測れた範囲|
+|[動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all)|4|31|どの比較を見ればよいか ／ 先頭が替わった理由を切り分ける ほか|
+|[98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](series/reproduce.md#deadline-audit)|3|11|同じ入力のベクトルを初出の値に置き換えた場合 ／ 上位3件まで見る場合の検査|

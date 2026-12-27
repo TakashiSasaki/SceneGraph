@@ -2,14 +2,14 @@
 
 [問いから探す](questions.md) ｜ [結果カタログ](README.md) ｜ [実行元の予定表](../experiments/development-01.txt) ｜ [工程ごとの完了記録](queue.tsv) ｜ [目的別集計](queue-groups.tsv) ｜ [開始と終了](queue-attempts.tsv) ｜ [一時停止など](queue-events.tsv)
 
-**予定1,854工程のうち、公開ZIPで完了を確認したのは457工程です。** 最後に収録した終了は2026年12月27日 04時51分 JST。実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。
+**予定1,854工程のうち、公開ZIPで完了を確認したのは461工程です。** 最後に収録した終了は2026年12月27日 10時19分 JST。実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。
 
-86分類のうち69分類は全工程、8分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は275.92時間、失敗した9回は16.7分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
+86分類のうち70分類は全工程、8分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は281.39時間、失敗した9回は16.7分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
 
 |対象|予定|完了記録あり|完了記録なし|完了分の時間|
 |---|---:|---:|---:|---:|
 |実験015|73|73|0|35.51時間|
-|実験016|1,781|384|1,397|240.40時間|
+|実験016|1,781|388|1,393|245.88時間|
 
 - **完了記録あり**　開始と終了が同じコマンド、実行キー、プロセス、ログ名に対応し、終了値が0の工程です。認識が成功した数や正解数は各結果表で調べます。
 - **完了記録なし**　収録時点では終了を裏付けるログを公開していません。実行中の処理やすでに一部の結果がある処理も含みます。進行中の様子は[進捗の末尾](../experiments/PROGRESS.md)に残しています。
@@ -32,7 +32,6 @@
 |016 [コマ選択別の段階認識の検索](questions.md#frame-search)|0 / 8|[1094](../experiments/development-01.txt#L1113)|[実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup)|
 |016 [段階ごとの検出容量の確認と実行](questions.md#cost)|0 / 8|[1104](../experiments/development-01.txt#L1124)|[実行枠と再利用する切り出しの容量](series/016.md#capacity)|
 |016 [箱、机などの時系列索引](questions.md#frame-search)|0 / 6|[463](../experiments/development-01.txt#L479)|[同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes)|
-|016 [時点を限定した検索と再計算](questions.md#cut-time)|0 / 4|[458](../experiments/development-01.txt#L474)|[途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)|
 |016 [立体の収納場面の画像と角度](questions.md#still)|12 / 15|[469](../experiments/development-01.txt#L485)|[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|
 |016 [同じ箱の観測と補完コマ](questions.md#close)|2 / 4|[462](../experiments/development-01.txt#L478)|[箱の見落としと名称の読み替え、前後の映像](series/016.md#box)|
 |016 [8場面を描いた画像の検出と関係](questions.md#diagram-items)|4 / 5|[468](../experiments/development-01.txt#L484)|[合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)|
@@ -108,6 +107,7 @@
 |016 [代表画像の段階認識](questions.md#tum)|12 / 12|-|[机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare)|
 |016 [代表画像での検索順位](questions.md#ego-rank)|2 / 2|-|[実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search)|
 |016 [質問時点までに必要な追加画像](questions.md#add-frames)|4 / 4|-|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|
+|016 [時点を限定した検索と再計算](questions.md#cut-time)|4 / 4|-|[動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all)|
 
 ## 途中のエラーの確認
 

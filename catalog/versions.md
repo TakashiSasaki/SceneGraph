@@ -2,9 +2,9 @@
 
 [カタログ](README.md) ｜ [設定ごとに最後の記録](latest-runs.tsv) ｜ [時点別の全記録](runs.tsv) ｜ [集計からログ末尾への変化](journals.md) ｜ [016の出力と未出力](records.md) ｜ [共通集計以外の資料](src/archive_other.tsv) ｜ [検算方法](METHOD.md)
 
-実行記録251件のうち、設定ファイルが同じで収録時点が複数あるものは12組です。最も新しい記録を残すと238件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
+実行記録328件のうち、設定ファイルが同じで収録時点が複数あるものは13組です。最も新しい記録を残すと314件です。設定が違えば同名でも別々にしています。条件別の計時や同じ画像の再利用もあるので、これは独立した実験数を表しません。
 
-最後の記録で共通集計があるものは222件です。共通集計がなくても、配布ZIPから11件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは0件です。
+最後の記録で共通集計があるものは266件です。共通集計がなくても、配布ZIPから43件のタスク履歴と5件の別形式の完了記録を確認できます。設定以外を確認できなかったものは0件です。
 
 登録ファイルと共通集計が両方とも同じ場合、配布先が違っても1件です。[ZIP別の収録先](src/archive_runs.tsv)はすべて残し、実行一覧では小さいZIPを先に案内します。例えば家庭用品の反復24件は最初の台帳と個別の配布版で同じ試行です。
 
@@ -26,6 +26,7 @@
 |`scene-v1`|432 → 0|2026-12-26 06:21:49|公開済み|[016-snapshot-scene-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`storage-v1`|648 → 0|2026-12-26 06:45:38|公開済み|[016-snapshot-storage-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`synthetic-pilot-v1`|64 → 0|2026-12-26 18:20:57|公開済み|[016-snapshot-synthetic-pilot-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|
+|`box-k2-v1`|720 → 710|2026-12-27 01:24:56|手元の集計|[016-inventory](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|
 
 ## 共通集計がない場合の読み方
 
@@ -36,11 +37,43 @@
 |`cut-ego-7115c084e3af-1-causal`|[deadline-recheck](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|7|7|7|0|0|
 |`cut-ego-7115c084e3af-1-control`|[deadline-recheck](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|6|6|6|0|0|
 |`fs-v1-ego-ego_7115c084e3af-k2-G`（抜粋）|[first-retry-source](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-field-order-20261226)|44|44|39|0|0|
+|`cut-ego-3c98e43f3b38-1-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|27|27|27|0|0|
+|`cut-ego-3c98e43f3b38-1-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|16|16|16|0|0|
+|`cut-ego-548ffd5a1110-1-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|18|18|18|0|0|
+|`cut-ego-548ffd5a1110-1-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|18|18|18|0|0|
+|`cut-ego-5bfeca930b5b-1-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|16|16|16|0|0|
+|`cut-ego-5bfeca930b5b-1-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|16|16|16|0|0|
+|`cut-ego-5bfeca930b5b-2-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|23|23|23|0|0|
+|`cut-ego-5bfeca930b5b-2-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|24|24|24|0|0|
+|`cut-ego-6f90e1a282fc-1-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|20|20|20|0|0|
+|`cut-ego-6f90e1a282fc-1-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|13|13|13|0|0|
 |`cut-ego-7115c084e3af-1-causal`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|7|7|7|0|0|
 |`cut-ego-7115c084e3af-1-control`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|6|6|6|0|0|
 |`cut-ego-7115c084e3af-3-causal`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|14|14|14|0|0|
 |`cut-ego-7115c084e3af-3-control`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|14|14|14|0|0|
+|`cut-ego-98db41049fc1-1-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|15|15|15|0|0|
+|`cut-ego-98db41049fc1-1-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|15|15|15|0|0|
+|`cut-ego-98db41049fc1-2-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|25|25|25|0|0|
+|`cut-ego-98db41049fc1-2-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|25|25|25|0|0|
+|`cut-ego-f050810aa8ba-1-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|11|11|11|0|0|
+|`cut-ego-f050810aa8ba-1-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|9|9|9|0|0|
+|`cut-ego-f050810aa8ba-2-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|26|26|26|0|0|
+|`cut-ego-f050810aa8ba-2-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|26|26|26|0|0|
+|`cut-ego-f537360837b8-1-causal`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|24|24|24|0|0|
+|`cut-ego-f537360837b8-1-control`|[deadline-cpu-ego](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|24|24|24|0|0|
 |`cut-freiburg1-desk-1-control`|[deadline-cpu-first](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|24|24|24|0|0|
+|`cut-freiburg3-cabinet-1-causal`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|11|11|11|0|0|
+|`cut-freiburg3-cabinet-1-control`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|11|11|11|0|0|
+|`cut-freiburg3-cabinet-2-causal`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|18|18|18|0|0|
+|`cut-freiburg3-cabinet-2-control`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|18|18|18|0|0|
+|`cut-freiburg3-cabinet-3-causal`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|22|22|22|0|0|
+|`cut-freiburg3-cabinet-3-control`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|22|22|22|0|0|
+|`cut-freiburg3-cabinet-validation-1-causal`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|10|10|10|0|0|
+|`cut-freiburg3-cabinet-validation-1-control`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|10|10|10|0|0|
+|`cut-freiburg3-cabinet-validation-2-causal`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|15|15|15|0|0|
+|`cut-freiburg3-cabinet-validation-2-control`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|14|14|14|0|0|
+|`cut-freiburg3-cabinet-validation-3-causal`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|22|22|22|0|0|
+|`cut-freiburg3-cabinet-validation-3-control`|[deadline-cpu-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|22|22|22|0|0|
 |`box-v1`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|27|27|27|0|0|
 |`causal-v1`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|9|9|9|0|0|
 |`ego-v1`|[016-bin-video](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-20261221)|13|13|13|0|0|
