@@ -93,6 +93,8 @@ def overview(d, studies):
         "- **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ "
         "[グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ "
         "[2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)",
+        "- **机と戸棚の実写で何が写ったか**　[TUMのQwenとDINOをコマ別に比較](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ "
+        "[異なる画像で同じ本文を出した場合](questions.md#tum-q-body) ／ [机1の89枚を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/tum/Q/freiburg1_desk/compare.html)",
         "- **写真を変えても同じグラフが返るか**　[755枚の直接生成と応答本文](../reproduce/inventory/direct-replies/README.md) ／ "
         "[途中で止めると物体を失う例](questions.md#direct-signal) ／ "
         "[3,088件の比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/view.html)",
