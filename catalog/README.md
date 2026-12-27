@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**102の問い**を起点に **203項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**106の問い**を起点に **204項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -15,6 +15,7 @@
 - **同じ箱の動画にQwenやGemmaを加えた効果**　[60枚での検索と順位](../reproduce/inventory/box-history/README.md) ／ [単体と併用の出力・所要時間](../reproduce/inventory/box-history/service/README.md) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/view.html)
 - **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)
 - **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ [グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ [2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)
+- **同じ物を12コマ撮ると、何が残るか**　[8場面の単体・併用の収録状況](../reproduce/inventory/diagram-trials/README.md) ／ [質問した時刻と、枠を拾えたコマの違い](../reproduce/inventory/diagram-trials/Q/README.md#検出と質問の時刻がずれる例) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-trials/view.html)
 - **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)
 - **撮影途中の質問**　[14本の途中3時点](../reproduce/inventory/deadlines/README.md)で、コマを選び直すと根拠の時刻が変わる例を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/view.html)
 - **中央の1枚と撮影履歴**　[動画14本の同じ質問](../reproduce/inventory/k2-detection/SEARCH.md)で、検索候補が増えたか、根拠の時刻だけ変わったかを比べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/k2-detection/view.html)
@@ -132,6 +133,10 @@
 |[後から撮った映像が、それ以前の物探しに影響するか](questions.md#cut-time)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|14収録で、撮影終了後に選んだコマから後ろを切る場合と質問時点までで選び直す場合を比較。順位統合の先頭は延べ420問中112問で変わり、83問では新しく、29問では古くなった。|
 |[両方に残るコマ同士でも順位は変わるか](questions.md#cut-shared)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|14収録の順位統合で、先頭が変わった112問中21問は、前後どちらの先頭も両方式に残るコマだった。|
 |[文と画像で先頭が替わるとき、首位の同点はどの程度あるか](questions.md#cut-ties)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|E5で先頭が替わった81問のうち少なくとも一方で同点だったのは52問。SigLIPでは77問中3問。|
+|[合成図の同じ物を繰り返し撮ると、Qwen単体で名前と親まで残せたか](questions.md#trial-q)|[追試・追加分析 連写した合成図288枚でQwenが名前と所在を記録できるか](../reproduce/inventory/diagram-trials/Q/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/Q/calls.tsv.gz)|Qwenのグラフは388区間のうち140区間で位置、116区間で位置と名前が一致。親の枠もそろうのは98区間だったが、関係が残ったのは0件。|
+|[DINOとQwenは合成図で同じ物品を見つけているか](questions.md#trial-pair)|[追試・追加分析 連写した合成図288枚でQwenが名前と所在を記録できるか](../reproduce/inventory/diagram-trials/Q/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/Q/calls.tsv.gz)|DINOを0.20にした場合、両方に位置が合う区間は56件、DINOだけ57件、Qwenだけ84件。両方式が処理できたコマだけに絞ると55、55、85件。|
+|[説明文に物品名が含まれることと、特定の場所を指せることはどの程度違うか](questions.md#trial-words)|[追試・追加分析 連写した合成図288枚でQwenが名前と所在を記録できるか](../reproduce/inventory/diagram-trials/Q/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/Q/calls.tsv.gz)|合成図でQwenが説明文を返したコマの延べ4,524件中4,181件に台本の物品名が含まれた。別にグラフを求めると位置と名前が一致したのは388区間中116区間。|
+|[検索で一致しなかったのは、必要なコマの処理失敗が原因か](questions.md#trial-gate)|[追試・追加分析 連写した合成図288枚でQwenが名前と所在を記録できるか](../reproduce/inventory/diagram-trials/Q/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/Q/calls.tsv.gz)|Qwen単体の合成図では80問中13問が必要なコマの失敗で採点対象外。採点できた67問での厳密一致は0問、不明回答は60問。|
 |[連続撮影で一度でも物品を拾えた割合はどう変わるか](questions.md#series-recall)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|合成図288枚で物品の位置が合ったのは、しきい値0.30で29/388区間、0.20で113/388区間。|
 |[位置は合うのに消しゴムやケーブルを名前で探せないのはなぜか](questions.md#series-label)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|0.20で位置が合う延べ785件のうち768件は document で、位置が合う113区間のうち108区間はその名前だけだった。|
 |[何枚かだけ保存しても一瞬写る物や通常の物を拾えるか](questions.md#series-mask)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|しきい値0.20では各区間の900ミリ秒の24枚で61区間、K0の72枚で94区間、全288枚で113区間の位置が合う。|
@@ -190,10 +195,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,721|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|65|134|1,034|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|66|137|1,063|
 
 ## 収録範囲
 
-[収録した版 6fd11064](https://github.com/TakashiSasaki/SceneGraph/tree/6fd110641d1b47535257eb17f08c983b13298646) の `experiments/` と `reproduce/` の全 32,555 ファイル、うち 614 文書。[分析用の表・資料](tables.tsv)は 792 件です。公開データは [180 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 08a66f91](https://github.com/TakashiSasaki/SceneGraph/tree/08a66f916b853c357fe6bf7b96dc6fd0314f3b04) の `experiments/` と `reproduce/` の全 32,584 ファイル、うち 617 文書。[分析用の表・資料](tables.tsv)は 813 件です。公開データは [180 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

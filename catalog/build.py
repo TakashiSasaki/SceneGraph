@@ -93,6 +93,9 @@ def overview(d, studies):
         "- **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ "
         "[グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ "
         "[2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)",
+        "- **同じ物を12コマ撮ると、何が残るか**　[8場面の単体・併用の収録状況](../reproduce/inventory/diagram-trials/README.md) ／ "
+        "[質問した時刻と、枠を拾えたコマの違い](../reproduce/inventory/diagram-trials/Q/README.md#検出と質問の時刻がずれる例) ／ "
+        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-trials/view.html)",
         "- **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、"
         "[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)",
@@ -329,6 +332,10 @@ def guide(d, studies):
         related = [f"[{clean(t['name'])}](targets.md#{t['id']})" for t in d["targets"] if q["id"] in t["questions"].split()]
         if related:
             lines.extend(["**実用の目標**　" + " ／ ".join(related), ""])
+        if q["id"].startswith("trial-") or q["id"] in {"series-recall","series-parent","series-query","series-label"}:
+            lines += ["[12枚ずつ比較して質問時刻に戻る（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/diagram-trials/view.html)"
+                      " ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)", ""]
         if q["id"].startswith("refine-") or q["id"] in {"still-robust","still-requests","rank-photo","direct-photo"}:
             lines += ["[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/refine/view.html)"

@@ -4,7 +4,7 @@
 
 **予定1,854工程のうち、公開ZIPで完了を確認したのは467工程です。** 最後に収録した終了は2026年12月27日 12時41分 JST。実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。
 
-91分類のうち76分類は全工程、7分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は283.71時間、失敗した10回は16.9分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
+92分類のうち77分類は全工程、6分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は283.71時間、失敗した10回は16.9分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
 
 |対象|予定|完了記録あり|完了記録なし|完了分の時間|
 |---|---:|---:|---:|---:|
@@ -34,9 +34,9 @@
 |016 [箱、机などの時系列索引](questions.md#frame-search)|0 / 4|[473](../experiments/development-01.txt#L489)|[同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes)|
 |016 [立体の収納場面の画像と角度](questions.md#still)|12 / 15|[469](../experiments/development-01.txt#L485)|[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|
 |016 [同じ箱の観測と補完コマ](questions.md#close)|2 / 3|[482](../experiments/development-01.txt#L498)|[箱の見落としと名称の読み替え、前後の映像](series/016.md#box)|
-|016 [合成図288枚の全時点の検出と関係](questions.md#series-recall)|1 / 2|[468](../experiments/development-01.txt#L484)|[合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series)|
 |016 [TUM の保存コマ全体](questions.md#single-history)|1 / 2|[472](../experiments/development-01.txt#L488)|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|
 |016 [EgoViz の保存コマ全体](questions.md#single-history)|1 / 2|[477](../experiments/development-01.txt#L493)|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|
+|016 [合成図288枚の説明・直接生成と候補再判定](questions.md#trial-q)|0 / 1|[468](../experiments/development-01.txt#L484)|[連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials)|
 |016 [机・戸棚などの代表画像](questions.md#tum)|3 / 3|-|[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search)|
 |016 [8場面を描いた画像の検出と関係](questions.md#diagram-items)|3 / 3|-|[合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)|
 |016 [公開静止画の検出・グラフと検索](questions.md#rank-photo)|4 / 4|-|[静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)|
@@ -102,6 +102,7 @@
 |016 [1語ずつの検出と動作判定](questions.md#action)|7 / 7|-|[出し入れの判定に DINO 候補を添える](series/016.md#action-d)|
 |016 [別の25動画での最終目撃](questions.md#last-seen)|8 / 8|-|[別の公開動画25本で最終目撃と所在案内を検証](series/016.md#action-valid)|
 |016 [同じ箱から時刻を離して選んだ画像](questions.md#anchor-count)|2 / 2|-|[箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time)|
+|016 [合成図288枚の全時点の検出と関係](questions.md#series-recall)|1 / 1|-|[合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series)|
 |016 [日用品の候補と順位](questions.md#image-search)|7 / 7|-|[映像内で商品が最後に見えたコマを探す](series/016.md#home-rank)|
 |016 [TUM の同じ要求に再度回答](questions.md#repetition)|1 / 1|-|[重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost)|
 |016 [日本語の質問から再確認に進む処理](questions.md#requery)|2 / 2|-|[日本語の質問から I5 再確認用のコマへ](series/016.md#bridge)|
