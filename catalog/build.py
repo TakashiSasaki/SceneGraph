@@ -87,6 +87,9 @@ def overview(d, studies):
         "- **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、"
         "新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)",
+        "- **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、"
+        "[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。"
+        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)",
         "- **撮影途中の質問**　[14本の途中3時点](../reproduce/inventory/deadlines/README.md)で、"
         "コマを選び直すと根拠の時刻が変わる例を調べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/view.html)",
@@ -347,6 +350,12 @@ def guide(d, studies):
             lines += ["[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/k2-detection/view.html) "
                       "／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)", ""]
+        if q["id"].startswith("series-") or q["id"] in {"shelf","books","crowded","room","desk","warehouse","boxes","nested","diagram-items","diagram-arrow","sampling","dino"}:
+            lines += ["[合成288枚で1物品の36枚を比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/diagram-series/view.html) "
+                      "／ [位置と名前](../reproduce/inventory/diagram-series/README.md) "
+                      "／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) "
+                      "／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)", ""]
         if q["id"] in {"diagram-items","diagram-arrow","shelf","books","crowded","room","desk","warehouse","boxes","nested","direction"}:
             lines += ["[原図と矢印で物品と収納先を確認する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/diagrams/view.html) "

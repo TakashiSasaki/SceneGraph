@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 9861cee7](https://github.com/TakashiSasaki/SceneGraph/tree/9861cee7d1afe7324c49622449e2f6a813db4c60)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 78a43519](https://github.com/TakashiSasaki/SceneGraph/tree/78a4351955d749662d085cdafd7af009f7892c8c)
 
-報告・計画・追試の文書406件から856表、本文5,774行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書409件から862表、本文5,807行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -322,3 +322,6 @@ python -X utf8 catalog/query.py --report test-L13
 |[QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost)|2|6|起動の負担が大きい条件 ／ 使用率を測れた範囲|
 |[動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all)|4|31|どの比較を見ればよいか ／ 先頭が替わった理由を切り分ける ほか|
 |[98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](series/reproduce.md#deadline-audit)|3|11|同じ入力のベクトルを初出の値に置き換えた場合 ／ 上位3件まで見る場合の検査|
+|[合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series)|2|16|どこで差がついたか ／ 何枚残すとよいか|
+|[物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent)|2|6|親の枠を検出すると「どの箱か」まで分かるか ／ 関係判定に何組を渡すか|
+|[台本の所在・中身80問で名前や履歴を補った場合の検索](series/reproduce.md#diagram-search)|2|11|どの情報が効いているか ／ 箱の直下、全階層、見えない物品の扱い|

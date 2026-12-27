@@ -88,7 +88,7 @@ python -B -X utf8 catalog/read_record.py output book-common-v1 R1-Q photo_b1629e
 |`public-v1`|[公開静止画の記述・直接生成と過去の10枚の重複](../reproduce/inventory/public-stills/direct/README.md)|画像 38|16|384 / 608|288|197|52|
 |`public-tile-v1`|[DINOが名前を出せる範囲と、小物の検出・質問別の成績](../reproduce/inventory/public-stills/DETECTION.md)|画像 38|3|114 / 114|114|114|0|
 |`scene-v1`|[実写36枚で質問の対象を写真と枠まで照合](../reproduce/inventory/scene-v1/README.md)|画像 36|16|576 / 576|444|331|200|
-|`synthetic-all-v1`|[台本画像の不足時刻と情報を補う対照](../experiments/016/synthetic_eval/PILOT.md)|画像 288|16|1152 / 4608|1152|1020|120|
+|`synthetic-all-v1`|[合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md)|画像 288|16|1152 / 4608|1152|1020|120|
 |`box-anchor-v1`|[箱の約19秒で過去の画像を何枚使うと候補が変わるか](../reproduce/inventory/box-anchors/README.md)|画像 8|16|128 / 128|80|61|34|
 |`box-requery-v2`|[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](../reproduce/inventory/requery/README.md)|設問 1|6|6 / 6|0|-|-|
 |`i5-tum-q03-v1`|[同じ机で最後の候補時刻が合うと、物品の枠も合うか](../reproduce/inventory/requery/desk/RESULTS.md)|設問 1|2|2 / 2|0|-|-|

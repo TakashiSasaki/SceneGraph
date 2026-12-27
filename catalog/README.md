@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**75の問い**を起点に **191項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**82の問い**を起点に **194項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -13,6 +13,7 @@
 - **実用上の判断**　[10指標と分析先の早見表](targets.md)で、暫定目標、分母、比較する表、まだ足りない評価を確認します。
 - **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。
 - **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)
+- **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)
 - **撮影途中の質問**　[14本の途中3時点](../reproduce/inventory/deadlines/README.md)で、コマを選び直すと根拠の時刻が変わる例を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/view.html)
 - **中央の1枚と撮影履歴**　[動画14本の同じ質問](../reproduce/inventory/k2-detection/SEARCH.md)で、検索候補が増えたか、根拠の時刻だけ変わったかを比べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/k2-detection/view.html)
 - **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。
@@ -111,6 +112,13 @@
 |[後から撮った映像が、それ以前の物探しに影響するか](questions.md#cut-time)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|14収録で、撮影終了後に選んだコマから後ろを切る場合と質問時点までで選び直す場合を比較。順位統合の先頭は延べ420問中112問で変わり、83問では新しく、29問では古くなった。|
 |[両方に残るコマ同士でも順位は変わるか](questions.md#cut-shared)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|14収録の順位統合で、先頭が変わった112問中21問は、前後どちらの先頭も両方式に残るコマだった。|
 |[文と画像で先頭が替わるとき、首位の同点はどの程度あるか](questions.md#cut-ties)|[追試・追加分析 動画14本で質問時点までの記録と全期間で選んだ記録を比較](../reproduce/inventory/deadlines/README.md) ／ [原表・資料](../reproduce/inventory/deadlines/pooled.tsv)|E5で先頭が替わった81問のうち少なくとも一方で同点だったのは52問。SigLIPでは77問中3問。|
+|[連続撮影で一度でも物品を拾えた割合はどう変わるか](questions.md#series-recall)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|合成図288枚で物品の位置が合ったのは、しきい値0.30で29/388区間、0.20で113/388区間。|
+|[位置は合うのに消しゴムやケーブルを名前で探せないのはなぜか](questions.md#series-label)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|0.20で位置が合う延べ785件のうち768件は document で、位置が合う113区間のうち108区間はその名前だけだった。|
+|[何枚かだけ保存しても一瞬写る物や通常の物を拾えるか](questions.md#series-mask)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|しきい値0.20では各区間の900ミリ秒の24枚で61区間、K0の72枚で94区間、全288枚で113区間の位置が合う。|
+|[物品と収納先の両方を検出しても関係を誤る原因は何か](questions.md#series-parent)|[追試・追加分析 物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](../reproduce/inventory/diagram-series/LINKS.md) ／ [原表・資料](../reproduce/inventory/diagram-series/geometry.tsv)|しきい値0.20で親子の位置が合った3区間8コマでは親が容器と判定されず、正解を使って容器扱いにすると6コマで関係まで合う。|
+|[関係を調べる組を減らすと、必要な親子まで消えるか](questions.md#series-prune)|[追試・追加分析 物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](../reproduce/inventory/diagram-series/LINKS.md) ／ [原表・資料](../reproduce/inventory/diagram-series/geometry.tsv)|0.20で7,982組を4,783組に絞ると、両端がある正解134件のうち124件が残る。近い3件だけでは99件。|
+|[収納の一覧が空のとき、本当に空か調査が不足かを区別できるか](questions.md#series-query)|[追試・追加分析 台本の所在・中身80問で名前や履歴を補った場合の検索](../reproduce/inventory/diagram-series/SEARCH.md) ／ [原表・資料](../reproduce/inventory/diagram-series/search.tsv)|検出4条件は80問すべて不明。台本の見える情報を与えると一覧の構成員は合うが、完全に調べた証拠が欠ける。|
+|[正しい名前を補うだけで、どこにいつあったかまで探せるか](questions.md#series-route)|[追試・追加分析 台本の所在・中身80問で名前や履歴を補った場合の検索](../reproduce/inventory/diagram-series/SEARCH.md) ／ [原表・資料](../reproduce/inventory/diagram-series/search.tsv)|0.20で正解IDと表示名と種別を補うと、所在48問のうち19問で先頭の物品、12問で時点が合い、経路が合うのは0問。|
 |[どのコマを保存し、どの順に検索するか](questions.md#sampling)|[実験016 実写14収録のコマ選択と DINO・Qwen・Gemma](../experiments/016/frame_mix/README.md) ／ [原表・資料](../experiments/016/frame_inputs/reports/totals.tsv)|実写14収録の6選択法と、同じ候補を4方式で並べる K2 の結果を分けて使う。|
 
 <a id="section-5"></a>
@@ -159,10 +167,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,710|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|53|118|868|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|56|121|911|
 
 ## 収録範囲
 
-[収録した版 9861cee7](https://github.com/TakashiSasaki/SceneGraph/tree/9861cee7d1afe7324c49622449e2f6a813db4c60) の `experiments/` と `reproduce/` の全 32,378 ファイル、うち 598 文書。[分析用の表・資料](tables.tsv)は 656 件です。公開データは [173 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 78a43519](https://github.com/TakashiSasaki/SceneGraph/tree/78a4351955d749662d085cdafd7af009f7892c8c) の `experiments/` と `reproduce/` の全 32,421 ファイル、うち 601 文書。[分析用の表・資料](tables.tsv)は 691 件です。公開データは [173 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
