@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>机と収納の記録をコマごとに見る ／ SceneGraph 016</title>
+<style>
+:root{font:15px/1.5 "Segoe UI","Yu Gothic UI",Meiryo,sans-serif;background:#f3f5f6;color:#182e38;--d:#006059;--v:#6a4297;--ink:#182e38}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{padding:0 clamp(10px,3vw,44px) 22px;max-width:1400px;margin:auto}header{padding:21px 0 13px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}h1{font-size:clamp(21px,2.4vw,27px);font-weight:680}h2{font-size:17px}
+.kicker{font-weight:650;font-size:13px;color:var(--d);letter-spacing:.08em}.detail{color:#436173;font-size:13px}
+header>p,.chip{font-size:14px;border:1px solid #bdcccf;color:#2d535c;background:white;border-radius:5px;padding:4px 9px}
+section,article{background:#fff;border-radius:9px;padding:14px;border:1px solid #cad6d9}
+.controls,.row,.tools,.key{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls,.row{justify-content:space-between}.controls{gap:12px;margin-bottom:12px}
+label{font-weight:600;font-size:13px;max-width:100%}
+input,select,button{max-width:100%;background:#fff;border:1px solid #93abae;font:inherit;font-size:14px;border-radius:5px;padding:5px 9px;cursor:pointer;color:var(--ink)}
+button[disabled]{opacity:.5;cursor:auto}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #178bc7;outline-offset:2px}button:hover{background:#eaf6f4}
+#rail{display:grid;gap:3px;grid-template-columns:repeat(auto-fit,minmax(12px,1fr));padding:5px 1px}
+#rail button,.spot{display:inline-block;border:none;border-radius:2px;min-width:0;width:100%;height:22px;padding:0}
+.spot{width:12px;height:12px;margin-right:4px;vertical-align:-1px}
+.key{font-size:13px;color:#425760;gap:14px;margin-top:6px}
+#rail button[aria-pressed=true]{outline:2px solid #17242d;outline-offset:1px}
+#rail button:hover{outline:2px solid #254854}
+.truncated{background:#c27937}.invalid{background:#943a50}.empty{background:#b7c6cf}.nodes{background:#1d8472}.edges{background:#4d559e}
+#rail button:not([aria-pressed=true]).fade{opacity:.24}
+#note{font-size:15px;color:#244857;padding:12px 3px;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{min-width:0;border-top:4px solid var(--d);padding-top:12px}article+article{border-top-color:var(--v)}
+figure{position:relative;aspect-ratio:4/3;margin:10px 0 8px;border-radius:5px;overflow:hidden;background:#173035}
+img,svg{width:100%;display:block;position:absolute;height:100%;inset:0}svg{pointer-events:none}
+rect{fill:none;stroke-width:2.1px;stroke:#44fff4;filter:drop-shadow(0 1px 1px #000)}
+article+article rect{stroke:#fcb4ff}
+rect.active{stroke:#ffe84c!important;stroke-width:3px;fill:#ffed8335}
+rect.dim{opacity:.15}
+.names{display:flex;flex-wrap:wrap;gap:5px;max-height:157px;overflow:auto;margin-top:9px;padding:2px}
+.names button{font-size:13px;padding:3px 8px;border-radius:4px}.names button.seen{background:#e6f8ed;color:var(--d);border-color:#6cb696}.names button.active{background:#ffedaa;border-color:#745810;color:#3d3309}
+#context{margin:12px 0;font-size:14px}.muted{color:#4a626b}.emptyMsg{background:#f7f2ea;color:#764623;padding:7px 10px;border-radius:4px;font-size:14px}
+#frame{font-variant-numeric:tabular-nums}
+summary{font-weight:600;cursor:pointer;color:#215866}dl{font-size:13px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px}dd{margin:0;font-family:Consolas,monospace;overflow-wrap:anywhere}
+a{color:var(--d)}footer{margin-top:15px;font-size:13px;color:#4a626b}footer p+p{margin-top:6px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}header{padding-top:12px}section,article{padding:10px}#rail{grid-template-columns:repeat(auto-fit,minmax(10px,1fr))}#rail button{height:15px}.key,.tools{gap:6px}.chip{font-size:13px}label{display:grid;gap:2px}.controls{gap:6px}#frame{width:100%}}
+</style>
+<header><div><p class="kicker" id="clip">SCENEGRAPH ／ 016</p><h1>同じコマで物体の枠を比べる</h1></div><p id="meter"></p></header>
+<section>
+<div class="controls">
+<div class="tools"><button id="prev">‹ 前へ</button><button id="next">次へ ›</button><label>コマ <select id="frame"></select></label></div>
+<div class="tools"><button id="pilot">予備実験と同じ画像</button><button id="other">同じ本文の別画像</button><button id="found">物体を出せたコマ</button></div>
+</div>
+<div id="rail" aria-label="時刻順のグラフ出力"></div>
+<div class="key" id="legend"></div>
+</section>
+<div id="note" aria-live="polite"></div>
+<main>
+<article id="d"></article><article id="v"></article>
+</main>
+<section id="context">
+<div class="row"><p id="pair"></p><button id="clear">枠の選択を解除</button></div>
+<p class="muted" id="why"></p>
+<details><summary>撮影時刻、画像と試行の照合値</summary><dl id="keys"></dl></details>
+</section>
+<footer>
+<p>選択した物体は黄色、矩形の重なりが0.50以上で別方式と対応したボタンは薄緑です。物体名を使わずに、対応する組を最大にしてから重なりの合計を最大にします。どちらの方式にも検出漏れや誤検出があり得ます。対応数は検出の正解数ではありません。</p>
+<p>画像は <a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D</a> のRGB映像から取り出し400×300に縮小して枠を重ねています。J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, IROS 2012, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。表示時の外部通信はありません。</p>
+</footer>
+<script type="application/octet-stream" id="records">@@FRAME_DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const D=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($("records").textContent.trim()),x=>x.charCodeAt(0))));
+const L=D.frames,model=D.model==="Q"?"Qwen":"Gemma",names={truncated:"上限到達",invalid:"形式不正",empty:"空のグラフ",nodes:"物体あり・関係なし",edges:"関係あり",description:"説明完了"};
+const clock=r=>(r.ms/1000).toFixed(3)+" 秒",link=(r,k,n)=>r.links.find(a=>a[k==="d"?"detector":"direct"]===n);
+function el(tag,s,c){const e=document.createElement(tag);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e}
+let i=0,sel={},f=L[0];
+$("clip").textContent="SCENEGRAPH  ／  016   　"+D.clip;
+$("meter").textContent=L.length+" 枚中 "+model+" の物体あり "+L.filter(r=>r.nodes>0).length+" 枚";
+const nav=L.map((r,j)=>{
+ const t=(j+1)+" ／ "+clock(r)+" ・ "+names[r.status];
+ $("frame").add(new Option(t,j));
+ const b=el("button","",r.status);b.title=t;b.setAttribute("aria-label",t);b.onclick=()=>show(j);
+ $("rail").append(b);return b;
+});
+for(const [k,n] of Object.entries(names)){
+ const size=L.filter(r=>r.status===k).length;if(!size)continue;
+ const t=el("span",n+" "+size+" 枚");t.prepend(el("i","","spot "+k));$("legend").append(t);
+}
+function draw(k){
+ const isD=k==="d",host=$(k),items=f[k];
+ const top=el("div",undefined,"row");
+ top.append(el("h2",isD?"DINO 標準":model+" 単体"),el("span",isD?items.length+" 枠":names[f.status]+"　"+(f.nodes||0)+" 枠","chip"));
+ const fig=el("figure"),im=el("img");
+ im.alt=f.frame+" "+(isD?"DINO":model);im.src="data:image/jpeg;base64,"+f.img;
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");
+ svg.setAttribute("viewBox","0 0 400 300");
+ const choices=el("div",undefined,"names");
+ for(const [id,name,b,score]of items){
+   const rect=document.createElementNS(ns,"rect");
+   const [x,y,a,c]=b;
+   for(const [key,val]of Object.entries({x:x*400,y:y*300,width:(a-x)*400,height:(c-y)*300}))rect.setAttribute(key,val);
+   rect.dataset.n=id;svg.append(rect);
+   const opt=el("button",id.slice(1)+"  "+name);
+   opt.classList.toggle("seen",Boolean(link(f,k,id)));opt.dataset.n=id;
+   opt.title="("+b.map(x=>x.toFixed(3)).join(", ")+")"+(score!=null?"　信頼度 "+score.toFixed(3):"");
+   opt.onclick=()=>pick(k,id);choices.append(opt);
+ }
+ fig.append(im,svg);
+ host.replaceChildren(top,fig);
+ if(items.length)host.append(choices);
+ else host.append(el("p",isD?"このコマでは枠なし":f.status==="truncated"?"上限到達のため、グラフとして採用した物体はありません。":f.status==="empty"?"有効な応答に物体がありません。":"出力が規定の形式を満たさず、枠を採用できません。","emptyMsg"));
+}
+function pick(k,id){
+ const pair=id?link(f,k,id):null;
+ sel=pair?{d:pair.detector,v:pair.direct}:id?{[k]:id}:{};
+ let desc="対応する枠は "+f.matched+" 組。物体名を選ぶと位置を確認できます。";
+ if(id){
+    const term=side=>f[side].find(v=>v[0]===sel[side])[1];
+    desc=pair?"DINO の "+term("d")+" と "+model+" の "+term("v")+"　重なり "+pair.iou.toFixed(3):term(k)+" に対応する枠はありません。";
+ }
+ $("pair").textContent=desc;$("clear").disabled=!id;
+ for(const side of ["d","v"])for(const e of $(side).querySelectorAll("[data-n]")){
+  const selected=e.dataset.n===sel[side];
+  e.classList.toggle("active",selected);e.classList.toggle("dim",Boolean(id&&!selected));
+  if(e.tagName==="BUTTON")e.setAttribute("aria-pressed",String(selected));
+ }
+}
+function seek(test){
+ for(let n=1;n<L.length;n++)if(test(L[(i+n)%L.length]))return(i+n)%L.length;return -1;
+}
+function step(id,test){
+ const next=seek(test);$(id).disabled=next===-1;
+ $(id).onclick=()=>{if(next>=0)show(next)};
+}
+function show(index){
+ i=index;f=L[i];
+ $("frame").value=i;$("prev").disabled=!i;$("next").disabled=i===L.length-1;
+ for(const [j,b]of nav.entries()){b.setAttribute("aria-pressed",String(j===i));b.classList.toggle("fade",L[j].body!==f.body)}
+ $("note").textContent=(f.pilot?"予備実験と同じ画像　":"")+clock(f)+"　"+model+" のグラフ本文は全 "+L.length+" 枚のうち "+f.repeats+" 枚で一致。"+(f.repeats>1?"上の帯では同じ本文を返した時点を濃く表示しています。":"");
+ $("why").textContent="説明文は"+names[f.caption]+"。グラフ本文で閉じた関係は "+f.full_edges+" 件、うち自己関係は "+f.self_edges+" 件。処理後に残った関係は "+f.edges+" 件です。";
+ $("keys").replaceChildren();
+ for(const [k,n] of [["コマ","frame"],["PNG","source"],["RGB画素","rgb"],["グラフの試行","attempt"],["説明の試行","caption_id"],["グラフの本文","body"],["DINOの処理","dino_task"]])$("keys").append(el("dt",k),el("dd",f[n]));
+ step("pilot",x=>x.pilot);step("other",x=>x.body===f.body);step("found",x=>x.nodes>0);
+ draw("d");draw("v");pick();
+ history.replaceState(null,"","#"+encodeURIComponent(f.frame));
+}
+$("prev").onclick=()=>{if(i)show(i-1)};
+$("next").onclick=()=>{if(i+1<L.length)show(i+1)};
+$("frame").onchange=e=>show(Number(e.target.value));$("clear").onclick=()=>pick();
+const initial=L.findIndex(x=>encodeURIComponent(x.frame)===location.hash.slice(1)||x.frame===location.hash.slice(1));
+show(initial>=0?initial:L.findIndex(x=>x.pilot));
+</script></html>

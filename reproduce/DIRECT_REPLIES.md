@@ -53,3 +53,45 @@ TUMの1,185コマは、先の755枚とは別のグループとして収録単位
 ~~~
 
 `matched` は同じコマで2応答がそろった枚数です。末尾まで保存されていない行は読み飛ばします。開発機で記録を固定する際は、終了済みの収録数とモデルを指定し、`--capture --write` で画像と送信データや試行の開始・終了を照合します。別の実験の上書きや稼働中ログの編集は行いません。
+
+## 公開したTUMのコマを後から確かめる
+
+[公開済みの収録と元の記録](inventory/direct-replies/tum/Q/README.md)で対象を確認してください。下の `$n` は終了済みの収録数です。Gitで取得した試行ID、要求、応答、解釈後の枠を照合するには、先の手順で `sparse-response` と `sparse-k2` をチェックアウトし、`perception.txt` をインストールしてから実行します。1本目の89枚を使う例です。
+
+~~~powershell
+$n = 1
+& $p -B -X utf8 reproduce/test_tum_frame_view.py -q
+& $p -B -X utf8 reproduce/tum_direct.py Q --through $n --validate
+& $p -B -X utf8 -S reproduce/direct_view.py --tum Q --through $n
+& $p -B -X utf8 reproduce/tum_frame_view.py Q --through $n
+& $p -B -X utf8 -S reproduce/tum_direct.py Q --through $n --body fffaf185bc874cb2b1b3f85cada25e7a
+~~~
+
+`tum_frame_view.py` は応答の本文を再解釈し、DINOの標準検出と一対一の対応を再計算します。上の検算ではHTMLに収録した画像を使います。元の動画から各画像と要求の一致まで確かめる場合は、さらに以下を実行します。2本目以降で使う動画5本は `k2-videos-tum` に入っています。
+
+~~~powershell
+$clips = @('freiburg1_desk', 'freiburg1_desk2', 'freiburg2_desk', 'freiburg3_long_office_household', 'freiburg3_cabinet', 'freiburg3_cabinet_validation')
+& $p -B -X utf8 -S reproduce/restore.py --link 016-requery-media
+if ($n -gt 1) { & $p -B -X utf8 -S reproduce/restore.py --link k2-videos-tum }
+$clips | Select-Object -First $n | ForEach-Object { & $p -B -X utf8 reproduce/k2_media.py tum --clip $_ --store }
+& $p -B -X utf8 reproduce/tum_direct.py Q --through $n --validate --pixels
+& $p -B -X utf8 reproduce/tum_frame_view.py Q --through $n --pixels
+~~~
+
+この場合はPNGのバイト列と画素、送信内容のハッシュ、表示用JPEGも照合します。JPEGの生成には指定版のPillowを使います。[動画からの入力復元と検出器の別試行](K2.md)に映像の出典と利用条件が記載されています。
+
+### 独立した推論を行う
+
+先にCPUのみで元の採点を照合できます。新しい応答を得るには、次に[推論環境の準備](README.md)を済ませ、CUDA用Pythonを `$gpu` に設定してください。
+
+~~~powershell
+& $p -B -X utf8 reproduce/repeat_tum_direct.py inputs Q --through $n
+& $p -B -X utf8 reproduce/repeat_tum_direct.py check Q --through $n
+& $gpu -B -X utf8 reproduce/models.py D Q G runtime
+& $gpu -B -X utf8 reproduce/repeat_tum_direct.py run Q --through $n --label trial01
+& $p -B -X utf8 reproduce/repeat_tum_direct.py score Q --through $n --label trial01
+~~~
+
+実行名は試行ごとに `trial01` から変更します。結果は `.local/tum-direct-repeats/tum-q-1-trial01/analysis/` に出ます。1は収録数です。新しい推論はQwenの説明とグラフを同じサーバーで実行します。共通計画で登録した検出など他の処理は未実行のまま残ります。採点時は対象の要求と入力を照合し、応答の一致・不一致を1件ずつ記録します。
+
+検証は公開された応答からの計算、元の要求内容、試行の出力先と実行段階のテストまでです。上の独立したGPU推論をもう一度実行した結果は含めていません。
