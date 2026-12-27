@@ -204,10 +204,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,721|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|68|139|1,126|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|68|140|1,130|
 
 ## 収録範囲
 
-[収録した版 ba3e9d3a](https://github.com/TakashiSasaki/SceneGraph/tree/ba3e9d3abb4126f3d3fa52f78dc56c5ed83a7c5d) の `experiments/` と `reproduce/` の全 32,647 ファイル、うち 619 文書。[分析用の表・資料](tables.tsv)は 872 件です。公開データは [180 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 c0c52f8f](https://github.com/TakashiSasaki/SceneGraph/tree/c0c52f8f98b370806470e60c1ec13f5b078b918c) の `experiments/` と `reproduce/` の全 32,651 ファイル、うち 620 文書。[分析用の表・資料](tables.tsv)は 872 件です。公開データは [180 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

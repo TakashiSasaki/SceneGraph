@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 ba3e9d3a](https://github.com/TakashiSasaki/SceneGraph/tree/ba3e9d3abb4126f3d3fa52f78dc56c5ed83a7c5d)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 c0c52f8f](https://github.com/TakashiSasaki/SceneGraph/tree/c0c52f8f98b370806470e60c1ec13f5b078b918c)
 
-報告・計画・追試の文書422件から882表、本文5,956行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書423件から883表、本文5,961行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -295,7 +295,7 @@ python -X utf8 catalog/query.py --report test-L13
 |[グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload)|4|18|1 入れ子収納で終えた比較 ／ 2 実写11動画の36枚で比べるもの ほか|
 |[家庭用品の枠・名称・検索を通した再集計](series/reproduce.md#house)|3|32|1 位置・種類・商品名 ／ 2 録画を指定せずに探す ほか|
 |[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health)|6|19|単体の直接生成 R1 ／ 単体の説明文 R0 と時間 ほか|
-|[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|5|24|何を同じ条件にするか ／ どの成功を数えるか ほか|
+|[3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render)|6|29|何を同じ条件にするか ／ どの成功を数えるか ほか|
 |[家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition)|3|15|反復を抑えたときに何が残るか ／ TUMの実写6枚 ほか|
 |[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery)|2|10|「箱を最後に見た場所」を質問した後に見る範囲 ／ EgoViz「箱を最後に見た場所」の結果|
 |[同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5)|1|2|机の動画で「箱を最後に見た場所」を聞くと、同じ箱が出てくるか|
