@@ -14,7 +14,7 @@
 |写っていたのに元の検出で逃したか|[物品別](items.tsv.gz) で `pixels_before=1` かつ `position_new=1`。元の処理が有効なコマに写っていたものは `baseline_valid>0`。追加側の根拠は `additional_position`|
 |名前も合う物が増えたか|同表で `category_new=1`。種類を制約して枠を対応付け直す。例として R2-low の倉庫 r18、T0 の p1-0 は元の視点では見えず、追加画像 `r18:00000013` で箱と対応|
 |同じ物品を別の方式が救ったか|[方式間比較](pairs.tsv.gz) の `scene`、`phase`、`metric` と `view` を固定。`only_a`、`only_b` が一方でだけ成功した組。時点は0か2|
-|出力が少ないのはなぜか|[呼び出し](calls.tsv) と [要求別](requests.tsv.gz) は追加54枚の再判定8方式を収録。元の画像を含む処理失敗数は集計の `failed`。候補、返答、対応は [要求記録](requests.jsonl.gz) から追う|
+|出力が少ないのはなぜか|[呼び出し](calls.tsv) と [要求別](requests.tsv.gz) は追加54枚の再判定8方式を収録。元の画像を含む処理失敗数は集計の `failed`。件数と試行IDは [要求別の記録](requests.jsonl.gz) から追う。実際の入力と応答の復元は [配布手順](../../../../RENDER_REFINEMENT.md) を参照|
 
 ## 物品と時点の組ごとの変化
 

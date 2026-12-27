@@ -1,5 +1,7 @@
 # 公開版の追試
 
+[直接生成3,088件を本文で比較](inventory/direct-replies/README.md) ／ [同じ応答を画像や要求に照らして再検算する](DIRECT_REPLIES.md)
+
 [Qwen・Gemma・DINOのグラフを同じ画像で比較する](inventory/response-time/GRAPHS.md) ｜ [17実行の時間を調べる](inventory/response-time/README.md) ｜ [上限到達を検知する](inventory/response-time/PREFIX.md)。原画を復元する前でも、方式ごとの枠や関係と生成結果を確認できます。
 
 [合成図288枚で物品を拾う](inventory/diagram-series/README.md) ｜ [収納先との関係](inventory/diagram-series/LINKS.md) ｜ [どこで名前や経路が欠けるか](inventory/diagram-series/SEARCH.md)。公開した検出配列から再計算でき、画像を含む比較画面をオフラインでも開けます。

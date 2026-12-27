@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>説明文とグラフの応答を比べる ｜ SceneGraph 016</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183335;--muted:#476263;--line:#c7d5d0;--blue:#145f64;--paper:#f6f7f4;--warn:#934518;color:var(--ink);background:var(--paper);font:15px/1.62 "Segoe UI","Yu Gothic UI",Meiryo,sans-serif}
+body{margin:0}main,header>div{max-width:1440px;margin:auto;padding:18px clamp(12px,3vw,42px)}
+header{border-bottom:1px solid var(--line);background:#fff}header>div{display:flex;gap:16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-weight:720;font-size:clamp(21px,2vw,28px);letter-spacing:.02em}h2{font-size:18px}
+.aux,small{font-size:13px;color:var(--muted)}.kicker{letter-spacing:.15em;font-weight:bold;color:var(--blue);font-size:12px}
+#count,.status{font-weight:650;padding:4px 10px;border-radius:5px;background:#e2f2ea;color:#145949}
+button,select,input{font:inherit;font-size:14px;border:1px solid #99b0a9;border-radius:6px;padding:7px 9px;background:white;color:var(--ink);min-width:0;max-width:100%}
+input,select{width:100%}button{cursor:pointer}button:hover,select:hover{background:#ebf5f1;border-color:var(--blue)}:focus-visible{outline:3px solid #288ea9;outline-offset:2px}
+button.on{background:var(--blue);color:#fff;border-color:var(--blue)}button[disabled]{opacity:.5;cursor:auto}
+label{display:block;font-size:13px;font-weight:640;min-width:0}label>select,label>input{display:block;margin-top:4px}
+.quick,.smallrow,.marks,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.quick{margin-bottom:15px}.quick button{font-weight:600;border-radius:20px;padding:6px 14px}.filters{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr 1.7fr;gap:10px;align-items:end}
+.choose{padding:12px 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+#nav{margin-top:7px}.row{justify-content:space-between}.smallrow{font-variant-numeric:tabular-nums}
+.marks{padding:10px 0 16px}.marks>span{padding:4px 11px;background:#e6ece9;border-radius:5px;font-size:13px}.marks>.same{color:#0a5c5d;background:#d4eeed}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{overflow:hidden;background:white;border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}
+article:first-child{border-top:4px solid var(--blue)}article+article{border-top:4px solid #ad7444}
+.meta{font:12px/1.6 Consolas,monospace;color:var(--muted);overflow-wrap:anywhere;margin-top:5px}
+.status{font-size:13px}.problem{color:#853814;background:#fcebd7}
+.stats{display:flex;flex-wrap:wrap;gap:12px;font-size:14px;margin:10px 0}
+pre{border:1px solid #dbe5de;border-radius:5px;background:#f6f8f7;max-height:415px;overflow:auto;font:13.5px/1.53 Consolas,"Yu Gothic UI",monospace;letter-spacing:.01em;color:#183335;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;margin:12px 0;tab-size:4}
+mark{background:#ffe0b5;color:#672c0b}.viewbtn button{padding:4px 8px;font-size:13px}.note{font-size:13px;margin-top:8px;color:#874317}
+summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);font-size:12px;gap:6px;margin:8px 0}
+dd{margin:0;word-break:break-all;font:12px/1.5 Consolas,monospace}footer{margin:18px 0 8px;background:#eef1ed;padding:12px 16px;border-radius:7px}
+footer>p+p{margin-top:6px}#loading{padding:2rem}#empty{background:#fff;padding:18px;border:1px solid var(--line);font-size:16px}
+@media(max-width:920px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:last-child{grid-column:1/-1}.choose{grid-template-columns:1fr}#compare{grid-template-columns:minmax(0,1fr)}header>div{gap:8px}pre{max-height:330px}#nav{justify-content:flex-start}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div><div><div class="kicker">SCENEGRAPH　/　016</div><h1>説明文とグラフの応答を比べる</h1></div><div id="count"></div></div></header>
+<main>
+<p id="loading" role="status">このファイルに保存された応答を読み込んでいます。</p>
+<section id="app" hidden>
+<div class="quick" id="quick"></div>
+<div class="filters">
+<label>実行名<select id="run"></select></label>
+<label>モデルと出力<select id="cond"></select></label>
+<label>結果<select id="status"></select></label>
+<label>特徴<select id="feature"></select></label>
+<label>コマ・ID・本文から検索<input id="search" type="search" placeholder="例　freiburg1_desk"></label>
+</div>
+<div class="choose">
+<div>
+<label>調べる応答<select id="primary"></select></label>
+<div class="smallrow" id="nav">
+<button id="prev">‹ 前へ</button><button id="next">次へ ›</button><span id="hits" class="aux" aria-live="polite"></span><button id="reset">絞り込みを解除</button>
+</div>
+</div>
+<div>
+<label>比較する応答<select id="other"></select></label>
+<p id="info" class="aux"></p>
+</div>
+</div>
+<p hidden id="empty">この条件に合う応答がありません。絞り込みを解除してもう一度選んでください。</p>
+<div class="marks" id="marks" aria-live="polite"></div>
+<div id="compare"></div>
+<footer class="aux">
+<p>説明文の「完了」は空でない文、グラフの「物体あり」は処理後に物体が残ったことを示します。物品や収納先の正解は別途確認してください。同じコマに対する両モデルの枠の個数だけで検出精度は決まりません。</p>
+<p>「別画像で同じ本文」は同一方式で画像ファイルのSHA-256が異なり、空白を含む生成本文が一致した場合です。同じ場面の連写を含みます。「同じ要求」は送信内容の一致です。サーバーで読み込むモデルが異なることがあります。</p>
+<p>既存の警報は3,072文字以降の反復、8関係の警報は最初の n1 〜 n8 がそれぞれ自分自身の上にあると出力した時点です。どちらも記録後の検算で、生成を止めていません。印は警報を判定できる最初の文字です。</p>
+</footer></section>
+</main>
+<script type="application/octet-stream" id="data">@@DIRECT_REPLY_DATA@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("ja-JP");
+function el(tag,txt="",css=""){let e=document.createElement(tag);if(css)e.className=css;e.textContent=txt;return e}
+function btn(text,fn){let b=el("button",text);b.onclick=fn;return b}
+function options(id,rows){$(id).replaceChildren(...rows.map(([v,k])=>new Option(k,v)))}
+const methods={"R1-Q":"Qwen グラフ","R1-G":"Gemma グラフ","R0-Q":"Qwen 説明文","R0-G":"Gemma 説明文"};
+const states={description:"説明文完了",nodes:"物体あり・関係なし",edges:"関係あり",empty:"空のグラフ",invalid:"形式不正",truncated:"上限到達"};
+const title=r=>r.unit+" ／ "+r.condition+" ／ "+states[r.status]+" ／ "+r.run;
+const shared=(x,y)=>x.condition===y.condition&&x.body===y.body&&x.source!==y.source;
+const repeat=(x,y)=>x.source===y.source&&x.condition===y.condition&&x.attempt!==y.attempt;
+const same=(x,y)=>x.unit===y.unit&&x.run===y.run&&x.condition!==y.condition;
+const model=r=>r.condition.slice(-1);
+function card(r){
+ const box=el("article"),top=el("div","","row");
+ top.append(el("h2",methods[r.condition]),el("span",states[r.status],"status"+(["truncated","invalid"].includes(r.status)?" problem":"")));
+ box.append(top,el("div",r.run+"　/　"+r.unit,"meta"));
+ const stats=el("div","","stats");
+ stats.append(el("span",fmt(r.tokens)+" トークン"),el("span",(r.call_us/1e6).toFixed(2)+" 秒"),el("span",fmt(r.chars)+" 文字"));
+ if(r.nodes!=="")stats.append(el("span","物体 "+r.nodes+" ／ 関係 "+r.edges));
+ box.append(stats);
+ const pre=el("pre",r.text);pre.tabIndex=0;pre.setAttribute("aria-label","生成本文 "+r.attempt);
+ const actions=el("div","","smallrow viewbtn");
+ actions.append(btn("先頭",()=>pre.scrollTop=0),btn("末尾",()=>pre.scrollTop=pre.scrollHeight));
+ function marker(label,at){
+    if(at==="-")return;
+    const a=btn(label+" "+fmt(at)+" 文字",()=>{
+      const chars=Array.from(r.text),i=Number(at)-1,m=el("mark",chars[i]);
+      pre.replaceChildren(document.createTextNode(chars.slice(0,i).join("")),m,document.createTextNode(chars.slice(i+1).join("")));
+      pre.scrollTop+=m.getBoundingClientRect().top-pre.getBoundingClientRect().top-pre.clientHeight/2;
+    });
+    actions.append(a);
+ }
+ marker("既存",r.standard_at);marker("8関係",r.eight_at);
+ box.append(actions,pre);
+ if(r.condition.startsWith("R1"))box.append(el("p","本文中で閉じた関係 "+fmt(r.complete_edges)+" 件 ／ うち自分自身との関係 "+fmt(r.self_edges)+" 件","aux"));
+ if(r.eight_at!=="-"&&["nodes","edges"].includes(r.status))box.append(el("p","この時点で停止すると、後に生成された物体 "+r.nodes+" 件を失います。","note"));
+ const detail=el("details"),list=el("dl");
+ detail.append(el("summary","照合用のIDと保存先"),list);
+ for(const [name,val] of [["試行ID",r.attempt],["画像",r.source],["要求",r.payload],["本文",r.body],["応答全体",r.response],["元の記録",r.raw_file]])list.append(el("dt",name),el("dd",val));
+ const save=btn("本文を保存",()=>{
+   const a=el("a");a.download=r.condition+"-"+r.attempt+".txt";a.href=URL.createObjectURL(new Blob([r.text],{type:"text/plain;charset=utf-8"}));
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ });
+ const end=el("div","","row");end.append(detail,save);box.append(end);
+ return box;
+}
+async function setup(){
+ const raw=Uint8Array.from(atob($("data").textContent.trim()),x=>x.charCodeAt(0));
+ const rows=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate"))).json();
+ const byId=new Map(rows.map(r=>[r.attempt,r])), bodies=new Map(),files=new Map(),numbers=new Map();
+ for(const r of rows){
+   const k=r.condition+"/"+r.body,s=r.condition+"/"+r.source;
+   if(!bodies.has(k))bodies.set(k,new Set());bodies.get(k).add(r.source);
+   if(!files.has(s))files.set(s,new Set());files.get(s).add(r.attempt);
+   numbers.set(r.run,(numbers.get(r.run)||0)+1);
+ }
+ const twins=r=>bodies.get(r.condition+"/"+r.body).size;
+ const repeated=r=>files.get(r.condition+"/"+r.source).size>1;
+ const features={identical:r=>twins(r)>1,reused:repeated,standard:r=>r.standard_at!=="-",eight:r=>r.eight_at!=="-",lost:r=>r.eight_at!=="-"&&["nodes","edges"].includes(r.status)};
+ const values=r=>[r.unit,r.attempt,r.run,r.source,r.body,r.payload,r.response,r.text].join(" ").toLowerCase();
+ const filter=["run","cond","status","feature","search"];
+ const init=new URLSearchParams(location.hash.slice(1));
+ const starter=rows.find(r=>r.run==="tum-k2-v1"&&r.condition.startsWith("R1"))||rows.find(features.lost)||rows[0];
+ $("count").textContent=fmt(new Set(rows.map(r=>r.source)).size)+" 画像　／　"+fmt(rows.length)+" 応答";
+ options("run",[["","すべて"],...[...numbers].sort().map(([k,n])=>[k,k+" ・ "+fmt(n)])]);
+ options("cond",[["","すべて"],...Object.entries(methods).filter(([m])=>rows.some(r=>r.condition===m))]);
+ options("status",[["","すべて"],...Object.entries(states)]);
+ options("feature",[["","すべて"],["identical","別画像で同じ本文"],["reused","同じ画像を再実行"],["standard","既存の警報"],["eight","8関係の警報"],["lost","8関係で物体を失う"]]);
+ function show(){
+    const a=byId.get($("primary").value),b=byId.get($("other").value);
+    $("marks").replaceChildren();$("compare").replaceChildren();
+    if(!a)return;
+    if(b)for(const [k,name]of [["source","画像"],["payload","要求"],["body","本文"]]){
+      const equal=a[k]===b[k];$("marks").append(el("span",name+(equal?"は同じ":"が異なる"),equal?"same":""));
+    }
+    $("marks").append(el("span",a.condition+" でこの本文を返した画像　"+fmt(twins(a))+" 枚"));
+    $("compare").append(card(a));if(b)$("compare").append(card(b));
+    const next=new URLSearchParams({id:a.attempt});if(b)next.set("other",b.attempt);
+    history.replaceState(null,"","#"+next);
+ }
+ function choose(preferred){
+    const a=byId.get($("primary").value),i=$("primary").selectedIndex,n=$("primary").length;
+    $("prev").disabled=i<=0;$("next").disabled=i>=n-1;
+    $("hits").textContent=(n?fmt(i+1):"0")+" ／ "+fmt(n)+" 件";
+    $("empty").hidden=Boolean(a);
+    const choices=[];
+    function add(v,label){choices.push([v.attempt,label+"　"+title(v)])}
+    if(a){
+      const group=rows.filter(b=>same(a,b)).sort((x,y)=>Number(a.condition[1]!==x.condition[1])-Number(a.condition[1]!==y.condition[1]));
+      for(const b of group)add(b,"同じコマ");
+      for(const b of rows)if(repeat(a,b))add(b,"同じ画像・別試行");
+      for(const b of rows)if(shared(a,b))add(b,"別画像・同じ本文");
+    }
+    options("other",choices);
+    if(choices.some(c=>c[0]===preferred))$("other").value=preferred;
+    $("other").disabled=!choices.length;
+    $("info").textContent=choices.length?"同じコマでの出力、同じ画像の別試行、別画像で一致した本文を選べます。":"";
+    show();
+ }
+ function refresh(id,other){
+   const [run,m,s,f,q]=filter.map(k=>$(k).value.trim());
+   const available=rows.filter(r=>(!run||r.run===run)&&(!m||r.condition===m)&&(!s||r.status===s)&&(!f||features[f](r))&&(!q||values(r).includes(q.toLowerCase())));
+   options("primary",available.map(r=>[r.attempt,title(r)]));
+   if(available.some(r=>r.attempt===id))$("primary").value=id;
+   choose(other);
+ }
+ function clear(){for(const k of filter)$(k).value=""}
+ function preset(label,predicate,partner){
+    const a=rows.find(predicate);if(!a)return;
+    const b=partner&&rows.find(r=>partner(a,r));
+    $("quick").append(btn(label,()=>{clear();refresh(a.attempt,b?.attempt)}));
+ }
+ preset("同じコマでグラフと説明文",r=>r===starter,(a,b)=>same(a,b)&&model(a)===model(b));
+ preset("異なる画像で同じ打ち切り",r=>twins(r)>1&&r.status==="truncated"&&r.condition.startsWith("R1"),shared);
+ preset("8関係で止めると失う例",features.lost);
+ preset("同じ画像を再実行",r=>repeated(r)&&r.condition.startsWith("R1"),repeat);
+ $("primary").onchange=()=>choose();$("other").onchange=show;
+ for(const [k,d] of [["prev",-1],["next",1]])$(k).onclick=()=>{$("primary").selectedIndex+=d;choose()};
+ for(const k of filter)$(k).addEventListener(k==="search"?"input":"change",()=>refresh());
+ $("reset").onclick=()=>{clear();refresh($("primary").value,$("other").value)};
+ $("app").hidden=false;$("loading").hidden=true;
+ const initial=byId.get(init.get("id"))||byId.get("69c6c73e88f54082b4338670cdc95d9a")||starter;
+ refresh(initial.attempt,init.get("other"));
+}
+setup().catch(e=>{$("loading").hidden=false;$("loading").textContent="記録を展開できません。新しいブラウザーでファイルを開き直してください。 "+e.message});
+</script>
+</body>
+</html>
