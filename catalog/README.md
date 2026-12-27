@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**130の問い**を起点に **209項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**134の問い**を起点に **210項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -15,6 +15,7 @@
 - **同じ箱の動画にQwenやGemmaを加えた効果**　[60枚での検索と順位](../reproduce/inventory/box-history/README.md) ／ [単体と併用の出力・所要時間](../reproduce/inventory/box-history/service/README.md) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/view.html)
 - **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)
 - **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ [グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ [2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)
+- **写真を変えても同じグラフが返るか**　[755枚の直接生成と応答本文](../reproduce/inventory/direct-replies/README.md) ／ [途中で止めると物体を失う例](questions.md#direct-signal) ／ [3,088件の比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/view.html)
 - **立体の8場面で、検出が増えても探しやすくならない理由**　[14方式と240問](../reproduce/inventory/render-v1/refine/README.md) ／ [収納経路のどこで失敗したか](questions.md#view-path) ／ [倉庫と入れ子の追撮54枚](../reproduce/inventory/render-v1/refine/views/README.md) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/render-v1/refine/view.html)
 - **同じ物を12コマ撮ると、何が残るか**　[8場面の単体・併用の収録状況](../reproduce/inventory/diagram-trials/README.md) ／ [質問した時刻と、枠を拾えたコマの違い](../reproduce/inventory/diagram-trials/Q/README.md#検出と質問の時刻がずれる例) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-trials/view.html)
 - **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)
@@ -85,6 +86,10 @@
 |[検出枠が増えたとき、別名の枠はどの程度重なるか](questions.md#alias-box)|[追試・追加分析 同じ机や戸棚で日本語の質問に対する順位と枠を比較する](../reproduce/inventory/tum-stages/README.md) ／ [原表・資料](../reproduce/inventory/tum-stages/methods.tsv)|Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU 0.85 以上で重なった。|
 |[物品と親箱は同じ質問に提示されていたか](questions.md#pool)|[実験016 判定回数を揃えて物品と親を同時提示](../experiments/016/scope_grid/grouping/RESULTS.md) ／ [原表・資料](../experiments/016/scope_grid/grouping/summary/Q-06/summary.tsv)|親の並べ方で同時提示が増えた例には、同じボトルを5回数えたものがある。|
 |[関係を全ペアに聞かずに計算を減らせるか](questions.md#budget)|[実験016 親・左右・近傍だけに関係判定を絞れるか](../experiments/016/pruning/storage/RESULTS.md) ／ [原表・資料](../experiments/016/pruning/storage/reports/budget.tsv)|合成8枚の正解枠では3,925組を902組に減らして直接親子240組をすべて維持。|
+|[違う画像を見せても同じグラフが返るのは、どのような応答か](questions.md#direct-shared)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|755枚で同じ方式の別の画像と本文が一致したのはQwenのグラフで514枚、Gemmaで56枚。Qwenの514枚のうち296枚は物体なし、145枚は上限到達。|
+|[説明文は返ってもグラフに物体を残せない画像は、同じ755枚で何枚あるか](questions.md#direct-pair)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|説明文が完了しグラフに物体が残らなかったのはQwenで377枚、Gemmaで389枚。グラフ同士では両方に物体あり173枚、Qwenのみ55枚、Gemmaのみ193枚。|
+|[まったく同じ画像と要求を再送したら、応答も再現されるか](questions.md#direct-repeat)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|箱の9枚と合成図の8枚の再実行で、Qwen・Gemmaの説明文とグラフ各17件の全68組で本文が一致した。|
+|[自分自身への関係を8回出した時点で止めると、有効な物体も失うか](questions.md#direct-signal)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|最初の8関係の条件を既存の検知に加えると、Qwenの上限到達の検知は139件から144件に増えるが、後で10物体ずつ返す2件にも警報が出る。|
 |[生成を早く打ち切ると正常なグラフをいくつ失うか](questions.md#prefix-transfer)|[追試・追加分析 反復で打ち切りを見抜けるか、正常な生成まで止めるか](../reproduce/inventory/response-time/PREFIX.md) ／ [原表・資料](../reproduce/inventory/response-time/prefix.tsv)|同じ辺8回または規定の反復256文字で、本文3,072文字以上なら、Qwenの打ち切り121件中103件、Gemmaの49件中10件を検知。正常への警報は0件。|
 |[反復や出力上限への対策で有用な情報が増えたか](questions.md#repetition)|[追試・追加分析 反復ペナルティで収納先の検出は良くなるか](../reproduce/cases/location/inventory/penalty/RESULTS.md) ／ [原表・資料](../reproduce/cases/location/inventory/penalty/totals.tsv)|収納24枚でGemmaの反復ペナルティを1.0→1.1にすると完了20→24枚、実写の種類一致は21→5件。|
 |[実行成功のうち何件が検索に使えるグラフか](questions.md#format)|[追試・追加分析 形式は正しいのに空のグラフが返る頻度](../reproduce/inventory/recognition/README.md) ／ [原表・資料](../reproduce/inventory/recognition/reference/summary.tsv)|実写36枚でQwenは36枚が形式合格、物体を持つのは4枚。Gemmaは形式合格17枚中16枚。|
@@ -220,10 +225,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,722|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|71|146|1,211|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|72|149|1,227|
 
 ## 収録範囲
 
-[収録した版 50e77033](https://github.com/TakashiSasaki/SceneGraph/tree/50e770335f14d1772e5e307476b601bb15086d1b) の `experiments/` と `reproduce/` の全 32,733 ファイル、うち 626 文書。[分析用の表・資料](tables.tsv)は 938 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 d9f88c83](https://github.com/TakashiSasaki/SceneGraph/tree/d9f88c830399bbf87c35592f19358f67054e6d4b) の `experiments/` と `reproduce/` の全 32,749 ファイル、うち 629 文書。[分析用の表・資料](tables.tsv)は 946 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

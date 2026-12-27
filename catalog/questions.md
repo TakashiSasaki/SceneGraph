@@ -1,6 +1,6 @@
 # 問いごとの分析手順
 
-[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 50e77033](https://github.com/TakashiSasaki/SceneGraph/tree/50e770335f14d1772e5e307476b601bb15086d1b)
+[総目次](README.md) ｜ [収納の質問一覧](cases.md) ｜ [収録した版 d9f88c83](https://github.com/TakashiSasaki/SceneGraph/tree/d9f88c830399bbf87c35592f19358f67054e6d4b)
 
 順序は分析するときの推奨順です。先頭が主な比較、その後は説明・失敗の内訳・追試を調べる資料です。リンク先で実際の結果、指標、追加のデータを確認できます。
 
@@ -28,13 +28,13 @@ p01〜p03 で紫のラベル、赤い蓋、P7を比較する。
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 [中身の一覧と、見えない箱の判定を比べる](inventory.md) ／ [各物品の接続](inventory-items.tsv.gz)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="crowded"></a>
 
@@ -60,9 +60,9 @@ p04〜p06 と実写30枚から始め、別20配置・合成32枚で個体の回�
 
 [中身の一覧と、見えない箱の判定を比べる](inventory.md) ／ [各物品の接続](inventory-items.tsv.gz)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="room"></a>
 
@@ -84,11 +84,11 @@ p07〜p09 の花瓶、ホワイトボード、小箱で位置と隣接・支持�
 
 **関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [物品の候補を1件から3件に増やす](series/reproduce.md#location) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines) → [撮り直しで変わったのは視点か物の配置か](series/016.md#revisit) → [3D全8場面の物品・時刻・経路と追加視点](series/reproduce.md#render) → [合成3Dの8場面24配置で物品・収納履歴を評価](series/016.md#synthetic) → [最後に見た写真から収納先までたどる](series/016.md#continuity) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="desk"></a>
 
@@ -110,13 +110,13 @@ p10〜p12 のノートPC、キーボード、携帯電話で検出から案内�
 
 **関連する分析**　[棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [複数の親候補と重複した机に対する案内を一つにする](series/016.md#resolve) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="books"></a>
 
@@ -138,11 +138,11 @@ p13〜p15 と本棚専用資料で、背表紙の検出、文字の読み取り�
 
 **関連する分析**　[巻号の位置はグラフに残るか、周囲の語で絞れるか](series/016.md#book-graph) → [本棚の書名、巻号、ケースの印字で検索](series/016.md#book) → [DINO の切り出しと正解位置で文字の読み取りを比較](series/016.md#book-read) → [同種の本から指定の巻を選べるか](series/016.md#labels) → [写真を指定せず全24枚から所在を探す](series/016.md#across) → [1秒ごとの実写動画検索に OCR を加える](series/016.md#video-ocr) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="warehouse"></a>
 
@@ -166,9 +166,9 @@ p13〜p15 と本棚専用資料で、背表紙の検出、文字の読み取り�
 
 [中身の一覧と、見えない箱の判定を比べる](inventory.md) ／ [各物品の接続](inventory-items.tsv.gz)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="boxes"></a>
 
@@ -194,11 +194,11 @@ p19〜p21 で赤い菓子、曲がった金具、P7の直接の親を確認。
 
 [中身の一覧と、見えない箱の判定を比べる](inventory.md) ／ [各物品の接続](inventory-items.tsv.gz)
 
-[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
+[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="nested"></a>
 
@@ -224,9 +224,9 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 [中身の一覧と、見えない箱の判定を比べる](inventory.md) ／ [各物品の接続](inventory-items.tsv.gz)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 ## 静止画とモデル
 
@@ -250,9 +250,9 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [静止画36条件と追加試験の読み方](series/015.md#overview) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [一般画像で選んだ方式が収納写真で通用するか](series/016.md#transfer) → [実写40枚で物体と有向関係を照合する基準](series/003.md#base) → [固定36条件の動作確認、開発8枚・40枚と分離監査](series/015.md#batches) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="qwen"></a>
 
@@ -272,9 +272,9 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **[比較する行と列を確認](examples.md#qwen)**　`python -X utf8 catalog/query.py --example qwen`
 
-**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [Qwen4 35B Q2_K と Qwen3-VL 4B Q4_K_M](series/007.md#qsize) → [候補の取りこぼしと関係の失敗を切り分ける](series/004.md#follow) → [全景と2〜4物体の切り出し](series/008.md#crop) → [関係列挙と述語・方向別の質問](series/009.md#yesno) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [Qwen4 35B Q2_K と Qwen3-VL 4B Q4_K_M](series/007.md#qsize) → [候補の取りこぼしと関係の失敗を切り分ける](series/004.md#follow) → [全景と2〜4物体の切り出し](series/008.md#crop) → [関係列挙と述語・方向別の質問](series/009.md#yesno) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="gemma"></a>
 
@@ -294,9 +294,9 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **[比較する行と列を確認](examples.md#gemma)**　`python -X utf8 catalog/query.py --example gemma`
 
-**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [Gemma 4 E4B・Qwen・DINO の枠を比較](series/013.md#three) → [品名を短く指定すると見落としは減るか](series/reproduce.md#brief) → [反復ペナルティで収納先の検出は良くなるか](series/reproduce.md#penalty-panel) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [Gemma の物品名の反復を抑える](series/016.md#retry) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
+**関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [Gemma 4 E4B・Qwen・DINO の枠を比較](series/013.md#three) → [品名を短く指定すると見落としは減るか](series/reproduce.md#brief) → [反復ペナルティで収納先の検出は良くなるか](series/reproduce.md#penalty-panel) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [Gemma の物品名の反復を抑える](series/016.md#retry) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="dino"></a>
 
@@ -318,9 +318,9 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[Grounding DINO 単独の検出とグラフ化](series/015.md#dino) → [DINO の閾値、候補上限、局所再検出の効果](series/015.md#detector) → [棚・箱・本の実写56枚で DINO の検出を比較](series/016.md#photos) → [別の実写60枚でも検出方法の順位が保たれるか](series/016.md#replica) → [DINO の照会語と規則で収納関係を増やす](series/016.md#vocab) → [登録語の選び方と日本語検索への影響](series/016.md#lexical) → [家庭用品の枠・名称・検索を通した再集計](series/reproduce.md#house) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="add"></a>
 
@@ -342,9 +342,9 @@ p22〜p24 で対象を探し、検出、同時提示、向き、経路のどこ�
 
 **関連する分析**　[独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [独立側の追加方式と親・子実行の照合](series/015.md#extend) → [どの画像で検出・関係が改善または悪化したか](series/015.md#dev) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [追加した単体・併用方式の比較と費用](series/015.md#extra) → [Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="direct-photo"></a>
 
@@ -366,11 +366,11 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 **関連する分析**　[公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [独立60枚で DINO の候補置換と追加を検証](series/015.md#test) → [Qwen 単体・Gemma 単体の質問形式と方向](series/015.md#solo) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="all-models"></a>
 
@@ -392,7 +392,7 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 **関連する分析**　[Qwen・Gemma・DINO の単独と全7組で検出](series/reproduce.md#seven) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [物品の候補を1件から3件に増やす](series/reproduce.md#location) → [両モデルの合意と物品・収納先の候補被覆](series/016.md#agree) → [Qwen・Gemma の列挙で DINO の物品候補を絞る](series/016.md#fusion) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="relay"></a>
 
@@ -454,7 +454,7 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 **関連する分析**　[静止画40枚で項目順と関係判定器の効果を照合](series/reproduce.md#paired) → [主語・述語・目的語の出力順を変えた比較](series/015.md#field) → [正解枠で候補順と JSON キー順を交差](series/015.md#gold) → [予測枠での役割指定と辺の形式](series/015.md#pair) → [追加正例と切り出しで項目順・候補順を再点検](series/015.md#order) → [物品と親の逆転を主語先行の出力で減らせるか](series/016.md#subject) → [P7 の入れ物を主語・目的語の順で取り違えるか](series/reproduce.md#p7-order) → [入れ子収納・本棚・倉庫・日用品で出力順を変える](series/016.md#schema) → [ID順、正逆方向、質問表現による偏り](series/010.md#wording) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="diagram-items"></a>
 
@@ -476,9 +476,9 @@ QwenとGemmaでR0記述とR1直接生成を比較。写真ごとに出力上限�
 
 **関連する分析**　[合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [台本画像の不足時刻と情報を補う対照](series/016.md#script) → [合成3Dの8場面24配置で物品・収納履歴を評価](series/016.md#synthetic) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="diagram-arrow"></a>
 
@@ -502,9 +502,9 @@ R6-noD-Q の白いアダプターを開く。台本の経路と元の出力の�
 
 **実用の目標**　[内箱や袋をたどって中身を漏れなく列挙できるか](targets.md#recursive)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
-[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
+[原図と矢印で物品と収納先を確認する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagrams/view.html) ／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)
 
 <a id="graph-base"></a>
 
@@ -524,9 +524,9 @@ base と run=all を開き、valid、has_nodes、has_edges を順に確認。次
 
 **[比較する行と列を確認](examples.md#graph-base)**　`python -X utf8 catalog/query.py --example graph-base`
 
-**関連する分析**　[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses)
+**関連する分析**　[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="graph-full"></a>
 
@@ -546,9 +546,9 @@ full の14方式で blocked と no_candidates を区別。R3は検出枠、R4は
 
 **[比較する行と列を確認](examples.md#graph-full)**　`python -X utf8 catalog/query.py --example graph-full`
 
-**関連する分析**　[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [家庭用品の枠・名称・検索を通した再集計](series/reproduce.md#house) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [一般画像で選んだ方式が収納写真で通用するか](series/016.md#transfer) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine)
+**関連する分析**　[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [家庭用品の枠・名称・検索を通した再集計](series/reproduce.md#house) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [一般画像で選んだ方式が収納写真で通用するか](series/016.md#transfer) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="graph-shared"></a>
 
@@ -570,7 +570,7 @@ R3-Q と R3-G の has_edges を見る。比較画面で左のみ、右のみを�
 
 **関連する分析**　[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](series/016.md#panel) → [物品を列挙した候補が正しい所在案内につながるか](series/reproduce.md#links) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="graph-recheck"></a>
 
@@ -592,7 +592,7 @@ R6-noD と R6-withD を最後のモデルごとに比較。前段で止まった
 
 **関連する分析**　[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="input"></a>
 
@@ -656,7 +656,7 @@ R6-noD と R6-withD を最後のモデルごとに比較。前段で止まった
 
 **関連する分析**　[DINO への単語のまとめ方と名称の扱い](series/016.md#batches-d) → [同じ5語を一括または単語別に与える](series/016.md#five) → [関係を含む句を DINO に与える効果](series/015.md#phrase) → [箱と中身で語彙を使い分ける](series/016.md#expanded) → [人が不在を確認したラベルに反する予測](series/015.md#neg) → [登録語の選び方と日本語検索への影響](series/016.md#lexical) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="tiles"></a>
 
@@ -678,7 +678,7 @@ R6-noD と R6-withD を最後のモデルごとに比較。前段で止まった
 
 **関連する分析**　[DINO の閾値、候補上限、局所再検出の効果](series/015.md#detector) → [タイル追加で正しい両端を失う原因](series/015.md#tile) → [小物・隠れた物と位置の許容範囲](series/016.md#small) → [倉庫写真の分割と小さい荷物の検出](series/016.md#rack-tile) → [段階認識で再分割の深さを変える](series/016.md#depth) → [R5 の語彙・再分割・閾値が中身に与える影響](series/016.md#proposals) → [収納写真で位置・名前・読める印字のどこが欠けたか](series/016.md#visible) → [3Dの可視領域で各検出器の候補消失を追う](series/016.md#render-d) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="detect-name"></a>
 
@@ -702,7 +702,7 @@ R6-noD と R6-withD を最後のモデルごとに比較。前段で止まった
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="fixed-words"></a>
 
@@ -724,7 +724,7 @@ units.tsv の available と正例の面積で分ける。strata.tsv の in_vocab
 
 **関連する分析**　[DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINO への単語のまとめ方と名称の扱い](series/016.md#batches-d) → [棚・箱・本の実写56枚で DINO の検出を比較](series/016.md#photos) → [登録語の選び方と日本語検索への影響](series/016.md#lexical)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="alias-box"></a>
 
@@ -746,7 +746,7 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="pool"></a>
 
@@ -768,7 +768,7 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **関連する分析**　[判定回数を揃えて物品と親を同時提示](series/016.md#grouping) → [親候補の並べ方と抑制で判定の機会が変わるか](series/016.md#layout) → [箱・中身を見つけ、同じ判定に入れられたか](series/016.md#grid-items) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [P7 ボトルと親箱を同時に見せたらどうなるか](series/reproduce.md#p7) → [親・左右・近傍だけに関係判定を絞れるか](series/016.md#prune) → [物品列挙・局所検出・関係確認を分けた段階方式](series/016.md#stage) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="budget"></a>
 
@@ -788,7 +788,91 @@ Gemma＋DINO全景の机1枚で、539枠中491枠が異なる名前の枠と IoU
 
 **[比較する行と列を確認](examples.md#budget)**　`python -X utf8 catalog/query.py --example budget`
 
-**関連する分析**　[親・左右・近傍だけに関係判定を絞れるか](series/016.md#prune) → [重なる候補をまとめる利点と消える物品](series/016.md#dedup) → [判定回数を揃えて物品と親を同時提示](series/016.md#grouping) → [再分割費用と途中まで生成された辺](series/016.md#splits) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
+**関連する分析**　[親・左右・近傍だけに関係判定を絞れるか](series/016.md#prune) → [重なる候補をまとめる利点と消える物品](series/016.md#dedup) → [判定回数を揃えて物品と親を同時提示](series/016.md#grouping) → [再分割費用と途中まで生成された辺](series/016.md#splits) → [重複した要求の再計算時間と回答の違い](series/016.md#repeat-cost) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
+
+<a id="direct-shared"></a>
+
+### 違う画像を見せても同じグラフが返るのは、どのような応答か
+
+755枚で同じ方式の別の画像と本文が一致したのはQwenのグラフで514枚、Gemmaで56枚。Qwenの514枚のうち296枚は物体なし、145枚は上限到達。
+
+**抽出例の根拠**　横断 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ方式を使った別の画像。同一の応答が空、物体あり、生成途中のどれかを比べる。
+
+**最初に開く資料**　[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [calls.tsv.gz](../reproduce/inventory/direct-replies/calls.tsv.gz)
+
+同じ方式と画像ファイル1件1票で集計。本文の完全一致を出力状態で分け、matches.tsv にある2件の試行IDを比較画面で開く。
+
+**解釈の範囲**　同じ内容を写した連続写真や空のグラフも含む。画像が処理されなかった証拠とは限らない。
+
+**[比較する行と列を確認](examples.md#direct-shared)**　`python -X utf8 catalog/query.py --example direct-shared`
+
+**関連する分析**　[異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix)
+
+<a id="direct-pair"></a>
+
+### 説明文は返ってもグラフに物体を残せない画像は、同じ755枚で何枚あるか
+
+説明文が完了しグラフに物体が残らなかったのはQwenで377枚、Gemmaで389枚。グラフ同士では両方に物体あり173枚、Qwenのみ55枚、Gemmaのみ193枚。
+
+**抽出例の根拠**　横断 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ入力に対するグラフと説明文。同じ画像のモデル差と同じモデルでの出力の差を分ける。
+
+**最初に開く資料**　[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [calls.tsv.gz](../reproduce/inventory/direct-replies/calls.tsv.gz)
+
+R0は上限までに完了した空でない説明、R1は有効な物体のあるグラフを数える。a と b が同じモデルか、同じ種類の出力かを確認する。
+
+**解釈の範囲**　出力の成立を測る。説明に目的の物品が含まれるか、グラフの位置や名前が正しいかは別に確認する。
+
+**[比較する行と列を確認](examples.md#direct-pair)**　`python -X utf8 catalog/query.py --example direct-pair`
+
+**関連する分析**　[異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
+
+**実用の目標**　[どれだけの質問に回答できたか](targets.md#coverage)
+
+<a id="direct-repeat"></a>
+
+### まったく同じ画像と要求を再送したら、応答も再現されるか
+
+箱の9枚と合成図の8枚の再実行で、Qwen・Gemmaの説明文とグラフ各17件の全68組で本文が一致した。
+
+**抽出例の根拠**　横断 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ画像ファイル・同じ方式の独立した呼び出し。送信内容の同一性と出力の再現を分ける。
+
+**最初に開く資料**　[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [calls.tsv.gz](../reproduce/inventory/direct-replies/calls.tsv.gz)
+
+同じ要求か、別の試行か、返答本文が同じかを順に確認。Gemmaのグラフ17件を例示。他の3条件は同じ表で condition を替える。
+
+**解釈の範囲**　同じ撮影の隣り合う別コマは含めない。再実行は17枚だけで、モデルや環境を変えた場合の再現性は測っていない。
+
+**[比較する行と列を確認](examples.md#direct-repeat)**　`python -X utf8 catalog/query.py --example direct-repeat`
+
+**関連する分析**　[異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost)
+
+<a id="direct-signal"></a>
+
+### 自分自身への関係を8回出した時点で止めると、有効な物体も失うか
+
+最初の8関係の条件を既存の検知に加えると、Qwenの上限到達の検知は139件から144件に増えるが、後で10物体ずつ返す2件にも警報が出る。
+
+**抽出例の根拠**　横断 ／ 出力の挙動　[ほかの根拠と比べる](basis.md)
+
+**比較の単位**　同じ本文の途中の文字列と最終結果。打ち切りの見逃しと物体を失う誤警報を比べる。
+
+**最初に開く資料**　[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [calls.tsv.gz](../reproduce/inventory/direct-replies/calls.tsv.gz)
+
+R1-Q で standard と either の detected、graph_flagged を照合。比較画面で机と家庭用品の717文字目から先を確認する。
+
+**解釈の範囲**　同じ本文を最後まで保存した後での検算。判定位置は文字数。検知した応答の時間から実際の短縮時間は計算できない。
+
+**[比較する行と列を確認](examples.md#direct-signal)**　`python -X utf8 catalog/query.py --example direct-signal`
+
+**関連する分析**　[異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [反復を早く検知して短縮できるか](series/016.md#prefix) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost)
+
+**実用の目標**　[どれだけの質問に回答できたか](targets.md#coverage)
 
 <a id="prefix-transfer"></a>
 
@@ -808,9 +892,9 @@ main と length_only の valid_flagged、nonempty_flagged を比較。説明文�
 
 **[比較する行と列を確認](examples.md#prefix-transfer)**　`python -X utf8 catalog/query.py --example prefix-transfer`
 
-**関連する分析**　[反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [反復を早く検知して短縮できるか](series/016.md#prefix) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition)
+**関連する分析**　[反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [反復を早く検知して短縮できるか](series/016.md#prefix) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="repetition"></a>
 
@@ -830,9 +914,9 @@ main と length_only の valid_flagged、nonempty_flagged を比較。説明文�
 
 **[比較する行と列を確認](examples.md#repetition)**　`python -X utf8 catalog/query.py --example repetition`
 
-**関連する分析**　[反復ペナルティで収納先の検出は良くなるか](series/reproduce.md#penalty-panel) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [反復を早く検知して短縮できるか](series/016.md#prefix) → [生成を開始できなかった入力と再確認の上限](series/016.md#reject) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma の物品名の反復を抑える](series/016.md#retry) → [Gemma の反復抑制を同じ入力で再検証](series/reproduce.md#penalty) → [品名を短く指定すると見落としは減るか](series/reproduce.md#brief) → [生成が打ち切られた記述の追跡](series/014.md#truncation) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix)
+**関連する分析**　[反復ペナルティで収納先の検出は良くなるか](series/reproduce.md#penalty-panel) → [家庭用品・机・合成収納で生成設定を変える](series/reproduce.md#repetition) → [反復を早く検知して短縮できるか](series/016.md#prefix) → [生成を開始できなかった入力と再確認の上限](series/016.md#reject) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma の物品名の反復を抑える](series/016.md#retry) → [Gemma の反復抑制を同じ入力で再検証](series/reproduce.md#penalty) → [品名を短く指定すると見落としは減るか](series/reproduce.md#brief) → [生成が打ち切られた記述の追跡](series/014.md#truncation) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="format"></a>
 
@@ -854,9 +938,9 @@ main と length_only の valid_flagged、nonempty_flagged を比較。説明文�
 
 **関連する分析**　[形式は正しいのに空のグラフが返る頻度](series/reproduce.md#health) → [有効な出力を形式判定で落としていないか](series/002.md#failure) → [Qwen 2B・4B、RelTR、PGSG、DINO の出発点](series/001.md#pilot) → [自由な JSON の表現ゆれと本当の欠落](series/015.md#plain) → [ID重複や空の名前を含む回答を救済したらどうなるか](series/016.md#partial) → [Gemma 座標との融合、再実行、壊れた応答の救済](series/016.md#render-plus) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [正解枠・候補順・回答上限・時刻引用の原記録](series/reproduce.md#aux-raw) → [終了した処理と画像ごとの未出力を分ける](series/reproduce.md#checkpoints) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 ## 所在と検索
 
@@ -954,7 +1038,7 @@ main と length_only の valid_flagged、nonempty_flagged を比較。説明文�
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1) ／ [3候補を確認すれば正解に着けるか](targets.md#hit3) ／ [所在を断定した案内に誤りはどれだけあるか](targets.md#error) ／ [どれだけの質問に回答できたか](targets.md#coverage)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 [中身の一覧と、見えない箱の判定を比べる](inventory.md) ／ [各物品の接続](inventory-items.tsv.gz)
 
@@ -980,7 +1064,7 @@ R2-Dの同じ候補を使うR3-QとR3-Gを比べる。直接生成はR1、直接
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1) ／ [3候補を確認すれば正解に着けるか](targets.md#hit3)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
 <a id="refine-split"></a>
 
@@ -1002,7 +1086,7 @@ DINOの同じ候補から1位で当てた17問のうち、共通は16問。Qwen�
 
 **関連する分析**　[静止画23方式の対照と、写真1枚を除いたときの差の範囲](series/reproduce.md#still-pairs) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
 <a id="still-robust"></a>
 
@@ -1026,7 +1110,7 @@ DINOからQwenの再判定へ替えたときの1位一致率の差は、正例�
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1) ／ [3候補を確認すれば正解に着けるか](targets.md#hit3)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
 <a id="refine-drop"></a>
 
@@ -1048,7 +1132,7 @@ reasons で大きな原因を見た後、losses の unit と candidates の枠�
 
 **関連する分析**　[静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [静止画23方式の対照と、写真1枚を除いたときの差の範囲](series/reproduce.md#still-pairs)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
 <a id="refine-parents"></a>
 
@@ -1070,7 +1154,7 @@ R3-Qの試算を開く。parent-cases でどの親が競合したか、parent-qu
 
 **関連する分析**　[静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [静止画23方式の対照と、写真1枚を除いたときの差の範囲](series/reproduce.md#still-pairs) → [箱1本で索引の作り方と検索候補の順位を切り分ける](series/reproduce.md#box-orders)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
 <a id="refine-same"></a>
 
@@ -1092,7 +1176,7 @@ Qwenは直接生成で38枚とも物品を出さず、R3-QとR4-Qは再判定の
 
 **関連する分析**　[静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
 <a id="rank-photo"></a>
 
@@ -1116,9 +1200,9 @@ Qwenは直接生成で38枚とも物品を出さず、R3-QとR4-Qは再判定の
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1) ／ [3候補を確認すれば正解に着けるか](targets.md#hit3)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="tie-order"></a>
 
@@ -1142,7 +1226,7 @@ Qwenは直接生成で38枚とも物品を出さず、R3-QとR4-Qは再判定の
 
 **実用の目標**　[3候補を確認すれば正解に着けるか](targets.md#hit3)
 
-[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
+[静止画38枚で枠と順位を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/view.html) ／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)
 
 <a id="image-search"></a>
 
@@ -1164,7 +1248,7 @@ Qwenは直接生成で38枚とも物品を出さず、R3-QとR4-Qは再判定の
 
 **関連する分析**　[写真を指定せず全24枚から所在を探す](series/016.md#across) → [写真を指定して探すとき候補を何件出すか](series/016.md#where) → [実写36枚で質問の対象を写真と枠まで照合](series/reproduce.md#scene) → [同じ名称で同点の候補を並べ替える](series/016.md#ties) → [日本語質問の変換、順位付け、不在時の案内](series/016.md#retrieval) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [静止画23方式の対照と、写真1枚を除いたときの差の範囲](series/reproduce.md#still-pairs)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="absent"></a>
 
@@ -1232,7 +1316,7 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **関連する分析**　[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [机・戸棚・部屋で段階ごとの候補と親を調べる](series/016.md#tum-compare) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [入れ子と室内で列挙・確認・関係の処理を再現する](series/reproduce.md#stage-check) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [連続撮影の予備試験と隣接・支持・項目順](series/016.md#baselines) → [全景と切り出しで同じ対象の判定を比較](series/016.md#local) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
 <a id="ego-rank"></a>
 
@@ -1298,13 +1382,13 @@ p16-opaque と p17-opaque は中身が見えない対照。別の不在ラベル
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1) ／ [所在を断定した案内に誤りはどれだけあるか](targets.md#error) ／ [最後に直接見えた時刻へ戻れるか](targets.md#last)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
-[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
+[実写6枚で2方式の検索候補と親の枠を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/tum-stages/view.html) ／ [比較表・検索例・注意点](../reproduce/inventory/tum-stages/README.md)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="close"></a>
 
@@ -1496,7 +1580,7 @@ DINOの候補は10問中1問、6問、7問。8枚から60枚で増えたのは�
 
 **関連する分析**　[箱の動画で検出結果を固定し、末尾1枚、8枚、60枚で候補を比べる](series/reproduce.md#box-control) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同一個体を追うときの DINO 閾値の影響](series/016.md#tracking) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [同じ箱の動画60枚を16方式で記録し、いつ見えたかを比較する](series/reproduce.md#box-history)
 
-[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
+[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
 
 <a id="anchor-count"></a>
 
@@ -1518,7 +1602,7 @@ only8 と first8 を比べ、by-question の seen_ms と cites で画像と時�
 
 **関連する分析**　[箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [同一個体を追うときの DINO 閾値の影響](series/016.md#tracking) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [物品を最後に見た時とその後の移動を両方引用できるか](series/016.md#timeline) → [合成図・実写・箱の3試行を完了時点から再現する](series/reproduce.md#pilot-replay) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [箱の動画で検出結果を固定し、末尾1枚、8枚、60枚で候補を比べる](series/reproduce.md#box-control) → [動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all) → [同じ箱の動画60枚を16方式で記録し、いつ見えたかを比較する](series/reproduce.md#box-history)
 
-[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
+[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
 
 <a id="track"></a>
 
@@ -1542,7 +1626,7 @@ only8 と first8 を比べ、by-question の seen_ms と cites で画像と時�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="unbox"></a>
 
@@ -1584,7 +1668,7 @@ only8 と first8 を比べ、by-question の seen_ms と cites で画像と時�
 
 **関連する分析**　[動画で質問したときに、時刻を絞る方法と全コマを見る方法を比べる](series/reproduce.md#requery) → [同じ机で最後の候補時刻が合うと、物品の枠も合うか](series/reproduce.md#desk-i5) → [日本語の質問から I5 再確認用のコマへ](series/016.md#bridge) → [箱の見落としと名称の読み替え、前後の映像](series/016.md#box) → [同じ映像で名称・属性・親・時刻の索引を比較](series/016.md#indexes) → [実写の段階認識を日本語で検索する条件](series/016.md#stage-lookup) → [箱の約19秒で過去の画像を何枚使うと候補が変わるか](series/reproduce.md#anchor-time) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [箱の動画で検出結果を固定し、末尾1枚、8枚、60枚で候補を比べる](series/reproduce.md#box-control) → [動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all)
 
-[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
+[箱の候補と応答の状態を2方式で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/requery/view.html) ／ [切り替え方と全コマの画像の取得](../reproduce/inventory/requery/README.md#同じコマに2つの候補を重ねる)
 
 <a id="single-history"></a>
 
@@ -1608,9 +1692,9 @@ TUMの各収録で中央の1枚を使うと60問中15問、撮影履歴では43�
 
 **実用の目標**　[どれだけの質問に回答できたか](targets.md#coverage)
 
-[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
+[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="add-frames"></a>
 
@@ -1634,11 +1718,11 @@ TUMで毎秒300枚からK2の1,185枚に増やすと候補のある問いは42�
 
 **実用の目標**　[最後に直接見えた時刻へ戻れるか](targets.md#last)
 
-[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
+[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/box-history/control/view.html) ／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="dino-floor"></a>
 
@@ -1662,7 +1746,7 @@ TUMの最終時刻で検出のしきい値を0.30から0.20へ下げると、候
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="dino-parent"></a>
 
@@ -1684,7 +1768,7 @@ R2-DとR2-geoで同じコマと枠を確認し、推定された箱の中に本�
 
 **関連する分析**　[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 <a id="cut-time"></a>
 
@@ -1708,7 +1792,7 @@ R2-DとR2-geoで同じコマと枠を確認し、推定された箱の中に本�
 
 **実用の目標**　[最後に直接見えた時刻へ戻れるか](targets.md#last)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="cut-shared"></a>
 
@@ -1730,7 +1814,7 @@ R2-DとR2-geoで同じコマと枠を確認し、推定された箱の中に本�
 
 **関連する分析**　[動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="cut-ties"></a>
 
@@ -1752,7 +1836,7 @@ E5で先頭が替わった81問のうち少なくとも一方で同点だった�
 
 **関連する分析**　[動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [実写 K2 の順位と質問時刻での打ち切り](series/016.md#rank) → [実写8収録で場所を尋ねたときの候補と順位を照合する](series/reproduce.md#ego-search) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="trial-q"></a>
 
@@ -1776,7 +1860,7 @@ R1-Qの全体と8場面で、正常なコマ、位置、名前、親の枠、関
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-pair"></a>
 
@@ -1800,7 +1884,7 @@ R2-lowとR1-Qで、全区間に対する比較と両方が処理できたコマ�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-words"></a>
 
@@ -1822,7 +1906,7 @@ caption-names で物品名の言及、graphs で位置の対応、search で同�
 
 **関連する分析**　[連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [公開静止画の記述・直接生成と過去の10枚の重複](series/reproduce.md#photo-direct) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-gate"></a>
 
@@ -1844,7 +1928,7 @@ R1-QとR2-Dの共通の質問をそろえ、どちらで必要なコマが失敗
 
 **関連する分析**　[連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [台本の所在・中身80問で名前や履歴を補った場合の検索](series/reproduce.md#diagram-search) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-g"></a>
 
@@ -1868,7 +1952,7 @@ R1-GとR1-Qの位置と名前を場面ごとに読む。差のある例を調べ
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-overlap"></a>
 
@@ -1892,7 +1976,7 @@ R1-GとR1-Qの位置と名前を場面ごとに読む。差のある例を調べ
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-edges"></a>
 
@@ -1914,7 +1998,7 @@ Gemmaが出した3,308本のうち1,989本は両端とも台本の枠と対応�
 
 **関連する分析**　[連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-parent"></a>
 
@@ -1936,7 +2020,7 @@ Gemmaで物品の枠が合った延べ800件のうち798件で親の枠が対応
 
 **関連する分析**　[連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent) → [台本の所在・中身80問で名前や履歴を補った場合の検索](series/reproduce.md#diagram-search) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-dino-q"></a>
 
@@ -1960,7 +2044,7 @@ aは両モデルの候補、bはさらにDINOを使用。全体と8場面で、�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-choices-q"></a>
 
@@ -1984,7 +2068,7 @@ aは両モデルの候補、bはさらにDINOを使用。全体と8場面で、�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-loss-q"></a>
 
@@ -2008,7 +2092,7 @@ DINOだけの候補では延べ4,656件中、候補が空で946件、枠が重�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-r4-q"></a>
 
@@ -2030,7 +2114,7 @@ DINOだけの候補では延べ4,656件中、候補が空で946件、枠が重�
 
 **関連する分析**　[候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent) → [台本の所在・中身80問で名前や履歴を補った場合の検索](series/reproduce.md#diagram-search) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-caps-q"></a>
 
@@ -2052,7 +2136,7 @@ DINOだけの候補では延べ4,656件中、候補が空で946件、枠が重�
 
 **関連する分析**　[候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="view-top"></a>
 
@@ -2296,7 +2380,7 @@ DINO単独・幾何規則・しきい値変更・候補数制限と、Qwen・Gem
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-same"></a>
 
@@ -2320,7 +2404,7 @@ DINO候補を両方が正常に処理した235コマで、783枠中359枠は共�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-dino-g"></a>
 
@@ -2344,7 +2428,7 @@ DINO候補を両方が正常に処理した235コマで、783枠中359枠は共�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-conflict"></a>
 
@@ -2366,7 +2450,7 @@ DINO候補を両方が正常に処理した235コマで、783枠中359枠は共�
 
 **関連する分析**　[合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [台本の所在・中身80問で名前や履歴を補った場合の検索](series/reproduce.md#diagram-search) → [3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="trial-search-g"></a>
 
@@ -2390,7 +2474,7 @@ Gemmaの再判定4方式で採点できたのは80問中51〜70問。いずれ�
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1) ／ [箱や棚の直下の物品を列挙できるか](targets.md#direct) ／ [内箱や袋をたどって中身を漏れなく列挙できるか](targets.md#recursive) ／ [どれだけの質問に回答できたか](targets.md#coverage)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
 <a id="series-recall"></a>
 
@@ -2414,9 +2498,9 @@ Gemmaの再判定4方式で採点できたのは80問中51〜70問。いずれ�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="series-label"></a>
 
@@ -2440,9 +2524,9 @@ labels で名前の集中を見てから label-pairs で台本の表示名を確
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="series-mask"></a>
 
@@ -2466,7 +2550,7 @@ items_selected と items_detected、tags_selected と tags_detected を対にし
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="series-parent"></a>
 
@@ -2488,9 +2572,9 @@ items_selected と items_detected、tags_selected と tags_detected を対にし
 
 **関連する分析**　[物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma) → [候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](series/reproduce.md#diagram-verify-q) → [合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="series-prune"></a>
 
@@ -2512,7 +2596,7 @@ model/R2-low で両端のある数を分母にする。pairs-counts と同じ sa
 
 **関連する分析**　[物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent) → [合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series) → [親・左右・近傍だけに関係判定を絞れるか](series/016.md#prune)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="series-query"></a>
 
@@ -2536,9 +2620,9 @@ contents と recursive で構成員、完全性、件数の平均絶対誤差を
 
 **実用の目標**　[箱や棚の直下の物品を列挙できるか](targets.md#direct) ／ [内箱や袋をたどって中身を漏れなく列挙できるか](targets.md#recursive) ／ [どれだけの質問に回答できたか](targets.md#coverage) ／ [見えない中身や根拠の弱い所在を断定していないか](targets.md#unsupported) ／ [中身の個数をいくつ間違えるか](targets.md#mae)
 
-[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
+[12枚ずつ比較して質問時刻に戻る（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-trials/view.html) ／ [使う表と方式の範囲](../reproduce/inventory/diagram-trials/README.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="series-route"></a>
 
@@ -2562,7 +2646,7 @@ oracle_id から oracle_name、oracle_relation と進め、locations で同じ�
 
 **実用の目標**　[最初の案内だけで所在と時刻が分かるか](targets.md#top1) ／ [3候補を確認すれば正解に着けるか](targets.md#hit3) ／ [最後に直接見えた時刻へ戻れるか](targets.md#last)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 <a id="sampling"></a>
 
@@ -2586,9 +2670,9 @@ oracle_id から oracle_name、oracle_relation と進め、locations で同じ�
 
 **実用の目標**　[映像から見える物品を拾えるか](targets.md#recall)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
-[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
+[合成288枚で1物品の36枚を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/diagram-series/view.html) ／ [位置と名前](../reproduce/inventory/diagram-series/README.md) ／ [親と関係](../reproduce/inventory/diagram-series/LINKS.md) ／ [検索](../reproduce/inventory/diagram-series/SEARCH.md)
 
 [6選択法と収録別のコマの重複](sampling.md)
 
@@ -2612,7 +2696,7 @@ C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件�
 
 **[比較する行と列を確認](examples.md#grid)**　`python -X utf8 catalog/query.py --example grid`
 
-**関連する分析**　[グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納の全72条件をどう比較するか](series/016.md#grid) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials)
+**関連する分析**　[グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [入れ子収納の全72条件をどう比較するか](series/016.md#grid) → [入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct) → [検出と関係判定を入れ替えた二要因の効果](series/015.md#factor) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [DINOが名前を出せる範囲と、小物の検出・質問別の成績](series/reproduce.md#photo-words) → [連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
 [集計後の変化と、時間を使った工程を確認する](journals.md)
 
@@ -2656,7 +2740,7 @@ cohorts の全体を見てから、以前の記録と追加分を分ける。ove
 
 **関連する分析**　[静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost) → [静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost)
 
-[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
+[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/public-stills/refine/view.html) ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)
 
 <a id="reply-time"></a>
 
@@ -2676,9 +2760,9 @@ total で起動を重複なく集計し、methods と conditions で方式、素
 
 **[比較する行と列を確認](examples.md#reply-time)**　`python -X utf8 catalog/query.py --example reply-time`
 
-**関連する分析**　[実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost)
+**関連する分析**　[実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost) → [保存した認識要求から検索まで復元する](series/reproduce.md#recognition) → [静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="reply-mode"></a>
 
@@ -2698,9 +2782,9 @@ R0の説明文、R1の直接生成と、再判定や指示変更の要求を分�
 
 **[比較する行と列を確認](examples.md#reply-mode)**　`python -X utf8 catalog/query.py --example reply-mode`
 
-**関連する分析**　[実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost)
+**関連する分析**　[実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost) → [同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs) → [反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix) → [QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost) → [箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses) → [静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost) → [異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)
 
-[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
+[同じ画像のグラフを左右で比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/response-time/view.html) ／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) ／ [応答と時間](../reproduce/inventory/response-time/README.md) ／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)
 
 <a id="server-load"></a>
 
@@ -2788,7 +2872,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **関連する分析**　[検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection) → [中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history) → [実写14収録のコマ選択と DINO・Qwen・Gemma](series/016.md#frames) → [グリッドサーチの組み合わせ数と実処理数](series/reproduce.md#workload) → [QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost) → [実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost)
 
-[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
+[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/k2-detection/view.html) ／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)
 
 [最新のモデル起動時間、GPU標本と観測できない区間](servers.md) ／ [各起動の時刻・元データ](servers.tsv)
 
@@ -2812,7 +2896,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **関連する分析**　[98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](series/reproduce.md#deadline-audit) → [動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [方式ごとに個別起動した時間と再現性](series/015.md#time) → [QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 [最新のモデル起動時間、GPU標本と観測できない区間](servers.md) ／ [各起動の時刻・元データ](servers.tsv)
 
@@ -2836,7 +2920,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **関連する分析**　[98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](series/reproduce.md#deadline-audit) → [動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify) → [QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](series/reproduce.md#server-cost)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="encoder-order"></a>
 
@@ -2858,7 +2942,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **関連する分析**　[98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](series/reproduce.md#deadline-audit) → [動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify) → [動画14本で質問時点までの記録と全期間で選んだ記録を比較](series/reproduce.md#deadline-all)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="encoder-top3"></a>
 
@@ -2882,7 +2966,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **実用の目標**　[3候補を確認すれば正解に着けるか](targets.md#hit3)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="encoder-repeat"></a>
 
@@ -2904,7 +2988,7 @@ timing の job_s、stage_s、load_s、first_call_s を比較し、telemetry と 
 
 **関連する分析**　[動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](series/reproduce.md#deadline-verify) → [途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first) → [検出11,385回を再構成し、読み込みと実行時間を切り分ける](series/reproduce.md#k2-replay) → [取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive) → [98試行の入力、CPUの読み込みと同じ入力を再利用した場合の順位](series/reproduce.md#deadline-audit)
 
-[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/50e770335f14d1772e5e307476b601bb15086d1b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
+[14収録の先頭候補と時刻を比較する（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/view.html) ／ [全体集計](../reproduce/inventory/deadlines/README.md) ／ [初出のベクトルを使う場合の順位](../reproduce/DEADLINE_ALL.md) ／ [先行の机2本と箱1本（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/d9f88c830399bbf87c35592f19358f67054e6d4b/reproduce/inventory/deadlines/first/view.html) ／ [先頭が交代した場合の内訳](../reproduce/inventory/deadlines/first/README.md)
 
 <a id="cost"></a>
 

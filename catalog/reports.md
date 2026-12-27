@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 50e77033](https://github.com/TakashiSasaki/SceneGraph/tree/50e770335f14d1772e5e307476b601bb15086d1b)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 d9f88c83](https://github.com/TakashiSasaki/SceneGraph/tree/d9f88c830399bbf87c35592f19358f67054e6d4b)
 
-報告・計画・追試の文書426件から890表、本文6,027行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書427件から893表、本文6,043行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -340,3 +340,4 @@ python -X utf8 catalog/query.py --report test-L13
 |[合成図288枚の14方式で、同じ候補の採用と親子関係の競合を比較する](series/reproduce.md#diagram-verify-g)|3|24|何をそろえて比較したか ／ 両モデルの候補にDINOを足す場合 ほか|
 |[3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)|2|21|何を知るためにどの表を使うか ／ 同じ物品の位置・識別と順位|
 |[倉庫と多段収納の追撮54枚で新たに見つかった物品を確かめる](series/reproduce.md#render-views)|2|19|何を分析するか ／ 物品と時点の組ごとの変化|
+|[異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)|3|16|何を知るには何を使うか ／ 同じ755枚で比較する ほか|
