@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>同じ物品を12コマ追う ｜ シーングラフ実験016</title>
+<style>
+:root{--ink:#162f36;--muted:#47666d;--rule:#d2dfdf;--green:#006954;--blue:#174d6c;--hit:#c7f3e5;--mist:#f0f5f5;--sun:#fee6bd}
+*{box-sizing:border-box}
+body{background:var(--mist);color:var(--ink);margin:0;font:15px/1.55 system-ui,"Yu Gothic UI","Meiryo",sans-serif}
+body,button,select{font-variant-numeric:tabular-nums}
+header,.card{background:white;border-bottom:1px solid var(--rule)}
+main,.wrap{width:min(95%,1360px);margin:auto}
+.wrap,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wrap{padding:14px 0}.wrap strong{font-size:19px}.line{gap:8px}
+.align{justify-content:space-between}.m{margin-top:10px}
+#stage,.pill{font-size:13px;font-weight:700;background:#dcf4ed;color:#065a4f;border-radius:30px;padding:4px 12px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(21px,2.2vw,30px);line-height:1.4;margin-top:16px}
+h2{font-size:18px}h3{font-size:16px}
+p,small,summary{color:var(--muted)}
+main{padding-bottom:38px}p{margin:6px 0 2px}summary{cursor:pointer}
+.card{border:1px solid var(--rule);border-radius:12px;padding:16px;margin-top:14px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:flex;align-items:center;gap:5px;max-width:100%;font-size:14px;font-weight:600;min-width:0}
+button,select{font:inherit;border:1px solid #bacccb;color:var(--ink);background:#fff;border-radius:7px;padding:6px 10px;cursor:pointer;min-width:0;max-width:100%}
+button:hover,select:hover{border-color:var(--green);background:#eff9f6}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e98335;outline-offset:1px}
+button.primary{background:var(--green);color:#fff;border-color:var(--green)}
+#stats{color:var(--blue);font-weight:600}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:10px}
+.strip button{font-size:13px;line-height:1.25;text-align:center;padding:6px 2px;display:grid;gap:4px}
+.strip button[aria-pressed=true]{box-shadow:0 0 0 2px var(--blue);border-color:var(--blue)}
+.strip span{border-radius:4px;padding:4px 0;color:#264b55;background:#edf2f2;font-weight:bold}
+.strip .found{background:var(--hit);color:#004e3d}.strip .failed{background:#fae4e4;color:#90251b}
+.strip .lost{background:var(--sun);color:#6c4400}.strip .caption{background:#e1eafa;color:#20447b}
+#pair{margin-top:8px}.scene{width:100%;position:relative;aspect-ratio:1280/840;background:#f4f7f8;border:1px solid var(--rule);margin:9px 0}
+.scene img,.scene svg{display:block;width:100%;height:100%;position:absolute;inset:0}
+details{margin-top:9px}details p,#notice{font-size:14px}code{font-size:12px;overflow-wrap:anywhere;white-space:normal}
+.captionText{max-height:235px;white-space:pre-wrap;overflow-y:auto}
+.pane h2{color:var(--green)}.warn{color:#934913;font-weight:600}
+.table{overflow:auto;margin-top:8px}
+table{border-collapse:collapse;min-width:100%;white-space:nowrap;text-align:right}
+td,th{padding:7px 12px;border-bottom:1px solid var(--rule);font-size:14px}td:first-child,th:first-child{text-align:left}
+tr.focus{background:#e0f5eb;font-weight:600}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:0}.strip{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.card{padding:12px}.wrap{padding:10px 0;gap:5px}}
+@media(max-width:490px){.strip button{font-size:12px}.strip{gap:5px}.card{padding:10px}.line label{flex-wrap:wrap}#pick{width:100%}}
+</style></head>
+<body>
+<header><div class="wrap"><strong>SceneGraph　016</strong><span id="stage"></span><span>合成図8場面・288コマ</span></div></header>
+<main>
+<h1>同じ物品を12コマ追うと、どこで差がつくか</h1>
+<p>同じ場面を3回撮影し、各回12枚で比べます。写真を模した図の検査用です。実写で探せる割合には換算できません。</p>
+<section class="card">
+<div class="line align"><div class="line">
+<label>場面<select id="scene"></select></label>
+<label>左<select id="left"></select></label><button id="swap">左右を交換</button>
+<label>右<select id="right"></select></label>
+</div>
+<div class="line"><button id="sample" class="primary">差のある例</button><button id="export">この場面のTSVを保存</button></div></div>
+<div class="line m">
+<label>判定<select id="metric"><option value="position">位置</option><option value="named">位置と名前</option><option value="edge">親と関係の種類</option></select></label>
+<label>比較範囲<select id="joint"><option value="all">見えた全区間</option><option value="common">両方が処理できたコマのみ</option></select></label>
+<label>物品と撮影回<select id="pick"></select></label>
+<label><input type="checkbox" id="all">全候補の枠</label>
+</div>
+<p id="stats"></p>
+<div class="line align m"><h2 id="headline"></h2><div class="line"><button id="prev" aria-label="前のコマ">前へ</button><b id="when"></b><button id="next" aria-label="次のコマ">次へ</button></div></div>
+<div id="strip" class="strip"></div>
+<p id="legend">上段が左、下段が右。○ は一致、× は不一致、失 は処理失敗、外 は比較範囲外、文 は説明だけ、― は物品が見えないコマです。</p>
+</section>
+<div id="pair" class="grid"><article class="card pane" id="paneL"></article><article class="card pane" id="paneR"></article></div>
+<section class="card">
+<div class="line align"><h2>どの時点までの証拠で答えたか</h2><div class="line"><label>質問<select id="query"></select></label><button id="jump">質問時刻を表示</button></div></div>
+<p id="notice"></p>
+<div class="grid"><div id="ansL"></div><div id="ansR"></div></div>
+</section>
+<section class="card">
+<h2>この場面だけで比べる</h2>
+<p>通常物品で、12枚のうち少なくとも1枚で一致した区間数です。表では比較範囲を全区間に固定しています。短時間の札と隠れた物品を含めません。</p>
+<div class="table"><table><thead><tr><th>方式</th><th>対象区間</th><th>処理不能</th><th>位置</th><th>位置＋名</th><th>親と関係</th><th>正常なコマ</th><th>質問の採点可</th><th>厳密一致</th></tr></thead><tbody id="totals"></tbody></table></div>
+<details><summary>判定の読み方と限界</summary>
+<p>位置はIoU 0.5以上で、同じコマにある枠を一対一で対応付けました。名前は正規化した物品名か文字列の一致です。親と関係では、予測した親が同じコマで正しい収納物に対応し、かつ関係の種類が合うことを求めます。</p>
+<p>灰色の「―」は不在の確定を意味しません。処理不能は、対象が見えた全コマで出力が利用できなかった区間です。説明文だけの方式は位置や収納経路を評価しません。</p>
+<p>検索では各質問の時刻以前だけを使います。必要なコマの処理に失敗した質問を通常の不正解や不明に混ぜません。図に描かれていない別名や文字、隠れた物、収納先の全体を確認した証拠が必要な質問も含みます。</p>
+</details></section>
+</main>
+<script type="application/json" id="data">@TRIALS@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const E=(tag,text,cl)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cl)el.className=cl;return el};
+const D=JSON.parse($("data").textContent),groups=D.groups,methods=D.methods;
+const defaultPair={D:["R2-D","R2-low"],Q:["R2-D","R1-Q"],G:["R1-Q","R1-G"],verifyQ:["R2-D","R3-Q"],verifyG:["R3-Q","R3-G"]};
+const names={"R2-D":"DINO 0.30","R2-geo":"DINO＋幾何","R2-low":"DINO 0.20","R2-cap12":"DINO 上限12件"};
+for(const last of ["Q","G"]){
+ const m=last==="Q"?"Qwen":"Gemma";
+ for(const [id,v]of Object.entries({R0:m+" 説明",R1:m+" 直接",R3:"DINO → "+m,R4:m+"＋DINO → "+m,
+ "R6-noD":"両モデル → "+m,"R6-withD":"両モデル＋DINO → "+m}))names[id+"-"+last]=v;
+}
+const opt=(k,v)=>new Option(v,k);
+const time=n=>(n/1000).toFixed(2)+"秒";
+const caption=k=>k.startsWith("R0-");
+const pair=()=>[$("left").value,$("right").value];
+const scene=()=>groups.find(g=>g.id===$("scene").value);
+const state={confirmed:"確認",unknown:"不明",absent:"不在",ambiguous:"複数候補"};
+const limitation={alias_not_drawn:"別名は未描画",mark_not_drawn:"文字は未描画",coverage_not_attested:"全体を確認した証拠なし",occluded:"遮蔽あり",absence_needs_coverage:"不在を確かめる証拠が必要"};
+const status={ok:"正常",truncated:"出力上限",invalid:"形式不正",upstream_failed:"前段の失敗"};
+const glyph={found:"○",lost:"×",failed:"失",caption:"文",hidden:"―",outside:"外"};
+const phaseNames={D:"DINO",Q:"Qwenの直接生成",G:"Gemmaの直接生成",verifyQ:"Qwenの再判定",verifyG:"Gemmaの再判定"};
+let selected=0,intervals=[],work=[];
+function build(g){
+ const rows=[];
+ for(let t=0;t<3;t++){
+  const frames=g.frames.slice(t*12,t*12+12);
+  for(const [key,name] of Object.entries(g.items)){
+   const visible=frames.filter(f=>f.gold[key]);
+   rows.push({t,key,name,frames,visible,id:t+"|"+key,usual:!key.endsWith(".flash")&&visible.length>0});
+  }
+ }
+ return rows
+}
+function score(f,key,k,m){
+ const r=f.r[k];
+ if(!f.gold[key])return "hidden";
+ if(r.state!=="ok")return "failed";
+ if(caption(k))return "caption";
+ const x=r.m[key];
+ return x&&(m==="position"||x[m==="named"?2:3])?"found":"lost";
+}
+function visibleBoth(f,key){
+ return pair().every(k=>!caption(k)&&f.r[k].state==="ok")&&f.gold[key];
+}
+function cell(f,key,k){
+ const v=score(f,key,k,$("metric").value);
+ if($("joint").value==="common"&&!visibleBoth(f,key)&&v!=="hidden"&&v!=="failed")return "outside";
+ return v
+}
+function once(row,k,m,common=false){
+ if(caption(k)||!row.visible.length)return null;
+ const used=common?row.visible.filter(f=>visibleBoth(f,row.key)):row.visible;
+ if(!used.length)return null;
+ return Number(used.some(f=>score(f,row.key,k,m)==="found"))
+}
+function has(row,k){
+ return once(row,k,$("metric").value,$("joint").value==="common")
+}
+function count(rows,test){return rows.filter(test).length}
+function row(){return intervals.find(r=>r.id===$("pick").value)}
+function grade(value){return value==null?"―":value?"○":"×"}
+function refresh(reset=false,desired){
+ const g=scene(),[a,b]=pair(),pick=$("pick"),was=desired||pick.value;
+ intervals=build(g);
+ const cap=[a,b].some(caption);
+ $("joint").disabled=cap;
+ if(cap)$("joint").value="all";
+ const candidates=intervals.filter(r=>r.usual);
+ work=candidates.filter(r=>$("joint").value==="all"||has(r,a)!=null);
+ const delta=work.filter(r=>has(r,a)!==has(r,b)&&!cap);
+ const total=k=>caption(k)?"説明文":count(work,r=>has(r,k))+" / "+work.length+"区間";
+ $("stats").textContent="通常物品　左 "+total(a)+"　右 "+total(b)+(cap?"":"　結果が分かれた区間 "+delta.length+"件")+
+   (candidates.length!==work.length?"　共通のコマなし "+(candidates.length-work.length)+"件":"");
+ pick.replaceChildren();
+ for(const v of intervals){
+  let str=(v.t+1)+"回目　"+v.name+"　";
+  str+=v.visible.length?grade(has(v,a))+" → "+grade(has(v,b)):"見えない";
+  if(!v.usual&&v.visible.length)str+="　短時間の札";
+  pick.append(opt(v.id,str))
+ }
+ const keep=intervals.find(v=>v.id===was);
+ const chosen=keep||delta[0]||work[0]||candidates[0];pick.value=chosen.id;
+ if(reset||!keep)chooseFrame();
+ render();totals();
+}
+function chooseFrame(){
+ const r=row(),[a,b]=pair();
+ let i=r.frames.findIndex(f=>["found","lost"].includes(cell(f,r.key,a))&&["found","lost"].includes(cell(f,r.key,b))&&cell(f,r.key,a)!==cell(f,r.key,b));
+ if(i<0)i=r.frames.findIndex(f=>[a,b].some(k=>cell(f,r.key,k)==="found"));
+ if(i<0)i=r.frames.findIndex(f=>f.gold[r.key]);
+ selected=Math.max(0,i)
+}
+function sample(){
+ const [a,b]=pair();
+ if(a===b||pair().some(caption)){
+   $("left").value="R2-D";$("right").value="R2-low"
+ }
+ const order=[scene(),...groups.filter(g=>g!==scene())];
+ for(const g of order){
+   const diff=build(g).find(r=>r.usual&&has(r,pair()[0])!==has(r,pair()[1]));
+   if(diff){$("scene").value=g.id;questions();refresh(true,diff.id);return}
+ }
+ $("stats").textContent+="　この条件では差がありません。"
+}
+function totals(){
+ const table=$("totals"),g=scene(),all=intervals.filter(r=>r.usual);
+ table.replaceChildren();
+ for(const k of methods){
+  const tr=E("tr");if(pair().includes(k))tr.className="focus";
+  const countM=m=>count(all,v=>once(v,k,m)===1);
+  const n=count(all,v=>v.visible.every(f=>f.r[k].state!=="ok"));
+  const tally=caption(k)?["―","―","―","―","―"]:[all.length,n,countM("position"),countM("named"),countM("edge")];
+  const answers=Object.values(g.questions).map(q=>q.answers[k]).filter(q=>q.gate==="ready");
+  for(const s of [k,...tally,count(g.frames,f=>f.r[k].state==="ok")+" / 36",caption(k)?"―":answers.length+" / 10",answers.length?count(answers,q=>q.strict===1):"―"])tr.append(E("td",s));
+  table.append(tr)
+ }
+}
+function outline(svg,box,color,width,dash="",title=""){
+ const el=document.createElementNS(svg.namespaceURI,"rect"),[l,t,r,b]=box;
+ for(const [name,val]of Object.entries({x:l*1280,y:t*840,width:(r-l)*1280,height:(b-t)*840,stroke:color,
+    fill:"none","stroke-width":width,"stroke-dasharray":dash||"none","vector-effect":"non-scaling-stroke"}))el.setAttribute(name,val);
+ if(title){const tip=document.createElementNS(svg.namespaceURI,"title");tip.textContent=title;el.append(tip)}
+ svg.append(el);
+}
+function pane(root,k,f,key){
+ const z=f.r[k],target=f.gold[key],pick=z.m[key],isCap=caption(k);
+ root.replaceChildren();
+ const head=E("div",null,"line align");
+ head.append(E("h2",k+"　"+names[k]),E("span",status[z.state]||z.state,"pill"));root.append(head);
+ const fig=E("div",null,"scene"),img=E("img");
+ img.alt=scene().title+" "+time(f.ms)+" の合成図";img.src="data:image/png;base64,"+f.png;
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 1280 840");
+ fig.append(img,svg);root.append(fig);
+ if($("all").checked)for(const [key,n]of Object.entries(z.n))outline(svg,n[2],"#4876ab",1.4,"3 3",key+" "+n[0]);
+ if(target){
+   outline(svg,target[2],"#073833",4);outline(svg,target[2],"#12e9aa",2,"","台本 "+target[0]);
+ }
+ if(pick){
+   const n=z.n[pick[0]];
+   outline(svg,n[2],"#360f00",5,"8 4");outline(svg,n[2],"#ff8d20",3,"8 4",pick[0]+" "+n[0]);
+ }
+ const top=E("p");
+ if(!target)top.textContent="このコマで物品は見えていません。";
+ else if(z.state!=="ok")top.textContent="処理結果を採点に使えません。";
+ else if(isCap)top.textContent="説明文には物品の枠がありません。";
+ else if(pick){
+   const n=z.n[pick[0]];
+   top.textContent="緑の正解枠と対応　"+pick[0]+" 「"+n[0]+"」　IoU "+pick[1].toFixed(3)+"　名前 "+(pick[2]?"一致":"不一致");
+   if(target[3])top.append(E("br"),document.createTextNode("親 "+(pick[4]?"にも枠が対応":"の枠は未対応")+"　関係 "+(pick[3]?"一致":"不一致")));
+ }else top.textContent="緑の正解枠に対応する候補なし。";
+ root.append(top);
+ if(isCap&&z.text)root.append(E("p",z.text,"captionText"));
+ if(!isCap)root.append(E("small","物体 "+Object.keys(z.n).length+"件 ／ 関係 "+z.e.length+"件　緑の実線が正解、橙の破線が予測"));
+ const note=E("details");note.append(E("summary","出力と根拠コマ"));
+ if(target&&target[3])note.append(E("p","台本　"+target[0]+" "+target[4]+" "+(f.gold[target[3]]?.[0]||target[3])));
+ for(const [id,n] of Object.entries(z.n))note.append(E("p",id+"　"+n[0]+"　"+n[1]));
+ for(const edge of z.e)note.append(E("p",edge.join(" ")));
+ note.append(E("code",f.id+"　SHA-256 "+f.source),E("br"),E("code",z.path||"保存した応答なし"));
+ if(D.phases[k]!=="D")note.append(E("p","応答記録　"+D.phases[k]+"/responses.jsonl.gz　"+(z.attempt==="-"?"未呼び出し":z.attempt+"　"+z.sec+"秒")));
+ root.append(note)
+}
+function render(){
+ const r=row(), f=r.frames[selected],[a,b]=pair(),strip=$("strip");
+ $("headline").textContent=scene().title+"　"+(r.t+1)+"回目　"+r.name;
+ $("when").textContent=(selected+1)+"/12　"+time(f.ms);
+ strip.replaceChildren();
+ for(const [i,z] of r.frames.entries()){
+   const t=E("button",time(z.ms).replace("秒",""));t.setAttribute("aria-pressed",String(i===selected));
+   for(const k of [a,b]){const cls=cell(z,r.key,k);t.append(E("span",glyph[cls],cls))}
+   t.onclick=()=>{selected=i;render();strip.children[i].focus({preventScroll:true})};
+   strip.append(t)
+ }
+ pane($("paneL"),a,f,r.key);pane($("paneR"),b,f,r.key);answer(f)
+}
+function questions(){
+ const q=$("query");q.replaceChildren();
+ for(const [id,r] of Object.entries(scene().questions))q.append(opt(id,time(r.ms)+"　"+r.text));
+}
+function answer(f){
+ const id=$("query").value,q=scene().questions[id];
+ $("notice").textContent=id+"　正解状態　"+(state[q.expected]||q.expected)+"　"+
+  (q.ms===f.ms?"質問の締め切りと同じコマです。":f.ms>q.ms?"上のコマは質問より後です。ここでの回答には使っていません。":"上のコマは質問より前です。");
+ $("notice").className=q.ms===f.ms?"":"warn";
+ for(const [i,k]of pair().entries()){
+  const m=q.answers[k],root=$(i?"ansR":"ansL");root.replaceChildren();
+  const label=m.gate==="ready"?(m.strict?"厳密一致":"厳密不一致"):m.gate==="caption_only"?"説明だけで採点対象外":"必要な出力がなく採点不可";
+  root.append(E("h3",k+"　"+label));
+  if(m.gate==="ready"){
+    let line="応答　"+(state[m.state]||m.state);
+    if(m.top3!=="-")line+="　上位3件内　"+(m.top3?"一致":"なし");
+    if(m.tp!=="-")line+="　正しく列挙 "+m.tp+"　余分 "+m.fp+"　不足 "+m.fn;
+    root.append(E("p",line))
+  }
+  root.append(E("small",m.gate+"　"+m.diagnosis+(m.limitation!=="-"?"　"+(limitation[m.limitation]||m.limitation):"")))
+ }
+}
+function jump(){
+ const q=scene().questions[$("query").value],idx=scene().frames.findIndex(f=>f.ms===q.ms);
+ const newId=Math.floor(idx/12)+"|"+row().key;
+ $("pick").value=newId;selected=idx%12;render()
+}
+function download(){
+ const data=[["method","scene","object","name","unit","frame","ms","score","scope","displayed","status","valid","seen","matched_node","iou","named","edge","attempt"]];
+ const g=scene();
+ for(const v of intervals)for(const f of v.frames)for(const k of pair()){
+   const r=f.r[k],x=r.m[v.key];
+   data.push([k,g.id,v.key,v.name,g.id+"_t"+v.t+"."+v.key.split(".")[1],f.id,f.ms,$("metric").value,$("joint").value,cell(f,v.key,k),r.state,
+              Number(r.state==="ok"),Number(!!f.gold[v.key]),x?.[0]??"-",x?.[1]??"-",x?.[2]??"-",x?.[3]??"-",r.attempt])
+ }
+ const clean=s=>{const t=String(s).replace(/[\t\r\n]+/g," ");return /^[=+@-]./.test(t)?"'"+t:t};
+ const blob=new Blob(["\ufeff"+data.map(r=>r.map(clean).join("\t")).join("\r\n")+"\r\n"],{type:"text/tab-separated-values;charset=utf-8"});
+ const a=E("a");a.download="scene-"+g.id+"-"+pair().join("-")+".tsv";
+ a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$("stage").textContent=phaseNames[D.stage]+"まで収録";
+for(const g of groups)$("scene").append(opt(g.id,g.id+"　"+g.title));
+for(const id of ["left","right"])for(const k of methods)$(id).append(opt(k,k+"　"+names[k]));
+[$("left").value,$("right").value]=defaultPair[D.stage];
+const anchor=new URLSearchParams(location.hash.slice(1));
+for(const name of ["scene","left","right","joint","metric"]){
+ if(Array.from($(name).options).some(o=>o.value===anchor.get(name)))$(name).value=anchor.get(name)
+}
+$("scene").onchange=()=>{questions();refresh(true)};
+for(const id of ["left","right","metric","joint"])$(id).onchange=()=>refresh();
+$("pick").onchange=()=>{chooseFrame();render()};
+$("all").onchange=render;
+$("swap").onclick=()=>{[$("left").value,$("right").value]=pair().reverse();refresh()};
+$("sample").onclick=sample;
+$("prev").onclick=()=>{selected=(selected+11)%12;render()};
+$("next").onclick=()=>{selected=(selected+1)%12;render()};
+$("jump").onclick=jump;$("query").onchange=render;$("export").onclick=download;
+questions();
+if(Object.hasOwn(scene().questions,anchor.get("q")))$("query").value=anchor.get("q");
+refresh(true,anchor.get("unit"));
+if(Object.hasOwn(scene().questions,anchor.get("q")))jump();
+</script></body></html>
