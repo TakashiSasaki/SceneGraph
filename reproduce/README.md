@@ -118,6 +118,10 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 
 [16方式の比較](inventory/box-history/README.md) ／ [1,280通りの順位](inventory/box-history/SEARCH.md) ／ [応答と前段失敗](inventory/box-history/service/README.md) ／ [元の動画から照合・再推論する](BOX_HISTORY.md)
 
+## 静止画38枚でDINOの候補をQwen・Gemmaで再判定する
+
+[8条件での候補の採否](inventory/public-stills/refine/README.md) ／ [23方式の比較](inventory/public-stills/refine/PAIRS.md) ／ [処理時間](inventory/public-stills/refine/service/README.md) ／ [元画像から照合・再推論する](REFINED_STILLS.md)
+
 ## 撮影途中の質問を再現する
 
 [全14本・98試行の比較](inventory/deadlines/README.md)では、途中の延べ420問を比較し、終端を含む15,680件の順位を再現できます。[追試手順](DEADLINE_ALL.md)には、同じ切り出しの再計算と順位の関係も含めました。

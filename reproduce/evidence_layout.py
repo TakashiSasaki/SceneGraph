@@ -7,6 +7,7 @@ NESTED_RECORD = (
     r"servers/[QG]-[a-f0-9]{12}/(?:(?:start|stop|ready|props)\.json|server\.log)|"
     r"raw/([a-f0-9]{2})/\1[a-f0-9]{30}/(?:input\.json|output\.json|response\.bin|raw\.npz))"
 )
+FINAL_STILLS = ".local/recognition-full-016/runs/"
 RECOGNITION = ".local/recognition-016/runs/"
 RECOGNITION_FILES = (
     r"(?:box-(?:anchor|k2)-v1/trajectory\.json|"
@@ -236,7 +237,7 @@ ALLOWED = (
     *AUX_DIRS,
     BOX_ENCODER, CUT_RECHECK, *DEADLINE_ROOTS, *RGB_CLIPS, K2_STAGE,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
-    RECOGNITION,
+    FINAL_STILLS, RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",
     ".local/data/household016/sources/LICENSE", ".local/data/household016/sources/YCB_LICENSE.txt",
     "experiments/016/perception_eval/.local/runs/interactions-solo-v1/",

@@ -42,6 +42,8 @@
 
 2026年12月27日、[箱を撮影した60枚の16方式と検索順位](releases/evidence-box-history-20261227.md)を追加。全34リリースの177 ZIPは19,709,682,990バイトです。索引1,558,904件の重複2,936件を除くと1,555,968ファイル、43,814,899,427バイトになります。
 
+2026年12月27日、[静止画38枚の再判定と23方式の検索](releases/evidence-refined-stills-20261227.md)を追加。全35リリースの180 ZIPは19,729,717,884バイトです。索引1,560,810件の重複2,936件を除くと1,557,874ファイル、43,843,565,569バイトになります。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -93,6 +95,7 @@
 |撮影途中のコマ選びとCPUでの再計算|[evidence-deadline-first-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|`deadline-cpu-first` と `deadline-recheck`|[全順位、原画、生配列を照合](DEADLINES.md)|
 |動画14本で各時点に撮影済みの画像を選び直す|[evidence-deadlines-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|`deadline-cpu-tum` と `deadline-cpu-ego`、`dispatch-458-461`|[全98試行を復元し、ベクトルの再利用も検算](DEADLINE_ALL.md)|
 |同じ箱の60枚に対する単体と併用の認識・検索|[evidence-box-history-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-box-history-20261227)|`016-snapshot-box-k2-v1` とログ、`016-box-search`、`dispatch-462-466`|[原画・推論の復元と別試行](BOX_HISTORY.md)|
+|静止画38枚での単体と併用の認識・検索|[evidence-refined-stills-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-refined-stills-20261227)|`016-final-public-v1` とログ、`dispatch-467-467`|[原画・推論の復元と別試行](REFINED_STILLS.md)|
 
 ## 最初に1枚を試す
 

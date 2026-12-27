@@ -11,6 +11,7 @@ from tum_lookup import check,read_rows,unique,tsv,write_or_verify
 
 PROFILES={
     "box-k2-v1":("box-history","recognition-016",60,9,0),
+    "public-v1":("public-stills/refine","recognition-full-016",38,38,232),
 }
 
 
@@ -109,8 +110,13 @@ def profiles(name,all_tasks,answers,data,expected,decode=False,prefix=False):
 def tables(name,decode=False,prefix=False):
     root,here,_,requirements=locations(name)
     tasks,records=ev.block(here,decode)
-    return profiles(name,tasks,unique(records,"run","task"),read_rows(root,"predictions"),
-                    requirements,decode,prefix)
+    data=read_rows(root,"predictions")
+    if name=="public-v1":
+        # Only new refinements are repeated in the photo report. Pin the old eight methods.
+        from still_refine import inputs,validated
+        data=inputs()+data
+        validated(data)
+    return profiles(name,tasks,unique(records,"run","task"),data,requirements,decode,prefix)
 
 
 if __name__=="__main__":

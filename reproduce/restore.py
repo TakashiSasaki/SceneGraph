@@ -15,7 +15,7 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 from evidence_layout import (BOX_ENCODER, CUT_RECHECK, CUT_CONTROL, CUT_VERIFIED_FILES,
                              DEADLINE_ROOTS, DEADLINE_FILES, RGB_CLIPS, K2_STAGE, K2_FILES, STAGE_SEARCH, STAGE_SEARCH_FILES, CHECKPOINT, CHECKPOINT_FILES, DEMO, DEMO_FILES, FIXTURE_MOVIE,
-                             ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
+                             ALLOWED, AUX_DIRS, AUX_RECORD, AUX_RECIPE, REQUERY_CLIPS, LOOKUP_FILES, FINAL_STILLS, RECOGNITION, RECOGNITION_FILES, RENDER_VIEWS,
                              NESTED_FRAMES, NESTED_RECORD, NESTED_RUN)
 
 HERE = Path(__file__).resolve().parent
@@ -145,6 +145,10 @@ def destination(root, name):
         require(name in RENDER_VIEWS,"unexpected view attachment")
     if name.startswith(LOOKUP_FILES):
         require(name in LOOKUP_FILES,"unexpected household output")
+    if name.startswith(FINAL_STILLS):
+        rel=name[len(FINAL_STILLS):]
+        require(rel.startswith("public-v1/") and re.fullmatch(RECOGNITION_FILES,rel),
+                "unexpected full still recognition file")
     if name.startswith(RECOGNITION):
         require(re.fullmatch(RECOGNITION_FILES,name[len(RECOGNITION):]),"unexpected recognition file")
     if name.startswith(".local/cpu-still/"):
