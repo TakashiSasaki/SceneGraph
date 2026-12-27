@@ -15,6 +15,9 @@ HISTORY = ("pilot failure base follow bbox overlap qsize crop yesno wording with
            "no-count three pipelines test panel").split()
 SINGLE = "method condition models count both hit forward_only reverse_only bidirectional edges failed empty"
 FILTERS = {
+    "server-load": ({}, "duration sessions total_s ready_s startup_pct median_ready_s slowest_s"),
+    "gpu-use": (dict(device="GPU"), "model sessions sampled samples mean_gpu zero_gpu high_gpu max_gap_s"),
+    "handover": ({}, "group pairs median_s under_5s longest_s sampled samples stage_d"),
     "box-60": (dict(condition="R2-geo",first="eight",second="all"),
                "text state_a state_b response seen_a seen_b delta_ms name_a name_b"),
     "cut-time": (dict(condition="R2-geo",level="I4",ranker="fusion"),

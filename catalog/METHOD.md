@@ -256,6 +256,7 @@ python -B -X utf8 catalog/build.py --check --current
 # 新しい公開データを含むZIP一式がある場合。--write を外すと照合だけ
 python -B -X utf8 catalog/capture.py --archives .local/evidence --hash-zips --write
 python -B -X utf8 catalog/journal_check.py --archives .local/evidence --write
+python -B -X utf8 catalog/server_capture.py --archives .local/evidence --write
 python -B -X utf8 catalog/record_proof.py --archives .local/evidence --write
 # 元の実行端末で、手元の実行状態も更新したい場合だけ
 python -B -X utf8 catalog/capture.py --local --write
@@ -271,6 +272,7 @@ python -B -X utf8 catalog/build.py --check --current
 
 ~~~powershell
 python -B -S -X utf8 catalog/journal_check.py --archives .local/downloads --hash-zips
+python -B -S -X utf8 catalog/server_capture.py --archives .local/downloads --hash-zips
 ~~~
 
 [検算コード](journal_check.py)が索引のハッシュ、参照したタスク・試行ファイルの長さとハッシュ、イベントの連番を照合します。集計ファイルが指すイベント数までのタスク状態と出力内訳を再構成し、その後も最後のイベントまで読みます。完了と再利用の記録は、選択した試行の開始・終了、元タスク、結果を確認します。途中で終わった試行には時間を補いません。[終端の記録](src/journal_ends.tsv)と[工程ごとの原表](src/journal_stages.tsv)に、配布ファイルや実行の設定を[対応付け](journal_index.py)ています。
@@ -292,3 +294,20 @@ python -B -X utf8 catalog/queue_capture.py --archives .local/evidence
 ~~~
 
 公開ログを追加したときは、保守者が `capture.py --archives` で索引を更新した後に上のコマンドに `--write` を付けます。新しいプログラムがどの問いにも該当しない場合や、複数の分類に当てはまる場合は、対応規則を直してからカタログを更新します。
+
+## サーバーの起動待ち、応答中のGPU使用率、交代の間隔を調べる
+
+[起動記録の比較](servers.md)は実験015と016で公開されたQwen・Gemmaの起動単位の集計です。起動時刻をそろえて選ぶには [servers.tsv](servers.tsv) の `start` と `stop` を使います。時刻は UTC、`ready_us` と `service_us` はマイクロ秒です。実行の長さ別の集計は、[箱の8枚までの固定範囲](../reproduce/inventory/server-times/README.md)と[公開済みの範囲全体](server-bands.tsv)を区別してください。
+
+~~~powershell
+python -B -X utf8 catalog/query.py --example server-load
+python -B -X utf8 catalog/query.py --example gpu-use
+python -B -X utf8 catalog/query.py --example handover
+python -B -X utf8 catalog/query.py servers --where name=box-anchor-v1 --columns family,stage,server_s,ready_s,startup_pct,samples,mean_gpu
+python -B -X utf8 catalog/query.py server-gaps --where group=same_run_switch --limit 5
+python -B -X utf8 catalog/query.py gpu-readings --where part=between --where stage=D --limit 5
+~~~
+
+- `server_capture.py` は許可したアーカイブの索引と、起動時刻、受付開始、停止時刻、GPU観測ログのハッシュを検査します。`--hash-zips` を使うと各ZIPを丸ごと照合します。
+- 同じ設定の古い公開版に含まれる起動は、IDと開始・受付・停止の各内容を照合して最新の登録と1回だけ対応付けます。GPU観測は同じ登録で同じ時刻の重複を除きます。全体の分類は [server-parts.tsv](server-parts.tsv)、対応するログは [GPU記録別](src/server_monitors.tsv)と[行番号別](src/server_segments.tsv)です。異なる登録で同時に採取した標本は別の観測として残します。
+- `serving` は同じ登録の受付から停止まで、`startup` は同じ登録のプロセス開始記録から受付前まで、末尾の `-other` は同時期に別の登録が採取した標本です。`between` はGPU設定の停止後から次の起動前、`outside` は最初の起動前か最後の停止後です。全体の使用率は観測の頻度に影響されます。観測がない欄の `-` を数値の0で補完しないでください。

@@ -589,6 +589,66 @@ class Catalog(unittest.TestCase):
         self.assertTrue(any(r["measured"]<r["ends"] for r in self.d["timings"]))
         self.assertIn("未計測",self.out["journals.md"].decode())
 
+    def test_server_windows_and_overlap(self):
+        import server_index as s
+        rows = self.d["servers"]
+        snap = s.baseline(self.d)
+        self.assertEqual(len({r["server"]for r in rows}),len(rows))
+        self.assertEqual(sum(r["copies"]for r in rows),len(source("server_windows")))
+        self.assertEqual(sum(r["sessions"]for r in snap["duration.tsv"]),268)
+        self.assertEqual(sum(r["sampled"]for r in snap["duration.tsv"]),207)
+        self.assertEqual(snap["total.tsv"][0]["samples"],176962)
+        self.assertEqual(snap["total.tsv"][0]["mean_gpu"],"87.174")
+        self.assertEqual(snap["total.tsv"][0]["startup_pct"],"0.1552")
+        self.assertEqual(sum(r["samples"]for r in self.d["server_parts"]),
+                         sum(int(r["kept"])for r in source("server_monitors")))
+        self.assertEqual(sum(r["samples"]for r in rows if r["device"]=="GPU"),
+                         next(x["samples"] for x in self.d["server_parts"] if x["part"]=="serving"))
+        self.assertTrue(all(r["mean_gpu"]=="-" and r["zero_gpu"]=="-"for r in rows if not r["samples"]))
+        self.assertIn("未測定",self.out["servers.md"].decode())
+
+    def test_server_gaps_and_cutoffs(self):
+        import server_index as s
+        live = [r for r in self.d["servers"] if r["device"]=="GPU"]
+        gaps = self.d["server_gaps"]
+        self.assertEqual([(a["server"],b["server"])for a,b in zip(live,live[1:])],
+                         [(r["before"],r["after"])for r in gaps])
+        self.assertTrue(all(r["gap_us"]>=0 for r in gaps))
+        self.assertEqual(sum(r["samples"]for r in gaps),
+                         next(x["samples"] for x in self.d["server_parts"] if x["part"]=="between"))
+        self.assertEqual(len(gaps),sum(r["pairs"]for r in self.d["server_transitions"]))
+        for v,key in [(59999999,0),(60000000,1),(600000000,2),(3600000000,3)]:
+            self.assertEqual(s.band(dict(ready_us=10,service_us=v-10)),s.BANDS[key])
+        self.assertEqual(s.ratio(0,0),"-")
+
+    def test_gpu_capture_boundaries(self):
+        from server_capture import stamp, sample_rows, samples
+        at = lambda n:f"2026-12-27T00:00:{n:02d}+00:00"
+        def line(n,gpu):
+            return (json.dumps(dict(run_id="cam",utc=at(n),fields=["MiB","percent","C"],
+                                    values=f"321, {gpu}, 48",stage="verifyQ"))+"\n").encode()
+        seq=sample_rows(line(1,66)+line(2,0)+line(7,92)+line(10,88),"cam")
+        part=samples(seq,stamp(at(2)),stamp(at(7)))
+        self.assertEqual((part["samples"],part["zero_gpu"],part["high_gpu"]),(2,1,1))
+        self.assertEqual(part["max_gap_us"],5000000)
+        self.assertEqual(samples(seq,stamp(at(3)),stamp(at(5)))["zero_gpu"],"-")
+        for value in (line(1,101),line(3,9)[:-1],line(2,0)+line(1,4)):
+            with self.assertRaises(ValueError):
+                sample_rows(value,"cam")
+
+    def test_server_drift_rejected(self):
+        import server_index as s
+        cases = (("server_segments","samples","1111111"),("server_windows","ready_us","0"),
+                 ("server_monitors","kept","1111111"))
+        for table,key,wrong in cases:
+            def corrupted(name):
+                raw=source(name)
+                if name==table:
+                    raw[0][key]=wrong
+                return raw
+            with self.subTest(table=table),self.assertRaises(ValueError):
+                s.collect(corrupted,{r["package"]for r in source("archive_indices")},self.d["journals"])
+
     def test_journal_checks(self):
         from journal_check import analyze, timing
         s = dict(run_id="test",events=1,logical_tasks=1,states={"pending":1},

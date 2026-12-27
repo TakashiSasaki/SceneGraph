@@ -57,6 +57,9 @@ cut-ties	table	reproduce/inventory/deadlines/first/pooled.tsv	4	親を推定し�
 sampling	report	frames-L9	5	コマの抽出法と検索への影響	採用枚数、検出候補、追跡ID、親の数、候補が出た質問を比較する。同じ質問で候補があることと実際の所在が合うことを分ける。
 grid	table	experiments/016/scope_grid/registration/design.tsv	72	同じ6枚を使う条件の組み合わせ	行をmodel、tiles、max_depth、box、modeで区別する。framesは条件ごとの対象枚数で、各行の合算は固有画像数にならない。reusedで再使用を確認する。
 generalize	report	test-L13	4	開発40枚と別の60枚の対応差	同じ候補変更について増減の向きが別の画像群でも同じかを確認し、独立側の増減内訳と区間も示す。収納用品と動画はそれぞれの独立群で調べる。
+server-load	table	reproduce/inventory/server-times/duration.tsv	4	GPU設定の実行を長さで分けた4区分	ready_s は受付開始までの累計秒、startup_pct は稼働時間の合計に対する比率。0から1分未満、1〜10分未満、10分〜1時間未満、1時間以上の順。
+gpu-use	table	reproduce/inventory/server-times/model.tsv	2	GPU設定でのQwenとGemmaの2行	sampled は標本がある起動数、samples は標本数。max_gap_s は測れた起動内で、受付開始と停止の境界も含めた最長間隔。
+handover	table	reproduce/inventory/server-times/transitions.tsv	4	隣接するGPU設定の2起動を、登録とモデルの変更で分類	same_run は同じ登録、new_run は登録が異なる。switch はモデルが変わる。stage_d は工程 D で採取した標本数。
 detector-load	table	reproduce/inventory/k2-detection/timing.tsv	4	主要2試行と締切用の追加2試行の計算時間	秒単位。job_s は起動から終了、stage_s は検出段階、load_s は検出器の読み込み。gpu_zero は使用率0%の標本数。
 encoder-load	table	reproduce/inventory/deadlines/first/cost.tsv	14	机2本の各7試行	バッチ数、延べ画像入力、モデルごとの起動回数と秒数を比較。割合は全要求時間で重み付けする。
 encoder-repeat	table	reproduce/inventory/deadlines/repeat.tsv	2	同じ箱の質問時刻を固定した2試行	バッチ、文、画像の数を確認してからベクトルの一致、全順位と先頭の一致を比べる。実行記録のハッシュは別。

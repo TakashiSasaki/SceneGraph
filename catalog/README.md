@@ -1,10 +1,10 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**66の問い**を起点に **188項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**69の問い**を起点に **189項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
-**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
+**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
 
 [動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)
 
@@ -116,6 +116,9 @@
 |---|---|---|
 |[何を総当たりしていて、独立の試行はいくつか](questions.md#grid)|[追試・追加分析 グリッドサーチの組み合わせ数と実処理数](../reproduce/inventory/WORKLOAD.md) ／ [原表・資料](../reproduce/inventory/budget-20261226-1302.json)|C02は2モデル×初回分割2通り×再分割3段階×各6方式で72条件。6枚で432件のグラフ処理。|
 |[別の写真でも再現する効果はどれか](questions.md#generalize)|[実験015 独立60枚で DINO の候補置換と追加を検証](../experiments/015/replication/INDEPENDENT.md) ／ [原表・資料](../experiments/015/replication/reports/test/contrasts.tsv)|015独立60枚、016収納用品の別60枚、WISDOM別20配置、別25動画を使い分ける。|
+|[QwenとGemmaのモデル起動待ちは、長い実験のどれくらいを占めるか](questions.md#server-load)|[追試・追加分析 QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](../reproduce/inventory/server-times/README.md) ／ [原表・資料](../reproduce/inventory/server-times/duration.tsv)|箱の8枚の処理までのGPU設定268起動で待ち時間の割合は0.1552%。1分未満の53回では13.0862%、1時間以上の35回では0.0274%。|
+|[GPUは推論中にどれくらい使われ、どこに観測の空白があるか](questions.md#gpu-use)|[追試・追加分析 QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](../reproduce/inventory/server-times/README.md) ／ [原表・資料](../reproduce/inventory/server-times/duration.tsv)|GPU設定268起動のうち207回で受付開始後の176,962標本があり、平均87.174%。0%は518標本、記録のない61起動は集計から除外。|
+|[QwenとGemmaを交代するとき、次の起動までどれくらい間が空くか](questions.md#handover)|[追試・追加分析 QwenとGemmaの起動待ち、観測したGPU使用率と交代の間隔](../reproduce/inventory/server-times/README.md) ／ [原表・資料](../reproduce/inventory/server-times/duration.tsv)|同じ登録で交代した98区間の中央値は0.061秒で73区間が5秒未満。全267区間のうち85区間でGPU標本があり、検出工程も記録された。|
 |[長い動画のDINO処理はモデルの読み直しで遅くなっているか](questions.md#detector-load)|[追試・追加分析 検出11,385回を再構成し、読み込みと実行時間を切り分ける](../reproduce/K2.md) ／ [原表・資料](../reproduce/inventory/k2-detection/timing.tsv)|TUM 1,185枚のジョブは36分7秒。読み込みは1回で1.72秒。GPU使用率は約5秒ごとに417標本、平均60.9%で0%が18標本。|
 |[各時刻でのCPUの検索計算は重みの読み込みに時間を使ったか](questions.md#encoder-load)|[追試・追加分析 動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](../reproduce/DEADLINES.md) ／ [原表・資料](../reproduce/inventory/deadlines/repeat.tsv)|机2本・14試行の要求時間の合計に占めるE5とSigLIPの読み込みは約1.92%。|
 |[保存済みの検索順位をCPUで最初から符号化し直して再現できるか](questions.md#encoder-repeat)|[追試・追加分析 動画の質問時点をそろえ、符号化の読み込み時間と再計算結果を検査する](../reproduce/DEADLINES.md) ／ [原表・資料](../reproduce/inventory/deadlines/repeat.tsv)|箱の4.741秒時点の2条件で、132ベクトルと320列の全順序が一致した。|
@@ -147,11 +150,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,416|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|50|114|845|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,465|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|51|115|850|
 
 ## 収録範囲
 
-[収録した版 82893efd](https://github.com/TakashiSasaki/SceneGraph/tree/82893efd6d9e672c662c9bced71241e86e3794e8) の `experiments/` と `reproduce/` の全 32,061 ファイル、うち 594 文書。[分析用の表・資料](tables.tsv)は 637 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 c53ef69d](https://github.com/TakashiSasaki/SceneGraph/tree/c53ef69ddf8c49dfef354eeb7a37ba2bf6cf2447) の `experiments/` と `reproduce/` の全 32,115 ファイル、うち 595 文書。[分析用の表・資料](tables.tsv)は 641 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

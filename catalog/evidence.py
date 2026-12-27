@@ -22,6 +22,7 @@ import examples
 import basis
 import ledgers
 import journal_index
+import server_index
 import queue_index
 import report_tables
 from capture import HERE, ROOT
@@ -474,6 +475,8 @@ def make(rev, fetch=False):
     result.update(early_benchmark.collect(files, blobs, trial_links, studies))
     result.update(record_index.collect(runs,packages))
     result.update(journal_index.collect(runs, source, assets['files'].keys()))
+    result.update(server_index.collect(source,assets["files"].keys(),result["journals"]))
+    server_index.verify(result,blobs)
     result.update(queue_index.collect(blobs,source,assets["files"],result["questions"],studies))
     result.update(lineage.attach(trial_links, assets['files'].keys(), result['scores'], blobs))
     return result

@@ -17,6 +17,9 @@ from evidence import HERE, ROOT, LEDGER, compact, source
 COLLECTIONS = {
     "queue":"queue.tsv", "queue-groups":"queue-groups.tsv",
     "queue-attempts":"queue-attempts.tsv", "queue-events":"queue-events.tsv",
+    "servers": "servers.tsv", "server-gaps": "server-gaps.tsv", "server-bands": "server-bands.tsv",
+    "server-parts": "server-parts.tsv", "server-transitions": "server-transitions.tsv",
+    "gpu-readings":"src/server_segments.tsv", "gpu-files":"src/server_monitors.tsv",
     "journals": "journals.tsv", "timings": "timings.tsv",
     "latest-runs": "latest-runs.tsv", "auxiliary": "src/archive_other.tsv",
     "examples": "examples.tsv", "example-rows": "example-rows.tsv.gz",

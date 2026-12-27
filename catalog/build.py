@@ -14,6 +14,7 @@ import condition_index
 import early_benchmark
 import examples
 import journal_index
+import server_index
 import queue_index
 import report_tables
 from capture import HERE, tsv
@@ -72,7 +73,7 @@ def overview(d, studies):
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
         "**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
-        "[実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
+        "[実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
         "同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)", "",
@@ -337,6 +338,8 @@ def guide(d, studies):
             lines += ["[原図と矢印で物品と収納先を確認する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/diagrams/view.html) "
                       "／ [台本と枠の対応](../reproduce/inventory/diagrams/README.md)", ""]
+        if q["id"] in {"gpu-use","server-load","handover","cost","encoder-load","detector-load"}:
+            lines += ["[最新のモデル起動時間、GPU標本と観測できない区間](servers.md) ／ [各起動の時刻・元データ](servers.tsv)", ""]
         if q["id"] in {"cost","grid","gaps"}:
             lines += ["[集計後の変化と、時間を使った工程を確認する](journals.md)", ""]
         if q["id"] == "sampling":
@@ -905,6 +908,9 @@ def generate(d):
     doc("examples.md", example_page(d))
     doc("versions.md", version_page(d))
     doc("journals.md", journal_index.page(d))
+    doc("servers.md", server_index.page(d))
+    for k in ("servers","server_bands","server_gaps","server_parts","server_transitions"):
+        files[k.replace("_","-")+".tsv"] = table(d[k])
     doc("queue.md",queue_index.page(d,studies,clean,study_link))
     for key in ("queue","queue_groups","queue_attempts","queue_events"):
         files[key.replace("_","-")+".tsv"] = table(d[key])
@@ -954,7 +960,8 @@ def generate(d):
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
     view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows", "trial_links",
                  "early", "descriptions", "scores", "missing_sources", "pair_counts",
-                 "record_images", "record_files", *graph_sets)}
+                 "record_images", "record_files", "server_gaps", *graph_sets)}
+    view["servers"] = server_index.browser(d["servers"])
     view.update(exampleCells=examples.for_browser(d['example_rows']),
                 reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,
                 fileCount=len(d["files"]), ledger=LEDGER)
