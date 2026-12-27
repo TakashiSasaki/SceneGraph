@@ -114,6 +114,17 @@ def selection(rule, question, d, blobs, reports, cells):
         return *panel(d,ref), "catalog/unique-answers.tsv", ("所在の設問のみ、重複した検出4条件を除外。found は物品が1位、found3 は上位3件、"
                 "guide は案内あり、first は直接の相手と関係が一致、full は指定経路の一致。"
                 "実写は指定区間を照合し、要確認の案内は needs_review に残す。")
+    if mode=="inventory":
+        if key=="inventory-edge" and ref=="inventory-items.tsv.gz":
+            data=[r for r in d["inventory_items"]if r["question"]=="p05-list" and r["condition"]=="R3-Q"]
+            keys="member pred_member pred_anchor reason forward reverse other"
+            return *subset(data,keys),"catalog/"+ref,"p05-list、R3-Q、参照枠に対する一致を確認"
+        if key=="contents"and ref=="inventory-questions.tsv":
+            keys="question medium cases graph_fail anchor_miss answered empty expected both linked reverse_only"
+            return *subset(d["inventory_questions"],keys),"catalog/"+ref,"指定した10問を各26方式で照合"
+        if key=="opaque"and ref=="opaque-summary.tsv":
+            keys="question cases no_graph anchor_missing no_claim claim"
+            return *subset(d["opaque_summary"],keys),"catalog/"+ref,"中身が見えない倉庫の容器2問"
     if mode=="history" and ref=="observations.tsv":
         notes = {r["study"]:r for r in d["observations"]}
         chosen = [notes[k] for k in HISTORY]

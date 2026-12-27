@@ -17,6 +17,9 @@ from evidence import HERE, ROOT, LEDGER, compact, source
 COLLECTIONS = {
     "queue":"queue.tsv", "queue-groups":"queue-groups.tsv",
     "queue-attempts":"queue-attempts.tsv", "queue-events":"queue-events.tsv",
+    "inventory-answers":"inventory-answers.tsv", "inventory-items":"inventory-items.tsv.gz",
+    "inventory-summary":"inventory-summary.tsv", "inventory-questions":"inventory-questions.tsv",
+    "inventory-methods":"inventory-methods.tsv", "opaque":"opaque.tsv", "opaque-summary":"opaque-summary.tsv",
     "servers": "servers.tsv", "server-gaps": "server-gaps.tsv", "server-bands": "server-bands.tsv",
     "server-parts": "server-parts.tsv", "server-transitions": "server-transitions.tsv",
     "gpu-readings":"src/server_segments.tsv", "gpu-files":"src/server_monitors.tsv",

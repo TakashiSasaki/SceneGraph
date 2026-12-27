@@ -311,3 +311,24 @@ python -B -X utf8 catalog/query.py gpu-readings --where part=between --where sta
 - `server_capture.py` は許可したアーカイブの索引と、起動時刻、受付開始、停止時刻、GPU観測ログのハッシュを検査します。`--hash-zips` を使うと各ZIPを丸ごと照合します。
 - 同じ設定の古い公開版に含まれる起動は、IDと開始・受付・停止の各内容を照合して最新の登録と1回だけ対応付けます。GPU観測は同じ登録で同じ時刻の重複を除きます。全体の分類は [server-parts.tsv](server-parts.tsv)、対応するログは [GPU記録別](src/server_monitors.tsv)と[行番号別](src/server_segments.tsv)です。異なる登録で同時に採取した標本は別の観測として残します。
 - `serving` は同じ登録の受付から停止まで、`startup` は同じ登録のプロセス開始記録から受付前まで、末尾の `-other` は同時期に別の登録が採取した標本です。`between` はGPU設定の停止後から次の起動前、`outside` は最初の起動前か最後の停止後です。全体の使用率は観測の頻度に影響されます。観測がない欄の `-` を数値の0で補完しないでください。
+
+## 直下の物品一覧と、閉じた箱への主張を調べる
+
+[収納先の判定を分解した表](inventory.md)は、[元の採点規則](../experiments/016/still_storage/metric.py)で保存した `objects.matched` の対応と生成した辺を使います。照合は画像、方式、設問、物品の組です。直下の物品に対する判定は枠の位置を基準とします。品名も一致したかを調べるには各原表の `typed` が別途必要です。
+
+~~~powershell
+python -B -X utf8 catalog/query.py --example contents
+python -B -X utf8 catalog/query.py --example inventory-edge
+python -B -X utf8 catalog/query.py --example opaque
+python -B -X utf8 catalog/query.py inventory-items --where question=p05-list --where condition=R3-Q --columns member,pred_member,pred_anchor,reason,reverse,other
+python -B -X utf8 catalog/query.py inventory-answers --where question=p18-list --where condition=R2-geo
+python -B -X utf8 catalog/query.py opaque --where question=p16-opaque --where reason=no_claim
+~~~
+
+[一覧明細](inventory-answers.tsv)の `path` と `line` が採点記録、`graph_path` と `graph_line` が元グラフのファイルと1始まりの行番号です。どちらも展開後の JSONL を指します。[1品ごとの接続](inventory-items.tsv.gz)は次の順に分類し、一つの品を1回だけ数えます。
+
+1. `no_graph` は打ち切りや前段失敗などでグラフを使えなかった対象です。
+2. `both_missing` は両方の枠がなく、`anchor_missing` は収納先、`member_missing` は物品の枠がありません。
+3. 両方があれば物品から指定収納先に辺があるものを `linked`、その向きの辺がなく逆向きにだけあるものを `reverse_only`、それもなく別の相手に向かうものを `other_parent`、残りを `unlinked` にします。複数あるときは `forward`、`reverse`、`other` の列に残します。
+
+集合F1は一覧を返した範囲での集計です。正しい接続が0件の場合と、回答が得られないため計算できない場合の `-` を区別します。実写の範囲外の物品や、内箱の中身はこの一覧の分母に含めません。

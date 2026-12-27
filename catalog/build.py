@@ -15,6 +15,7 @@ import early_benchmark
 import examples
 import journal_index
 import server_index
+import inventory_index
 import queue_index
 import report_tables
 from capture import HERE, tsv
@@ -72,7 +73,7 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [収納一覧と不明の内訳](inventory.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
@@ -96,6 +97,7 @@ def overview(d, studies):
         "- **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、"
         "対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。",
         "- **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。",
+        "- **箱と中身の一覧**　[収納先10問と閉じた箱2問](inventory.md)で、未生成、枠の見落とし、逆向きの関係、別の相手への接続を分けます。",
         "- **収納した物品**　[実写16枚と合成8枚](cases.md)で物品、直接の相手、指定した経路、一覧を分けます。"
         "原画での確認には[追試手順](../reproduce/cases/location/README.md)が使えます。",
         "- **過去の所在**　[別の公開動画25本](../experiments/016/perception_valid/RESULTS.md)で最後の目撃を、"
@@ -322,6 +324,8 @@ def guide(d, studies):
             lines += ["[静止画38枚で枠と順位を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/view.html) "
                       "／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)", ""]
+        if q["id"] in {"shelf","crowded","boxes","nested","warehouse","contents","inventory-edge","opaque","absent","guide"}:
+            lines += ["[中身の一覧と、見えない箱の判定を比べる](inventory.md) ／ [各物品の接続](inventory-items.tsv.gz)", ""]
         if q["id"] in {"box-60","anchor-count","boxes","single-history","add-frames"}:
             lines += ["[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/box-history/control/view.html) "
@@ -918,6 +922,10 @@ def generate(d):
     doc("observations.md", findings(d, studies))
     doc("reports.md", report_index(d, studies))
     doc("cases.md", case_page(d))
+    doc("inventory.md", inventory_index.page(d))
+    for k in ("inventory_answers","inventory_summary","inventory_questions","inventory_methods","opaque","opaque_summary"):
+        files[k.replace("_","-")+".tsv"] = table(d[k])
+    files["inventory-items.tsv.gz"]=zipped(table(d["inventory_items"]))
     doc("sampling.md", cohorts.sample_overview(d["sampling"]))
     doc("cohorts.md", cohorts.overview(d["cohorts"], d["overlap"], studies))
     for num in sorted({s["series"] for s in studies.values()}):
@@ -960,7 +968,8 @@ def generate(d):
     check(template.count("<!--DATA-->") == 1 and template.count("<!--PATHS-->") == 1, "HTML template")
     view = {k: v for k, v in d.items() if k not in ("files", "panel", "members", "report_rows", "example_rows", "trial_links",
                  "early", "descriptions", "scores", "missing_sources", "pair_counts",
-                 "record_images", "record_files", "server_gaps", *graph_sets)}
+                 "record_images", "record_files", "server_gaps", "inventory_answers", "inventory_summary", "inventory_items",
+                 "inventory_methods","inventory_questions","opaque","opaque_summary", *graph_sets)}
     view["servers"] = server_index.browser(d["servers"])
     view.update(exampleCells=examples.for_browser(d['example_rows']),
                 reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,

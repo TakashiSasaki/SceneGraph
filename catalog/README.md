@@ -1,10 +1,10 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**69の問い**を起点に **189項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**72の問い**を起点に **189項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
-**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
+**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [収納一覧と不明の内訳](inventory.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
 
 [動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)
 
@@ -17,6 +17,7 @@
 - **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。
 - **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。
 - **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。
+- **箱と中身の一覧**　[収納先10問と閉じた箱2問](inventory.md)で、未生成、枠の見落とし、逆向きの関係、別の相手への接続を分けます。
 - **収納した物品**　[実写16枚と合成8枚](cases.md)で物品、直接の相手、指定した経路、一覧を分けます。原画での確認には[追試手順](../reproduce/cases/location/README.md)が使えます。
 - **過去の所在**　[別の公開動画25本](../experiments/016/perception_valid/RESULTS.md)で最後の目撃を、[収納5収録](../reproduce/inventory/storage-v1/README.md)でその後の移動を調べます。
 
@@ -82,6 +83,9 @@
 
 |知りたいこと・比較の手順|最初の報告と原表|結果を読む手掛かり|
 |---|---|---|
+|[箱や棚の中身が一覧に出ないのは、どの段階で失敗したからか](questions.md#contents)|[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [原表・資料](../experiments/016/still_storage/reports/all/summary.tsv)|10問×26方式で延べ260件。生成失敗131件、生成後に収納先の枠なし46件。残る83件中49件は中身が0件。全物品の一致は0件。|
+|[物品と箱の枠が全部そろっても一覧が間違うのはなぜか](questions.md#inventory-edge)|[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [原表・資料](../experiments/016/still_storage/reports/all/summary.tsv)|実写 p05-list の R3-Q では、箱と12物品の位置がすべて合った。10件は箱から物品へ逆向き、2件は別の相手に向き、正しく一覧に載ったのは0件。|
+|[閉じたコンテナを見て中身を断定しなかったのか、容器自体を見逃したのか](questions.md#opaque)|[実験016 棚・箱・部屋・机・本棚・倉庫を含む静止画24枚の基本比較](../experiments/016/still_storage/BASE_RESULTS.md) ／ [原表・資料](../experiments/016/still_storage/reports/all/summary.tsv)|2問×26方式のうち、グラフ生成が成立しなかったのは24件、生成できても指定した容器を見つけられなかったのは26件。枠があって中身の主張なしは2件。|
 |[候補を複数提示すると正解が増えるか、誤案内が増えるか](questions.md#guide)|[追試・追加分析 物品の候補を1件から3件に増やす](../reproduce/cases/location/RESULTS.md) ／ [原表・資料](../reproduce/cases/location/trials.tsv)|実写16問で物品の候補を3件まで許すとQwenの直接の相手までの一致は2→5問。|
 |[1枚の写真で検出を増やすと「どこ」の1位は増えるか](questions.md#rank-photo)|[追試・追加分析 静止画38枚で検出枠と日本語の検索順位を照合する](../reproduce/inventory/public-stills/README.md) ／ [原表・資料](../reproduce/inventory/public-stills/view.html)|全景に4分割を足すと位置と名前が一致した枠は66→79。検索の1位一致は42問中21→16、順位を問わなければ23→26。|
 |[正例の枠が残っているのに「本」が26位になった理由は何か](questions.md#tie-order)|[追試・追加分析 静止画38枚で検出枠と日本語の検索順位を照合する](../reproduce/inventory/public-stills/README.md) ／ [原表・資料](../reproduce/inventory/public-stills/view.html)|1位から外れた6問とも、元の1位と同じ枠が先頭と同点で残っていた。本の例は27件が同点で、IDの文字順では26位、数値順では1位。|
@@ -150,11 +154,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,465|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,514|
 |[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|51|115|850|
 
 ## 収録範囲
 
-[収録した版 c53ef69d](https://github.com/TakashiSasaki/SceneGraph/tree/c53ef69ddf8c49dfef354eeb7a37ba2bf6cf2447) の `experiments/` と `reproduce/` の全 32,115 ファイル、うち 595 文書。[分析用の表・資料](tables.tsv)は 641 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 2a00d427](https://github.com/TakashiSasaki/SceneGraph/tree/2a00d4278b1423fa221ff3acf133f74606351bc8) の `experiments/` と `reproduce/` の全 32,164 ファイル、うち 595 文書。[分析用の表・資料](tables.tsv)は 641 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

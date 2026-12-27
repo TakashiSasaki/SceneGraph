@@ -22,6 +22,7 @@ import examples
 import basis
 import ledgers
 import journal_index
+import inventory_index
 import server_index
 import queue_index
 import report_tables
@@ -470,6 +471,7 @@ def make(rev, fetch=False):
                 revision=rev, panel=panel, questions=list(qs.values()), studies=list(studies.values()),
                 docs=docs, tables=meta, cases=cases, answers=details, runs=runs, packages=packages,
                 conditions=conditions, files=list(files.values()), extra_records=extra_records)
+    result.update(inventory_index.collect(result,blobs,BASE))
     result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
     basis.attach(result["questions"],result["examples"],source("basis"))
     result.update(early_benchmark.collect(files, blobs, trial_links, studies))

@@ -317,7 +317,7 @@ function key(x,t){
 const material = x=>x.medium==="real"?"実写":"合成";
 const scope = x=>x.source==="local"?"手元の集計":x.record_type==="events"?"公開・履歴":x.record_type==="seal"?"公開・完了記録":x.record_type==="registration"?"設定のみ":"公開ZIP";
 const norm = s=>String(s).normalize("NFKC").toLowerCase().replace(/[\s、。・＿_\-?？]/gu,"");
-const aliases = {"server-load":"GPU モデル 重み ロード 読込 起動待ち 速度 Gemma Qwen","gpu-use":"GPU 動いているか 稼働率 利用率 アイドル 使用率 監視 速度","handover":"GPU ロード 切り替え 交代 待機 中断 空白 遊休時間","box-60":"記録 枚数 動画 物探し キーボード モニター 椅子 本 箱 追跡 8枚 60枚 DINO","cut-time":"締切 動画 時点 未来 途中 机 箱 causal prefix","cut-shared":"選定 追加 変化 コマ 共有 途中 時刻","cut-ties":"SigLIP E5 順位統合 同順位 追跡","encoder-load":"起動 E5 SigLIP CPU 処理時間 読込","encoder-repeat":"SigLIP E5 追試 再計算 埋め込み ベクトル","single-history":"中央1枚 連続写真 動画 K2 机 箱 履歴 過去","add-frames":"K0 K1 K2 1fps 毎秒 変化の周辺 TUM 時間 検出","dino-floor":"しきい値 閾値 0.2 low cap 上位12件 K2 空","dino-parent":"幾何 包含 収納 K2 親子 箱 R2-geo","detector-load":"GPU 待機 速度 加熱 ロード 起動 時間 K2 DINO","diagram-items":"台本 模式図 棚 本棚 箱 倉庫 収納 194 正例 枠","diagram-arrow":"反転 逆転 矢印 白いアダプター 親子 方向 箱","ego-rank":"EgoViz SigLIP E5 RRF 80問 画像 文字","ego-route":"EgoViz 本 経路 11段 収納 連鎖","anchor-count":"EgoViz 時系列 間引き 保存 履歴 箱 anchor", "tie-order":"タイブレーク 同順位 文字順 数値順 信頼度 本はどこ n5 三十八枚","rank-photo":"検索 写真 検出 枠 日本語 top1 top3 IoU","fixed-words":"固定語彙 語彙外 辞書 大きさ 小物 50語 位置 名前","direct-photo":"38枚 Qwen Gemma 単体 キャプション JSON 記述 空グラフ",tum:"実写 TUM 第1候補 机 親 文字検索 SigLIP E5 検索結果の順位",reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
+const aliases = {contents:"一覧 箱 中身 直下 個数 空集合 F1",opaque:"中身 コンテナ 閉じた 不在 不明 倉庫", "inventory-edge":"方向 矢印 p05 R3-Q 親子 逆向き", "server-load":"GPU モデル 重み ロード 読込 起動待ち 速度 Gemma Qwen","gpu-use":"GPU 動いているか 稼働率 利用率 アイドル 使用率 監視 速度","handover":"GPU ロード 切り替え 交代 待機 中断 空白 遊休時間","box-60":"記録 枚数 動画 物探し キーボード モニター 椅子 本 箱 追跡 8枚 60枚 DINO","cut-time":"締切 動画 時点 未来 途中 机 箱 causal prefix","cut-shared":"選定 追加 変化 コマ 共有 途中 時刻","cut-ties":"SigLIP E5 順位統合 同順位 追跡","encoder-load":"起動 E5 SigLIP CPU 処理時間 読込","encoder-repeat":"SigLIP E5 追試 再計算 埋め込み ベクトル","single-history":"中央1枚 連続写真 動画 K2 机 箱 履歴 過去","add-frames":"K0 K1 K2 1fps 毎秒 変化の周辺 TUM 時間 検出","dino-floor":"しきい値 閾値 0.2 low cap 上位12件 K2 空","dino-parent":"幾何 包含 収納 K2 親子 箱 R2-geo","detector-load":"GPU 待機 速度 加熱 ロード 起動 時間 K2 DINO","diagram-items":"台本 模式図 棚 本棚 箱 倉庫 収納 194 正例 枠","diagram-arrow":"反転 逆転 矢印 白いアダプター 親子 方向 箱","ego-rank":"EgoViz SigLIP E5 RRF 80問 画像 文字","ego-route":"EgoViz 本 経路 11段 収納 連鎖","anchor-count":"EgoViz 時系列 間引き 保存 履歴 箱 anchor", "tie-order":"タイブレーク 同順位 文字順 数値順 信頼度 本はどこ n5 三十八枚","rank-photo":"検索 写真 検出 枠 日本語 top1 top3 IoU","fixed-words":"固定語彙 語彙外 辞書 大きさ 小物 50語 位置 名前","direct-photo":"38枚 Qwen Gemma 単体 キャプション JSON 記述 空グラフ",tum:"実写 TUM 第1候補 机 親 文字検索 SigLIP E5 検索結果の順位",reuse:"重複 再利用 データリーク 被り 母数 独立 枚数 画像群",shelf:"何段 棚板 戸棚 瓶",crowded:"箱の中 密集 多数 カウント 数量 何個",room:"部屋の中 配置 家具",desk:"机の上 デスク 雑多 文具 TUM",books:"本棚 書名 背表紙 巻数 OCR 読み取り",warehouse:"倉庫 コンテナ 荷物 ラック パレット",boxes:"どの箱に何が入っているか 複数箱 中身 収納先",nested:"入れ子 多段 階層 経路 内箱 外箱",add:"DINO 併用 追加 補完 効果 改善 Qwen Gemma",dino:"DINOだけ 単体 単独 検出器",qwen:"Qwenだけ 単体 単独 Qwen3-VL",gemma:"Gemmaだけ 単体 単独 E4B",still:"静止画 シーングラフ 評価 性能","last-seen":"最後の位置 どこにあった 時刻 目撃","all-models":"全モデル 組み合わせ 併用 統合",grid:"グリッドサーチ 総当り 条件数",replay:"再現 追試験 公開 GitHub",sampling:"ライブカメラ 連続 撮影 フレーム",cost:"GPU モデルのロード 待ち時間 速度",guide:"誤案内 検索 順位",gaps:"進捗 まだ 未完了",negatives:"偽陽性 適合率 precision",direction:"主語 目的語 向き 逆転 主客",action:"出し入れ 収納動作",requery:"再検索 再照会"};
 const normCache = new WeakMap();
 function searchable(x,t){
     if(normCache.has(x))return normCache.get(x);
@@ -493,6 +493,12 @@ function questionView(q){
         const focus={shelf:"s01",crowded:"s02",room:"s03",desk:"s04",books:"s05",warehouse:"s06",boxes:"s07",nested:"s08"}[q.id];
         const pick=focus?diagramExamples[focus]:"#R6-noD-Q/s02.piece0";
         view+='<div class="actions">'+remote($("mode").value==="local"?url(file)+pick:D.github+"/raw/"+D.revision+"/"+file,"合成図8枚で物品・収納先・出力の向きを比較する（HTML）")+'</div>';
+    }
+    if(["contents","inventory-edge","opaque","crowded","warehouse","boxes","shelf","nested","absent"].includes(q.id)){
+        view+='<div class="actions">'+link("catalog/inventory.md","収納先と中身の集計")+
+            (q.id==="opaque"||q.id==="warehouse"||q.id==="absent"?
+              caseLayer("p16-opaque","R2-geo-low","閉じたコンテナの判定を見る"):
+              caseLayer("p05-list","R3-Q","実写の箱と12品の接続を見る")+caseLayer("p18-list","R2-geo","合成の箱の4品を比べる"))+'</div>';
     }
     if(["gpu-use","server-load","handover","cost","encoder-load","detector-load"].includes(q.id)){
         const a=D.server_bands.find(r=>r.model==="all"&&r.duration==="all"&&r.device==="GPU");
@@ -1376,6 +1382,46 @@ async function openZIP(f){
     toast("24枚の原画を照合しました");
     if(state.tab==="cases")paint();
 }
+const partsJP={no_graph:"未生成",both_missing:"両方の枠なし",anchor_missing:"収納先の枠なし",member_missing:"物品の枠なし",
+               linked:"収納先へ接続",reverse_only:"逆向きだけ",other_parent:"別の相手",unlinked:"接続なし",
+               no_claim:"中身を主張せず",claim:"中身を主張"};
+function caseLayer(q,k,label){
+    return '<button class="btn" data-case-layer="'+esc(k)+'" data-id="'+esc(q)+'">'+esc(label)+'</button>';
+}
+function inventoryView(q,unit,choice,pr){
+    if(!unit)return "";
+    const chosen=unit.by[choice],all=Object.values(unit.by).map(x=>x.row);
+    const controls='<div class="actions">'+link("catalog/inventory.md","一覧と不明の照合手順")+
+        '<button class="btn" id="saveList">収納先の判定26件をTSV保存 ↓</button></div>';
+    if(q.kind==="unknown"){
+        const count=key=>all.filter(x=>x.reason===key).length;
+        return '<h2>判断できない中身を主張したか</h2>'+
+          stats(["no_graph","anchor_missing","no_claim","claim"].map(k=>[partsJP[k],nfmt(count(k))]))+
+          note("収納先の枠が見つからない場合は、適切に回答を保留したかを判断できません。")+
+          (chosen?lead(choice+"　"+partsJP[chosen.row.reason]):"")+controls;
+    }
+    const answered=all.filter(x=>x.status==="answered");
+    let view='<h2>収納先と中身の対応</h2>';
+    if(!chosen){
+        view+=stats([["未生成",nfmt(all.filter(x=>x.graph_status!=="ok").length)],
+            ["生成後に収納先なし",nfmt(all.filter(x=>x.graph_status==="ok"&&x.status==="anchor_missing").length)],
+            ["一覧あり",nfmt(answered.length)],["一覧のうち0件",nfmt(answered.filter(x=>!x.reported).length)]]);
+        view+=note("同じ収納先に対する26方式の内訳です。上の方式を変えると、物品ごとの枠と接続方向を確認できます。");
+        if(q.question==="p05-list")view+=caseLayer(q.question,"R3-Q","箱と12品が見つかった例を見る");
+        if(q.question==="p18-list")view+=caseLayer(q.question,"R2-geo","4品中3品が結ばれた例を見る");
+    }else{
+        const v=chosen.row, label=x=>x==="-"?"—":nfmt(x);
+        view+=stats([["参照の物品数",label(v.expected)],["両方に枠あり",label(v.both)],["一覧に載った数",label(v.reported)],["参照との一致",label(v.linked)]]);
+        view+=note("収納先　"+v.anchor+" → "+(v.pred_anchor==="-"?"予測枠なし":v.pred_anchor)+
+                   "。物品からこの収納先へ向かう辺を数えます。枠は位置で対応付けており、品名の正誤は含みません。");
+        view+=table(["参照の物品","参照の関係","予測の枠","接続の判定","物品から収納先","逆向き","別の相手"],
+            chosen.items.map(r=>[r.member+" "+pr.nodes[r.member][0],r.relation,r.pred_member,partsJP[r.reason],r.forward,r.reverse,r.other]));
+        if(v.both)view+='<div class="actions"><label>2つの枠を表示 <select id="onlyPair"><option value="">収納先と物品を選択</option>'+
+            chosen.items.filter(t=>t.pred_member!=="-").map(t=>'<option value="'+esc(t.pred_member)+'">'+esc(t.member+" "+t.reference+" ／ "+partsJP[t.reason])+'</option>').join("")+'</select></label></div>';
+        view+='<button class="btn" id="saveItems">この方式の物品別の照合をTSV保存 ↓</button>';
+    }
+    return view+controls;
+}
 async function showGraph(q,selected=""){
     const host=$('graphPanel');
     if(!host)return;
@@ -1392,12 +1438,13 @@ async function showGraph(q,selected=""){
         let nodes=graph?graph.nodes:Object.fromEntries(ids.map(id=>[id,pr.nodes[id]]));
         let list=Object.entries(nodes);
         let names=Object.fromEntries(list.map(([k,[v]])=>[k,k+"　"+v]));
-        let main=graph?(row.candidate_order?.[0]||row.anchor):ids[0];
+        const unit=data.inventory[q.question], chosen=unit?.by[selected];
+        let main=graph?(row.candidate_order?.[0]||row.anchor||chosen?.row.pred_anchor):ids[0];
         let options='<option value="">参照の位置と関係</option>'+a.map(v=>'<option value="'+esc(v.condition)+'" '+(v===r?'selected':'')+'>'+esc(v.condition)+"　"+esc(v.graph_status)+'</option>').join("");
         let source=zipImages.has(image)?URL.createObjectURL(zipImages.get(image)):$("mode").value==="local"?projectPath+pr.path:"";
         if(photoURL)URL.revokeObjectURL(photoURL);
         photoURL=source.startsWith("blob:")?source:null;
-        let edges=graph?graph.edges:(ref.path?ref.predicates.map((v,i)=>[ids[i],v,ids[i+1]]):[]);
+        let edges=graph?graph.edges:(ref.path?ref.predicates.map((v,i)=>[ids[i],v,ids[i+1]]):unit?.ref||[]);
         let label=pr.basis==="draft"?"実写の仮参照":"合成の台帳";
         let prompt='<div class="photoFile">'+note("原画は24枚の公開ZIPを選ぶか、リポジトリで画像を復元して「手元で開く」にします。選んだファイルは端末内だけで読みます。")+
             '<div class="actions">'+remote(D.github+"/releases/download/"+imageArchive.release+"/panel-images.zip","画像ZIPを取得 "+size(imageArchive.bytes))+
@@ -1412,6 +1459,7 @@ async function showGraph(q,selected=""){
           '</svg></div>'+note((graph?"予測　"+selected+" ／ "+list.length+"物体・"+edges.length+"辺":"参照　"+label)+"　黄は質問の対象または収納先の起点、水色は他の枠。選択して1枠ずつ確認できます。")+
           '<div id="photoTools" '+(source?'hidden':'')+'>'+prompt+'</div>'+
           (graph?'<div class="actions">'+tag(r.graph_status)+tag(r.answer_status)+jump("cases",q.question,"参照に戻す")+'</div>':"")+
+          inventoryView(q,unit,selected,pr)+
           (edges.length?'<details '+(!graph?'open':'')+'><summary>'+edges.length+'件の関係</summary>'+
            table(["主語","関係","相手"],edges.map(([s,p,o])=>[names[s]||s,p,names[o]||o]))+'</details>':"")+
           (graph?file(r.graph_path,"生成グラフの原表 "+r.graph_line+" 行目",false):"")+
@@ -1423,8 +1471,18 @@ async function showGraph(q,selected=""){
             img.src=source;
         }
         $("photoZip").onchange=e=>openZIP(e.target.files[0]).catch(err=>toast(err.message));
-        $("layer").onchange=e=>showGraph(q,e.target.value);
-        $("onlyBox").onchange=e=>host.querySelectorAll("[data-node]").forEach(el=>el.style.display=(!e.target.value||el.dataset.node===e.target.value)?"":"none");
+        $("layer").onchange=e=>{state.layer=e.target.value;saveHash();showGraph(q,state.layer)};
+        if($("saveList"))$("saveList").onclick=()=>exportTSV(Object.values(unit.by).map(x=>x.row),q.question+"-lists");
+        if($("saveItems"))$("saveItems").onclick=()=>exportTSV(chosen.items,q.question+"-items");
+        $("onlyBox").onchange=e=>{
+            if($("onlyPair"))$("onlyPair").value="";
+            host.querySelectorAll("[data-node]").forEach(el=>el.style.display=(!e.target.value||el.dataset.node===e.target.value)?"":"none")
+        };
+        if($("onlyPair"))$("onlyPair").onchange=e=>{
+            const a=chosen.row.pred_anchor,b=e.target.value;
+            $("onlyBox").value="";
+            host.querySelectorAll("[data-node]").forEach(el=>el.style.display=(!b||[a,b].includes(el.dataset.node))?"":"none");
+        };;
         host.querySelectorAll('[data-node]').forEach(el=>el.onclick=()=>{
             $('onlyBox').value=el.dataset.node;$('onlyBox').dispatchEvent(new Event("change"));
         });
@@ -1440,6 +1498,7 @@ function saveHash(push=false){
     if(state.area)p.set("area",state.area);
     for(const [k,v] of Object.entries(state.filters))if(v)p.set(k,v);
     if(state.mobile)p.set("open","1");
+    if(state.tab==="cases"&&state.layer)p.set("layer",state.layer);
     if(state.tab==="conditions"&&state.image)p.set("image",state.image);
     if(state.tab==="output_sets"&&state.out)for(const [k,v] of Object.entries(state.out))if(v)p.set(k,v);
     if(state.tab==="comparisons"&&state.pair)for(const [k,v] of Object.entries(state.pair))if(v)p.set(k,v);
@@ -1452,6 +1511,7 @@ function readHash(){
     if(Object.hasOwn(names,p.get("tab")))s.tab=p.get("tab");
     s.item=p.get("id")||"";s.text=p.get("q")||"";s.area=p.get("area")||"";
     s.mobile=p.get("open")==="1";
+    if(s.tab==="cases")s.layer=p.get("layer")||"";
     if(s.tab==="conditions")s.image=p.get("image")||"";
     if(s.tab==="output_sets")s.out=Object.fromEntries(["a","b","measure","show","photo"].map(k=>[k,p.get(k)||""]));
     if(s.tab==="comparisons")s.pair=Object.fromEntries(["left","right","metric","result","image"].map(k=>[k,p.get(k)||""]));
@@ -1464,12 +1524,12 @@ function paint(){
     $('detail').innerHTML=x?detail(x,state.tab):heading("検索結果","該当する項目がありません")+lead("キーワードを短くするか、分類を「すべて」に変更してください。");
     if(x&&state.tab==="output_sets")showOutputs(x);
     if(x&&["comparisons","series_batches"].includes(state.tab))showEarly(x,state.tab);
-    if(x&&state.tab==="cases")showGraph(x);
+    if(x&&state.tab==="cases")showGraph(x,state.layer||"");
     if(x&&state.tab==="conditions"&&+x.expected)showCondition(x);
 }
 function select(n,push){
     if(!filtered[n])return;
-    if(state.item!==key(filtered[n],state.tab)){state.pair=null;state.image="";state.out=null}
+    if(state.item!==key(filtered[n],state.tab)){state.pair=null;state.image="";state.layer="";state.out=null}
     state.item=key(filtered[n],state.tab);state.mobile=true;
     $('list').querySelectorAll('[aria-current]').forEach(b=>b.removeAttribute('aria-current'));
     $('list').querySelector('[data-n="'+n+'"]')?.setAttribute("aria-current","true");
@@ -1482,7 +1542,7 @@ function filter(push=false){
     filtered=D[t].filter(x=>(!by||!state.area||x[by]===state.area)&&
         constraints.every(([k,v])=>["questions","goals"].includes(k)?wordsOf(x[k],v):labelKey(x,k)===v)&&words.every(w=>searchable(x,t).includes(w)));
     let n=filtered.findIndex(x=>key(x,t)===state.item);
-    if(n<0){state.pair=null;state.image="";state.out=null;state.item=filtered.length?key(filtered[0],t):"";n=0}
+    if(n<0){state.pair=null;state.image="";state.layer="";state.out=null;state.item=filtered.length?key(filtered[0],t):"";n=0}
     $('count').innerHTML='<b>'+nfmt(filtered.length)+' 件</b> ／ '+nfmt(D[t].length)+' 件';
     $('export').disabled=!filtered.length;
     $('list').innerHTML=filtered.length?"":'<p class="empty">一致する項目はありません。</p>';
@@ -1543,6 +1603,7 @@ document.addEventListener("click",async e=>{
     if(b.id==="saveTrials")return exportTSV(displayedTrials,"images-"+state.item.replace(/[^A-Za-z0-9-]/g,"-"));
     if(b.dataset.queue)return openView({...initial(),tab:"queue",filters:{[b.dataset.queue]:b.dataset.value}},true);
     if(b.dataset.tab)return openView({...initial(),tab:b.dataset.tab},true);
+    if(b.dataset.caseLayer)return openView({...initial(),tab:"cases",item:b.dataset.id,mobile:true,layer:b.dataset.caseLayer},true);
     if(b.dataset.to)return openView({...initial(),tab:b.dataset.to,item:b.dataset.id,mobile:true},true);
     if(b.dataset.scene)return openView({...initial(),tab:"cases",area:b.dataset.scene},true);
     if(b.dataset.copy){

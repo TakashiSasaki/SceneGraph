@@ -589,6 +589,51 @@ class Catalog(unittest.TestCase):
         self.assertTrue(any(r["measured"]<r["ends"] for r in self.d["timings"]))
         self.assertIn("未計測",self.out["journals.md"].decode())
 
+    def test_contents_units(self):
+        from inventory_index import rollup
+        inspections=self.d["inventory_answers"]
+        rows=self.d["inventory_items"]
+        self.assertEqual((len(inspections),len(rows)),(260,2704))
+        self.assertEqual(len({(x["question"],x["member"])for x in rows}),104)
+        self.assertEqual(len({(x["question"],x["member"],x["condition"])for x in rows}),2704)
+        total,=rollup(inspections,())
+        self.assertEqual([total[k]for k in ("graph_fail","anchor_miss","answered","empty")],[131,46,83,49])
+        self.assertEqual([total[k]for k in ("expected","both","linked","reverse_only","other_parent","unlinked")],
+                         [2704,354,8,134,42,170])
+        self.assertEqual(total["correct_set"],0)
+        for v in inspections:
+            if v["pred_anchor"]=="-":
+                self.assertEqual((v["reported"],v["f1"],v["absolute_error"]),("-","-","-"))
+            else:
+                self.assertAlmostEqual(float(v["f1"]),2*v["linked"]/(v["expected"]+v["reported"]),places=5)
+        self.assertEqual(sum(v["reason"]=="no_claim" for v in self.d["opaque"]),2)
+        self.assertEqual(len(self.d["opaque"]),52)
+
+    def test_inventory_examples(self):
+        examples=self.d["panel"]["inventory"]
+        anchor=examples["p05-list"]["by"]["R3-Q"]
+        self.assertEqual(len(examples["p05-list"]["ref"]),12)
+        self.assertEqual(Counter(r["reason"]for r in anchor["items"]),{"reverse_only":10,"other_parent":2})
+        self.assertEqual((anchor["row"]["both"],anchor["row"]["reported"],anchor["row"]["linked"]),(12,1,0))
+        self.assertEqual(examples["p18-list"]["by"]["R2-geo"]["row"]["linked"],3)
+        self.assertEqual(examples["p16-opaque"]["by"]["R2-geo-low"]["row"]["reason"],"no_claim")
+        self.assertEqual(sum(int(r["inside"])for r in self.d["opaque"] if r["inside"]!="-"),0)
+        self.assertEqual(set(r["family"]for r in self.d["inventory_answers"]),{"all","transfer"})
+
+    def test_inventory_missing_and_reversed(self):
+        from inventory_index import cause, correspondence, iou
+        self.assertEqual(cause(False,None,None,[],[],[]),"no_graph")
+        self.assertEqual(cause(True,"a","b",[],["inside"],["x"]),"reverse_only")
+        self.assertEqual(cause(True,"a","b",["inside"],["inside"],[]),"linked")
+        self.assertEqual(cause(True,"a",None,[],[],[]),"member_missing")
+        self.assertEqual(cause(True,None,"m",[],[],[]),"anchor_missing")
+        self.assertEqual(iou([0,0,1,1],[0,0,1,.5]),.5)
+        row=dict(id="obj",bbox=[0,0,1,1],iou=1,matched="n1")
+        ref={"nodes":{"obj":row}}
+        with self.assertRaises(ValueError):
+            correspondence(dict(objects=[row],status="ok",threshold=.5),
+                           dict(nodes={"n1":["name",[0,0,.5,.5]]},edges=[]),ref)
+
     def test_server_windows_and_overlap(self):
         import server_index as s
         rows = self.d["servers"]
