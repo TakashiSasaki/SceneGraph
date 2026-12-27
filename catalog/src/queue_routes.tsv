@@ -26,7 +26,7 @@ k2-detection	single-history	TUM の保存コマ全体	016/recognition	tum-k2-*
 ego-search	ego-rank	EgoViz の代表画像	016/run_ego 016/index_compare/compare	ego-pilot-*|ego|ego --*
 k2-detection	single-history	EgoViz の保存コマ全体	016/run_ego	ego-k2-*
 anchor-time	anchor-count	同じ箱から時刻を離して選んだ画像	016/trajectory	box-anchor-*
-box	close	同じ箱の観測と補完コマ	016/trajectory 016/complement	box-k2-*|box-gap-*
+box	close	同じ箱の観測と補完コマ	016/trajectory 016/complement	box-k2-* K2 prepare D|box-gap-*
 retrieval	frame-search	質問の翻訳と文脈長	016/probe_translate 016/probe_long	*
 scene	frame-search	場面単位の絞り込み	016/independent_media/scene_probe/*	*
 requery	requery	質問からの再照会	016/requery	*
@@ -78,11 +78,14 @@ grid	grid	入れ子収納の72条件と点検	016/scope_grid/*	*
 action-valid	last-seen	別の25動画での最終目撃	016/perception_valid/*	*
 repeat-cost	repetition	TUM の同じ要求に再度回答	016/extended	tum-repeat-*
 bridge	requery	日本語の質問から再確認に進む処理	016/i5_bridge/*	*
-indexes	frame-search	箱、机などの時系列索引	016/index_compare/compare	box*|tum-all*|ego-all*
+indexes	frame-search	箱、机などの時系列索引	016/index_compare/compare_k4	tum-all*|ego-all*
 ego-search	ego-rank	代表画像での検索順位	016/k2_rank/run_rank	* ego-vlm-*
-rank	frame-search	実写の観測履歴から検索	016/k2_rank/run_rank	* box-vlm-*|* tum-*|* ego-all-*|* ego-local-*
+rank	frame-search	実写の観測履歴から検索	016/k2_rank/run_rank	* tum-*|* ego-all-*|* ego-local-*
 k2-detection	add-frames	質問時点までに必要な追加画像	016/k2_deadline/supplement	D *|verify *
 deadline-all	cut-time	時点を限定した検索と再計算	016/k2_deadline/supplement	build *|replay *
 frames	sampling	コマの保存方針とDINO	016/frame_dino/*	*
 frames	sampling	複数方式によるコマ選択と順位	016/frame_mix/*	*
 last-frame	last-seen	単独方式と段階方式の観測と採点	016/frame_one/*	*
+box-responses	box-yield	箱の60枚を単体と併用で認識	016/trajectory	box-k2-* K2 Q G verifyQ verifyG
+box-history	box-choice	箱で収録時刻と候補の対応を確認	016/index_compare/compare_k4	box|box --save
+box-orders	box-rank	箱で候補の順位を比較	016/k2_rank/run_rank	* box-vlm-*

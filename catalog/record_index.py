@@ -162,7 +162,7 @@ def collect(runs,pack):
                     methods.append(dict(run=name,study=r["study"],method=method,**population(groups[method])))
             else:
                 answers.extend(result)
-    featured = ["storage-v1","book-common-v1","tum-k2-v1","ego-k2-v1","synthetic-pilot-v1","ego-pilot-v1","public-v1","public-tile-v1","scene-v1","synthetic-all-v1","box-anchor-v1","box-requery-v2","i5-tum-q03-v1"]
+    featured = ["storage-v1","book-common-v1","tum-k2-v1","ego-k2-v1","synthetic-pilot-v1","ego-pilot-v1","public-v1","public-tile-v1","scene-v1","synthetic-all-v1","box-k2-v1","box-anchor-v1","box-requery-v2","i5-tum-q03-v1"]
     views.sort(key=lambda x:(featured.index(x["id"]) if x["id"] in featured else len(featured),
                              x["kind"]!="image",not x["exported"],x["id"]))
     return dict(output_sets=views,record_images=images,record_methods=methods,record_queries=answers,

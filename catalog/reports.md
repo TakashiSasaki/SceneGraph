@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 d2032730](https://github.com/TakashiSasaki/SceneGraph/tree/d20327301ca89addd497987c8282cd37f43de63d)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 4a199a14](https://github.com/TakashiSasaki/SceneGraph/tree/4a199a140fb4b6260f037d62a66f5a795e36c3f5)
 
-報告・計画・追試の文書412件から867表、本文5,837行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書415件から870表、本文5,873行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -272,7 +272,7 @@ python -X utf8 catalog/query.py --report test-L13
 
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
-|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|58|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
+|[取得する ZIP と最小構成を選ぶ](series/reproduce.md#archive)|5|59|後から追加した追試 ／ 必要な分だけ選ぶ ほか|
 |[CPU 1枚で固定36方式を動かす](series/reproduce.md#cpu)|4|26|物体候補 ／ モデルに渡した入力と辺の変化 ほか|
 |[入れ子収納で中身から直接の親箱まで残ったか](series/reproduce.md#direct)|6|27|候補の時点で起きた変化 ／ 関係を判定したあと ほか|
 |[公開動画50本の検出・収納動作・所在を検算](series/reproduce.md#perception)|2|7|GitとCPUだけで再採点する ／ 公開写真38枚の単語別検出|
@@ -328,3 +328,6 @@ python -X utf8 catalog/query.py --report test-L13
 |[実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost)|1|4|どの方式で長くかかったか|
 |[反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix)|1|4|比べ方|
 |[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs)|3|22|どの比較で何を数えるか ／ 単体と検出器を比べる424枚 ほか|
+|[同じ箱の動画60枚を16方式で記録し、いつ見えたかを比較する](series/reproduce.md#box-history)|1|16|記録する枚数を変えるとどうなるか|
+|[箱1本で索引の作り方と検索候補の順位を切り分ける](series/reproduce.md#box-orders)|1|5|見たい差によって表を選ぶ|
+|[箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](series/reproduce.md#box-responses)|1|14|関係が残るまで|

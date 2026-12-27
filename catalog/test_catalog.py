@@ -35,7 +35,13 @@ class Catalog(unittest.TestCase):
         self.assertEqual(sum(g["planned"] for g in groups),len(plan))
         self.assertEqual(Counter(r["group"] for r in plan),{g["group"]:g["planned"] for g in groups})
         self.assertEqual(len(plan),len({r["dispatch_sha256"] for r in plan}))
-        self.assertEqual(len({r["script"] for r in plan}),154)
+        self.assertEqual(len({r["script"] for r in plan}),155)
+        revised=[r["command"] for r in plan if r["script"].endswith("/compare_k4.py")]
+        self.assertEqual(revised,["016/index_compare/compare_k4.py "+source+opt
+                                  for source in ("box","tum-all","ego-all") for opt in (" --save","")])
+        self.assertEqual([(r["match"],r["event"],r["command"]) for r in history if r["number"]==463],
+                         [("other_command","error","016/index_compare/compare.py box --save"),
+                          ("exact","done","016/index_compare/compare_k4.py box --save")])
         ready=[r for r in plan if r["package"]!="-"]
         done=[r for r in history if r["event"]=="done"]
         self.assertEqual([r["dispatch_sha256"] for r in ready],[r["dispatch_sha256"] for r in done])

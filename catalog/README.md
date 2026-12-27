@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**89の問い**を起点に **197項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**95の問い**を起点に **200項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -12,6 +12,7 @@
 
 - **実用上の判断**　[10指標と分析先の早見表](targets.md)で、暫定目標、分母、比較する表、まだ足りない評価を確認します。
 - **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。
+- **同じ箱の動画にQwenやGemmaを加えた効果**　[60枚での検索と順位](../reproduce/inventory/box-history/README.md) ／ [単体と併用の出力・所要時間](../reproduce/inventory/box-history/service/README.md) ／ [比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/view.html)
 - **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)
 - **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ [グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ [2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)
 - **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)
@@ -106,6 +107,12 @@
 |[最後に見た時刻と、その時の位置を同時に当てられるか](questions.md#last-seen)|[実験016 別の公開動画25本で最終目撃と所在案内を検証](../experiments/016/perception_valid/RESULTS.md) ／ [原表・資料](../experiments/016/perception_valid/search/tables/clips.tsv)|別25動画で単語別に検出すると物と容器が揃う動作は15→21件、最後の時刻と位置の1位は18→14問。|
 |[箱を閉じて運んだ後、物品の履歴を復元できるか](questions.md#close)|[追試・追加分析 5収録で直接目撃と後続の根拠を同時検索](../reproduce/inventory/storage-v1/README.md) ／ [原表・資料](../reproduce/inventory/storage-v1/scores.tsv)|実写5収録・15問で直接目撃とその後の移動を分けて記録。|
 |[収納、取り出し、入れたふりを区別できるか](questions.md#action)|[実験016 出し入れの判定に DINO 候補を添える](../experiments/016/perception_eval/individual/RESULTS.md) ／ [原表・資料](../experiments/016/perception_eval/individual/assessment/all/paired.jsonl)|開発25動画でGemma単体の取り出しは2/15件、入れるふりは0/9件。|
+|[箱の動画にQwenやGemmaを加えると、探せる物品や時刻はどう変わるか](questions.md#box-choice)|[追試・追加分析 同じ箱の動画60枚を16方式で記録し、いつ見えたかを比較する](../reproduce/inventory/box-history/README.md) ／ [原表・資料](../reproduce/inventory/box-history/selection.tsv)|DINO単体、DINOからQwen、同じくGemmaの3方式は10問中同じ7問で語句に該当。DINO単体と比べてQwenで4問の根拠が古くなり、Gemmaは全7問で同じ時刻と枠。|
+|[箱の60枚で、DINOの枠を渡すと関係を出力できる画像が増えるか](questions.md#box-yield)|[追試・追加分析 箱の60枚でQwenとGemmaの直接生成と再判定で止まった箇所](../reproduce/inventory/box-history/service/README.md) ／ [原表・資料](../reproduce/inventory/box-history/service/calls.tsv.gz)|関係が残った画像はQwenで0枚から40枚、Gemmaで15枚から56枚。両方の直接生成が必要な4条件は60枚中55枚で再判定に進めなかった。|
+|[8枚から60枚に記録を増やすと、QwenやGemmaで何が新たに見つかるか](questions.md#box-extra)|[追試・追加分析 同じ箱の動画60枚を16方式で記録し、いつ見えたかを比較する](../reproduce/inventory/box-history/README.md) ／ [原表・資料](../reproduce/inventory/box-history/selection.tsv)|DINOからQwenではキーボードと引き出し、DINOからGemmaではキーボードの候補が増えた。DINOのしきい値0.20ではカップとボトルも増えた。|
+|[語句と画像・文の順位を合わせると、最後の目撃を優先できるか](questions.md#box-rank)|[追試・追加分析 箱1本で索引の作り方と検索候補の順位を切り分ける](../reproduce/inventory/box-history/SEARCH.md) ／ [原表・資料](../reproduce/inventory/box-history/indexes.tsv)|R3-Qで箱の先頭候補は語句検索の18秒から順位統合の9秒に移った。統合では10問に候補が出ても3問の先頭が該当語候補の外。|
+|[1枚の中で2つ以上の親が候補になったとき、どの結果を見るか](questions.md#box-parents)|[追試・追加分析 箱1本で索引の作り方と検索候補の順位を切り分ける](../reproduce/inventory/box-history/SEARCH.md) ／ [原表・資料](../reproduce/inventory/box-history/indexes.tsv)|箱の動画では延べ136件の親候補の競合を未確定で保存。同じ関係で相手が異なる121件、同じ相手で関係が異なる2件、両方異なる13件。|
+|[同じ箱の同じ写真でも、認識をやり直すと結果が変わるか](questions.md#box-same)|[追試・追加分析 同じ箱の動画60枚を16方式で記録し、いつ見えたかを比較する](../reproduce/inventory/box-history/README.md) ／ [原表・資料](../reproduce/inventory/box-history/selection.tsv)|同じ9枚の再実行で16条件の処理状態と出力144件が一致。実際に返答のあった70組では文もすべて一致した。|
 |[同じ箱の動画で、末尾1枚、8枚、60枚と記録を増やすと何が見つかるか](questions.md#box-60)|[追試・追加分析 箱の動画で検出結果を固定し、末尾1枚、8枚、60枚で候補を比べる](../reproduce/inventory/box-history/control/README.md) ／ [原表・資料](../reproduce/inventory/box-history/control/selection.tsv)|DINOの候補は10問中1問、6問、7問。8枚から60枚で増えたのはキーボードで、ほかに本・椅子・モニターの根拠が新しくなった。|
 |[末尾の画像だけを使う場合と過去の8枚を残す場合の差は何か](questions.md#anchor-count)|[追試・追加分析 箱の約19秒で過去の画像を何枚使うと候補が変わるか](../reproduce/inventory/box-anchors/README.md) ／ [原表・資料](../reproduce/inventory/box-anchors/methods.tsv)|箱の約19秒の映像でDINOの候補返却は末尾だけで10問中1問、8枚で6問。増えた5問は過去のフレームが根拠。|
 |[カメラが動いた後も同じ個体として追跡できるか](questions.md#track)|[実験016 カメラ移動と時間間隔をまたぐ追跡に印字を使う](../experiments/016/household_tracks/RESULTS.md) ／ [原表・資料](../experiments/016/household_tracks/reports/d-v1/evaluation/bands.csv)|実写24コマで印字の効果、合成24配置で視点だけの変化と物品の移動を分けて確認。|
@@ -174,11 +181,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,710|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|59|124|939|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,721|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|62|129|982|
 
 ## 収録範囲
 
-[収録した版 d2032730](https://github.com/TakashiSasaki/SceneGraph/tree/d20327301ca89addd497987c8282cd37f43de63d) の `experiments/` と `reproduce/` の全 32,449 ファイル、うち 604 文書。[分析用の表・資料](tables.tsv)は 709 件です。公開データは [173 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 4a199a14](https://github.com/TakashiSasaki/SceneGraph/tree/4a199a140fb4b6260f037d62a66f5a795e36c3f5) の `experiments/` と `reproduce/` の全 32,503 ファイル、うち 609 文書。[分析用の表・資料](tables.tsv)は 751 件です。公開データは [177 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
