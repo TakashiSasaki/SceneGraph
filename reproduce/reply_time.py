@@ -88,7 +88,19 @@ def micros(sec):
     return round(sec*1000000)
 
 
-def call(t,rec,block,validate=False):
+def finish_limit(finish,outcome,tokens,maximum,prompt,context=None):
+    """Verify a recorded length stop at the output cap or the end of a known context."""
+    check(0<tokens<=maximum and prompt>=0 and (context is None or prompt+tokens<=context),"token bounds")
+    output=tokens==maximum
+    full=context is not None and prompt+tokens==context
+    check(finish in ("length","stop")and (finish=="length")==(outcome=="truncated")and
+          (finish=="length")==bool(output or full),"finish mismatch")
+    if finish=="stop":
+        return "stop"
+    return "both"if output and full else "output"if output else "context"
+
+
+def call(t,rec,block,validate=False,*,context=None):
     wire=json.loads(rec["raw"])
     model=audit.model_of(t["condition"])
     check(Path(wire["model"].replace("\\","/")).name==MODELS[model] and wire["system_fingerprint"]=="b13056-d7e1e799b",
@@ -103,8 +115,8 @@ def call(t,rec,block,validate=False):
     prompt=usage["prompt_tokens"]
     check(tokens==timing["predicted_n"]==int(t["tokens"]) and prompt==timing["prompt_n"] and timing["cache_n"]==0
           and prompt+tokens==usage["total_tokens"] and cap==int(t["limit"])==4096 and 0<tokens<=cap,"token accounting")
-    check((t["finish"]=="length")== (tokens==cap)==(t["outcome"]=="truncated")
-          and t["finish"]==choice["finish_reason"] and choice["finish_reason"]in ("stop","length"),"finish mismatch")
+    check(t["finish"]==choice["finish_reason"],"finish mismatch")
+    finish_limit(t["finish"],t["outcome"],tokens,cap,prompt,context)
     check((rec["request"]["schema"]is None)==(kind=="caption") and
           all(t[k]==v for k,v in audit.features(text,kind=="graph").items()),"content classification")
     first=first_hit(text,kind,validate)

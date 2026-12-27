@@ -387,6 +387,35 @@ def overlap_pairs(methods,units,detail,objects,*,complete_grid=False):
                            exposures=4656 if scope=="all"else totals["frames"],**vals)
 
 
+CONTEXT=8192  # vision.py checks the server's single-slot n_ctx before accepting a request.
+
+
+def budgets(calls):
+    """A long prompt may exhaust the context before the generation cap."""
+    for r in calls:
+        prompt=r["prompt_tokens"]
+        n=r["tokens"]
+        maximum=4096
+        reason=time.finish_limit(r["finish"],r["outcome"],n,maximum,prompt,CONTEXT)
+        yield dict(condition=r["condition"],task=r["task"],server=r["server"],attempt=r["attempt"],
+                   prompt=prompt,generated=n,total=prompt+n,maximum=maximum,context=CONTEXT,
+                   available=min(maximum,CONTEXT-prompt),finish=r["finish"],outcome=r["outcome"],
+                   limit=reason,seconds=r["call_us"]/1e6)
+
+
+def budget_totals(entries):
+    for key in sorted({r["condition"]for r in entries}):
+        group=[e for e in entries if e["condition"]==key]
+        reasons=Counter(e["limit"]for e in group)
+        cut=sum(e["outcome"]=="truncated"for e in group)
+        check(cut==reasons["context"]+reasons["both"]+reasons["output"],"length partition")
+        yield dict(condition=key,calls=len(group),max_prompt=max(x["prompt"]for x in group),
+                   max_generation=max(x["generated"]for x in group),fit_below_max=sum(e["available"]<4096 for e in group),
+                   truncated=cut,output=reasons["output"],context=reasons["context"],both=reasons["both"],
+                   seconds=round(sum(e["seconds"]for e in group),6),
+                   context_seconds=round(sum(e["seconds"]for e in group if e["limit"]in ("context","both")),6))
+
+
 def results(phase,fixed,data,tasks,raw):
     fs,sm,objects,truth,qs,answers,control=fixed
     diag,queries,matches=measure(fs,truth,qs,answers,data)
@@ -401,7 +430,7 @@ def results(phase,fixed,data,tasks,raw):
     lookup=unique(tasks,"run","task")
     raw_by=unique(raw,"run","task")
     check(len(unique(raw,"attempt"))==len(raw_by)==sum(t["kind"]=="reply"for t in tasks),"reused attempt")
-    calls=[time.call(lookup[ev.pair(x)],x,phase)for x in raw if x["task"].split("/")[0]in stages]
+    calls=[time.call(lookup[ev.pair(x)],x,phase,context=CONTEXT)for x in raw if x["task"].split("/")[0]in stages]
     by=unique(calls,"run","task")
     picked=[t for t in tasks if t["condition"]in stages]
     messages=[dict(condition=m,**time.summary([r for r in picked if r["condition"]==m],by))for m in METHODS[phase]]
@@ -425,6 +454,9 @@ def results(phase,fixed,data,tasks,raw):
             "queries.jsonl.gz":ev.pack([x for x in queries if x["method"].split("/")[0]in stages]),
             "diagnosis.json.gz":ev.pack([dict(methods={k:diag["diagnostics"][k]for k in stages},
                  search={k:v for k,v in diag["summary"].items()if k.split("/")[0]in stages})])}
+    if phase.startswith("verify"):
+        records=list(budgets(calls))
+        output.update({"budgets.tsv.gz":tsv(records),"limits.tsv":tsv(list(budget_totals(records)))})
     if any(m.startswith("R0-")for m in stages):
         output["mentions.tsv.gz"]=tsv(new(mention))
     return output

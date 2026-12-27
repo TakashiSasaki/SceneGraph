@@ -10,11 +10,14 @@ Qwenは `Qwen3VL-4B-Instruct-Q4_K_M.gguf`、Gemmaは `gemma-4-E4B-it-Q4_K_M.gguf
 
 |分析したいこと|選ぶ表|条件と読み方|
 |---|---|---|
-|少なくとも1回発見できるか|[場面別と全体](G/graphs.tsv)|一度でも位置が対応した区間は position。位置と名は named、正しい親と関係が対応したものは edge|
-|見落としと未処理はどの程度あるか|[同じ区間の比較](G/pairs.tsv)|scope が all なら見える全区間、joint なら両方で正常に処理できた同じコマだけに絞り、再び区間ごとに採点する|
-|親が違うのか、そもそも親の枠がないのか|[物品別](G/windows.tsv.gz) と [元の対応](G/matches.jsonl.gz)|both は同じコマで物品と親の位置がそろうこと、edge は親の相手と関係の種類の両方が正しいこと。回の途中で親と物が別々に見えただけでは不可|
-|説明文に物品名が出たか|[説明の成否](G/captions.tsv) と [名称の言及](G/caption-names.tsv)|日本語の名前を正規化した上での部分一致。言い換え、英訳、個数、位置、同じ物かどうかをこの数字では判断できない|
-|質問時点に所在や中身が分かるか|[80問](G/search.tsv) と [質問の対ごとの内訳](G/search-pairs.tsv)|全80問で結果を得られた割合を読み、左右とも採点できた共通の質問だけで厳密一致の変化を見る。説明文に位置情報の採点はない|
+|少なくとも1回発見できるか|[場面別と全体](verifyQ/graphs.tsv)|一度でも位置が対応した区間は position。位置と名は named、正しい親と関係が対応したものは edge|
+|見落としと未処理はどの程度あるか|[同じ区間の比較](verifyQ/pairs.tsv)|scope が all なら見える全区間、joint なら両方で正常に処理できた同じコマだけに絞り、再び区間ごとに採点する|
+|親が違うのか、そもそも親の枠がないのか|[物品別](verifyQ/windows.tsv.gz) と [元の対応](verifyQ/matches.jsonl.gz)|both は同じコマで物品と親の位置がそろうこと、edge は親の相手と関係の種類の両方が正しいこと。回の途中で親と物が別々に見えただけでは不可|
+|説明文に物品名が出たか|[説明の成否](verifyQ/captions.tsv) と [名称の言及](verifyQ/caption-names.tsv)|日本語の名前を正規化した上での部分一致。言い換え、英訳、個数、位置、同じ物かどうかをこの数字では判断できない|
+|質問時点に所在や中身が分かるか|[80問](verifyQ/search.tsv) と [質問の対ごとの内訳](verifyQ/search-pairs.tsv)|全80問で結果を得られた割合を読み、左右とも採点できた共通の質問だけで厳密一致の変化を見る。説明文に位置情報の採点はない|
+|DINOを加えて得たものと失ったもの|[追加前後のコマ](verifyQ/additional.tsv) と [8場面の差](verifyQ/dino-scenes.tsv)|a はR6で両モデルの候補を使用、b はさらにDINOを追加。all は全体、joint は両方式に共通の有効なコマに絞った数。exclusive は相手が失敗したコマでしか発見できなかった区間|
+|候補として存在したのに落ちたのか|[物品ごとの経過](verifyQ/availability.tsv.gz) と [場面ごとの内訳](verifyQ/candidate-losses.tsv)|同じ物品とコマについて、前段失敗、空の候補、重なる枠なし、生成失敗、枠の不採用、割当なし、名前違い、名前一致の順に分類|
+|長い返答はどの上限に達したか|各再判定の `limits.tsv` と `budgets.tsv.gz`|出力のみ、入力と出力の合計、両方同時を分ける。候補が空でモデルを呼ばなかった場合は集計しない|
 |推論にかかった時間と失敗の理由|各段階の `messages.tsv`、`calls.tsv.gz`、`flags.tsv.gz`|入力、生成、出力上限、無効な形式、未呼び出しを区別する。段階ごとに追加した処理だけを収録|
 
 ## 撮影回と質問の時刻を合わせる
@@ -30,3 +33,4 @@ Qwenは `Qwen3VL-4B-Instruct-Q4_K_M.gguf`、Gemmaは `gemma-4-E4B-it-Q4_K_M.gguf
 
 - [Qwenの説明と直接生成](Q/README.md) ／ [元の応答](Q/responses.jsonl.gz) ／ [物品別の採点](Q/windows.tsv.gz) ／ [質問別](Q/questions.tsv)
 - [Gemmaの説明と直接生成](G/README.md) ／ [元の応答](G/responses.jsonl.gz) ／ [物品別の採点](G/windows.tsv.gz) ／ [質問別](G/questions.tsv)
+- [Qwenで4種類の候補を選び直した結果](verifyQ/README.md) ／ [元の応答](verifyQ/responses.jsonl.gz) ／ [物品別の採点](verifyQ/windows.tsv.gz) ／ [質問別](verifyQ/questions.tsv)

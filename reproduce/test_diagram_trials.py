@@ -173,6 +173,76 @@ class Trials(unittest.TestCase):
         self.assertEqual(sum(a[key]for key in e.RAW),330)
         self.assertEqual(sum(b[key]for key in e.MISSING),4656)
 
+    def test_inputs_before_selection(self):
+        import diagram_candidates as proposals
+        self.assertEqual([proposals.size(n)for n in (None,0,1,5,13,25,41)],list(proposals.BINS))
+        self.assertFalse(proposals.pair_possible({"x"},{"x"}))
+        self.assertFalse(proposals.pair_possible(set(),{"y","z"}))
+        self.assertTrue(proposals.pair_possible({"x","y"},{"x"}))
+        prior=dict(self.data)
+        for k in ("Q","G"):
+            data,_,_=d.check_inputs(d.DEST/k,k,prior,list(self.sm.values()))
+            prior.update(data)
+        for k in "QG":
+            sums=[]
+            for method in d.METHODS["verify"+k]:
+                x=list(proposals.coverage(method,self.fs,prior,self.truth))
+                self.assertEqual(len(x),288)
+                self.assertEqual(sum(y["objects"]for y in x),4656)
+                sums.append((sum(y["status"]=="reply"for y in x),sum(y["overlap"]for y in x),
+                             sum(y["pair"]for y in x)))
+            self.assertEqual(sums,[(244,113,0),(224,335,217)if k=="Q"else (261,864,145),
+                                   (191,677,337),(203,708,369)])
+
+    def test_offer_loss_partition(self):
+        import diagram_candidates as c
+        fid="s01_t0:00000000"
+        geometry=[0,0,1,1]
+        candidates=[dict(id="n1",bbox=geometry)]
+        truth={"a":dict(kind="item",bbox=geometry,parent_id="b"),"b":dict(kind="place",bbox=geometry)}
+        matched=dict(event_id=fid+".n1")
+        cases=[(None,"upstream_failed",[],None,"upstream_failed"),([],"ok",[],dict(x=1),"empty"),
+               ([dict(id="n2",bbox=[0,0,.2,.2])],"ok",[],dict(x=1),"no_overlap"),
+               (candidates,"invalid",[],None,"generation_failed"),(candidates,"ok",[],dict(x=1),"dropped"),
+               (candidates,"ok",candidates,dict(x=1),"unassigned"),
+               (candidates,"ok",candidates,dict(matched,named=False),"wrong_name"),
+               (candidates,"ok",candidates,dict(matched,named=True),"named")]
+        self.assertEqual([r[-1]for r in cases],list(c.REASONS))
+        for pool,outcome,nodes,record,why in cases:
+            q,=c.eligibility("R3-Q",fid,{},truth,dict(outcome=outcome,nodes=nodes),pool,pool is None,
+                             {"a":record} if record else {})
+            self.assertEqual(q["reason"],why)
+            self.assertNotEqual(q["both_possible"],1)
+
+    def test_shared_frames_do_not_mix_detections(self):
+        import diagram_candidates as c
+        absent=dict(frame="a",both="-",matched="-",reason="generation_failed",edge="-")
+        match=dict(frame="a",both=1,matched="n1",reason="named",edge=1)
+        first=dict(match,frame="b",reason="wrong_name",edge=0)
+        second=dict(first,reason="named")
+        def score(rows):
+            return {x["metric"]:x for x in c.window_comparison(rows)}
+        data=score([(match,absent),(first,second)])
+        self.assertEqual((data["position"]["exclusive_a"],data["named"]["exclusive_a"]),(0,1))
+        self.assertEqual((data["named"]["joint_a"],data["named"]["joint_b"]),(0,1))
+        self.assertEqual((data["edge"]["hits_a"],data["edge"]["shared_hits_a"]),("a","-"))
+        self.assertEqual(score([(match,absent)])["named"]["joint_b"],"-")
+
+    def test_generation_and_context_caps(self):
+        check=d.time.finish_limit
+        self.assertEqual(check("length","truncated",4096,4096,123,8192),"output")
+        self.assertEqual(check("length","truncated",4096,4096,4096,8192),"both")
+        self.assertEqual(check("length","truncated",3804,4096,4388,8192),"context")
+        self.assertEqual(check("stop","ok",3000,4096,4388,8192),"stop")
+        for args in (("length","truncated",3804,4096,4388,None),
+                     ("length","truncated",3804,4096,4300,8192),
+                     ("length","truncated",3805,4096,4388,8192),
+                     ("stop","truncated",3804,4096,4388,8192),
+                     ("length","ok",3804,4096,4388,8192),
+                     ("unknown","invalid",2,4096,18,8192)):
+            with self.assertRaises(ValueError):
+                check(*args)
+
     def test_no_hidden_targets(self):
         self.assertEqual(sum(x["group"]=="hidden"for x in self.units),4*194)
         self.assertTrue(all(x["found"]=="-"and x["named"]=="-"and x["edge"]=="-"and x["status"]=="hidden"
