@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 08a66f91](https://github.com/TakashiSasaki/SceneGraph/tree/08a66f916b853c357fe6bf7b96dc6fd0314f3b04)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 a3df60df](https://github.com/TakashiSasaki/SceneGraph/tree/a3df60df97600d3297ecfbfa802fc678fd509ed6)
 
-報告・計画・追試の文書420件から877表、本文5,932行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書421件から879表、本文5,941行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -335,3 +335,4 @@ python -X utf8 catalog/query.py --report test-L13
 |[静止画23方式の対照と、写真1枚を除いたときの差の範囲](series/reproduce.md#still-pairs)|2|18|調べたいことに合わせて分母を選ぶ ／ DINOの同じ候補を再判定に回した場合|
 |[静止画38枚で再利用した判定と追加で実行した要求の区別](series/reproduce.md#still-cost)|1|12|方式別の処理と生成時間|
 |[連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials)|2|12|名称と場所を別々に調べる ／ どの表を使うか|
+|[連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](series/reproduce.md#diagram-gemma)|2|9|同じ388区間を対照にする ／ 物品から親にたどれなくなった場所|
