@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>実験016　同じ画像で生成されたグラフを比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f7;color:#142b40;font:14px/1.6 system-ui,"Yu Gothic UI",sans-serif}
+header{background:#102b42;color:#edf8ff;border-bottom:3px solid #48beac}
+.bar,main{width:min(1400px,95%);margin:auto}.bar,.inline,.controls,.sample,.sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{padding:13px 0}.bar strong{font-size:18px}.bar span{color:#b8cddd}.bar button{margin-left:auto}
+main{padding-bottom:50px}h1{margin:20px 0 4px;font-size:clamp(21px,2.2vw,31px);line-height:1.3;letter-spacing:.02em}p{margin:6px 0 12px}h2{font-size:16px;margin:0}h3{font-size:13px;margin:10px 0 5px}
+button,select,input{font:inherit;font-size:13px;border:1px solid #bbcad6;color:inherit;background:#fff;padding:7px 10px;border-radius:6px;min-width:0;max-width:100%}
+button,.up,select,summary{cursor:pointer}button:hover,.up:hover,select:hover{border-color:#00847c;background:#f1faf9}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,.up:focus-within{outline:3px solid #16c9a9;outline-offset:1px}
+.controls{background:#fff;border:1px solid #dbe3ea;border-radius:10px;padding:14px 16px;align-items:flex-end}
+.controls label{display:flex;flex-direction:column;color:#496174;gap:4px;font-size:12px;flex:1;min-width:140px}
+.controls label.method{flex:1.5}.controls select{width:100%;font-weight:600;color:#143249}.controls .left{border-left:4px solid #038574}.controls .right{border-left:4px solid #bb5d19}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.quick button{padding:5px 9px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0}
+.stats button{display:flex;flex-wrap:wrap;text-align:left;align-items:center;padding:10px 13px;gap:3px 9px;background:#fff;color:#466075}
+.stats strong{font-size:25px;line-height:1.2;color:#152d48;font-variant-numeric:tabular-nums}
+.stats button.chosen{background:#153e58;color:white;border-color:#153e58}.stats .chosen strong{color:white}
+.stats button:not(.chosen):hover{border-color:#008475}.stats button:disabled{color:#8798aa;background:#e7ebf1;cursor:auto}
+button:disabled{opacity:.55;cursor:default}.bar button{color:#12324b;font-weight:600}.sample{margin:14px 0 10px}
+#search{flex:1;min-width:130px}#sample{flex:1.8;min-width:200px}#pos{font-variant-numeric:tabular-nums}
+#title{margin-right:auto}.sub{margin:6px 0 10px;color:#40586c}.inline{justify-content:space-between}.up{font-size:13px;background:white;padding:5px 9px;border:1px solid #bccbd8;border-radius:6px;position:relative}.up input{position:absolute;opacity:0;width:1px;height:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel{background:white;min-width:0;border:1px solid #d8dfe5;border-top:4px solid var(--tone);border-radius:10px;overflow:hidden}
+#A{--tone:#007669;--bright:#22e8c7}#B{--tone:#ae4b0a;--bright:#ffb263}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:12px 15px 2px;color:var(--tone)}.top b{font-size:16px}
+.inner{padding:0 14px 14px}.state{padding:1px 14px 8px;font-size:13px;color:#42566b;overflow-wrap:anywhere}.muted,small{color:#596e81}
+.plot{width:100%;height:clamp(256px,31vh,431px);background-color:#0b1e2b;display:block}
+.plot text{fill:#061e2a;font-weight:bold}.plot .target{stroke:var(--bright);fill:none;vector-effect:non-scaling-stroke;stroke-width:1.65px}
+.plot .label{fill:var(--bright)}.plot .bg{stroke:#36536b;stroke-width:1}.plot .gridtext{fill:#8ba9be;font-weight:500}
+.plot .shadow{fill:none;stroke:#031622;stroke-opacity:.63;stroke-width:3.7px;vector-effect:non-scaling-stroke}
+.choices{display:flex;gap:6px;flex-wrap:wrap;max-height:150px;overflow:auto;padding:3px}
+.choices button{overflow-wrap:anywhere;text-align:left;padding:4px 7px;color:var(--tone);font-size:12px}
+.choices button.active{background:var(--tone);color:white}.detail{overflow-wrap:anywhere;color:#496174;font-size:13px;padding:5px}
+footer{margin-top:14px}details{background:white;border:1px solid #dbe3ea;border-radius:8px;padding:10px 15px;margin:10px 0}
+summary{font-weight:650}#details{overflow-wrap:anywhere}code{font-size:12px;word-break:break-all}table{border-collapse:collapse;font-size:13px;width:100%}td,th{padding:5px 8px;text-align:left;border-bottom:1px solid #e1e8ee}
+#media[role=status]{font-size:13px}#media.bad{color:#a53322}
+@media(max-width:840px){.stats{gap:4px}.stats button{padding:7px;font-size:11px;display:block;text-align:center}.stats strong{display:block;font-size:20px}.grid{grid-template-columns:1fr}.controls label,.controls label.method{min-width:43%}.controls{padding:10px}.bar span{display:none}.quick button{font-size:12px}#sample{order:-1;flex-basis:100%}.sub{gap:5px}.plot{height:274px}#title{width:100%}#details{overflow-x:auto}}
+</style>
+<header><div class="bar"><strong>SceneGraph</strong><span>実験016　同じ画像での比較</span><button id="save">選択画像のグラフを保存 ↓</button></div></header>
+<main>
+<h1>どの画像で関係が残ったか</h1>
+<p>単体と検出器の比較は424枚、再判定を含む比較はそのうち211枚です。<b>出力した枠や関係の有無</b>を調べます。物品の正解率や収納先の正しさは採点していません。</p>
+<div class="quick"><button data-pair="R1-Q,R1-G">Qwen と Gemma 単体</button><button data-pair="R1-Q,R3-Q">Qwen に検出枠を渡す</button><button data-pair="R1-G,R3-G">Gemma に検出枠を渡す</button><button data-pair="R3-Q,R3-G">同じ検出枠を再判定</button><button data-pair="R6-noD-G,R6-withD-G">両モデルの枠に DINO を追加</button></div>
+<section class="controls">
+<label>対象の実行<select id="scope"><option value="">全14実行</option></select></label>
+<label class="method">左の方式<select id="left" class="left"></select></label>
+<label class="method">右の方式<select id="right" class="right"></select></label>
+<label>判定する項目<select id="metric"><option value="edges">関係が1本以上</option><option value="nodes">物体が1件以上</option><option value="valid">形式に合格</option></select></label>
+</section>
+<nav class="stats" aria-label="同じ画像で項目を満たす方式を選択" id="stats"></nav>
+<small id="summary" aria-live="polite"></small>
+<section class="sample">
+<input id="search" type="search" placeholder="画像ID、物品名、SHA-256 で絞る" aria-label="画像を絞り込む">
+<button id="prev" aria-label="前の画像">←</button><span id="pos"></span><button id="next" aria-label="次の画像">→</button><select id="sample" aria-label="照合する画像"></select>
+</section>
+<section id="show">
+<div class="sub"><h2 id="title"></h2><span id="media" role="status"></span><label class="up">原画を読み込む<input id="file" type="file" accept="image/png,image/jpeg" aria-label="登録画像を読み込む"></label></div>
+<div class="grid"><section id="A" class="panel"></section><section id="B" class="panel"></section></div>
+<details><summary>原画の入手先、応答と処理時間</summary><div id="details"></div></details>
+</section>
+<footer>
+<details><summary>この比較の読み方</summary>
+<p>R1 は画像から直接生成。R2 は Grounding DINO の検出で、geo だけが位置から inside を補います。R3 は DINO の枠を、R4 は同じモデルの枠と DINO の枠を再判定します。R6 は両モデルの候補をまとめ、withD は検出器も加えます。Q は Qwen、G は Gemma を表します。</p>
+<p>形式に合格しても空の場合があります。前の処理が失敗した画像と、候補が空で再判定を省いた画像は合格に含めません。両方式の対象になった画像を共通の分母にします。集計ボタンから一方だけが成功した例や失敗した例を開けます。物品名検索は現在の左右の方式が出した名前と文字だけを対象にします。</p>
+<p>写真がない場合は横・縦ともに0〜1の座標を示します。ローカルで原画を選ぶと端末内でSHA-256を照合します。画像や回答を外部に送信しません。出典と配布条件はリポジトリの reproduce/RELEASE.md、原画の復元手順は reproduce/inventory/response-time/GRAPHS.md にあります。</p></details>
+<small>14実行の424画像には連続コマや同じ空間の別視点を含みます。試した画像の集合は独立な424か所を表しません。</small></footer>
+</main>
+<script type="application/json" id="dataset"><!--DATA--></script>
+<script>
+"use strict";
+const D=JSON.parse(document.getElementById("dataset").textContent),$=s=>document.getElementById(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const labels={"R1-Q":"Qwen 単体","R1-G":"Gemma 単体","R2-D":"DINO 0.30","R2-low":"DINO 0.20","R2-geo":"DINO と位置規則","R2-cap12":"DINO 上限12","R3-Q":"DINO → Qwen","R3-G":"DINO → Gemma","R4-Q":"Qwen と DINO → Qwen","R4-G":"Gemma と DINO → Gemma","R6-noD-Q":"両モデル → Qwen","R6-noD-G":"両モデル → Gemma","R6-withD-Q":"3方式 → Qwen","R6-withD-G":"3方式 → Gemma"};
+const words={ok:"形式合格",invalid:"形式不正",truncated:"生成上限",no_candidates:"候補なし",upstream_failed:"前段失敗",detector:"検出出力"};
+let a="R3-Q",b="R3-G",rows=[],index=0,chosen=0,attached="",custom="",version=0;
+const opt=(x,s)=>new Option(s,x);
+const active=()=>rows[index];
+const label=(r)=>D.titles[r.run]+"　"+r.unit;
+function matches(z){return $("metric").value==="valid"?z[1]==="ok"&&z[0]!=="no_candidates":z[$("metric").value==="edges"?3:2].length>0}
+function search(x,q){return !q||[x.unit,x.frame,x.source,D.titles[x.run],...[a,b].flatMap(c=>x.g[c][2].flatMap(n=>[n.label,n.text]))].some(s=>String(s||"").toLowerCase().includes(q))}
+function render(wanted){
+ a=$("left").value;b=$("right").value;
+ let pool=D.cases.filter(x=>x.g[a]&&x.g[b]&&(!$("scope").value||x.run===$("scope").value)),q=$("search").value.toLowerCase().trim(),bins=[pool,[],[],[],[]];
+ for(const r of pool){const l=matches(r.g[a]),v=matches(r.g[b]);bins[l?v?1:2:v?3:4].push(r)}
+ $("stats").replaceChildren();
+ ["比較対象","両方","左のみ","右のみ","どちらもなし"].forEach((name,i)=>{
+  const el=document.createElement("button");el.innerHTML="<strong>"+bins[i].length+"</strong>"+name;
+  el.className=chosen===i?"chosen":"";el.disabled=!bins[i].length;el.setAttribute("aria-pressed",i===chosen);
+  el.onclick=()=>{chosen=i;render()};$("stats").append(el)
+ });
+ rows=bins[chosen].filter(x=>search(x,q));index=Math.max(0,rows.findIndex(x=>x.source.startsWith(wanted||"_")));
+ $("summary").textContent=pool.length?"左で満たす "+(bins[1].length+bins[2].length)+" 枚　／　右で満たす "+(bins[1].length+bins[3].length)+" 枚　　前段失敗と候補なしも分母に含みます。":"この実行には両方の出力がある画像がありません。対象か方式を変更してください。";
+ $("sample").replaceChildren(...rows.map(x=>opt(x.source,label(x))));
+ show()
+}
+function preparePanel(el,c,r){
+ const [kind,status,nodes,edges]=r.g[c],tn=r.t[c],ex=kind==="reply"?words[status]:words[kind];
+ const why=kind==="upstream_failed"?"前の画像認識が失敗し、再判定を実施せず":kind==="no_candidates"?"渡す枠がなく、再判定を省略":kind==="detector"?"検出のみ。再判定の呼び出しなし":status==="truncated"?"上限に達したため、グラフは不採用":status==="invalid"?"形式または参照に問題があり不採用":nodes.length?"物品名を選ぶと対応する枠を表示":"空のグラフ";
+ el.innerHTML='<div class="top"><b>'+esc(c)+"　"+esc(labels[c])+"</b><strong>"+nodes.length+" 物体　"+edges.length+' 関係</strong></div><div class="state">'+ex+(tn?" ・ "+tn[1].toLocaleString()+" トークン ・ "+(tn[2]/1e6).toFixed(1)+" 秒":"")+'</div><svg class="plot" role="img" aria-label="検出枠"></svg><div class="inner"><h3>物体</h3><div class="choices node"></div><div class="detail">'+esc(why)+'</div><h3>関係　子 → 親</h3><div class="choices edges"></div></div>';
+ const inner=el.querySelector(".node"),rel=el.querySelector(".edges"),lookup=Object.fromEntries(nodes.map(n=>[n.id,n]));
+ const select=(key,info,btn)=>{
+  el.querySelectorAll(".choices button").forEach(x=>x.classList.toggle("active",x===btn));
+  el.querySelector(".detail").textContent=info;
+  el.setAttribute("data-focus",key.join(" "));
+  paint(el,c,r)
+ };
+ if(nodes.length){
+  const reset=optButton("すべて",ev=>select([],why,ev.currentTarget));inner.append(reset);
+  nodes.forEach(n=>{
+   const msg=[n.id,n.label,n.kind,n.color,n.text].filter(Boolean).join(" ｜ ")+"　座標 ["+n.bbox.map(v=>v.toFixed(3)).join(", ")+"]";
+   inner.append(optButton(n.id+" "+n.label,ev=>select([n.id],msg,ev.currentTarget)))
+  })
+ }else inner.textContent="該当なし";
+ const trans={inside:"中",on:"上",held_by:"保持",next_to:"隣",part_of:"一部",left_of:"左",located_in:"所在"};
+ edges.forEach(e=>{
+  const keys=[e.subject_id,e.object_id],sub=lookup[keys[0]],obj=lookup[keys[1]],txt=sub.id+" "+sub.label+" → "+obj.id+" "+obj.label+"（"+(trans[e.predicate]||e.predicate)+"）";
+  rel.append(optButton(txt,ev=>select(keys,sub.label+" → "+obj.label+" ｜ "+e.predicate,ev.currentTarget)))
+ });
+ if(!edges.length)rel.textContent="該当なし";
+ el.dataset.focus="";paint(el,c,r)
+}
+function optButton(msg,fn){const t=document.createElement("button");t.textContent=msg;t.onclick=fn;return t}
+let photo=null;
+function paint(el,c,r){
+ const svg=el.querySelector("svg"),focus=el.dataset.focus.split(" ").filter(Boolean);
+ const w=1000,h=photo?1000*photo.naturalHeight/photo.naturalWidth:650;
+ svg.setAttribute("viewBox","0 0 "+w+" "+h);
+ let parts=[];
+ if(photo)parts.push('<image width="'+w+'" height="'+h+'" href="'+esc(photo.src)+'"/>');
+ else{
+  for(let i=1;i<=9;i++)parts.push('<path class="bg" d="M'+i*100+' 0v'+h+'M0 '+i*h/10+'h1000"/>');
+  parts.push('<text x="16" y="34" class="gridtext" font-size="24">位置の模式図 ｜ 原画なし</text>')
+ }
+ const boxes=r.g[c][2].filter(n=>!focus.length||focus.includes(n.id)),font=Math.max(23,Math.round(h*.036));
+ for(const n of boxes){
+  const [x,y,u,v]=n.bbox,t=' x="'+x*w+'" y="'+y*h+'" width="'+Math.max(0,(u-x)*w)+'" height="'+Math.max(0,(v-y)*h)+'"';
+  parts.push('<rect class="shadow"'+t+'/><rect class="target"'+t+'/>')
+ }
+ for(const n of boxes){
+  const x=Math.min(w-3*font,n.bbox[0]*w),y=Math.min(h-font-6,n.bbox[1]*h);
+  parts.push('<rect class="label" rx="3" x="'+x+'" y="'+y+'" width="'+font*2.65+'" height="'+(font+6)+'"/><text font-size="'+font+'" x="'+(x+4)+'" y="'+(y+font)+'">'+esc(n.id)+'</text>')
+ }
+ svg.innerHTML=parts.join("")
+}
+function setImage(src,name){
+ const v=++version;photo=null;$("media").className="";$("media").textContent=src?"原画を照合中":"位置のみ・原画なし";
+ if(!src)return;
+ const img=new Image();
+ img.onload=()=>{if(v!==version)return;photo=img;$("media").textContent=name;$("media").className="";paint($("A"),a,active());paint($("B"),b,active())};
+ img.onerror=()=>{if(v===version)$("media").textContent="原画を開けませんでした。位置のみ表示"};
+ img.src=src
+}
+function show(){
+ const r=active();$("pos").textContent=(r?index+1:0)+" / "+rows.length;
+ $("sample").disabled=$("save").disabled=$("show").hidden=!r;$("prev").disabled=$("next").disabled=rows.length<2;
+ version++;if(!r){if($("search").value)$("summary").textContent+="　検索条件に該当する画像がありません。";return}
+ $("sample").value=r.source;$("title").textContent=label(r);
+ if(attached!==r.source&&custom){URL.revokeObjectURL(custom);custom="";attached=""}
+ setImage(custom||r.file,custom?"選択した原画・SHA-256 一致":"検査済みのローカル原画");
+ preparePanel($("A"),a,r);preparePanel($("B"),b,r);
+ const body=Object.entries(r.t).map(([c,t])=>"<tr><td>"+esc(c)+"</td><td>"+esc(words[t[0]])+"</td><td>"+t[1]+"</td><td>"+(t[2]/1e6).toFixed(3)+'</td><td><code>'+esc(t[3])+"</code></td></tr>").join("");
+ $("details").innerHTML="<p>実行 <code>"+esc(r.run)+"</code>　原画 "+esc(r.pkg)+"　時刻 "+r.ms+" ms</p><p><code>"+esc(r.path)+"</code><br>SHA-256 <code>"+esc(r.source)+"</code></p><p>この画像で実際に返った応答だけを表示します。R0 は説明文です。時間には他の要求や検出器の時間を含めません。</p><table><thead><tr><th>方式</th><th>応答</th><th>生成トークン</th><th>秒</th><th>試行ID</th></tr></thead><tbody>"+body+"</tbody></table>";
+ const fragment="#"+[a,b,r.source.slice(0,12),$("metric").value].join("/");
+ if(location.hash!==fragment)history.replaceState(null,"",fragment)
+}
+$("file").onchange=async e=>{
+ const file=e.target.files[0],r=active();e.target.value="";if(!file||!r)return;
+ try{
+  if(file.size>40000000)throw Error();
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await file.arrayBuffer()))).map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(active()!==r)return;
+  if(digest!==r.source)throw Error();
+  if(custom)URL.revokeObjectURL(custom);
+  custom=URL.createObjectURL(file);attached=r.source;setImage(custom,"選択した原画・SHA-256 一致")
+ }catch(err){$("media").className="bad";$("media").textContent="SHA-256を確認できないため画像を追加しませんでした"}
+};
+$("save").onclick=()=>{
+ const r=active(),el=document.createElement("a"),{file,...d}=r;
+ el.href=URL.createObjectURL(new Blob([JSON.stringify({...d,comparison:[a,b],graph_fields:["kind","outcome","nodes","edges"],time_fields:["outcome","completion_tokens","duration_us","attempt"]},null,2)],{type:"application/json"}));
+ el.download=r.unit+".json";el.click();setTimeout(()=>URL.revokeObjectURL(el.href),1000)
+};
+Object.entries(D.titles).forEach(([k,v])=>$("scope").append(opt(k,v)));
+for(const side of ["left","right"])D.methods.forEach(m=>$(side).append(opt(m,m+" ・ "+labels[m])));
+for(const k of ["scope","left","right","metric"])$(k).onchange=()=>{chosen=0;render(active()?.source)};
+$("search").oninput=()=>render(active()?.source);
+$("prev").onclick=()=>{index=(index+rows.length-1)%rows.length;show()};
+$("next").onclick=()=>{index=(index+1)%rows.length;show()};
+$("sample").onchange=()=>{index=$("sample").selectedIndex;show()};
+document.querySelectorAll("[data-pair]").forEach(v=>v.onclick=()=>{
+ const [x,y]=v.dataset.pair.split(",");$("left").value=x;$("right").value=y;chosen=0;render(active()?.source)
+});
+const [l,h,k,m]=location.hash.slice(1).split("/");
+$("left").value=D.methods.includes(l)?l:a;$("right").value=D.methods.includes(h)?h:b;
+if(["edges","nodes","valid"].includes(m))$("metric").value=m;
+render(k&&/^[a-f0-9]{12}$/.test(k)?k:"a03ba743f7a4")
+</script>
+</html>

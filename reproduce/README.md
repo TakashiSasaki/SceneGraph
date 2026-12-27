@@ -1,5 +1,7 @@
 # 公開版の追試
 
+[Qwen・Gemma・DINOのグラフを同じ画像で比較する](inventory/response-time/GRAPHS.md) ｜ [17実行の時間を調べる](inventory/response-time/README.md) ｜ [上限到達を検知する](inventory/response-time/PREFIX.md)。原画を復元する前でも、方式ごとの枠や関係と生成結果を確認できます。
+
 [合成図288枚で物品を拾う](inventory/diagram-series/README.md) ｜ [収納先との関係](inventory/diagram-series/LINKS.md) ｜ [どこで名前や経路が欠けるか](inventory/diagram-series/SEARCH.md)。公開した検出配列から再計算でき、画像を含む比較画面をオフラインでも開けます。
 
 [箱の動画で収録時の1枚・8枚・60枚を比較する](inventory/box-history/control/README.md)と、同じ検出結果から残す枚数を変えた差を調べられます。検索応答と保存した順位はGitだけで再集計できます。元の実行記録と写真60枚を照合する手順もあります。
