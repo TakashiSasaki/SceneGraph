@@ -441,6 +441,7 @@ def make(rev, fetch=False):
     needed.update(condition_index.NEEDED)
     needed.update(early_benchmark.NEEDED)
     needed.add(graph_index.ALIASES)
+    needed.add("reproduce/inventory/response-time/photos.tsv")
     needed.add(early_benchmark.OTHERS+"sources.jsonl")
     needed.update([BASE + "panel/inputs.jsonl", BASE + "evaluation/reference.jsonl"])
     needed.update(queue_index.NEEDED)
@@ -456,6 +457,14 @@ def make(rev, fetch=False):
     report_index, report_rows = report_tables.collect(blobs, docs, rev, GITHUB)
     notes, excerpts = observations(studies, blobs, rev, source("observations"))
     panel = graphs(blobs, cases, details, files)
+    recorded = read_tsv(blobs["reproduce/inventory/response-time/photos.tsv"])
+    matched = {r["source"]: (i, r) for i,r in enumerate(recorded,2)}
+    check(len(matched)==len(recorded)==424, "registration images not unique")
+    for case in cases:
+        line, item = matched.get(case["sha256"], ("-", {}))
+        case.update(shared_run=item.get("run","-"),shared_unit=item.get("unit","-"),shared_line=line)
+    check({r["image"] for r in cases if r["shared_run"]=="-"}=={"p04","p05"},
+          "review exact photo overlaps with the 424-image comparison")
     csets, overlap, members = cohorts.inventory(blobs, source("extra_views"), source("retakes"),
                                                    source("video_frames"))
     check(all(x["study"] in studies for x in csets), "unknown cohort study")

@@ -87,6 +87,9 @@ def overview(d, studies):
         "- **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、"
         "新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)",
+        "- **同じ画像での単体と併用**　[424枚とそのうち211枚の方式比較](../reproduce/inventory/response-time/GRAPHS.md) ／ "
+        "[グラフ比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/response-time/view.html) ／ "
+        "[2,705応答の時間](../reproduce/inventory/response-time/README.md) ／ [途中の反復を検知する](../reproduce/inventory/response-time/PREFIX.md)",
         "- **連続撮影で物を拾えても名前で探せない理由**　[合成図288枚](../reproduce/inventory/diagram-series/README.md)で位置と名前、"
         "[収納先](../reproduce/inventory/diagram-series/LINKS.md)で親子、[検索](../reproduce/inventory/diagram-series/SEARCH.md)で時点と経路を調べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-series/view.html)",
@@ -350,6 +353,12 @@ def guide(d, studies):
             lines += ["[14収録でコマ・時刻・親の推定を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/k2-detection/view.html) "
                       "／ [質問別の差と見方](../reproduce/inventory/k2-detection/SEARCH.md)", ""]
+        if q["id"].startswith(("graph-","reply-")) or q["id"] in {"prefix-transfer","qwen","gemma","dino","add","all-models","format","still","direct-photo","repetition"}:
+            lines += ["[同じ画像のグラフを左右で比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/response-time/view.html) "
+                      "／ [画像と方式](../reproduce/inventory/response-time/GRAPHS.md) "
+                      "／ [応答と時間](../reproduce/inventory/response-time/README.md) "
+                      "／ [上限到達](../reproduce/inventory/response-time/PREFIX.md)", ""]
         if q["id"].startswith("series-") or q["id"] in {"shelf","books","crowded","room","desk","warehouse","boxes","nested","diagram-items","diagram-arrow","sampling","dino"}:
             lines += ["[合成288枚で1物品の36枚を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/diagram-series/view.html) "
@@ -417,12 +426,14 @@ def case_page(d):
              "一覧の「指定した収納先」は参照欄の `anchor` です。所在は `found` が対象を先頭に選べたか、"
              "`first` が最初の関係の一致、`full` が指定経路の一致を表します。"
              "実写には部分的な仮参照が含まれます。グラフ側の失敗と検索時の失敗は別の列です。", "",
+             "24枚中22枚は[同じ画像での方式比較](../reproduce/inventory/response-time/GRAPHS.md)にも登場します。"
+             "SHA-256で照合しました。同じ画像でも要求や実行が異なる場合があります。p04、p05は対応がありません。", "",
              "[再掲を除いた936行](unique-answers.tsv) ｜ [掲載順の全1,080行](answers.tsv) ｜ [元の写真を開くための準備](../reproduce/cases/location/README.md) ｜ "
              "[画像を指定しない場合](../" + BASE + "search/across/README.md)", ""]
     for key, name in SCENES.items():
         lines += [f"## {name}", "", f"[比較手順](questions.md#{key}) ｜ 写真の分類 `{key}` ｜ [3Dの表]"
                   f"(../reproduce/inventory/render-v1/questions.tsv.gz) では `{SCENE_3D.get(key, key)}`", "",
-                  "|質問ID・判定明細|資料|種類|質問|参照情報|", "|---|---|---|---|---|"]
+                  "|質問ID・判定明細|資料|種類|質問|参照情報|同じ画像の実行|", "|---|---|---|---|---|---|"]
         for index, q in enumerate(d["cases"]):
             if q["scene"] != key:
                 continue
@@ -430,8 +441,10 @@ def case_page(d):
             ref = json.loads(q["reference"])
             where = " → ".join(ref["path"]) if "path" in ref else ref.get("anchor", "—")
             medium = "実写" if q["medium"] == "real" else "合成"
+            same = (f"[{q['shared_run']}](../reproduce/inventory/response-time/photos.tsv#L{q['shared_line']})"
+                    if q["shared_run"]!="-" else "—")
             lines.append(f"|[{q['question']}](answers.tsv#L{first}-L{first+29})|{medium}|"
-                         f"{KINDS[q['kind']]}|{q['ja']}|`{clean(where)}`|")
+                         f"{KINDS[q['kind']]}|{q['ja']}|`{clean(where)}`|{same}|")
         lines.append("")
     return "\n".join(lines)
 def record_guide(d,studies):

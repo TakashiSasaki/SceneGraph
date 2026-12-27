@@ -19,6 +19,10 @@ open-caption	report	no-count-L9	5	同じ切り出しへの二つの指示	正解
 direction	report	field-L11	4	開発40枚での出力順変更	同じ候補と判定器で主語から書く場合の獲得・喪失と逆方向の変化を併記する。対象が検出されなかった場合を向きの誤りに含めない。
 diagram-items	table	reproduce/inventory/diagrams/methods.tsv	16	8場面を通した16方式の枠と関係	position は位置、named は位置と名前、raw_pair は物品・親の両枠候補、typed_link は向きと種類まで合う直接の接続。R0 の枠は対象外。
 diagram-arrow	table	reproduce/inventory/diagrams/items.tsv.gz	3	両モデルの候補をQwenで確認したときに逆向きの関係がある3物品	predicate は正解の関係。event は位置に割り当てた候補。possible_parents は正解の親に重なる候補で、raw_reverse は競合を除く前の向き。
+graph-base	table	reproduce/inventory/response-time/structural.tsv	6	単体と検出条件	invalid と truncated は不成立。empty は有効な出力だが物体がない。R2-Dは関係を作らない。
+graph-full	table	reproduce/inventory/response-time/structural.tsv	14	併用を含む方式	前段失敗も分母に入れ、呼び出せた枚数と関係のある枚数を併記。
+graph-shared	table	reproduce/inventory/response-time/contrasts.tsv	3	判定する項目	left_only はQwenのみ、right_only はGemmaのみ、neither はどちらもなし。
+graph-recheck	table	reproduce/inventory/response-time/contrasts.tsv	3	判定する項目	Gemmaで最終判定。right_only は検出枠を加えて初めて出力した枚数、left_only は逆。
 input	report	overlap-L5	4	2候補を渡す際の提示方法	正解の両端を渡す場合とDINOの上位2件を分け、枠を数値にするか描画するかを比較する。全景と切り出しの差は008で別に調べる。
 negatives	report	neg-L27	10	指定された不在7組の判定	不在の組に出力したか、余分な枠が何個かを分け、既知の正例の両端と併記する。未注釈の全枠を誤検出として数えない。
 dino-words	report	batches-d-L11	12	収納用品56枚での語彙提示	冠詞を固定して1要求の語数と要求回数を変え、種類と位置、不在への出力、出力枠の集中を並べる。各列の分母を維持する。
@@ -28,6 +32,7 @@ fixed-words	table	reproduce/inventory/public-stills/strata.tsv	13	語彙内の26
 alias-box	table	reproduce/inventory/tum-stages/frames.tsv	6	R5-G-D-G-global の机・戸棚・室内の代表6枚	status を確認し、nodes と different85 を比較。multiple_parents は異なる親のIDが2つ以上付いた子。未完の途中枠は excluded に分ける。
 pool	report	grouping-L9	10	物品と親を同時に提示できた組	補助候補数をそろえて並べ方を替える。単体と併用の母数は異なり、同じ写真の物品が複数回含まれる。実際に正しい親を選んだかは別に調べる。
 budget	report	prune-L28	5	関係判定に残す組の選択規則	判定する組の数を減らすと、両端が残る数、正方向の一致、要確認の案内がどう変わるかを見る。同じ記録を使った再集計として読む。
+prefix-transfer	table	reproduce/inventory/response-time/prefix.tsv	10	モデルと検知条件	グラフを直接作った2モデル。下限3,072文字で見逃しと形式合格への警報を両方数える。
 repetition	report	penalty-panel-L11	8	収納24枚のモデルと指示	同じモデルで指示と反復ペナルティの片方を固定し、正常終了、反復、残った物体数、応答秒数を比べる。物品名の正否は別の表で照合する。
 format	report	health-L11	4	入力群ごとの直接グラフ生成	全件を有効で物体あり、有効で空、不正、長さ上限に分ける。正常に終了した割合と検索対象の物品が残った割合を区別する。
 contents	inventory	inventory-questions.tsv	10	指定した収納先の直下を尋ねる10問。各26方式	answered には収納先を検出して0個を報告した empty も含む。both と linked は物品の延べ数。方式数を独立した場面数と混同しない。
@@ -67,6 +72,8 @@ series-route	table	reproduce/inventory/diagram-series/controls.tsv	12	正解情�
 sampling	report	frames-L9	5	コマの抽出法と検索への影響	採用枚数、検出候補、追跡ID、親の数、候補が出た質問を比較する。同じ質問で候補があることと実際の所在が合うことを分ける。
 grid	table	experiments/016/scope_grid/registration/design.tsv	72	同じ6枚を使う条件の組み合わせ	行をmodel、tiles、max_depth、box、modeで区別する。framesは条件ごとの対象枚数で、各行の合算は固有画像数にならない。reusedで再使用を確認する。
 generalize	report	test-L13	4	開発40枚と別の60枚の対応差	同じ候補変更について増減の向きが別の画像群でも同じかを確認し、独立側の増減内訳と区間も示す。収納用品と動画はそれぞれの独立群で調べる。
+reply-time	table	reproduce/inventory/response-time/total.tsv	1	対象の合計	call_s は返信があった要求の合計秒、truncated_s はその内数。ready_s は起動ごとに一度だけ計上。
+reply-mode	table	reproduce/inventory/response-time/methods.tsv	20	要求条件	条件別の応答数、上限到達と形式不正の回数・時間。直接生成はQwenとGemmaで各424枚。
 server-load	table	reproduce/inventory/server-times/duration.tsv	4	GPU設定の実行を長さで分けた4区分	ready_s は受付開始までの累計秒、startup_pct は稼働時間の合計に対する比率。0から1分未満、1〜10分未満、10分〜1時間未満、1時間以上の順。
 gpu-use	table	reproduce/inventory/server-times/model.tsv	2	GPU設定でのQwenとGemmaの2行	sampled は標本がある起動数、samples は標本数。max_gap_s は測れた起動内で、受付開始と停止の境界も含めた最長間隔。
 handover	table	reproduce/inventory/server-times/transitions.tsv	4	隣接するGPU設定の2起動を、登録とモデルの変更で分類	same_run は同じ登録、new_run は登録が異なる。switch はモデルが変わる。stage_d は工程 D で採取した標本数。

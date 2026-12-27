@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 78a43519](https://github.com/TakashiSasaki/SceneGraph/tree/78a4351955d749662d085cdafd7af009f7892c8c)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 d2032730](https://github.com/TakashiSasaki/SceneGraph/tree/d20327301ca89addd497987c8282cd37f43de63d)
 
-報告・計画・追試の文書409件から862表、本文5,807行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書412件から867表、本文5,837行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -325,3 +325,6 @@ python -X utf8 catalog/query.py --report test-L13
 |[合成図288枚で物品を見つけるしきい値と保存枚数](series/reproduce.md#diagram-series)|2|16|どこで差がついたか ／ 何枚残すとよいか|
 |[物品と収納先の位置、親候補の絞り込み、関係の段階別の失敗](series/reproduce.md#diagram-parent)|2|6|親の枠を検出すると「どの箱か」まで分かるか ／ 関係判定に何組を渡すか|
 |[台本の所在・中身80問で名前や履歴を補った場合の検索](series/reproduce.md#diagram-search)|2|11|どの情報が効いているか ／ 箱の直下、全階層、見えない物品の扱い|
+|[実験016の17実行で応答の生成と上限到達に使った時間](series/reproduce.md#reply-cost)|1|4|どの方式で長くかかったか|
+|[反復で打ち切りを見抜けるか、正常な生成まで止めるか](series/reproduce.md#reply-prefix)|1|4|比べ方|
+|[同じ424枚の単体方式と211枚のDINO併用で物体や関係を出せたか](series/reproduce.md#graph-pairs)|3|22|どの比較で何を数えるか ／ 単体と検出器を比べる424枚 ほか|

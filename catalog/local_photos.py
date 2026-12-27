@@ -44,7 +44,10 @@ def build(folder, dev, dest, verify):
     check(source.count(MARK)==1, "source marker")
     imgs = {x["image_id"]:x for x in table((HERE/"scored-images.tsv").read_bytes())}
     data = encode(imgs, folder, dev)
-    html = source.replace(MARK, BEGIN+data+END)
+    extra = b""
+    if dest.resolve()==DEFAULT.resolve() and (DEFAULT.parent/"graphs-016.html").is_file():
+        extra = b'<span hidden id="graphCopy"></span>'
+    html = source.replace(MARK, BEGIN+data+END+extra)
     if not verify:
         check(dest.suffix.lower()==".html" and (not dest.exists() or BEGIN in dest.read_bytes()),
               "output exists or is not an HTML report")
