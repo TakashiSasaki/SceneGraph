@@ -15,6 +15,8 @@ HISTORY = ("pilot failure base follow bbox overlap qsize crop yesno wording with
            "no-count three pipelines test panel").split()
 SINGLE = "method condition models count both hit forward_only reverse_only bidirectional edges failed empty"
 FILTERS = {
+    "box-60": (dict(condition="R2-geo",first="eight",second="all"),
+               "text state_a state_b response seen_a seen_b delta_ms name_a name_b"),
     "cut-time": (dict(condition="R2-geo",level="I4",ranker="fusion"),
                  "clip questions both changed_top later earlier from_added removed_shared both_shared_changed"),
     "cut-shared": (dict(condition="R2-geo",level="I4",ranker="fusion",transition="shared_shared"),

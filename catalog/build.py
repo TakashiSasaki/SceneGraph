@@ -80,6 +80,9 @@ def overview(d, studies):
         "",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
         "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
+        "- **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、"
+        "新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。"
+        "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)",
         "- **撮影途中の質問**　[机2本と箱1本の途中3時点](../reproduce/inventory/deadlines/first/README.md)で、"
         "コマを選び直すと根拠の時刻が変わる例を調べます。"
         "[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/first/view.html)",
@@ -318,6 +321,10 @@ def guide(d, studies):
             lines += ["[静止画38枚で枠と順位を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/view.html) "
                       "／ [原画の取得と質問別の集計](../reproduce/inventory/public-stills/README.md)", ""]
+        if q["id"] in {"box-60","anchor-count","boxes","single-history","add-frames"}:
+            lines += ["[箱の動画の末尾1枚、8枚、60枚を比べる（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/box-history/control/view.html) "
+                      "／ [質問別の時刻](../reproduce/inventory/box-history/control/README.md)", ""]
         if q["id"] in {"cut-time","cut-shared","cut-ties","encoder-load","encoder-repeat","add-frames","last-seen"}:
             lines += ["[机2本と箱1本の途中時点で、先頭候補と時刻を比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/deadlines/first/view.html) "

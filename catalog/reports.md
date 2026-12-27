@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 1e7541c7](https://github.com/TakashiSasaki/SceneGraph/tree/1e7541c79b995d4a9cc1276b6ee19854749eacb3)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 82893efd](https://github.com/TakashiSasaki/SceneGraph/tree/82893efd6d9e672c662c9bced71241e86e3794e8)
 
-報告・計画・追試の文書402件から846表、本文5,714行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書403件から847表、本文5,725行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -318,3 +318,4 @@ python -X utf8 catalog/query.py --report test-L13
 |[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|4|22|何を調べるか ／ 終端で利用できるコマをそろえた比較 ほか|
 |[中央の1枚、毎秒、変化の周辺、履歴全体の検索を比較する](series/reproduce.md#k2-history)|5|37|使う表の選び方 ／ 中央の1枚と撮影履歴 ほか|
 |[途中の3時点で選び直すと先頭は変わるか。机2本と箱1本](series/reproduce.md#deadline-first)|3|13|どの質問で変わったか ／ 順位の付け方を変える ほか|
+|[箱の動画で検出結果を固定し、末尾1枚、8枚、60枚で候補を比べる](series/reproduce.md#box-control)|1|11|箱の動画で、使うコマを1枚、8枚、60枚に増やすと何が変わるか|
