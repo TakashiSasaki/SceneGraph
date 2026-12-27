@@ -62,6 +62,24 @@ class WorkloadTest(unittest.TestCase):
         for r in self.effect:
             self.assertEqual(bool(r["changed_order"]),r["first_difference"]!="-")
 
+    def test_order_prefixes(self):
+        def sample(n,first="-"):
+            return dict(dataset="ego",clip="fixture",ranker="fusion",candidates=n,first_difference=first,
+                        changed_top=int(first==1),changed_order=int(first!="-"))
+        entries=[sample(0),sample(1),sample(2,1),sample(4,3),sample(7,4),sample(45,12)]
+        total,subset=reuse.prefixes(entries)
+        self.assertEqual((total["empty"],total["one_two"],total["three_plus"]),(1,2,3))
+        self.assertEqual([total["changed_top"+str(k)] for k in (1,3,5,10)],[1,2,3,3])
+        self.assertEqual(total["first_difference"],1)
+        self.assertEqual(subset["changed_order"],4)
+        for bad in [sample(3,3),sample(0,1),sample(3,0),dict(sample(4,2),changed_top=1),
+                    dict(sample(4,2),changed_order=0)]:
+            with self.assertRaises(ValueError):
+                list(reuse.prefixes([bad]))
+        for r in reuse.prefixes(self.effect):
+            self.assertEqual(r["rows"],r["empty"]+r["one_two"]+r["three_plus"])
+            self.assertEqual((r["changed_top3"],r["first_difference"]),(0,"-"))
+
     def test_invalid_chronology(self):
         with patch.object(cm,"plan",return_value=iter(self.box[1:])):
             with self.assertRaisesRegex(ValueError,"schedule order changed"):

@@ -38,6 +38,8 @@
 
 2026年12月27日、[質問時刻までの検索とCPUの独立再計算](releases/evidence-deadline-first-20261227.md)を追加。全32リリースの170 ZIPは19,524,019,296バイトです。索引1,541,932件の重複2,936件を除くと1,538,996ファイル、43,571,131,408バイトになります。
 
+2026年12月27日、[質問時刻を変えた14収録すべての検索](releases/evidence-deadlines-20261227.md)を追加。全33リリースの173 ZIPは19,676,669,000バイトです。索引1,555,951件の重複2,936件を除くと1,553,015ファイル、43,771,652,837バイトになります。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -87,6 +89,7 @@
 |合成図と実写の検索・箱の時系列|[evidence-pilots-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|`pilots-8` ／ 原画は `016-demo-inputs finder-evidence`|[3試行の追試と別名での再推論](PILOTS.md)|
 |動画14本の検出・検索と実行時間|[evidence-k2-detection-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-k2-detection-20261227)|`k2-detection` ／ 動画は `k2-video` と `016-requery-media`|[検出・検索を追試](K2.md)|
 |撮影途中のコマ選びとCPUでの再計算|[evidence-deadline-first-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadline-first-20261227)|`deadline-cpu-first` と `deadline-recheck`|[全順位、原画、生配列を照合](DEADLINES.md)|
+|動画14本で各時点に撮影済みの画像を選び直す|[evidence-deadlines-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-deadlines-20261227)|`deadline-cpu-tum` と `deadline-cpu-ego`、`dispatch-458-461`|[全98試行を復元し、ベクトルの再利用も検算](DEADLINE_ALL.md)|
 
 ## 最初に1枚を試す
 

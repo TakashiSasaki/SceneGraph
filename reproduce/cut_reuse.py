@@ -156,9 +156,35 @@ def effects(rows):
             yield out
 
 
+def prefixes(rows):
+    """Report order changes separately from how many results a search actually has."""
+    for ds in ("all","tum","ego"):
+        for ranker in cm.METHODS:
+            chosen=[r for r in rows if r["ranker"]==ranker and ds in ("all",r["dataset"])]
+            if not chosen:
+                continue
+            changed=[]
+            counts=Counter()
+            for r in chosen:
+                count=r["candidates"]
+                first=r["first_difference"]
+                check(type(count) is int and count>=0 and (first=="-" or type(first) is int and 1<=first<count),
+                      "rank outside candidate list")
+                check((first!="-")==bool(r["changed_order"]) and (first==1)==bool(r["changed_top"]),
+                      "inconsistent order change")
+                counts["empty" if count==0 else "one_two" if count<3 else "three_plus"]+=1
+                if first!="-":
+                    changed.append(first)
+            yield dict(dataset=ds,ranker=ranker,clips=len({r["clip"]for r in chosen}),rows=len(chosen),
+                       empty=counts["empty"],one_two=counts["one_two"],three_plus=counts["three_plus"],
+                       changed_order=len(changed),first_difference=min(changed,default="-"),
+                       **{"changed_top"+str(k):sum(t<=k for t in changed)for k in (1,3,5,10)})
+
+
 def tables():
     summary,matches,outcome=scan()
     return {"reuse.tsv":tsv(list(group(summary))),"reuse-by-trial.tsv":tsv(summary),"matches.tsv.gz":tsv(matches),
+            "reuse-prefix.tsv":tsv(list(prefixes(outcome))),
             "reuse-effects.tsv":tsv(list(effects(outcome))),"reuse-orders.tsv.gz":tsv(outcome)}
 
 

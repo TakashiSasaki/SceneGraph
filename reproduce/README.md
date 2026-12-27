@@ -112,6 +112,8 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 
 ## 撮影途中の質問を再現する
 
+[全14本・98試行の比較](inventory/deadlines/README.md)では、途中の延べ420問を比較し、終端を含む15,680件の順位を再現できます。[追試手順](DEADLINE_ALL.md)には、同じ切り出しの再計算と順位の関係も含めました。
+
 [先行した机2本と箱1本](inventory/deadlines/first/README.md)から、時点ごとのコマ、先頭の時刻、同点の違いを確認できます。[追試手順](DEADLINES.md)は保存済みの全順位の照合、画像の復元、E5とSigLIPの再計算に分けました。
 
 ## 中央の1枚、毎秒の記録、変化周辺を足した履歴を比べる
