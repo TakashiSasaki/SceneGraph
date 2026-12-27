@@ -10,11 +10,11 @@ Qwenは `Qwen3VL-4B-Instruct-Q4_K_M.gguf`、Gemmaは `gemma-4-E4B-it-Q4_K_M.gguf
 
 |分析したいこと|選ぶ表|条件と読み方|
 |---|---|---|
-|少なくとも1回発見できるか|[場面別と全体](Q/graphs.tsv)|一度でも位置が対応した区間は position。位置と名は named、正しい親と関係が対応したものは edge|
-|見落としと未処理はどの程度あるか|[同じ区間の比較](Q/pairs.tsv)|scope が all なら見える全区間、joint なら両方で正常に処理できた同じコマだけに絞り、再び区間ごとに採点する|
-|親が違うのか、そもそも親の枠がないのか|[物品別](Q/windows.tsv.gz) と [元の対応](Q/matches.jsonl.gz)|both は同じコマで物品と親の位置がそろうこと、edge は親の相手と関係の種類の両方が正しいこと。回の途中で親と物が別々に見えただけでは不可|
-|説明文に物品名が出たか|[説明の成否](Q/captions.tsv) と [名称の言及](Q/caption-names.tsv)|日本語の名前を正規化した上での部分一致。言い換え、英訳、個数、位置、同じ物かどうかをこの数字では判断できない|
-|質問時点に所在や中身が分かるか|[80問](Q/search.tsv) と [質問の対ごとの内訳](Q/search-pairs.tsv)|全80問で結果を得られた割合を読み、左右とも採点できた共通の質問だけで厳密一致の変化を見る。説明文に位置情報の採点はない|
+|少なくとも1回発見できるか|[場面別と全体](G/graphs.tsv)|一度でも位置が対応した区間は position。位置と名は named、正しい親と関係が対応したものは edge|
+|見落としと未処理はどの程度あるか|[同じ区間の比較](G/pairs.tsv)|scope が all なら見える全区間、joint なら両方で正常に処理できた同じコマだけに絞り、再び区間ごとに採点する|
+|親が違うのか、そもそも親の枠がないのか|[物品別](G/windows.tsv.gz) と [元の対応](G/matches.jsonl.gz)|both は同じコマで物品と親の位置がそろうこと、edge は親の相手と関係の種類の両方が正しいこと。回の途中で親と物が別々に見えただけでは不可|
+|説明文に物品名が出たか|[説明の成否](G/captions.tsv) と [名称の言及](G/caption-names.tsv)|日本語の名前を正規化した上での部分一致。言い換え、英訳、個数、位置、同じ物かどうかをこの数字では判断できない|
+|質問時点に所在や中身が分かるか|[80問](G/search.tsv) と [質問の対ごとの内訳](G/search-pairs.tsv)|全80問で結果を得られた割合を読み、左右とも採点できた共通の質問だけで厳密一致の変化を見る。説明文に位置情報の採点はない|
 |推論にかかった時間と失敗の理由|各段階の `messages.tsv`、`calls.tsv.gz`、`flags.tsv.gz`|入力、生成、出力上限、無効な形式、未呼び出しを区別する。段階ごとに追加した処理だけを収録|
 
 ## 撮影回と質問の時刻を合わせる
@@ -29,3 +29,4 @@ Qwenは `Qwen3VL-4B-Instruct-Q4_K_M.gguf`、Gemmaは `gemma-4-E4B-it-Q4_K_M.gguf
 以下の各段階で、その時点までの方式を比べられます。累積の比較表を合算しないでください。各段階の `frames.tsv.gz`、`windows.tsv.gz`、`questions.tsv`、`tasks.tsv` と `responses.jsonl.gz` はその段階で追加した方式の記録です。
 
 - [Qwenの説明と直接生成](Q/README.md) ／ [元の応答](Q/responses.jsonl.gz) ／ [物品別の採点](Q/windows.tsv.gz) ／ [質問別](Q/questions.tsv)
+- [Gemmaの説明と直接生成](G/README.md) ／ [元の応答](G/responses.jsonl.gz) ／ [物品別の採点](G/windows.tsv.gz) ／ [質問別](G/questions.tsv)

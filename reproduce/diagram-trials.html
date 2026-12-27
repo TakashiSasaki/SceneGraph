@@ -210,6 +210,22 @@ function outline(svg,box,color,width,dash="",title=""){
  if(title){const tip=document.createElementNS(svg.namespaceURI,"title");tip.textContent=title;el.append(tip)}
  svg.append(el);
 }
+function parents(f,k,key){
+ const z=f.r[k],target=f.gold[key];
+ if(z.state!=="ok"||caption(k)||!target?.[3])return null;
+ const a=z.m[key]?.[0],b=z.m[target[3]]?.[0];
+ const role=target[4],on=f.gold[target[3]]?.[0]||target[3];
+ const label=role==="inside"?"中":role==="on"?"上":role;
+ const want=on+"の"+label+"（"+role+"）";
+ if(!a)return "台本では "+want+"。物品の枠が未対応です。";
+ if(!b)return "台本では "+want+"。親の枠が未対応です。";
+ const pairs=z.e.filter(x=>["on","inside","part_of","located_in"].includes(x[1]));
+ const forward=pairs.filter(x=>x[0]===a&&x[2]===b);
+ const backward=pairs.filter(x=>x[0]===b&&x[2]===a);
+ const kind=forward.some(x=>x[1]===role)?(z.m[key][3]?"一致":"親が競合"):forward.length?"種類が違う":backward.length?"向きが逆":"この2枠の間に関係なし";
+ const details=[...forward,...backward].map(x=>x.join(" ")).join("、");
+ return "台本では "+want+"。物品 "+a+" と親 "+b+"　"+kind+(details?"　"+details:"");
+}
 function pane(root,k,f,key){
  const z=f.r[k],target=f.gold[key],pick=z.m[key],isCap=caption(k);
  root.replaceChildren();
@@ -223,6 +239,11 @@ function pane(root,k,f,key){
  if($("all").checked)for(const [key,n]of Object.entries(z.n))outline(svg,n[2],"#4876ab",1.4,"3 3",key+" "+n[0]);
  if(target){
    outline(svg,target[2],"#073833",4);outline(svg,target[2],"#12e9aa",2,"","台本 "+target[0]);
+ }
+ if(target?.[3]&&$("metric").value==="edge"){
+   const parent=f.gold[target[3]],other=z.m[target[3]];
+   if(parent)outline(svg,parent[2],"#1851ac",3,"10 5","親 "+parent[0]);
+   if(other)outline(svg,z.n[other[0]][2],"#9945bc",2,"3 4","親に対応する予測 "+other[0])
  }
  if(pick){
    const n=z.n[pick[0]];
@@ -238,6 +259,9 @@ function pane(root,k,f,key){
    if(target[3])top.append(E("br"),document.createTextNode("親 "+(pick[4]?"にも枠が対応":"の枠は未対応")+"　関係 "+(pick[3]?"一致":"不一致")));
  }else top.textContent="緑の正解枠に対応する候補なし。";
  root.append(top);
+ const trail=parents(f,k,key);
+ if(trail)root.append(E("p",trail,"parent-result"));
+ if(trail&&$("metric").value==="edge")root.append(E("small","親の正解枠は青、対応する予測は紫の破線です。"));
  if(isCap&&z.text)root.append(E("p",z.text,"captionText"));
  if(!isCap)root.append(E("small","物体 "+Object.keys(z.n).length+"件 ／ 関係 "+z.e.length+"件　緑の実線が正解、橙の破線が予測"));
  const note=E("details");note.append(E("summary","出力と根拠コマ"));
@@ -322,4 +346,6 @@ questions();
 if(Object.hasOwn(scene().questions,anchor.get("q")))$("query").value=anchor.get("q");
 refresh(true,anchor.get("unit"));
 if(Object.hasOwn(scene().questions,anchor.get("q")))jump();
+const shot=Number(anchor.get("shot"));
+if(Number.isInteger(shot)&&shot>=1&&shot<=12){selected=shot-1;render()}
 </script></body></html>

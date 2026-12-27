@@ -21,6 +21,10 @@ foreach ($step in 'Q','G','verifyQ','verifyG') {
     if (Test-Path "reproduce/inventory/diagram-trials/$step/stage.json") {
         & $p -B -X utf8 reproduce/diagram_trials.py $step
         if ($LASTEXITCODE) { throw "照合が失敗しました $step" }
+        if ($step -ne 'Q') {
+            & $p -B -X utf8 reproduce/diagram_edges.py $step
+            if ($LASTEXITCODE) { throw "親の対応が一致しません $step" }
+        }
     }
 }
 & $p -B -X utf8 reproduce/diagram_trial_view.py

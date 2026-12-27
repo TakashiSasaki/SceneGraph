@@ -146,6 +146,33 @@ class Trials(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rep.predictions(changed,source.name,"D",list(self.sm.values()))
 
+    def test_parent_causes(self):
+        import diagram_edges as e
+        check=e.target_status
+        cases=[(False,None,None,{},"unavailable"),(True,None,None,{},"item_missing"),
+               (True,"a",None,{},"parent_missing"),(True,"a","b",{},"no_link"),
+               (True,"a","b",{"b":{("inside","a")}},"reversed"),
+               (True,"a","b",{"a":{("inside","b")}},"wrong_relation"),
+               (True,"a","b",{"a":{("on","b"),("inside","c")}},"conflict"),
+               (True,"a","b",{"a":{("on","b")}},"correct")]
+        self.assertEqual({v[-1]for v in cases},set(e.MISSING))
+        for valid,obj,parent,rels,expected in cases:
+            self.assertEqual(check(valid,obj,parent,"on",rels),expected)
+        gold={"one":{"parent_id":"p","relation":"on"},"p":{"parent_id":None}}
+        self.assertEqual(e.edge_status("p","one","inside",gold),"reversed")
+        self.assertEqual(e.edge_status("one","p","inside",gold),"wrong_relation")
+        self.assertEqual(e.edge_status("one","p","on",gold),"correct")
+
+    def test_edge_accounting(self):
+        import diagram_edges as e
+        condition="R2-geo"
+        parts=e.audit(condition,self.fs,self.truth,self.data[condition],self.matches,{"on","inside","part_of","located_in"})
+        a,b=next(e.summary(condition,*parts))
+        self.assertEqual((a["edges"],a["wrong_relation"],a["correct"]),(330,10,0))
+        self.assertEqual((b["expected"],b["both"],b["parent_missing"]),(4656,0,111))
+        self.assertEqual(sum(a[key]for key in e.RAW),330)
+        self.assertEqual(sum(b[key]for key in e.MISSING),4656)
+
     def test_no_hidden_targets(self):
         self.assertEqual(sum(x["group"]=="hidden"for x in self.units),4*194)
         self.assertTrue(all(x["found"]=="-"and x["named"]=="-"and x["edge"]=="-"and x["status"]=="hidden"
