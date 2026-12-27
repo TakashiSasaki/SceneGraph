@@ -36,7 +36,8 @@ def replay(detector=False,raw=False,original=False,saved_box=False):
               "unexpected ranking task count")
         print(name,len(ranked)*4,"orders checked",flush=True)
         if raw:
-            parts,answers,summary=compare.evaluate("box",detector)
+            import compare_k4
+            parts,answers,summary=compare.evaluate("box",True) if detector else compare_k4.evaluate("box")
             for key,data in (("indexes",parts),("questions",answers)):
                 compare.save_or_check(dest/(key+".jsonl.gz"),compare.records.lines(data),False)
             compare.save_or_check(dest/"summary.json",compare.packed(summary)+b"\n",False)

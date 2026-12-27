@@ -114,6 +114,10 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 
 `--prepare-only` は入力の照合と試行の登録までです。推論時は他のGPUジョブの終了後に実行してください。再開は同じ引数、別条件ややり直しは別のラベルを使います。`--phase dev8` は開発8枚、`--phase dev40` は40枚です。1枚でも全組み合わせは多数のペア判定を伴います。推論中の上限到達なども記録されます。Windows上で確認した範囲は、CPUでの実推論とGPU用の設定・入力登録までです。公開用の新しい入口からGPUで全試行を完走した結果は未確認です。
 
+## 箱を撮影した60枚でQwen・Gemma・DINOを比べる
+
+[16方式の比較](inventory/box-history/README.md) ／ [1,280通りの順位](inventory/box-history/SEARCH.md) ／ [応答と前段失敗](inventory/box-history/service/README.md) ／ [元の動画から照合・再推論する](BOX_HISTORY.md)
+
 ## 撮影途中の質問を再現する
 
 [全14本・98試行の比較](inventory/deadlines/README.md)では、途中の延べ420問を比較し、終端を含む15,680件の順位を再現できます。[追試手順](DEADLINE_ALL.md)には、同じ切り出しの再計算と順位の関係も含めました。

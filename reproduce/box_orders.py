@@ -34,7 +34,11 @@ def lexical(folder,conditions):
             records=b["index"]["entities"]
             events=sum(map(len,records.values()))
             linked=sum(bool(x.get("accepted")) for x in b["associations"])
-            check(sample!="K4" or not b["associations"] and events==len(records),"K4 association")
+            if sample=="K4":
+                check(not linked and events==len(records) and
+                      len(b["associations"])==b["problems"].get("multiple_parents",0) and
+                      all(set(x)=={"frame_id","local_id","conflicts"} and len(x["conflicts"])>1
+                          for x in b["associations"]),"K4 association")
             out.append(dict(sample=sample,condition=c,frames=len(chosen),tracking=b["tracking"],
                             usable=b["outcomes"].get("ok",0),events=events,tracks=len(records),accepted=linked,
                             index_sha256=ego.fingerprint(b)))
@@ -103,7 +107,7 @@ def ranks(folder,conditions):
         k=a["condition"]
         group=table[k]
         for m in cut.METHODS:
-            row=cut.top(a,group,job,"end",m,folder.name)
+            row=cut.top(a,group,job,"end",m,folder.name,conditions=conditions)
             row["name"]=single_line(row["name"])
             regions=group["regions"]
             ids_ranked=[regions[i]["entity"]for i in a["orders"][m]]

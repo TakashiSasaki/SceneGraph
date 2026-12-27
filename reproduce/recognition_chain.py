@@ -25,7 +25,7 @@ EARLIER = {"tum-pilot-v1":("tum",6), "book-common-v1":("books",8), "rack-common-
            "nested-v1":("nested",30)}
 BASE_RUNS = {"render-v1":("render3d",138), "extra-views-v1":("render3d-extra",54)}
 PILOTS = {"synthetic-pilot-v1":("synthetic",8), "ego-pilot-v1":("ego",8), "box-anchor-v1":("ego",8)}
-KNOWN = {**EARLIER,**RUNS,**BASE_RUNS,**PILOTS,"public-v1":("public",38)}
+KNOWN = {**EARLIER,**RUNS,**BASE_RUNS,**PILOTS,"public-v1":("public",38),"box-k2-v1":("ego",60)}
 DINO = [c for c in r.BASE if c.startswith("R2")]
 K2 = {"tum-k2-v1":("tum",1185), "ego-k2-v1":("ego",915),
       "deadline-gap-ego-v1":("ego",114), "deadline-gap-tum-v1":("tum",63)}

@@ -74,7 +74,9 @@ def bundle(local=False,detector=False):
             f,=[x for x in frames if x["frame_id"]==frame]
             pred=(earlier if past else evidence)[frame,r["condition"]]
             items,_,_=box.prior.bridge.convert([f],{frame:pred},"features")
-            cache[pointer]={i["event_id"]:i["bbox"]for i in items}
+            check(all((i["kind"]=="text")==("bbox" not in i)==r["condition"].startswith("R0-")
+                      for i in items),"unexpected missing rectangle")
+            cache[pointer]={i["event_id"]:i.get("bbox")for i in items}
         check(first in cache[pointer],"citation missing from graph "+first)
         rect=cache[pointer][first]
         check(rect is None or len(rect)==4 and 0<=rect[0]<=rect[2]<=1 and 0<=rect[1]<=rect[3]<=1,

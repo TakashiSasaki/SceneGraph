@@ -49,12 +49,12 @@ def plan():
                    control=common|only,causal=common|bonus,frames=frames)
 
 
-def top(r,g,job,variant,m,name):
+def top(r,g,job,variant,m,name,*,conditions=CONDITIONS):
     clip,cut,at=job["clip"],job["quarter"],job["at_ms"]
     qid=r["id"].removesuffix("-prefix")
     q=job["questions"][qid,]
     check(q["text"]==r["query"]and r["id"]==qid+("-prefix"if cut!=4 else "") and
-          r["at_ms"]==at and r["level"]in LEVELS and r["condition"]in CONDITIONS and
+          r["at_ms"]==at and r["level"]in LEVELS and r["condition"]in conditions and
           r["clip"]==clip and r["pool"]==g["info"]["pool_sha256"],"different question")
     order=r["orders"][m]
     result=r["method"][m]

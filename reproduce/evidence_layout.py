@@ -9,9 +9,9 @@ NESTED_RECORD = (
 )
 RECOGNITION = ".local/recognition-016/runs/"
 RECOGNITION_FILES = (
-    r"(?:box-anchor-v1/trajectory\.json|"
+    r"(?:box-(?:anchor|k2)-v1/trajectory\.json|"
     r"(?:scene-v1|storage-v1|household-common-v1|render-pilot-v1|render-v1|extra-views-v1|public-v1|"
-    r"synthetic-pilot-v1|ego-pilot-v1|box-anchor-v1)/"
+    r"synthetic-pilot-v1|ego-pilot-v1|box-anchor-v1|box-k2-v1)/"
     r"(?:(?:manifest|sampling|summary)\.json|(?:checks|artifacts|attempts|conditions|sources|gpu|model|"
     r"tasks|predictions)\.jsonl|recipe/recognition\.py|"
     r"servers/[QG]-[a-f0-9]{12}/(?:(?:start|stop|ready|props)\.json|server\.log)|"
@@ -137,6 +137,7 @@ DEADLINE_CODES = (
     "freiburg3-cabinet-validation",
     "freiburg3-long-office-household",
 )
+BOX_ENCODER = "experiments/016/k2_rank/.local/runs/box-vlm-v1/"
 DEADLINE_ROOTS = tuple(
     f"experiments/016/k2_deadline/.local/runs/cut-{cid}-{cut}-{mode}/"
     for cid in DEADLINE_CODES for cut in (1,2,3,4)
@@ -233,7 +234,7 @@ STAGE_SEARCH_FILES = (
 ALLOWED = (
     STAGE_SEARCH, CHECKPOINT, DEMO,
     *AUX_DIRS,
-    CUT_RECHECK, *DEADLINE_ROOTS, *RGB_CLIPS, K2_STAGE,
+    BOX_ENCODER, CUT_RECHECK, *DEADLINE_ROOTS, *RGB_CLIPS, K2_STAGE,
     *LOOKUP_FILES, *RENDER_VIEWS, NESTED_RUN, NESTED_FRAMES,
     RECOGNITION,
     ".local/data/household016/labels/", ".local/data/household016/sources/classes.txt",
