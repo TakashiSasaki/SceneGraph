@@ -2,14 +2,14 @@
 
 [問いから探す](questions.md) ｜ [結果カタログ](README.md) ｜ [実行元の予定表](../experiments/development-01.txt) ｜ [工程ごとの完了記録](queue.tsv) ｜ [目的別集計](queue-groups.tsv) ｜ [開始と終了](queue-attempts.tsv) ｜ [一時停止など](queue-events.tsv)
 
-**予定1,854工程のうち、公開ZIPで完了を確認したのは467工程です。** 最後に収録した終了は2026年12月27日 12時41分 JST。実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。
+**予定1,854工程のうち、公開ZIPで完了を確認したのは468工程です。** 最後に収録した終了は2026年12月28日 02時17分 JST。実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。
 
-92分類のうち77分類は全工程、6分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は283.71時間、失敗した10回は16.9分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
+92分類のうち78分類は全工程、6分類は一部の工程で完了を確認しました。成功した処理の開始から終了までの合計は297.30時間、失敗した10回は16.9分です。停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。
 
 |対象|予定|完了記録あり|完了記録なし|完了分の時間|
 |---|---:|---:|---:|---:|
 |実験015|73|73|0|35.51時間|
-|実験016|1,781|394|1,387|248.19時間|
+|実験016|1,781|395|1,386|261.79時間|
 
 - **完了記録あり**　開始と終了が同じコマンド、実行キー、プロセス、ログ名に対応し、終了値が0の工程です。認識が成功した数や正解数は各結果表で調べます。
 - **完了記録なし**　収録時点では終了を裏付けるログを公開していません。実行中の処理やすでに一部の結果がある処理も含みます。進行中の様子は[進捗の末尾](../experiments/PROGRESS.md)に残しています。
@@ -36,7 +36,6 @@
 |016 [同じ箱の観測と補完コマ](questions.md#close)|2 / 3|[482](../experiments/development-01.txt#L498)|[箱の見落としと名称の読み替え、前後の映像](series/016.md#box)|
 |016 [TUM の保存コマ全体](questions.md#single-history)|1 / 2|[472](../experiments/development-01.txt#L488)|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|
 |016 [EgoViz の保存コマ全体](questions.md#single-history)|1 / 2|[477](../experiments/development-01.txt#L493)|[動画14本の検出枠・しきい値・上限・親の効果を見る](series/reproduce.md#k2-detection)|
-|016 [合成図288枚の説明・直接生成と候補再判定](questions.md#trial-q)|0 / 1|[468](../experiments/development-01.txt#L484)|[連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials)|
 |016 [机・戸棚などの代表画像](questions.md#tum)|3 / 3|-|[同じ机や戸棚で日本語の質問に対する順位と枠を比較する](series/reproduce.md#tum-search)|
 |016 [8場面を描いた画像の検出と関係](questions.md#diagram-items)|3 / 3|-|[合成図の物品と親の位置、名前、関係の向きを照合する](series/reproduce.md#diagram-links)|
 |016 [公開静止画の検出・グラフと検索](questions.md#rank-photo)|4 / 4|-|[静止画38枚で検出枠と日本語の検索順位を照合する](series/reproduce.md#photo-search)|
@@ -114,6 +113,7 @@
 |016 [箱で収録時刻と候補の対応を確認](questions.md#box-choice)|2 / 2|-|[同じ箱の動画60枚を16方式で記録し、いつ見えたかを比較する](series/reproduce.md#box-history)|
 |016 [箱で候補の順位を比較](questions.md#box-rank)|2 / 2|-|[箱1本で索引の作り方と検索候補の順位を切り分ける](series/reproduce.md#box-orders)|
 |016 [静止画の候補を2モデルで再判定](questions.md#refine-photo)|1 / 1|-|[静止画38枚でDINOの候補をQwenとGemmaで再判定する](series/reproduce.md#still-refine)|
+|016 [合成図288枚の説明・直接生成と候補再判定](questions.md#trial-q)|1 / 1|-|[連写した合成図288枚でQwenが名前と所在を記録できるか](series/reproduce.md#diagram-trials)|
 
 ## 途中のエラーの確認
 
