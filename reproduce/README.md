@@ -122,6 +122,10 @@ $gpu = ".\.local\gpu-venv\Scripts\python.exe"
 
 [収録済みの条件と比較画面](inventory/diagram-trials/README.md) ／ [推論応答の照合と別の試行](DIAGRAM_TRIALS.md)
 
+## 連写した合成図288枚での出力、関係、検索を追試する
+
+[グラフ14方式の比較](inventory/diagram-trials/verifyG/README.md) ／ [QwenとGemmaに同じ候補を渡した結果](inventory/diagram-trials/verifyG/same-candidates.tsv) ／ [採点・入力の検算と別名の再試行](DIAGRAM_TRIALS.md)
+
 ## 静止画38枚でDINOの候補をQwen・Gemmaで再判定する
 
 [8条件での候補の採否](inventory/public-stills/refine/README.md) ／ [23方式の比較](inventory/public-stills/refine/PAIRS.md) ／ [処理時間](inventory/public-stills/refine/service/README.md) ／ [元画像から照合・再推論する](REFINED_STILLS.md)

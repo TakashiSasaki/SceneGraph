@@ -16,6 +16,7 @@ from tum_lookup import check,read_rows,tsv,unique,write_or_verify,sha
 
 DEST=base.DEST.parent/"diagram-trials"
 SOURCE=base.EX/"runs"/base.RUN
+FULL=base.ROOT/".local/recognition-016/runs"/base.RUN
 PREVIOUS=base.ROOT/".local/recognition-016/runs/synthetic-pilot-v1"
 ORDERS=("Q","G","verifyQ","verifyG")
 METHODS={k:tuple(a+"-"+k[-1] for a in (("R0","R1")if len(k)==1 else ("R3","R4","R6-noD","R6-withD")))
@@ -43,7 +44,7 @@ def freeze(folder,phase):
     cfg=json.loads(path.read_bytes())
     pilot=folder.name=="synthetic-pilot-v1"
     count=8 if pilot else 288
-    check(folder.resolve()==folder and (folder==PREVIOUS if pilot else folder==SOURCE and key==base.SHA_REG),
+    check(folder.resolve()==folder and (folder==PREVIOUS if pilot else folder in (SOURCE,FULL) and key==base.SHA_REG),
           "unrecognized source")
     args=cfg["config"]
     check(cfg["run_id"]==folder.name and args["dataset"]=="synthetic" and

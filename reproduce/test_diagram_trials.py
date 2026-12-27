@@ -214,6 +214,29 @@ class Trials(unittest.TestCase):
             self.assertEqual(q["reason"],why)
             self.assertNotEqual(q["both_possible"],1)
 
+    def test_fixed_inputs_compare_every_field_except_model(self):
+        import diagram_agreement as a
+        left=dict(model="Q",prompt="one",trace=[dict(kept=True,new_id="n1")])
+        right=dict(left,model="G")
+        self.assertEqual(a.common_request(left,right),{"n1"})
+        for changed in (None,left,dict(right,prompt="two"),dict(right,trace=[])):
+            with self.assertRaises(ValueError):
+                a.common_request(left,changed)
+        self.assertEqual(len(a.common_request(None,None)),0)
+
+    def test_compare_choices_by_id_and_edge_direction(self):
+        import diagram_agreement as a
+        x=dict(id="x",bbox=[0,0,1,1],label="tray",kind="container")
+        y=dict(x,id="y")
+        u=dict(nodes=[x,y,dict(x,id="z")],edges=[dict(subject_id="x",predicate="on",object_id="y")])
+        v=dict(nodes=[y,dict(x,label="book",kind="item")],
+               edges=[dict(subject_id="y",predicate="on",object_id="x")])
+        diff=a.decisions(u,v,set("xyzw"))
+        self.assertEqual([diff[h]for h in a.FIELDS],[4,2,1,0,1,1,1,1,1,0])
+        v["nodes"][1]["bbox"]=[.1,.1,.9,.9]
+        with self.assertRaises(ValueError):
+            a.decisions(u,v,set("xyzw"))
+
     def test_shared_frames_do_not_mix_detections(self):
         import diagram_candidates as c
         absent=dict(frame="a",both="-",matched="-",reason="generation_failed",edge="-")
