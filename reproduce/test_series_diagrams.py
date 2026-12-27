@@ -24,6 +24,16 @@ class Series(unittest.TestCase):
             self.assertEqual(gzip.decompress(p.read_bytes())if name.endswith(".gz")else
                              p.read_bytes().replace(b"\r\n",b"\n"),data)
 
+    def test_coarse_type_and_label(self):
+        rows=self.read("labels.tsv")
+        a=[r for r in rows if r["condition"]=="R2-low"]
+        self.assertEqual(sum(int(r["coarse"])for r in a),785)
+        self.assertEqual(sum(int(r["exact"])for r in a),0)
+        row,=[r for r in a if r["raw"]=="document"]
+        self.assertEqual([row[k]for k in ("frames","units","exclusive")],["768","109","108"])
+        self.assertEqual(sum(int(r["frames"])for r in self.read("label-pairs.tsv")
+                             if r["condition"]=="R2-low"and r["raw"]=="document"),768)
+
     def test_script_controls_separate(self):
         rows=sd.unique(self.read("controls.tsv"),"method")
         self.assertEqual(len(rows),26)

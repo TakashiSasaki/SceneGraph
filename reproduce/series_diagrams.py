@@ -343,10 +343,45 @@ def score_tables(root=DEST):
     rules,examples=geometry_tables(fs,pm,gt,mm)
     scores,byq=search_tables(root,summary)
     controls,cases=control_tables(root,summary)
+    labels,mix=label_tables(pm,gt,mm)
+    for r in method_rows:
+        check(r["matched_frames"]==sum(v["frames"] for v in labels if v["condition"]==r["condition"]),"label count")
     return {"sampling.tsv":tsv(list(sample_tables(fs,objects,mm))),"intervals.tsv.gz":tsv(units),"methods.tsv":tsv(method_rows),
             "scenes.tsv":tsv(details),"changes.tsv":tsv(pairs),"search.tsv":tsv(scores),
+            "labels.tsv":tsv(labels),"label-pairs.tsv":tsv(mix),
             "controls.tsv":tsv(controls),"locations.tsv":tsv(cases),
             "questions.tsv":tsv(byq),"geometry.tsv":tsv(rules),"parent-boxes.tsv":tsv(examples)}
+
+
+def label_tables(pm,gold,mm):
+    """Report label collapse only among spatially assigned ordinary items."""
+    rows=[]
+    mix=[]
+    for method in METHODS:
+        units=defaultdict(set)
+        grouped=defaultdict(list)
+        for (m,fid,key),r in mm.items():
+            if m!=method or r["kind"]!="item" or r["event_id"] is None:
+                continue
+            obj=gold[fid,key]
+            item_id=r["event_id"].removeprefix(fid+".")
+            node,=[n for n in pm[m,fid]["nodes"]if n["id"]==item_id]
+            check((node["kind"]==obj["kind"])==r["kind_match"],"coarse type")
+            unit=(key,fid.split(":")[0])
+            raw=node["label"]
+            name=obj["features"]["name"]
+            units[unit].add(raw)
+            grouped[raw,r["predicted_name"]].append((unit,name,r))
+        for (raw,label),cases in sorted(grouped.items()):
+            ids={k for k,_,_ in cases}
+            rows.append(dict(condition=method,raw=raw,normalized=label,frames=len(cases),units=len(ids),
+                        exclusive=sum(units[k]=={raw}for k in ids),coarse=sum(r["kind_match"]for _,_,r in cases),
+                        exact=sum(r["named"]for _,_,r in cases)))
+            for name in sorted({v for _,v,_ in cases}):
+                hits=[(k,r)for k,v,r in cases if v==name]
+                mix.append(dict(condition=method,raw=raw,normalized=label,reference=name,frames=len(hits),
+                                units=len({k for k,_ in hits}),exact=sum(r["named"]for _,r in hits)))
+    return rows,mix
 
 
 def control_tables(root,details):
