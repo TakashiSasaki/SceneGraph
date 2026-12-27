@@ -24,6 +24,16 @@ class Rechecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.archived("../../runs")
 
+    def test_full_render_path_restrictions(self):
+        from restore import ROOT,destination,FINAL_STILLS
+        for run in ("render-v1","extra-views-v1"):
+            name=FINAL_STILLS+run+"/manifest.json"
+            self.assertEqual(destination(ROOT,name),ROOT/name)
+        for tail in ("render-pilot-v1/tasks.jsonl","render-v1/data.exe","extra-views-v1/../manifest.json",
+                     "render-v1/recipe/other.py","render-v1/raw/xx/model.bin"):
+            with self.assertRaises(ValueError):
+                destination(ROOT,FINAL_STILLS+tail)
+
     def test_primary_coverage_and_failures(self):
         data=[]
         for key,(_,methods)in q.SETS.items():

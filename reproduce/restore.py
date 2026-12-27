@@ -147,8 +147,8 @@ def destination(root, name):
         require(name in LOOKUP_FILES,"unexpected household output")
     if name.startswith(FINAL_STILLS):
         rel=name[len(FINAL_STILLS):]
-        require(rel.startswith("public-v1/") and re.fullmatch(RECOGNITION_FILES,rel),
-                "unexpected full still recognition file")
+        require(rel.startswith(("public-v1/","render-v1/","extra-views-v1/")) and re.fullmatch(RECOGNITION_FILES,rel),
+                "unexpected full recognition file")
     if name.startswith(RECOGNITION):
         require(re.fullmatch(RECOGNITION_FILES,name[len(RECOGNITION):]),"unexpected recognition file")
     if name.startswith(".local/cpu-still/"):

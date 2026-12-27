@@ -46,6 +46,8 @@
 
 2026年12月28日、[連写した合成図288枚の全16方式](releases/evidence-diagram-trials-20261228.md)を追加。全36リリースの183 ZIPは19,881,853,662バイトです。索引1,576,431件の重複2,936件を除くと1,573,495ファイル、44,064,069,571バイトになります。
 
+2026年12月28日、[3Dの14方式による検索と追撮](releases/evidence-render-rechecks-20261228.md)を追加。全37リリースの188 ZIPは19,981,446,546バイトです。索引1,585,074件の重複2,936件を除くと1,582,138ファイル、44,199,739,070バイトになります。
+
 ## 取得前に容量を調べる
 
 [estimate.py](estimate.py) はPythonの標準ライブラリだけで動きます。下の例は、写真だけを指定する `panel-images` と検出も含んだ `panel-source` を一緒に指定しても、画像のZIPを一度だけ数えます。合計は2個、34,139,412バイトです。問い合わせもダウンロードも行いません。
@@ -99,6 +101,7 @@
 |同じ箱の60枚に対する単体と併用の認識・検索|[evidence-box-history-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-box-history-20261227)|`016-snapshot-box-k2-v1` とログ、`016-box-search`、`dispatch-462-466`|[原画・推論の復元と別試行](BOX_HISTORY.md)|
 |静止画38枚での単体と併用の認識・検索|[evidence-refined-stills-20261227](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-refined-stills-20261227)|`016-final-public-v1` とログ、`dispatch-467-467`|[原画・推論の復元と別試行](REFINED_STILLS.md)|
 |連写した合成図の単体生成と候補の再判定|[evidence-diagram-trials-20261228](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-diagram-trials-20261228)|`016-snapshot-synthetic-all-v1` とログ、`dispatch-468-468`|[288枚と記録の照合・別試行](DIAGRAM_TRIALS.md)|
+|3Dの基本144枚と追撮54枚|[evidence-render-rechecks-20261228](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-rechecks-20261228)|`016-final-render-v1`、`016-final-extra-views-v1` とログ、`dispatch-469-471`|[原画と推論記録の照合・別試行](RENDER_REFINEMENT.md)|
 
 ## 最初に1枚を試す
 
