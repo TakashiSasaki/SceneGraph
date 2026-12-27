@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**110の問い**を起点に **205項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**115の問い**を起点に **206項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -141,6 +141,11 @@
 |[Qwenが見つけた物をGemmaもすべて見つけたか](questions.md#trial-overlap)|[追試・追加分析 連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](../reproduce/inventory/diagram-trials/G/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/G/calls.tsv.gz)|位置が合ったのは両方107区間、Qwenのみ33、Gemmaのみ139。位置と名前までそろうのは共通52、Qwenのみ64、Gemmaのみ122区間。|
 |[3,308本の関係を出しても、なぜ正しい親子関係が残らなかったのか](questions.md#trial-edges)|[追試・追加分析 連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](../reproduce/inventory/diagram-trials/G/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/G/calls.tsv.gz)|Gemmaが出した3,308本のうち1,989本は両端とも台本の枠と対応せず、878本は片方だけ対応。相手が正しく関係の種類を誤ったのは1本。|
 |[物品を見つけても、収納先の枠がなくて関係をつなげない例は多いか](questions.md#trial-parent)|[追試・追加分析 連写でGemmaとQwenが拾った物品、親の枠と関係の失敗を照合する](../reproduce/inventory/diagram-trials/G/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/G/calls.tsv.gz)|Gemmaで物品の枠が合った延べ800件のうち798件で親の枠が対応しなかった。残る2件は机の消しゴムとUSBメモリで、どちらも関係が合わなかった。|
+|[QwenとGemmaの枠にDINOの枠を追加すると、Qwenは物品を多く見つけるか](questions.md#trial-dino-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|位置一致は244から245、名前まで一致は178から147に変わった。倉庫ラックでは名前が26から0、多段収納は19から21。|
+|[DINOの枠は何枚で増え、Qwenは物品と親の枠を残せたか](questions.md#trial-choices-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|185枚で636枠が増えた。物品と親に重なる異なる2枠は延べ337組から369組に増え、一対一で対応したのは255から196に減った。|
+|[再判定の前から物品の候補がなかったのか、Qwenが採用しなかったのか](questions.md#trial-loss-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|DINOだけの候補では延べ4,656件中、候補が空で946件、枠が重ならず3,597件。物品に重なる枠があっても41件で採用されなかった。|
+|[Qwenの再判定で親子関係が正しくても物品名が違う例はあるか](questions.md#trial-r4-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|多物体の箱の白いアダプターと仮置き皿で正しい向きの inside が1件あったが、物品側も仮置き皿と呼んだ。|
+|[Qwenの出力が4,096トークンより短いのに打ち切られたのはなぜか](questions.md#trial-caps-q)|[追試・追加分析 候補をQwenで選び直すとき、DINOの追加で変わるコマと物品](../reproduce/inventory/diagram-trials/verifyQ/README.md) ／ [原表・資料](../reproduce/inventory/diagram-trials/verifyQ/additional.tsv)|打ち切り21件のうち9件は入力と出力の合計が8,192トークンに達した。9件とも倉庫ラック。出力だけの上限に達したのは12件。|
 |[連続撮影で一度でも物品を拾えた割合はどう変わるか](questions.md#series-recall)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|合成図288枚で物品の位置が合ったのは、しきい値0.30で29/388区間、0.20で113/388区間。|
 |[位置は合うのに消しゴムやケーブルを名前で探せないのはなぜか](questions.md#series-label)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|0.20で位置が合う延べ785件のうち768件は document で、位置が合う113区間のうち108区間はその名前だけだった。|
 |[何枚かだけ保存しても一瞬写る物や通常の物を拾えるか](questions.md#series-mask)|[追試・追加分析 合成図288枚で物品を見つけるしきい値と保存枚数](../reproduce/inventory/diagram-series/README.md) ／ [原表・資料](../reproduce/inventory/diagram-series/methods.tsv)|しきい値0.20では各区間の900ミリ秒の24枚で61区間、K0の72枚で94区間、全288枚で113区間の位置が合う。|
@@ -199,10 +204,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,721|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|67|138|1,090|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|68|139|1,126|
 
 ## 収録範囲
 
-[収録した版 a3df60df](https://github.com/TakashiSasaki/SceneGraph/tree/a3df60df97600d3297ecfbfa802fc678fd509ed6) の `experiments/` と `reproduce/` の全 32,611 ファイル、うち 618 文書。[分析用の表・資料](tables.tsv)は 838 件です。公開データは [180 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 ba3e9d3a](https://github.com/TakashiSasaki/SceneGraph/tree/ba3e9d3abb4126f3d3fa52f78dc56c5ed83a7c5d) の `experiments/` と `reproduce/` の全 32,647 ファイル、うち 619 文書。[分析用の表・資料](tables.tsv)は 872 件です。公開データは [180 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
