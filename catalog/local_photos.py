@@ -49,6 +49,8 @@ def build(folder, dev, dest, verify):
         extra = b'<span hidden id="graphCopy"></span>'
     if dest.resolve()==DEFAULT.resolve() and (DEFAULT.parent/"box-history.html").is_file():
         extra += b'<span hidden id="boxCopy"></span>'
+    if dest.resolve()==DEFAULT.resolve() and (DEFAULT.parent/"public-refined.html").is_file():
+        extra += b'<span hidden id="refineCopy"></span>'
     html = source.replace(MARK, BEGIN+data+END+extra)
     if not verify:
         check(dest.suffix.lower()==".html" and (not dest.exists() or BEGIN in dest.read_bytes()),

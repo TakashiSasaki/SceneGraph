@@ -26,7 +26,7 @@
 |`scene-v1`|432 → 0|2026-12-26 06:21:49|公開済み|[016-snapshot-scene-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`storage-v1`|648 → 0|2026-12-26 06:45:38|公開済み|[016-snapshot-storage-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-recognition-20261226)|
 |`synthetic-pilot-v1`|64 → 0|2026-12-26 18:20:57|公開済み|[016-snapshot-synthetic-pilot-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|
-|`public-v1`|356 → 224 → 172|2026-12-27 03:18:11|手元の集計|[016-snapshot-public-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-stills-20261227)|
+|`public-v1`|356 → 224 → 0|2026-12-27 03:41:42|公開済み|[016-final-public-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-refined-stills-20261227)|
 
 ## 共通集計がない場合の読み方
 

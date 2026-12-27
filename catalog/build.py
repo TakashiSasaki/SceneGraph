@@ -105,6 +105,9 @@ def overview(d, studies):
         "- **物品の名前が合っても収納先を誤る理由**　[8場面の合成図](../reproduce/inventory/diagrams/README.md)では方向を、"
         "[実写8収録](../reproduce/inventory/ego-search/README.md)では候補の順位を、"
         "[同じ箱の8枚](../reproduce/inventory/box-anchors/README.md)では過去の観測の効果を見ます。",
+        "- **静止画の同じ枠をQwenやGemmaで再判定する**　[候補が消えた理由](../reproduce/inventory/public-stills/refine/README.md) ／ "
+        "[全21方式の対ごとの比較](../reproduce/inventory/public-stills/refine/PAIRS.md) ／ "
+        "[23方式の比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/public-stills/refine/view.html)",
         "- **1枚の写真から探す**　[静止画38枚の検索順位と原画](../reproduce/inventory/public-stills/README.md)で、"
         "対象を検出できないときと、正例枠が同点の下位に残ったときを区別します。",
         "- **DINOを加える費用と効果**　[同じ画像での推論と採点](inferences.md)で、どの判定を共有し、追加した処理で何枚の関係を新たに回収できたかを調べます。",
@@ -326,6 +329,10 @@ def guide(d, studies):
         related = [f"[{clean(t['name'])}](targets.md#{t['id']})" for t in d["targets"] if q["id"] in t["questions"].split()]
         if related:
             lines.extend(["**実用の目標**　" + " ／ ".join(related), ""])
+        if q["id"].startswith("refine-") or q["id"] in {"still-robust","still-requests","rank-photo","direct-photo"}:
+            lines += ["[同じ写真で単体と併用の候補の採否・競合を比較する（HTMLを保存）]"
+                      "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/public-stills/refine/view.html)"
+                      " ／ [入力・検索例・原画を重ねる方法](../reproduce/inventory/public-stills/refine/README.md)", ""]
         if q["id"] in {"desk", "add", "last-seen", "requery", "format"}:
             lines += ["[箱の候補と応答の状態を2方式で比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/requery/view.html) "
