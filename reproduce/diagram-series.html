@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>連写でどこまで物品を拾えるか ｜ SceneGraph 016</title>
+<style>
+:root{--ink:#182d32;--sub:#49666b;--line:#d6e0df;--main:#006e64;--pale:#e2f3ef;--hot:#bb4a19;--navy:#174c64}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,'Yu Gothic UI','Meiryo',sans-serif;font-size:15px;color:var(--ink);line-height:1.55;background:#f2f6f5}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.wrap,main{width:min(95%,1400px);margin:auto}
+.wrap{display:flex;gap:12px;align-items:center;padding:14px 0}
+.logo{display:flex;gap:3px;align-items:end;min-width:27px}
+.logo i{width:7px;background:var(--main);height:16px;border-radius:2px}.logo i:nth-child(2){height:25px}.logo i:last-child{height:20px;background:#e48a45}
+header strong{font-size:20px}header span{border-left:1px solid var(--line);padding-left:14px;color:var(--sub);font-weight:600}
+main{padding:21px 0 34px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(22px,2vw,29px);letter-spacing:.01em}
+h2{font-size:18px}h3{font-size:15px}
+.lead{color:var(--sub);font-size:14px;margin:5px 0}
+small{font-size:13px;color:var(--sub)}
+button,select,input{font:inherit;accent-color:var(--main)}
+button,select{background:white;border:1px solid #bacacc;border-radius:6px;color:var(--ink);padding:7px 12px;cursor:pointer}
+button:hover{background:var(--pale);border-color:var(--main)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c86d26;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--main);border-color:var(--main)}
+select{max-width:100%}
+.mast,.tools,.line,.options,.picks{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mast,.tools,.line{justify-content:space-between}
+#download{margin-left:auto;background:var(--main);color:white;font-weight:600;font-size:14px}
+nav{display:grid;gap:8px;grid-template-columns:repeat(8,minmax(0,1fr));margin:16px 0}
+nav button{text-align:left;padding:9px 12px 10px;white-space:nowrap;border-color:var(--line)}
+nav b,nav span{display:block}nav b{font-size:15px}nav span{font-size:13px;color:var(--sub);margin-top:1px;font-variant-numeric:tabular-nums}
+nav button[aria-pressed=true] span{color:#ddf3ee}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+article{background:#fff;border:1px solid var(--line);border-radius:10px;padding:17px;min-width:0}
+figure{position:relative;margin:14px 0 10px;aspect-ratio:1280/840;background:#dfeaec;border-radius:5px;overflow:hidden}
+figure img,figure svg{display:block;position:absolute;inset:0;width:100%;height:100%}
+figcaption,.legend{display:flex;flex-wrap:wrap;gap:6px 17px;align-items:center;font-size:13px;color:var(--sub)}
+.legend b:before{content:"";display:inline-block;vertical-align:middle;width:14px;height:10px;border:2px solid var(--letter);margin-right:6px;position:relative;top:-1px}
+.legend b.det:before{border-style:dashed}
+#counter{font-variant-numeric:tabular-nums;font-weight:650}
+#pictureNote{font-size:13px;color:var(--sub);margin-top:8px}
+.tools button,.tools select,.picks button{font-size:13px;min-height:35px}
+.tools .options{gap:6px}
+#allWrap{font-size:13px;color:var(--sub)}
+#item{max-width:100%;font-size:16px;font-weight:600;flex:1;min-width:12em}
+#path{font-size:16px;margin:10px 0;font-weight:650;color:var(--navy)}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid #e0e8e6}
+th{font-size:13px;color:var(--sub);background:#f1f6f5}td:first-child{font-weight:600}
+.scroll{overflow:auto;scrollbar-width:thin}
+#diagnostic{font-size:14px;background:#fff6e7;border-left:3px solid #cd6e36;padding:11px 13px;margin-top:12px}
+#diagnostic b{color:#904312}
+#info{margin-top:14px}
+#track{display:grid;gap:5px;margin-top:9px}
+.strip{display:grid;grid-template-columns:4.8em repeat(12,1fr);gap:4px;align-items:center}
+.strip span{font-size:13px;font-weight:650;line-height:1.2}
+.strip button{position:relative;border-radius:4px;min-height:32px;padding:0;border:1px solid transparent;font-size:13px;font-weight:600;background:#eff3f2;color:#66797d}
+.strip .b{background:#b9ded9;color:#104d46}.strip .l{background:#fde3bb;color:#893700}.strip .w{background:#135775;color:white}.strip .x{background:#f9fafa;color:#9ba9a9}.strip .off{background:white;border-color:#d1d9d8;border-style:dashed;color:#7b9294}
+.strip button[aria-current]{outline:2px solid #142f32;outline-offset:1px}
+.timelineNote{display:block;margin-top:8px}
+#diagnostic:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stats div{background:#eff6f4;color:var(--sub);font-size:13px;border-radius:6px;padding:10px}
+.stats b{display:block;font-size:21px;color:var(--ink);font-variant-numeric:tabular-nums}
+.bottom{margin-top:15px}
+.picks{margin-top:14px;gap:8px}
+.picks button,.picks b{font-size:13px}
+.summary{cursor:pointer;font-size:17px;font-weight:650}
+#questions{margin-top:10px}
+p.note{font-size:14px;color:var(--sub);margin-top:9px}
+@media(max-width:1150px){nav{grid-template-columns:repeat(4,1fr)}nav button{padding:6px 8px}nav span,nav b{display:inline}nav span{margin-left:6px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{gap:3px}.strip button{min-height:30px}}
+@media(max-width:940px){.grid{grid-template-columns:100%}.wrap,main{width:min(95%,740px)}.strip button{min-height:34px}.mast .options{width:100%}nav span,nav b{display:block}nav span{margin-left:0}article{padding:13px}}
+@media(max-width:605px){main{padding-top:12px}.wrap{gap:7px}.wrap span{display:none}header strong{font-size:17px}#download{font-size:12px;padding:6px 8px}nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:9px 0}nav button{display:flex;align-items:center;justify-content:space-between;gap:2px}nav b{font-size:13px}nav span{font-size:12px}.stats{grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(12,minmax(0,1fr))}.strip span{grid-column:1/-1;padding:5px 0}.strip button{min-height:29px;font-size:12px}#item{min-width:7em;font-size:14px}article{padding:10px}.picks{gap:5px}.picks button{padding:5px 7px}table{font-size:13px}.line{gap:6px}}
+@media(max-width:420px){nav b,nav span{display:block}nav button{display:block;text-align:center}.stats b{font-size:18px}.strip button{font-size:11px}main,.wrap{width:94%}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="logo" aria-hidden="true"><i></i><i></i><i></i></div><strong>SceneGraph</strong><span>016　合成図の連続撮影</span><button id="download">選択した物品の36枚を保存 ↓</button></div></header>
+<main><div class="mast"><h1>続けて撮ると、どの物品を拾えるか</h1>
+<div class="options"><label for="mask">見るコマ</label><select id="mask" aria-label="コマ選択"><option value="K3">全288枚（K3）</option><option value="single900">各区間の900 ms・24枚</option><option value="K0">K0・72枚</option><option value="K1">K1・266枚</option><option value="K1_equal">K1 と同じ枚数・266枚</option><option value="K2">K2・267枚</option><option value="K4">K4・267枚</option></select></div></div>
+<p class="lead">合成8場面で Grounding DINO のしきい値を比較します。下の数は <b>0.30 → 0.20</b> で一度以上位置が合った区間数です。分母は見える物品の区間数です。</p>
+<nav id="scenes" aria-label="場面を選ぶ"></nav>
+<section class="grid">
+<article>
+<div class="tools"><div class="options"><button id="prev" aria-label="前のコマ">←</button><span id="counter"></span><button id="next" aria-label="次のコマ">→</button></div>
+<div class="options"><select id="overlay" aria-label="重ねる検出枠"><option value="low">しきい値 0.20</option><option value="base">しきい値 0.30</option><option value="none">参照枠のみ</option></select>
+<label id="allWrap"><input type="checkbox" id="all">すべての検出枠</label></div></div>
+<figure id="pic"><img id="photo" alt="台本で描画した合成図"><svg id="mark" viewBox="0 0 1280 840" aria-label="選んだ物品と収納先の枠"></svg></figure>
+<div class="legend"><b style="--letter:#123a58">物品の参照枠</b><b style="--letter:#087063">親の参照枠</b><b class="det" style="--letter:#bb420c">検出枠</b></div>
+<p id="pictureNote"></p>
+<div class="picks"><b>例を見る</b><button data-example="s02.piece0/25">アダプターと仮置き皿</button><button data-example="s05.piece34/4">本と上段</button><button data-example="s08.piece0/6">多段収納</button><button data-example="s01.flash/7">一瞬のタグ</button></div>
+</article>
+<article>
+<div class="line"><label for="item"><b>調べる物品</b></label><select id="item"></select></div>
+<div id="path"></div>
+<div class="scroll"><table id="match" aria-label="物品と収納先の位置照合"></table></div>
+<p id="diagnostic"></p>
+<div id="info" class="line"><h2>同じ物品の36コマ</h2><small>時刻を選んで原図へ</small></div>
+<div id="track"></div>
+<small class="timelineNote">◎ 物品と親　● 物品　× 未検出　– 非表示　· 選定外<br>緑は0.30、橙は0.20だけで位置が一致したコマです。青は0.20で物品と親の両方に枠が合ったコマです。</small>
+</article></section>
+<article class="bottom"><div class="line"><h2>選んだコマでの位置一致</h2><small id="sub"></small></div><div id="stats" class="stats"></div>
+<p class="note">8場面の各3時点を別区間として、同じ区間内の連写は1回だけ数えます。閉じた区間の物品194件と、1コマだけのタグ24件は通常の388件から分けます。しきい値を替えても同じ検出配列を使います。間引き後の追跡や検索をやり直した結果は含みません。</p></article>
+<article class="bottom"><details id="qgroup"><summary class="summary">この場面の検索10問を見る</summary><p class="note">全コマを使った R2-low の回答です。「不明」の一致だけでは、証拠に基づく回答ができたことになりません。時刻のボタンで対応するコマに移動できます。</p><div class="scroll"><table id="questions"></table></div></details></article>
+<p class="note">画像は用意した台本から作った合成図です。枠は同じコマ内で IoU 0.5 以上の対応数が最大になるように割り当てます。物品名や収納先の正しさは別に調べます。物品と親がともに検出された場合の追加診断では、該当する親だけを容器として位置規則を再計算しています。</p>
+</main><script type="application/json" id="frame-data">@@DATA@@</script>
+<script>
+"use strict";
+const $=k=>document.getElementById(k), db=JSON.parse($("frame-data").textContent), list=db.scenes;
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const sec=n=>(n/1000).toFixed(2)+"秒";
+const stateName={confirmed:"確認済み",absent:"不在",unknown:"不明"};
+const reasons={target_not_aligned:"対象の枠なし",no_search_result:"検索候補なし",origin_not_aligned:"移動前の枠なし",absence_unverified:"不在の証拠不足",unknown_without_support:"不明の根拠なし",session_split:"個体の対応切れ"};
+const choose=(f,m,k)=>f[m].find(r=>r.target===k);
+let sc=list[1],obj="piece0",pos=25,mask="K3";
+function jump(id,item,n){
+ const scene=list.find(s=>s.id===id);
+ if(!scene||!Object.hasOwn(scene.items,item)||!Number.isInteger(n)||n<0||n>=36)return false;
+ sc=scene;obj=item;pos=n;draw();return true;
+}
+function route(hash){
+ const m=/^(s0[1-8])\.(flash|piece\d+)\/(\d+)(?:\/([A-Za-z0-9_]+))?$/.exec(hash);
+ if(!m)return false;
+ if(m[4]&&[...$("mask").options].some(e=>e.value===m[4]))mask=m[4];
+ return jump(m[1],m[2],Number(m[3]));
+}
+function numbers(s){
+ let a=0,b=0,total=0;
+ for(const k of Object.keys(s.items))if(k!=="flash")for(const start of [0,24]){
+  total++;
+  const ff=s.frames.slice(start,start+12).filter(f=>f.picks.includes(mask));
+  a+=ff.some(f=>choose(f,"base",k));b+=ff.some(f=>choose(f,"low",k));
+ }
+ return [a,b,total];
+}
+function rect(box,stroke,weight,dashed){
+ const [x,y,u,v]=box;
+ return '<rect x="'+1280*x+'" y="'+840*y+'" width="'+(u-x)*1280+'" height="'+(v-y)*840+'" fill="none" stroke="'+stroke+'" stroke-width="'+weight+'" '+(dashed?'stroke-dasharray="12,7"':'')+'/>';
+}
+function frame(){
+ const f=sc.frames[pos],v=f.boxes[obj],parent=f.boxes[v?.parent],mode=$("overlay").value;
+ const root=$( "photo" );
+ if(root.dataset.id!==f.id){root.src="data:image/png;base64,"+f.image;root.dataset.id=f.id}
+ root.alt=sc.name+" "+sec(f.ms)+" "+sc.items[obj];
+ $("counter").textContent=sec(f.ms)+"　"+(pos+1)+" / 36";
+ let parts=[],folder=[],maskBox=v?.box;
+ if(v){
+  folder.unshift(v.name);
+  for(let t=parent;t;t=f.boxes[t.parent]){folder.unshift(t.name);if(folder.length>12)throw Error("cycle")}
+  let [x,y,w,h]=maskBox;
+  parts.push('<path fill="#0d2235" opacity=".17" fill-rule="evenodd" d="M0 0H1280V840H0Z M'+x*1280+' '+y*840+'H'+w*1280+'V'+h*840+'H'+x*1280+'Z"/>');
+ }
+ for(const [o,c] of [[parent,"#087063"],[v,"#123a58"]])if(o){
+  parts.push(rect(o.box,"#fff",11,false),rect(o.box,c,7,false));
+ }
+ $("all").disabled=mode==="none";
+ if(mode!=="none"){
+  for(const n of f[mode]){
+   const hit=!!n.target&&(n.target===obj||n.target===v?.parent);
+   if(hit||$("all").checked)parts.push(rect(n.box,hit?"#bb420c":"#7541a0",hit?5:3,true));
+  }
+ }
+ for(const [k,z] of Object.entries(f.boxes))if(Object.hasOwn(sc.items,k)){
+   let [x,y,u,v]=z.box;
+   parts.push('<rect data-target="'+esc(k)+'" x="'+1280*x+'" y="'+840*y+'" width="'+(u-x)*1280+'" height="'+(v-y)*840+'" fill="transparent" style="cursor:pointer"><title>'+esc(z.name)+' を選択</title></rect>');
+ }
+ $("mark").innerHTML=parts.join("");
+ $("pictureNote").textContent=(f.picks.includes(mask)?"選んだコマに含む":"選定外のコマを参照中")+"　"+f.id+"　図の中の物品を選択できます。";
+ $("path").textContent=v?"参照　"+folder.join(" › "):sc.items[obj]+"　このコマには見えていません";
+ const display=x=>x?esc(x.label)+" <small>"+x.iou.toFixed(2)+"</small>":"枠なし";
+ $("match").innerHTML="<thead><tr><th>しきい値</th><th>物品と IoU</th><th>親と IoU</th><th>検出数</th></tr></thead><tbody>"+
+ ["base","low"].map((m,i)=>"<tr><td>"+(i?"0.20":"0.30")+"</td><td>"+(v?display(choose(f,m,obj)):"—")+"</td><td>"+(parent?display(choose(f,m,v.parent)):"—")+"</td><td>"+f[m].length+"</td></tr>").join("")+"</tbody>";
+ let diag=f.diagnostic[obj],text="";
+ if(diag)text="<b>両端に枠があっても、親を誤認</b><br>"+esc(diag.parent_name)+"を「"+esc(diag.parent_label)+"」と予測。親の枠だけを容器扱いに変えると"+(diag.diagnostic_edge==="1"?"正しい相手に「中にある」でつながります。":"親は合いますが、「上にある」の代わりに「中にある」とつながります。")+" 正解を使った診断です。";
+ else if(!v)text=obj==="flash"?"緑のタグは、各区間の1.02秒にだけ現れます。":"覆われた区間です。見えない物品を検出の分母に入れません。";
+ else if(!choose(f,"low",obj)&&!choose(f,"base",obj))text="この物品に重なりの基準を満たす対応枠がありません。下の各コマから同じ物品を追えます。";
+ else if(parent&&!choose(f,"low",v.parent))text="物品の位置が合っても、直接の親に対応する枠がありません。";
+ $("diagnostic").innerHTML=text;
+}
+function redrawTrack(){
+ $("track").innerHTML=[0,12,24].map((start,i)=>'<div class="strip"><span>'+["初回","遮蔽","変更後"][i]+"</span>"+sc.frames.slice(start,start+12).map((f,t)=>{
+ const p=start+t,target=f.boxes[obj],use=f.picks.includes(mask),a=choose(f,"base",obj),b=choose(f,"low",obj),paired=b&&target.parent&&choose(f,"low",target.parent);
+ const style=!use?"off":!target?"x":paired?"w":a?"b":b?"l":"";
+ const symbol=!use?"·":!target?"–":paired?"◎":a||b?"●":"×";
+ const msg=sec(f.ms)+" "+(!use?"選定外":!target?"非表示":(a?"0.30 一致 ":"")+(b?"0.20 一致 ":"")+(paired?"親の位置も一致":a||b?"":"未検出"));
+ return '<button class="'+style+'" data-position="'+p+'" title="'+esc(msg)+'" aria-label="'+esc(msg)+'" '+(p===pos?'aria-current="true"':'')+'>'+symbol+'</button>';
+ }).join("")+"</div>").join("");
+}
+function draw(){
+ $("mask").value=mask;
+ history.replaceState(null,"","#"+sc.id+"."+obj+"/"+pos+"/"+mask);
+ $("scenes").innerHTML=list.map(s=>{
+ let [a,b,n]=numbers(s);
+ return '<button data-scene="'+s.id+'" aria-pressed="'+(s===sc)+'"><b>'+esc(s.name)+'</b><span>'+a+' → '+b+' / '+n+'</span></button>';
+ }).join("");
+ $("item").innerHTML=Object.entries(sc.items).map(([key,name])=>'<option value="'+esc(key)+'">'+esc(name)+"　"+esc(key)+'</option>').join("");
+ $("item").value=obj;
+ frame();redrawTrack();
+ const stats=db.sampling.filter(r=>r.sample===mask),a=stats.find(x=>x.condition==="R2-D"),b=stats.find(x=>x.condition==="R2-low");
+ $("sub").textContent="全8場面　"+a.frames+"枚";
+ $("stats").innerHTML=[["0.30で物品の位置",a.items_detected+" / 388"],["0.20で物品の位置",b.items_detected+" / 388"],["0.20で物品と親",b.items_both+" / 388"],["0.20で一瞬のタグ",b.tags_detected+" / 24"]].map(([key,v])=>'<div>'+esc(key)+'<b>'+esc(v)+'</b></div>').join("");
+ $("questions").innerHTML="<thead><tr><th>設問</th><th>時刻</th><th>質問</th><th>参照</th><th>回答</th><th>判定</th></tr></thead><tbody>"+sc.questions.map(q=>'<tr><td>'+q.family+'</td><td><button data-position="'+sc.frames.findIndex(f=>f.ms===Number(q.ms))+'">'+sec(q.ms)+'</button></td><td>'+esc(q.text)+'</td><td>'+esc(stateName[q.expected]||q.expected)+'</td><td>'+esc(stateName[q.state]||q.state)+'</td><td>'+esc(reasons[q.diagnosis]||q.diagnosis)+'</td></tr>').join("")+"</tbody>";
+}
+function download(){
+ let rows=[["frame_id","t_ms","item","name","mask","selected","visible","base_label","low_label","parent","low_parent","direct_rule","with_parent_type"]];
+ for(const f of sc.frames){
+  const r=f.boxes[obj],a=choose(f,"base",obj),b=choose(f,"low",obj),p=choose(f,"low",r?.parent),diag=f.diagnostic[obj];
+  rows.push([f.id,f.ms,sc.id+"."+obj,sc.items[obj],mask,+f.picks.includes(mask),+!!r,a?.label||"-",b?.label||"-",f.boxes[r?.parent]?.name||"-",p?.label||"-",diag?.chosen||"-",diag?.diagnostic_chosen||"-"]);
+ }
+ let blob=new Blob(["\uFEFF",rows.map(r=>r.join("\t")).join("\n")+"\n"],{type:"text/tab-separated-values;charset=utf-8"}),link=document.createElement("a");
+ link.href=URL.createObjectURL(blob);link.download=sc.id+"-"+obj+"-"+mask+".tsv";link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+}
+$("mask").onchange=e=>{mask=e.target.value;draw()};
+$("item").onchange=e=>{obj=e.target.value;draw()};
+$("all").onchange=frame;$("overlay").onchange=frame;
+$("download").onclick=download;
+$("next").onclick=()=>{pos=(pos+1)%36;draw();};
+$("prev").onclick=()=>{pos=(pos+35)%36;draw();};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-target],button");
+ if(!b)return;
+ const t=b.dataset;
+ if(t.scene)jump(t.scene,"piece0",pos);
+ if(t.example){mask="K3";route(t.example)}
+ if(t.position!==undefined){jump(sc.id,obj,Number(t.position));if(b.closest("#questions"))$("pic").scrollIntoView({block:"center"})}
+ if(t.target)jump(sc.id,t.target,pos);
+});
+window.addEventListener("hashchange",()=>route(location.hash.slice(1)));
+if(!route(location.hash.slice(1)))draw();
+</script></body></html>

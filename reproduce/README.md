@@ -1,5 +1,7 @@
 # 公開版の追試
 
+[合成図288枚で物品を拾う](inventory/diagram-series/README.md) ｜ [収納先との関係](inventory/diagram-series/LINKS.md) ｜ [どこで名前や経路が欠けるか](inventory/diagram-series/SEARCH.md)。公開した検出配列から再計算でき、画像を含む比較画面をオフラインでも開けます。
+
 [箱の動画で収録時の1枚・8枚・60枚を比較する](inventory/box-history/control/README.md)と、同じ検出結果から残す枚数を変えた差を調べられます。検索応答と保存した順位はGitだけで再集計できます。元の実行記録と写真60枚を照合する手順もあります。
 
 **[初回は必要なファイルだけ取得する](MINIMAL.md)**。静止画100枚と入れ子収納の再採点、写真2枚の例、1枚の生データの復元とCPUでの再推論を順に試せます。
