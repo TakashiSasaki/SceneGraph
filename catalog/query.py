@@ -26,7 +26,7 @@ COLLECTIONS = {
     "journals": "journals.tsv", "timings": "timings.tsv",
     "latest-runs": "latest-runs.tsv", "auxiliary": "src/archive_other.tsv",
     "examples": "examples.tsv", "example-rows": "example-rows.tsv.gz",
-    "basis": "basis.tsv", "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
+    "targets": "targets.tsv", "basis": "basis.tsv", "questions": "src/questions.tsv", "studies": "src/studies.tsv", "routes": "routes.tsv",
     "docs": "docs.tsv", "tables": "tables.tsv", "cases": "cases.tsv", "answers": "unique-answers.tsv",
     "all-answers": "answers.tsv", "runs": "runs.tsv", "packages": "packages.tsv", "files": "files.tsv.gz",
     "output-sets": "record-sets.tsv", "records": "record-images.tsv.gz", "record-methods": "record-methods.tsv",

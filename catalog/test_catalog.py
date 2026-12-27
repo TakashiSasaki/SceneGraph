@@ -342,6 +342,39 @@ class Catalog(unittest.TestCase):
                 if frag and key.endswith(".md"):
                     self.assertIn(f'id="{frag}"', self.out[key].decode(), f"{file} -> {url}")
 
+    def test_targets(self):
+        import target_index
+        items = self.d["targets"]
+        self.assertEqual([r["id"] for r in items], list(target_index.SPECS))
+        self.assertEqual(Counter(r["threshold"] for r in items), {"95%以上": 2,"90%以上": 3,"2%以下": 1,"設定なし": 4})
+        sample = {e["id"]:e for e in self.d["examples"]}
+        for r in items:
+            ex = sample[r["sample"]]
+            self.assertEqual((ex["unit"],ex["path"],ex["fields"],ex["n"]),
+                             (r["unit"],r["sample_source"],r["sample_fields"],r["sample_rows"]))
+            self.assertEqual(r["sample"],r["questions"].split()[0])
+            self.assertIn(r["command"].encode(),self.out["targets.md"])
+            self.assertIn(("](targets.md#"+r["id"]+")").encode(),self.out["questions.md"])
+            self.assertIn(self.rev,r["definition_url"])
+            self.assertIn(b'name',self.out['targets.tsv'].splitlines()[0])
+        self.assertEqual(sum(r["plan_url"]=="-" for r in items),1)
+        self.assertEqual(next(t["id"] for t in items if t["plan_url"]=="-"),"last")
+
+    def test_target_sources_and_links(self):
+        import target_index as idx
+        routes = source("target_routes")
+        blobs = {k:git("cat-file","blob",self.rev+":"+k) for k in (idx.PLAN,idx.SEARCH)}
+        self.assertEqual(self.d["targets"],idx.collect(self.d,blobs,routes,"https://github.com/TakashiSasaki/SceneGraph"))
+        for bad in (routes[:-1], routes + [routes[0]]):
+            with self.assertRaises(ValueError):
+                idx.collect(self.d,blobs,bad,"test")
+        for change in ({"questions":"no-such-question"},{"goals":"E02 E02"},{"studies":"server-cost"},{"start":"  "}):
+            with self.assertRaises(ValueError):
+                idx.collect(self.d,blobs,[dict(routes[0],**change)]+routes[1:],"test")
+        for key,old in ((idx.PLAN,"95%以上"),(idx.SEARCH,"枠IoU 0.5以上")):
+            with self.assertRaises(ValueError):
+                idx.check_source({**blobs,key:blobs[key].replace(old.encode(),b"???")})
+
     def test_basis(self):
         import basis
         rows=list(basis.rows(self.d))

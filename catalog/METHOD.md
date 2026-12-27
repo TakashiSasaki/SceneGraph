@@ -2,6 +2,15 @@
 
 [総目次](README.md) ｜ [問いと比較方法](questions.md) ｜ [収納の設問](cases.md) ｜ [収録版と件数](receipt.json)
 
+## 実用の目標から分析先を選ぶ
+
+[10の指標](targets.md)は実験計画と検索仕様、[対応表](src/target_routes.tsv)を照合して生成します。暫定値と実測値は別に扱います。該当する表・抽出コマンド・注釈の不足を1行ごとに確認できます。例として、3候補で正しい経路と時刻まで分かるかを調べるには、まず写真での枠の順位を取り出し、同じ問いの個体・経路・時刻の参照が揃っているかを点検します。
+
+~~~powershell
+python -X utf8 catalog/query.py targets --where id=hit3 --columns name,calculation,sample,command,missing
+python -X utf8 catalog/query.py --example rank-photo
+~~~
+
 ## 問いから比較する行と列を取り出す
 
 [問いごとの最初の比較](examples.md)では、各問いに対して原表・絞り込み・単位を指定しています。HTMLでは「問い」から「最初に比べる表」を開いて行を確認し、TSVで保存できます。以下のコマンドはカタログだけで利用できます。出力全体をファイルに保存する場合はPowerShell 7で `| Set-Content -Encoding utf8 結果.tsv` を末尾に加えます。

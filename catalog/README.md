@@ -4,12 +4,13 @@
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
-**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [収納一覧と不明の内訳](inventory.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
+**[実用の目標から選ぶ](targets.md)** ｜ [判定の根拠と比較単位から選ぶ](basis.md) ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [収納一覧と不明の内訳](inventory.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ [実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)
 
 [動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)
 
 ## 分析を始めるとき
 
+- **実用上の判断**　[10指標と分析先の早見表](targets.md)で、暫定目標、分母、比較する表、まだ足りない評価を確認します。
 - **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。
 - **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、新たに候補が出た物品と、根拠の時刻が動いた物品を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/box-history/control/view.html)
 - **撮影途中の質問**　[机2本と箱1本の途中3時点](../reproduce/inventory/deadlines/first/README.md)で、コマを選び直すと根拠の時刻が変わる例を調べます。[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/deadlines/first/view.html)
@@ -154,11 +155,11 @@
 |[実験013](series/013.md)|[Gemma 4 E4B・Qwen・DINO の枠を比較](../experiments/013/RESULTS.md)|1|2|145|
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
-|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,514|
+|[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,563|
 |[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|51|115|850|
 
 ## 収録範囲
 
-[収録した版 2a00d427](https://github.com/TakashiSasaki/SceneGraph/tree/2a00d4278b1423fa221ff3acf133f74606351bc8) の `experiments/` と `reproduce/` の全 32,164 ファイル、うち 595 文書。[分析用の表・資料](tables.tsv)は 641 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 7f4593d7](https://github.com/TakashiSasaki/SceneGraph/tree/7f4593d76991de784ca08d9b572becd3912a6a2e) の `experiments/` と `reproduce/` の全 32,213 ファイル、うち 595 文書。[分析用の表・資料](tables.tsv)は 641 件です。公開データは [170 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

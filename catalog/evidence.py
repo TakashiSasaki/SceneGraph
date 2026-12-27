@@ -20,6 +20,7 @@ import early_benchmark
 import record_index
 import examples
 import basis
+import target_index
 import ledgers
 import journal_index
 import inventory_index
@@ -474,6 +475,7 @@ def make(rev, fetch=False):
     result.update(inventory_index.collect(result,blobs,BASE))
     result["examples"], result["example_rows"] = examples.collect(result, blobs, source("examples"))
     basis.attach(result["questions"],result["examples"],source("basis"))
+    result["targets"] = target_index.collect(result, blobs, source("target_routes"), GITHUB)
     result.update(early_benchmark.collect(files, blobs, trial_links, studies))
     result.update(record_index.collect(runs,packages))
     result.update(journal_index.collect(runs, source, assets['files'].keys()))

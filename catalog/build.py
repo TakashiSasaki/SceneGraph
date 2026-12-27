@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 import cohorts
 import basis
+import target_index
 import condition_index
 import early_benchmark
 import examples
@@ -73,13 +74,14 @@ def overview(d, studies):
         "保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。"
         "ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。",
         "",
-        "**[判定の根拠と比較単位から選ぶ](basis.md)** ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [収納一覧と不明の内訳](inventory.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
+        "**[実用の目標から選ぶ](targets.md)** ｜ [判定の根拠と比較単位から選ぶ](basis.md) ｜ [結果から探す](observations.md) ｜ [同じ画像の2方式比較](images.md) ｜ [物体の枠と関係の向き](graphs.md) ｜ [推論の共有と追加件数](inferences.md) ｜ [016の画像別出力](records.md) ｜ [条件・画像・対照を選ぶ](conditions.md) ｜ [問い別の抽出例](examples.md) ｜ [報告の表](reports.md) ｜ [8場面・日本語36問](cases.md) ｜ [収納一覧と不明の内訳](inventory.md) ｜ [同じ画像を使った実験](cohorts.md) ｜ [比較方法と限界](questions.md) ｜ "
         "[実験番号から探す](#series) ｜ [実行予定と確認した工程](queue.md) ｜ [実行記録の版](versions.md) ｜ [試行時間と集計後の変化](journals.md) ｜ [モデル起動とGPU使用率](servers.md) ｜ [全ファイルと再集計](METHOD.md) ｜ [最新の進捗](../experiments/PROGRESS.md)",
         "",
         "[動画で2モデルの候補を見比べる（HTMLを保存）](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/requery/view.html)　"
         "同じ13秒のコマでも枠が重ならない例を最初に表示します。[全751枚の画像を含む版の作成](../reproduce/inventory/requery/README.md#画面の検算と全コマを含む版の作成)", "",
         "## 分析を始めるとき",
         "",
+        "- **実用上の判断**　[10指標と分析先の早見表](targets.md)で、暫定目標、分母、比較する表、まだ足りない評価を確認します。",
         "- **一般の静止画**　[独立60枚の比較](../experiments/015/replication/INDEPENDENT.md)で、"
         "同じ画像に対する両端の検出と向きが合った関係を見比べます。開発40枚は原因を調べるときに使います。",
         "- **1枚、8枚、60枚を残した違い**　[同じ箱の10問](../reproduce/inventory/box-history/control/README.md)で、"
@@ -312,6 +314,9 @@ def guide(d, studies):
                   f"**[比較する行と列を確認](examples.md#{q['id']})**　"
                   f"`python -X utf8 catalog/query.py --example {q['id']}`", "",
                   "**関連する分析**　" + " → ".join(study_link(studies[k]) for k in q["studies"]), ""]
+        related = [f"[{clean(t['name'])}](targets.md#{t['id']})" for t in d["targets"] if q["id"] in t["questions"].split()]
+        if related:
+            lines.extend(["**実用の目標**　" + " ／ ".join(related), ""])
         if q["id"] in {"desk", "add", "last-seen", "requery", "format"}:
             lines += ["[箱の候補と応答の状態を2方式で比較する（HTMLを保存）]"
                       "(https://github.com/TakashiSasaki/SceneGraph/raw/"+d["revision"]+"/reproduce/inventory/requery/view.html) "
@@ -908,6 +913,8 @@ def generate(d):
     doc("records.md", record_guide(d,studies))
     doc("questions.md", guide(d, studies))
     doc("basis.md", basis.document(d,clean))
+    doc("targets.md", target_index.page(d,clean,study_link))
+    files["targets.tsv"] = table(d["targets"])
     files["basis.tsv"] = table(list(basis.rows(d)))
     doc("examples.md", example_page(d))
     doc("versions.md", version_page(d))

@@ -31,8 +31,6 @@ select,.btn{border:1px solid #c2d0ce;border-radius:7px;font-size:14px;padding:7p
 #detail .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #mode{font-size:13px;padding:6px 8px;min-height:34px}
 nav{display:flex;gap:clamp(12px,1.05vw,22px);overflow:auto;scrollbar-width:thin}
-@media(min-width:1100px){nav{display:grid;grid-template-columns:repeat(8,max-content);column-gap:clamp(17px,2vw,34px);row-gap:0}nav button{justify-self:start;padding:6px 0 8px;font-size:14px}}
-@media(min-width:1530px){nav{display:flex;justify-content:space-between;gap:4px}nav button{font-size:13px;gap:4px}nav small{padding:2px 4px;font-size:11px}}
 .armGuide{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px}
 .armGuide div{flex:1 1 235px;min-width:0}
 .armGuide b{margin-right:.7em;color:var(--teal)}
@@ -53,6 +51,15 @@ nav button{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(
 nav button[aria-current]{color:var(--teal);border-color:var(--teal)}
 nav small,.tag{border-radius:5px;padding:2px 7px;font-size:12px;line-height:1.6;background:#edf1f0;color:var(--sub);font-weight:600}
 nav button[aria-current] small,.tag.go{background:var(--light);color:var(--teal)}
+@media(min-width:1100px){
+ nav{display:grid;grid-template-columns:repeat(9,max-content);column-gap:12px;row-gap:0;justify-content:space-between}
+ nav button{justify-self:start;padding:6px 0 8px;font-size:14px}
+}
+@media(min-width:1100px) and (max-width:1250px){
+ nav{column-gap:8px}
+ nav button{font-size:13px;gap:4px}
+ nav small{padding:2px 5px;font-size:11px}
+}
 .tag.warn{background:var(--amber);color:var(--rust)}
 .note{color:var(--sub);font-size:13px;line-height:1.68}
 #tools{padding:20px 0 15px}
@@ -268,8 +275,8 @@ for(const s of D.studies){
 const S = new Map(D.studies.map(s=>[s.id,s])), Q = new Map(D.questions.map(q=>[q.id,q]));
 const T = new Map(D.tables.map(t=>[t.path,t]));
 const documentByPath = new Map(D.docs.map(p=>[p.path,p]));
-const names = {questions:"問い",studies:"分析資料",comparisons:"画像別比較",output_sets:"016の出力",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",queue:"実行予定",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
-const hints = {queue:"例　入れ子　コマ選択　DINO　ログ名",output_sets:"例　本棚　storage-v1　DINO　R3-Q　未出力",comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、工程名、配布元、集計後の更新で検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
+const names = {questions:"問い",targets:"実用の目標",studies:"分析資料",comparisons:"画像別比較",output_sets:"016の出力",series_batches:"初期の試行",cases:"収納の設問",cohorts:"画像の重複",reports:"報告の表",tables:"原表・データ",docs:"文書",queue:"実行予定",runs:"実行記録",packages:"配布ZIP",conditions:"条件・画像別",goals:"検証目的",files:"全ファイル"};
+const hints = {targets:"例　上位3件　F1　誤案内　時刻　個数",queue:"例　入れ子　コマ選択　DINO　ログ名",output_sets:"例　本棚　storage-v1　DINO　R3-Q　未出力",comparisons:"例　014　Qwen　独立　DINO",series_batches:"例　010　個数　Gemma　choice　4096",questions:"例　どの箱　DINO　Gemma 単体　最後　OCR",studies:"例　個数　DINO　再確認　IoU",cases:"例　紫のラベル　p24　左下の青い容器",cohorts:"例　切り出し　011　実写　再検索　TUM",reports:"見出し・列名・表内の値・資料名で検索",tables:"ファイル名、列名、分析資料名で検索",docs:"文書の題名、実験番号、パスで検索",conditions:"例　D07　物体検出　I6　Qwen　打ち切り",goals:"例　開封　同一性　正解情報　時刻",runs:"実行名、工程名、配布元、集計後の更新で検索",packages:"ZIP名、リリース、復元グループで検索",files:D.fileCount.toLocaleString("ja-JP")+"件のパス、拡張子、Git blob、対応資料を検索"};
 const nfmt = n=>Number(n).toLocaleString("ja-JP");
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const size = b=>b>=1048576?(b/1048576).toFixed(1)+" MiB":b>=1024?(b/1024).toFixed(1)+" KiB":nfmt(b)+" B";
@@ -346,6 +353,7 @@ function searchable(x,t){
     normCache.set(x,s);return s;
 }
 const filterFields={
+    targets:[["family","指標"],["target_type","目安の設定"]],
     queue:[["state","完了記録"],["group","分類"],["question","関連する問い",v=>Q.get(v).question]],
     output_sets:[["kind","単位",v=>outputKinds(v)],["completion","出力"],["study","分析資料",v=>S.get(v).name]],
     comparisons:[["series","実験",series],["cohort","対象"]],series_batches:[["series","実験",series],["model","モデル"],["purpose","目的"],["mode","方式"]],
@@ -401,6 +409,7 @@ function summary(x,t){
         case "runs":return [(x.versions>1?(x.latest?"最新 ／ ":"以前 ／ "):"")+scope(x)+"　"+(x.utc==="-"?"—":x.utc.slice(0,10)),x.path.split("/").at(-2)];
         case "packages":return [size(x.bytes)+" ・ "+nfmt(x.files)+" ファイル",x.package];
         case "conditions":return [series(x.experiment)+"　"+statusName(x.status)+(x.followup?"　後続あり":""),x.id];
+        case "targets":return [x.family+"　"+(x.threshold==="設定なし"?"併記する指標":"暫定 "+x.threshold),x.name];
         case "goals":return ["実験016　"+x.id,x.purpose];
         case "files":return [series(x.series)+"　"+size(x.bytes),x.path];
     }
@@ -423,7 +432,7 @@ function exampleView(key){
         (T.has(x.path)?jump("tables",x.path,"元の列を確認","btn"):link(x.path,"元の一覧"));
     const tight=x.type==="panel"||["add","qwen","gemma","nested","grid","reuse"].includes(key);
     return '<section class="chosen"'+(tight?' data-tight':'')+'><h2>最初に比べる表</h2><b>'+esc(x.unit)+'</b><p>'+esc(x.read)+'</p>'+
-        '<div class="actions"><button class="btn" id="exampleSave">この比較をTSV保存 ↓</button>'+
+        '<div class="actions"><button class="btn" id="exampleSave" data-sample="'+esc(key)+'">この比較をTSV保存 ↓</button>'+
         '<button class="btn" data-copy="'+esc("python -X utf8 catalog/query.py --example "+key)+'">抽出コマンドをコピー</button>'+
         button+'</div><details><summary>'+rows.length+'行 × '+head.length+'列<span class="open-table">を開く</span><span class="close-table">を閉じる</span></summary>'+
         note(x.selection+"　／　行数と独立した標本数は異なる場合があります。")+
@@ -477,6 +486,7 @@ function questionView(q){
       '<div class="mainlink"><div><b>まず読む　'+series(s.series)+'</b>'+link(s.primary,s.name)+'</div>'+jump("studies",s.id,"原表を選ぶ →","go-btn")+'</div>';
     if(["desk","add","last-seen","requery","format"].includes(q.id))view+=boxViewer();
     const destination=({qwen:"015-test",gemma:"014-dev40",add:"015-test",dino:"013-dev40",still:"015-test",direction:"015-test","all-models":"013-dev40",relay:"014-dev40",input:"008-dev40","dino-words":"005-dev40","open-caption":"014-dev40",format:"014-dev40","detect-name":"013-dev40",pool:"015-test"})[q.id];
+    view+=relatedTargets("questions",q.id);
     if(destination)view+='<div class="actions">'+jump("comparisons",destination,series(destination.slice(0,3))+" ／ 同じ画像で2方式を比較 →","btn")+'</div>';
     if(Object.hasOwn(outputNav,q.id))view+='<div class="actions">'+outputLink(outputNav[q.id],"016　出力の内訳を確認　"+outputNav[q.id]+" →")+'</div>';
     if(["tum","alias-box","desk","room","image-search","last-seen","pool"].includes(q.id)){
@@ -743,9 +753,29 @@ function conditionList(filter,id,label){
     const n=D.conditions.filter(x=>wordsOf(x[filter],id)).length;
     return n?'<button class="btn" data-condition-filter="'+filter+'" data-value="'+esc(id)+'">'+esc(label)+"　"+nfmt(n)+"条件 →</button>":"";
 }
+function relatedTargets(what,id) {
+    const a=D.targets.filter(x=>fields(x[what]).includes(id));
+    return a.length ? '<h2>関連する実用の目標</h2><div class="actions">'+
+        a.map(x=>jump("targets",x.id,x.name,"btn")).join("")+'</div>' : "";
+}
+function targetView(x) {
+    const cites=[remote(x.definition_url,"指標の定義")];
+    if (x.plan_url!=="-")cites.push(remote(x.plan_url,"計画の該当行"));
+    const label=x.threshold==="設定なし"?"数値目標なし":"暫定の目安　"+x.threshold;
+    return heading("実用の目標 ／ "+x.family,x.name,tag(label))+
+        lead(x.calculation)+note("独立した実写での判定は未了です。下の表は各段階を調べるための資料です。")+
+        '<div class="actions">'+cites.join("")+link("catalog/targets.md","全指標の早見表")+'</div>'+
+        '<h2>どこから調べるか</h2>'+lead(x.start)+warning(x.caution)+
+        exampleView(x.sample)+'<h2>実用判定に必要なもの</h2>'+note(x.missing)+
+        '<div class="actions">'+jump("questions","gaps","不足する評価と判定","btn")+
+        jump("questions","generalize","独立性の確認","btn")+'</div>'+
+        '<h2>関連する問い</h2>'+linkList(fields(x.questions),"questions")+
+        '<h2>分析に使う資料</h2>'+studies(fields(x.studies))+
+        '<h2>対応する検証目的</h2><div class="actions">'+fields(x.goals).map(id=>jump("goals",id,id+"　"+Goal.get(id).purpose,"btn")).join("")+'</div>';
+}
 function goalView(x){
     return heading("実験016 ／ 目的と分析先",x.id+"　"+x.purpose,tag(x.priority))+
-        lead(x.guidance)+'<div class="actions">'+conditionList("goals",x.id,"対応する登録条件")+'</div>'+
+        relatedTargets("goals",x.id)+lead(x.guidance)+'<div class="actions">'+conditionList("goals",x.id,"対応する登録条件")+'</div>'+
         '<h2>この目的を調べる問い</h2>'+linkList(fields(x.questions),"questions")+
         '<h2>最初に読む資料</h2>'+studies(fields(x.studies))+
         '<h2>要求台帳を作成した時点</h2>'+note(x.original_scope)+warning(x.original_gap)+
@@ -1346,6 +1376,7 @@ function detail(x,t){
         case "runs":return runView(x);
         case "packages":return packageView(x);
         case "conditions":return conditionView(x);
+        case "targets":return targetView(x);
         case "goals":return goalView(x);
         case "files":return heading(series(x.series)+" ／ "+size(x.bytes),x.path.split("/").pop())+file(x.path,"ファイルを開く")+
             '<span class="path">Git blob　'+esc(x.git_blob)+'</span><h2>分析資料との対応</h2>'+
@@ -1620,7 +1651,7 @@ document.addEventListener("click",async e=>{
     if(b.id==="reset")return clear();
     if(b.id==="export")return exportTSV(filtered,state.tab);
     if(b.id==="sampleSave")return exportTSV(D.sampling,"sampling");
-    if(b.id==="exampleSave")return saveData(JSON.parse(X.get(state.item).fields),D.exampleCells[state.item],"example-"+state.item);
+    if(b.id==="exampleSave"){const k=b.dataset.sample;return saveData(JSON.parse(X.get(k).fields),D.exampleCells[k],"example-"+k);}
     if(b.id==="tableSave")return saveData(JSON.parse(relative(state.item,"reports").fields),D.reportCells[state.item],state.item);
     if(b.id==="answerSave")return exportTSV(D.answers.filter(a=>a.question===state.item&&a.duplicate_of==="-"),state.item);
     if(b.id==="back"){
