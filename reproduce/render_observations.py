@@ -16,7 +16,11 @@ ROLES = ("all","item","container","furniture","area")
 
 
 def evidence(name,methods):
-    base = REPORTS/name
+    return load_frames(REPORTS/name,methods)
+
+
+def load_frames(base,methods,*,refined=False):
+    allowed = ("ok","invalid","truncated") + (("upstream_failed",) if refined else ())
     report = read(base/"summary.json")
     path = base/"matches.jsonl.gz"
     require(report["conditions"]==methods and report["scope"]=="all" and report["intended"]==144 and
@@ -27,7 +31,7 @@ def evidence(name,methods):
             x = json.loads(line)
             cid = x["condition"]
             key = x["meta"]["id"]
-            require(x["outcome"] in ("ok","invalid","truncated") and x["ready"]==(x["outcome"]=="ok")
+            require(x["outcome"] in allowed and x["ready"]==(x["outcome"]=="ok")
                     and key not in cases[cid],"missing, changed or duplicate frame")
             cases[cid][key] = x
     for c,frames in cases.items():
@@ -116,6 +120,10 @@ def compare(data,methods):
 
 def supplements(which):
     methods = ["R2-D","R2-low","R2-cap12","R2-geo"] if which=="dino" else SETS["direct"][1]
+    return supplemental_rows(methods)
+
+
+def supplemental_rows(methods):
     p = BASE/"measurements"/("extra-views-all-"+digest(methods)[:8]+".json")
     info = read(p)
     require(info["conditions"]==methods and info["scope"]=="all","missing supplementary method")
