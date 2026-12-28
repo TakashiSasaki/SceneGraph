@@ -50,6 +50,8 @@ FILTERS = {
     "trial-loss-q": (dict(scene="all"),"condition objects upstream_failed empty no_overlap generation_failed dropped unassigned wrong_name named"),
     "trial-r4-q": (dict(condition="R4-Q"),"scene title visible valid nonempty with_edges position named both edge"),
     "trial-caps-q": ({},"condition calls max_prompt max_generation fit_below_max truncated output context both context_seconds"),
+    "cap-gemma": ({},"sample n repeat_cut empty min median max le768 le1024 matched correct wrong held_matched"),
+    "cap-qwen": (dict(model="qwen",mode="description",first="output"),"image prompt tokens1 tokens2 spare1 spare2 prefix sentence1 sentence2"),
     "tum-pilot-pair": ({},"frame Q_status Q_nodes Q_edges G_status G_nodes G_edges QG_matches QG_names QG_edges"),
     "limit-objects": (dict(group="tum-all"),"outcome calls with_nodes duplicate different_ids complete boxes distinct repeated max_run"),
     "limit-transfer": (dict(sample="all",rule="self16"),"group n cut detected missed ok ok_flagged nodes_lost edges_lost median_chars_after_pct"),

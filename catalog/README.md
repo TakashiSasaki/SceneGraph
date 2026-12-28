@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**147の問い**を起点に **213項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**149の問い**を起点に **214項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -101,6 +101,8 @@
 |[説明文は返ってもグラフに物体を残せない画像は、同じ755枚で何枚あるか](questions.md#direct-pair)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|説明文が完了しグラフに物体が残らなかったのはQwenで377枚、Gemmaで389枚。グラフ同士では両方に物体あり173枚、Qwenのみ55枚、Gemmaのみ193枚。|
 |[まったく同じ画像と要求を再送したら、応答も再現されるか](questions.md#direct-repeat)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|箱の9枚と合成図の8枚の再実行で、Qwen・Gemmaの説明文とグラフ各17件の全68組で本文が一致した。|
 |[自分自身への関係を8回出した時点で止めると、有効な物体も失うか](questions.md#direct-signal)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|最初の8関係の条件を既存の検知に加えると、Qwenの上限到達の検知は139件から144件に増えるが、後で10物体ずつ返す2件にも警報が出る。|
+|[512で切れたGemmaの日用品判定は、何トークンで回答を終えられたか](questions.md#cap-gemma)|[追試・追加分析 生成上限を延ばした実験014と016の同一入力を照合する](../reproduce/inventory/generation-stops/extensions/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/extensions/pairs014.tsv)|出力上限を1,536にして47件すべてが完了。実際の出力は513〜1,355、中央値666。正解枠がある10件中、正解3件、誤答4件、保留3件。|
+|[上限を延ばしても、Qwenが同じ文を繰り返した実例はあるか](questions.md#cap-qwen)|[追試・追加分析 生成上限を延ばした実験014と016の同一入力を照合する](../reproduce/inventory/generation-stops/extensions/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/extensions/pairs014.tsv)|014の40枚×2形式×2モデルで158組は回答が一致した。Qwenの説明2組は同じ冒頭から先も反復し、一文の出現が29→93回と36→107回になった。|
 |[Qwenが机の映像で出力上限に達したのは、文脈が短かったからか、反復したからか](questions.md#limit-current)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|TUMの先頭329枚でグラフ318件が4,096トークンに到達。全件で文脈枠が3,658トークン残り、最後に完成した37件は同じ自己関係だった。|
 |[出力の枠が短いとき、文脈を使い切ったとき、文字列を繰り返したときをどう区別するか](questions.md#limit-context)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|合成図でQwenの候補再判定が途中で止まった21件は文脈枠9件と出力上限12件。後者のうち9件は異なる物体IDが41〜54個あり、関係の重複がなかった。Gemmaでは関係の重複がなくても文字列が反復した例があった。|
 |[自己関係が何件続いても、その後に物体をきちんと書き終える可能性があるか](questions.md#limit-warning)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|TUMの先頭329枚で、先頭の自己関係8件で止めると物体のある5枚中4枚を失う。16件まで待つと打ち切り318件中316件を検知し、この標本で物体のある応答への警報は0件。|
@@ -240,10 +242,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,722|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|75|153|1,391|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|76|154|1,399|
 
 ## 収録範囲
 
-[収録した版 995065f0](https://github.com/TakashiSasaki/SceneGraph/tree/995065f087849d0503b786e1d51dffc791408aa9) の `experiments/` と `reproduce/` の全 32,913 ファイル、うち 633 文書。[分析用の表・資料](tables.tsv)は 1089 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 d5f1979f](https://github.com/TakashiSasaki/SceneGraph/tree/d5f1979f1ecdd0966f42919f8b40861bf6cc9472) の `experiments/` と `reproduce/` の全 32,921 ファイル、うち 634 文書。[分析用の表・資料](tables.tsv)は 1093 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
