@@ -17,3 +17,20 @@
 5. どちらのグラフも物体や関係を出せないコマと、片方だけが出せるコマを切り分けます。人物や物品の正解ラベル、収納関係の正解、個体の連続性、所在の検索成功率は、この照合だけでは判定できません。
 
 出力の解析は保存済み応答を使ったCPU処理です。モデルを再起動したり、実行途中に上限や反復ペナルティを変えたりしません。
+
+## 集計プログラムの動作確認
+
+[予備実験6枚の4通り](paired/pilot/counts.tsv) ／ [停止理由](paired/pilot/summary.tsv) ／ [各コマの試行](paired/pilot/frames.tsv) ／ [3組の枠の対応](paired/pilot/matches.tsv.gz) ／ [要求別の根拠](paired/pilot/calls.tsv.gz)
+
+`tum-pilot-v1` の6枚24応答を使いました。比較方法の確認用で、上の本実験に加算しません。物体のあるグラフは両モデル2枚、Qwenだけ1枚、Gemmaだけ2枚、両方なし1枚。採用された関係のあるグラフはGemmaだけ4枚、両方なし2枚です。Qwenのグラフは3件が出力上限、Gemmaのグラフは2件が形式不正でした。両モデルの枠の対応は計5組、名前も合ったのは1組でした。
+
+[Gitで応答を取得する手順](../../../DIRECT_REPLIES.md)に従い、`perception.txt` をインストールした後に検算します。予備実験の手順に本実験の途中の応答は必要ありません。
+
+~~~powershell
+& $p -B -X utf8 reproduce/test_tum_pairs.py -q
+& $p -B -X utf8 reproduce/tum_pairs.py --pilot
+~~~
+
+- `counts.tsv` の `nodes_both`、`nodes_Q`、`nodes_G`、`nodes_neither` はどちらのグラフに物体があるかを同じコマで調べた件数です。`edges_*` は採用した関係の有無で分けた件数です。`QG`、`DQ`、`DG` は順にQwenとGemma、DINOとQwen、DINOとGemmaの枠の比較を示します。`matches` は対応した枠の数、`names` はその中で名称も合った数です。
+- `summary.tsv` は `R0` が説明、`R1` がグラフです。打ち切られた応答のうち `triple8`、`node8`、`periodic`、`top4_10` に重複する応答があります。いずれかに該当した件数は `signal`、どれにも該当しなかった件数は `unmarked` です。通常終了して形式を通過した応答にも同じ兆候があれば `ok_marked` に数えました。これらは探索的な指標で、`unmarked` がすべて出力枠不足だとは判断できません。
+- 収録や区分をまたいで足しません。予備実験では `sample=all` と `pilot` は同じ6枚です。複数の収録での集計は `clip=all` で読みます。`calls.tsv.gz` の `sample=frame` は個々の要求の記録で、元の記録の識別には `run`、`task`、`attempt`、`raw_file` を使います。
