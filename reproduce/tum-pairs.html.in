@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>同じコマを3方式で比べる ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#15343c;font:15px/1.6 system-ui,"Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:1500px;margin:auto;padding:24px}h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,3vw,2rem)}h2{font-size:1.2rem}
+header b{font:700 .78rem/2 ui-monospace,monospace;color:#096a61;letter-spacing:.07em}
+header p,footer,small,.muted{font-size:.88rem;color:#53646a}
+nav{margin:15px 0 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button,select{max-width:100%;font:inherit;color:#143740;cursor:pointer;background:white;border:1px solid #a4bcbc;border-radius:5px;padding:5px 10px}
+button:hover{border-color:#08675e}button:disabled{opacity:.5;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #ba5c00;outline-offset:3px}
+#caption{font-size:1rem;font-weight:600;margin:10px 0;overflow-wrap:anywhere}
+#panels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+section{min-width:0;background:#fff;border:1px solid #d4dfdc;border-radius:10px;padding:15px}
+figure{position:relative;margin:12px 0;aspect-ratio:4/3;background:#092632}
+img,svg{position:absolute;left:0;top:0;width:100%;height:100%}
+rect{fill:#2144390a;stroke:#70fff1;stroke-width:1.9;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #001)}
+rect.selected{fill:#fee74028;stroke:#ffdf46;stroke-width:3}rect.off{opacity:.15}
+.picks{display:flex;gap:5px;flex-wrap:wrap;align-content:flex-start;margin:9px 0;max-height:175px;overflow:auto;padding:4px}
+.picks button{font-size:.86rem;padding:4px 7px;line-height:1.3;overflow-wrap:anywhere}
+button[data-pair="1"]{background:#e4f6f1;border-color:#43a99a}
+button[aria-pressed="true"]{background:#ffea80;border-color:#977700;color:#192e39}
+.desc{font-size:.9rem;min-height:3em;color:#38505c}
+.cuts{color:#984119}#links,#hint{margin-top:11px;overflow-wrap:anywhere}
+#hint{padding:10px 14px;background:#e2eeeb;border-left:4px solid #117363}
+#links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600}.flow{max-height:105px;overflow:auto;font-size:.88rem;overflow-wrap:anywhere}
+details{margin:8px 0;color:#475c65;font-size:.82rem;overflow-wrap:anywhere}footer{margin-top:15px}
+@media(max-width:830px){#panels{grid-template-columns:1fr}main{padding:14px}nav select{font-size:.87rem}section{padding:12px}.desc{min-height:0}.picks{max-height:126px}}
+</style>
+</head><body><main>
+<header><b>SCENEGRAPH　/　実験 016</b><h1>同じコマを3方式で比べる</h1><p>枠は個別に推論した結果です。名前を選ぶと、その枠と位置が対応する枠を黄色で示します。緑のボタンには対応先があります。</p></header>
+<nav>
+<select id="filter" aria-label="コマの条件">
+<option value="all">すべてのコマ</option><option value="new">予備実験を除く</option>
+<option value="both">両方に物体</option><option value="Q">Qwenだけに物体</option><option value="G">Gemmaだけに物体</option>
+<option value="none">両方に物体なし</option><option value="edge">採用した関係あり</option><option value="match">QwenとGemmaで枠の対応あり</option>
+<option value="limit">どちらかが出力上限・文脈上限</option><option value="dup">異なるIDで同じ物体を記録</option>
+</select>
+<button id="prev" aria-label="前の画像">‹ 前へ</button><select id="frame" aria-label="フレーム"></select><button id="next" aria-label="次の画像">次へ ›</button>
+<button id="clear">選択解除</button></nav>
+<p id="caption"></p><div id="panels"></div><p id="links"></p><p id="hint" aria-live="polite"></p>
+<footer>枠の重なりが0.50以上の組を、方式の組み合わせごとに一対一で対応させました。対応数は正解数を表しません。上限で切れたグラフや形式不正のグラフの途中の枠は描いていません。写真は TUM RGB-D、J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, IROS 2012、CC BY 4.0。RGB映像から取り出した画像を400×300に縮小して収録しました。</footer>
+</main>
+<script type="application/json" id="record">__PAIR_DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), rows=JSON.parse($("record").textContent);
+const names={D:"DINO 標準",Q:"Qwen",G:"Gemma"},status={invalid:"形式不正",empty:"空のグラフ",nodes:"物体あり",edges:"関係あり"};
+const cuts={output:"出力上限",context:"文脈上限",both:"両方の上限"};
+const seq=["Q","G","D"], pairnames=["QG","DQ","DG"];
+let subset=[], current, selected=null, tags=[];
+const element=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==null)x.textContent=text;if(cls)x.className=cls;return x};
+function matches(r,key){
+ const q=r.models.Q.length,g=r.models.G.length;
+ return {all:true,new:!r.pilot,both:q&&g,Q:q&&!g,G:g&&!q,none:!q&&!g,edge:r.relations.Q.length+r.relations.G.length,match:r.links.QG.length,limit:Object.values(r.meta).some(x=>x.status==="truncated"),dup:["Q","G"].some(m=>r.models[m].length>Number(r.meta[m].kept_distinct))}[key];
+}
+function partners(m,id){
+ const a=[];
+ for(const k of pairnames)if(k.includes(m)){
+  const i=k.indexOf(m),target=k[1-i], pair=current.links[k].find(t=>t[i]===id);
+  if(pair)a.push([target,pair[1-i],pair[2],pair[3]]);
+ }
+ return a;
+}
+function highlight(m,id){
+ const targets=m?partners(m,id):[];
+ selected=m?[m,id]:null;
+ for(const [k,n,btn,rect] of tags){
+  const active=(k===m&&id===n)||targets.some(z=>z[0]===k&&z[1]===n);
+  btn.setAttribute("aria-pressed",String(active));rect.classList.toggle("selected",active);rect.classList.toggle("off",!!m&&!active);
+ }
+ $("clear").disabled=!m;
+ const desc=(k,n)=>names[k]+" "+n+" "+current.models[k].find(t=>t[0]===n)[1];
+ $("hint").textContent=!m?"名称をクリックして枠を比較できます。選択した方式と他の方式の直接の対応だけを表示します。":desc(m,id)+"　／　"+(targets.length?targets.map(z=>desc(z[0],z[1])+"（IoU "+z[2].toFixed(2)+"・"+(z[3]?"同名":"名前は異なる")+"）").join("　／　"):"対応する枠はありません");
+}
+function panel(m){
+ const card=element("section",null);card.id="col"+m;
+ const boxes=current.models[m],meta=current.meta[m],fail=meta&&meta.status==="truncated";
+ card.appendChild(element("h2",names[m]));
+ const info=meta?(fail?cuts[meta.boundary]:status[meta.status])+"　／　物体 "+boxes.length+"　関係 "+current.relations[m].length:"標準設定で検出した枠 "+boxes.length;
+ card.appendChild(element("p",info,fail?"cuts":""));
+ const view=element("figure",null),photo=new Image();photo.alt=current.frame+" "+names[m];photo.src="data:image/jpeg;base64,"+current.img;
+ const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 1000 1000");svg.setAttribute("preserveAspectRatio","none");
+ view.append(photo,svg);card.append(view);
+ let sub="独立した検出結果です。枠の位置を比較し、対応を決めてから名前を照合します。";
+ if(meta){
+  sub="入力 "+meta.prompt+" ＋ 生成 "+meta.generated+"　／　文脈残り "+meta.spare;
+  if(fail)sub+=Number(meta.signal)?"　反復の兆候あり":"　所定の反復の兆候なし";
+  if(boxes.length>0)sub+="　／　同じ記録をまとめると "+meta.kept_distinct+" 行";
+ }
+ card.appendChild(element("p",sub,"desc"));
+ const buttons=element("div",null,"picks");
+ for(const [id,label,bb] of boxes){
+  const [x,y,r,b]=bb,rect=document.createElementNS(ns,"rect");
+  for(const [k,v]of Object.entries({x,y,width:r-x,height:b-y}))rect.setAttribute(k,v*1000);
+  svg.append(rect);
+  const btn=element("button",id+" "+label);
+  btn.dataset.pair=String(Number(partners(m,id).length>0));
+  const pick=()=>selected&&selected[0]===m&&selected[1]===id?highlight(null):highlight(m,id);
+  btn.onclick=pick;rect.onclick=pick;buttons.append(btn);tags.push([m,id,btn,rect]);
+ }
+ if(boxes.length)card.append(buttons);
+ if(meta){
+  const flow=element("div",null,"flow");
+  for(const e of current.relations[m])flow.appendChild(element("div",e.subject_id+" → "+e.predicate+" → "+e.object_id));
+  card.append(flow);
+  const foot=element("details",null);foot.append(element("summary","グラフの試行ID"),element("p",meta.attempt));
+  card.append(foot);
+ }
+ return card;
+}
+function display(i){
+ current=subset[i];tags=[];$("panels").replaceChildren();
+ $("prev").disabled=i<=0;$("next").disabled=i>=subset.length-1;
+ $("frame").selectedIndex=i;
+ $("caption").textContent=(i+1)+" / "+subset.length+"　"+current.frame+"　"+(current.ms/1000).toFixed(3)+" 秒"+(current.pilot?"　予備実験でも使用":"");
+ for(const m of seq)$("panels").appendChild(panel(m));
+ $("links").replaceChildren(...pairnames.map(k=>element("span",k.split("").map(a=>names[a]).join(" × ")+"　対応 "+current.links[k].length+" 組、同名 "+current.links[k].filter(v=>v[3]).length+" 組")));
+ highlight(null);history.replaceState(null,"","#"+encodeURIComponent(current.frame));
+}
+function filter(){
+ const key=$("filter").value;subset=rows.filter(r=>matches(r,key));
+ $("frame").replaceChildren(...subset.map((r,j)=>new Option(r.frame,j)));
+ const idx=current?subset.indexOf(current):-1;display(Math.max(0,idx));
+}
+for(const o of $("filter").options)o.disabled=!rows.some(r=>matches(r,o.value));
+$("filter").onchange=filter;$("frame").onchange=()=>display($("frame").selectedIndex);
+$("next").onclick=()=>display($("frame").selectedIndex+1);$("prev").onclick=()=>display($("frame").selectedIndex-1);
+$("clear").onclick=()=>highlight(null);
+current=rows.find(r=>encodeURIComponent(r.frame)===location.hash.slice(1))||rows.find(r=>r.models.G.length&&r.models.Q.length)||rows.find(r=>r.relations.G.length)||rows[0];
+filter();
+</script></body></html>

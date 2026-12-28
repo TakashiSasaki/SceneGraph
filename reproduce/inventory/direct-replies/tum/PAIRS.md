@@ -34,3 +34,7 @@
 - `counts.tsv` の `nodes_both`、`nodes_Q`、`nodes_G`、`nodes_neither` はどちらのグラフに物体があるかを同じコマで調べた件数です。`edges_*` は採用した関係の有無で分けた件数です。`QG`、`DQ`、`DG` は順にQwenとGemma、DINOとQwen、DINOとGemmaの枠の比較を示します。`matches` は対応した枠の数、`names` はその中で名称も合った数です。
 - `summary.tsv` は `R0` が説明、`R1` がグラフです。打ち切られた応答のうち `triple8`、`node8`、`periodic`、`top4_10` に重複する応答があります。いずれかに該当した件数は `signal`、どれにも該当しなかった件数は `unmarked` です。通常終了して形式を通過した応答にも同じ兆候があれば `ok_marked` に数えました。これらは探索的な指標で、`unmarked` がすべて出力枠不足だとは判断できません。
 - 収録や区分をまたいで足しません。予備実験では `sample=all` と `pilot` は同じ6枚です。複数の収録での集計は `clip=all` で読みます。`calls.tsv.gz` の `sample=frame` は個々の要求の記録で、元の記録の識別には `run`、`task`、`attempt`、`raw_file` を使います。
+
+[6枚の写真を3方式で並べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/tum/paired/views/pilot.html)できます。名前を選ぶと、選択した方式の枠と、その位置に対応した他方式の枠を黄色で表示します。位置の対応は2方式ずつ決めているため、3方式すべての間で対応するとは限りません。画面上でフィルターを変えても、すでに算出した成績と元の出力は変わりません。
+
+画面には解釈後のグラフとTUMの縮小画像を含みます。画像の出典は [TUM RGB-D](https://cvg.cit.tum.de/data/datasets/rgbd-dataset)、J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, IROS 2012、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)です。元の6枚を用意した場合は `reproduce/tum_pair_view.py --pilot --pixels`、6本の[Qwen側の画像](Q/README.md)をチェックアウトした場合は `reproduce/tum_pair_view.py --pilot` で検算できます。
