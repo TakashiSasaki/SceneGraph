@@ -49,6 +49,22 @@
 - 机1の233番では、Qwenの最後の37関係が n96 on n96 でした。Gemmaは異なる関係を5件書いた後、1つ目の物体名に _black を1,935回続けました。両者とも出力4,096で、文脈の空きはQwenで3,658、Gemmaで3,828トークンです。反復が永久に続くことを証明したわけではありません。
 - 机1の271番では135文字が89回続き、長さ64文字までの末尾検査では見つかりませんでした。この例を見た後に追加した周期の長さに制限を設けない検査では、Gemmaのグラフの打ち切り5件のうち5件で末尾の反復が見つかりました。従来の文字列検査だけと比べて1件増え、元の複数の検査のどれでも検出できなかったうち1件を拾いました。受理されたグラフへの新たな警報は0件でした。
 
+## 前段の打ち切りはどの再判定に影響するか
+
+TUMの89枚から再判定に送れるのは、DINOの枠を使うR3で89枚、R4のQwenで5枚、Gemmaで64枚、両方のグラフとDINOを使うR6-withDで3枚です。8方式で計259件が入力条件を満たしています。ここでは前段の記録から判定しており、再判定の成功数や検索精度は未集計です。
+
+|再判定|入力を送れる|うちDINO由来だけ|候補なし|前段の打ち切りだけで除外|前段の不合格だけで除外|両方で除外|
+|---|---:|---:|---:|---:|---:|---:|
+|DINO → 各モデル|89|89|0|0|0|0|
+|Qwen と DINO → Qwen|5|4|0|84|0|0|
+|Gemma と DINO → Gemma|64|0|0|5|20|0|
+|両グラフ → 各モデル|3|0|0|66|2|18|
+|両グラフと DINO → 各モデル|3|0|0|66|2|18|
+
+各モデルと書いた行は、Qwenに送る場合とGemmaに送る場合のそれぞれの枚数です。必須のグラフが不合格だと、DINOの枠を加える方式でも再判定には進みません。空でも合格したグラフなら、DINOだけが候補を持つ場合に続行できます。
+
+[入力を決める手順](PAIRS.md#上限に達したコマはどの再判定に使えるか) ／ [8方式別の集計](paired/through-1/eligibility.tsv) ／ [コマごとの理由](paired/through-1/routes.tsv.gz) ／ [合成図で実績と照合した結果](paired/diagram-check/eligibility.tsv)
+
 ## 枠の位置と物体名の一致
 
 |枠の組|位置が対応するコマ|対応した組|うち名前が一致|
@@ -80,6 +96,8 @@ python -B -X utf8 reproduce/tum_graph_audit.py --through 1
 python -B -X utf8 reproduce/tum_same_frame.py --through 1
 python -B -X utf8 -S reproduce/tum_text_periods.py --through 1
 python -B -X utf8 -S reproduce/tum_model_context.py --through 1
+python -B -X utf8 -S reproduce/tum_eligibility.py --diagram
+python -B -X utf8 -S reproduce/tum_eligibility.py --through 1
 python -B -X utf8 reproduce/tum_names.py G --through 1
 python -B -X utf8 reproduce/tum_pair_view.py --through 1
 ~~~
