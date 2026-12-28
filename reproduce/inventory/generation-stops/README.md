@@ -4,7 +4,7 @@
 
 **実写TUMの1,185枚でQwenのグラフが打ち切られた792件は、すべて入力438＋出力4,096トークンで、実行時の文脈枠には3,658トークン残っていました。** [791件で同じ関係が37回続き、1件では同じ物体がIDを変えて65回続きました](#実写1185枚の集計)。別の合成図には文脈枠の上限に達した例、別の日用品の再判定には出力上限を延ばすと完結した例もあります。停止理由と、回答が長くなった理由は分けて調べます。
 
-[打ち切られた画像をDINOの候補から再判定した場合](after-dino/README.md) ｜ [写真と合成画像755枚で、続きを足すだけでは直らない例を調べる](direct/README.md) ｜ [数字だけが変わる反復と通常終了を含む6例を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/direct/cases.html)
+[出力上限を変えず反復を抑えた実写の比較](penalty/README.md) ｜ [打ち切られた画像をDINOの候補から再判定した場合](after-dino/README.md) ｜ [写真と合成画像755枚で、続きを足すだけでは直らない例を調べる](direct/README.md) ｜ [数字だけが変わる反復と通常終了を含む6例を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/direct/cases.html)
 
 ここからの最初の比較はTUMの先頭329枚と合成図の候補再判定です。TUMの先頭329枚に限ると、Qwenのグラフ生成が止まった318件はすべて最後に同じ関係を37回続けていました。
 

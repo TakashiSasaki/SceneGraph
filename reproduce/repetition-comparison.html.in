@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同じ画像で反復を抑えると何が残るか</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#172d3f;font:16px/1.68 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:clamp(14px,3vw,36px)}
+h1{font-size:clamp(1.36rem,2.6vw,2.05rem);line-height:1.4;margin:.35rem 0 .6rem}
+p,h2{margin:0}h2{font-size:1.06rem}
+.mark{font-size:.9rem;color:#14645f;font-weight:700}
+nav{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0 1rem}
+label{min-width:0;flex:1;display:grid;gap:5px;color:#314758;font-size:.9rem}
+label:last-child{flex:2}
+button,select{cursor:pointer;max-width:100%;border-radius:5px;border:1px solid #a6bcc6;background:#fff;color:#152e46;padding:.47rem .8rem;font:inherit}
+select{font-weight:600;font-size:1rem;min-width:0;width:100%}
+#description{background:#e0f0ee;border-left:4px solid #15605c;padding:.8rem 1rem;margin:.3rem 0}
+#key,footer{font-size:.86rem;color:#445b6c;overflow-wrap:anywhere}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0}
+article{background:white;padding:clamp(14px,1.5vw,22px);border-radius:10px;border:1px solid #d7e0e6;min-width:0}
+header,.buttons{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.flag{font-size:.9rem;background:#e6f1eb;color:#1b604d;border-radius:4px;padding:.18rem .54rem}
+.flag.bad{background:#ffebdf;color:#8b3916}
+.settings{min-height:3.3rem;margin:.45rem 0;font-size:.93rem;color:#495a6a}
+.usage{background:#f0f4f8;padding:.55rem .75rem;font-variant-numeric:tabular-nums;border-radius:5px;font-size:.92rem}
+.info{margin:.6rem 0 .7rem;min-height:3.4rem}
+.buttons div{display:flex;gap:.4rem}
+button{font-size:.9rem;padding:.24rem .82rem}
+pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#172a3a;color:#eff4f7;border-radius:5px;height:12rem;font:14px/1.5 ui-monospace,monospace;padding:.85rem;margin:.5rem 0}
+details{font-size:.86rem;color:#395568;overflow-wrap:anywhere}summary{cursor:pointer}
+@media(max-width:740px){#cards{grid-template-columns:1fr}label:last-child{flex:0 0 100%}.settings,.info{min-height:0}}
+</style></head><body><main>
+<div class="mark">実験016　／　同一画像の比較</div>
+<h1>反復を抑えると、物体や関係は残るか</h1>
+<p>保存した回答を並べます。すべて出力上限4,096、入力と出力の合計は8,192トークンまでです。</p>
+<nav aria-label="比較条件">
+<label>モデル<select id="model"><option value="Q">Qwen</option><option value="G">Gemma</option></select></label>
+<label>回答の形式<select id="method"><option value="R1">グラフ</option><option value="R0">説明文</option></select></label>
+<label>画像を選ぶ（15枚）<select id="photo"></select></label>
+</nav>
+<p id="key"></p><p id="description" aria-live="polite"></p>
+<div id="cards"></div>
+<footer>短縮指示と反復抑制は、標準からそれぞれの設定だけを変更しました。DINO併用は候補を先に渡す別方式です。回答の末尾を初めに表示します。打ち切られた応答からは検索用の物体や関係を採用していません。形式合格は品物や位置が正しいことを示しません。</footer>
+</main>
+<script type="application/json" id="data">__CASES__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const records=JSON.parse($("data").textContent);
+const settings={
+base:["標準","通常の指示。反復ペナルティは1.00です。"],
+brief:["短く書くよう指示","各物体や関係は一度だけ、簡潔に書くよう追記。ほかは標準と同じです。"],
+penalty:["反復を抑制","標準と同じ指示。直近128トークンに反復ペナルティ1.10を適用しました。"],
+dino:["DINOの候補を再判定","しきい値0.30で得た候補だけを検討します。反復ペナルティは1.00です。"]};
+const names={tum:"TUM",render:"レンダリング",household:"日用品"};
+const status={empty:"空のグラフ",nodes:"物体のみ",edges:"関係あり",truncated:"上限で停止",invalid:"形式不合格",description:"説明が完了"};
+const make=(tag,txt="",cl="")=>{const e=document.createElement(tag);e.textContent=txt;e.className=cl;return e};
+const fmt=v=>Number(v).toLocaleString("ja-JP");
+const samples=records.filter(r=>r.condition==="R1-Q"&&r.variant==="base").sort((a,b)=>a.task.localeCompare(b.task));
+const preset=new URLSearchParams(location.hash.slice(1));
+let fallback="";
+for(const r of samples){
+ const id=r.task.split("/")[1];
+ const label=id.replace(/^freiburg1_desk2_/,"机2　").replace(/^freiburg1_desk_/,"机1　").replace(/^freiburg2_desk_/,"机3　").replace(/^freiburg3_long_office_household_/,"オフィス　").replace(/^freiburg3_cabinet_validation_/,"戸棚2　").replace(/^freiburg3_cabinet_/,"戸棚1　");
+ $("photo").add(new Option(names[r.sample]+"　"+label,id));
+ if(id==="freiburg1_desk2_00000300")fallback=id;
+}
+for(const id of ["model","method","photo"]){
+ const menu=$(id);
+ if(Array.from(menu.options).some(o=>o.value===preset.get(id)))menu.value=preset.get(id);
+ else if(id==="photo")menu.value=fallback;
+ menu.onchange=render;
+}
+function render(){
+ const q=new URLSearchParams(["model","method","photo"].map(k=>[k,$(k).value]));
+ const c=$("method").value+"-"+$("model").value;
+ const photo=$("photo").value, graph=c.startsWith("R1");
+ const source=samples.find(r=>r.task.split("/")[1]===photo).source;
+ const rows=records.filter(r=>r.condition===c&&r.source===source);
+ history.replaceState(null,"","#"+q);
+ $("key").textContent="画像 "+photo+"　／　SHA-256 "+source;
+ $("description").textContent=rows.map(r=>settings[r.variant][0]+"は"+status[r.status]).join("。")+"。";
+ const cards=$("cards");
+ cards.replaceChildren();
+ for(const r of rows){
+  const card=make("article");card.dataset.id=r.attempt;
+  const head=make("header");
+  head.append(make("h2",settings[r.variant][0]),make("strong",status[r.status],"flag"+(["invalid","truncated"].includes(r.status)?" bad":"")));
+  card.append(head,make("p",settings[r.variant][1],"settings"),make("p","入力 "+fmt(r.prompt)+" ＋ 出力 "+fmt(r.output)+"　｜　文脈の残り "+fmt(r.spare),"usage"));
+  let note="";
+  if(r.status==="truncated")note="出力上限に達しました。";
+  if(graph){
+   if(r.edge_run>=8)note+="末尾の完成した関係は "+r.last_edge+" が"+r.edge_run+"件連続。";
+   if(r.status==="invalid")note+=r.blank?"名前が空の物体が"+r.blank+"件あります。":"物体のIDや座標などが検査を通りませんでした。";
+   if(["nodes","edges","empty"].includes(r.status))note+="採用された物体"+r.nodes+"件、関係"+r.edges+"件。";
+   if(r.self_edges)note+="本文の自己関係は"+r.self_edges+"件。";
+  }else note+="同じ連続4語が現れた回数は最多で"+fmt(r.top4)+"回です。";
+  const body=make("pre",r.text);body.tabIndex=0;body.setAttribute("aria-label",settings[r.variant][0]+"の全文");
+  const group=make("div","","buttons"), buttons=make("div");
+  for(const label of ["先頭","末尾"]){
+   const b=make("button",label); b.onclick=()=>{body.scrollTop=label==="先頭"?0:body.scrollHeight};buttons.append(b)
+  }
+  group.append(make("b","保存された回答"),buttons);
+  const meta=make("details");meta.append(make("summary","試行IDと根拠"),make("p",r.run+"　"+r.task),make("p",r.attempt+"　／　finish_reason = "+r.finish),make("p","保存先 "+r.raw_file),make("p","本文のSHA-256 "+r.body));
+  card.append(make("p",note,"info"),group,body,meta);cards.append(card);body.scrollTop=body.scrollHeight;
+ }
+}
+render();
+</script></body></html>

@@ -2041,3 +2041,8 @@ Gemmaの2枚目でR5の初回が3,110件続き、従来の末尾4 MiBでは15:09
 
 - [同じ実行・画像に対するR1とR3の比較](../reproduce/inventory/generation-stops/after-dino/README.md)。直接生成が打ち切られた画像で比較できたQwenの133枚とGemmaの31枚のうち、DINO 0.30から同じモデルで再判定して物体が残ったのは90枚と23枚でした。比較対象はモデルごとに異なります。
 - [合成図288枚で物品を照合](../reproduce/inventory/generation-stops/after-dino/diagram.tsv)。直接生成の打ち切りに限ると、R3で位置が合った物品は延べ4/1,042と0/202、名前の一致は両方0。DINO単独の0.20では位置が156/1,042と16/202。0.20の候補をモデルに渡した場合は未測定です。
+
+### 2026年12月29日 07:45 JST　出力上限を固定した反復抑制の照合
+
+- [既存15枚・210応答の比較](../reproduce/inventory/generation-stops/penalty/README.md)。実写TUM6枚でQwenのグラフが4,096トークンで止まった3件は、簡潔さを指示しても同一本文で再び停止。反復ペナルティ1.10、直近128トークンでは79、79、225トークンで完了しましたが、2件は空で1件は物体のみでした。
+- [回答を並べて読む](../reproduce/inventory/generation-stops/penalty/view.html)。Gemmaでは同じ変更で不合格が6件中2件から5件に増えました。TUM本実験のQwen標準条件は同じ6枚の説明とグラフで予備実験と生成本文が一致しました。
