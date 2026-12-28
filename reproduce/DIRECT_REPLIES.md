@@ -116,3 +116,16 @@ $clips | Select-Object -First $n | ForEach-Object { & $p -B -X utf8 reproduce/k2
 & $p -B -X utf8 -S reproduce/tum_stops.py --prefix
 & $p -B -X utf8 reproduce/tum_stops.py --prefix --validate
 ~~~
+
+## 物体IDだけが違う行を検算する
+
+[オフィスと机での比較画面](inventory/generation-stops/node-copies.html)と[記録の内訳](inventory/generation-stops/through-4/node-summary.tsv)を確認します。最初の2つは標準ライブラリだけで動きます。3つ目のコマンドは `perception.txt` をインストールし、元の応答を再解釈して公開サムネイルから比較画面も検算します。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/test_node_copies.py -q
+& $p -B -X utf8 -S reproduce/node_copies.py --through 4
+& $p -B -X utf8 reproduce/node_copies.py --through 4 --validate --view
+& $p -B -X utf8 -S reproduce/tum_direct.py Q --through 4 --body d055a780ab9d47f0ba0b05346b715d25
+~~~
+
+最後の例は、75種類のIDのうち65種類が1か所の同じ記録になった生成本文です。元の画像と送信内容も確かめる場合は、上のTUM復元手順で `$n = 4` とします。

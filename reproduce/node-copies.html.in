@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>同じ物体を別IDで何回書いたか ｜ 実験016</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.65 system-ui,"Yu Gothic UI",Meiryo,sans-serif;color:#15343c;margin:0;background:#f4f6f4}
+main{max-width:1110px;padding:22px;margin:auto}
+h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.4}
+h2{font-size:1.16rem}header b{font:700 .8rem/2.2 ui-monospace,monospace;letter-spacing:.05em;color:#07685e}
+small,footer,header p,.muted{font-size:.88rem;color:#4d6269}
+header p{margin-top:4px}nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+nav a,button{border:1px solid #bbcfcf;font:inherit;color:#143740;background:white;border-radius:6px;cursor:pointer;text-decoration:none}
+nav a{padding:7px 12px;font-size:.9rem;font-weight:600}
+nav a[aria-current]{background:#123e43;color:white;border-color:#123e43}
+button:focus-visible,a:focus-visible{outline:3px solid #ba5c00;outline-offset:2px}
+article,aside,section{border:1px solid #d6dfdd;background:white;padding:16px 20px;border-radius:11px;min-width:0}
+#lead{font-size:1.02rem;font-weight:600;margin-bottom:8px}
+#count{display:flex;gap:10px 32px;flex-wrap:wrap;color:#51616a;font-size:.86rem}
+#count strong{font-size:1.35rem;font-variant-numeric:tabular-nums;margin-left:8px;color:#163b43}
+.layout{margin:13px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:13px}
+figure{position:relative;margin:10px 0;background:#14252c;aspect-ratio:4/3;overflow:hidden}
+img,svg{position:absolute;width:100%;height:100%;left:0;top:0}
+rect{fill:#ffda4420;stroke:#ffde4d;stroke-width:3;vector-effect:non-scaling-stroke}
+rect.shadow{stroke:#211800;stroke-width:5;fill:none}
+#rows{display:flex;flex-direction:column;gap:5px;overflow-y:auto;max-height:285px;padding:6px;margin:5px -6px 9px}
+button{display:grid;grid-template-columns:1fr max-content;text-align:left;padding:7px 12px;line-height:1.38;font-size:.91rem;align-items:center;gap:2px 10px}
+button span{grid-column:1/-1;font-size:.78rem;color:#536873}
+button b{color:#8b3a19;font-size:.86rem}
+button:hover{border-color:#08675e}button[aria-pressed="true"]{background:#e4f5ef;border:2px solid #08675e;padding:6px 11px}
+#spot,#source,#ids{overflow-wrap:anywhere}
+#spot{font-size:.91rem}#ids{font:13px/1.6 ui-monospace,Consolas,monospace;max-height:89px;overflow:auto;padding:7px;background:#eff4f2}
+#source{font-size:.8rem;margin-bottom:4px}
+@media(max-width:755px){main{padding:15px 12px}.layout{grid-template-columns:1fr}nav a{padding:5px 8px;font-size:.83rem}article,section,aside{padding:13px}#count{gap:3px 12px}#count strong{font-size:1.15rem;margin-left:4px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>SCENEGRAPH　/　実験 016　/　QWEN</b>
+<h1>別のIDで、同じ物体を何回書いたか</h1>
+<p>1枚の写真の中で、座標・種類・名前・色・読み取った文字の5項目が完全に同じ行をまとめました。枠は生成された座標です。</p>
+</header>
+<nav aria-label="写真を選択">
+<a href="#0">ポスターを65回</a><a href="#1">2種類を交互に5回</a>
+<a href="#2">同じ位置に異なる名前</a><a href="#3">10件とも異なる例</a>
+</nav>
+<article aria-live="polite"><p id="lead"></p><div id="count"></div></article>
+<div class="layout">
+<section>
+<h2 id="name"></h2>
+<figure><img id="image" alt="実験に使った机またはオフィスのコマ"><svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="モデルの出力枠"><rect class="shadow"/><rect/></svg></figure>
+<p id="spot" aria-live="polite"></p>
+<p class="muted">座標は左上と右下の順です。画像の幅・高さをそれぞれ1,000に換算しています。</p>
+</section>
+<aside>
+<h2>同じ記録を選ぶ</h2>
+<p class="muted">回数の多い順です。選択すると左の画像に枠を重ねます。</p>
+<div id="rows"></div>
+<small>該当する物体ID</small>
+<div id="ids" tabindex="0"></div>
+</aside>
+</div>
+<footer>
+<div id="source"></div>
+<p>打ち切られたJSONは末尾で途切れた物体を除いて集計しました。検索結果への追加はしていません。異なる行が別の実物を指すとは限りません。写真は TUM RGB-D、J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, IROS 2012、CC BY 4.0。RGB映像のコマを400×300に縮小して収録しました。</p>
+</footer>
+</main>
+<script id="data" type="application/json">__CASES__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cases=JSON.parse($("data").textContent);
+const notes=[
+"最後の65件は、物体IDだけが変わり、同じ位置の poster が続きました。4,096トークンで止まり、物体は採用されていません。",
+"正常終了した例です。storage containers と compartments の2行が交互に5回出ています。",
+"10件がすべて同じ位置を示します。座標だけでまとめると、名前や色などの違いは分からなくなります。",
+"同じ名前があっても、枠や属性が違えば別の行として数えます。10件がすべて異なる例です。"
+];
+function draw(node,ids,active){
+ for(const el of $("rows").children)el.setAttribute("aria-pressed",String(el===active));
+ const [l,t,r,b]=node.bbox;
+ document.querySelectorAll("svg rect").forEach(x=>{for(const [k,v]of Object.entries({x:l,y:t,width:r-l,height:b-t}))x.setAttribute(k,v)});
+ $("spot").textContent=node.label+"　／　"+node.kind+"　／　"+(node.color||"色の記載なし")+"　／　文字 "+(node.text||"なし")+"　／　["+node.bbox.join(", ")+"]";
+ $("ids").textContent=ids.join("  ");
+ $("ids").scrollTop=0;
+}
+function show(){
+ const num=/^#[0-3]$/.test(location.hash)?+location.hash.slice(1):0;
+ const x=cases[num];
+ document.querySelectorAll("nav a").forEach((a,i)=>{if(i===num)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $("lead").textContent=notes[num];$("count").replaceChildren();
+ for(const [label,value]of [["完成した行",x.complete],["異なるID",x.ids],["異なる枠",x.boxes],["異なる記録",x.distinct],["重複分",x.repeated]]){
+   const el=document.createElement("span"),b=document.createElement("strong");b.textContent=value;el.append(label,b);$("count").appendChild(el);
+ }
+ $("name").textContent=["オフィス・フレーム448","オフィス・フレーム1020","机2・フレーム180","机1・フレーム300"][num]+"　／　"+(x.finish==="length"?"出力上限":"通常終了");
+ $("image").src="data:image/jpeg;base64,"+x.image64;
+ $("source").textContent=x.task+"　試行 "+x.attempt;
+ const groups=new Map();
+ for(const node of x.nodes){
+  const key=JSON.stringify([node.bbox,node.label,node.text,node.kind,node.color]);
+  if(!groups.has(key))groups.set(key,{node,ids:[]});
+  groups.get(key).ids.push(node.id);
+ }
+ $("rows").replaceChildren();
+ for(const {node,ids}of [...groups.values()].sort((a,b)=>b.ids.length-a.ids.length)){
+  const button=document.createElement("button"), b=document.createElement("b"), s=document.createElement("span");
+  b.textContent=ids.length+"回";s.textContent=ids[0]+"　["+node.bbox.join(", ")+"]　"+node.color;
+  button.append(node.label,b,s);button.onclick=()=>draw(node,ids,button);$("rows").appendChild(button);
+ }
+ $("rows").scrollTop=0;$("rows").firstChild.click();
+}
+window.addEventListener("hashchange",show);show();
+</script>
+</body>
+</html>
