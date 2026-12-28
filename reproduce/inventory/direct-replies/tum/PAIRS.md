@@ -38,3 +38,17 @@
 [6枚の写真を3方式で並べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/tum/paired/views/pilot.html)できます。名前を選ぶと、選択した方式の枠と、その位置に対応した他方式の枠を黄色で表示します。位置の対応は2方式ずつ決めているため、3方式すべての間で対応するとは限りません。画面上でフィルターを変えても、すでに算出した成績と元の出力は変わりません。
 
 画面には解釈後のグラフとTUMの縮小画像を含みます。画像の出典は [TUM RGB-D](https://cvg.cit.tum.de/data/datasets/rgbd-dataset)、J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, IROS 2012、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)です。元の6枚を用意した場合は `reproduce/tum_pair_view.py --pilot --pixels`、6本の[Qwen側の画像](Q/README.md)をチェックアウトした場合は `reproduce/tum_pair_view.py --pilot` で検算できます。
+
+## 通常終了しても使えなかったグラフを調べる
+
+2026年12月29日、最初の20枚を見た後に追加した探索的な集計です。先に決めたグラフの採否を維持します。予備6枚の[不合格理由](paired/pilot/validity.tsv)と[試行別の記録](paired/pilot/graph-checks.tsv.gz)は本実験に足しません。
+
+- `cut` は長さで打ち切られた応答です。書きかけの物体名や関係だけを取り出して成功にしません。
+- `invalid` は通常終了しても元の検査でグラフが不合格だった件数です。`invalid_all_blank` は物体名が全て空、`invalid_some_blank` は一部が空、`invalid_rest` は残りです。空欄は前後の空白を取り除いて数えました。同じ不合格グラフにID重複・種類の誤り・不正な位置やIDが併存し得るため、`duplicate_ids`、`bad_kinds`、`boxes` のコマ数をこれに加えません。
+- `ok` は受理されたグラフです。空のグラフ、物体だけのグラフ、関係が残ったグラフに分けます。これらの本文で書かれた関係 `relations` を、同一物体が両端の関係、対応する物体のない関係、重複などのその他の不採用、採用 `adopted` に分けます。複数に該当すればこの順で最初の理由を使います。意味や位置の正しさは判定していません。
+- この集計では打ち切り時と不合格時に関係を採点しません。途中まで生成された要素の繰り返しは `calls.tsv.gz` に記録しています。切れた時点で物体名が見当たらない例を、空欄による不合格には含めません。
+
+~~~powershell
+python -B -X utf8 reproduce/test_tum_graph_audit.py -q
+python -B -X utf8 reproduce/tum_graph_audit.py --pilot
+~~~
