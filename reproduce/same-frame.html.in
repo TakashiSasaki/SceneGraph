@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同じ写真で起きた2種類の反復 ｜ 実験016</title>
+<style>
+:root{font-family:"Yu Gothic UI","Meiryo",system-ui,sans-serif;color:#152e36;background:#f4f4f0;line-height:1.65}
+*{box-sizing:border-box}body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(14px,3vw,40px)}
+header{display:grid;grid-template-columns:1fr min(31vw,275px);gap:2rem;align-items:center;border-top:5px solid #183c42;padding-top:18px}
+h1,h2,p{margin:0 0 .65rem}h1{font-size:clamp(23px,3.3vw,36px);line-height:1.38;letter-spacing:.015em}
+h2{font-size:1.35rem}figure{margin:0}img{width:100%;display:block;border-radius:5px}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:#46606b}
+figcaption,small,.fine{font-size:.83rem;color:#4a5d62}figcaption{padding-top:4px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:20px 0 16px}
+article{border:1px solid #ccd3d2;border-top:4px solid var(--ink);border-radius:6px;background:white;min-width:0;padding:clamp(.9rem,2vw,1.35rem)}
+article b{color:var(--ink);font-size:1.22em}#q{--ink:#14655f}#g{--ink:#7e432b}
+.context{height:19px;background:#e1e6e6;display:flex;overflow:hidden;border-radius:4px;border:1px solid #cbd4d4}
+.input{background:#395468}.output{background:var(--ink)}.amounts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding-top:6px;font-size:.88rem}
+.amounts span{display:inline-flex;align-items:center;gap:.3rem}.amounts span:before{content:"";height:.72rem;width:.72rem;border-radius:2px;background:#e1e6e6}.amounts span:first-child:before{background:#395468}.amounts span:nth-child(2):before{background:var(--ink)}
+.note{font-size:.94rem;margin:.95rem 0}.controls{display:flex;gap:.4rem;flex-wrap:wrap}button{border:1px solid #abb8b9;background:#fff;font:inherit;font-size:.86rem;font-weight:600;padding:.35rem .6rem;color:#18434b;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+pre{background:#f4f6f5;line-height:1.47;min-height:208px;height:232px;font:13px/1.49 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;padding:10px;border:1px solid #dce1df;tab-size:2;margin:.65rem 0 .32rem}
+mark{background:#ffeba9;color:inherit}code,.hash{overflow-wrap:anywhere;font-family:Consolas,monospace}
+summary{cursor:pointer;color:#254f5f;font-weight:600;margin:.7rem 0}
+footer{border-top:1px solid #bfcbca;padding-top:14px;margin-top:16px}a{color:#106676}
+@media(max-width:720px){.pair,header{grid-template-columns:1fr;gap:1rem}figure{max-width:300px}header{align-items:start}.pair{margin-top:14px}}
+</style>
+<main>
+<header>
+<div><p class="eyebrow">実験016　／　TUM 机1　／　コマ 233</p>
+<h1>同じ写真で、何を繰り返したか</h1>
+<p>両モデルとも出力が指定上限の<strong>4,096トークン</strong>に達しました。入力と出力の合計は、設定した文脈枠8,192に届いていません。グラフはどちらも未完です。</p>
+<p class="fine">下の帯は文脈枠8,192を同じ縮尺で表示します。黄色い部分は、反復の始まる箇所です。</p>
+</div>
+<figure><img id="photo" width="400" alt="同じ入力に使った机の写真"><figcaption id="stamp"></figcaption></figure>
+</header>
+<div class="pair">
+<article id="q"><h2>Qwen　関係を反復</h2>
+<p><b>37回</b>　<code>n96 on n96</code></p>
+<div class="context"><i class="input"></i><i class="output"></i></div><div class="amounts"></div>
+<p class="note">書き終えた132件の関係は、すべて物体が自分自身を指していました。最後の37件は、物体IDと関係の組まで同一です。</p>
+</article>
+<article id="g"><h2>Gemma　物体名の一部を反復</h2>
+<p><b>1,935回</b>　<code>_black</code></p>
+<div class="context"><i class="input"></i><i class="output"></i></div><div class="amounts"></div>
+<p class="note">異なる関係を5件書いた後、最初の物体名の末尾で6文字を反復しました。関係の重複だけを調べると見逃します。</p>
+</article>
+</div>
+<p>この写真で観測できるのは、生成が止まるまでの出力です。上限がなければいつ止まるか、同じ挙動が別の画像でも起きるかは、この1例からは分かりません。</p>
+<details><summary>試行ID・照合用のSHA-256</summary><div id="ids" class="fine hash"></div></details>
+<footer class="fine">画像　<a href="https://cvg.cit.tum.de/data/datasets/rgbd-dataset">TUM RGB-D</a> ・ J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, IROS 2012 ・ <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ・ 元のRGB画像を縮小しJPEGに変換<br>
+<a href="https://github.com/TakashiSasaki/SceneGraph/blob/master/reproduce/inventory/direct-replies/tum/RESULTS.md">全コマでの比較結果と再現方法</a></footer>
+</main>
+<script>
+"use strict";
+const data=__FRAME_JSON__;
+document.querySelector("#photo").src="data:image/jpeg;base64,"+data.photo;
+document.querySelector("#stamp").textContent="freiburg1_desk　開始から"+(data.ms/1000).toFixed(3)+"秒";
+function line(t){const p=document.createElement("p");p.textContent=t;document.querySelector("#ids").append(p)}
+line("画像　"+data.image);
+for(const id of ["q","g"]){
+ const record=data[id], el=document.getElementById(id), at=data[id+"Start"];
+ el.querySelector(".input").style.width=100*record.prompt/8192+"%";
+ el.querySelector(".output").style.width=100*record.generated/8192+"%";
+ for(const [k,t]of [["prompt","入力"],["generated","出力"],["spare","残り"]]){
+   const span=document.createElement("span");span.textContent=t+" "+record[k].toLocaleString("ja-JP");el.querySelector(".amounts").append(span);
+ }
+ const nav=document.createElement("div"), pre=document.createElement("pre"), note=document.createElement("small");
+ nav.className="controls";pre.tabIndex=0;pre.setAttribute("aria-label",id==="q"?"Qwenの実際の回答":"Gemmaの実際の回答");
+ el.append(nav,pre,note);
+ const labels=["反復の開始","冒頭","末尾","全文"];
+ function render(i){
+  for(const [j,b]of [...nav.children].entries())b.setAttribute("aria-pressed",String(i===j));
+  const t=record.text, start=[at-100,0,t.length-480,0][i], end=[at+360,480,t.length,t.length][i];
+  pre.textContent="";
+  if(start<at&&end>at){const mark=document.createElement("mark");mark.textContent=t.slice(at,at+(id==="q"?75:60));pre.append(t.slice(start,at),mark,t.slice(at+mark.textContent.length,end))}
+  else pre.textContent=t.slice(start,end);
+  pre.scrollTop=i===2?pre.scrollHeight:0;
+  const focus=pre.querySelector("mark");
+  if(i===0&&focus)pre.scrollTop=Math.max(0,focus.getBoundingClientRect().top-pre.getBoundingClientRect().top-56);
+  note.textContent="原文 "+(start+1).toLocaleString("ja-JP")+"〜"+end.toLocaleString("ja-JP")+"文字目 ／ 全"+t.length.toLocaleString("ja-JP")+"文字";
+ }
+ labels.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>render(i);nav.append(b)});
+ render(0);
+ line((id==="q"?"Qwen":"Gemma")+"　試行 "+record.attempt+"　回答 "+record.body);
+}
+</script>
+</html>
