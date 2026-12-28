@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**159の問い**を起点に **214項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**162の問い**を起点に **214項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -106,6 +106,9 @@
 |[QwenとGemmaの出力上限に達したら、全部がループなのか](questions.md#prior-stop-limits)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|既存755枚で打ち切られた421応答はすべて出力上限で停止。グラフではQwenの196件中153件、Gemmaの60件中17件で反復の兆候があった。|
 |[同じ語句を繰り返さず、数字だけを増やし続けた出力はあるか](questions.md#prior-stop-numeric)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|Gemmaの棚の物品名に1〜938の連番、Qwenの合成図で最大座標10,900、日用品の説明で2〜550の数式があった。|
 |[打ち切られたグラフに続きを書き足しても不合格になるものは何件か](questions.md#prior-stop-prefix)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|256件のうちQwenで13件、Gemmaで12件は、すでに書き終えた物体に範囲外の座標や空欄などがあった。|
+|[直接生成が打ち切られた画像をDINOの候補で再判定すると、物体を記録できるか](questions.md#after-cut-r3)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|同じ画像で比較できたQwenの133枚中90枚、Gemmaの31枚中23枚で、DINO候補の再判定により物体が残った。両モデルとも再判定での打ち切りは0件。|
+|[DINOで候補を出して回答を得ても、探す品物の位置や名前は合うか](questions.md#after-cut-item)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|直接生成の打ち切りがあった合成図で、再判定により対象物品の位置が一致したのはQwenが延べ4/1,042、Gemmaが0/202。位置と名前の一致は両方0。|
+|[直接生成が途中で止まった合成図では、DINOの検出しきい値を下げると何が変わるか](questions.md#after-cut-low)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|しきい値0.30から0.20で、位置が合った物品はQwenが止まった41枚で延べ11から156、Gemmaが止まった11枚で0から16に増えた。候補の枠も48から267、18から56に増えた。|
 |[Qwenが机の映像で出力上限に達したのは、文脈が短かったからか、反復したからか](questions.md#limit-current)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|TUMの先頭329枚でグラフ318件が4,096トークンに到達。全件で文脈枠が3,658トークン残り、最後に完成した37件は同じ自己関係だった。|
 |[出力の枠が短いとき、文脈を使い切ったとき、文字列を繰り返したときをどう区別するか](questions.md#limit-context)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|合成図でQwenの候補再判定が途中で止まった21件は文脈枠9件と出力上限12件。後者のうち9件は異なる物体IDが41〜54個あり、関係の重複がなかった。Gemmaでは関係の重複がなくても文字列が反復した例があった。|
 |[自己関係が何件続いても、その後に物体をきちんと書き終える可能性があるか](questions.md#limit-warning)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|TUMの先頭329枚で、先頭の自己関係8件で止めると物体のある5枚中4枚を失う。16件まで待つと打ち切り318件中316件を検知し、この標本で物体のある応答への警報は0件。|
@@ -252,10 +255,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,722|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|76|156|1,485|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|76|157|1,492|
 
 ## 収録範囲
 
-[収録した版 12ac2cb0](https://github.com/TakashiSasaki/SceneGraph/tree/12ac2cb0e84c73e7d4be1af175cc791b2582cd64) の `experiments/` と `reproduce/` の全 33,007 ファイル、うち 636 文書。[分析用の表・資料](tables.tsv)は 1162 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 8b604cb4](https://github.com/TakashiSasaki/SceneGraph/tree/8b604cb40d13bfe1993c693a9cae3f3e9065d59d) の `experiments/` と `reproduce/` の全 33,014 ファイル、うち 637 文書。[分析用の表・資料](tables.tsv)は 1166 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
