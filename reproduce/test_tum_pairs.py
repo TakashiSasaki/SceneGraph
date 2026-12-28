@@ -2,6 +2,7 @@
 import unittest
 
 import tum_pairs as p
+import tum_names as names
 
 
 def at(key, label, x0=0, x1=1):
@@ -13,6 +14,26 @@ def edge(a, b, kind="on"):
 
 
 class Paired(unittest.TestCase):
+    def test_names_at_exact_threshold_and_multiple_labels(self):
+        item = at("q", " Pen ")
+        detections = [at("d1", "PEN", 0, .9), at("d2", "pen"),
+                      at("d3", "box", 0, .9), at("d4", "table", 0, .899)]
+        self.assertEqual(names.candidates(item, detections, .9),
+                         dict(options=3, names=2, any_same=1, listed='["box","pen"]'))
+        self.assertEqual(names.candidates(item, detections[2:], .9)["any_same"], 0)
+        self.assertEqual(names.candidates(item, [], .5),
+                         dict(options=0, names=0, any_same=0, listed='[]'))
+
+    def test_frames_with_no_assigned_position_still_in_denominator(self):
+        row = dict(frame="a", clip="c", pilot=1, threshold=.5, in_vocab=1, iou="-",
+                   assigned_same=0, names=0, any_same=0)
+        all_rows = list(names.summary([row], ["c"]))
+        self.assertEqual(len(all_rows), 8)
+        self.assertEqual((all_rows[0]["nodes"], all_rows[0]["assigned_at_50"],
+                          all_rows[0]["median_assigned_iou"]), (1, 0, "-"))
+        self.assertEqual(all_rows[2]["sample"], "new")
+        self.assertEqual(all_rows[2]["nodes"], 0)
+
     def test_matching_uses_boxes_not_words_or_order(self):
         a = [at("n1","Box",0,.4), at("n2","pen",.6,1)]
         b = [at("n8","box",.6,1), at("n9"," box ",0,.4)]
