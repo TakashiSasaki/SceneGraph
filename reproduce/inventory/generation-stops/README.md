@@ -2,7 +2,11 @@
 
 [同一画像でのQwen・Gemmaの反復](../direct-replies/tum/RESULTS.md) ｜ [上限を延ばした2実験](extensions/README.md) ｜ [全6収録1,185枚での判定](#実写1185枚の集計) ｜ [実際の7件を読み比べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/cases.html) ｜ [条件別の内訳](summary.tsv) ｜ [停止理由と反復の集計](limits.tsv) ｜ [打ち切り602件](cuts.tsv) ｜ [全2,419件](calls.tsv.gz) ｜ [検算手順](../../DIRECT_REPLIES.md#生成が止まった理由を検算する)
 
-**TUMの先頭329枚で、Qwenのグラフ生成が途中で止まった318件は、すべて出力上限に達し、すべて最後に同じ関係を37回続けていました。** 1件の入力は438トークン、出力は4,096トークンです。合計4,534で、実行時の文脈枠には3,658トークン残っていました。残りを使えば正しいグラフが出るか、制限がなければ反復がいつまで続くかは、この記録だけでは分かりません。
+**実写TUMの1,185枚でQwenのグラフが打ち切られた792件は、すべて入力438＋出力4,096トークンで、実行時の文脈枠には3,658トークン残っていました。** [791件で同じ関係が37回続き、1件では同じ物体がIDを変えて65回続きました](#実写1185枚の集計)。別の合成図には文脈枠の上限に達した例、別の日用品の再判定には出力上限を延ばすと完結した例もあります。停止理由と、回答が長くなった理由は分けて調べます。
+
+[写真と合成画像755枚で、続きを足すだけでは直らない例を調べる](direct/README.md) ｜ [数字だけが変わる反復と通常終了を含む6例を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/direct/cases.html)
+
+ここからの最初の比較はTUMの先頭329枚と合成図の候補再判定です。TUMの先頭329枚に限ると、Qwenのグラフ生成が止まった318件はすべて最後に同じ関係を37回続けていました。
 
 ## 同じ長さで停止した記録を見分ける
 

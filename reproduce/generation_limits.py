@@ -99,7 +99,7 @@ def blocks(items, pin, args):
         yield "diagram", path, tasks, records, {}
 
 
-def servers(groups, capture, save):
+def servers(groups, capture, save, dest=HERE):
     refs = sorted({(t["run"], t["server"]) for _, _, ts, _, _ in groups
                    for t in ts if t["kind"] == "reply"})
     if capture:
@@ -111,8 +111,8 @@ def servers(groups, capture, save):
             props = json.loads(blob)
             rows.append(dict(run=name, server=server, n_ctx=props["default_generation_settings"]["n_ctx"],
                              total_slots=props["total_slots"], props_sha256=audit.digest(blob)))
-        write_or_verify(HERE, {"servers.tsv": tsv(rows)}, save)
-    by = unique(read_table(HERE/"servers.tsv"), "run", "server")
+        write_or_verify(dest, {"servers.tsv": tsv(rows)}, save)
+    by = unique(read_table(dest/"servers.tsv"), "run", "server")
     check(sorted(by) == refs and all(r["n_ctx"] == "8192" and r["total_slots"] == "1"
           and re.fullmatch("[a-f0-9]{64}", r["props_sha256"]) for r in by.values()),
           "server configuration mismatch")

@@ -2019,3 +2019,8 @@ Gemmaの2枚目でR5の初回が3,110件続き、従来の末尾4 MiBでは15:09
 - [Qwen・Gemma・DINOの照合](../reproduce/inventory/direct-replies/tum/RESULTS.md)。同じ89枚で物体を残したのはQwenが1枚、Gemmaが64枚でした。関係まで残ったのはQwenが0枚、Gemmaが63枚でした。上限によるグラフの打ち切りはQwenで84件、Gemmaで5件。通常終了後の不合格はそれぞれ0件と20件でした。
 - [試行別の結果](../reproduce/inventory/direct-replies/tum/paired/through-1/frames.tsv)と[グラフの採否](../reproduce/inventory/direct-replies/tum/paired/through-1/validity.tsv)を保存した。予備画像と追加コマは分離。位置や品名の正誤は未評価。
 - 同時に打ち切られたのは5枚。Gemmaのグラフで従来の複数規則から追加の末尾検査により検出できた打ち切りは1件、受理されたグラフへの追加警報は0件。
+
+### 2026年12月29日 07:03 JST　直接生成の上限と反復を755枚で再確認
+
+- [同じ755枚・3,020応答の比較](../reproduce/inventory/generation-stops/direct/README.md)。説明とグラフの打ち切り421件はすべて出力上限。グラフはQwenが196件中153件、Gemmaが60件中17件で反復の兆候がありました。繰り返し推論した68応答は別に集計しました。
+- [連番や範囲外の枠を含む6例](../reproduce/inventory/generation-stops/direct/cases.html)。グラフの打ち切り256件中、完成済みの物体だけで不合格になるのは25件。保存済みの出力を元の判定処理で検算しました。新しい推論や、動作中の設定の変更は行っていません。

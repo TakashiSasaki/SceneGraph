@@ -155,3 +155,16 @@ $clips | Select-Object -First $n | ForEach-Object { & $p -B -X utf8 reproduce/k2
 ~~~
 
 `overall.tsv` は同じ入力画像に対する説明文とグラフの両方を数えます。反復の形を確かめるには `frames.tsv.gz` の `graph_id` と `node-runs.tsv.gz` の `attempt` を結び、原文に戻ります。警報の記録は `overall-alerts.tsv`、DINOの複数の候補は `candidates.tsv.gz` にあります。予備6枚を別標本として追加しません。
+
+## 写真・合成画像755枚の打ち切りと連番を検算する
+
+[調べた結果と対象](inventory/generation-stops/direct/README.md)にある最初の3,020応答と再実行68応答を公開データから読み直します。上記の直接生成の検算に使ったチェックアウトで、リポジトリ直下から次を実行してください。標準ライブラリだけでも表・画面と完全一致するかを検査できます。
+
+~~~powershell
+python -B -S reproduce/test_direct_stops.py
+python -B -S reproduce/direct_stops.py
+python -B -S reproduce/direct_patterns.py
+python -B -S reproduce/direct_cases.py
+~~~
+
+実験016の認識用依存パッケージを入れた環境では `python -B reproduce/direct_patterns.py --validate` も実行できます。グラフ1,510件で、JSONが途切れていても完成した物体だけを取り出し、元の判定処理と比較します。推論は行いません。公開したサーバー表は実行時の設定値と設定ファイルのハッシュです。`--capture` は元の実行ディレクトリを持つ環境でその値を再照合するときだけ使用します。
