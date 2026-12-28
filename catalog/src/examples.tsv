@@ -33,11 +33,14 @@ alias-box	table	reproduce/inventory/tum-stages/frames.tsv	6	R5-G-D-G-global の�
 pool	report	grouping-L9	10	物品と親を同時に提示できた組	補助候補数をそろえて並べ方を替える。単体と併用の母数は異なり、同じ写真の物品が複数回含まれる。実際に正しい親を選んだかは別に調べる。
 budget	report	prune-L28	5	関係判定に残す組の選択規則	判定する組の数を減らすと、両端が残る数、正方向の一致、要確認の案内がどう変わるかを見る。同じ記録を使った再集計として読む。
 limit-transfer	table	reproduce/inventory/generation-stops/through-3/alerts.tsv	3	区分	initial は比較条件を決めたコマ、gap は比較から分離、later は後半。self16 の検知と誤警報を読む。
-tum-q-new	table	reproduce/inventory/direct-replies/tum/Q/through-4/summary.tsv	2	先行の代表画像を除いたTUM実写895枚	R0-Q は説明文で descriptions が完了数。R1-Q はグラフで with_nodes が物体のある件数。empty は有効だが空、truncated は上限到達。
-tum-q-body	table	reproduce/inventory/direct-replies/tum/Q/through-4/alignment.tsv	4	TUMの各収録で最多の同じグラフ本文を返した組	frames は該当する枚数、sources は異なるPNG数、rgb は異なる復号画素数。texts は生成本文の種類。node_frames はQwenが物体を残したコマ数。
-tum-q-align	table	reproduce/inventory/direct-replies/tum/Q/through-4/alignment.tsv	4	DINO標準とQwen単体で対応した枠の組	dino_frames、node_frames は各方式の非空コマ数。common_frames は対応した枠を含むコマ数。dino、nodes、matched、named は枠と対応の延べ件数。
-tum-q-alert	table	reproduce/inventory/direct-replies/tum/Q/through-4/prefix.tsv	4	TUMの直接生成に対する警報の内訳	standard は既存の反復検知、eight は先頭の自己関係8件、either は早い方。detected が検知、graph_flagged が物体を残すグラフに対する誤警報。
 limit-objects	table	reproduce/inventory/generation-stops/through-4/node-summary.tsv	3	終了状態	duplicate はIDを除く全項目が完全一致した物体のある応答数。complete、boxes、distinct は完成行数、座標の異なる数、5項目の異なる行数。
+tum-q-new	table	reproduce/inventory/direct-replies/tum/Q/through-6/summary.tsv	2	先行の代表画像を除いたTUM実写1179枚	R0-Q は説明文で descriptions が完了数。R1-Q はグラフで with_nodes が物体のある件数。empty は有効だが空、truncated は上限到達。
+tum-q-body	table	reproduce/inventory/direct-replies/tum/Q/through-6/alignment.tsv	6	TUMの各収録で最多の同じグラフ本文を返した組	frames は該当する枚数、sources は異なるPNG数、rgb は異なる復号画素数。texts は生成本文の種類。node_frames はQwenが物体を残したコマ数。
+tum-q-align	table	reproduce/inventory/direct-replies/tum/Q/through-6/alignment.tsv	6	DINO標準とQwen単体で対応した枠の組	dino_frames、node_frames は各方式の非空コマ数。common_frames は対応した枠を含むコマ数。dino、nodes、matched、named は枠と対応の延べ件数。
+tum-q-alert	table	reproduce/inventory/direct-replies/tum/Q/through-6/prefix.tsv	4	TUMの直接生成に対する警報の内訳	standard は既存の反復検知、eight は先頭の自己関係8件、either は早い方。detected が検知、graph_flagged が物体を残すグラフに対する誤警報。
+tum-q-names	table	reproduce/inventory/direct-replies/tum/Q/through-6/names.tsv	2	DINOの候補を調べる枠のIoU下限	in_vocab は照会語に含まれる数、multiple は位置の条件を満たす候補に複数の名称がある数、any_name は少なくとも1つ名称が一致した数。assigned はIoU下限0.50固定。
+tum-q-end	table	reproduce/inventory/generation-stops/through-6/overall.tsv	3	全体・追加・予備の3区分	graph_cut は打ち切り、at_output は出力上限、at_context は文脈枠、at_both は両方の制限に到達した数。n96 は最後の37関係が同じ自己関係。spare は打ち切り時の残り枠。
+tum-q-rules	table	reproduce/inventory/generation-stops/through-6/overall-alerts.tsv	5	同一のグラフ生成本文で調べた5通りの反復検知	standard は既存の規則、self は冒頭の連番の自己関係数。detected が検知、missed が見逃し、nodes_lost が失う物体ありコマ数。
 direct-shared	table	reproduce/inventory/direct-replies/summary.tsv	4	755枚で同じ本文が別画像でも出た回数	files は画像ファイル数、bodies は生成本文の種類数。shared は同じ本文の別画像がある枚数。shared_graph はそのうち物体あり、largest は同じ本文が出た最大枚数。
 direct-pair	table	reproduce/inventory/direct-replies/pairs.tsv	4	同じ入力で物体あり・説明文完了の組を数える	a、b は比較する条件。both は両方あり、only_a と only_b は片方、neither は両方なし。both_truncated は両方が上限に達した枚数。
 direct-repeat	table	reproduce/inventory/direct-replies/repeat.tsv	17	Gemmaのグラフを再生成した同じ画像17枚	prior_run と prior_unit は先行資料の画像。same_payload は送信内容、same_body は生成本文の一致。before と after は解釈後の出力状態。
@@ -45,6 +48,7 @@ direct-signal	table	reproduce/inventory/direct-replies/prefix.tsv	8	直接生成
 limit-current	table	reproduce/inventory/generation-stops/limits.tsv	2	種類	spare_min と spare_max は残った文脈枠。n96_run37 は最後の37件が同じ自己関係だった応答数。
 limit-context	table	reproduce/inventory/generation-stops/limits.tsv	3	区分	boundary が context なら合計上限、output なら出力上限。periodic は短い文字列が末尾で連続した件数。
 limit-warning	table	reproduce/inventory/generation-stops/first329/alerts.tsv	5	規則	detected は打ち切りを見抜けた数。nodes_lost は止めていれば物体を記録できなかったコマ数。
+tum-pilot-pair	table	reproduce/inventory/direct-replies/tum/paired/pilot/frames.tsv	6	代表画像	Q と G の status、nodes、edges は各モデルの結果。QG_matches は枠が対応した組数、QG_names は名前も同じ組数。
 prefix-transfer	table	reproduce/inventory/response-time/prefix.tsv	10	モデルと検知条件	グラフを直接作った2モデル。下限3,072文字で見逃しと形式合格への警報を両方数える。
 repetition	report	penalty-panel-L11	8	収納24枚のモデルと指示	同じモデルで指示と反復ペナルティの片方を固定し、正常終了、反復、残った物体数、応答秒数を比べる。物品名の正否は別の表で照合する。
 format	report	health-L11	4	入力群ごとの直接グラフ生成	全件を有効で物体あり、有効で空、不正、長さ上限に分ける。正常に終了した割合と検索対象の物品が残った割合を区別する。

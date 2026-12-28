@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**143の問い**を起点に **212項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**147の問い**を起点に **213項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -89,11 +89,14 @@
 |[物品と親箱は同じ質問に提示されていたか](questions.md#pool)|[実験016 判定回数を揃えて物品と親を同時提示](../experiments/016/scope_grid/grouping/RESULTS.md) ／ [原表・資料](../experiments/016/scope_grid/grouping/summary/Q-06/summary.tsv)|親の並べ方で同時提示が増えた例には、同じボトルを5回数えたものがある。|
 |[関係を全ペアに聞かずに計算を減らせるか](questions.md#budget)|[実験016 親・左右・近傍だけに関係判定を絞れるか](../experiments/016/pruning/storage/RESULTS.md) ／ [原表・資料](../experiments/016/pruning/storage/reports/budget.tsv)|合成8枚の正解枠では3,925組を902組に減らして直接親子240組をすべて維持。|
 |[自己関係16件を待つ判定は、後続のコマでも物体を残せるか](questions.md#limit-transfer)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|机3の後半181枚では打ち切り174件をすべて検知。自己関係8件で止めると物体が残る7枚のすべてを失うが、16件ではこの7枚を残せた。|
-|[机や戸棚の代表画像では出た物体が、同じ映像の別の時点でも記録されるか](questions.md#tum-q-new)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/freiburg1_desk/boxes.tsv.gz)|完了した4収録の899枚でQwenのグラフに物体が残ったのは14枚。各収録の代表画像を外すと追加895枚中13枚だった。|
-|[入力画像の画素が違うのに同じグラフ本文を返すことがあるか](questions.md#tum-q-body)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/freiburg1_desk/boxes.tsv.gz)|机1の89枚のうち82枚は画素がすべて異なるが、同じ本文が生成上限まで続いた。本文で閉じた132件の関係はすべて自己関係。|
-|[同じコマのDINOとQwenで、同じ位置の枠に同じ名前を付けるか](questions.md#tum-q-align)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/freiburg1_desk/boxes.tsv.gz)|完了した4収録で位置が対応したのは延べ40組、そのうち英字の大小と前後の空白を無視して名前も一致したのは21組。|
-|[実写の連続画像で反復警報を使うと、どの出力を早く止め過ぎるか](questions.md#tum-q-alert)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/freiburg1_desk/boxes.tsv.gz)|上限に達したグラフ781件のうち既存の規則が780件、先頭8関係の規則が754件を検知。物体のあるグラフへの警報はそれぞれ0件と12件。|
 |[物体IDがすべて異なっていても、同じ物体を書き続けていないか](questions.md#limit-objects)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|オフィスでIDが75種類あっても、同じ位置の poster が65回連続した。机とオフィス899枚で物体を返した14枚のうち11枚に重複があり、145行をコマごとに完全一致でまとめると98行になった。|
+|[机や戸棚の代表画像では出た物体が、同じ映像の別の時点でも記録されるか](questions.md#tum-q-new)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/clock-steps.tsv)|完了した6収録の1185枚でQwenのグラフに物体が残ったのは207枚。各収録の代表画像を外すと追加1179枚中204枚だった。|
+|[入力画像の画素が違うのに同じグラフ本文を返すことがあるか](questions.md#tum-q-body)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/clock-steps.tsv)|机1の89枚のうち82枚は画素がすべて異なるが、同じ本文が生成上限まで続いた。本文で閉じた132件の関係はすべて自己関係。|
+|[同じコマのDINOとQwenで、同じ位置の枠に同じ名前を付けるか](questions.md#tum-q-align)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/clock-steps.tsv)|完了した6収録で位置が対応したのは延べ241組、そのうち英字の大小と前後の空白を無視して名前も一致したのは22組。|
+|[実写の連続画像で反復警報を使うと、どの出力を早く止め過ぎるか](questions.md#tum-q-alert)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/clock-steps.tsv)|上限に達したグラフ792件のうち既存の規則が791件、先頭8関係の規則が763件を検知。物体のあるグラフへの警報はそれぞれ0件と14件。|
+|[DINOとQwenの名称が合わないのは、候補の選び方や照会語の影響か](questions.md#tum-q-names)|[追試・追加分析 TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](../reproduce/inventory/direct-replies/tum/Q/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/Q/clock-steps.tsv)|Qwenが返した362枠中206枠の名称がDINOに指定した50語の外。IoUが0.50以上で名前が合う枠は位置による一対一の割り当てで22枠、候補全体で32枠。|
+|[Qwenのグラフが途中で切れたのは出力上限か、文脈枠不足か、反復か](questions.md#tum-q-end)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|実写1,185枚で打ち切り792件はすべて出力4,096、残り文脈3,658。791件で末尾に同じ自己関係を37回、1件で同じポスターを別IDで65回連続記載した。|
+|[冒頭で同じ形の自己関係が何件続いたら、物体を失わずに反復を検知できたか](questions.md#tum-q-rules)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|実写1,185枚では8件と16件で同じ763件の打ち切りを検出した。物体を含む最終結果にも警報を出したのは8件規則で14枚、16件規則で0枚。|
 |[違う画像を見せても同じグラフが返るのは、どのような応答か](questions.md#direct-shared)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|755枚で同じ方式の別の画像と本文が一致したのはQwenのグラフで514枚、Gemmaで56枚。Qwenの514枚のうち296枚は物体なし、145枚は上限到達。|
 |[説明文は返ってもグラフに物体を残せない画像は、同じ755枚で何枚あるか](questions.md#direct-pair)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|説明文が完了しグラフに物体が残らなかったのはQwenで377枚、Gemmaで389枚。グラフ同士では両方に物体あり173枚、Qwenのみ55枚、Gemmaのみ193枚。|
 |[まったく同じ画像と要求を再送したら、応答も再現されるか](questions.md#direct-repeat)|[追試・追加分析 異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](../reproduce/inventory/direct-replies/README.md) ／ [原表・資料](../reproduce/inventory/direct-replies/calls.tsv.gz)|箱の9枚と合成図の8枚の再実行で、Qwen・Gemmaの説明文とグラフ各17件の全68組で本文が一致した。|
@@ -101,6 +104,7 @@
 |[Qwenが机の映像で出力上限に達したのは、文脈が短かったからか、反復したからか](questions.md#limit-current)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|TUMの先頭329枚でグラフ318件が4,096トークンに到達。全件で文脈枠が3,658トークン残り、最後に完成した37件は同じ自己関係だった。|
 |[出力の枠が短いとき、文脈を使い切ったとき、文字列を繰り返したときをどう区別するか](questions.md#limit-context)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|合成図でQwenの候補再判定が途中で止まった21件は文脈枠9件と出力上限12件。後者のうち9件は異なる物体IDが41〜54個あり、関係の重複がなかった。Gemmaでは関係の重複がなくても文字列が反復した例があった。|
 |[自己関係が何件続いても、その後に物体をきちんと書き終える可能性があるか](questions.md#limit-warning)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/calls.tsv.gz)|TUMの先頭329枚で、先頭の自己関係8件で止めると物体のある5枚中4枚を失う。16件まで待つと打ち切り318件中316件を検知し、この標本で物体のある応答への警報は0件。|
+|[机・オフィス・戸棚の代表画像6枚を1枚ずつ比べると、どちらのモデルで物体と関係が残るか](questions.md#tum-pilot-pair)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/PAIRS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/pilot/calls.tsv.gz)|予備6枚のうち、物体ありは両モデル2枚、Qwenだけ1枚、Gemmaだけ2枚、両方なし1枚。採用された関係のある4枚はすべてGemmaだけだった。|
 |[生成を早く打ち切ると正常なグラフをいくつ失うか](questions.md#prefix-transfer)|[追試・追加分析 反復で打ち切りを見抜けるか、正常な生成まで止めるか](../reproduce/inventory/response-time/PREFIX.md) ／ [原表・資料](../reproduce/inventory/response-time/prefix.tsv)|同じ辺8回または規定の反復256文字で、本文3,072文字以上なら、Qwenの打ち切り121件中103件、Gemmaの49件中10件を検知。正常への警報は0件。|
 |[反復や出力上限への対策で有用な情報が増えたか](questions.md#repetition)|[追試・追加分析 反復ペナルティで収納先の検出は良くなるか](../reproduce/cases/location/inventory/penalty/RESULTS.md) ／ [原表・資料](../reproduce/cases/location/inventory/penalty/totals.tsv)|収納24枚でGemmaの反復ペナルティを1.0→1.1にすると完了20→24枚、実写の種類一致は21→5件。|
 |[実行成功のうち何件が検索に使えるグラフか](questions.md#format)|[追試・追加分析 形式は正しいのに空のグラフが返る頻度](../reproduce/inventory/recognition/README.md) ／ [原表・資料](../reproduce/inventory/recognition/reference/summary.tsv)|実写36枚でQwenは36枚が形式合格、物体を持つのは4枚。Gemmaは形式合格17枚中16枚。|
@@ -236,10 +240,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,722|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|74|152|1,327|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|75|153|1,391|
 
 ## 収録範囲
 
-[収録した版 a55ea7d9](https://github.com/TakashiSasaki/SceneGraph/tree/a55ea7d98c2f04549d7239fbd4e061ebc8c7d5e3) の `experiments/` と `reproduce/` の全 32,849 ファイル、うち 632 文書。[分析用の表・資料](tables.tsv)は 1031 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 995065f0](https://github.com/TakashiSasaki/SceneGraph/tree/995065f087849d0503b786e1d51dffc791408aa9) の `experiments/` と `reproduce/` の全 32,913 ファイル、うち 633 文書。[分析用の表・資料](tables.tsv)は 1089 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
