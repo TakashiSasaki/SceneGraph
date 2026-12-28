@@ -92,5 +92,30 @@ class ClosedClips(unittest.TestCase):
                 tum.indices(n)
 
 
+class ClockSteps(unittest.TestCase):
+    def test_backward_interval_requires_exact_task_and_verified_clock_change(self):
+        start = "2026-12-28T20:10:34.499423+00:00"
+        end = "2026-12-28T20:10:33.699118+00:00"
+        record = dict(task="R0-Q/example", before="2026-12-28T20:10:36.2611337Z",
+                      after="2026-12-28T20:10:33.1058333Z", delta_ms="-3155")
+        steps = {("sample",):record}
+        tum.verify_interval(steps,record["task"],"sample",start,end,2.3285094)
+        for bad in [{}, {("other",):record}, {("sample",):dict(record,task="R0-Q/other")},
+                    {("sample",):dict(record,delta_ms="-2300")},
+                    {("sample",):dict(record,after="2026-12-28T20:10:33.999987Z")}]:
+            with self.assertRaises(ValueError):
+                tum.verify_interval(bad,record["task"],"sample",start,end,2.3285094)
+        for seconds in [0, 2.54, -2.32, float("nan")]:
+            with self.assertRaises(ValueError):
+                tum.verify_interval(steps,record["task"],"sample",start,end,seconds)
+
+    def test_forward_interval_cannot_mask_a_missing_step(self):
+        start = "2026-12-28T11:03:52.490883+00:00"
+        end = "2026-12-28T11:04:45.543052+00:00"
+        tum.verify_interval({},"task","key",start,end,53.02)
+        with self.assertRaises(ValueError):
+            tum.verify_interval({},"task","key",start,end,56.1749)
+
+
 if __name__=="__main__":
     unittest.main()

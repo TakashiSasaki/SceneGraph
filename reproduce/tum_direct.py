@@ -97,6 +97,37 @@ def check_complete(model, clips, selected, items):
     check(len({t["attempt"] for t in selected})==len(selected), "reused attempt")
 
 
+def clock_steps(model):
+    """Only local OS clock steps matched to a particular run, task and chosen attempt."""
+    conditions(model)
+    path = BASE/model/"clock-steps.tsv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf8", newline="") as f:
+        steps = unique(csv.DictReader(f, delimiter="\t"), "attempt")
+    check(all(r["task"].split("/")[0] in conditions(model) for r in steps.values()), "different clock stage")
+    return steps
+
+
+def verify_interval(steps, task, attempt, start, end, seconds):
+    """Compare UTC ordering, retaining the original perf_counter duration for all statistics."""
+    from datetime import datetime
+    import math
+    a, b = map(datetime.fromisoformat, (start,end))
+    check(a.tzinfo and b.tzinfo and math.isfinite(seconds) and seconds >= 0, "invalid timestamp or duration")
+    step = steps.get((attempt,))
+    if step is None:
+        check(a <= b and (b-a).total_seconds() >= seconds-0.15, "unexplained UTC interval "+attempt)
+        return
+    before, after = (datetime.fromisoformat(step[k]) for k in ("before", "after"))
+    delta = (after-before).total_seconds()
+    check(step["task"] == task and before.tzinfo and after.tzinfo and a <= before and after <= b
+          and delta < -0.15 and abs(delta*1000-int(step["delta_ms"])) <= 1,
+          "wrong clock step "+attempt)
+    overhead = ((before-a)+(b-after)).total_seconds()-seconds
+    check(-0.002 <= overhead <= 1, "unexplained duration after clock step "+attempt)
+
+
 def capture(folder, model, clips, items, pin, save):
     """Verify payloads and selected artifacts before emitting any completed sequences."""
     import replay_recognition as replay
@@ -118,6 +149,8 @@ def capture(folder, model, clips, items, pin, save):
     log = [e for e in audit.rows(folder/"attempts.jsonl") if e["attempt_id"] in keys]
     timeline = unique(log, "attempt_id", "event")
     check(len(log)==2*len(selected),"wrong event count")
+    steps = clock_steps(model)
+    index = {(e["attempt_id"], e["event"]):pos for pos, e in enumerate(log)}
     export = {}
     for clip in clips:
         group = {s["id"] for s in items if s["clip_id"]==clip}
@@ -131,7 +164,9 @@ def capture(folder, model, clips, items, pin, save):
             check(s["run_id"]==e["run_id"]==RUN and s["task_id"]==e["task_id"]==t["task"] and
                   s["request_sha256"]==e["request_sha256"]==audit.digest([pin,r["request"]]) and
                   s["attempt_no"]==e["attempt_no"] and e["outcome"]==t["outcome"] and
-                  starts[0]["utc"]<=s["utc"]<=e["utc"],"bad interval")
+                  starts[0]["utc"]<=s["utc"] and index[t["attempt"],"start"] < index[t["attempt"],"end"],
+                  "bad attempt order")
+            verify_interval(steps,t["task"],t["attempt"],s["utc"],e["utc"],e["duration_s"])
             clock.append(dict(clip=clip, task=t["task"], attempt=t["attempt"], start=s["utc"], end=e["utc"],
                               config=pin, request=s["request_sha256"], seconds=e["duration_s"]))
         export[clip] = {"tasks.tsv":audit.tsv(tasks), "responses.jsonl.gz":ev.pack(raw),
@@ -166,16 +201,18 @@ def classify(calls, items, dino, history):
 
 
 def check_times(folder, tasks, raw, pin, clip):
-    from datetime import datetime
+    steps = clock_steps(folder.parent.name)
     with (folder/"timing.tsv").open(encoding="utf8") as f:
         times = unique(csv.DictReader(f,delimiter="\t"),"attempt")
     check(len(times)==len(tasks)==len(raw),"missing duration")
+    check(all(k in times for k,r in steps.items() if r["task"].split("/")[1].rsplit("_",1)[0]==clip),
+          "absent attempt for a clock step")
     for r,t in zip(raw,tasks,strict=True):
         e = times[r["attempt"],]
-        a,b = (datetime.fromisoformat(e[key]) for key in ("start","end"))
+        verify_interval(steps,t["task"],r["attempt"],e["start"],e["end"],float(e["seconds"]))
         check(e["task"]==r["task"]==t["task"] and e["clip"]==clip and
               e["config"]==pin and e["request"]==audit.digest([pin,r["request"]]) and
-              a.tzinfo and b.tzinfo and a<=b and round(float(e["seconds"]),6)==t["seconds"],
+              round(float(e["seconds"]),6)==t["seconds"],
               "bad recorded clock or request")
     return times
 
