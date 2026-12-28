@@ -43,6 +43,19 @@ class Follow(unittest.TestCase):
         self.assertEqual((row["caption_only_cut"], row["graph_only_cut"], row["both_cut"]), (1,1,0))
         self.assertEqual((row["empty"], row["nodes"], row["at_context"], row["self_only"]), (1,0,1,0))
 
+    def test_pilot_and_new_are_parts_of_total_and_caps_only_use_cuts(self):
+        base = dict(graph="truncated", caption="ok", boundary="output", complete=132, self_edges=132,
+                    last="n96 on n96", run_length=37, same_first=1, pilot=0, kept_nodes="-",
+                    kept_edges="-", prompt=438, generated=4096, spare=3658, chars=4100,
+                    **{k: 300 for k in follow.RULES})
+        ok = dict(base, pilot=1, graph="ok", boundary="stop", complete=2, self_edges=1, last="-",
+                  same_first=0, run_length=1, kept_nodes=2, kept_edges=1, generated=300, spare=7454)
+        (whole, new, pilot), rules = follow.final_totals([base, ok])
+        self.assertEqual((whole["n96"], new["n96"], pilot["n96"]), (1, 1, 0))
+        self.assertEqual((whole["raw_ok_edges"], whole["raw_ok_self"]), (2, 1))
+        self.assertEqual((whole["generated_min"], pilot["spare_max"]), (4096, "-"))
+        self.assertEqual((len(rules), rules[0]["detected"], rules[0]["nodes_lost"]), (15, 1, 1))
+
     def test_loss_and_cut_median_have_different_denominators(self):
         data = [dict(graph="truncated", self16=40, chars=200),
                 dict(graph="truncated", self16="-", chars=300),

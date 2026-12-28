@@ -181,6 +181,25 @@ def warning(group, key):
                 median_chars_after_pct=round(median(tail), 3) if tail else "-")
 
 
+def final_totals(data):
+    """Complete TUM only. The pilot subset overlaps the older experiment."""
+    result, rules = [], []
+    for scope, group in [("all", data), ("new", [r for r in data if not r["pilot"]]),
+                         ("pilot", [r for r in data if r["pilot"]])]:
+        cuts = [r for r in group if r["graph"] == "truncated"]
+        finished = [r for r in group if r["graph"] == "ok"]
+        row = dict(sample=scope, **totals(group))
+        for field in ("prompt", "generated", "spare"):
+            vals = [r[field] for r in cuts]
+            row[field+"_min"] = min(vals, default="-")
+            row[field+"_max"] = max(vals, default="-")
+        row["raw_ok_edges"] = sum(r["complete"] for r in finished)
+        row["raw_ok_self"] = sum(r["self_edges"] for r in finished)
+        result.append(row)
+        rules.extend(dict(sample=scope, **warning(group, k)) for k in RULES)
+    return result, rules
+
+
 def tables(data):
     check([r["order"] for r in data] == list(range(1, len(data)+1)), "nonsequential frames")
     for key in ("image", "graph_id", "caption_id"):
@@ -206,7 +225,11 @@ def main():
     args = ap.parse_args()
     data = list(frames(args.through, args.validate))
     out = gl.HERE/("first329" if args.prefix else "through-"+str(args.through))
-    write_or_verify(out, tables(data), args.write)
+    result = tables(data)
+    if args.through == len(td.ORDER):
+        overall, rules = final_totals(data)
+        result.update({"overall.tsv": tsv(overall), "overall-alerts.tsv": tsv(rules)})
+    write_or_verify(out, result, args.write)
     print(len(data), "matched frames,", len(RULES), "prefix rules")
 
 

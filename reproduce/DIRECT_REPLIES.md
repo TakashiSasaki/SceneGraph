@@ -137,3 +137,21 @@ $clips | Select-Object -First $n | ForEach-Object { & $p -B -X utf8 reproduce/k2
 例えば戸棚の `R0-Q/freiburg3_cabinet_00000239` は開始が20時10分34.499423秒、終了が20時10分33.699118秒（2026年12月28日 UTC）です。途中に約3.155秒の時計の戻りがありました。補正前までと補正後からの区間を足すと約2.355秒で、呼び出し本体の2.329秒と前後の処理約0.026秒に分かれます。机3とオフィスでも各1件に同様の差がありました。
 
 時計が後退した場合、またはUTCの差が記録した処理秒数より0.15秒を超えて短い場合は、補正の根拠なしには検算を通しません。時刻補正がある行は試行、処理名、補正前後と各区間の位置、ミリ秒値、補正後の所要時間を検査します。誤った時刻の受け入れを防ぐため、補正後に残る差は計時・保存前後の処理として−0.002秒から1秒に限定します。正確な時刻が分からない場合に生成時間を推測する処理は行いません。
+
+## TUMのQwen全6収録で上限と物体名を検算する
+
+[TUMの1,185枚](inventory/direct-replies/tum/Q/README.md) ／ [どの制限で止まったか](inventory/generation-stops/README.md#実写1185枚の集計) ／ [IoU別の照会語と物体名](inventory/direct-replies/tum/Q/through-6/names.tsv)
+
+最初の4コマンドは保存済みの応答を使います。標準ライブラリで検算できます。後半の3コマンドは `perception.txt` の環境で実行します。GPUとモデルの再起動は不要です。`--write` を付けなければ、既存の表との差があったときに失敗します。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/test_tum_stops.py -q
+& $p -B -X utf8 -S reproduce/tum_direct.py Q --through 6
+& $p -B -X utf8 -S reproduce/tum_stops.py --through 6
+& $p -B -X utf8 -S reproduce/node_copies.py --through 6
+& $p -B -X utf8 reproduce/test_tum_pairs.py -q
+& $p -B -X utf8 reproduce/tum_stops.py --through 6 --validate
+& $p -B -X utf8 reproduce/tum_names.py Q --through 6
+~~~
+
+`overall.tsv` は同じ入力画像に対する説明文とグラフの両方を数えます。反復の形を確かめるには `frames.tsv.gz` の `graph_id` と `node-runs.tsv.gz` の `attempt` を結び、原文に戻ります。警報の記録は `overall-alerts.tsv`、DINOの複数の候補は `candidates.tsv.gz` にあります。予備6枚を別標本として追加しません。
