@@ -212,9 +212,15 @@ def page(d,studies,clean,study_link):
     for row in queue:
         if row["command"] == "recognize tum-k2-v1 tum all Q G verifyQ verifyG" and row["package"] == EMPTY:
             part = next(q for q in d["questions"] if q["id"]=="tum-q-new")
+            paired = next(q for q in d["questions"] if q["id"]=="tum-both-graphs")
             lines[6:6] = [f"**工程{row['number']}で先に読める結果**　" + clean(part["point"]) +
                           " [Qwenの直接生成](questions.md#tum-q-new)と[同じ時刻のDINOの枠](questions.md#tum-q-align)を"
-                          "収録単位で公開しています。Gemmaと再判定を含む工程全体の終了は、実行記録で別に確認します。", ""]
+                          "収録単位で公開しています。", "",
+                          "**同じコマでの比較**　" + clean(paired["point"]) +
+                          " [QwenとGemmaの直接生成](questions.md#tum-both-graphs) ／ "
+                          "[打ち切りと形式不正](questions.md#tum-both-end) ／ "
+                          "[同じ写真で起きた2種類の反復](questions.md#tum-both-same)。"
+                          "候補の再判定を含む工程全体の完了は実行記録で別に確認します。", ""]
     for series in ("015","016"):
         entries=[r for r in queue if r["series"]==series]
         ready=[r for r in entries if r["package"]!=EMPTY]

@@ -70,6 +70,9 @@ class Catalog(unittest.TestCase):
         if row["package"]=="-":
             self.assertIn(point,doc)
             self.assertIn("(questions.md#tum-q-align)",doc)
+            self.assertIn(next(q["point"] for q in self.d["questions"] if q["id"]=="tum-both-graphs"),doc)
+            self.assertIn("(questions.md#tum-both-end)",doc)
+            self.assertIn("(questions.md#tum-both-same)",doc)
 
     def test_dispatch_wrong_job(self):
         import queue_index as qi
