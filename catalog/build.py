@@ -98,7 +98,7 @@ def overview(d, studies):
         "- **写真を変えても同じグラフが返るか**　[755枚の直接生成と応答本文](../reproduce/inventory/direct-replies/README.md) ／ "
         "[途中で止めると物体を失う例](questions.md#direct-signal) ／ "
         "[3,088件の比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/view.html)",
-        "- **生成が止まった理由**　[出力枠と反復](questions.md#limit-current) ／ [文脈の残りと打ち切り](questions.md#limit-context) ／ "
+        "- **生成が止まった理由**　[出力枠と反復](questions.md#limit-current) ／ [文脈の残りと打ち切り](questions.md#limit-context) ／ [誤って止めるコマ](questions.md#limit-warning) ／ "
         "[元の応答7件を見比べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/cases.html)",
         "- **立体の8場面で、検出が増えても探しやすくならない理由**　[14方式と240問](../reproduce/inventory/render-v1/refine/README.md) ／ "
         "[収納経路のどこで失敗したか](questions.md#view-path) ／ [倉庫と入れ子の追撮54枚](../reproduce/inventory/render-v1/refine/views/README.md) ／ "
