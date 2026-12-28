@@ -108,3 +108,11 @@ $clips | Select-Object -First $n | ForEach-Object { & $p -B -X utf8 reproduce/k2
 ~~~
 
 最後の `--validate` は `perception.txt` が必要です。さらに上の復元手順で `$n = 3` としてTUMの最初の3本からPNGを作った場合、`--pixels` を付けると329枚の画像と送信内容も照合できます。合成図の画像は[合成図の追試手順](DIAGRAM_TRIALS.md)で別に確かめます。`--capture` は開発機に元の実行記録がある場合に限り使います。通常の公開資料の検算では新しい推論は行いません。
+
+[連番の自己関係の比較](inventory/generation-stops/FOLLOWUP.md)は、同じデータで以下のように検算できます。入力順の先頭329枚だけを使います。後のコマを含む収録別の結果とは重ねて数えません。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/test_tum_stops.py -q
+& $p -B -X utf8 -S reproduce/tum_stops.py --prefix
+& $p -B -X utf8 reproduce/tum_stops.py --prefix --validate
+~~~
