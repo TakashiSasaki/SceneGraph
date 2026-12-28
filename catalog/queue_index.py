@@ -209,6 +209,12 @@ def page(d,studies,clean,study_link):
            f"失敗した{len(errors)}回は{failed_s/60:,.1f}分です。"
            "停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。","",
            "|対象|予定|完了記録あり|完了記録なし|完了分の時間|","|---|---:|---:|---:|---:|"]
+    for row in queue:
+        if row["command"] == "recognize tum-k2-v1 tum all Q G verifyQ verifyG" and row["package"] == EMPTY:
+            part = next(q for q in d["questions"] if q["id"]=="tum-q-new")
+            lines[6:6] = [f"**工程{row['number']}で先に読める結果**　" + clean(part["point"]) +
+                          " [Qwenの直接生成](questions.md#tum-q-new)と[同じ時刻のDINOの枠](questions.md#tum-q-align)を"
+                          "収録単位で公開しています。Gemmaと再判定を含む工程全体の終了は、実行記録で別に確認します。", ""]
     for series in ("015","016"):
         entries=[r for r in queue if r["series"]==series]
         ready=[r for r in entries if r["package"]!=EMPTY]

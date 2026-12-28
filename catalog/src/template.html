@@ -465,6 +465,11 @@ function queueView(x){
         note("公開ログの終了値が0です。物品や所在を正しく答えたかは結果表で確認します。");
     else html+=warning("ここまでの公開記録には、この工程の完了がありません。処理中の結果や先行試行がある場合があります。")+
         '<div class="actions">'+link("experiments/PROGRESS.md","作業記録")+'</div>';
+    if(!found && x.command==="recognize tum-k2-v1 tum all Q G verifyQ verifyG"){
+        html+='<h2>この工程で先に読める結果</h2>'+lead(Q.get("tum-q-new").point)+
+          note("Qwenの直接生成を収録単位で集計しています。Gemmaと再判定を含む工程全体の完了とは分けて確認してください。")+
+          linkList(["tum-q-new","tum-q-body","tum-q-align","tum-q-alert"],"questions")+linkList(["tum-direct-q"]);
+    }
     if(history.length){
         html+='<h2>この番号の実行記録</h2>'+table(["現在の予定との関係","終了値","経過秒","ZIP と記録行"],history.map(r=>[
             aliases[r.match],r.exit,nfmt(+r.elapsed_s),r.package+"　"+r.start_line+"–"+r.end_line]));
@@ -509,7 +514,7 @@ function questionView(q){
     if(q.id.startsWith("tum-q-")||["tum","desk","direct-signal","single-history"].includes(q.id)){
         const src="reproduce/inventory/direct-replies/tum/Q/";
         const frame=src+"freiburg1_desk/compare.html";
-        const text=src+"through-1/view.html";
+        const text=src+"through-2/view.html";
         const pick=q.id==="tum-q-body"?"#freiburg1_desk%3A00000000":"#freiburg1_desk%3A00000300";
         const go=(file,hash)=>$("mode").value==="local"?url(file)+hash:D.github+"/raw/"+D.revision+"/"+file;
         view+='<div class="actions">'+remote(go(frame,pick),"机1でDINOとQwenの枠を比べる（HTML）")+remote(go(text,"#id=fffaf185bc874cb2b1b3f85cada25e7a"),"TUMのQwenの本文と警報を調べる（HTML）")+remote(url(src+"README.md"),"収録別の画面と結果")+'</div>';

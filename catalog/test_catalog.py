@@ -61,6 +61,16 @@ class Catalog(unittest.TestCase):
         self.assertEqual(len([r for r in plan if r["series"]=="015" and r["package"]!="-"]),73)
         self.assertIn("完了記録なし",self.out["queue.md"].decode())
 
+    def test_terminal_dispatch_separate_from_clip_results(self):
+        row, = [e for e in self.d["queue"] if e["command"]=="recognize tum-k2-v1 tum all Q G verifyQ verifyG"]
+        point = next(q["point"] for q in self.d["questions"] if q["id"]=="tum-q-new")
+        doc = self.out["queue.md"].decode()
+        label = "工程"+str(row["number"])+"で先に読める結果"
+        self.assertEqual(label in doc, row["package"]=="-")
+        if row["package"]=="-":
+            self.assertIn(point,doc)
+            self.assertIn("(questions.md#tum-q-align)",doc)
+
     def test_dispatch_wrong_job(self):
         import queue_index as qi
         r=self.d["queue"][0]
