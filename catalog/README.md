@@ -1,6 +1,6 @@
 # シーングラフ実験の結果カタログ
 
-実験001〜016と公開後の追試から、**158の問い**を起点に **214項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
+実験001〜016と公開後の追試から、**159の問い**を起点に **214項目**を探せます。最初に見る結果を左に、その数値がどの条件で成り立つかを右に示します。
 
 **[検索版を保存する](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/catalog/index.html)**　保存した `index.html` をブラウザーで開くと、質問文・資料名・列名・ファイル名で検索できます。ダウンロード済みのカタログだけで閲覧と絞り込みができます。外部の原表を開くときはGitHubまたは手元のリポジトリを選びます。
 
@@ -115,6 +115,7 @@
 |[Qwen・Gemma・DINOのうち、同じ写真で検出位置と物体名が一致しやすい組はどれか](questions.md#tum-both-overlap)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-1/summary.tsv)|対応した枠のうち名称も一致した数はQwenとGemmaで0/4組、DINOとQwenで2/6組、DINOとGemmaで77/263組。|
 |[反復していても文字の周期が長いために見逃した例は何件か](questions.md#tum-both-period)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-1/summary.tsv)|Gemmaのグラフの打ち切り5件で、固定の末尾検査は4件、長い周期を含めると5件。従来の複数の検査のどれにも反応しなかったものを1件拾った。|
 |[同じ写真でQwenもGemmaもグラフが打ち切られたのは何枚か](questions.md#tum-both-same)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-1/summary.tsv)|両方の打ち切りは89枚中5枚。Qwenだけ79枚、Gemmaだけ0枚。机1の233番は同じ自己関係と物体名の反復が別々に起きた。|
+|[グラフの打ち切りで、DINOを併用しても次の再判定に進めないのは何枚か](questions.md#tum-both-ready)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-1/summary.tsv)|TUMの89枚から再判定に送れるのは、DINOの枠を使うR3で89枚、R4のQwenで5枚、Gemmaで64枚、両方のグラフとDINOを使うR6-withDで3枚です。|
 |[机・オフィス・戸棚の代表画像6枚を1枚ずつ比べると、どちらのモデルで物体と関係が残るか](questions.md#tum-pilot-pair)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-1/summary.tsv)|予備6枚のうち、物体ありは両モデル2枚、Qwenだけ1枚、Gemmaだけ2枚、両方なし1枚。採用された関係のある4枚はすべてGemmaだけだった。|
 |[生成を早く打ち切ると正常なグラフをいくつ失うか](questions.md#prefix-transfer)|[追試・追加分析 反復で打ち切りを見抜けるか、正常な生成まで止めるか](../reproduce/inventory/response-time/PREFIX.md) ／ [原表・資料](../reproduce/inventory/response-time/prefix.tsv)|同じ辺8回または規定の反復256文字で、本文3,072文字以上なら、Qwenの打ち切り121件中103件、Gemmaの49件中10件を検知。正常への警報は0件。|
 |[反復や出力上限への対策で有用な情報が増えたか](questions.md#repetition)|[追試・追加分析 反復ペナルティで収納先の検出は良くなるか](../reproduce/cases/location/inventory/penalty/RESULTS.md) ／ [原表・資料](../reproduce/cases/location/inventory/penalty/totals.tsv)|収納24枚でGemmaの反復ペナルティを1.0→1.1にすると完了20→24枚、実写の種類一致は21→5件。|
@@ -251,10 +252,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,722|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|76|156|1,452|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|76|156|1,458|
 
 ## 収録範囲
 
-[収録した版 0dec31d8](https://github.com/TakashiSasaki/SceneGraph/tree/0dec31d89da8a4cc092c126da528fc65d3293c1c) の `experiments/` と `reproduce/` の全 32,974 ファイル、うち 636 文書。[分析用の表・資料](tables.tsv)は 1131 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 e05eb9c6](https://github.com/TakashiSasaki/SceneGraph/tree/e05eb9c6cbb0048f39d6791c29f9aa44b6486581) の `experiments/` と `reproduce/` の全 32,980 ファイル、うち 636 文書。[分析用の表・資料](tables.tsv)は 1135 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

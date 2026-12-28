@@ -53,6 +53,7 @@ FILTERS = {
     "cap-gemma": ({},"sample n repeat_cut empty min median max le768 le1024 matched correct wrong held_matched"),
     "cap-qwen": (dict(model="qwen",mode="description",first="output"),"image prompt tokens1 tokens2 spare1 spare2 prefix sentence1 sentence2"),
     "tum-both-period": (dict(clip="all",outcome="truncated"),"model output calls fixed wider extra missed in_label other_field max_width"),
+    "tum-both-ready": (dict(clip="all"),"condition frames eligible no_candidates upstream_failed cut_only invalid_only mixed dino_only checked"),
     "tum-both-same": (dict(clip="all"),"sample frames both q_only g_only neither two_signals q_edges_g_text q_edges_g_text_no_edge_repeat"),
     "tum-both-graphs": (dict(clip="all"),"sample frames nodes_both nodes_Q nodes_G nodes_neither edges_both edges_Q edges_G edges_neither"),
     "tum-both-end": (dict(clip="all",sample="all"),"condition calls cut at_output at_context both signal unmarked ok invalid spent_s cut_s"),
