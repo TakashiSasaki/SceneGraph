@@ -2036,3 +2036,8 @@ Gemmaの2枚目でR5の初回が3,110件続き、従来の末尾4 MiBでは15:09
 - [試行別の結果](../reproduce/inventory/direct-replies/tum/paired/through-2/frames.tsv)と[グラフの採否](../reproduce/inventory/direct-replies/tum/paired/through-2/validity.tsv)を保存した。予備画像と追加コマは分離。位置や品名の正誤は未評価。
 - 同時に打ち切られたのは9枚。Gemmaのグラフで従来の複数規則から追加の末尾検査により検出できた打ち切りは1件、受理されたグラフへの追加警報は0件。
 - TUMの183枚から再判定に送れるのは、DINOの枠を使うR3で183枚、R4のQwenで9枚、Gemmaで118枚、両方のグラフとDINOを使うR6-withDで4枚です。入力の件数で、判定の成功数ではありません。
+
+### 2026年12月29日 07:37 JST　直接生成が打ち切られた画像をDINOから再判定した場合
+
+- [同じ実行・画像に対するR1とR3の比較](../reproduce/inventory/generation-stops/after-dino/README.md)。直接生成が打ち切られた画像で比較できたQwenの133枚とGemmaの31枚のうち、DINO 0.30から同じモデルで再判定して物体が残ったのは90枚と23枚でした。比較対象はモデルごとに異なります。
+- [合成図288枚で物品を照合](../reproduce/inventory/generation-stops/after-dino/diagram.tsv)。直接生成の打ち切りに限ると、R3で位置が合った物品は延べ4/1,042と0/202、名前の一致は両方0。DINO単独の0.20では位置が156/1,042と16/202。0.20の候補をモデルに渡した場合は未測定です。

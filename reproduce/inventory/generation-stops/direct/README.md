@@ -1,6 +1,6 @@
 # 上限を延ばすだけで直るか　写真と合成画像755枚での検証
 
-[実際の6例を保存して開く](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/direct/cases.html) ｜ [集計](summary.tsv) ｜ [連番・座標・空欄](patterns.tsv) ｜ [見落としと通常終了の例](review.tsv) ｜ [TUMの追加実験と他の設定](../README.md)
+[同じ画像をDINOの候補から再判定するとどうなるか](../after-dino/README.md) ｜ [実際の6例を保存して開く](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/direct/cases.html) ｜ [集計](summary.tsv) ｜ [連番・座標・空欄](patterns.tsv) ｜ [見落としと通常終了の例](review.tsv) ｜ [TUMの追加実験と他の設定](../README.md)
 
 **QwenとGemmaの直接生成で途中まで書かれたグラフ256件のうち、少なくとも25件はそのまま続きを足しても形式検査に合格しません。** 完成済みの物体に空の名称や範囲外の座標などがあるためです。残る231件が延長で直るとは限りません。179件では物体がまだ1件も書き終わっておらず、52件でも書き終えた部分が検査を通っただけです。
 
