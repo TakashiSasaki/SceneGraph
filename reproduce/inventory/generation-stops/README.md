@@ -197,3 +197,24 @@ Qwenのグラフ130件中、出力上限4件、文脈枠の上限0件、物体�
 python -B -X utf8 -S reproduce/test_tum_text_periods.py -q
 python -B -X utf8 -S reproduce/tum_text_periods.py --baseline
 ~~~
+
+## モデルの記載値と実行時の設定
+
+[実際に使用したGGUFの照合値](models.tsv)と、[サーバーが確保した文脈枠](servers.tsv)を区別します。
+
+|モデル|GGUFの項目|記録された文脈長|実行時の文脈枠|TUMの直接生成での出力上限|
+|---|---|---:|---:|---:|
+|Qwen3-VL-4B-Instruct Q4_K_M|`qwen3vl.context_length`|262,144|8,192|4,096|
+|Gemma 4 E4B it Q4_K_M|`gemma4.context_length`|131,072|8,192|4,096|
+
+[GGUFの仕様](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md#L411)では `context_length` は学習時の文脈長を表す項目です。手元の2ファイルには型番号4の符号なし32ビット整数で記録されています。ファイル全体のSHA-256が実験で指定した値に一致することを確認しました。記載された長さまでこの機材で推論できるか、長い入力の内容を正しく扱えるかは測っていません。
+
+生成が止まった箇所は実行時の文脈枠と要求側の上限で判定します。たとえば、入力438・出力4,096のとき、実行時に残った枠は8,192−438−4,096＝3,658です。GGUFの記載値まで枠が使えたとは解釈しません。
+
+最初の2行は重みを使わず、読み取り処理のテストとモデル名・ファイルサイズ・SHA-256の登録値の照合を行います。3行目は `reproduce/models.py` で Q と G の重みを用意済みの環境で、ヘッダーを再読し実ファイルの照合も行います。別の場所に置いた同一モデルは `--qwen` と `--gemma` で指定できます。
+
+~~~powershell
+python -B -X utf8 -S reproduce/test_tum_model_context.py -q
+python -B -X utf8 -S reproduce/tum_model_context.py
+python -B -X utf8 -S reproduce/tum_model_context.py --weights
+~~~
