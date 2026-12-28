@@ -1,6 +1,6 @@
 # 生成が止まった理由と、長くなった理由を分ける
 
-[上限を延ばした2実験](extensions/README.md) ｜ [全6収録1,185枚での判定](#実写1185枚の集計) ｜ [実際の7件を読み比べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/cases.html) ｜ [条件別の内訳](summary.tsv) ｜ [停止理由と反復の集計](limits.tsv) ｜ [打ち切り602件](cuts.tsv) ｜ [全2,419件](calls.tsv.gz) ｜ [検算手順](../../DIRECT_REPLIES.md#生成が止まった理由を検算する)
+[同一画像でのQwen・Gemmaの反復](../direct-replies/tum/RESULTS.md) ｜ [上限を延ばした2実験](extensions/README.md) ｜ [全6収録1,185枚での判定](#実写1185枚の集計) ｜ [実際の7件を読み比べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/generation-stops/cases.html) ｜ [条件別の内訳](summary.tsv) ｜ [停止理由と反復の集計](limits.tsv) ｜ [打ち切り602件](cuts.tsv) ｜ [全2,419件](calls.tsv.gz) ｜ [検算手順](../../DIRECT_REPLIES.md#生成が止まった理由を検算する)
 
 **TUMの先頭329枚で、Qwenのグラフ生成が途中で止まった318件は、すべて出力上限に達し、すべて最後に同じ関係を37回続けていました。** 1件の入力は438トークン、出力は4,096トークンです。合計4,534で、実行時の文脈枠には3,658トークン残っていました。残りを使えば正しいグラフが出るか、制限がなければ反復がいつまで続くかは、この記録だけでは分かりません。
 

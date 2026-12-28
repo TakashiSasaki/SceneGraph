@@ -2013,3 +2013,9 @@ Gemmaの2枚目でR5の初回が3,110件続き、従来の末尾4 MiBでは15:09
 
 - [実験014と016の同一入力を照合](../reproduce/inventory/generation-stops/extensions/README.md)。014の160組のうち158組では本文が一致した。Qwenの全景説明2組は長い設定で同一文の出現回数が29→93、36→107となった。文脈枠も同時に変更されている。
 - Gemmaの日用品再判定は、当初512で打ち切った47件を上限1,536に変えると全件完了。中央値666。対応がある10件中、正解3件、誤答4件、保留3件。102要求とサーバーの設定を確認した。実験016のTUMの生成条件は維持。
+
+### 2026年12月29日 06:45 JST　机1までのTUM同一コマ比較
+
+- [Qwen・Gemma・DINOの照合](../reproduce/inventory/direct-replies/tum/RESULTS.md)。同じ89枚で物体を残したのはQwenが1枚、Gemmaが64枚でした。関係まで残ったのはQwenが0枚、Gemmaが63枚でした。上限によるグラフの打ち切りはQwenで84件、Gemmaで5件。通常終了後の不合格はそれぞれ0件と20件でした。
+- [試行別の結果](../reproduce/inventory/direct-replies/tum/paired/through-1/frames.tsv)と[グラフの採否](../reproduce/inventory/direct-replies/tum/paired/through-1/validity.tsv)を保存した。予備画像と追加コマは分離。位置や品名の正誤は未評価。
+- 同時に打ち切られたのは5枚。Gemmaのグラフで従来の複数規則から追加の末尾検査により検出できた打ち切りは1件、受理されたグラフへの追加警報は0件。

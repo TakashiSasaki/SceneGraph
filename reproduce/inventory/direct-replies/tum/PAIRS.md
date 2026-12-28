@@ -2,6 +2,8 @@
 
 2026年12月29日 JST。実験016の開発用データに対する追加集計です。[Qwenの最初の4収録](Q/through-4/summary.tsv)、[予備実験を含む755枚](../README.md)、[停止理由と反復](../../generation-stops/README.md)は確認済みです。TUMの本実験でGemmaの直接生成が始まる前に、この比較手順を決めました。画像も実行設定も変えません。
 
+[本実験の照合結果](RESULTS.md) ｜ [同じ写真で起きた2種類の反復の比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/tum/paired/views/frame-233.html)
+
 ## 対象と数え方
 
 - [TUMの予定順](../../../../experiments/016/inputs/tum.jsonl)で、机3本、オフィス、戸棚2本の計1,185枚を対象とします。各コマでQwenとGemmaの説明・グラフ4応答がそろった収録までを使い、未着手、処理中の収録は分母から外します。先の集計版と次の版は足しません。
