@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 4864b4be](https://github.com/TakashiSasaki/SceneGraph/tree/4864b4be7d120b64ce0c4bc094076a7c1e20d880)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 a55ea7d9](https://github.com/TakashiSasaki/SceneGraph/tree/a55ea7d98c2f04549d7239fbd4e061ebc8c7d5e3)
 
-報告・計画・追試の文書430件から900表、本文6,073行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書430件から902表、本文6,083行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -341,5 +341,5 @@ python -X utf8 catalog/query.py --report test-L13
 |[3D画像144枚と240問で14方式の検出・検索・経路の失敗箇所を比較する](series/reproduce.md#render-refine)|2|21|何を知るためにどの表を使うか ／ 同じ物品の位置・識別と順位|
 |[倉庫と多段収納の追撮54枚で新たに見つかった物品を確かめる](series/reproduce.md#render-views)|2|19|何を分析するか ／ 物品と時点の組ごとの変化|
 |[異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)|3|16|何を知るには何を使うか ／ 同じ755枚で比較する ほか|
-|[生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](series/reproduce.md#gen-limits)|5|22|固定する区切り ／ 同じ長さで停止した記録を見分ける ほか|
-|[TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](series/reproduce.md#tum-direct-q)|2|8|画像で確認する ／ 分析の入口|
+|[生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](series/reproduce.md#gen-limits)|7|31|固定する区切り ／ 同じ長さで停止した記録を見分ける ほか|
+|[TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](series/reproduce.md#tum-direct-q)|2|9|画像で確認する ／ 分析の入口|

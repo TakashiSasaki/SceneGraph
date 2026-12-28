@@ -50,6 +50,7 @@ FILTERS = {
     "trial-loss-q": (dict(scene="all"),"condition objects upstream_failed empty no_overlap generation_failed dropped unassigned wrong_name named"),
     "trial-r4-q": (dict(condition="R4-Q"),"scene title visible valid nonempty with_edges position named both edge"),
     "trial-caps-q": ({},"condition calls max_prompt max_generation fit_below_max truncated output context both context_seconds"),
+    "limit-objects": (dict(group="tum-all"),"outcome calls with_nodes duplicate different_ids complete boxes distinct repeated max_run"),
     "limit-transfer": (dict(sample="all",rule="self16"),"group n cut detected missed ok ok_flagged nodes_lost edges_lost median_chars_after_pct"),
     "limit-warning": (dict(group="initial",sample="all"),"rule n cut detected missed ok ok_flagged nodes_lost edges_lost invalid_flagged median_chars_after_pct"),
     "limit-current": (dict(sample="tum329"),"output boundary cut prompt_min generated_min spare_min spare_max self_only n96_run37 top4_min largest_body_group"),
