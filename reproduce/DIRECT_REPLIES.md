@@ -95,3 +95,16 @@ $clips | Select-Object -First $n | ForEach-Object { & $p -B -X utf8 reproduce/k2
 実行名は試行ごとに `trial01` から変更します。結果は `.local/tum-direct-repeats/tum-q-1-trial01/analysis/` に出ます。1は収録数です。新しい推論はQwenの説明とグラフを同じサーバーで実行します。共通計画で登録した検出など他の処理は未実行のまま残ります。採点時は対象の要求と入力を照合し、応答の一致・不一致を1件ずつ記録します。
 
 検証は公開された応答からの計算、元の要求内容、試行の出力先と実行段階のテストまでです。上の独立したGPU推論をもう一度実行した結果は含めていません。
+
+## 生成が止まった理由を検算する
+
+[7件を選んだ画面](inventory/generation-stops/cases.html)と[停止理由の内訳](inventory/generation-stops/README.md)を、上のGitチェックアウトから再作成できます。最初の3つは標準ライブラリだけで動きます。3つ目の試行IDは、[打ち切りの表](inventory/generation-stops/cuts.tsv)の `attempt` と置き換えられます。
+
+~~~powershell
+& $p -B -X utf8 -S reproduce/test_generation_limits.py -q
+& $p -B -X utf8 -S reproduce/generation_limits.py
+& $p -B -X utf8 -S reproduce/generation_limits.py --body 7f8426e667a04afe8b253fc6e49172e7
+& $p -B -X utf8 reproduce/generation_limits.py --validate
+~~~
+
+最後の `--validate` は `perception.txt` が必要です。さらに上の復元手順で `$n = 3` としてTUMの最初の3本からPNGを作った場合、`--pixels` を付けると329枚の画像と送信内容も照合できます。合成図の画像は[合成図の追試手順](DIAGRAM_TRIALS.md)で別に確かめます。`--capture` は開発機に元の実行記録がある場合に限り使います。通常の公開資料の検算では新しい推論は行いません。

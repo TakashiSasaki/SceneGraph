@@ -1,6 +1,6 @@
 # 合成図の連写でDINO・Qwen・Gemmaを比較する
 
-**[12コマずつ比べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-trials/view.html)** ｜ [元の応答からの再計算と再推論](../../DIAGRAM_TRIALS.md) ｜ [DINO単体の対照](../diagram-series/README.md) ｜ [実写38枚の場合](../public-stills/refine/README.md) ｜ [分析カタログ](../../../catalog/README.md)
+**[12コマずつ比べる画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/diagram-trials/view.html)** ｜ [元の応答からの再計算と再推論](../../DIAGRAM_TRIALS.md) ｜ [DINO単体の対照](../diagram-series/README.md) ｜ [実写38枚の場合](../public-stills/refine/README.md) ｜ [分析カタログ](../../../catalog/README.md) ｜ [候補の再判定が途中で止まった理由](../generation-stops/README.md)
 
 [全14方式を一つの表で比較](verifyG/README.md)し、[同じ候補を送ったときのモデル別の採否](verifyG/same-candidates.tsv)も確認できます。
 

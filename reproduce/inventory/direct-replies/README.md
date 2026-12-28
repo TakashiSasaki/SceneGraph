@@ -1,6 +1,6 @@
 # 同じ応答が繰り返される原因を、画像と要求に戻って調べる
 
-[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/view.html) ｜ [比較の計画](PROTOCOL.md) ｜ [以前の424枚の時間](../response-time/README.md) ｜ [分析項目から探す](../../../catalog/questions.md) ｜ [検算ガイド](../../DIRECT_REPLIES.md)
+[比較画面を保存](https://github.com/TakashiSasaki/SceneGraph/raw/refs/heads/master/reproduce/inventory/direct-replies/view.html) ｜ [比較の計画](PROTOCOL.md) ｜ [以前の424枚の時間](../response-time/README.md) ｜ [分析項目から探す](../../../catalog/questions.md) ｜ [検算ガイド](../../DIRECT_REPLIES.md) ｜ [出力上限と文脈枠、反復の見分け方](../generation-stops/README.md)
 
 **異なる画像ファイル755枚で、グラフに物体が残ったのはQwenで228枚、Gemmaで366枚でした。** 両方で残った173枚、Qwenだけの55枚、Gemmaだけの193枚、両方に残らなかった334枚を同じコマで比べられます。物品名、位置、収納関係の正解はこの集計では判定していません。
 
