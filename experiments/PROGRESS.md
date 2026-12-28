@@ -2029,3 +2029,10 @@ Gemmaの2枚目でR5の初回が3,110件続き、従来の末尾4 MiBでは15:09
 
 - [候補の作り方と再判定に進める条件](../reproduce/inventory/direct-replies/tum/PAIRS.md#上限に達したコマはどの再判定に使えるか)。合成図の288枚×8方式で、事前に求めた区分と実際の処理が2,304件すべて一致しました。
 - TUMの89枚から再判定に送れるのは、DINOの枠を使うR3で89枚、R4のQwenで5枚、Gemmaで64枚、両方のグラフとDINOを使うR6-withDで3枚です。机1の実行予定712件中、259件で候補を送れる見込みです。まだ再判定の結果ではありません。
+
+### 2026年12月29日 07:24 JST　机2までのTUM同一コマ比較
+
+- [Qwen・Gemma・DINOの照合](../reproduce/inventory/direct-replies/tum/RESULTS.md)。同じ183枚で物体を残したのはQwenが5枚、Gemmaが118枚でした。関係まで残ったのはQwenが0枚、Gemmaが114枚でした。上限によるグラフの打ち切りはQwenで174件、Gemmaで9件。通常終了後の不合格はそれぞれ0件と56件でした。
+- [試行別の結果](../reproduce/inventory/direct-replies/tum/paired/through-2/frames.tsv)と[グラフの採否](../reproduce/inventory/direct-replies/tum/paired/through-2/validity.tsv)を保存した。予備画像と追加コマは分離。位置や品名の正誤は未評価。
+- 同時に打ち切られたのは9枚。Gemmaのグラフで従来の複数規則から追加の末尾検査により検出できた打ち切りは1件、受理されたグラフへの追加警報は0件。
+- TUMの183枚から再判定に送れるのは、DINOの枠を使うR3で183枚、R4のQwenで9枚、Gemmaで118枚、両方のグラフとDINOを使うR6-withDで4枚です。入力の件数で、判定の成功数ではありません。
