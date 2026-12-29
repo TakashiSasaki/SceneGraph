@@ -63,6 +63,9 @@ def git(*args, data=None):
 
 
 def series(path):
+    # Cross-series handoff materials belong with the shared planning documents.
+    if path.startswith("experiments/analysis/"):
+        return "experiments"
     parts = path.split("/")
     return parts[1] if parts[0] == "experiments" and len(parts) > 2 else parts[0]
 
