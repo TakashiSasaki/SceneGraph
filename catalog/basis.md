@@ -6,7 +6,7 @@
 
 分類は各問いで**最初に抽出する例**に付けています。一つの研究に異なる種類の判定を含むときは、問いを開き関連資料まで確認してください。動画から1枚だけ使う比較は静止画に含めます。表の行数は写真、質問、独立した場面の数とは限りません。
 
-[指定した関係（10）](#basis-1) ｜ [物品の枠と不在（14）](#basis-2) ｜ [所在の設問（12）](#basis-3) ｜ [時刻・個体・動作（6）](#basis-4) ｜ [合成の台本（39）](#basis-5) ｜ [出力の挙動（72）](#basis-6) ｜ [処理時間（9）](#basis-7) ｜ [計画と来歴（7）](#basis-8)
+[指定した関係（10）](#basis-1) ｜ [物品の枠と不在（14）](#basis-2) ｜ [所在の設問（12）](#basis-3) ｜ [時刻・個体・動作（6）](#basis-4) ｜ [合成の台本（39）](#basis-5) ｜ [出力の挙動（76）](#basis-6) ｜ [処理時間（9）](#basis-7) ｜ [計画と来歴（7）](#basis-8)
 
 <a id="basis-1"></a>
 
@@ -174,6 +174,10 @@
 |横断　[同じ反復抑制をGemmaにも適用すると、使えるグラフは増えたか](questions.md#fixed-cap-gemma)|実写6枚のGemma直接グラフを基準とした4条件|同じ写真で打ち切り、通常終了後の不合格、物体を残した枚数、関係を残した枚数を分ける。|[4行](examples.md#fixed-cap-gemma)|
 |横断　[同じ画像で反復抑制を変えた15枚をまとめると、上限に達したグラフに関係を残せたか](questions.md#fixed-cap-transfer)|15枚のQwen直接グラフと同じ写真の応答|TUM、レンダリング、日用品の15枚で、標準時に打ち切られた同じ画像の再試行を追う。|[4行](examples.md#fixed-cap-transfer)|
 |動画　[予備実験でDINOを使った再判定に実際に送れたコマはいくつか](questions.md#tum-recheck-pilot)|実写TUMの予備実験6枚で比較した4組|同じモデルでR3とR4、R6-noDとR6-withDを、全コマと両方式で実際に送信したコマに分けて比較する。|[4行](examples.md#tum-recheck-pilot)|
+|動画　[Qwenの直接生成が止まったコマで、DINO併用後に関係は残るか](questions.md#tum-verified-qwen-cut)|Qwenの直接生成が打ち切られた84枚、4方式|直接生成が打ち切られた同じコマで、再判定への送信数、受理された物体や関係を含む枚数を数える。|[4行](examples.md#tum-verified-qwen-cut)|
+|動画　[Qwenの再判定でも出力上限と文脈枠のどちらかに達するか](questions.md#tum-verified-qwen-limits)|Qwenの再判定89枚、4方式|方式ごとに生成の停止理由、末尾の同じ関係または文字列の反復、所要時間を調べる。|[4行](examples.md#tum-verified-qwen-limits)|
+|動画　[直接生成からQwenで再判定したとき、関係が出るようになった枚数と出なくなった枚数は](questions.md#tum-verified-qwen-delta)|Qwenの直接グラフとの比較89枚、4方式|同じコマについて、関係が1件以上採用されたかを直接生成と方式ごとに比較する。|[4行](examples.md#tum-verified-qwen-delta)|
+|動画　[Qwenで両方式とも実行できたコマだけを比較するとどうなるか](questions.md#tum-verified-qwen-joint)|Qwenの再判定2組|同じコマで両方の方式に要求を送れたコマに絞って、関係が残るコマ数を比較する。|[2行](examples.md#tum-verified-qwen-joint)|
 |横断　[Qwenが机の映像で出力上限に達したのは、文脈が短かったからか、反復したからか](questions.md#limit-current)|Qwenで同じ329枚の説明とグラフ|出力上限、文脈枠の残り、同一関係の連続数を照合する。|[2行](examples.md#limit-current)|
 |横断　[出力の枠が短いとき、文脈を使い切ったとき、文字列を繰り返したときをどう区別するか](questions.md#limit-context)|合成図288枚でモデル・停止理由別の応答|途中まで書けた物体IDの数、関係の重複、文字列の反復を確認する。|[3行](examples.md#limit-context)|
 |横断　[自己関係が何件続いても、その後に物体をきちんと書き終える可能性があるか](questions.md#limit-warning)|TUMの先頭329枚の終了結果と警報の位置|検知、見逃し、通過したグラフの誤停止と残り文字割合を比べる。|[5行](examples.md#limit-warning)|
