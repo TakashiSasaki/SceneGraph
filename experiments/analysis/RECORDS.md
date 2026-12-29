@@ -43,6 +43,45 @@ python -B -X utf8 -S experiments/analysis/model_files.py --local
 
 1行目はGitにある配布情報の照合、2行目は `test-v1-records.zip` と `k2-detector-tum.zip` の登録内容も照合。最後は手元に全48点がある場合だけ。Gemma本体の位置が違う場合は `--gemma` にパスを指定する。どの手順も重みを推論エンジンに載せない。元のGPU・ドライバ・CPU負荷・入出力速度が違う場合、同じ経過時間は期待できない。
 
+## 公開した試行から入力、結果、時間を取り出す
+
+[試行ファイルの点検表](artifacts.tsv)の1行は、公開ZIPのうち**試行開始のある1設定**。共通集計256設定と追加43設定をまとめた。[保存原本の検査](archive_outputs.py)で188 ZIPのSHA-256と索引を検査し、299設定について次の照合を行った。
+
+- 終了のある429,853件で、入力 `input.json` と実行器の結果 `output.json` の両方を読み出した。入力は登録された設定と組み合わせて要求ハッシュを再計算した。結果は終了レコードの要求ハッシュ、判定、処理秒数、エラー、再試行可否と一致した。3件の中断記録にも終了ファイルはあるが、処理秒数は空。開始だけの1件はここに含まない。
+- 要求と結果に加えて、HTTP応答、検出器の出力、画像などの付随ファイル683,104件をサイズとSHA-256で照合した。これらのファイルと入力・結果を合わせて35,105,704,502バイト。アーカイブ内で同じ内容をまとめているため、ダウンロード量とは異なる。`ok` は評価上の正解を意味しない。失敗時の `output.json` にあるのは失敗内容で、全てがモデルからの回答という意味でもない。
+- この表には[開始のない11設定と別形式の5設定](runs.tsv)、001〜014および後からGitに載せたTUMの応答を加えていない。同名の実行は `registration_sha256` で指定する。`first_attempt` はその設定で最初に終了記録がある試行の例。
+
+2026年12月29日にGitHubの公開APIを認証なしで読み、[配布一覧](../../catalog/packages.tsv)の37リリース、188 ZIP（19,981,446,546バイト）すべてで名前、URL、アップロード状態、サイズ、SHA-256が一致した。手元で中身を検査したZIPと、配布先が表示するダイジェストの照合。全ZIPを再ダウンロードした検査ではない。`python -B -X utf8 -S experiments/analysis/archive_outputs.py --github` で配布状態を再確認できる。API利用上限に達したときは、時間を置いて照合する。
+
+### 小さいZIPで試す
+
+リポジトリのルートで Python 3.11 以降を使う。次の例のダウンロードは約149 kB。1行目はGitの表を照合し、取得に必要な配布名を表示する。2行目で該当ZIPだけを取得する。3行目でこの18試行の入力・結果と付随ファイルを全て検査し、指定した1試行を新しいフォルダーに取り出す。
+
+~~~powershell
+python -B -X utf8 -S experiments/analysis/archive_outputs.py --run repetition-g-v1
+python -B -X utf8 -S reproduce/restore.py --cache .local/evidence --download-only first-retry-v1
+python -B -X utf8 -S experiments/analysis/archive_outputs.py --archives .local/evidence --run repetition-g-v1 --attempt c380fc6e79644f4684b2733e7528d61a --copy-to .local/one-trial
+~~~
+
+`.local/one-trial` に登録原本 `manifest.json`、開始・終了・ファイル照合値をまとめた `trial.json`、入力 `input.json`、HTTP応答 `response.bin`、処理済み結果 `output.json` が揃う。この例は `brief/0/ego_7115c084e3af_00000000` で、`duration_s` は7.391948899952695秒。既存フォルダーを上書きしない。再検査だけなら `--copy-to` を省略する。識別子は実験名やタスク名と異なる。全配布ZIPを既に取得していれば、下記で点検表と時計の記録を原本から再照合できる。
+
+~~~powershell
+python -B -X utf8 -S experiments/analysis/archive_outputs.py --archives .local/evidence
+~~~
+
+### 配布時に省いた入力の復元
+
+元の画像から作れる切り抜きと送信データは一部を省いてある。下記の2設定に限り、`trial.json` に照合値はあるが、`--copy-to` 単独で取り出せないファイルがある。推論や応答を生成し直さずに検査できる。
+
+- 015の[項目順の比較](../../reproduce/replay_order.py)は `.local/field-order-v1/inference` にある25,176件の送信データ `wire.bin` と24,378枚の `crop.jpg`。[追試手順](../../reproduce/ARCHIVES.md)で親のdev40と項目順の資料を復元した後、`python -B -X utf8 reproduce/replay_order.py --restore-inputs` を使う。親試行の入力から再作成した全49,554ファイルでSHA-256が一致した。
+- 016の `tum-local-v1` は `crop.jpg` 68枚。対象6コマのPNG原画について[データの準備](../../reproduce/k2_media.py)を行い、`016-observations.zip` とPillowのある環境で `python -B -X utf8 experiments/analysis/tum_local_crops.py --archives .local/evidence` を実行する。実行時の矩形と品質設定で再作成し、すべて画像ハッシュが一致した。`--copy-to` を加えると新しいフォルダーに試行ID付きで保存する。原画の入手条件は配布元に従う。
+
+### 終了時刻から開始時刻を引くときの注意
+
+[時計の補正記録](clock-steps.tsv)は、UTCが逆転したか、UTCの差が記録済みの処理秒数より0.15秒を超えて短い試行を対象にする。公開ZIPの計時済み429,850件のうち該当36件（逆転6件）はすべて、該当する試行の途中で起きたWindowsの時刻調整（計34回）と対応した。一つの時刻調整が複数の実行に影響したことがある。対象はWindows「システム」の `Microsoft-Windows-Kernel-General` イベント1の変更前後の時刻だけ。試行に関係する時刻と差を残した。第三者は保存した時刻の対応を再計算できる。OSのイベントログ全体は配布していない。
+
+処理秒数は実行器の `perf_counter` による `duration_s` を使い、UTCの差や時計補正値で置換しない。`overhead_s` は時刻調整を考慮した外側の区間と処理時間との差。記録処理などを含む。長い待ち時間や0.15秒以内のずれを網羅する検査ではない。TUMの追加分は[同じ区別](../../reproduce/DIRECT_REPLIES.md)で確認する。
+
 ## どこに欠測があるか
 
 - **002**　[DINOの空白画像](../002/dino-blank-probe/result.json)は、[コード](../002/dino_blank_probe.py)で3種類のプロンプトごとに1回推論し、それぞれ4閾値で後処理した。12行に語句・閾値・出力はあり、個別の経過秒は未記録。12回の推論として数えない。

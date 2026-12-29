@@ -14,6 +14,56 @@ read = audit.read
 
 
 class EvidenceChecks(unittest.TestCase):
+    def test_archived_outputs(self):
+        import archive_outputs as ar
+        with redirect_stdout(io.StringIO()):
+            ar.run()
+        actual = read(HERE / "artifacts.tsv")
+        self.assertEqual(299, len(actual))
+        self.assertEqual(429853, sum(int(r["ends"]) for r in actual))
+        self.assertEqual(429850, sum(int(r["timed"]) for r in actual))
+        self.assertEqual(24446, sum(int(r["derived_crop"]) for r in actual))
+        self.assertEqual(25176, sum(int(r["derived_wire"]) for r in actual))
+        self.assertTrue(all(int(r["unresolved"]) == 0 for r in actual))
+        starter, = [r for r in actual if r["run"] == "repetition-g-v1"]
+        self.assertEqual(starter["packages"], "first-retry-v1")
+        self.assertEqual(starter["first_attempt"], "c380fc6e79644f4684b2733e7528d61a")
+        self.assertEqual(starter["ends"], "18")
+
+    def test_archive_rejects_bad_raw_trial(self):
+        import archive_outputs as ar
+        fp = "d" * 64
+        req = {"model": "demo", "settings": {"seed": 1}}
+        info = dict(request_sha256=ar.digest(ar.canonical([fp, req])), outcome="invalid",
+                    retryable=False, error=None, duration_s=1.25)
+        trial = dict(info, attempt_id="example")
+        ar.verify_object("request", ar.canonical(req), trial, fp)
+        ar.verify_object("response", ar.canonical(info), trial, fp)
+        with self.assertRaises(ValueError):
+            ar.verify_object("request", ar.canonical(dict(req, settings={"seed": 2})), trial, fp)
+        for change in (dict(duration_s=0), dict(outcome="ok"), dict(request_sha256="x")):
+            with self.assertRaises(ValueError):
+                ar.verify_object("response", ar.canonical(dict(info, **change)), trial, fp)
+
+    def test_clock_step_requires_evidence(self):
+        import archive_outputs as ar
+        example = next(r for r in read(HERE / "clock-steps.tsv") if float(r["utc_seconds"]) < 0)
+        args = (example["start"], example["end"], float(example["duration_s"]))
+        self.assertEqual(ar.discrepancy(*args, [example])["status"], "matched")
+        self.assertEqual(ar.discrepancy(*args, [])["status"], "unresolved")
+        self.assertEqual(ar.discrepancy(*args, [dict(example, delta_ms=0)])["status"], "unresolved")
+
+    def test_public_metadata(self):
+        import archive_outputs as ar
+        spec = dict(release="v1", package="evidence", bytes="5", sha256="1"*64)
+        a = dict(name="evidence.zip", size=5, state="uploaded", digest="sha256:"+"1"*64,
+                 browser_download_url="https://github.com/TakashiSasaki/SceneGraph/releases/download/v1/evidence.zip")
+        with redirect_stdout(io.StringIO()):
+            ar.remote_check([spec], [dict(tag_name="v1", draft=False, assets=[a])])
+        for change in (dict(digest="sha256:"+"0"*64), dict(size=3), dict(state="new"), dict(name="other")):
+            with self.assertRaises(ValueError):
+                ar.remote_check([spec], [dict(tag_name="v1", draft=False, assets=[dict(a, **change)])])
+
     def test_timing_tables(self):
         with redirect_stdout(io.StringIO()):
             audit.run()
