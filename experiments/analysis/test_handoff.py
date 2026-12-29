@@ -67,6 +67,31 @@ class EvidenceChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             source_index.check(runs, links + links[:1], versions)
 
+    def test_replay_scope_and_normalization(self):
+        import replay_saved as replay
+        cases = list(replay.cases())
+        expected = [(key, script, name) for key, script, args, outputs in cases for name in outputs]
+        observed = [(r["series"], r["script"], r["result"]) for r in read(HERE / "replayed.tsv")]
+        self.assertEqual(expected, observed)
+        self.assertEqual(len(set(expected)), 38)
+        self.assertEqual({k for k, _, _ in observed}, {f"{i:03}" for i in range(1, 15)})
+        normalize = replay.normalized
+        self.assertEqual(normalize("a.json", b'{"a":1, "b":2}\r\n'),
+                         normalize("a.json", b'{"b":2,"a":1}'))
+        self.assertNotEqual(normalize("a.jsonl", b'1\n2'), normalize("a.jsonl", b'2\n1'))
+        self.assertNotEqual(normalize("a.json", b'[1,2]'), normalize("a.json", b'[2,1]'))
+        self.assertNotEqual(normalize("a.md", b'text'), normalize("a.md", b'text '))
+
+    def test_model_file_pins(self):
+        records = read(HERE / "model-files.tsv")
+        self.assertEqual(len(audit.unique(records, "key")), 48)
+        old, tum = [set(r["sha256"] for r in records if tag in r["scope"].split())
+                    for tag in ("test-v1", "tum-k2-v1")]
+        self.assertEqual(old, tum)
+        self.assertEqual(sum("test-v1" in r["scope"] for r in records), 46)
+        for r in records:
+            self.assertRegex(r["sha256"], "^[0-9a-f]{64}$")
+
     def test_topics(self):
         topics = read(HERE / "topics.tsv")
         observations, basis = audit.table("observations"), audit.table("basis")

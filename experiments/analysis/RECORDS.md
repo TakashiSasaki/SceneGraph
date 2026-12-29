@@ -13,6 +13,36 @@
 
 下3行の[設定別台帳](runs.tsv)は315件。登録ファイルと対応する集計・タスク履歴・確定記録を、対象の98 ZIPで個別に照合した。登録用は `manifest.json` が312件、`config.json` が3件。試行単位で照合した299設定では、終了429,853件のうち計時429,850件。未計時のまま完了した成功試行はこの範囲では見つかっていない。**この数は正解数・画像数・独立標本数のいずれでもない**。失敗や同一対象の再試行を含む。別版・後続の推論はこの件数に足さない。
 
+## 保存結果から実際に再現した範囲
+
+|対象|再検算で行ったこと|確認できたこと|
+|---|---|---|
+|001〜014|基準版の26,135ファイルを一時ディレクトリに復元し、各実験の検証・採点・分析処理31件を実行。再生成するファイルは一時コピーから先に除外|[集計と検算の38ファイル](replayed.tsv)すべてが一致。JSONはキー順・空白・改行、文書は改行形式を正規化。配列と行の順は保持|
+|015|[保存済みグラフを再採点](../../reproduce/check.py)。開発40枚と独立60枚で各36条件を照合|開発1,440件と独立2,160件、合計3,600件の評価が一致。対象は各画像の指定した正例|
+|016の入れ子|同じ検査でC02の24実行を再採点し、[P7の追跡](../../reproduce/storage_case.py)を照合|432件を再採点。完了44件、指定方向が合うもの0件。この0件も元の結果どおり。P7の例では親候補が確認用の12枠に入っていない|
+|016の収納写真|[写真側からの検索と写真をまたぐ検索](../../reproduce/storage.py)の採点を再実行|実写16枚・合成8枚、54方式、1,296グラフ、46,656件の評価を再現。写真や問いを繰り返し使った件数で、写真は24枚|
+
+初期の[再集計スクリプト](replay_saved.py)は履歴のあるGitコピーで実行する。Windowsでは一時ディレクトリに約600 MB分のファイルと作業用領域を要する。標準ライブラリのみを使用。Gitの部分クローンなら `--fetch-sources` を加えて不足分をまとめて取得できる。`early_settings.py` にも同じオプションがある。後半は[軽量の追試手順](../../reproduce/MINIMAL.md)にある依存ライブラリを準備する。
+
+```powershell
+python -B -X utf8 -S experiments/analysis/replay_saved.py
+python -B -X utf8 reproduce/check.py
+python -B -X utf8 reproduce/storage_case.py
+python -B -X utf8 reproduce/storage.py
+```
+
+### モデルと実行環境の原本
+
+[ファイルの対応表](model-files.tsv)にリポジトリ・版・ファイル名・SHA-256を記録。独立静止画 `test-v1` と動画 `tum-k2-v1` が登録した46ファイルは一致した。Qwen3-VL 4B本体と投影器、Gemma 4 E4B本体と投影器、Grounding DINO Tinyの8ファイル、Windows用llama.cpp b13056の34ファイル。007のQwen4 35Bと投影器も含めた48ファイル（37,036,032,041バイト）は元のPCで読み直して一致した。さらに `experiments/001/verify_materials.py` で原画、3Dシーン、Qwen 2B、RelTR、PGSGなどを含む56ファイルを照合済み。両者には重複がある。これはローカルに保存された原本の確認。第三者の環境で入手できるかは[取得手順](../../reproduce/models.py)と各配布元で確認する。
+
+```powershell
+python -B -X utf8 -S experiments/analysis/model_files.py
+python -B -X utf8 -S experiments/analysis/model_files.py --archives .local/evidence
+python -B -X utf8 -S experiments/analysis/model_files.py --local
+```
+
+1行目はGitにある配布情報の照合、2行目は `test-v1-records.zip` と `k2-detector-tum.zip` の登録内容も照合。最後は手元に全48点がある場合だけ。Gemma本体の位置が違う場合は `--gemma` にパスを指定する。どの手順も重みを推論エンジンに載せない。元のGPU・ドライバ・CPU負荷・入出力速度が違う場合、同じ経過時間は期待できない。
+
 ## どこに欠測があるか
 
 - **002**　[DINOの空白画像](../002/dino-blank-probe/result.json)は、[コード](../002/dino_blank_probe.py)で3種類のプロンプトごとに1回推論し、それぞれ4閾値で後処理した。12行に語句・閾値・出力はあり、個別の経過秒は未記録。12回の推論として数えない。

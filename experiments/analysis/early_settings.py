@@ -6,7 +6,7 @@ from pathlib import PurePosixPath as P
 import sys
 
 from audit import CAT, emit, read, require, table
-from source_index import BASE
+from source_index import BASE, digest
 
 sys.path.insert(0, str(CAT))
 import evidence
@@ -47,7 +47,7 @@ def inspect(r, info, kind):
     return info["dino"], ("box_threshold", "text_threshold", "max_nodes", "nms_iou")
 
 
-def inspect_batches():
+def inspect_batches(fetch=False):
     first = read(CAT / "src/early_records.tsv.gz")
     main = [r for r in first if r["purpose"] == "main"]
     catalog = {key(r): r for r in table("early-batches") if r["purpose"] == "本試験"}
@@ -56,9 +56,13 @@ def inspect_batches():
         groups[key(r)].append(r)
     require(groups.keys() == catalog.keys(), "main cohort list")
     paths = sorted({setting(r)[1] for r in main})
-    files = evidence.tree(BASE, evidence.partial_clone())
-    if evidence.partial_clone():
-        evidence.fetch_missing(files, paths, False)
+    sparse = evidence.partial_clone()
+    # Sparse clones can only use the sizes authenticated by the current catalog.
+    # Compare every setting blob against the pinned aggregate in early-settings.tsv.
+    rev = (CAT / "src/revision.txt").read_text(encoding="ascii").strip() if sparse else BASE
+    files = evidence.tree(rev, sparse)
+    if sparse:
+        evidence.fetch_missing(files, paths, fetch)
     blobs = evidence.batch(files, paths)
     result = []
     for key_fields, records in sorted(groups.items()):
@@ -79,18 +83,23 @@ def inspect_batches():
             refs.add(path)
             styles.add(kind)
         require(len(styles) == len(params) == 1, batch["id"])
+        fingerprint = digest("".join(path + "\t" + files[path]["git_blob"] + "\n"
+                                     for path in sorted(refs)).encode("utf-8"))
         result.append(dict(batch_id=batch["id"], series=batch["series"], batch=batch["batch"],
                            model=batch["model"], mode=batch["mode"], candidate=batch["candidate"],
                            rows=len(records), kind=styles.pop(), configuration_files=len(refs),
-                           first_file=min(refs), checked_fields=params.pop(), seeds=" ".join(sorted(seeds)) or "-"))
+                           first_file=min(refs), checked_fields=params.pop(), seeds=" ".join(sorted(seeds)) or "-",
+                           settings_index_sha256=fingerprint))
     return sorted(result, key=lambda r: r["batch_id"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--fetch-sources", action="store_true", help="fetch missing setting files in a partial clone")
     args = parser.parse_args()
-    items = inspect_batches()
+    require(not (args.write and evidence.partial_clone()), "regenerate only from the full repository")
+    items = inspect_batches(args.fetch_sources)
     emit("early-settings.tsv", items, args.write)
     counts = Counter()
     for r in items:
