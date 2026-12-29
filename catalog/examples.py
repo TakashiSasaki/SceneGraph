@@ -57,6 +57,7 @@ FILTERS = {
     "tum-verified-qwen-limits": (dict(first="all"),"condition frames calls cut output context both repeated_edge_end periodic_end no_signal seconds cut_seconds"),
     "tum-verified-qwen-delta": (dict(first="all"),"condition frames edges_both edges_new edges_lost edges_lost_unsent edges_neither nodes_both nodes_new nodes_lost"),
     "tum-verified-qwen-joint": (dict(),"left right frames joint same_payload same_payload_same_body left_edges right_edges joint_left_edges joint_right_edges"),
+    "tum-verified-qwen-cycles": (dict(),"condition outcome calls last_single8 single8 any3 any8 extra8 earlier8 longest_width8"),
     "tum-recheck-pilot": (dict(),"left right frames joint same_payload left_nodes right_nodes left_edges right_edges joint_left_edges joint_right_edges"),
     "tum-both-scene": (dict(sample="all"),"clip condition calls cut invalid invalid_all_blank invalid_some_blank invalid_rest empty nodes_only with_edges"),
     "tum-both-blank": (dict(),"frame boundary generated spare nodes blank unique_boxes edges consecutive_subjects not_written counter occurrences blocked"),
