@@ -18,6 +18,18 @@ class Fields(unittest.TestCase):
         self.assertEqual(no.numbered_edges([edge(2),edge(4),edge(5),edge(5),edge(6),edge(7)]),3)
         self.assertEqual(no.numbered_edges([edge(2),edge(3,"n8"),edge(4,"n8","in")]),1)
 
+    def test_closed_blank_labels_cannot_be_fixed_by_appending(self):
+        cases = []
+        rows = no.scan(4,False,cases)
+        self.assertEqual(len(rows),899)
+        self.assertEqual(len(cases),9)
+        office = [r for r in cases if r["clip"]=="freiburg3_long_office_household"]
+        self.assertEqual(len(office),6)
+        bad = {int(r["frame"].split(":")[1]):(r["nodes"],r["blank"],r["unique_boxes"]) for r in office if r["blocked"]}
+        self.assertEqual(bad,{1644:(47,44,23),1680:(47,45,21),1711:(46,41,18),1783:(47,46,21)})
+        self.assertEqual(sorted(r["consecutive_subjects"] for r in office),[49,50,50,50,95,95])
+        self.assertEqual(sum(r["blocked"] for r in cases),4)
+
     def test_normal_output_can_include_counters(self):
         table = no.scan(3,False)
         self.assertEqual(len(table),531)

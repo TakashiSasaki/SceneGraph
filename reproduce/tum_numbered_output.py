@@ -35,7 +35,7 @@ def numbered_edges(edges):
     return best
 
 
-def analyze(r, p, rec, validate=False):
+def analyze(r, p, rec, validate=False, cases=None):
     check(all(r[k]==rec[k] for k in ("task","run","attempt")) and
           r["response"]==audit.digest(rec["raw"].encode()),"source mismatch")
     text = json.loads(rec["raw"])["choices"][0]["message"]["content"]
@@ -54,16 +54,24 @@ def analyze(r, p, rec, validate=False):
     objects = structure(nodes,edges,"G",validate)
     ids = {obj["id"] for obj in nodes}
     used = {e[k] for e in edges for k in ("subject_id","object_id")}
-    return dict(clip=r["clip"],frame=r["frame"],task=r["task"],attempt=r["attempt"],
+    row = dict(clip=r["clip"],frame=r["frame"],task=r["task"],attempt=r["attempt"],
                 outcome=r["outcome"],boundary=r["boundary"],generated=r["generated"],spare=r["spare"],
                 exact_field=field,period=width,copies=copies,**sequence,
                 occurrences=n,value_chars=length,word_field=token_field,word=word,
                 consecutive_subjects=numbered_edges(edges),nodes=len(nodes),edges=len(edges),
                 endpoint_ids=len(used),not_written=len(used-ids),blocked=objects["prefix_blocked"],
                 node_run=r["node_run"],top_edge=r["top_edge"])
+    if cases is not None and r["outcome"]=="truncated" and not width:
+        fields = ("clip","frame","attempt","boundary","generated","spare","nodes","edges",
+                  "consecutive_subjects","not_written","counter","occurrences","word","blocked")
+        cases.append(dict(((k,row[k]) for k in fields),blank=objects["blank"],
+                          degenerate=objects["degenerate"],outside=objects["outside"],
+                          other=objects["duplicate_or_bad"],unique_boxes=len({tuple(n["bbox"]) for n in nodes}),
+                          distinct_edges=len({(e["subject_id"],e["predicate"],e["object_id"]) for e in edges})))
+    return row
 
 
-def scan(n,validate):
+def scan(n,validate,cases=None):
     base = td.BASE/"paired"/f"through-{n}"
     calls = [r for r in td.rows(base/"calls.tsv.gz") if r["condition"]=="R1-G"]
     period = unique(td.rows(base/"period-calls.tsv.gz"),"attempt")
@@ -80,7 +88,7 @@ def scan(n,validate):
                 r = index[key,]
                 check(key not in selected and clip==r["clip"] and
                       src.relative_to(audit.ROOT).as_posix()==r["raw_file"],"wrong source clip")
-                selected[key] = analyze(r,period[key,],rec,validate)
+                selected[key] = analyze(r,period[key,],rec,validate,cases)
     check(len(selected)==len(calls),"missing graph")
     return [selected[r["attempt"]] for r in calls]
 
@@ -108,10 +116,12 @@ def main():
     p.add_argument("--validate",action="store_true")
     p.add_argument("--write",action="store_true")
     args = p.parse_args()
-    rows = scan(args.through,args.validate)
+    cases = []
+    rows = scan(args.through,args.validate,cases)
+    check(len(cases)==sum(r["outcome"]=="truncated" and not r["period"] for r in rows), "missing exception")
     base = td.BASE/"paired"/f"through-{args.through}"
     write_or_verify(base,{"pattern-summary.tsv":tsv(list(aggregate(rows))),
-                          "pattern-details.tsv.gz":tsv(rows)},args.write)
+                          "pattern-details.tsv.gz":tsv(rows),"nonperiodic.tsv":tsv(cases)},args.write)
 
 
 if __name__=="__main__":
