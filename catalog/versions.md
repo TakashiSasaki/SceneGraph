@@ -28,7 +28,7 @@
 |`extra-views-v1`|648 → 432 → 0|2026-12-27 19:53:35|公開済み|[016-final-extra-views-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-rechecks-20261228)|
 |`public-v1`|356 → 224 → 0|2026-12-27 03:41:42|公開済み|[016-final-public-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-refined-stills-20261227)|
 |`render-v1`|1586 → 1048 → 0|2026-12-27 19:15:53|公開済み|[016-final-render-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-rechecks-20261228)|
-|`tum-k2-v1`|14220 → 6180|2026-12-29 08:35:58|手元の集計|[k2-detector-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-k2-detection-20261227)|
+|`tum-k2-v1`|14220 → 6080|2026-12-29 08:46:25|手元の集計|[k2-detector-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-k2-detection-20261227)|
 
 ## 共通集計がない場合の読み方
 
