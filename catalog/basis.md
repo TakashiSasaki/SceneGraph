@@ -179,9 +179,9 @@
 |動画　[直接生成からQwenで再判定したとき、関係が出るようになった枚数と出なくなった枚数は](questions.md#tum-verified-qwen-delta)|Qwenの直接グラフとの比較1,185枚、4方式|同じコマについて、関係が1件以上採用されたかを直接生成と方式ごとに比較する。|[4行](examples.md#tum-verified-qwen-delta)|
 |動画　[Qwenで両方式とも実行できたコマだけを比較するとどうなるか](questions.md#tum-verified-qwen-joint)|Qwenの再判定2組|同じコマで両方の方式に要求を送れたコマに絞って、関係が残るコマ数を比較する。|[2行](examples.md#tum-verified-qwen-joint)|
 |動画　[Qwenの再判定で複数の関係を順に繰り返す例はどれだけあるか](questions.md#tum-verified-qwen-cycles)|Qwenの再判定4方式と終了状態3種|出力を途中で止めずに保存し、完結した関係の列で同じ一件の8連続と、任意の長さの組の8連続を比べる。|[12行](examples.md#tum-verified-qwen-cycles)|
-|動画　[Gemmaの直接生成が止まったコマで、DINO併用後に関係は残るか](questions.md#tum-verified-gemma-cut)|Gemmaの直接生成が打ち切られた9枚、4方式|直接生成が打ち切られた同じコマで、再判定への送信数、受理された物体や関係を含む枚数を数える。|[4行](examples.md#tum-verified-gemma-cut)|
-|動画　[Gemmaの再判定でも出力上限と文脈枠のどちらかに達するか](questions.md#tum-verified-gemma-limits)|Gemmaの再判定183枚、4方式|方式ごとに生成の停止理由、末尾の同じ関係または文字列の反復、所要時間を調べる。|[4行](examples.md#tum-verified-gemma-limits)|
-|動画　[直接生成からGemmaで再判定したとき、関係が出るようになった枚数と出なくなった枚数は](questions.md#tum-verified-gemma-delta)|Gemmaの直接グラフとの比較183枚、4方式|同じコマについて、関係が1件以上採用されたかを直接生成と方式ごとに比較する。|[4行](examples.md#tum-verified-gemma-delta)|
+|動画　[Gemmaの直接生成が止まったコマで、DINO併用後に関係は残るか](questions.md#tum-verified-gemma-cut)|Gemmaの直接生成が打ち切られた44枚、4方式|直接生成が打ち切られた同じコマで、再判定への送信数、受理された物体や関係を含む枚数を数える。|[4行](examples.md#tum-verified-gemma-cut)|
+|動画　[Gemmaの再判定でも出力上限と文脈枠のどちらかに達するか](questions.md#tum-verified-gemma-limits)|Gemmaの再判定531枚、4方式|方式ごとに生成の停止理由、末尾の同じ関係または文字列の反復、所要時間を調べる。|[4行](examples.md#tum-verified-gemma-limits)|
+|動画　[直接生成からGemmaで再判定したとき、関係が出るようになった枚数と出なくなった枚数は](questions.md#tum-verified-gemma-delta)|Gemmaの直接グラフとの比較531枚、4方式|同じコマについて、関係が1件以上採用されたかを直接生成と方式ごとに比較する。|[4行](examples.md#tum-verified-gemma-delta)|
 |動画　[Gemmaで両方式とも実行できたコマだけを比較するとどうなるか](questions.md#tum-verified-gemma-joint)|Gemmaの再判定2組|同じコマで両方の方式に要求を送れたコマに絞って、関係が残るコマ数を比較する。|[2行](examples.md#tum-verified-gemma-joint)|
 |動画　[Gemmaの再判定で複数の関係を順に繰り返す例はどれだけあるか](questions.md#tum-verified-gemma-cycles)|Gemmaの再判定4方式と終了状態3種|出力を途中で止めずに保存し、完結した関係の列で同じ一件の8連続と、任意の長さの組の8連続を比べる。|[12行](examples.md#tum-verified-gemma-cycles)|
 |動画　[同じ方式と同じ実写で再判定したときのQwenとGemmaの違いは](questions.md#tum-verified-gemma-models)|両モデルの4方式|終了した同じ収録のうち、方式ごとに両モデルに送れた同じ画像に絞って数える。|[4行](examples.md#tum-verified-gemma-models)|
