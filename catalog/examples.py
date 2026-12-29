@@ -54,6 +54,7 @@ FILTERS = {
     "cap-qwen": (dict(model="qwen",mode="description",first="output"),"image prompt tokens1 tokens2 spare1 spare2 prefix sentence1 sentence2"),
     "tum-both-period": (dict(clip="all",outcome="truncated"),"model output calls fixed wider extra missed in_label other_field max_width"),
     "tum-recheck-pilot": (dict(),"left right frames joint same_payload left_nodes right_nodes left_edges right_edges joint_left_edges joint_right_edges"),
+    "tum-both-blank": (dict(),"frame boundary generated spare nodes blank unique_boxes edges consecutive_subjects not_written counter occurrences blocked"),
     "tum-both-numbered": (dict(clip="all"),"outcome frames periodic in_label in_text without_period numbered numbered_no_period longest_counter max_word longest_subject_run blocked"),
     "tum-both-ready": (dict(clip="all"),"condition frames eligible no_candidates upstream_failed cut_only invalid_only mixed dino_only checked"),
     "tum-both-same": (dict(clip="all"),"sample frames both q_only g_only neither two_signals q_edges_g_text q_edges_g_text_no_edge_repeat"),
