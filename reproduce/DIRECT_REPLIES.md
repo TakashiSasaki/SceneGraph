@@ -1,5 +1,7 @@
 # 説明文とグラフの直接生成をGitの記録から再計算する
 
+TUMの全6収録については、[実行の末尾と再判定までの復元手順](inventory/direct-replies/tum/closed/README.md)から設定、入力、応答、秒数を照合できます。
+
 [結果と表の一覧](inventory/direct-replies/README.md) ｜ [条件と制約](inventory/direct-replies/PROTOCOL.md) ｜ [元の424枚の追試](inventory/response-time/README.md) ｜ [全結果](../catalog/README.md)
 
 ## 画像を復元する前に本文と時間を検算する
