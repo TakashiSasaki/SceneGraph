@@ -1,0 +1,46 @@
+# 分析担当者への引き継ぎ
+
+**方針（2026年12月29日）**　[共通リスト](../../catalog/queue.md)の第472工程、TUMの6収録1,185枚に対するQwen・Gemmaの説明、直接生成、候補の再判定までを今回の区切りとする。次の第473工程以降は保留。自動実行には当該工程の終了後に停止する設定を入れた。以前のゴール文や未実施の条件を理由に実験を再開しない。最新の到達点は[進捗の末尾](../PROGRESS.md)と[再判定の結果](../../reproduce/inventory/direct-replies/tum/rechecks/README.md)で確認する。
+
+**保存済みの結果で分析を始められる。** 目的は、静止画または連続撮影した写真・映像から日本語で探し物をし、その時点の収納経路と根拠画像に戻れること。ロボット制御とリアルタイム応答は評価しない。本人が候補を見て探す場合と、システムが所在を断定する場合を分ける。
+
+## 最初の10分で読む資料
+
+|必要なもの|まず開く場所|そこから分かること|
+|---|---|---|
+|自分の担当と仮説|[分析計画](PLAN.md)|比較相手、反例、母数、報告の形。新しい推論の実行は不要|
+|実験の流れ|[001〜016の目的と観測](EXPERIMENTS.md)|初期の検出・関係から8場面の収納、動画検索、TUMまで。番号と方式の対応|
+|研究での利用可否|[追試の記録と欠測](RECORDS.md)|設定・時間・結果の照合範囲、再計算と再推論の違い。未完・中断・未計時の扱い|
+|問いから原表を引く|[目標](../../catalog/targets.md) → [問いと分母](../../catalog/basis.tsv) → [原典行](../../catalog/observations.tsv)|問いIDから抽出コマンド、判定根拠、原文の行、固定コミットを確認|
+|同じ標本を使った比較|[画像](../../catalog/images.md)・[関係の向き](../../catalog/graphs.md)・[重複](../../catalog/cohorts.md)・[再利用](../../catalog/inferences.md)|同じ写真で得た差と別々の画像での結果、追加で必要だった推論の数|
+|保存資料の取得|[軽量の手順](../../reproduce/MINIMAL.md)・[配布ZIP](../../reproduce/ARCHIVES.md)・[全ファイルの検算](../../catalog/METHOD.md)|必要な資料だけで再採点し、生応答や画像が必要な例だけ復元できる|
+
+## 先に押さえる三つの比較
+
+- **物体と関係**　[独立60枚](../015/replication/INDEPENDENT.md)でQwenにDINOを足すと、指定した両物体の検出は52→57枚、方向も正しい関係は14→14枚。どこで差が失われたか。
+- **候補と案内**　[収納の実写16問](../016/still_storage/search/README.md)では対象を上位3件に含めても、親まで合うとは限らない。候補を人が見て探せるか、誤った箱を案内するか。
+- **出力と正しさ**　[実写連続撮影の再判定](../../reproduce/inventory/direct-replies/tum/rechecks/README.md)は反復や欠落を減らすかを調べる資料。物品名や収納先の正誤には独立した根拠が必要。
+
+## 最小限の操作
+
+Python 3.12を使い、リポジトリのルートで実行。ここではGitに含まれる表を読むだけで、GPU、外部API、追加モデルを使わない。大きな応答をまとめて読む前に、問いを1つ選んで必要な行を抽出する。
+
+```powershell
+git rev-parse HEAD
+python -B -X utf8 -S experiments/analysis/guide.py
+python -B -X utf8 -S experiments/analysis/guide.py --topic storage
+python -B -X utf8 -S experiments/analysis/guide.py --study test
+python -B -X utf8 catalog/query.py --guide add
+python -B -X utf8 catalog/query.py --example add --limit 4
+python -B -X utf8 catalog/query.py --example tum-verified-qwen-cut --limit 3
+python -B -X utf8 -S experiments/analysis/audit.py
+```
+
+[テーマ表](topics.tsv)では基準版の214項目を10テーマにひとつずつ割り当てた。問いはテーマ間で共有できる。[検索画面](../../catalog/index.html)は保存してブラウザーで開く。情報源の版は `git rev-parse HEAD`、`catalog/observations.tsv` の `url`、[設定ごとの公開版](../../catalog/versions.md)を記録する。
+
+## 判断を保留する範囲
+
+- 開発で何度も使った写真は独立した検証例に足さない。選定した関係1件の回収から全辺の適合率を推定しない。未注釈と誤りを分ける。
+- 画像から物体を拾ったこと、向きの正しい辺を得たこと、設問の正しい収納経路、最後の時刻まで合うことは異なる。処理が成功していても空のことがある。
+- [当初の実用目標](../ROADMAP.md)に対する独立実写の検証、未使用240問と独立審査は不足している。合成の240問や既知の開発例は代わりにならない。
+- 第473〜476工程の順序対照と順位検証、第477工程以降のEgoVizなどが計画表に残る。これらを未達の性能や処理失敗として数えない。追加実験は分析後に必要性を判断する。

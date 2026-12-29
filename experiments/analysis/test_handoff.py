@@ -1,0 +1,100 @@
+"""Offline checks for the analysis handoff. No Git history or inference required."""
+from contextlib import redirect_stdout
+import io
+import json
+import re
+import unittest
+
+import audit
+import guide
+import source_index
+
+HERE = audit.HERE
+read = audit.read
+
+
+class EvidenceChecks(unittest.TestCase):
+    def test_timing_tables(self):
+        with redirect_stdout(io.StringIO()):
+            audit.run()
+        rows = read(HERE / "early.tsv")
+        self.assertEqual(14, len(rows))
+        self.assertEqual([("002", "12")],
+                         [(r["series"], r["untimed"]) for r in rows if int(r["untimed"])])
+        final = read(HERE / "early-settings.tsv")
+        self.assertEqual(len({r["batch_id"] for r in final}), len(final))
+        for row in rows:
+            self.assertEqual(int(row["main"]),
+                             sum(int(r["rows"]) for r in final if r["series"] == row["series"]))
+
+    def test_exception_is_not_original_success(self):
+        gaps = read(HERE / "exceptions.tsv")
+        open_items = [r for r in gaps if r["outcome"] == "open"]
+        self.assertEqual(1, len(open_items))
+        self.assertEqual("-", open_items[0]["later_ok"])
+        for r in gaps:
+            if r["outcome"] == "interrupted":
+                self.assertNotIn(r["later_ok"], ("-", r["attempt_id"]))
+                self.assertGreater(float(r["later_seconds"]), 0)
+
+    def test_corrupt_durations(self):
+        self.assertEqual("0", audit.seconds(0))
+        for number in (-1, None, True, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                audit.seconds(number)
+
+    def test_incomplete_attempt_not_an_end(self):
+        start = dict(attempt_id="a", task_id="t", event="start")
+        end = dict(start, event="end")
+        def pairs(*items):
+            return audit.attempt_pairs(b"\n".join(json.dumps(r).encode() for r in items))
+        self.assertIsNone(pairs(start)[0][1])
+        self.assertEqual(pairs(start, end)[0][2], 2)
+        for invalid in ((end,), (start, start), (start, end, end),
+                        (start, dict(end, task_id="mismatched"))):
+            with self.assertRaises(ValueError):
+                pairs(*invalid)
+
+    def test_declared_code_coverage(self):
+        runs = read(HERE / "runs.tsv")
+        links = read(HERE / "code-links.tsv")
+        versions = read(HERE / "code-versions.tsv")
+        with redirect_stdout(io.StringIO()):
+            source_index.check(runs, links, versions)
+        self.assertTrue(all(re.fullmatch("[0-9a-f]{64}", r["sha256"]) for r in versions))
+        with self.assertRaises(ValueError):
+            source_index.check(runs, links, versions[1:])
+        with self.assertRaises(ValueError):
+            source_index.check(runs, links + links[:1], versions)
+
+    def test_topics(self):
+        topics = read(HERE / "topics.tsv")
+        observations, basis = audit.table("observations"), audit.table("basis")
+        guide.index(topics, observations, basis)
+        for bad in (topics[:-1], topics + topics[:1],
+                    topics[1:] + [dict(topics[0], questions="missing-question")]):
+            with self.assertRaises(ValueError):
+                guide.index(bad, observations, basis)
+
+    def test_workload(self):
+        with redirect_stdout(io.StringIO()) as output:
+            guide.workload()
+        self.assertIn("4740 件", output.getvalue())
+        self.assertIn("9480 送信可能 3983", output.getvalue())
+
+    def test_doc_paths_in_index(self):
+        listed = {r["path"] for r in read(audit.CAT / "files.tsv.gz")}
+        for p in HERE.glob("*.md"):
+            for ref in re.findall(r"\]\(([^)]+)\)", p.read_text(encoding="utf-8")):
+                if ref.startswith("https://"):
+                    continue
+                target = (p.parent / ref.split("#")[0]).resolve()
+                path = target.relative_to(audit.CAT.parent).as_posix()
+                self.assertTrue(target.is_file() or path in listed, path)
+        for r in read(HERE / "early.tsv"):
+            for field in ("setup", "code", "report"):
+                self.assertIn(r[field], listed)
+
+
+if __name__ == "__main__":
+    unittest.main()
