@@ -6,7 +6,7 @@
 
 分類は各問いで**最初に抽出する例**に付けています。一つの研究に異なる種類の判定を含むときは、問いを開き関連資料まで確認してください。動画から1枚だけ使う比較は静止画に含めます。表の行数は写真、質問、独立した場面の数とは限りません。
 
-[指定した関係（10）](#basis-1) ｜ [物品の枠と不在（14）](#basis-2) ｜ [所在の設問（12）](#basis-3) ｜ [時刻・個体・動作（6）](#basis-4) ｜ [合成の台本（39）](#basis-5) ｜ [出力の挙動（77）](#basis-6) ｜ [処理時間（9）](#basis-7) ｜ [計画と来歴（7）](#basis-8)
+[指定した関係（10）](#basis-1) ｜ [物品の枠と不在（14）](#basis-2) ｜ [所在の設問（12）](#basis-3) ｜ [時刻・個体・動作（6）](#basis-4) ｜ [合成の台本（39）](#basis-5) ｜ [出力の挙動（83）](#basis-6) ｜ [処理時間（9）](#basis-7) ｜ [計画と来歴（7）](#basis-8)
 
 <a id="basis-1"></a>
 
@@ -179,6 +179,12 @@
 |動画　[直接生成からQwenで再判定したとき、関係が出るようになった枚数と出なくなった枚数は](questions.md#tum-verified-qwen-delta)|Qwenの直接グラフとの比較1,185枚、4方式|同じコマについて、関係が1件以上採用されたかを直接生成と方式ごとに比較する。|[4行](examples.md#tum-verified-qwen-delta)|
 |動画　[Qwenで両方式とも実行できたコマだけを比較するとどうなるか](questions.md#tum-verified-qwen-joint)|Qwenの再判定2組|同じコマで両方の方式に要求を送れたコマに絞って、関係が残るコマ数を比較する。|[2行](examples.md#tum-verified-qwen-joint)|
 |動画　[Qwenの再判定で複数の関係を順に繰り返す例はどれだけあるか](questions.md#tum-verified-qwen-cycles)|Qwenの再判定4方式と終了状態3種|出力を途中で止めずに保存し、完結した関係の列で同じ一件の8連続と、任意の長さの組の8連続を比べる。|[12行](examples.md#tum-verified-qwen-cycles)|
+|動画　[Gemmaの直接生成が止まったコマで、DINO併用後に関係は残るか](questions.md#tum-verified-gemma-cut)|Gemmaの直接生成が打ち切られた5枚、4方式|直接生成が打ち切られた同じコマで、再判定への送信数、受理された物体や関係を含む枚数を数える。|[4行](examples.md#tum-verified-gemma-cut)|
+|動画　[Gemmaの再判定でも出力上限と文脈枠のどちらかに達するか](questions.md#tum-verified-gemma-limits)|Gemmaの再判定89枚、4方式|方式ごとに生成の停止理由、末尾の同じ関係または文字列の反復、所要時間を調べる。|[4行](examples.md#tum-verified-gemma-limits)|
+|動画　[直接生成からGemmaで再判定したとき、関係が出るようになった枚数と出なくなった枚数は](questions.md#tum-verified-gemma-delta)|Gemmaの直接グラフとの比較89枚、4方式|同じコマについて、関係が1件以上採用されたかを直接生成と方式ごとに比較する。|[4行](examples.md#tum-verified-gemma-delta)|
+|動画　[Gemmaで両方式とも実行できたコマだけを比較するとどうなるか](questions.md#tum-verified-gemma-joint)|Gemmaの再判定2組|同じコマで両方の方式に要求を送れたコマに絞って、関係が残るコマ数を比較する。|[2行](examples.md#tum-verified-gemma-joint)|
+|動画　[Gemmaの再判定で複数の関係を順に繰り返す例はどれだけあるか](questions.md#tum-verified-gemma-cycles)|Gemmaの再判定4方式と終了状態3種|出力を途中で止めずに保存し、完結した関係の列で同じ一件の8連続と、任意の長さの組の8連続を比べる。|[12行](examples.md#tum-verified-gemma-cycles)|
+|動画　[同じ方式と同じ実写で再判定したときのQwenとGemmaの違いは](questions.md#tum-verified-gemma-models)|両モデルの4方式|終了した同じ収録のうち、方式ごとに両モデルに送れた同じ画像に絞って数える。|[4行](examples.md#tum-verified-gemma-models)|
 |横断　[Qwenが机の映像で出力上限に達したのは、文脈が短かったからか、反復したからか](questions.md#limit-current)|Qwenで同じ329枚の説明とグラフ|出力上限、文脈枠の残り、同一関係の連続数を照合する。|[2行](examples.md#limit-current)|
 |横断　[出力の枠が短いとき、文脈を使い切ったとき、文字列を繰り返したときをどう区別するか](questions.md#limit-context)|合成図288枚でモデル・停止理由別の応答|途中まで書けた物体IDの数、関係の重複、文字列の反復を確認する。|[3行](examples.md#limit-context)|
 |横断　[自己関係が何件続いても、その後に物体をきちんと書き終える可能性があるか](questions.md#limit-warning)|TUMの先頭329枚の終了結果と警報の位置|検知、見逃し、通過したグラフの誤停止と残り文字割合を比べる。|[5行](examples.md#limit-warning)|
