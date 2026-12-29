@@ -53,6 +53,26 @@
 |verifyQ|end|2026-12-29 13:53:04|2026-12-29 19:46:16|21192.333|1,868|8.250|89.918%|
 |verifyG|end|2026-12-29 19:46:19|2026-12-30 05:07:01|33641.845|2,115|10.282|88.626%|
 
+## TUMの検証に必要なファイルだけ取得する
+
+手元に通常のクローンがあれば[検証と復元](#検証と復元)に進む。初めて取得する場合は、次の手順で[必要なファイル](../../../../sparse-tum-closed.txt)に絞れる。PowerShell、Git、Python 3.12で確認した。新しいフォルダー名を使う。
+
+~~~powershell
+git clone --depth 1 --filter=blob:none --no-checkout --branch master https://github.com/TakashiSasaki/SceneGraph.git SceneGraph-tum
+Set-Location -LiteralPath SceneGraph-tum
+git show HEAD:reproduce/sparse-tum-closed.txt | git sparse-checkout set --no-cone --stdin
+git switch --detach HEAD
+git rev-parse HEAD
+~~~
+
+最後の行で表示した版を分析の記録に残す。すでに[軽量手順](../../../../MINIMAL.md)で取得したコピーには、ルートから次の1行で追加できる。
+
+~~~powershell
+git show HEAD:reproduce/sparse-tum-closed.txt | git sparse-checkout add --stdin
+~~~
+
+一覧には検査が参照する `experiments/016/scope_grid/prefix/signals.py` とカタログの3表も含む。[分析基準版](https://github.com/TakashiSasaki/SceneGraph/tree/7c5c7f2739da3b41e129285c20d89f3a86147e4c)で対象を絞って取得し、5テストの通過と全53,424ファイルの照合を確認した。Gitの圧縮済みデータは約36 MiB。使用容量は作業用ファイルやGitの版によって変わる。検出時点のZIPや展開先は別に必要になる。
+
 ## 検証と復元
 
 リポジトリのルートで実行。Python 3.11 以降の標準ライブラリを使う。保存した入力・結果を確認する処理で、実験を起動しない。
@@ -71,5 +91,11 @@ python -B -X utf8 -S reproduce/tum_closeout.py --archives .local/evidence --rest
 ~~~
 
 1行目で検出時点のZIP（約542 MiB）を取得。2行目はその27,255ファイルも含め、全53,424件の試行関連ファイルを確認する。検出時点の履歴は最終版の先頭と照合し、再出力された予測表はタスクIDで4,740件を照合する。3行目は任意。新しいフォルダーに記録した実行ディレクトリの内容を復元する。撮影画像の原本、モデル本体、稼働中のロックファイル、実行器の作業ディレクトリは復元範囲に含めていない。別PCでの再推論には[素材とモデルの準備](../../../../README.md)が必要。
+
+照合だけなら2行目で完了。3行目まで実施すると、試行関連53,424ファイルと実行記録など32ファイルの合計53,456ファイル、869,570,479バイト（約829 MiB）が復元される。実際にディスク上で占める容量は小さなファイルの割り当て単位などにより増える。次のコマンドで復元先の件数と論理サイズを確認できる。
+
+~~~powershell
+Get-ChildItem -LiteralPath .local/tum-verified -File -Recurse -Force | Measure-Object -Property Length -Sum
+~~~
 
 工程の開始、失敗、再開、成功、次の保留は `dispatch.json.gz` の `events` の順。`log` には同じファイルに追記された2回分のログがある。カタログではこれらを `git-tum-472` として扱う。
