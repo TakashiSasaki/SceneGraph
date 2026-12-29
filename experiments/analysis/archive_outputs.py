@@ -1,5 +1,6 @@
 """Validate saved 015/016 attempts against the public ZIPs. Does not run any model."""
 import argparse
+import csv
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 from datetime import datetime
@@ -163,7 +164,35 @@ def attempts(files, root, row, steps):
     require((len(final)+len(open_ids), len(final), totals["timed"], totals["attempt_us"]) ==
             tuple(int(row[x]) for x in ("starts", "ends", "timed_attempts", "attempt_us")),
             "wrong totals " + row["run"] + " " + str(totals) + " " + row["attempt_us"])
-    return final, clocks
+    return final, clocks, open_ids
+
+
+def trial_index(row, entries, pending, gaps, index):
+    """One row per start, including a start without a final event. No imputation."""
+    clocks = {r["attempt"]: r["status"] for r in gaps}
+    def emit_row(first, start, last="", end=None):
+        aid = start["attempt_id"]
+        path = end["log_ref"] if end else ""
+        return dict(run=row["run"], registration_sha256=row["registration_sha256"],
+                    task=start["task_id"], attempt=aid, attempt_no=start["attempt_no"],
+                    retry_of=start.get("retry_of") or "", first=first, last=last, start=start["utc"],
+                    end=end["utc"] if end else "", outcome=end["outcome"] if end else "",
+                    duration_s=end["duration_s"] if end and end["duration_s"] is not None else "",
+                    clock_step=clocks.get(aid, ""), request_sha256=start["request_sha256"], folder=path,
+                    input_sha256=index[path + "/input.json"][0] if end else "",
+                    output_sha256=index[path + "/output.json"][0] if end else "")
+    records = [emit_row(*pair) for pair in entries.values()]
+    records.extend(emit_row(*pair) for pair in pending.values())
+    return sorted(records, key=lambda r: r["first"])
+
+
+def save_index(path, records):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(records[0]), delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+    print("attempt index", len(records))
 
 
 def verify_object(kind, data, item, fingerprint):
@@ -197,7 +226,7 @@ def export_one(destination, registration, pair, records):
             f.write(content)
 
 
-def review(files, packages, root, row, steps, selection=None, destination=None):
+def review(files, packages, root, row, steps, selection=None, destination=None, index_rows=None):
     index = files.index[root]
     manifest = row["config"].rsplit("/", 1)[-1]
     registration = files.fetch(root, manifest)
@@ -211,7 +240,7 @@ def review(files, packages, root, row, steps, selection=None, destination=None):
         fingerprint = digest(canonical(cfg))
     with files.zips[index["tasks.jsonl"][2]].open("sha256/" + index["tasks.jsonl"][0]) as f:
         require(json.loads(f.readline())["config_sha256"] == fingerprint, "task config " + root)
-    final, clocks = attempts(files, root, row, steps)
+    final, clocks, pending = attempts(files, root, row, steps)
     used, selected, totals = set(), [], Counter()
     omitted = Counter()
     remaining = {aid: set(end["output_artifact_ids"]) for aid, (_, _, _, end) in final.items()}
@@ -247,6 +276,8 @@ def review(files, packages, root, row, steps, selection=None, destination=None):
     require(not any(remaining.values()) and totals["request"] == totals["response"] == len(final),
             "incomplete file coverage " + root)
     require(used == {p for p in index if p.startswith("raw/")}, "unreferenced files " + root)
+    if index_rows is not None:
+        index_rows.extend(trial_index(row, final, pending, clocks, index))
     if selection:
         require(selection in final and selected, "not a closed attempt in this registration")
         if destination:
@@ -286,7 +317,7 @@ def validate(receipts, gaps, rows):
     print(len(receipts), {k: sum(int(r[k]) for r in receipts) for k in keys})
 
 
-def run(directory=None, write=False, local_steps=None, run_id=None, attempt=None, destination=None):
+def run(directory=None, write=False, local_steps=None, run_id=None, attempt=None, destination=None, index_to=None):
     trials = [r for r in read(HERE / "runs.tsv") if r["clock"] == "attempt"]
     roots = {r["result"].rsplit("/", 1)[0]: r for r in trials}
     require(len(roots) == len(trials), "ambiguous run folder")
@@ -321,11 +352,12 @@ def run(directory=None, write=False, local_steps=None, run_id=None, attempt=None
     for r, names in locations_by_run.items():
         groups[names][r] = roots[r]
     verified, anomalies = [], []
+    index_rows = [] if index_to else None
     for i, (packages, selection) in enumerate(sorted(groups.items()), 1):
         with ExitStack() as stack:
             files = Files(stack, directory, specs, packages, selection)
             for root, row in sorted(selection.items()):
-                receipt, clocks = review(files, packages, root, row, steps, attempt, destination)
+                receipt, clocks = review(files, packages, root, row, steps, attempt, destination, index_rows)
                 verified.append(receipt)
                 anomalies.extend(clocks)
         if i % 10 == 0:
@@ -336,6 +368,9 @@ def run(directory=None, write=False, local_steps=None, run_id=None, attempt=None
     if run_id:
         require([{k: str(v) for k, v in r.items()} for r in verified] == receipts and
                 [{k: str(v) for k, v in r.items()} for r in anomalies] == gaps, "record mismatch")
+        if index_to:
+            require(len(index_rows) == int(trials[0]["starts"]), "index coverage")
+            save_index(index_to, index_rows)
     else:
         emit("artifacts.tsv", verified, write)
         emit("clock-steps.tsv", anomalies, write)
@@ -346,6 +381,7 @@ if __name__ == "__main__":
     p.add_argument("--archives", type=Path)
     p.add_argument("--github", action="store_true", help="also compare published ZIP metadata over HTTPS")
     p.add_argument("--run", help="run name or registration SHA-256")
+    p.add_argument("--index-to", type=Path, help="new TSV with all starts in one --run")
     p.add_argument("--attempt", help="an ended attempt_id within --run")
     p.add_argument("--copy-to", type=Path, help="new folder for one --attempt")
     p.add_argument("--write", action="store_true", help="maintainer: regenerate both receipts")
@@ -357,8 +393,10 @@ if __name__ == "__main__":
         p.error("--steps is only used to build the first receipt")
     if a.attempt and not (a.run and a.archives):
         p.error("--attempt requires --run and --archives")
+    if a.index_to and (not a.run or not a.archives or a.index_to.exists() or a.index_to == a.copy_to):
+        p.error("--index-to needs --archives, one --run and a new file")
     if a.copy_to and (not a.attempt or a.copy_to.exists()):
         p.error("--copy-to needs --attempt and a new directory")
     if a.github:
         remote_check(table("packages"), public_releases())
-    run(a.archives, a.write, a.steps, a.run, a.attempt, a.copy_to)
+    run(a.archives, a.write, a.steps, a.run, a.attempt, a.copy_to, a.index_to)

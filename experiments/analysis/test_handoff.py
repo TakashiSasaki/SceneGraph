@@ -14,6 +14,23 @@ read = audit.read
 
 
 class EvidenceChecks(unittest.TestCase):
+    def test_attempt_index_does_not_fill_missing_times(self):
+        import archive_outputs as ar
+        row = dict(run="demo", registration_sha256="pin")
+        start = dict(attempt_id="a", attempt_no=1, task_id="one", request_sha256="req", utc="start")
+        end = dict(utc="stop", duration_s=None, outcome="interrupted", log_ref="raw/a")
+        first = dict(start, attempt_id="b", task_id="two")
+        second = dict(start, attempt_id="c", attempt_no=2, retry_of="a")
+        results = {"a": (1, start, 2, end),
+                   "c": (3, second, 5, dict(end, outcome="ok", duration_s=0.0, log_ref="raw/c"))}
+        files = {"raw/" + a + "/" + name + ".json": (name + a,) for a in "ac" for name in ("input", "output")}
+        items = ar.trial_index(row, results, {"b": (4, first)}, [], files)
+        self.assertEqual([r["attempt"] for r in items], ["a", "c", "b"])
+        self.assertEqual([r["duration_s"] for r in items], ["", 0.0, ""])
+        self.assertEqual([r["output_sha256"] for r in items], ["outputa", "outputc", ""])
+        self.assertEqual(items[1]["retry_of"], "a")
+        self.assertFalse(items[2]["end"] or items[2]["outcome"])
+
     def test_archived_outputs(self):
         import archive_outputs as ar
         with redirect_stdout(io.StringIO()):

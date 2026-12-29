@@ -69,6 +69,19 @@ python -B -X utf8 -S experiments/analysis/archive_outputs.py --archives .local/e
 python -B -X utf8 -S experiments/analysis/archive_outputs.py --archives .local/evidence
 ~~~
 
+### 任意のタスクを探す
+
+実行名が分かる場合は、次の手順で選んだ設定の全試行をTSVにしてから、タスクIDで検索できる。出力先は新しいファイルを指定する。1行は開始1回で、再試行の前後は別の行になる。
+
+~~~powershell
+python -B -X utf8 -S experiments/analysis/archive_outputs.py --archives .local/evidence --run repetition-g-v1 --index-to .local/trials.tsv
+Import-Csv -LiteralPath .local/trials.tsv -Delimiter ([char]9) -Encoding UTF8 |
+    Where-Object { $_.task -eq 'brief/0/ego_7115c084e3af_00000000' } |
+    Select-Object task,attempt,retry_of,outcome,duration_s,clock_step,first,last
+~~~
+
+`first` と `last` は対応する `attempts.jsonl` の開始・終了の行番号（1始まり）。`attempt` を上の `--attempt` に渡して原本を抽出する。開始だけの行は `end` ・ `outcome` ・ `duration_s` が空になる。中断して計時できなかった行でも `duration_s` は空。実測の0秒とは区別する。試行を開始しなかった論理タスクはこの一覧に含まれない。
+
 ### 配布時に省いた入力の復元
 
 元の画像から作れる切り抜きと送信データは一部を省いてある。下記の2設定に限り、`trial.json` に照合値はあるが、`--copy-to` 単独で取り出せないファイルがある。推論や応答を生成し直さずに検査できる。
