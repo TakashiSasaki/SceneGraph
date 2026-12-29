@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 3778ef81](https://github.com/TakashiSasaki/SceneGraph/tree/3778ef81461b973e8a2444ed6f1e7ef986e6ddb5)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 b42ad121](https://github.com/TakashiSasaki/SceneGraph/tree/b42ad1218114b8dcdfc3ba9fd6a35e246f13fb07)
 
-報告・計画・追試の文書441件から940表、本文6,267行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書441件から940表、本文6,268行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -18,7 +18,7 @@ python -X utf8 catalog/query.py --report test-L13
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
 |[完了した範囲と速報](series/experiments.md#status)|6|40|8場面で、次に何を試すか ／ 開始時の工程表 ほか|
-|[調べ終えた問いと残る検証](series/experiments.md#roadmap)|15|97|当初の要望と実績 ／ 実行順と終了条件 ほか|
+|[調べ終えた問いと残る検証](series/experiments.md#roadmap)|15|98|当初の要望と実績 ／ 実行順と終了条件 ほか|
 
 <a id="r-001"></a>
 

@@ -250,7 +250,7 @@
 
 |実験と関連資料|最初の参照先|項目|文書|Gitファイル|
 |---|---|---:|---:|---:|
-|[全体](series/experiments.md)|[完了した範囲と速報](../experiments/PROGRESS.md)|2|11|35|
+|[全体](series/experiments.md)|[完了した範囲と速報](../experiments/PROGRESS.md)|2|11|39|
 |[実験001](series/001.md)|[Qwen 2B・4B、RelTR、PGSG、DINO の出発点](../experiments/001/RESULTS.md)|1|7|387|
 |[実験002](series/002.md)|[有効な出力を形式判定で落としていないか](../experiments/002/FAILURE_ANALYSIS.md)|1|3|61|
 |[実験003](series/003.md)|[実写40枚で物体と有向関係を照合する基準](../experiments/003/RESULTS.md)|1|4|413|
@@ -271,6 +271,6 @@
 
 ## 収録範囲
 
-[収録した版 3778ef81](https://github.com/TakashiSasaki/SceneGraph/tree/3778ef81461b973e8a2444ed6f1e7ef986e6ddb5) の `experiments/` と `reproduce/` の全 33,241 ファイル、うち 643 文書。[分析用の表・資料](tables.tsv)は 1374 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 b42ad121](https://github.com/TakashiSasaki/SceneGraph/tree/b42ad1218114b8dcdfc3ba9fd6a35e246f13fb07) の `experiments/` と `reproduce/` の全 33,245 ファイル、うち 643 文書。[分析用の表・資料](tables.tsv)は 1378 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。
