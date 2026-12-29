@@ -11,7 +11,15 @@ from queue_capture import DEST,require,sha
 
 PLAN="experiments/development-01.txt"
 DISPATCH="experiments/dispatch.py"
-NEEDED={PLAN,DISPATCH}
+TUM_FINAL="reproduce/inventory/direct-replies/tum/closed/dispatch.json.gz"
+TUM_SUMMARY=TUM_FINAL.replace("dispatch.json.gz","summary.json.gz")
+NEEDED={PLAN,DISPATCH,TUM_FINAL,TUM_SUMMARY}
+
+
+def final_tum(runs):
+    row,=[r for r in runs if r["latest"] and r["path"]=="experiments/016/runs/tum-k2-v1/summary.json"]
+    return row
+
 PATTERN=re.compile(r"dispatch-(?:(\d+)-)?(\d+)")
 EMPTY="-"
 
@@ -75,6 +83,25 @@ def observations(proof,assets,indices):
         require(all(p in used or package=="dispatch-349" and p.startswith(prefix+"014-") and
                     p.endswith(".log") for p in paths),"unexplained extra log")
         previous=last
+
+
+def final_records(payload,plan):
+    """The last command and pause were archived directly in Git, after the ZIP series."""
+    saved=json.loads(payload)
+    for name in ("events","log"):
+        require(sha(saved[name].encode("utf8"))==saved[name+"_sha256"],"different TUM "+name)
+    events=[json.loads(line) for line in saved["events"].splitlines()]
+    require([e["event"] for e in events]==["start","error","start","done","paused"],
+            "missing TUM restart or pause")
+    for i,e in enumerate(events,1):
+        pause=e["event"]=="paused"
+        r=plan[472 if pause else 471]
+        require(classify(e,r)=="exact","TUM event differs from planned command")
+        log=None
+        if not pause:
+            require(e["log"]==saved["log_name"]=="471-"+e["key"][:10]+".log","wrong TUM log")
+            log=(e["log"],saved["log_sha256"],len(saved["log"].encode("utf8")))
+        yield "git-tum-472",i,e,log
 
 
 def calendar(iso):
@@ -158,9 +185,10 @@ def collect(blobs,source,assets,questions,studies):
     require(len(plan)==len({r["dispatch_sha256"] for r in plan})==len({r["command"] for r in plan}),"duplicate jobs")
     proof=json.loads(gzip.decompress(DEST.read_bytes()))
     idx={r["package"]:r for r in source("archive_indices")}
-    history,notes=attempts(observations(proof,assets,idx),plan)
+    records=list(observations(proof,assets,idx))+list(final_records(blobs[TUM_FINAL],plan))
+    history,notes=attempts(records,plan)
     successful={r["number"]:r for r in history if r["event"]=="done"}
-    require(len(successful)==max(part_range(k)[1]for k in proof),"unaccounted range")
+    require(len(successful)==max(part_range(k)[1]for k in proof)+1,"unaccounted range")
     errors=Counter(r["number"] for r in history if r["event"]=="error" and r["match"]=="exact")
     queue=[]
     groups=defaultdict(list)
@@ -200,7 +228,7 @@ def page(d,studies,clean,study_link):
            "[問いから探す](questions.md) ｜ [結果カタログ](README.md) ｜ [実行元の予定表](../"+PLAN+") ｜ "
            "[工程ごとの完了記録](queue.tsv) ｜ [目的別集計](queue-groups.tsv) ｜ "
            "[開始と終了](queue-attempts.tsv) ｜ [一時停止など](queue-events.tsv)","",
-           f"**予定{len(queue):,}工程のうち、公開ZIPで完了を確認したのは{done:,}工程です。** "
+           f"**予定{len(queue):,}工程のうち、公開ZIPとGitで完了を確認したのは{done:,}工程です。** "
            f"最後に収録した終了は{when:%Y年%m月%d日 %H時%M分} JST。"
            "実験015・016の共通実行リストだけが対象です。001〜014、単独実行、集計後の追試は[全体の索引](README.md#series)を参照してください。","",
            f"{len(groups)}分類のうち{sum(not g['unpublished']for g in groups)}分類は全工程、"
@@ -209,18 +237,13 @@ def page(d,studies,clean,study_link):
            f"失敗した{len(errors)}回は{failed_s/60:,.1f}分です。"
            "停止中の時間や処理の切り替えを除き、モデル読み込み・推論・採点・照合を含みます。GPUの稼働時間とは区別します。","",
            "|対象|予定|完了記録あり|完了記録なし|完了分の時間|","|---|---:|---:|---:|---:|"]
-    for row in queue:
-        if row["command"] == "recognize tum-k2-v1 tum all Q G verifyQ verifyG" and row["package"] == EMPTY:
-            part = next(q for q in d["questions"] if q["id"]=="tum-q-new")
-            paired = next(q for q in d["questions"] if q["id"]=="tum-both-graphs")
-            lines[6:6] = [f"**工程{row['number']}で先に読める結果**　" + clean(part["point"]) +
-                          " [Qwenの直接生成](questions.md#tum-q-new)と[同じ時刻のDINOの枠](questions.md#tum-q-align)を"
-                          "収録単位で公開しています。", "",
-                          "**同じコマでの比較**　" + clean(paired["point"]) +
-                          " [QwenとGemmaの直接生成](questions.md#tum-both-graphs) ／ "
-                          "[打ち切りと形式不正](questions.md#tum-both-end) ／ "
-                          "[同じ写真で起きた2種類の反復](questions.md#tum-both-same)。"
-                          "候補の再判定を含む工程全体の完了は実行記録で別に確認します。", ""]
+    lines[6:6] = ["**今回の区切り**　[工程472の記録](../reproduce/inventory/direct-replies/tum/closed/README.md)でTUMの再判定まで終了しました。"
+                  f"次の工程に入る前に停止し、残り{len(queue)-done:,}工程は保留としました。"
+                  "全工程の消化を分析の前提にしません。"
+                  " [直接生成の比較](questions.md#tum-both-graphs) ／ [再判定と未送信](../reproduce/inventory/direct-replies/tum/rechecks/README.md)","",
+                  "**中断を含む時間**　工程472はQwenの直接生成を終え、Gemmaの開始時に空き容量の検査で中断しました。"
+                  "このため、下記の失敗時間にも採用した出力の生成時間が含まれます。"
+                  "再開後の成功分だけでは工程全体の負荷を表せません。",""]
     for series in ("015","016"):
         entries=[r for r in queue if r["series"]==series]
         ready=[r for r in entries if r["package"]!=EMPTY]
@@ -228,8 +251,8 @@ def page(d,studies,clean,study_link):
         lines.append(f"|実験{series}|{len(entries):,}|{len(ready):,}|{len(entries)-len(ready):,}|{seconds/3600:,.2f}時間|")
     lines.extend(["","- **完了記録あり**　開始と終了が同じコマンド、実行キー、プロセス、ログ名に対応し、終了値が0の工程です。"
                   "認識が成功した数や正解数は各結果表で調べます。",
-                  "- **完了記録なし**　収録時点では終了を裏付けるログを公開していません。実行中の処理やすでに一部の結果がある処理も含みます。"
-                  "進行中の様子は[進捗の末尾](../experiments/PROGRESS.md)に残しています。",
+                  "- **完了記録なし**　収録時点では終了を裏付けるログを公開していません。別の工程や単独の実行ですでに一部の結果がある場合もあります。"
+                  "停止前後の記録は[進捗の末尾](../experiments/PROGRESS.md)に残しています。",
                   "- **分析の入口**　関連する問いと資料を案内します。個々の行がリンク先の表を直接生成したとは限りません。"
                   "複数回の集計・検算、同じ画像を使う条件を独立した評価標本に数えないでください。",
                   "- **工程番号**　先頭が1です。ログ名の先頭は0です。同じ番号が過去の別の計画にも使われます。"

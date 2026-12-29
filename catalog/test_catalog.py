@@ -74,6 +74,30 @@ class Catalog(unittest.TestCase):
             self.assertIn("(questions.md#tum-both-end)",doc)
             self.assertIn("(questions.md#tum-both-same)",doc)
 
+    def test_tum_final_and_pause(self):
+        import queue_index as qi
+        plan=self.d["queue"]
+        self.assertEqual([a["event"] for a in self.d["queue_attempts"] if a["number"]==472],
+                         ["error","done"])
+        self.assertEqual(plan[471]["errors_same_key"],1)
+        self.assertEqual(plan[471]["package"],"git-tum-472")
+        last = qi.final_tum(self.d["runs"])
+        final = gzip.decompress(git("cat-file","blob",self.rev+":"+qi.TUM_SUMMARY))
+        self.assertEqual(qi.sha(final), last["evidence_sha256"])
+        self.assertIn("[Gitで公開済み]",self.out["versions.md"].decode())
+        self.assertEqual(json.loads(final)["attempt_ends"],19388)
+        stop=self.d["queue_events"][-1]
+        self.assertEqual((stop["event"],stop["line"],stop["dispatch_sha256"]),
+                         ("paused",5,plan[472]["dispatch_sha256"]))
+        self.assertTrue(all(r["package"]=="-" for r in plan[472:]))
+        proof=json.loads(gzip.decompress(git("cat-file","blob",self.rev+":"+qi.TUM_FINAL)))
+        with self.assertRaises(ValueError):
+            list(qi.final_records(json.dumps(dict(proof,log=proof["log"]+"x")),plan))
+        changed=proof["events"].replace("verifyG","verifyX")
+        proof.update(events=changed,events_sha256=qi.sha(changed.encode()))
+        with self.assertRaises(ValueError):
+            list(qi.final_records(json.dumps(proof),plan))
+
     def test_dispatch_wrong_job(self):
         import queue_index as qi
         r=self.d["queue"][0]

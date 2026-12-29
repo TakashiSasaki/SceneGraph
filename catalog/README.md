@@ -121,8 +121,8 @@
 |[Gemmaの直接生成が止まったコマで、DINO併用後に関係は残るか](questions.md#tum-verified-gemma-cut)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|Gemmaで直接生成が打ち切られたのは89枚。DINOの枠だけを候補として使うR3は、このうち89枚を再判定し、物体を残せたのは88枚、関係を残せたのは87枚。|
 |[Gemmaの再判定でも出力上限と文脈枠のどちらかに達するか](questions.md#tum-verified-gemma-limits)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|Gemmaの再判定4方式、計4,740件のうち実送信は2,115件。打ち切りは1件で、出力上限のみ1件、文脈枠のみ0件、両方0件。|
 |[直接生成からGemmaで再判定したとき、関係が出るようになった枚数と出なくなった枚数は](questions.md#tum-verified-gemma-delta)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|GemmaでDINOの枠から再判定したR3は、直接生成にない関係出力を464枚で得た。逆に、直接生成だけに関係があるのは32枚。|
-|[Gemmaで両方式とも実行できたコマだけを比較するとどうなるか](questions.md#tum-verified-gemma-joint)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|GemmaでR3とR4の双方に送信した640枚のうち、関係を残したのはR3で606枚、R4で619枚。送信内容が同じ0件で、本文も一致したのは0件。|
-|[Gemmaの再判定で複数の関係を順に繰り返す例はどれだけあるか](questions.md#tum-verified-gemma-cycles)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|打ち切り1件のうち、同一関係の8回連続で0件、複数の関係を単位とした繰り返しも含めると0件で8周を検出。受理した2054件では3周を1件、8周を0件で検出しました。|
+|[Gemmaで両方式とも実行できたコマだけを比較するとどうなるか](questions.md#tum-verified-gemma-joint)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|GemmaでR3とR4の双方に送信した640枚のうち、関係を残したのはR3で606枚、R4で619枚。送信内容が同一の組はなく、同一要求での本文一致率は計算できません。|
+|[Gemmaの再判定で複数の関係を順に繰り返す例はどれだけあるか](questions.md#tum-verified-gemma-cycles)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|打ち切り1件では、単一の関係でも複数の関係の組でも8周の反復は検出されませんでした。受理した2,054件では3周以上の反復が1件あり、8周に達したものはありません。|
 |[同じ方式と同じ実写で再判定したときのQwenとGemmaの違いは](questions.md#tum-verified-gemma-models)|[追試・追加分析 同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](../reproduce/inventory/direct-replies/tum/RESULTS.md) ／ [原表・資料](../reproduce/inventory/direct-replies/tum/paired/through-6/summary.tsv)|DINOの枠を使うR3では、両方に送れた1185枚で、両方に関係があるもの905枚、Qwenだけ72枚、Gemmaだけ152枚。|
 |[Qwenが机の映像で出力上限に達したのは、文脈が短かったからか、反復したからか](questions.md#limit-current)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|TUMの先頭329枚でグラフ318件が4,096トークンに到達。全件で文脈枠が3,658トークン残り、最後に完成した37件は同じ自己関係だった。|
 |[出力の枠が短いとき、文脈を使い切ったとき、文字列を繰り返したときをどう区別するか](questions.md#limit-context)|[追試・追加分析 生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](../reproduce/inventory/generation-stops/README.md) ／ [原表・資料](../reproduce/inventory/generation-stops/through-6/overall.tsv)|合成図でQwenの候補再判定が途中で止まった21件は文脈枠9件と出力上限12件。後者のうち9件は異なる物体IDが41〜54個あり、関係の重複がなかった。Gemmaでは関係の重複がなくても文字列が反復した例があった。|
@@ -273,10 +273,10 @@
 |[実験014](series/014.md)|[Qwen と Gemma で記述・抽出・直接判定を分担](../experiments/014/RESULTS_v2.md)|2|4|10,465|
 |[実験015](series/015.md)|[静止画36条件と追加試験の読み方](../experiments/015/RESULTS.md)|26|82|651|
 |[実験016](series/016.md)|[連続撮影から物品・時刻・収納先を探す](../experiments/016/RESULTS.md)|95|350|4,722|
-|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|76|159|1,816|
+|[追試・追加分析](series/reproduce.md)|[取得する ZIP と最小構成を選ぶ](../reproduce/ARCHIVES.md)|76|160|1,858|
 
 ## 収録範囲
 
-[収録した版 eba7e860](https://github.com/TakashiSasaki/SceneGraph/tree/eba7e8605ad6c717c6a7593cf975a94c612e0876) の `experiments/` と `reproduce/` の全 33,363 ファイル、うち 643 文書。[分析用の表・資料](tables.tsv)は 1496 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
+[収録した版 f549e1e5](https://github.com/TakashiSasaki/SceneGraph/tree/f549e1e5eb74e004cea8559a1f2e4c5aec4556a8) の `experiments/` と `reproduce/` の全 33,405 ファイル、うち 644 文書。[分析用の表・資料](tables.tsv)は 1503 件です。公開データは [188 個の ZIP](packages.tsv) と、[実行集計の所在](runs.tsv)を照合しています。
 
 これは指定版の索引です。進行中の実験は実行ファイルが存在しても採点が終わっているとは限りません。条件台帳は[過去の固定版](../reproduce/inventory/README.md)を保持し、[実行記録の版](versions.md)で同じ設定の時点差、手元の集計、公開済みの別形式の履歴を区別します。解析の再現には [収録方法と検算](METHOD.md) を参照してください。

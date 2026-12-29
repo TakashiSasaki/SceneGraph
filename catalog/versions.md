@@ -8,11 +8,13 @@
 
 登録ファイルと共通集計が両方とも同じ場合、配布先が違っても1件です。[ZIP別の収録先](src/archive_runs.tsv)はすべて残し、実行一覧では小さいZIPを先に案内します。例えば家庭用品の反復24件は最初の台帳と個別の配布版で同じ試行です。
 
+**TUMの最終記録**　`tum-k2-v1` のZIPは検出と後処理の10,665件を収録しています。[工程472の追加ファイル](../reproduce/inventory/direct-replies/tum/closed/README.md)はGitで配布しており、8,723件の追加試行と5,497件の未送信を確認できます。両方で同じ設定です。
+
 ## 同じ設定を何度か収録したもの
 
 一番右は記録を収録したZIPです。復元できる範囲はその時点までで、追試に画像など別のZIPを使う場合があります。件数は各時点の共通集計に残った未終了タスクです。対象を絞った実験では使わない段階が残るため、未終了タスクと今後の実行予定は一致しません。
 
-|実行名|古い時点からの未終了数|最後の記録日時（UTC）|最後の記録の公開状況|最も新しい公開版|
+|実行名|古い時点からの未終了数|最後の記録日時（UTC）|最後の記録の公開状況|最新の配布ZIP|
 |---|---|---|---|---|
 |`box-anchor-v1`|64 → 0|2026-12-26 18:34:47|公開済み|[016-snapshot-box-anchor-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-pilots-20261227)|
 |`box-k2-v1`|720 → 0|2026-12-27 03:06:48|公開済み|[016-snapshot-box-k2-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-box-history-20261227)|
@@ -28,11 +30,11 @@
 |`extra-views-v1`|648 → 432 → 0|2026-12-27 19:53:35|公開済み|[016-final-extra-views-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-rechecks-20261228)|
 |`public-v1`|356 → 224 → 0|2026-12-27 03:41:42|公開済み|[016-final-public-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-refined-stills-20261227)|
 |`render-v1`|1586 → 1048 → 0|2026-12-27 19:15:53|公開済み|[016-final-render-v1](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-render-rechecks-20261228)|
-|`tum-k2-v1`|14220 → 0|2026-12-29 20:07:04|手元の集計|[k2-detector-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-k2-detection-20261227)|
+|`tum-k2-v1`|14220 → 0|2026-12-29 20:07:04|[Gitで公開済み](../reproduce/inventory/direct-replies/tum/closed/README.md)|[k2-detector-tum](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-k2-detection-20261227)|
 
 ## 共通集計がない場合の読み方
 
-タスク履歴では各IDの最終状態を使い、完了時の応答状態と選択された試行を突き合わせました。抜粋はタスク履歴のみの照合です。元の44件すべての生応答を配布しているわけではありません。結果の数値を読む際は、正しさを示す指標と処理状態を区別してください。
+タスク履歴では各IDの最終状態を使い、完了時の応答状態と選択された試行を突き合わせました。抜粋の `first-retry-source` は6件の応答を含みます。対応する44試行全体は `016-frame-first` で確認できます。後者には44件の入力・処理済み結果と35件のHTTP応答があり、残り9件はモデルに送らない演算です。結果の数値を読む際は、正しさを示す指標と処理状態を区別してください。
 
 |履歴|配布ZIP|全タスク|完了|正常出力|失敗出力|未終了|
 |---|---|---:|---:|---:|---:|---:|

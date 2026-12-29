@@ -252,11 +252,14 @@ def version_page(d):
              "登録ファイルと共通集計が両方とも同じ場合、配布先が違っても1件です。"
              "[ZIP別の収録先](src/archive_runs.tsv)はすべて残し、実行一覧では小さいZIPを先に案内します。"
              "例えば家庭用品の反復24件は最初の台帳と個別の配布版で同じ試行です。", "",
+             "**TUMの最終記録**　`tum-k2-v1` のZIPは検出と後処理の10,665件を収録しています。"
+             "[工程472の追加ファイル](../reproduce/inventory/direct-replies/tum/closed/README.md)はGitで配布しており、"
+             "8,723件の追加試行と5,497件の未送信を確認できます。両方で同じ設定です。", "",
              "## 同じ設定を何度か収録したもの", "",
              "一番右は記録を収録したZIPです。復元できる範囲はその時点までで、追試に画像など別のZIPを使う場合があります。"
              "件数は各時点の共通集計に残った未終了タスクです。対象を絞った実験では使わない段階が残るため、"
              "未終了タスクと今後の実行予定は一致しません。", "",
-             "|実行名|古い時点からの未終了数|最後の記録日時（UTC）|最後の記録の公開状況|最も新しい公開版|",
+             "|実行名|古い時点からの未終了数|最後の記録日時（UTC）|最後の記録の公開状況|最新の配布ZIP|",
              "|---|---|---|---|---|"]
     for x in sorted(repeated,key=lambda r:r["path"]):
         entries = sorted((r for r in runs if r["registration_sha256"]==x["registration_sha256"]),
@@ -264,10 +267,13 @@ def version_page(d):
         name = x["path"].split("/")[-2]
         counts = " → ".join(r["open"] for r in entries)
         state = "公開済み" if x["archive"]!="-" else "手元の集計"
+        if x is queue_index.final_tum(runs):
+            state = "[Gitで公開済み](../reproduce/inventory/direct-replies/tum/closed/README.md)"
         lines.append(f"|`{name}`|{counts}|{x['utc'][:19].replace('T',' ')}|{state}|{pack(x['newest_archive'])}|")
     lines += ["", "## 共通集計がない場合の読み方", "",
               "タスク履歴では各IDの最終状態を使い、完了時の応答状態と選択された試行を突き合わせました。"
-              "抜粋はタスク履歴のみの照合です。元の44件すべての生応答を配布しているわけではありません。"
+              "抜粋の `first-retry-source` は6件の応答を含みます。対応する44試行全体は `016-frame-first` で確認できます。"
+              "後者には44件の入力・処理済み結果と35件のHTTP応答があり、残り9件はモデルに送らない演算です。"
               "結果の数値を読む際は、正しさを示す指標と処理状態を区別してください。", "",
               "|履歴|配布ZIP|全タスク|完了|正常出力|失敗出力|未終了|",
               "|---|---|---:|---:|---:|---:|---:|"]
@@ -1031,6 +1037,7 @@ def generate(d):
                  "early", "descriptions", "scores", "missing_sources", "pair_counts",
                  "record_images", "record_files", "server_gaps", "inventory_answers", "inventory_summary", "inventory_items",
                  "inventory_methods","inventory_questions","opaque","opaque_summary", *graph_sets)}
+    view["finalTum"] = queue_index.final_tum(d["runs"])["sha256"]
     view["servers"] = server_index.browser(d["servers"])
     view.update(exampleCells=examples.for_browser(d['example_rows']),
                 reportCells=report_tables.by_table(d["report_rows"]), scenes=SCENES, kinds=KINDS, subsets=SUBSETS, labels=LABELS, github=GITHUB,

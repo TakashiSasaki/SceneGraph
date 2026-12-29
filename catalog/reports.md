@@ -1,8 +1,8 @@
 # 報告の中の表を探す
 
-[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 eba7e860](https://github.com/TakashiSasaki/SceneGraph/tree/eba7e8605ad6c717c6a7593cf975a94c612e0876)
+[問い別](questions.md) ｜ [結果から探す](observations.md) ｜ [列名と原文の行番号](reports.tsv) ｜ [行データ](report-rows.tsv.gz) ｜ [抽出方法](METHOD.md) ｜ [収録した版 f549e1e5](https://github.com/TakashiSasaki/SceneGraph/tree/f549e1e5eb74e004cea8559a1f2e4c5aec4556a8)
 
-報告・計画・追試の文書441件から945表、本文6,287行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
+報告・計画・追試の文書442件から949表、本文6,314行を収録。このページで資料を選ぶと、その資料内の見出しと表のIDを確認できます。検索版の「報告の表」では列名やセル内の語でも絞り込み、表単位で保存できます。
 
 予定、条件の説明、過去の途中経過、表の再掲も含みます。原文で分母と時点を確認してください。
 
@@ -18,7 +18,7 @@ python -X utf8 catalog/query.py --report test-L13
 |分析資料|表数|行数|主な見出し|
 |---|---:|---:|---|
 |[完了した範囲と速報](series/experiments.md#status)|6|40|8場面で、次に何を試すか ／ 開始時の工程表 ほか|
-|[調べ終えた問いと残る検証](series/experiments.md#roadmap)|15|99|当初の要望と実績 ／ 実行順と終了条件 ほか|
+|[調べ終えた問いと残る検証](series/experiments.md#roadmap)|16|102|当初の要望と実績 ／ 実行順と終了条件 ほか|
 
 <a id="r-001"></a>
 
@@ -343,5 +343,5 @@ python -X utf8 catalog/query.py --report test-L13
 |[異なる写真で同じ応答を返した場合と、同じ要求を繰り返した場合を調べる](series/reproduce.md#direct-replies)|3|16|何を知るには何を使うか ／ 同じ755枚で比較する ほか|
 |[生成が途中で止まる理由を、出力上限・文脈枠・本文の反復から調べる](series/reproduce.md#gen-limits)|17|83|固定する区切り ／ 同じ長さで停止した記録を見分ける ほか|
 |[TUMでQwenの説明文とグラフをDINO標準とコマごとに比べる](series/reproduce.md#tum-direct-q)|2|11|画像で確認する ／ 分析の入口|
-|[同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](series/reproduce.md#tum-pair)|22|84|予備実験6枚で実際に再判定した結果 ／ 連番や同じ単語が続く場合 ほか|
+|[同じコマでQwen・Gemmaの直接生成とDINO標準の検出を比べる](series/reproduce.md#tum-pair)|25|108|予備実験6枚で実際に再判定した結果 ／ 連番や同じ単語が続く場合 ほか|
 |[生成上限を延ばした実験014と016の同一入力を照合する](series/reproduce.md#cap-extension)|2|8|上限を実際に延ばしたら、回答はどう変わったか ／ 016 回答を完了できた例|

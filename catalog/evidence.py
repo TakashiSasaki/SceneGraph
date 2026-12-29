@@ -473,6 +473,9 @@ def make(rev, fetch=False):
     check(all(x["study"] in studies for x in csets), "unknown cohort study")
     assets = json.loads(blobs["reproduce/assets.json"])
     runs, packages, extra_records = run_data(assets, studies)
+    final = queue_index.final_tum(runs)
+    check(queue_index.sha(blobs[queue_index.TUM_SUMMARY]) == final["sha256"] == final["evidence_sha256"],
+          "TUM summary in Git differs from the latest registration")
     conditions = read_tsv(blobs[LEDGER])
     check(all(c["evidence"] in files for c in conditions), "missing ledger")
     check(Counter(c["experiment"] for c in conditions) == {"015": 717, "016": 501}, "check historical ledger")
