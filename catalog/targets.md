@@ -28,7 +28,7 @@
 
 ## 映像から見える物品を拾えるか
 
-**暫定目標　95%以上**　原映像で判別できる個体と所在区間の組を分母にする。区間内の同じコマで種別が正しく、枠のIoUが0.5以上になった組を一度だけ数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L61) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L57)
+**暫定目標　95%以上**　原映像で判別できる個体と所在区間の組を分母にする。区間内の同じコマで種別が正しく、枠のIoUが0.5以上になった組を一度だけ数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L61) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L57)
 
 **最初に開く表**　[全体と8場面](examples.md#series-recall)　合成図の388区間で保存枚数、位置の一致、同じ検出名への偏りを調べる。次に実写で同じ物品の時刻、枠、種類を照合する。
 
@@ -50,7 +50,7 @@ python -X utf8 catalog/query.py --example series-recall
 
 ## 最初の案内だけで所在と時刻が分かるか
 
-**暫定目標　90%以上**　回答可能な単一対象の所在・時刻問が分母。1位が正しい個体を指し、指定時点の経路と根拠区間もすべて合った問を数える。棄権と欠測を分母に残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L58)
+**暫定目標　90%以上**　回答可能な単一対象の所在・時刻問が分母。1位が正しい個体を指し、指定時点の経路と根拠区間もすべて合った問を数える。棄権と欠測を分母に残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L58)
 
 **最初に開く表**　[実写の所在16問での候補数](examples.md#guide)　静止画で物品、直接の親、経路を順に照合する。次に動画で最終観測区間への命中と原画への移動を点検する。
 
@@ -72,7 +72,7 @@ python -X utf8 catalog/query.py --example guide
 
 ## 3候補を確認すれば正解に着けるか
 
-**暫定目標　95%以上**　Top 1と同じ全設問を使う。同一個体・時区間・経路の別コマを重複排除した上で、3位までに個体・経路・根拠区間が同時に合う問を数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L59)
+**暫定目標　95%以上**　Top 1と同じ全設問を使う。同一個体・時区間・経路の別コマを重複排除した上で、3位までに個体・経路・根拠区間が同時に合う問を数える。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L63) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L59)
 
 **最初に開く表**　[同じ写真と日本語の質問を使ったDINO 11条件](examples.md#rank-photo)　1位、上位3件、全順位のどこかで正例枠に届いた問を比較する。候補自体の欠落と、同点や重複による順位の差を分ける。
 
@@ -94,7 +94,7 @@ python -X utf8 catalog/query.py --example rank-photo
 
 ## 箱や棚の直下の物品を列挙できるか
 
-**暫定目標　90%以上**　指定収納先の直下の物品集合を照合する。正しく含めた件数をTP、余分をFP、漏れをFNとして F1 = 2TP / (2TP + FP + FN)。空集合同士の一致は別に示す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L60)
+**暫定目標　90%以上**　指定収納先の直下の物品集合を照合する。正しく含めた件数をTP、余分をFP、漏れをFNとして F1 = 2TP / (2TP + FP + FN)。空集合同士の一致は別に示す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L60)
 
 **最初に開く表**　[指定した収納先の直下を尋ねる10問。各26方式](examples.md#contents)　一覧を作れたかを確認し、物品と親の両方に枠があるときの逆向き、誤接続、未接続を物品別に調べる。
 
@@ -116,7 +116,7 @@ python -X utf8 catalog/query.py --example contents
 
 ## 内箱や袋をたどって中身を漏れなく列挙できるか
 
-**暫定目標　90%以上**　収納先から下位の容器を再帰的にたどった対象物品の集合を照合する。直接と同じ式でF1を別に計算し、重複物品と空集合同士を分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L60)
+**暫定目標　90%以上**　収納先から下位の容器を再帰的にたどった対象物品の集合を照合する。直接と同じ式でF1を別に計算し、重複物品と空集合同士を分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L60)
 
 **最初に開く表**　[関係の種類と判定モデル](examples.md#nested)　合成の多段収納で親子の辺、2段経路、探索方向の順に見る。枠、品名、向きのどこで途切れるかを調べる。
 
@@ -138,7 +138,7 @@ python -X utf8 catalog/query.py --example nested
 
 ## 所在を断定した案内に誤りはどれだけあるか
 
-**暫定目標　2%以下**　所在を断定した回答が分母。個体、所在、時刻の一つ以上を誤った回答を一度だけ数える。断定が0件なら率は算出できない。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L61)
+**暫定目標　2%以下**　所在を断定した回答が分母。個体、所在、時刻の一つ以上を誤った回答を一度だけ数える。断定が0件なら率は算出できない。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L61)
 
 **最初に開く表**　[実写の所在16問での候補数](examples.md#guide)　実写の所在問で回答を控えた件数と誤った経路を確認し、不在問と証拠不足問も別に調べる。回答率と併読する。
 
@@ -160,7 +160,7 @@ python -X utf8 catalog/query.py --example guide
 
 ## どれだけの質問に回答できたか
 
-**併記する指標　設定なし**　対象とする質問群の全問に対し、回答した問の割合を示す。回答可能、不明、不在を分け、保留、候補のみ、欠測、処理失敗の件数も残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L63)
+**併記する指標　設定なし**　対象とする質問群の全問に対し、回答した問の割合を示す。回答可能、不明、不在を分け、保留、候補のみ、欠測、処理失敗の件数も残す。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L63)
 
 **最初に開く表**　[実写の所在16問での候補数](examples.md#guide)　1候補と複数候補にしたときの表示件数を比べる。次に収納一覧でグラフの失敗、収納先の見落とし、空の回答を切り分ける。
 
@@ -182,7 +182,7 @@ python -X utf8 catalog/query.py --example guide
 
 ## 見えない中身や根拠の弱い所在を断定していないか
 
-**併記する指標　設定なし**　証拠が足りず答えを決められない問が分母。その中で具体的な答えを断定した問を数える。確認済みの不在とは分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L63)
+**併記する指標　設定なし**　証拠が足りず答えを決められない問が分母。その中で具体的な答えを断定した問を数える。確認済みの不在とは分ける。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L66) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L63)
 
 **最初に開く表**　[倉庫で中身が見えない2問。各26方式](examples.md#opaque)　閉じた容器の例で、容器に枠があり主張を控えた場合と、生成や検出ができなかった場合を分ける。不在の写真と対照する。
 
@@ -204,7 +204,7 @@ python -X utf8 catalog/query.py --example opaque
 
 ## 中身の個数をいくつ間違えるか
 
-**併記する指標　設定なし**　各問で回答個数と正解個数の差の絶対値を取り、平均する。直下と再帰を別にし、計算対象数と無回答数、過大・過小の内訳を並べる。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/ROADMAP.md#L63)
+**併記する指標　設定なし**　各問で回答個数と正解個数の差の絶対値を取り、平均する。直下と再帰を別にし、計算対象数と無回答数、過大・過小の内訳を並べる。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L64) ／ [計画](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/ROADMAP.md#L63)
 
 **最初に開く表**　[画像群と検出条件](examples.md#crowded)　密集した物品の写真で正解数、候補数、重複を確認する。次に一覧の expected、reported、absolute_error、members_ok を同じ設問・方式で比べる。
 
@@ -226,7 +226,7 @@ python -X utf8 catalog/query.py --example crowded
 
 ## 最後に直接見えた時刻へ戻れるか
 
-**併記する指標　設定なし**　最終直接観測が判定できる問について、提示した根拠コマが参照区間に入ったかを見る。順位別に命中数、時間誤差、移動後に古い所在を示した数を併記する。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/8748883652103c444748b49fcf36afc9de9e0860/experiments/016/SEARCH.md#L65)
+**併記する指標　設定なし**　最終直接観測が判定できる問について、提示した根拠コマが参照区間に入ったかを見る。順位別に命中数、時間誤差、移動後に古い所在を示した数を併記する。　[定義](https://github.com/TakashiSasaki/SceneGraph/blob/ee1530891bf2b6c7bdeb348c43ce7a2a054591ee/experiments/016/SEARCH.md#L65)
 
 **最初に開く表**　[別の25動画の注釈がある68問](examples.md#last-seen)　別収録での最後の位置と時刻、収納前の直接観測、質問時点までのコマだけで再構築したときの変化を順に調べる。
 
