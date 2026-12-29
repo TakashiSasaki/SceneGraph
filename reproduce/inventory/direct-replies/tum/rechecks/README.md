@@ -2,61 +2,61 @@
 
 [再判定の比較方法](../PAIRS.md#再判定で出力が増減したコマの比較) ／ [直接生成の結果](../RESULTS.md) ／ [候補を固定した追試](../../../../DIRECT_REPLIES.md#dinoなどの候補を固定して再判定だけをやり直す)
 
-集計済みの画像はQwenが1185枚、Gemmaが89枚です。TUMの実写1,185枚のうち、各コマで4方式の処理状況が確定した収録をモデル別に集計しました。予備実験と同じ入力は本実験の中で一度だけ数え、予備実験の応答は加えていません。未処理のコマは失敗に含めません。
+集計済みの画像はQwenが1185枚、Gemmaが183枚です。TUMの実写1,185枚のうち、各コマで4方式の処理状況が確定した収録をモデル別に集計しました。予備実験と同じ入力は本実験の中で一度だけ数え、予備実験の応答は加えていません。未処理のコマは失敗に含めません。
 
 R3はDINOの枠、R4は判定するモデルの直接グラフとDINO、R6-noDは両モデルの直接グラフ、R6-withDは両モデルの直接グラフとDINOを使います。必要な直接グラフが打ち切りや不合格だと、その方式は要求を送りません。「物体あり」には「関係あり」も含めます。ここで数えているのは形式検査を通った出力のあるコマで、物体名、収納関係、所在検索の正答率は未評価です。
 
 ## 両モデルで再判定した同じ写真
 
-机1までの89枚のうち、各方式で両方に要求を送れた画像に絞った内訳です。方式ごとに対象の写真と候補が変わります。[全コマとの比較](G/through-1/models.tsv)も参照してください。
+机2までの183枚のうち、各方式で両方に要求を送れた画像に絞った内訳です。方式ごとに対象の写真と候補が変わります。[全コマとの比較](G/through-2/models.tsv)も参照してください。
 
 |方式|両方送信|両方に関係|Qwenのみに関係|Gemmaのみに関係|どちらもなし|
 |---|---:|---:|---:|---:|---:|
-|R3|89|76|1|11|1|
-|R4|3|2|0|1|0|
-|R6-noD|3|3|0|0|0|
-|R6-withD|3|3|0|0|0|
+|R3|183|153|2|25|3|
+|R4|4|3|0|1|0|
+|R6-noD|4|4|0|0|0|
+|R6-withD|4|4|0|0|0|
 
-## Gemmaの再判定　机1までの89枚
+## Gemmaの再判定　机2までの183枚
 
-**Gemmaで直接生成が打ち切られたのは5枚。DINOの枠だけを候補として使うR3は、このうち5枚を再判定し、物体を残せたのは5枚、関係を残せたのは5枚。** 直接生成が形式不合格だった20枚についても、R3は20枚を再判定し、物体を残せたのは20枚、関係を残せたのは20枚。
+**Gemmaで直接生成が打ち切られたのは9枚。DINOの枠だけを候補として使うR3は、このうち9枚を再判定し、物体を残せたのは9枚、関係を残せたのは9枚。** 直接生成が形式不合格だった56枚についても、R3は56枚を再判定し、物体を残せたのは56枚、関係を残せたのは56枚。
 
-Gemmaの再判定4方式、計356件のうち実送信は159件。打ち切りは1件で、出力上限のみ1件、文脈枠のみ0件、両方0件。前段失敗で送れなかったのは197件、候補がなかったのは0件です。
+Gemmaの再判定4方式、計732件のうち実送信は309件。打ち切りは1件で、出力上限のみ1件、文脈枠のみ0件、両方0件。前段失敗で送れなかったのは423件、候補がなかったのは0件です。
 
 |方式|全コマ|前段失敗|候補なし|送信|打ち切り|不合格|空|物体あり|関係あり|
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-|[R3-G](G/through-1/summary.tsv)|89|0|0|89|0|1|0|88|87|
-|[R4-G](G/through-1/summary.tsv)|89|25|0|64|1|3|0|60|60|
-|[R6-noD-G](G/through-1/summary.tsv)|89|86|0|3|0|0|0|3|3|
-|[R6-withD-G](G/through-1/summary.tsv)|89|86|0|3|0|0|0|3|3|
+|[R3-G](G/through-2/summary.tsv)|183|0|0|183|0|4|0|179|178|
+|[R4-G](G/through-2/summary.tsv)|183|65|0|118|1|3|0|114|114|
+|[R6-noD-G](G/through-2/summary.tsv)|183|179|0|4|0|0|0|4|4|
+|[R6-withD-G](G/through-2/summary.tsv)|183|179|0|4|0|0|0|4|4|
 
 直接生成で関係を残したコマと、各方式で関係を残したコマを照合しました。両方で関係ありのコマでも、同じ関係を表すとは限りません。
 
 |方式|両方に関係|再判定のみ|直接生成のみ|うち再判定に未送信|どちらもなし|
 |---|---:|---:|---:|---:|---:|
-|R3-G|61|26|2|0|0|
-|R4-G|59|1|4|0|25|
-|R6-noD-G|3|0|60|60|26|
-|R6-withD-G|3|0|60|60|26|
+|R3-G|109|69|5|0|0|
+|R4-G|110|4|4|0|65|
+|R6-noD-G|4|0|110|110|69|
+|R6-withD-G|4|0|110|110|69|
 
-GemmaでR3とR4の双方に送信した64枚のうち、関係を残したのはR3で62枚、R4で60枚。送信内容が同じ0件で、本文も一致したのは0件。同じコマでも送る候補が異なる場合があります。
+GemmaでR3とR4の双方に送信した118枚のうち、関係を残したのはR3で113枚、R4で114枚。送信内容が同じ0件で、本文も一致したのは0件。同じコマでも送る候補が異なる場合があります。
 
 |方式の組|両方送信|左に関係|右に関係|要求が同一|うち本文も同一|
 |---|---:|---:|---:|---:|---:|
-|R3-G と R4-G|64|62|60|0|0|
-|R6-noD-G と R6-withD-G|3|3|3|0|0|
+|R3-G と R4-G|118|113|114|0|0|
+|R6-noD-G と R6-withD-G|4|4|4|0|0|
 
-[直接生成との比較、停止区分と費やした秒数](G/through-1/changes.tsv) ／ [条件間で同じコマに絞った集計](G/through-1/paired.tsv) ／ [受理数、関係数、最大トークン数](G/through-1/summary.tsv)
+[直接生成との比較、停止区分と費やした秒数](G/through-2/changes.tsv) ／ [条件間で同じコマに絞った集計](G/through-2/paired.tsv) ／ [受理数、関係数、最大トークン数](G/through-2/summary.tsv)
 
 ### Gemmaで同じ関係の組が繰り返された件数
 
-打ち切り1件のうち、同一関係の8回連続で0件、複数の関係を単位とした繰り返しも含めると0件で8周を検出。受理した154件では3周を0件、8周を0件で検出しました。実際の生成は途中で止めていません。
+打ち切り1件のうち、同一関係の8回連続で0件、複数の関係を単位とした繰り返しも含めると0件で8周を検出。受理した301件では3周を0件、8周を0件で検出しました。実際の生成は途中で止めていません。
 
 |収録|打ち切り|1件の8回連続|組も含む8周|通常終了して受理|受理しても3周|受理しても8周|
 |---|---:|---:|---:|---:|---:|---:|
-|机|1|0|0|154|0|0|
+|机|1|0|0|301|0|0|
 
-[方式別と不合格の結果](G/through-1/edge-cycles.tsv) ／ [場面別](G/through-1/edge-scenes.tsv) ／ [応答別の検出位置](G/through-1/edge-prefixes.tsv.gz) ／ [4例と検出方法](../PAIRS.md#一つの関係が続く場合と複数の関係を巡回する場合)
+[方式別と不合格の結果](G/through-2/edge-cycles.tsv) ／ [場面別](G/through-2/edge-scenes.tsv) ／ [応答別の検出位置](G/through-2/edge-prefixes.tsv.gz) ／ [4例と検出方法](../PAIRS.md#一つの関係が続く場合と複数の関係を巡回する場合)
 
 ## Qwenの再判定　戸棚2までの1,185枚
 
@@ -114,7 +114,7 @@ QwenでR3とR4の双方に送信した393枚のうち、関係を残したのは
 |収録|Qwen|Gemma|
 |---|---:|---:|
 |机1|[処理](Q/freiburg1_desk/tasks.tsv) ／ [応答](Q/freiburg1_desk/responses.jsonl.gz) ／ [結果](Q/freiburg1_desk/outcomes.tsv.gz)|[処理](G/freiburg1_desk/tasks.tsv) ／ [応答](G/freiburg1_desk/responses.jsonl.gz) ／ [結果](G/freiburg1_desk/outcomes.tsv.gz)|
-|机2|[処理](Q/freiburg1_desk2/tasks.tsv) ／ [応答](Q/freiburg1_desk2/responses.jsonl.gz) ／ [結果](Q/freiburg1_desk2/outcomes.tsv.gz)|未収録|
+|机2|[処理](Q/freiburg1_desk2/tasks.tsv) ／ [応答](Q/freiburg1_desk2/responses.jsonl.gz) ／ [結果](Q/freiburg1_desk2/outcomes.tsv.gz)|[処理](G/freiburg1_desk2/tasks.tsv) ／ [応答](G/freiburg1_desk2/responses.jsonl.gz) ／ [結果](G/freiburg1_desk2/outcomes.tsv.gz)|
 |机3|[処理](Q/freiburg2_desk/tasks.tsv) ／ [応答](Q/freiburg2_desk/responses.jsonl.gz) ／ [結果](Q/freiburg2_desk/outcomes.tsv.gz)|未収録|
 |オフィス|[処理](Q/freiburg3_long_office_household/tasks.tsv) ／ [応答](Q/freiburg3_long_office_household/responses.jsonl.gz) ／ [結果](Q/freiburg3_long_office_household/outcomes.tsv.gz)|未収録|
 |戸棚1|[処理](Q/freiburg3_cabinet/tasks.tsv) ／ [応答](Q/freiburg3_cabinet/responses.jsonl.gz) ／ [結果](Q/freiburg3_cabinet/outcomes.tsv.gz)|未収録|
@@ -127,10 +127,10 @@ QwenでR3とR4の双方に送信した393枚のうち、関係を残したのは
 ~~~powershell
 1..6 | ForEach-Object { python -B -X utf8 -S reproduce/tum_recheck.py --model Q --sequence $_ }
 python -B -X utf8 -S reproduce/tum_recheck_overview.py --model Q --through 6
-1..1 | ForEach-Object { python -B -X utf8 -S reproduce/tum_recheck.py --model G --sequence $_ }
-python -B -X utf8 -S reproduce/tum_recheck_overview.py --model G --through 1
+1..2 | ForEach-Object { python -B -X utf8 -S reproduce/tum_recheck.py --model G --sequence $_ }
+python -B -X utf8 -S reproduce/tum_recheck_overview.py --model G --through 2
 python -B -X utf8 -S reproduce/tum_edge_cycles.py --model Q --through 6
-python -B -X utf8 -S reproduce/tum_edge_cycles.py --model G --through 1
+python -B -X utf8 -S reproduce/tum_edge_cycles.py --model G --through 2
 ~~~
 
 さらに候補の統合、画像を含む要求全体、独立した推論まで照合する場合は[再判定の追試手順](../../../../DIRECT_REPLIES.md#dinoなどの候補を固定して再判定だけをやり直す)を使います。公開された応答からの再集計と、GPUで生成し直す作業は区別します。
