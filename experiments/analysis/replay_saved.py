@@ -65,7 +65,9 @@ def prepare(fetch):
 
 def export(dest):
     dirs = [f"experiments/{i:03}" for i in range(1, 15)]
-    cmd = ["git", "archive", "--format=tar", BASE, "--", *dirs]
+    # Archive exports can apply the caller's end-of-line preference. Pin the reference bytes.
+    cmd = ["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf",
+           "archive", "--format=tar", BASE, "--", *dirs]
     count = 0
     with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE) as proc:
         with tarfile.open(fileobj=proc.stdout, mode="r|", bufsize=1024 * 1024) as archive:
