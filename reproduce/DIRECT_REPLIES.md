@@ -96,6 +96,35 @@ $clips | Select-Object -First $n | ForEach-Object { & $p -B -X utf8 reproduce/k2
 
 検証は公開された応答からの計算、元の要求内容、試行の出力先と実行段階のテストまでです。上の独立したGPU推論をもう一度実行した結果は含めていません。
 
+### DINOなどの候補を固定して再判定だけをやり直す
+
+[再判定の比較方法](inventory/direct-replies/tum/PAIRS.md)にあるTUM予備実験6枚の例です。QwenかGemmaに送った画像、候補の順番と座標、指示、出力形式、生成設定をそろえます。元の48件のうち、前段が失敗して送信しなかった21件は除外します。対象の27件はQwen 13件とGemma 14件です。R3はDINO、R4は対象モデルとDINO、R6-noDは両モデル、R6-withDは両モデルとDINOから候補を作ります。
+
+1. 上の環境でまず `check` を実行すると、公開された前段の検出結果から候補の統合と要求の生成をやり直せます。画像データは不要です。
+2. 画像も検査する場合は、上の復元手順で `$n = 6` として6収録のPNGをそろえます。`inputs` では送信時の画像を含む要求全体を照合します。テストのうちHTTP応答を扱うものは、この6枚がそろっているときに実行されます。保存済みの応答を使い、GPUを使いません。
+
+~~~powershell
+& $p -B -X utf8 reproduce/repeat_tum_recheck.py check Q --pilot
+& $p -B -X utf8 reproduce/repeat_tum_recheck.py check G --pilot
+& $p -B -X utf8 reproduce/repeat_tum_recheck.py inputs Q --pilot
+& $p -B -X utf8 reproduce/repeat_tum_recheck.py inputs G --pilot
+& $p -B -X utf8 reproduce/test_repeat_tum_recheck.py -v
+~~~
+
+3. 独立した再推論には上記のGPU環境を使います。最小の例はQwenで机1の300番に対してDINOから再判定する1件です。既に復元した画像と公開された候補があるため、この例で必要なモデルはQwenとその画像用の重みです。
+
+~~~powershell
+& $gpu -B -X utf8 reproduce/models.py Q runtime
+$take = @('Q','--pilot','--condition','R3-Q','--frame','freiburg1_desk:00000300','--label','trial01')
+& $gpu -B -X utf8 reproduce/repeat_tum_recheck.py run @take
+& $p -B -X utf8 reproduce/repeat_tum_recheck.py score @take
+~~~
+
+- モデルごとにすべての送信済み要求を試すには `--condition` と `--frame` を外してください。Gemmaは `models.py G runtime` で準備し、モデルを `G` にします。候補統合からモデルに送った内容が同一になる別条件も、元の試行どおりに別々に送信します。
+- 本実験では、再判定の公開済み収録だけを `--pilot` の代わりに `--sequence 1` や `--sequence 1 2` のように指定します。複数収録でも同一モデルの起動は1回です。異なる試行には違うラベルを付けます。同じラベルと条件で再開すると完了済みを飛ばします。
+- 例の出力は `.local/tum-recheck-repeats/verify-q-trial01/` です。`raw/` に入力・応答、`analysis/paired.tsv` に元と新規の応答ID、本文一致、採用数、出力長と停止箇所が残ります。候補の検出からやり直す場合は[検出器の別試行](K2.md)と直接生成の比較も行ってください。ここで再現する範囲は、同じ候補を与えたときの再判定です。
+- 公開前の確認では、実際に送った内容を復元し、27件の保存済み応答を元のHTTPクライアントと解釈処理に通して、本文と停止区分、トークン数、物体数、関係数を照合しました。新たにGPUで生成した応答が同じになるかは未確認です。
+
 ## 生成が止まった理由を検算する
 
 [7件を選んだ画面](inventory/generation-stops/cases.html)と[停止理由の内訳](inventory/generation-stops/README.md)を、上のGitチェックアウトから再作成できます。最初の3つは標準ライブラリだけで動きます。3つ目の試行IDは、[打ち切りの表](inventory/generation-stops/cuts.tsv)の `attempt` と置き換えられます。
