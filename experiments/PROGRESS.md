@@ -2051,3 +2051,11 @@ Gemmaの2枚目でR5の初回が3,110件続き、従来の末尾4 MiBでは15:09
 
 - [予備6枚の再判定](../reproduce/inventory/direct-replies/tum/PAIRS.md#予備実験6枚で実際に再判定した結果)。8方式48件で前段の状態と実績が一致し、再判定27件、前段の失敗で未送信21件でした。直接生成が打ち切られた3枚で、DINOの候補を使うR3-Qは物体33件・関係30件を残し、R4-Qは3枚とも未送信でした。
 - 前段の記録から各候補と要求を組み直し、画像を含む送信内容と応答の解釈を検算しました。TUM本実験はGemmaで机3の直接生成中で、再判定はまだ未開始です。
+
+### 2026年12月29日 10:10 JST　机3までのTUM同一コマ比較
+
+- [Qwen・Gemma・DINOの照合](../reproduce/inventory/direct-replies/tum/RESULTS.md)。同じ531枚で物体を残したのはQwenが12枚、Gemmaが325枚でした。関係まで残ったのはQwenが0枚、Gemmaが317枚でした。上限によるグラフの打ち切りはQwenで511件、Gemmaで44件。通常終了後の不合格はそれぞれ0件と162件でした。
+- [試行別の結果](../reproduce/inventory/direct-replies/tum/paired/through-3/frames.tsv)と[グラフの採否](../reproduce/inventory/direct-replies/tum/paired/through-3/validity.tsv)を保存した。予備画像と追加コマは分離。位置や品名の正誤は未評価。
+- 同時に打ち切られたのは42枚。Gemmaのグラフで従来の複数規則から追加の末尾検査により検出できた打ち切りは5件、受理されたグラフへの追加警報は0件。
+- TUMの531枚から再判定に送れるのは、DINOの枠を使うR3で531枚、R4のQwenで20枚、Gemmaで325枚、両方のグラフとDINOを使うR6-withDで10枚です。入力の件数で、判定の成功数ではありません。
+- Gemmaで末尾の完全反復がない打ち切り3件のうち長い連番は1件。受理したグラフでも3件に長い連番が見られました。
