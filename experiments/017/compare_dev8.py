@@ -1,0 +1,234 @@
+"""Read immutable Windows and Kaggle artifacts. Pair only identical messages within each image."""
+import argparse
+import base64
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+import csv
+from datetime import datetime
+import gzip
+import hashlib
+import json
+from pathlib import Path
+from statistics import median
+from zipfile import ZipFile
+from verify import HERE, check, read, sha, verify
+
+ROOT=HERE.parents[1]
+PREFIX="experiments/015/runs/dev8-v1/"
+GROUPS=("D","Q","G","linksQ","linksG","assemble")
+
+
+def payload_hash(spec,raw):
+    """Independently reconstruct the exact JSON given to the local HTTP client."""
+    contents=[]
+    if raw is not None:
+        check(sha(raw)==spec["image_sha256"],"wrong input JPEG")
+        url="data:image/jpeg;base64,"+base64.b64encode(raw).decode("ascii")
+        contents.append(dict(type="image_url",image_url=dict(url=url)))
+    else:
+        check(spec["image_sha256"] is None,"missing JPEG")
+    contents.append(dict(type="text",text=spec["prompt"]))
+    message=dict(model="local",messages=[dict(role="user",content=contents)],**spec["settings"])
+    if spec["schema"]:
+        message["response_format"]=dict(type="json_schema",json_schema=dict(name="scene",schema=spec["schema"]))
+    return sha(json.dumps(message,ensure_ascii=False,sort_keys=True,
+                          separators=(",",":"),allow_nan=False).encode())
+
+
+def file_hash(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f,"sha256").hexdigest()
+
+
+def reference(folder,stack):
+    with (ROOT/"catalog/packages.tsv").open(encoding="utf-8-sig") as f:
+        known={r["package"]:r for r in csv.DictReader(f,delimiter="\t")}
+    paths={}
+    for tag in ("raw","crops","records"):
+        name="dev8-v1-"+tag
+        p=folder/(name+".zip")
+        check(known[name]["sha256"]==file_hash(p),name)
+        z=stack.enter_context(ZipFile(p))
+        for full,h,size in json.loads(z.read("index.json")):
+            rel=full.removeprefix(PREFIX)
+            check(full.startswith(PREFIX) and rel not in paths,"unexpected file "+full)
+            paths[rel]=(z,h,size)
+    def get(rel):
+        z,h,size=paths[rel]
+        b=z.read("sha256/"+h)
+        check(len(b)==size and sha(b)==h,rel)
+        return b
+    return get
+
+
+def classify(tid):
+    p=tid.split("/")
+    if p[0]=="D00":
+        return "D",p[1],"query" if len(p)==3 else "reduce"
+    if p[0] in ("Q","G"):
+        return p[0],p[2],p[1]
+    if p[0]=="link":
+        return "links"+p[1],p[3],p[2]
+    if p[0]=="graph":
+        return "assemble",p[2],p[1]
+    return None
+
+
+def entries(get,run):
+    def rows(name):
+        return [json.loads(b) for b in get(name+".jsonl").splitlines()]
+    events=rows("attempts")
+    starts={a["attempt_id"]:a for a in events if a["event"]=="start"}
+    ends={a["attempt_id"]:a for a in events if a["event"]=="end"}
+    check(len(events)==2*len(starts) and starts.keys()==ends.keys(),"unfinished or duplicate attempts")
+    files={}
+    for item in rows("artifacts"):
+        key=item["path"]
+        check(item["run_id"]==run and key not in files,"file provenance")
+        files[key]=item
+    manifest=json.loads(get("manifest.json"))
+    check(manifest["run_id"]==run,"wrong manifest")
+    def checked(path,aid):
+        data=get(path)
+        record=files[path]
+        check(record["attempt_id"]==aid and len(data)==record["size"] and
+              sha(data)==record["sha256"],"wrong bytes "+path)
+        return data
+    records=[]
+    originals={}
+    for aid,end in ends.items():
+        tid=end["task_id"]
+        group=classify(tid)
+        if group is None:
+            continue  # The Windows DX-only probes are not part of the paired comparison.
+        stage,image,kind=group
+        start=starts[aid]
+        check(start["run_id"]==end["run_id"]==run and start["task_id"]==tid and
+              start["request_sha256"]==end["request_sha256"] and end["duration_s"] is not None,tid)
+        folder=end["log_ref"]
+        request=checked(folder+"/input.json",aid)
+        saved=json.loads(checked(folder+"/output.json",aid))
+        check(all(saved[k]==end[k] for k in ("duration_s","outcome","request_sha256")),tid)
+        result=saved["result"] or {}
+        usage=result.get("usage") or {}
+        payload=result.get("payload_sha256")
+        response=result.get("response_sha256")
+        timing={}
+        if payload:
+            spec=json.loads(request)
+            check(spec["model"]==stage[-1],"wrong model")
+            raw=None
+            if kind=="P":
+                raw=checked(folder+"/crop.jpg",aid)
+            elif spec["image_sha256"]:
+                check(len(image)==16 and all(c in "0123456789abcdef" for c in image),"image id")
+                if image not in originals:
+                    originals[image]=(ROOT/"experiments/003/images"/(image+".jpg")).read_bytes()
+                raw=originals[image]
+            check(payload==payload_hash(spec,raw),"payload hash "+tid)
+        if response:
+            binary=checked(folder+"/response.bin",aid)
+            check(sha(binary)==response,tid)
+            if end["outcome"]=="ok":
+                reply=json.loads(binary)
+                choice=reply["choices"][0]
+                check(choice["message"]["content"]==result["text"] and reply["usage"]==usage and
+                      choice["finish_reason"]==result["finish_reason"],"response "+tid)
+                timing=reply.get("timings",{})
+        records.append(dict(stage=stage,image=image,kind=kind,task=tid,attempt=aid,
+                    end=end["utc"],seconds=end["duration_s"],outcome=end["outcome"],
+                    request=sha(request),payload=payload,http_s=result.get("seconds"),
+                    prompt_tokens=usage.get("prompt_tokens"),completion_tokens=usage.get("completion_tokens"),
+                    cache=timing.get("cache_n"),prompt_ms=timing.get("prompt_ms"),decode_ms=timing.get("predicted_ms"),
+                    finish=result.get("finish_reason"),server=result.get("server"),
+                    answer=sha(result["text"].encode()) if isinstance(result.get("text"),str) else None))
+    check(len({r["task"] for r in records})==len(records),"multiple attempts require explicit handling")
+    checks=rows("checks")
+    summary={}
+    for g in GROUPS:
+        data=[r for r in records if r["stage"]==g]
+        stage="DX" if g=="D" and run=="dev8-v1" else g
+        first,last=[r for r in checks if r["stage"]==stage]
+        check(first["event"]=="start" and last["event"]=="end",g)
+        times=[r["http_s"] for r in data if r["http_s"] is not None]
+        stop=last["utc"] if stage!="DX" else max(r["end"] for r in data)
+        elapsed=(datetime.fromisoformat(stop)-datetime.fromisoformat(first["utc"])).total_seconds()
+        servers={r["server"] for r in data if r["server"]}
+        ready={s:json.loads(get("servers/"+s+"/ready.json"))["seconds"] for s in servers}
+        summary[g]=dict(attempts=len(data),elapsed_s=elapsed,attempt_s=sum(r["seconds"] for r in data),
+                        outcomes=dict(Counter(r["outcome"] for r in data)),http_count=len(times),
+                        http_s=sum(times),servers=ready,completion_tokens=sum(r["completion_tokens"] or 0 for r in data))
+    check([summary[g]["attempts"] for g in GROUPS[:3]]==[88,24,24],"core inputs")
+    return records,summary
+
+
+def pairing(left,right):
+    def group(items):
+        m=defaultdict(list)
+        for r in items:
+            if r["payload"]:
+                m[r["stage"],r["kind"],r["image"],r["payload"]].append(r)
+        return m
+    p,q=group(left),group(right)
+    common=sorted(p.keys()&q.keys())
+    pairs=[]
+    for k in common:
+        if len(p[k])!=1 or len(q[k])!=1:
+            continue
+        a,b=p[k][0],q[k][0]
+        if not (a["outcome"]==b["outcome"]=="ok" and a["http_s"] and b["http_s"]):
+            continue
+        pairs.append(dict(stage=k[0],kind=k[1],image=k[2],payload=k[3],pc=a["attempt"],kaggle=b["attempt"],
+            pc_s=a["http_s"],kaggle_s=b["http_s"],same_text=a["answer"] is not None and a["answer"]==b["answer"],
+            equal_tokens=all(a[x] is not None and a[x]==b[x] for x in ("completion_tokens","prompt_tokens"))))
+    return pairs
+
+
+def speed(pairs):
+    result={}
+    for group in ("Q","G","linksQ","linksG","Q+G","linksQ+linksG"):
+        rows=[p for p in pairs if p["stage"] in group.split("+")]
+        result[group]={}
+        for tag,subset in (("matched",rows),("same_text",[p for p in rows if p["same_text"]]),
+                           ("equal_tokens",[p for p in rows if p["equal_tokens"]])):
+            a=sum(r["pc_s"] for r in subset)
+            b=sum(r["kaggle_s"] for r in subset)
+            result[group][tag]=dict(n=len(subset),pc_s=a,kaggle_s=b,ratio=b/a if a else None,
+                median_ratio=median(p["kaggle_s"]/p["pc_s"] for p in subset) if subset else None)
+    return result
+
+
+def compare(archives,folder,archive):
+    check(verify(folder)=="verified","Kaggle trial not verified")
+    expected=read(folder/"result.json")["outputs"]["archive"]
+    check(archive.stat().st_size==expected["size"] and file_hash(archive)==expected["sha256"],"GPU archive")
+    with ExitStack() as stack:
+        left,pc=entries(reference(archives,stack),"dev8-v1")
+        z=stack.enter_context(ZipFile(archive))
+        right,kg=entries(z.read,folder.name)
+    pairs=pairing(left,right)
+    return dict(pc=pc,kaggle=kg,matched=speed(pairs)),dict(pc=left,kaggle=right,pairs=pairs)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archives",type=Path,required=True)
+    parser.add_argument("--run",required=True)
+    parser.add_argument("--gpu-archive",type=Path,required=True)
+    parser.add_argument("--write",action="store_true")
+    args=parser.parse_args()
+    folder=HERE/"records"/args.run
+    report,rows=compare(args.archives,folder,args.gpu_archive)
+    for name,obj in (("timing.json",report),("calls.json.gz",rows)):
+        path=folder/name
+        data=(json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
+        if args.write and not path.exists():
+            with path.open("xb") as f:
+                f.write(gzip.compress(data,mtime=0) if name.endswith(".gz") else data)
+        actual=path.read_bytes()
+        check((gzip.decompress(actual) if name.endswith(".gz") else actual)==data,name)
+    print(json.dumps(report["matched"],indent=2))
+
+
+if __name__=="__main__":
+    main()

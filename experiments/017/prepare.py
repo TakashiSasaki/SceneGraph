@@ -9,7 +9,8 @@ BASE="11aa2981e1d88035c622c7130c95bafbed791b61"
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 WORK=ROOT/".local/017"
-STAGES={"cpu":("None",1200),"assets":("None",3600),"gpu":("NvidiaTeslaT4",18000),"rank":("None",10800)}
+STAGES={"cpu":("None",1200),"assets":("None",3600),"gpu":("NvidiaTeslaT4",18000),
+        "rank":("None",10800),"speed":("NvidiaTeslaT4",1800)}
 
 
 def prepare(stage, run_id, owner, parent=None):
@@ -18,11 +19,15 @@ def prepare(stage, run_id, owner, parent=None):
     shape,seconds=STAGES[stage]
     spec=dict(run_id=run_id,stage=stage,base=BASE,machine_shape=shape,
               timeout_seconds=seconds,enable_internet=True)
-    if bool(parent) != (stage=="gpu"):
+    if bool(parent) != (stage in ("gpu","speed")):
         raise ValueError("GPU needs exactly one verified asset notebook version")
+    if parent and not re.fullmatch(r"[a-zA-Z0-9_-]+/[a-zA-Z0-9_-]+/[1-9][0-9]*",parent):
+        raise ValueError("pin the input notebook version")
     common=""
-    if stage in ("assets","gpu"):
+    if stage in ("assets","gpu","speed"):
         common=(HERE/"artifacts.py").read_text(encoding="utf8")+"\n"
+    if stage in ("gpu","speed"):
+        common+=(HERE/"gpu_common.py").read_text(encoding="utf8").rstrip()+"\n\n\n"
     code=("SPEC = "+repr(spec)+"\n\n"+(HERE/"worker.py").read_text(encoding="utf8")+
           "\n"+common+(HERE/(stage+".py")).read_text(encoding="utf8")+
           '\nif __name__ == "__main__":\n    launch()\n')

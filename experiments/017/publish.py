@@ -23,7 +23,10 @@ def sha(data):
 
 def put(path, data):
     if path.exists():
-        ensure(path.read_bytes()==data,"existing different file "+path.name)
+        old=path.read_bytes()
+        # gzip headers can vary by Python and OS. Never replace an existing record.
+        ensure(old==data or (path.suffix==".gz" and gzip.decompress(old)==gzip.decompress(data)),
+               "existing different file "+path.name)
     else:
         with path.open("xb") as stream:
             stream.write(data)
@@ -72,9 +75,49 @@ def publish(run_id):
         report=json.loads(data)
         ensure(report["run_id"]==run_id and report["success"] and report["base"]==BASE,"report mismatch")
         ensure(o["scheduler_status"]=="COMPLETE","scheduler")
+        attached=req["stage"] in ("gpu","speed")
         ensure(o["metadata_verified"] or (o.get("inputs_match_without_kernel_versions") and
-                   req["stage"]=="gpu" and report["outputs"]["pins_sha256"]==sha((remote/"pins.json").read_bytes())),
+                   attached and o["kernel_sources_without_version"]==[req["kernel_sources"][0].rsplit("/",1)[0]]),
                "verify mounted assets")
+        out=report["outputs"]
+        if attached:
+            parents=[]
+            for path in WORK.glob("sg017-assets-*/receipt.json"):
+                parent=read(path)
+                if req["kernel_sources"]==[parent["notebook"]+"/"+str(parent["version_number"])]:
+                    parents.append(path.parent.name)
+            ensure(len(parents)==1,"pin the verified input batch")
+            parent=parents[0]
+            source=dest.parent/parent
+            ref=read(source/"result.json")["outputs"]
+            payload=(source/"verified-assets.json").read_bytes()
+            ensure(sha(payload)==ref["manifest_sha256"],"model manifest")
+            expected={k:v["sha256"] for k,v in json.loads(payload).items()}
+            expected["linux/llama-server"]=ref["binary_sha256"]
+            pins=(remote/"pins.json").read_bytes()
+            ensure(sha(pins)==out["pins_sha256"] and json.loads(pins)==expected,"input contents")
+            terminal.update(input_record=parent,verified_file_hashes=len(expected))
+            put(dest/"pins.json",pins)
+        if req["stage"]=="gpu":
+            for key in ("pairs","scores"):
+                buf=(remote/(key+".json")).read_bytes()
+                ensure(sha(buf)==out["evaluation"][key+"_sha256"],key)
+                put(dest/(key+".json.gz"),gzip.compress(buf,mtime=0))
+        if req["stage"]=="speed":
+            trace=(remote/"trace.json").read_bytes()
+            responses=(remote/"responses.b64.gz").read_bytes()
+            ensure(sha(trace)==out["trace_sha256"] and sha(responses)==out["responses_sha256"],"crossover")
+            put(dest/"trace.json.gz",gzip.compress(trace,mtime=0))
+            put(dest/"responses.b64.gz",responses)
+        files=dict(out.get("files",{}))
+        if "archive" in out:
+            files[out["archive"]["name"]]=out["archive"]
+        for name,info in files.items():
+            ensure(name in ("dev8.zip","index.zip","rank.zip","evidence.zip"),"archive name")
+            path=remote/name
+            with path.open("rb") as stream:
+                ensure(path.stat().st_size==info["size"] and
+                       hashlib.file_digest(stream,"sha256").hexdigest()==info["sha256"],name)
         put(dest/"result.json",data)
         if req["stage"]=="cpu":
             for key in ["dev40-v1","test-v1"]:
