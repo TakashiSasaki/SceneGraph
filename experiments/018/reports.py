@@ -82,8 +82,13 @@ def collect(path,spec,r,queue,install=False):
                     put(f/name,raw)
     phases=r["outputs"]["phases"]
     require(len(phases)==2*len(clips),"incomplete set of phases")
+    expected_graphs={}
     for clip,f in sorted(folders.items()):
         proof=check_report({n:(f/n).read_bytes() for n in FILES},ds,clip,runs)
+        for run,h in read(f/"proof.json")["source"].items():
+            require(re.fullmatch(r"[a-z0-9_-]+",run),"graph name")
+            require(expected_graphs.setdefault(run,h["predictions.jsonl"])==h["predictions.jsonl"],
+                    "changed shared graph")
         pair=[x for x in phases if x["command"].split()[2]==clip]
         prefix=f"016/frame_mix/lookup.py {ds} {clip} D"
         require([x["command"] for x in pair]==[prefix+" --save",prefix] and
@@ -92,6 +97,21 @@ def collect(path,spec,r,queue,install=False):
         for j in pair:
             require(j["exit"]==0 and queue[j["number"]]["command"]==j["command"],"job mismatch")
             yield j["number"],path.name,j["seconds"],path/"result.json"
+    meta=r["outputs"]["graphs"]
+    dest=RECORDS/"graphs"/ds
+    require(meta["name"]==f"graphs-{ds}.zip" and
+            meta["runs"]==len(expected_graphs)==dict(ego=25,tum=19)[ds],"graph coverage")
+    if install:
+        graphs=WORK/path.name/"remote"/meta["name"]
+        require(graphs.stat().st_size==meta["bytes"] and sha(graphs.read_bytes())==meta["sha256"],"wrong graph ZIP")
+        with zipfile.ZipFile(graphs) as z:
+            require(sorted(z.namelist())==sorted(n+".jsonl" for n in expected_graphs),"wrong graph paths")
+            for name,h in expected_graphs.items():
+                data=z.read(name+".jsonl")
+                require(sha(data)==h and data.endswith(b"\n"),"graph mismatch")
+                put(dest/(name+".jsonl.gz"),data,True)
+    for name,h in expected_graphs.items():
+        require(sha(gzip.decompress((dest/(name+".jsonl.gz")).read_bytes()))==h,"changed graph file "+name)
 
 if __name__=="__main__":
     from verify import queue

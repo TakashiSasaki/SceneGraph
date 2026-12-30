@@ -161,4 +161,21 @@ def task(root,target,report):
             records.extend(rows)
     out["phases"]=records
     out["archive"]=dict(name=file.name,bytes=file.stat().st_size,sha256=file_hash(file))
+    # Compact graph-only copies let analysts work without expanding the raw detector archives.
+    graphs=target/("graphs-"+ds+".zip")
+    runs={}
+    exp=root/"experiments/016"
+    with zipfile.ZipFile(graphs,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        for clip,_,folder in results:
+            for run,files in json.loads((folder/"proof.json").read_bytes())["source"].items():
+                h=files["predictions.jsonl"]
+                if run in runs:
+                    require(h==runs[run],"inconsistent shared graphs")
+                    continue
+                p=exp/("frame_dino/runs" if run.startswith("fd-v1-") else "runs")/run/"predictions.jsonl"
+                require(p.resolve().is_relative_to(exp) and Path(run).name==run and file_hash(p)==h,"bad graph input")
+                z.write(p,run+".jsonl")
+                runs[run]=h
+    require(len(runs)==dict(tum=19,ego=25)[ds],"wrong graph count")
+    out["graphs"]=dict(name=graphs.name,bytes=graphs.stat().st_size,sha256=file_hash(graphs),runs=len(runs))
     print("LOOKUP COMPLETE",len(records),out["archive"],flush=True)

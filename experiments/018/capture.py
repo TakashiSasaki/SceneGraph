@@ -64,12 +64,23 @@ def kaggle(rid):
     dest=RECORDS/rid
     req=read(src/"request.json")
     rec=read(src/"receipt.json")
-    meta=read(src/"kernel-metadata.json")
     code=(src/"source.py").read_bytes()
     spec=ast.literal_eval(code.splitlines()[0].decode().removeprefix("SPEC = "))
     require(spec["base"]==BASE and req["run_id"]==rec["run_id"]==spec["run_id"]==rid,"wrong run")
     require(spec=={k:v for k,v in req.items() if k not in {"owner","kernel_sources","code_bytes","code_sha256"}},"wrong spec")
     require(sha(code)==req["code_sha256"]==rec["source_sha256"] and len(code)==req["code_bytes"],"source mismatch")
+    if rec["state"]=="save_error":
+        slot=read(src/"slot.json")
+        require(slot["problem"]==rec["problem"]=="batch_gpu_session_limit" and
+                slot["code_sha256"]==sha(code) and req["owner"].encode() not in code and
+                slot["run_id"]==rid and slot["version_number"] is None and slot["verified_outputs"]==0,
+                "check scheduling failure")
+        dest=RECORDS/"unsubmitted"/rid
+        put(dest/"source.py.gz",code,True)
+        put(dest/"observation.json",packed(slot))
+        print(rid,"no accepted version in this receipt")
+        return
+    meta=read(src/"kernel-metadata.json")
     require(req["owner"].encode() not in code and meta["is_private"] and bool(meta["docker_image"]),"check metadata")
     require(len(req["kernel_sources"])==len(meta["kernel_sources"]) and
             sorted(x.rsplit("/",1)[0] for x in req["kernel_sources"])==

@@ -94,6 +94,25 @@ def inspect(path,row,entry):
     return dict(number=row["number"],archive=a,files=len(files),artifacts=len(raw),
                 npz=sum(name.endswith(".npz") for name in raw),predictions=audit["predictions"])
 
+def attempt_table(artifacts,attempts):
+    pins={}
+    for line in artifacts:
+        a=json.loads(line)
+        if a["task_id"].startswith("D/") and a["kind"] in ("request","raw"):
+            pins[a["attempt_id"],a["kind"]]=a["sha256"]
+    data=["task\tattempt\tnumber\toutcome\tend_utc\tseconds\trequest_sha256\tarray_sha256"]
+    for line in attempts:
+        a=json.loads(line)
+        if a["event"]!="end" or not a["task_id"].startswith("D/"):continue
+        i=a["attempt_id"]
+        data.append("\t".join(map(str,[a["task_id"],i,a["attempt_no"],a["outcome"],a["utc"],
+                    a["duration_s"],pins[i,"request"],pins.get((i,"raw"),"-")])))
+    return ("\n".join(data)+"\n").encode()
+
+def timing(path,dest):
+    with zipfile.ZipFile(path) as z,z.open("artifacts.jsonl") as a,z.open("attempts.jsonl") as b:
+        put(dest,attempt_table(a,b),True)
+
 def install(p):
     parent=ROOT/"experiments/016/frame_dino/runs"
     dest=parent/p.stem
@@ -124,7 +143,9 @@ def process(rid,n,cache=None,offline=False,install_run=False,record=False):
         require(shutil.disk_usage(path.parent).free>a["bytes"]+5*2**30,"disk reserve")
     fetch(f"{RELEASES}/{tag(rid)}/{a['name']}",path,a["bytes"],a["sha256"],offline)
     result=inspect(path,row,entry)
-    if record:put(RECORDS/rid/f"archive-{n:04d}.json",packed(result))
+    if record:
+        timing(path,RECORDS/rid/f"times-{n:04d}.tsv.gz")
+        put(RECORDS/rid/f"archive-{n:04d}.json",packed(result))
     print(n,a["name"],result["files"],"files",result["npz"],"arrays",a["sha256"])
     if install_run:install(path)
     return result

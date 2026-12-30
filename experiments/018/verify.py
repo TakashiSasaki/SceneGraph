@@ -12,6 +12,8 @@ from prepare import HERE,ROOT,BASE,PREV
 import dino
 import direct
 import reports
+import throughput
+import matched
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -106,6 +108,12 @@ def cpu(q):
     require(checks==2610,"unexpected CPU frame count")
 
 def submissions():
+    for path in (RECORDS/"unsubmitted").glob("sg018-*"):
+        state=read(path/"observation.json")
+        require(state["run_id"]==path.name and state["state"]=="save_error" and
+                state["version_number"] is None and state["verified_outputs"]==0 and
+                sha(gzip.decompress((path/"source.py.gz").read_bytes()))==state["code_sha256"],
+                "wrong failed submission record")
     for path in sorted(RECORDS.glob("sg018-*")):
         s=read(path/"submission.json")
         raw=gzip.decompress((path/"source.py.gz").read_bytes())
@@ -172,6 +180,16 @@ def finished_dino(path,spec,result,plans):
             cached=read(archive)
             require(cached["number"]==n and cached["archive"]==rec["archive"] and cached["npz"]>=a["arrays"]
                     and cached["predictions"]==a["predictions"],"archive mismatch "+str(n))
+            observed=path/f"pc-replay-{n:04d}.json"
+            if observed.exists():
+                replayed=read(observed)
+                require(replayed["number"]==n and replayed["sha256"]==rec["archive"]["sha256"] and
+                        replayed["audit"]==a and replayed["verify_s"]>0,"inconsistent offline replay")
+            times=matched.times(path/f"times-{n:04d}.tsv.gz")
+            require(len(times)==a["attempts"] and len({x["attempt"] for x in times})==len(times) and
+                    len({x["task"] for x in times})==5*f and
+                    all(x["task"].startswith("D/"+a["clip"]+"_") and float(x["seconds"])>=0 for x in times),
+                    "wrong timing rows "+str(n))
             yield n,path.name,row["run_s"],receipt
             yield j["verify"],path.name,row["verify_s"],receipt
     require(len(loads)==len(devices) and all(v==1 for v in loads.values()),"wrong model load count")
@@ -184,6 +202,10 @@ def verify(write=False):
     for path,spec,result in accepted:
         if "dino-" in spec["stage"]:
             rows.extend(finished_dino(path,spec,result,plans))
+            if "shuffle" in spec["parts"] and all((path/f"archive-{j['number']:04d}.json").is_file()
+                                                  for j in result["outputs"]["parts"]):
+                paired=matched.compare(spec.get("dataset","tum"))
+                print("matched K2/K4 inputs",paired["dataset"],paired["requests"])
         if spec["stage"].startswith("lookup-"):
             rows.extend(reports.collect(path,spec,result,q))
     nums={r[0] for r in rows}
@@ -197,6 +219,7 @@ def verify(write=False):
     for n,rid,t,p in sorted(rows):
         w.writerow([n,rid,t,q[n]["command"],p.relative_to(ROOT).as_posix(),digest(p)])
     target=HERE/"completed.tsv"
+    throughput.table(write)
     if write:target.write_bytes(out.getvalue().encode())
     require(target.read_bytes()==out.getvalue().encode(),"stale completed.tsv")
     print("scheduled DINO partitions",len(plans),"confirmed Kaggle applications",len(accepted))
