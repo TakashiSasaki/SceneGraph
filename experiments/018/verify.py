@@ -22,6 +22,9 @@ import repeat_dino
 import telemetry
 import parallel
 import search_index
+import pc_archive
+import rank_check
+import preflight_ego
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -204,6 +207,7 @@ def finished_dino(path,spec,result,plans):
 
 def verify(write=False):
     q=queue()
+    preflight_ego.verify(q)
     plans=planned()
     rows=list(prior(q))+list(cpu(q))
     accepted=list(submissions())
@@ -211,7 +215,11 @@ def verify(write=False):
     rows.extend(stage_index.collect(accepted,q,write))
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
     rows.extend(direct_assess.collect(q))
+    rows.extend(pc_archive.collect(q))
     for path,spec,result in accepted:
+        if spec["stage"]=="rank-ego":
+            require(any(x[0]==477 for x in rows),"missing job 477")
+            rows.extend(rank_check.collect(path,q))
         if "dino-" in spec["stage"]:
             rows.extend(finished_dino(path,spec,result,plans))
             if "shuffle" in spec["parts"] and all((path/f"archive-{j['number']:04d}.json").is_file()

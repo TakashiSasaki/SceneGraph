@@ -101,6 +101,23 @@ python -B -X utf8 experiments/018/test_direct_assess.py
 
 `pc-clips.tsv` の `R1_raw_empty` は正常終了した応答で元の物体配列が空だった件数、`R1_empty` と `R1_nonempty` は解釈後にノードがなかった件数とあった件数。`R1_edges_without_nodes` は4,096トークンの応答本文で `"edges": [` に相当する文字列があり `"nodes": [` がなかった件数。空白の有無は問わない。`cap_seconds` は上限に達した要求の処理秒数の合計で、純粋な生成時間とは区別する。
 
+### EgoVizの全件検索に向けた入力検査
+
+工程478〜481では、477で作ったグラフを使って、8動画に対する80問の検索結果と順位を調べる。全てCPUで実行する。索引を比較する200条件で計16,000回答、候補の順位を比較する32条件で計2,560件の記録を予定する。語句、E5、SigLIP、統合の4方式が同じ候補を使ったか、質問より後の証拠が紛れ込んでいないかも調べる。この数は条件と質問の組み合わせで、独立した質問数や正解数とは区別する。
+
+元動画と016のPython環境がある場合は、次のコマンドで入力だけを照合できる。Gitの元のコミットが手元に必要。作業ツリーとは別の一時ディレクトリで実行し、生成したPNGを終了時に破棄する。元動画の保存先を変えた場合は `--media` で8本が置かれたディレクトリを指定する。
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path experiments/016/.local/video).Path
+python -B -X utf8 experiments/018/preflight_ego.py
+python -B -X utf8 experiments/018/test_pc_archive.py
+python -B -X utf8 experiments/018/test_rank_ego.py
+```
+
+初回の試行では元動画のRGBと時刻が一致しても、PNGを標準の圧縮設定で再保存するとファイルの照合に失敗した。EgoVizの保存済みK2は圧縮レベル1なので、[元の入力復元処理](../016/frame_inputs/replay_inputs.py)で強制的に復号・再圧縮し、画像ファイルのSHA-256まで照合する。[入力検査の記録](records/pc-477/input-check.json)は検査専用で、推論や検索の完了件数に含めない。8枚の過去の試行を使ったテストは、復元済みのデータがあるときだけ行う。
+
+工程477が完了した後、[pc_archive.py](pc_archive.py) で応答の原本、失敗、親子の依存関係、実行時間、モデルサーバーの設定を確認する。既に公開済みのDINOの生データ21,045ファイルを再利用し、追加分と合わせて検証する。全ての入力の確定と公開後に、[rank_check.py](rank_check.py) で検索と順位付けの結果を照合する。実施済みの工程は [completed.tsv](completed.tsv) を参照。
+
 ## PCで記録を点検する
 
 リポジトリのルートでPython 3.12を使う。次の検査は標準ライブラリだけで動く。推論やダウンロードは行わない。

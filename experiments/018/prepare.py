@@ -51,6 +51,23 @@ def freeze(spec,code,owner,parents):
     print(json.dumps(request))
     return folder
 
+def rank_code():
+    # Keep 017's encoder downloads, commands and output archive layout, with the EgoViz plan.
+    raw=(PREV/"rank.py").read_bytes()
+    if hashlib.sha256(raw).hexdigest()!="e42b23059723b86fad4c75c2a3252737ac72e956fe976e53389e912745cb56e7":
+        raise ValueError("rank.py differs from the audited version")
+    code=raw.decode("utf8")
+    code=code[code.index("def models_for_rank("):]
+    for before,after in [("enumerate(JOBS,473)","enumerate(JOBS,478)"),
+                         ("tum-all-","ego-all-"),("i==474","i==479"),("i==475","i==480"),("i==476","i==481"),
+                         ("==1185","==915"),("==336","==448"),("==12000","==16000"),("==1920","==2560")]:
+        if before not in code:raise ValueError("rank adapter mismatch "+before)
+        code=code.replace(before,after)
+    code=exact(code,"timeout=6600","timeout=12600")
+    return ((HERE/"inputs.py").read_text(encoding="utf8").split("VERIFY=r")[0]+
+            "\ndef read(path):return json.loads(path.read_bytes())\n"+
+            (HERE/"rank_ego.py").read_text(encoding="utf8")+"\n"+code)
+
 def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,detector=None,
             jobs=None,work_s=None,reserve_s=2400,continuation=None):
     spec=dict(run_id=run_id,stage=stage,base=BASE,machine_shape=shape,enable_internet=True)
@@ -66,6 +83,17 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
         spec["timeout_seconds"]=7200 if stage=="media-ego" else 5400
         helper=(PREV/"rank.py").read_text(encoding="utf8")
         code=helper[helper.index("ZNG_SHA="):helper.index("DECODER =")]+(HERE/"inputs.py").read_text(encoding="utf8")
+    elif stage=="rank-ego":
+        if (shape!="None" or len(parent)!=1 or not re.fullmatch("sg018-ego-inputs-[a-z0-9-]+",media_run or "")
+                or not re.fullmatch("[a-f0-9]{64}",media_sha256 or "")):
+            raise ValueError("rank needs one verified EgoViz source on CPU")
+        receipt=(HERE/"records/pc-477/closed/receipt.json").read_bytes()
+        pc=json.loads(receipt)
+        if pc["exit"]!=0 or pc["frames"]!=915 or pc["run"]!="ego-k2-v1":raise ValueError("477 is incomplete")
+        keys=("archive","config","prior_files","prior_index_sha256","files","prediction_sha256","detector_zip")
+        spec.update(dataset="ego",media_run=media_run,media_sha256=media_sha256,timeout_seconds=21600,
+                    receipt_sha256=hashlib.sha256(receipt).hexdigest(),closed={k:pc[k] for k in keys})
+        code=rank_code()
     elif stage in ("stage-tum","stage-ego"):
         dataset=stage.split("-")[-1]
         if (shape not in ("NvidiaL4X1","NvidiaL4","NvidiaTeslaT4") or len(parent)!=2+len(continuation or [])
