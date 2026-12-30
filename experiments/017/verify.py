@@ -315,10 +315,33 @@ def verify(folder):
     return "verified"
 
 
+def replay_counts(report,rows,archive):
+    """Check internal consistency without requiring the same PC floating-point behavior."""
+    totals=report["totals"]
+    nonempty=sum(r["regions"]>0 for r in rows)
+    check(report["archive_sha256"]==archive and totals["queries"]==len(rows)
+          and totals["candidates"]==sum(r["regions"] for r in rows)
+          and totals["nonempty"]==nonempty,"ranking replay reference")
+    for m in ("e5","siglip"):
+        check(0<=report["max_abs_difference"][m]<=report["absolute_tolerance"]==1e-6
+              and 0<=totals[m+"_exact_values"]<=totals["candidates"],"ranking score tolerance")
+    for m in ("e5","siglip","fusion"):
+        a=report["matching_top"][m]
+        full=totals[m+"_order"]-(len(rows)-nonempty)
+        check(nonempty==a["nonempty"] and 0<=full<=a["top3_order"]<=a["top1"]<=a["top1_frame"]<=nonempty
+              and a["top3_order"]<=a["top3_set"]<=nonempty and full<=a["top5_set"]<=nonempty,
+              "top agreement")
+        for field,metric in [("first_changes","top1"),("top5_set_changes","top5_set")]:
+            changes=[c for c in report[field] if c["method"]==m]
+            valid={(r["condition"],r["level"],r["query_id"]) for r in rows}
+            keys={(c["condition"],c["level"],c["query"]) for c in changes}
+            check(len(keys)==len(changes)==nonempty-a[metric] and keys<=valid,"changed candidates")
+
+
 def verify_analysis(folder,stage):
     """Cross-check the compact files. Original archives are an additional, independent check."""
     if stage=="rank":
-        from inspect_tum import summarize,questions
+        from inspect_tum import summarize,questions,tables as review_tables
         def data(name):
             raw=gzip.decompress((folder/(name+".jsonl.gz")).read_bytes())
             return [json.loads(line) for line in raw.splitlines()]
@@ -332,6 +355,12 @@ def verify_analysis(folder,stage):
         summary=read(folder/"summary.json")
         check(all(summary[k]==v for k,v in summarize(a,b).items()) and
               summary["encoder"]["batches"]==out["rank"]["tasks"],"TUM statistics")
+        for name,data in review_tables(a,b).items():
+            check((folder/name).read_bytes()==data,"TUM table "+name)
+        for suffix,version in (("213","2.1.3"),("254","2.5.4")):
+            report=read(folder/("replay-numpy"+suffix+".json"))
+            check(report["runtime"]["numpy"]==version,"replay environment")
+            replay_counts(report,b,out["files"]["rank.zip"]["sha256"])
         check(all(r["last_seen_ms"] is None or r["last_seen_ms"]<=q[r["query_id"]]["at_ms"] for r in a),
               "future frame in index")
         for r in b:

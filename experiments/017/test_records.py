@@ -9,7 +9,7 @@ import unittest
 
 from compare_dev8 import pairing, payload_hash, speed, utilization, review_rows
 from inspect_tum import array_offset, questions
-from verify import HERE, interval, read, sha, verify, verify_pairs, verify_trace
+from verify import HERE, interval, read, sha, verify, verify_pairs, verify_trace, replay_counts
 
 
 def example(stage="linksQ",image="photo",payload="key",kind="P",seconds=1):
@@ -18,6 +18,22 @@ def example(stage="linksQ",image="photo",payload="key",kind="P",seconds=1):
 
 
 class Tests(unittest.TestCase):
+    def test_replay_integrity(self):
+        folder=HERE/"records/sg017-rank-20261230-a2"
+        rows=list(map(json.loads,gzip.decompress((folder/"ranks.jsonl.gz").read_bytes()).splitlines()))
+        digest=read(folder/"result.json")["outputs"]["files"]["rank.zip"]["sha256"]
+        report=read(folder/"replay-numpy254.json")
+        replay_counts(report,rows,digest)
+        with self.assertRaises(ValueError):
+            replay_counts(report,rows[:-1],digest)
+        with self.assertRaises(ValueError):
+            replay_counts(report,rows,"wrong file")
+        with self.assertRaises(ValueError):
+            replay_counts(dict(report,top5_set_changes=[]),rows,digest)
+        report["max_abs_difference"]["siglip"]=0.01
+        with self.assertRaises(ValueError):
+            replay_counts(report,rows,digest)
+
     def test_missing_and_idle_gpu_polls_are_distinct(self):
         def poll(v):
             return dict(fields=["MiB","percent","C"],values=v)

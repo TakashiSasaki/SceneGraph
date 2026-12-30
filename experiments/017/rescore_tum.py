@@ -10,7 +10,9 @@ from contextlib import ExitStack
 import gzip
 import io
 import json
+import os
 from pathlib import Path
+import platform
 
 import numpy as np
 
@@ -69,6 +71,33 @@ def replay(groups,records,plan,vectors):
     seen=set()
     totals=Counter()
     delta={"e5":0.,"siglip":0.}
+    first_changes=[]
+    five_changes=[]
+    earliest={}
+    ranking={name:Counter() for name in ("e5","siglip","fusion")}
+    def agreement(method,computed,ref,regions,key):
+        counts=ranking[method]
+        totals[method+"_order"]+=int(computed==ref)
+        if not ref:
+            return
+        counts["nonempty"]+=1
+        counts["top1"]+=int(ref[0]==computed[0])
+        counts["top3_order"]+=int(ref[:3]==computed[:3])
+        counts["top3_set"]+=int(set(ref[:3])==set(computed[:3]))
+        counts["top5_set"]+=int(set(ref[:5])==set(computed[:5]))
+        if computed!=ref:
+            first=next(i for i,(a,b) in enumerate(zip(ref,computed,strict=True),1) if a!=b)
+            earliest[method]=min(first,earliest.get(method,first))
+        if set(ref[:5])!=set(computed[:5]):
+            five_changes.append(dict(method=method,condition=key[0],clip=key[1],query=key[2],
+                level=key[3],saved=[regions[i]["event_id"] for i in ref[:5]],
+                recomputed=[regions[i]["event_id"] for i in computed[:5]]))
+        old,new=regions[ref[0]],regions[computed[0]]
+        counts["top1_frame"]+=int(old["frame_id"]==new["frame_id"])
+        if ref[0]!=computed[0]:
+            first_changes.append(dict(method=method,condition=key[0],clip=key[1],query=key[2],
+                level=key[3],saved=old["event_id"],recomputed=new["event_id"],
+                saved_ms=old["t_ms"],recomputed_ms=new["t_ms"]))
     for group in groups:
         for key,pool,q,computed in scores(group,plan,vectors):
             r=next(results,empty)
@@ -90,12 +119,13 @@ def replay(groups,records,plan,vectors):
                 delta[k]=max(delta[k],max(diffs,default=0.))
                 totals[k+"_exact_values"]+=sum(d==0. for d in diffs)
                 orders.append(order(values))
-                totals[k+"_order"]+=int(orders[-1]==r["orders"][k])
+                agreement(k,orders[-1],r["orders"][k],group["regions"],key)
             expected=combine(n,[r["orders"][k] for k in ("lexical","e5","siglip")])
             check(expected==r["fusion"] and order(expected)==r["orders"]["fusion"],"saved fusion")
-            totals["fusion_order"]+=int(order(combine(n,orders))==r["orders"]["fusion"])
+            agreement("fusion",order(combine(n,orders)),r["orders"]["fusion"],group["regions"],key)
     check(len(seen)>0 and next(results,empty) is empty,"extra rank rows")
-    return dict(totals=totals,max_abs_difference=delta,absolute_tolerance=ATOL)
+    return dict(totals=totals,max_abs_difference=delta,absolute_tolerance=ATOL,matching_top=ranking,
+                first_changes=first_changes,top5_set_changes=five_changes,earliest_changed_rank=earliest)
 
 
 def rescore(folder,archives):
@@ -111,6 +141,11 @@ def rescore(folder,archives):
             matrices=dict(data)
         summary=replay(z.rows("groups.jsonl.gz",meta["groups"]),z.rows("ranks.jsonl.gz"),plan,matrices)
         check(summary["totals"]["queries"]==out["rank"]["rows"]==1920,"rank count")
+        summary["archive_sha256"]=out["files"]["rank.zip"]["sha256"]
+        summary["runtime"]=dict(system=platform.system(),machine=platform.machine(),
+            python=platform.python_version(),numpy=np.__version__,
+            blas_version=getattr(np.__config__,"CONFIG",{}).get("Build Dependencies",{}).get("blas",{}).get("version"),
+            openblas_num_threads=os.environ.get("OPENBLAS_NUM_THREADS"))
         return summary
 
 
@@ -118,5 +153,10 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--run",required=True)
     p.add_argument("--archives",type=Path,required=True)
+    p.add_argument("--out",type=Path,help="save to a new JSON file without overwriting a previous trial")
     args=p.parse_args()
-    print(json.dumps(rescore(HERE/"records"/args.run,args.archives),indent=2))
+    report=rescore(HERE/"records"/args.run,args.archives)
+    if args.out:
+        with args.out.open("xb") as f:
+            f.write(packed(report)+b"\n")
+    print(json.dumps(report,indent=2))

@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 from contextlib import ExitStack
+import csv
 import gzip
 import hashlib
 import io
@@ -250,6 +251,53 @@ def summarize(index,ranks):
     return dict(index=counts,ranking=ranking)
 
 
+def tables(index,ranks):
+    """One line per experimental setting. Question counts are not accuracy labels."""
+    by_index=defaultdict(Counter)
+    for r in index:
+        k=(r["sample"],r["condition"],r["level"],r["mode"])
+        row=by_index[k]
+        row["n"]+=1
+        row["top"]+=int(r["item"] is not None)
+        row["parent"]+=int(r["depth"]>0)
+        row["nested"]+=int(r["depth"]>1)
+        row["ambiguous"]+=int(r["state"]=="ambiguous")
+        row["native_unsupported"]+=int(r["native_state"]=="unsupported")
+        row["path_confirmed_no_issues"]+=int(r["depth"]>0 and r["state"]=="confirmed" and not r["issues"])
+    by_method=defaultdict(Counter)
+    for r in ranks:
+        ref=r["top"]["lexical"]
+        for method,t in r["top"].items():
+            k=(r["condition"],r["level"],method)
+            row=by_method[k]
+            row["n"]+=1
+            row["pool_nonempty"]+=int(r["regions"]>0)
+            row["literal"]+=int(ref["event"] is not None)
+            row["returned"]+=int(t["event"] is not None)
+            row["tied_top"]+=int(t["tied"]>1)
+            row["parent_recorded"]+=int(bool(t["has_parent"]))
+            if ref["event"] is not None and t["event"] is not None:
+                row["comparable"]+=1
+                row["same_event"]+=int(t["event"]==ref["event"])
+                row["older"]+=int(t["t_ms"]<ref["t_ms"])
+                row["same_time"]+=int(t["t_ms"]==ref["t_ms"])
+                row["newer"]+=int(t["t_ms"]>ref["t_ms"])
+    def as_tsv(groups,labels,fields):
+        f=io.StringIO()
+        w=csv.writer(f,delimiter="\t",lineterminator="\n")
+        w.writerow([*labels,*fields])
+        for key,r in sorted(groups.items()):
+            check(r["n"]==60,"incomplete comparison")
+            w.writerow([*key,*(r[k] for k in fields)])
+        return f.getvalue().encode("utf8")
+    check(len(by_index)==200 and len(by_method)==128,"condition counts")
+    return {"indexes.tsv":as_tsv(by_index,["sample","condition","level","mode"],
+                ["n","top","parent","nested","ambiguous","native_unsupported","path_confirmed_no_issues"]),
+            "methods.tsv":as_tsv(by_method,["condition","level","method"],
+                ["n","pool_nonempty","returned","tied_top","parent_recorded","literal","comparable",
+                 "same_event","older","same_time","newer"])}
+
+
 def inspect(archives,folder):
     check(verify(folder)=="verified","rank not verified")
     out=read(folder/"result.json")["outputs"]
@@ -270,6 +318,12 @@ def main():
     args=p.parse_args()
     folder=HERE/"records"/args.run
     outputs=inspect(args.archives,folder)
+    for name,data in tables(outputs["index"],outputs["ranks"]).items():
+        path=folder/name
+        if args.write and not path.exists():
+            with path.open("xb") as f:
+                f.write(data)
+        check(path.read_bytes()==data,name)
     for name,obj in outputs.items():
         is_list=isinstance(obj,list)
         data=b"".join(packed(row)+b"\n" for row in obj) if is_list else packed(obj)+b"\n"
