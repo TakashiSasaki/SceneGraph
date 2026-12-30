@@ -53,3 +53,21 @@ python -B -X utf8 experiments/018/matched.py tum
 python -B -X utf8 experiments/018/archives.py --cache .local/evidence/018 499
 python -B -X utf8 experiments/018/recheck.py 499 --cache .local/evidence/018
 ```
+
+## 工程477と過去の箱60枚の照合
+
+EgoViz最初の1本は、以前に別の台帳で処理した `box-k2-v1` と同じ60枚。この重複を利用して、PCの同じQwenモデル・生成条件での再現性を確認した。2回の画像ハッシュ、要求ファイルの全バイト、HTTPリクエスト本体のハッシュを照合した。生成テキストの比較ではサーバー応答に付随する時刻・リクエストIDを除いた。
+
+|出力|本文一致|正常終了|4,096トークンで終了|今回の上限到達のうち周期的な末尾|前回の合計秒|今回の合計秒|
+|---|---:|---:|---:|---:|---:|---:|
+|R0-Q 自由記述|60/60|34|26|10|1,776.65|1,756.96|
+|R1-Q 直接グラフ生成|60/60|20|40|40|2,593.76|2,566.94|
+
+全120件で終了区分が一致し、R1で正常終了した20件はノードと辺も一致した。打ち切られた40件のグラフを空の正解として比較していない。同じ条件で再試行してもこの収録の打ち切りは解消しなかった。モデルの上限を延ばす効果や、別の映像での再現率はこの照合だけでは分からない。
+
+[1件ずつの比較表](records/pc-477/box-repeat-Q.tsv.gz)は試行IDで両台帳に結合できる。集計の再検査には画像やGPUを使わず、[登録済みの配布ZIP](../../reproduce/assets.json)を1個だけ使う。
+
+```powershell
+python -B -X utf8 reproduce/restore.py --download-only --cache .local/evidence 016-snapshot-box-k2-v1
+python -B -X utf8 experiments/018/repeat_box.py
+```
