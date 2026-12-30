@@ -4,7 +4,7 @@
 
 **[全実験の分析を始める](experiments/analysis/README.md)** ｜ [001〜016の目的と観測](experiments/analysis/EXPERIMENTS.md) ｜ [追試の設定・時間・結果と欠測](experiments/analysis/RECORDS.md) ｜ [分析の分担と仮説](experiments/analysis/PLAN.md)
 
-**2026-12-30 05:07:07 JST**　[第472工程までの記録](reproduce/inventory/direct-replies/tum/closed/README.md)を確定し、後続の実行を保留しました。[小さな配布ファイルでの追試](experiments/analysis/RECORDS.md#小さいzipで試す)では、1件の設定、時間、入力、応答、処理結果を取り出せます。
+**2026-12-30 05:07:07 JST**　[第472工程までの記録](reproduce/inventory/direct-replies/tum/closed/README.md)を確定し、PCの後続の実行を保留しました。[小さな配布ファイルでの追試](experiments/analysis/RECORDS.md#小さいzipで試す)では、1件の設定、時間、入力、応答、処理結果を取り出せます。
 
 写真や動画から物品と収納先を記録し、「いつ、どこに、何があったか」を日本語で探すための実験です。Qwen、Gemma、Grounding DINOを単独または組み合わせて検証しています。
 
