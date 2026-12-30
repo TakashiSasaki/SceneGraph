@@ -74,6 +74,7 @@ def calculate(c,job,target):
               folder.exists()==("continued_from" in job),"stage selection")
     row=dict(**job,device=c["device"],gpu=c["index"],started=utc())
     before=time.monotonic()
+    prior=(folder/"attempts.jsonl").stat().st_size if "continued_from" in job else 0
     original=w.entries
     call=s.Journal.execute
     class ReserveReached(Exception):pass
@@ -116,7 +117,24 @@ def calculate(c,job,target):
             cfg=w.open_config(folder,base)
             status=w.status(folder,cfg)
         row.update(ended=utc(),status=status,run_s=time.monotonic()-before,run_exit=0)
-        w.require(server is not None and status["finished_frames"]>row.get("previous_frames",0),"no sealed progress")
+        w.require(server is not None,"no server")
+        done=status["finished_frames"]
+        if done<=row.get("previous_frames",0):
+            # A single frame can take longer than a short remaining GPU allocation.
+            # Accept only new, journaled model calls after a previously verified pair.
+            w.require(row.get("time_reserve") and prior and done==row["previous_frames"]>0,
+                      "no sealed progress")
+            with (folder/"attempts.jsonl").open("rb") as f:
+                f.seek(prior)
+                row["continued_calls"]=0
+                for a in map(json.loads,f):
+                    if a["event"]!="end":continue
+                    aid=a["attempt_id"]
+                    w.require(re.fullmatch("[a-f0-9]{32}",aid) and a["log_ref"]==f"raw/{aid[:2]}/{aid}",
+                              "invalid attempt reference")
+                    result=w.read(folder/a["log_ref"]/"output.json")["result"] or {}
+                    row["continued_calls"]+=int(result.get("server")==row["server_folder"])
+            w.require(row["continued_calls"]>0,"no new model call")
     except BaseException:
         if folder.exists():
             put(target/f"failed-{job['number']:04d}.json",dict(**row,partial=archive(folder,target)))

@@ -71,9 +71,14 @@ def validate_job(path,spec,result,j,n):
     if previous:
         _,before=previous[0]
         require(row["continued_from"]==before["archive"]["sha256"] and
-                row["previous_frames"]==before["records"]//2<row["status"]["finished_frames"],
-                "no additional progress")
-    else:require("continued_from" not in row and "previous_frames" not in row,"unregistered continuation")
+                row["previous_frames"]==before["records"]//2 and a["records"]>=before["records"],
+                "invalid continuation")
+        if row["previous_frames"]==row["status"]["finished_frames"]:
+            require(row.get("time_reserve") and row["previous_frames"]>0 and
+                    row.get("continued_calls",0)>0 and not a["all_complete"],"no additional progress")
+        else:require("continued_calls" not in row,"unexpected continuation marker")
+    else:require(not {"continued_from","previous_frames","continued_calls"}.intersection(row),
+                 "unregistered continuation")
     return row,p,previous
 
 def limit_reason(c,context):
@@ -125,6 +130,11 @@ def recorded(path,n,row,previous):
         for line in gzip.decompress((folder/f"graphs-{n:04d}.jsonl.gz").read_bytes()).splitlines():
             old=json.loads(line)
             require(saved[old["task_id"]]==old,"prior record modified")
+    if "continued_calls" in row:
+        current=[x for x in calls[prior:] if x["server"]==row["server_folder"]]
+        require(previous and row.get("time_reserve") and
+                len(current)==summary["http_in_last_server"]==row["continued_calls"]>0,
+                "no verified within-frame progress")
     return calls[prior:]
 
 def collect(accepted,q,write=False):

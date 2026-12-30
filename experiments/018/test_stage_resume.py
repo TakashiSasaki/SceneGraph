@@ -37,7 +37,10 @@ class Tests(unittest.TestCase):
     def test_recover_inside_frame(self):
         self.exercise(True)
 
-    def exercise(self,inside_frame):
+    def test_repeat_inside_frame(self):
+        self.exercise(True,twice=True)
+
+    def exercise(self,inside_frame,twice=False):
         import stage_lane as lane
         import stage_audit
         from test_stage_packets import Simulated,never
@@ -71,6 +74,8 @@ class Tests(unittest.TestCase):
                     self.folder.mkdir(parents=True)
                     (self.folder/"server.log").write_bytes(b"CUDA test offloaded 1/1 layers\n")
                     (self.folder/"ready.json").write_bytes(b'{"seconds": 0}\n')
+                    (self.folder/"props.json").write_bytes(
+                        b'{"total_slots":1,"default_generation_settings":{"n_ctx":8192}}\n')
                     (folder/"gpu.jsonl").touch()
                     launches.append(self)
                 def running(self):return nullcontext(self)
@@ -79,6 +84,8 @@ class Tests(unittest.TestCase):
                         if not inside_frame:config["soft"]=0
                         elif len((self.folder.parents[1]/"intake.jsonl").read_bytes().splitlines())==2:
                             config["hard"]=0
+                    elif twice and len(launches)==2:
+                        config["hard"]=0
                     return self.test.call(*args)
             @contextmanager
             def simulated():
@@ -93,6 +100,8 @@ class Tests(unittest.TestCase):
                 stage_archive.put(path/f"archive-{n:04d}.json",stage_archive.packed(summary))
                 stage_archive.put(path/f"graphs-{n:04d}.jsonl.gz",graphs,True)
                 stage_archive.put(path/f"calls-{n:04d}.tsv.gz",times,True)
+                context=stage_archive.context_evidence(path/arc["name"],times)
+                stage_archive.put(path/f"context-{n:04d}.json",stage_archive.packed(context))
                 return stage_index.recorded(path,n,full,[(previous,None)] if previous else [])
             with tempfile.TemporaryDirectory(dir=WORK) as temp,patch.object(w.s,"lock",isolated_lock),\
                  patch.object(w.s.base,"monitor",lambda *a:nullcontext()),patch.object(w,"recipe",simulated),\
@@ -121,26 +130,55 @@ class Tests(unittest.TestCase):
                 raw=json.dumps(previous).encode()
                 (mount/"result.json").write_bytes(raw)
                 spec.update(resume={"early":hashlib.sha256(raw).hexdigest()},continuations=[job["number"]])
+                newest=mount
+                if twice:
+                    middle=wd/"middle"
+                    newest=wd/"second"
+                    newest.mkdir()
+                    with patch.object(w,"RUNS",middle/"experiments/016/frame_stage/runs"):
+                        scope["resume_jobs"](middle,[job],mount)
+                        config.update(soft=time.monotonic()+600,hard=time.monotonic()+900)
+                        row,folder=lane.calculate(config,job,newest)
+                        self.assertEqual(row["status"]["finished_frames"],1)
+                        self.assertEqual(row["continued_calls"],1)
+                        with simulated():
+                            cfg=w.open_config(folder,base)
+                            audit=stage_audit.verify(folder,cfg,clip,rows,True)
+                        self.assertEqual(audit["records"],2)
+                        next_arc=lane.archive(folder,newest)
+                        extra=inspect(newest,row,audit,next_arc,mount)
+                        self.assertEqual(len(extra),1)
+                        with self.assertRaisesRegex(ValueError,"within-frame"):
+                            inspect(newest,dict(row,continued_calls=2),audit,next_arc,mount)
+                        initial.extend(extra)
+                        prior_attempts=(folder/"attempts.jsonl").read_bytes()
+                        rec["archive"]=next_arc
+                        previous["run_id"]="middle"
+                        raw=json.dumps(previous).encode()
+                        (newest/"result.json").write_bytes(raw)
+                        spec.update(resume={"middle":hashlib.sha256(raw).hexdigest()})
+                        job.pop("continued_from")
+                        job.pop("previous_frames")
                 with patch.object(w,"RUNS",wd/"experiments/016/frame_stage/runs"):
-                    scope["resume_jobs"](wd,[job],mount)
+                    scope["resume_jobs"](wd,[job],newest)
                     self.assertEqual(job["previous_frames"],1)
                     config["soft"]=time.monotonic()+600
                     config["hard"]=time.monotonic()+900
                     row,folder=lane.calculate(config,job,wd)
                     self.assertEqual(row["status"]["finished_frames"],2)
-                    self.assertEqual(len(launches),2)
+                    self.assertEqual(len(launches),3 if twice else 2)
                     self.assertTrue((folder/"attempts.jsonl").read_bytes().startswith(prior_attempts))
                     with simulated():
                         cfg=w.open_config(folder,base)
                         verified=stage_audit.verify(folder,cfg,clip,rows)
                         self.assertTrue(verified["all_complete"])
                         self.assertEqual(verified["records"],4)
-                    later=inspect(wd,row,verified,lane.archive(folder,wd),mount)
+                    later=inspect(wd,row,verified,lane.archive(folder,wd),newest)
                     self.assertTrue(later)
                     self.assertTrue({x["attempt"] for x in later}.isdisjoint(x["attempt"] for x in initial))
-                with (mount/arc["name"]).open("ab") as f:f.write(b"!")
+                with (newest/arc["name"]).open("ab") as f:f.write(b"!")
                 with self.assertRaisesRegex(ValueError,"changed partial run"):
-                    scope["resume_jobs"](wd/"tampered",[job],mount)
+                    scope["resume_jobs"](wd/"tampered",[job],newest)
 
 if __name__=="__main__":
     os.chdir(ROOT)
