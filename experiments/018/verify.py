@@ -140,7 +140,8 @@ def finished_dino(path,spec,result,plans):
     devices=result["device"]
     require(isinstance(devices,list) and 1<=len(devices)<=2 and
             all({"T4","L4"} & set(v.split()) for v in devices),"unverified GPU")
-    expected={n:j for n,j in plans.items() if j["args"][0]==spec["dataset"] and j["args"][2] in spec["parts"]}
+    ds=spec.get("dataset","tum")  # the initial TUM-only code predated the selector
+    expected={n:j for n,j in plans.items() if j["args"][0]==ds and j["args"][2] in spec["parts"]}
     rows=out["parts"]
     require(len(rows)==len(expected) and {j["number"] for j in rows}==set(expected),"wrong DINO jobs")
     require(out["exit"] and all(v==0 for v in out["exit"].values()),"worker failed")
