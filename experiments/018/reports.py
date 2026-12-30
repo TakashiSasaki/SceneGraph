@@ -15,6 +15,20 @@ FILES={"metrics.tsv","answers.json.gz","repeat.tsv","origins.json.gz","proof.jso
 def decode(blob):return json.loads(gzip.decompress(blob))
 def tab(blob):return list(csv.DictReader(io.StringIO(blob.decode("utf-8")),delimiter="\t"))
 
+def save_report(path,raw):
+    if path.suffix!=".gz":
+        put(path,raw)
+        return
+    # Validate the JSON text, retain the exact compressed bytes covered by proof.json.
+    data=gzip.decompress(raw)
+    safe(data)
+    json.loads(data)
+    if path.exists():
+        require(path.read_bytes()==raw,"immutable compressed report "+str(path))
+        return
+    path.parent.mkdir(exist_ok=True,parents=True)
+    with path.open("xb") as f:f.write(raw)
+
 def inputs(spec):
     ds=spec["dataset"]
     runs={}
@@ -77,9 +91,7 @@ def collect(path,spec,r,queue,install=False):
                 require(f.resolve()==f,"redirected destination")
                 data={n:z.read((f/n).relative_to(ROOT).as_posix()) for n in FILES}
                 check_report(data,ds,clip,runs)
-                for name,raw in data.items():
-                    if name.endswith(".gz"):safe(gzip.decompress(raw))
-                    put(f/name,raw)
+                for name,raw in data.items():save_report(f/name,raw)
     phases=r["outputs"]["phases"]
     require(len(phases)==2*len(clips),"incomplete set of phases")
     expected_graphs={}

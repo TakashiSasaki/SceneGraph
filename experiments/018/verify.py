@@ -16,6 +16,8 @@ import throughput
 import matched
 import stage_index
 import stage_assess
+import stability
+import repeat_dino
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -201,6 +203,7 @@ def verify(write=False):
     plans=planned()
     rows=list(prior(q))+list(cpu(q))
     accepted=list(submissions())
+    repeat_dino.verify()
     rows.extend(stage_index.collect(accepted,q,write))
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
     for path,spec,result in accepted:
@@ -212,6 +215,7 @@ def verify(write=False):
                 print("matched K2/K4 inputs",paired["dataset"],paired["requests"])
         if spec["stage"].startswith("lookup-"):
             rows.extend(reports.collect(path,spec,result,q))
+            stability.audit(spec["dataset"],write)
     nums={r[0] for r in rows}
     require(len(nums)==len(rows) and nums.isdisjoint(range(1,473)),"double counted")
     for model in "QG":
