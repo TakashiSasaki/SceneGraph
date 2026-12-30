@@ -7,7 +7,7 @@ import struct
 from tempfile import TemporaryDirectory
 import unittest
 
-from compare_dev8 import pairing, payload_hash, speed
+from compare_dev8 import pairing, payload_hash, speed, utilization
 from inspect_tum import array_offset, questions
 from verify import HERE, interval, read, sha, verify, verify_pairs, verify_trace
 
@@ -18,6 +18,16 @@ def example(stage="linksQ",image="photo",payload="key",kind="P",seconds=1):
 
 
 class Tests(unittest.TestCase):
+    def test_missing_and_idle_gpu_polls_are_distinct(self):
+        def poll(v):
+            return dict(fields=["MiB","percent","C"],values=v)
+        stats=utilization([poll("5000, 90, 42\n3200, 0, 40"),
+                           poll("5200, [N/A], 41\n3200, 22, 41"),dict(error="unavailable")])
+        self.assertEqual(stats["failed_polls"],1)
+        a,b=stats["devices"]
+        self.assertEqual((a["util_samples"],a["mean_pct"],a["zero_samples"]),(1,90,0))
+        self.assertEqual((b["util_samples"],b["mean_pct"],b["zero_samples"]),(2,11,1))
+
     def test_tum_reference(self):
         q=questions()
         self.assertEqual(len(q),60)

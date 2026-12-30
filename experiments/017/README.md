@@ -51,8 +51,26 @@ python -B -X utf8 -S reproduce/restore.py --download-only --cache .local/evidenc
 python -B -X utf8 -S experiments/017/compare_speed.py --archives .local/evidence --run sg017-speed-20261230-a2
 python -B -X utf8 -S experiments/017/compare_speed.py --archives .local/evidence --run sg017-cache-20261230-a1
 python -B -X utf8 -S experiments/017/compare_loading.py
+python -B -X utf8 -S experiments/017/server_timings.py --archives .local/evidence
 python -B -X utf8 -S experiments/017/test_records.py
 ~~~
+
+### 準備が終わってからも差があるか
+
+**差の大部分は各画像・指示の入力処理にあった。** 保存していたllama.cppの応答から `timings.prompt_ms` と `timings.predicted_ms` を取り出した。最初の準備運転は除外し、同じ128要求を1件ずつ処理したときの合計を比較。入力は計61,103トークン、生成は計2,423トークン、キャッシュ利用は全件0。[再集計値](records/server-timings.json)の生成速度はトークン数の合計を生成秒数の合計で割った値。
+
+|直列実行の内訳|RTX 4070 Laptop|T4で直接読み込み|T4で一時コピー|
+|---|---:|---:|---:|
+|サーバーが入力処理に計上した時間|31.29秒|67.36秒|65.15秒|
+|サーバーが生成に計上した時間|41.79秒|51.89秒|49.29秒|
+|HTTP処理時間から上の2区間を引いた残り|4.57秒|6.89秒|6.82秒|
+|HTTP処理時間の合計|77.65秒|126.14秒|121.25秒|
+|生成速度、Qwenのみ|69.3トークン/秒|52.5トークン/秒|55.6トークン/秒|
+|生成速度、Gemmaのみ|51.6トークン/秒|43.1トークン/秒|45.2トークン/秒|
+
+PCとのHTTP時間差の74〜78%が入力処理の差に相当する。各環境から同じマシン上の推論サーバーに接続しており、PCからKaggleへ1件ずつ送信する方式は使っていない。入力処理は要求ごとに発生する。内訳からは画像の前処理・画像エンコーダ・言語モデルの入力計算を個別に分解できない。残り時間にも要求のシリアライズ等が含まれ得る。
+
+入力数・生成数・回答文のすべてが一致する124件でも、PCの生成時間38.83秒に対し、T4は45.70〜48.02秒。PCのほうが生成が短い要求はそれぞれ121件と123件だった。同じモデルとllama.cppビルド13056を使った。Windows版とLinux版、CUDA環境、ホストCPUは同一にできていない。機器は[NVIDIA T4](https://www.nvidia.com/ja-jp/data-center/tesla-t4/)（Turing、70W、16GB）と[GeForce RTX 4070 Laptop](https://www.nvidia.com/en-gb/geforce/laptops/40-series/)（Ada Lovelace、8GB）。KaggleではQwenの37/37層、Gemmaの43/43層のGPU配置を起動ログで確認した。ここでの時間は、この構成での処理速度を表す。
 
 ### 読み出し先を変えた追試
 

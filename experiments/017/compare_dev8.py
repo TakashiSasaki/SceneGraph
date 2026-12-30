@@ -46,6 +46,32 @@ def graph_record(result):
                 edges_sha256=fingerprint(edges),labels_sha256=fingerprint([n[1] for n in nodes]))
 
 
+def utilization(records):
+    """Unweighted observations, not a continuous busy-time measurement."""
+    devices=defaultdict(list)
+    failures=0
+    for row in records:
+        if "values" not in row or row.get("fields")!=["MiB","percent","C"]:
+            failures+=1
+            continue
+        values=list(csv.reader(row["values"].splitlines()))
+        if not values or not all(len(fields)==3 for fields in values):
+            failures+=1
+            continue
+        for gpu,(mem,util,temp) in enumerate(values):
+            devices[gpu].append([int(x.strip()) if x.strip().isdigit() else None for x in (mem,util,temp)])
+    info=[]
+    for gpu,values in sorted(devices.items()):
+        mem=[m for m,u,t in values if m is not None]
+        pct=[u for m,u,t in values if u is not None]
+        check(all(0<=n<=100 for n in pct),"utilization out of range")
+        info.append(dict(gpu=gpu,n=len(values),util_samples=len(pct),zero_samples=pct.count(0),
+                         mean_pct=sum(pct)/len(pct) if pct else None,
+                         median_pct=median(pct) if pct else None,
+                         peak_observed_mib=max(mem) if mem else None))
+    return dict(polls=len(records),failed_polls=failures,devices=info)
+
+
 def file_hash(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f,"sha256").hexdigest()
@@ -106,6 +132,7 @@ def entries(get,run):
               sha(data)==record["sha256"],"wrong bytes "+path)
         return data
     records=[]
+    used=set()
     originals={}
     for aid,end in ends.items():
         tid=end["task_id"]
@@ -152,11 +179,16 @@ def entries(get,run):
                     prompt_tokens=usage.get("prompt_tokens"),completion_tokens=usage.get("completion_tokens"),
                     cache=timing.get("cache_n"),prompt_ms=timing.get("prompt_ms"),decode_ms=timing.get("predicted_ms"),
                     finish=result.get("finish_reason"),server=result.get("server"),
+                    first_on_server=bool(result.get("server") and result["server"] not in used),
                     answer=sha(result["text"].encode()) if isinstance(result.get("text"),str) else None))
+        if result.get("server"):
+            used.add(result["server"])
         if stage=="assemble":
             records[-1]["graph"]=graph_record(result)
     check(len({r["task"] for r in records})==len(records),"multiple attempts require explicit handling")
     checks=rows("checks")
+    polls=rows("gpu")
+    check(all(p["run_id"]==run for p in polls),"device sample provenance")
     summary={}
     for g in GROUPS:
         data=[r for r in records if r["stage"]==g]
@@ -166,11 +198,13 @@ def entries(get,run):
         times=[r["http_s"] for r in data if r["http_s"] is not None]
         stop=last["utc"] if stage!="DX" else max(r["end"] for r in data)
         elapsed=(datetime.fromisoformat(stop)-datetime.fromisoformat(first["utc"])).total_seconds()
+        devices=utilization([r for r in polls if r["stage"]==stage and first["utc"]<=r["utc"]<=stop])
         servers={r["server"] for r in data if r["server"]}
         ready={s:json.loads(get("servers/"+s+"/ready.json"))["seconds"] for s in servers}
         summary[g]=dict(attempts=len(data),elapsed_s=elapsed,attempt_s=sum(r["seconds"] for r in data),
                         outcomes=dict(Counter(r["outcome"] for r in data)),http_count=len(times),
-                        http_s=sum(times),servers=ready,completion_tokens=sum(r["completion_tokens"] or 0 for r in data))
+                        http_s=sum(times),servers=ready,device_samples=devices,
+                        completion_tokens=sum(r["completion_tokens"] or 0 for r in data))
     check([summary[g]["attempts"] for g in GROUPS[:3]]==[88,24,24],"core inputs")
     return records,summary
 
@@ -193,6 +227,7 @@ def pairing(left,right):
             continue
         pairs.append(dict(stage=k[0],kind=k[1],image=k[2],payload=k[3],pc=a["attempt"],kaggle=b["attempt"],
             pc_s=a["http_s"],kaggle_s=b["http_s"],same_text=a["answer"] is not None and a["answer"]==b["answer"],
+            after_first=not a.get("first_on_server") and not b.get("first_on_server"),
             equal_tokens=all(a[x] is not None and a[x]==b[x] for x in ("completion_tokens","prompt_tokens"))))
     return pairs
 
@@ -202,7 +237,8 @@ def speed(pairs):
     for group in ("Q","G","linksQ","linksG","Q+G","linksQ+linksG"):
         rows=[p for p in pairs if p["stage"] in group.split("+")]
         result[group]={}
-        for tag,subset in (("matched",rows),("same_text",[p for p in rows if p["same_text"]]),
+        for tag,subset in (("matched",rows),("after_first",[p for p in rows if p["after_first"]]),
+                           ("same_text",[p for p in rows if p["same_text"]]),
                            ("equal_tokens",[p for p in rows if p["equal_tokens"]])):
             a=sum(r["pc_s"] for r in subset)
             b=sum(r["kaggle_s"] for r in subset)
@@ -241,14 +277,18 @@ def compare(archives,folder,archive):
     expected=read(folder/"result.json")["outputs"]["archive"]
     check(archive.stat().st_size==expected["size"] and file_hash(archive)==expected["sha256"],"GPU archive")
     with ExitStack() as stack:
-        left,pc=entries(reference(archives,stack),"dev8-v1")
+        ref=reference(archives,stack)
+        left,pc=entries(ref,"dev8-v1")
         z=stack.enter_context(ZipFile(archive))
+        check(len(z.namelist())==len(set(z.namelist())),"duplicate GPU archive members")
         right,kg=entries(z.read,folder.name)
+        samples={key:[json.loads(x) for x in getter("gpu.jsonl").splitlines()]
+                 for key,getter in (("pc",ref),("kaggle",z.read))}
     pairs=pairing(left,right)
     scores=json.loads(gzip.decompress((folder/"pairs.json.gz").read_bytes()))
     totals,comparisons=graphs(left,right,scores)
     return (dict(pc=pc,kaggle=kg,matched=speed(pairs),graphs=totals),
-            dict(pc=left,kaggle=right,pairs=pairs,graphs=comparisons))
+            dict(pc=left,kaggle=right,pairs=pairs,graphs=comparisons,samples=samples))
 
 
 def main():
