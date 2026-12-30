@@ -11,6 +11,24 @@ import direct_assess as a
 from verify import queue
 
 class Replay(unittest.TestCase):
+    def test_label_flags(self):
+        from direct import label_issues
+        node=dict(id="n1",label="tape",kind="item")
+        result=dict(error="duplicate id or malformed label",data={"nodes":[node,dict(node,id="n2",label=" ")]})
+        self.assertEqual(label_issues(result),dict(blank_label=1,duplicate_id=0,unknown_kind=0))
+        result["data"]["nodes"].append(dict(node,kind="invalid"))
+        self.assertEqual(label_issues(result),dict(blank_label=1,duplicate_id=1,unknown_kind=1))
+        self.assertFalse(label_issues({"error":"invalid box or id"}))
+
+    def test_exact_file_reference(self):
+        import direct
+        with tempfile.TemporaryDirectory() as d:
+            model=r"C:\LocalLLM\models\gemma-4-E4B-it-Q4_K_M.gguf"
+            def store(path):
+                direct.save(Path(d)/"raw.gz",direct.pack({"text":direct.pack({"model":path}).decode()}))
+            with self.assertRaisesRegex(ValueError,"review before"):store(model+".private")
+            store(model)
+
     def test_compare_native_compression(self):
         with tempfile.TemporaryDirectory() as tmp:
             a1=Path(tmp)/"first"

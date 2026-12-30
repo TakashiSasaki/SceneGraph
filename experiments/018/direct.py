@@ -12,14 +12,28 @@ DEST=RECORDS/"pc-477"
 CFG="ce266c2546f3055aed88e62dd4ede96ad35813ae6e0af5eb5dc14b365ece93f0"
 def pack(obj):return json.dumps(obj,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":")).encode()
 def read(path):return json.loads(path.read_bytes())
+
+def label_issues(result):
+    """Split the compound error from 016/recognition.py without editing or rescuing the graph."""
+    if result.get("error")!="duplicate id or malformed label":return Counter()
+    nodes=result["data"]["nodes"]
+    return Counter(blank_label=any(not n["label"].strip() for n in nodes),
+                   duplicate_id=len(nodes)!=len({n["id"] for n in nodes}),
+                   unknown_kind=any(n["kind"] not in {"area","furniture","container","item","unknown"}
+                                    for n in nodes))
+
 def lines(p):
     with p.open("rb") as f:
         for line in f:
             if line.endswith(b"\n"):yield json.loads(line)
 
 def save(path,content):
-    # The llama response includes the fixed repository's non-user-specific model pathname.
-    safe(content.replace(b"C:"+b"\\"*4+b"SceneGraph"+b"\\"*4+b".local"+b"\\"*4+b"weights"+b"\\"*4,b""))
+    # Both llama servers return the fixed model file as a JSON field inside a JSON string.
+    scan=content
+    for model in (r"C:\SceneGraph\.local\weights\qwen-4b\Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+                  r"C:\LocalLLM\models\gemma-4-E4B-it-Q4_K_M.gguf"):
+        scan=scan.replace(pack(pack(model).decode())[1:-1],b"")
+    safe(scan)
     if path.exists():
         require(gzip.decompress(path.read_bytes())==content,"different earlier checkpoint")
         return
@@ -77,6 +91,8 @@ def examine(row,src,task):
             and end["output_artifact_ids"]==final["output_artifact_ids"],"wrong selection")
     obs=Counter(calls=1,seconds=end["duration_s"],attempts=len(inputs))
     obs[final["outcome"]]+=1
+    if task.startswith("R1-") and end["outcome"]=="invalid":
+        obs.update(label_issues(data["output.json"]["result"] or {}))
     if "response.bin" in data:
         payload=data["response.bin"]
         token=payload["timings"]["predicted_n"]
