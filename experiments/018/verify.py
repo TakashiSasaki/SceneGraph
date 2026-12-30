@@ -18,6 +18,7 @@ import stage_index
 import stage_assess
 import stability
 import repeat_dino
+import telemetry
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -228,6 +229,7 @@ def verify(write=False):
         w.writerow([n,rid,t,q[n]["command"],p.relative_to(ROOT).as_posix(),digest(p)])
     target=HERE/"completed.tsv"
     throughput.table(write)
+    telemetry.table(write)
     if write:target.write_bytes(out.getvalue().encode())
     require(target.read_bytes()==out.getvalue().encode(),"stale completed.tsv")
     print("scheduled DINO partitions",len(plans),"confirmed Kaggle applications",len(accepted))

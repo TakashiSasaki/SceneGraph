@@ -95,6 +95,8 @@ python -B -X utf8 experiments/018/matched.py ego
 
 [残る6,921枚](records/sg018-tum-rest-20261230-a1/)を2基のTesla T4で処理した。実行時間は10,179.73秒、1枚あたりの経過時間は1.471秒。モデルの読み込みは各GPUで1回。34,605照会の失敗は0件、計13,842グラフ。[公開ZIPは6個で計3,407,077,237バイト](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-018-tum-rest-20261230-a1)。131,649ファイルを検査し、全ZIPのサイズとSHA-256をGitHub側と照合した。
 
+公開後、[工程554](records/sg018-tum-rest-20261230-a1/pc-replay-0554.json)のZIPを再取得し、元映像463枚と検出配列2,315件をPCで再検査した。Kaggle側の検査結果と全項目が一致した。
+
 先に実行したK2と合わせると、時刻順の全8,903枚を覆う。順番を変えて別に推論したK4は1,185枚。[KaggleのCPUで検索と照合](records/sg018-lookup-tum-20261230-a1/)に371.08秒かかった。各映像で検出のみ・幾何関係付きの2通りに対し、抽出方法と物体の対応付けを変えた11条件を試した。6本×22条件×10問の計1,320件。元の質問は60問なので、1,320件を独立な標本として扱わない。
 
 PCで[保存したグラフ19ファイル](records/graphs/tum/)から、各質問の時刻までに得た記録だけを使って検索を再実行した。元画像、推論サーバー、Kaggleの接続は不要。回答・集計・K2とK4の対応表は全件一致した。各映像の [metrics.tsv、answers.json.gz、origins.json.gz、repeat.tsv、proof.json](../016/frame_mix/reports/freiburg1_desk/D/) は `../016/frame_mix/reports/収録名/D/` にある。
