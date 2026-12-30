@@ -3,10 +3,12 @@ from datetime import datetime, timedelta, timezone
 import gzip
 import json
 from pathlib import Path
+import struct
 from tempfile import TemporaryDirectory
 import unittest
 
 from compare_dev8 import pairing, payload_hash, speed
+from inspect_tum import array_offset, questions
 from verify import HERE, interval, read, sha, verify, verify_pairs, verify_trace
 
 
@@ -16,6 +18,21 @@ def example(stage="linksQ",image="photo",payload="key",kind="P",seconds=1):
 
 
 class Tests(unittest.TestCase):
+    def test_tum_reference(self):
+        q=questions()
+        self.assertEqual(len(q),60)
+        self.assertEqual(len({r["segment"] for r in q.values()}),6)
+
+    def test_vector_bytes(self):
+        raw=b"{'descr':'<f4','fortran_order':False,'shape':(2,3)}\n"
+        binary=b"\x93NUMPY\x01\x00"+struct.pack("<H",len(raw))+raw+bytes(2*3*4)
+        self.assertEqual(array_offset(binary,2,3),len(raw)+10)
+        for invalid in (binary[:-1],binary.replace(b"<f4",b"<i4"),binary.replace(b"False",b"True ")):
+            with self.assertRaises(ValueError):
+                array_offset(invalid,2,3)
+        with self.assertRaises(ValueError):
+            array_offset(binary,3,2)
+
     def test_never_multiply_repeated_messages(self):
         self.assertEqual(pairing([example(),example()],[example()]),[])
         self.assertEqual(pairing([example()],[example(),example()]),[])

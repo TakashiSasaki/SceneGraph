@@ -311,6 +311,44 @@ def verify(folder):
     return "verified"
 
 
+def verify_analysis(folder,stage):
+    """Cross-check the compact files. Original archives are an additional, independent check."""
+    if stage=="rank":
+        from inspect_tum import summarize,questions
+        def data(name):
+            raw=gzip.decompress((folder/(name+".jsonl.gz")).read_bytes())
+            return [json.loads(line) for line in raw.splitlines()]
+        a,b=data("index"),data("ranks")
+        q=questions()
+        for rows,fields,n in [(a,("query_id","sample","condition","level"),12000),
+                              (b,("query_id","condition","level"),1920)]:
+            check(len(rows)==len({tuple(r[k] for k in fields) for r in rows})==n and
+                  {r["query_id"] for r in rows}==q.keys(),"question keys")
+        out=read(folder/"result.json")["outputs"]
+        summary=read(folder/"summary.json")
+        check(all(summary[k]==v for k,v in summarize(a,b).items()) and
+              summary["encoder"]["batches"]==out["rank"]["tasks"],"TUM statistics")
+        check(all(r["last_seen_ms"] is None or r["last_seen_ms"]<=q[r["query_id"]]["at_ms"] for r in a),
+              "future frame in index")
+        for r in b:
+            check(all(t["t_ms"] is None or t["t_ms"]<=q[r["query_id"]]["at_ms"] for t in r["top"].values()),
+                  "future frame in ranking")
+        print("  verified compact TUM records",len(a),len(b))
+    if stage=="gpu":
+        from compare_dev8 import pairing,speed,graphs
+        totals=read(folder/"timing.json")
+        rows=json.loads(gzip.decompress((folder/"calls.json.gz").read_bytes()))
+        scores=json.loads(gzip.decompress((folder/"pairs.json.gz").read_bytes()))
+        paired=pairing(rows["pc"],rows["kaggle"])
+        stats,cases=graphs(rows["pc"],rows["kaggle"],scores)
+        check(paired==rows["pairs"] and speed(paired)==totals["matched"] and
+              stats==totals["graphs"] and cases==rows["graphs"],"derived GPU figures")
+        for side in ("pc","kaggle"):
+            check(Counter(r["stage"] for r in rows[side])=={s:t["attempts"] for s,t in totals[side].items()},
+                  "stage attempts")
+        print("  verified graph pairs",len(cases),"unique matched HTTP requests",len(paired))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--complete",action="store_true",help="require a verified result for each study stage")
@@ -320,10 +358,16 @@ def main():
         status=verify(folder)
         print(folder.name,status)
         if status=="verified":
-            stages.add(read(folder/"submission.json")["stage"])
+            stage=read(folder/"submission.json")["stage"]
+            stages.add(stage)
+            if args.complete:
+                verify_analysis(folder,stage)
     check("cpu" in stages,"no CPU reference")
     if args.complete:
         check(stages=={"cpu","assets","gpu","rank","speed","cache"},"missing verified results")
+        from compare_loading import compare
+        check(read(HERE/"records/loading.json")==compare(),"speed comparison")
+        print("  both T4 crossover trials and timings verified")
 
 
 if __name__=="__main__":

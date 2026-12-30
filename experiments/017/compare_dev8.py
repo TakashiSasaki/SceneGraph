@@ -35,6 +35,17 @@ def payload_hash(spec,raw):
                           separators=(",",":"),allow_nan=False).encode())
 
 
+def graph_record(result):
+    def fingerprint(data):
+        return sha(json.dumps(sorted(data),sort_keys=True,ensure_ascii=False,
+                              separators=(",",":"),allow_nan=False).encode())
+    nodes=[(r["uid"],r["label"],r["bbox"]) for r in result["nodes"]]
+    edges=[(r["subject_id"],r["predicate"],r["object_id"]) for r in result["edges"]]
+    check(len(nodes)==result["counts"]["n"] and len(edges)==result["counts"]["e"],"graph counts")
+    return dict(nodes=len(nodes),edges=len(edges),nodes_sha256=fingerprint(nodes),
+                edges_sha256=fingerprint(edges),labels_sha256=fingerprint([n[1] for n in nodes]))
+
+
 def file_hash(path):
     with path.open("rb") as f:
         return hashlib.file_digest(f,"sha256").hexdigest()
@@ -142,6 +153,8 @@ def entries(get,run):
                     cache=timing.get("cache_n"),prompt_ms=timing.get("prompt_ms"),decode_ms=timing.get("predicted_ms"),
                     finish=result.get("finish_reason"),server=result.get("server"),
                     answer=sha(result["text"].encode()) if isinstance(result.get("text"),str) else None))
+        if stage=="assemble":
+            records[-1]["graph"]=graph_record(result)
     check(len({r["task"] for r in records})==len(records),"multiple attempts require explicit handling")
     checks=rows("checks")
     summary={}
@@ -198,6 +211,31 @@ def speed(pairs):
     return result
 
 
+def graphs(left,right,rows):
+    def indexed(data):
+        return {(r["kind"],r["image"]):r["graph"] for r in data if r["stage"]=="assemble"}
+    pc,kg=indexed(left),indexed(right)
+    check(len(pc)==len(kg)==len(rows)==288 and pc.keys()==kg.keys(),"graph pairing")
+    values=[]
+    for r in rows:
+        key=(r["condition"],r["image"])
+        a,b=pc[key],kg[key]
+        check(a["edges"]==r["source"]["e"] and b["edges"]==r["kaggle"]["e"],"edge counts")
+        values.append(dict(condition=key[0],image=key[1],pc_nodes=a["nodes"],kaggle_nodes=b["nodes"],
+                           pc_edges=a["edges"],kaggle_edges=b["edges"],
+                           same_node_labels=a["labels_sha256"]==b["labels_sha256"],
+                           same_nodes=a["nodes_sha256"]==b["nodes_sha256"],
+                           same_edge_ids=a["edges_sha256"]==b["edges_sha256"],
+                           same_graph=a==b,same_scores=r["source"]==r["kaggle"],
+                           pc_hit=r["source"]["hit"],kaggle_hit=r["kaggle"]["hit"],
+                           pc_both=r["source"]["both"],kaggle_both=r["kaggle"]["both"]))
+    totals={k:sum(r[k] for r in values) for k in values[0] if k not in ("image","condition")}
+    for field in ("hit","both"):
+        totals[field+"_gained"]=sum(r["kaggle_"+field] and not r["pc_"+field] for r in values)
+        totals[field+"_lost"]=sum(r["pc_"+field] and not r["kaggle_"+field] for r in values)
+    return totals,values
+
+
 def compare(archives,folder,archive):
     check(verify(folder)=="verified","Kaggle trial not verified")
     expected=read(folder/"result.json")["outputs"]["archive"]
@@ -207,7 +245,10 @@ def compare(archives,folder,archive):
         z=stack.enter_context(ZipFile(archive))
         right,kg=entries(z.read,folder.name)
     pairs=pairing(left,right)
-    return dict(pc=pc,kaggle=kg,matched=speed(pairs)),dict(pc=left,kaggle=right,pairs=pairs)
+    scores=json.loads(gzip.decompress((folder/"pairs.json.gz").read_bytes()))
+    totals,comparisons=graphs(left,right,scores)
+    return (dict(pc=pc,kaggle=kg,matched=speed(pairs),graphs=totals),
+            dict(pc=left,kaggle=right,pairs=pairs,graphs=comparisons))
 
 
 def main():
