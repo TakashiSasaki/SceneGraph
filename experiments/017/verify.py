@@ -242,7 +242,16 @@ def verify(folder):
     check(s["run_id"]==folder.name and s["base"]==BASE,"submission")
     check(datetime.fromisoformat(s["submitted"])<=datetime.fromisoformat(s["accepted"]) and
           s["version"]==1 and s["timeout_seconds"]>0,"invalid receipt")
-    attached=s["stage"] in {"gpu","speed"}
+    attached=s["stage"] in {"gpu","speed","cache"}
+    if (folder/"environment-later.json").exists():
+        later=read(folder/"environment-later.json")
+        check(not env["docker_image"] and later["docker_image"] and
+              later==dict(env,docker_image=later["docker_image"]),"runtime metadata")
+    if (folder/"early-status.json").exists():
+        early=read(folder/"early-status.json")
+        check(early["scheduler_status"]=="RUNNING" and early["source_match"] and
+              early["settings_match"] and early["accelerator_flags_match"],"early status")
+        interval(s["accepted"],early["observed_at"],early["seconds_since_acknowledgement"],"early clock")
     check(s["attached_notebooks"]==int(attached) and env["enable_gpu"]==attached and
           not env["enable_tpu"] and s["machine_shape"]==("NvidiaTeslaT4" if attached else "None"),
           "accelerator request")
@@ -288,8 +297,15 @@ def verify(folder):
         verify_gpu(folder,report)
     elif s["stage"]=="rank":
         verify_rank(report)
-    elif s["stage"]=="speed":
+    elif s["stage"] in ("speed","cache"):
         verify_speed(folder,out)
+        if s["stage"]=="cache":
+            cache=out["cache"]
+            files=read(folder.parent/terminal["input_record"]/"verified-assets.json")
+            check({k:r["bytes"] for k,r in cache["files"].items()}==
+                  {k:r["size"] for k,r in files.items() if k.endswith(".gguf")} and
+                  sum(r["bytes"] for r in cache["files"].values())==cache["required"]==9301006176,
+                  "local model staging")
     else:
         raise ValueError("missing stage verification")
     return "verified"
@@ -307,7 +323,7 @@ def main():
             stages.add(read(folder/"submission.json")["stage"])
     check("cpu" in stages,"no CPU reference")
     if args.complete:
-        check(stages=={"cpu","assets","gpu","rank","speed"},"missing verified results")
+        check(stages=={"cpu","assets","gpu","rank","speed","cache"},"missing verified results")
 
 
 if __name__=="__main__":

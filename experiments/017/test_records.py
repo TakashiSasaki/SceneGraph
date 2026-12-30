@@ -1,0 +1,107 @@
+"""Small offline negative controls. Never load model code or submit a job."""
+from datetime import datetime, timedelta, timezone
+import gzip
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from compare_dev8 import pairing, payload_hash, speed
+from verify import HERE, interval, read, sha, verify, verify_pairs, verify_trace
+
+
+def example(stage="linksQ",image="photo",payload="key",kind="P",seconds=1):
+    return dict(stage=stage,kind=kind,image=image,payload=payload,http_s=seconds,attempt="abc",
+                outcome="ok",answer="text",completion_tokens=1,prompt_tokens=2)
+
+
+class Tests(unittest.TestCase):
+    def test_never_multiply_repeated_messages(self):
+        self.assertEqual(pairing([example(),example()],[example()]),[])
+        self.assertEqual(pairing([example()],[example(),example()]),[])
+        for variant in (example(image="different"),example(kind="F"),example(stage="linksG"),
+                        example(payload="changed"),example(seconds=None),dict(example(),outcome="truncated")):
+            self.assertEqual(pairing([example()],[variant]),[])
+        first=example()
+        second=dict(example(seconds=2),answer="different")
+        result=speed(pairing([first],[second]))["linksQ"]
+        self.assertEqual(result["matched"]["ratio"],2)
+        self.assertEqual(result["same_text"]["n"],0)
+        self.assertEqual(result["equal_tokens"]["n"],1)
+
+    def test_input_hash(self):
+        spec=dict(settings={"seed":1},prompt="known",image_sha256=sha(b"sample"),schema=None)
+        correct=payload_hash(spec,b"sample")
+        with self.assertRaises(ValueError):
+            payload_hash(spec,b"different")
+        self.assertNotEqual(correct,payload_hash(dict(spec,prompt="different"),b"sample"))
+
+    def test_interval(self):
+        a=datetime(2026,12,30,tzinfo=timezone.utc)
+        b=a+timedelta(seconds=10)
+        interval(a.isoformat(),b.isoformat(),10.01,"test")
+        for left,right,seconds in ((b,a,10),(a,b,3),(a,b,-2)):
+            with self.assertRaises(ValueError):
+                interval(left.isoformat(),right.isoformat(),seconds,"test")
+
+    def test_score_pair_coverage(self):
+        ref=read(HERE.parent/"015/measurements/dev8-v1.json")
+        fields=("hit","both","endpoints","reverse","e","normal_empty","missing")
+        pairs=[]
+        for c,rows in ref["selected"]["rows"].items():
+            for r in rows:
+                values={k:r[k] for k in fields}
+                pairs.append(dict(image=r["id"],condition=c,source=values,kaggle=values.copy()))
+        totals=dict(graphs=288,all_fields_match=288,per_field_match=dict.fromkeys(fields,288))
+        verify_pairs(ref,pairs,ref,totals)
+        with self.assertRaises(ValueError):
+            verify_pairs(ref,pairs[:-1]+pairs[:1],ref,totals)
+        pairs[0]["kaggle"]["hit"]=not pairs[0]["kaggle"]["hit"]
+        with self.assertRaises(ValueError):
+            verify_pairs(ref,pairs,ref,totals)
+
+    def test_wrong_bytes_and_status(self):
+        source=HERE/"records"/"sg017-assets-20261230-a1"
+        with TemporaryDirectory() as d:
+            local=Path(d)/source.name
+            local.mkdir()
+            for file in source.iterdir():
+                (local/file.name).write_bytes(file.read_bytes())
+            self.assertEqual(verify(local),"verified")
+            for name in ("verified-assets.json","result.json","worker.py.gz"):
+                path=local/name
+                original=path.read_bytes()
+                data=gzip.compress(gzip.decompress(original)+b"\n") if name.endswith(".gz") else original+b" "
+                path.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    verify(local)
+                path.write_bytes(original)
+            path=local/"terminal.json"
+            state=read(path)
+            state["scheduler_status"]="RUNNING"
+            path.write_text(json.dumps(state),encoding="utf-8")
+            with self.assertRaises(ValueError):
+                verify(local)
+
+    def test_observed_overlap_and_messages(self):
+        folder=HERE/"records/sg017-speed-20261230-a2"
+        out=read(folder/"result.json")["outputs"]
+        content=gzip.decompress((folder/"trace.json.gz").read_bytes())
+        raw=gzip.decompress((folder/"responses.b64.gz").read_bytes()).splitlines()
+        verify_trace(json.loads(content),raw,out)
+        for key,value in [("payload","wrong"),("model","G"),("attempt","forged")]:
+            trace=json.loads(content)
+            trace["rows"][2][key]=value
+            with self.assertRaises(ValueError):
+                verify_trace(trace,raw,out)
+        trace=json.loads(content)
+        trace["blocks"][2]["overlap_s"]=0
+        with self.assertRaises(ValueError):
+            verify_trace(trace,raw,out)
+        raw[0],raw[1]=raw[1],raw[0]
+        with self.assertRaises(ValueError):
+            verify_trace(json.loads(content),raw,out)
+
+
+if __name__=="__main__":
+    unittest.main()

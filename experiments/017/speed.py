@@ -130,7 +130,8 @@ def task(root,target,report):
     print("GPU",report["driver"],flush=True)
     marker,=Path("/kaggle/input").rglob("verified-assets.json")
     t=time.perf_counter()
-    pins=bind_inputs(root,marker.parent)
+    pins=(cached_inputs(root,marker.parent,report["outputs"]) if SPEC["stage"]=="cache"
+          else bind_inputs(root,marker.parent))
     server,env=unpack(marker.parent,root.parent)
     pins["linux/llama-server"]=file_hash(server)
     out=report["outputs"]

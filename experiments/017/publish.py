@@ -52,9 +52,22 @@ def publish(run_id):
     ensure(meta["kernel"]==ack["notebook"]+"/"+str(record["version"]) and meta["is_private"]
            and meta["machine_shape"]==req["machine_shape"] and meta["enable_internet"]==req["enable_internet"],
            "wrong notebook or settings")
-    portable={k:meta[k] for k in ("docker_image","machine_shape","enable_gpu","enable_tpu",
-                                 "enable_internet","is_private","language","kernel_type")}
+    fields=("docker_image","machine_shape","enable_gpu","enable_tpu","enable_internet",
+            "is_private","language","kernel_type")
+    portable={k:meta[k] for k in fields}
     put(dest/"environment.json",(json.dumps(portable,sort_keys=True,indent=2)+"\n").encode())
+    if (run/"early-status.json").is_file():
+        early=read(run/"early-status.json")
+        ensure(set(early)=={"observed_at","scheduler_status","seconds_since_acknowledgement","source_match",
+               "settings_match","metadata_verified","inputs_match_without_kernel_versions",
+               "accelerator_flags_match"},"early fields")
+        put(dest/"early-status.json",(json.dumps(early,sort_keys=True,indent=2)+"\n").encode())
+    if (run/"later-metadata.json").is_file():
+        later=read(run/"later-metadata.json")
+        ensure(later["kernel"]==meta["kernel"] and not meta["docker_image"] and
+               later["docker_image"] and all(later[k]==meta[k] for k in fields[1:]),"environment change")
+        view={k:later[k] for k in fields}
+        put(dest/"environment-later.json",(json.dumps(view,sort_keys=True,indent=2)+"\n").encode())
     # Store the exact submitted source only once per run, including any failed version.
     put(dest/"worker.py.gz",gzip.compress(code,mtime=0))
     terms=sorted(run.glob("terminal-*.json"))
@@ -75,7 +88,7 @@ def publish(run_id):
         report=json.loads(data)
         ensure(report["run_id"]==run_id and report["success"] and report["base"]==BASE,"report mismatch")
         ensure(o["scheduler_status"]=="COMPLETE","scheduler")
-        attached=req["stage"] in ("gpu","speed")
+        attached=req["stage"] in ("gpu","speed","cache")
         ensure(o["metadata_verified"] or (o.get("inputs_match_without_kernel_versions") and
                    attached and o["kernel_sources_without_version"]==[req["kernel_sources"][0].rsplit("/",1)[0]]),
                "verify mounted assets")
@@ -103,7 +116,7 @@ def publish(run_id):
                 buf=(remote/(key+".json")).read_bytes()
                 ensure(sha(buf)==out["evaluation"][key+"_sha256"],key)
                 put(dest/(key+".json.gz"),gzip.compress(buf,mtime=0))
-        if req["stage"]=="speed":
+        if req["stage"] in ("speed","cache"):
             trace=(remote/"trace.json").read_bytes()
             responses=(remote/"responses.b64.gz").read_bytes()
             ensure(sha(trace)==out["trace_sha256"] and sha(responses)==out["responses_sha256"],"crossover")
