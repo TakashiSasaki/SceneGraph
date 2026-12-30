@@ -10,6 +10,7 @@ import re
 from capture import GROUPS,JOBS,PREPARED,RECORDS,read,require,sha,packed
 from prepare import HERE,ROOT,BASE,PREV
 import dino
+import direct
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -183,6 +184,9 @@ def verify(write=False):
             rows.extend(finished_dino(path,spec,result,plans))
     nums={r[0] for r in rows}
     require(len(nums)==len(rows) and nums.isdisjoint(range(1,473)),"double counted")
+    for model in "QG":
+        sealed,_=direct.verified(model,quiet=True)
+        if sealed:print("477",model,"pairs with sealed responses",len(sealed),"of 915")
     out=io.StringIO()
     w=csv.writer(out,delimiter="\t",lineterminator="\n")
     w.writerow(["number","run_id","seconds","command","evidence","sha256"])
