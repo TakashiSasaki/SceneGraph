@@ -51,7 +51,8 @@ def freeze(spec,code,owner,parents):
     print(json.dumps(request))
     return folder
 
-def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,detector=None):
+def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,detector=None,
+            jobs=None,work_s=None,reserve_s=2400,continuation=None):
     spec=dict(run_id=run_id,stage=stage,base=BASE,machine_shape=shape,enable_internet=True)
     if stage=="speed":
         if shape not in ("NvidiaL4X1","NvidiaL4") or len(parent)!=1:
@@ -65,6 +66,38 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
         spec["timeout_seconds"]=7200 if stage=="media-ego" else 5400
         helper=(PREV/"rank.py").read_text(encoding="utf8")
         code=helper[helper.index("ZNG_SHA="):helper.index("DECODER =")]+(HERE/"inputs.py").read_text(encoding="utf8")
+    elif stage in ("stage-tum","stage-ego"):
+        dataset=stage.split("-")[-1]
+        if (shape not in ("NvidiaL4X1","NvidiaL4","NvidiaTeslaT4") or len(parent)!=2+len(continuation or [])
+                or not re.fullmatch("sg018-"+dataset+"-inputs-[a-z0-9-]+",media_run or "")
+                or not re.fullmatch("[a-f0-9]{64}",media_sha256 or "")
+                or not jobs or len(jobs)!=len(set(jobs)) or any(n<926 or n>1850 for n in jobs)
+                or not work_s or work_s<600 or reserve_s<900 or work_s+reserve_s+1200>41400):
+            raise ValueError("staged job needs two verified inputs, a job list and a shutdown reserve")
+        resume={}
+        continued=[]
+        for rid in continuation or []:
+            if not re.fullmatch("sg018-[a-z0-9-]+",rid) or rid in resume:raise ValueError("bad continuation")
+            data=(HERE/"records"/rid/"result.json").read_bytes()
+            result=json.loads(data)
+            if not result["success"] or result["run_id"]!=rid:raise ValueError("unverified predecessor")
+            pending=[x["number"] for x in result["outputs"]["staged"] if not x["all_complete"] and x["number"] in jobs]
+            if not pending:raise ValueError("no continuation in job list")
+            continued.extend(pending)
+            resume[rid]=hashlib.sha256(data).hexdigest()
+        if len(continued)!=len(set(continued)):raise ValueError("duplicate continuation")
+        assets=json.loads((PREV/"records/sg017-assets-20261230-a1/result.json").read_bytes())["outputs"]
+        spec.update(dataset=dataset,media_run=media_run,media_sha256=media_sha256,jobs=jobs,
+                    work_s=work_s,reserve_s=reserve_s,timeout_seconds=work_s+reserve_s+1200,
+                    assets_sha256=assets["manifest_sha256"],server_sha256=assets["binary_sha256"],
+                    resume=resume,continuations=continued)
+        lane=(HERE/"stage_lane.py").read_text(encoding="utf8")
+        compile(lane,"stage_lane.py","exec")
+        bind=(PREV/"gpu_common.py").read_text(encoding="utf8")
+        code=(PREV/"artifacts.py").read_text(encoding="utf8")+"\n"
+        code+=bind[bind.index("def load_json"):bind.index("def adapt")]+"\n"
+        code+=(HERE/"inputs.py").read_text(encoding="utf8").split("VERIFY=r")[0]+"\n"
+        code+="LANE = "+repr(lane)+"\n\n"+(HERE/"stage.py").read_text(encoding="utf8")
     elif stage in ("lookup-tum","lookup-ego"):
         dataset=stage.split("-")[-1]
         detectors=dict(item.split("=",1) for item in detector or [])
@@ -107,4 +140,8 @@ if __name__=="__main__":
     p.add_argument("--media-run")
     p.add_argument("--media-sha256")
     p.add_argument("--detector",action="append",help="DINO run ID=result SHA-256")
+    p.add_argument("--jobs",nargs="+",type=int,help="ordered staged inference job numbers")
+    p.add_argument("--work-s",type=int,help="stop starting new frames after this many seconds")
+    p.add_argument("--reserve-s",type=int,default=2400,help="allow current frame to finish")
+    p.add_argument("--continuation",action="append",help="earlier verified partial batch ID")
     prepare(**vars(p.parse_args()))
