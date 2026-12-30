@@ -24,6 +24,7 @@ Python 3.12の標準ライブラリだけで、次をリポジトリ直下から
 python -B -X utf8 experiments/019/cases.py
 python -B -X utf8 experiments/019/verify.py
 python -B -X utf8 experiments/019/test_checks.py
+python -B -X utf8 experiments/019/compare.py
 ```
 
 各試行の `submission.json` に送信時の設定とソースのSHA-256、`source.py` に実際に送信したコードを収めた。保存済みの `result.json` は実行環境、ハッシュ、時間、トークン列、生回答と終了理由を含む。`outcome.json` と照合して再採点する。`no terminal report` は推論結果未収録を示す。ステータス表示だけで成功と判定しない。`status.json` は間隔を空けた観測であり、状態変更の瞬間は分からない。
