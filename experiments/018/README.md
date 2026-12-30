@@ -8,6 +8,8 @@
 
 [K2の質問別一覧](paired/k2-search.tsv)に、保存と再計算の両方が完了した回答をまとめた。`python -B -X utf8 experiments/018/search_index.py` で元の回答、質問時刻、候補がある質問の件数を再照合できる。未完了の方式は行を作らない。
 
+[DINOとの重なり](paired/k2-overlap.tsv) は同じ動画・対応付け方式・質問文・質問時刻で、R2-Dと各方式に候補が出たかを比較する。`both` は両方、`dino_only` はDINOだけ、`vlm_only` は比較するVLMだけ、`neither` はどちらにも候補がなかった件数。`either` は少なくとも一方が返した件数。候補の同一性や併用時の正解率は測っていない。
+
 - `dataset`、`clip`、`query_id`、`association` が同じ行で `arm` を比較する。比較したい方式が全てある質問に絞る。観測の対応付けに特徴を使う `features` と、各フレームを独立に見る `independent` は同じ質問を使う。
 - `candidates` は候補の数。`state` は検索プログラムによる判定で、`confirmed` でも人手で正解を確認したとは限らない。`unknown` の回答にも候補がある。`top_last_seen_ms` は1位候補の最後の観測時刻。`top_path_depth` は同じ候補の上位の収納先の数。0は候補があり経路が空、ハイフンは候補がないことを表す。
 - `source` から順位、根拠、位置、経路をたどれる。DINOは回答ファイル中で `arm`・`method=K2`・`mode` を選び、直接生成と段階認識は `K2/features` または `K2/independent` を選ぶ。いずれも `query_id` で照合する。`save_job` と `replay_job` は追補台帳の工程番号。K2以外の標本の採り方を比べるときは元ファイルを使う。

@@ -3,7 +3,7 @@ import csv
 import gzip
 import io
 import json
-from collections import Counter
+from collections import Counter,defaultdict
 from capture import HERE,ROOT,require
 
 BASE=ROOT/"experiments/016"
@@ -73,17 +73,40 @@ def index(jobs):
     keys=("dataset","clip","query_id","association","arm")
     return sorted(rows,key=lambda r:tuple(r[k] for k in keys))
 
-def table(jobs,write=False):
-    rows=index(jobs)
-    require(rows and all(r["arm"].startswith(("R1-","R2-")) for r in rows),"missing recognized answers")
+def overlap(rows):
+    """Count candidate availability for matched questions, never treat missing methods as misses."""
+    groups=defaultdict(lambda:defaultdict(dict))
+    for r in rows:
+        dest=groups[r["dataset"],r["clip"],r["association"]][r["arm"]]
+        key=(r["query_id"],r["at_ms"],r["question"])
+        require(key not in dest,"duplicate comparison")
+        dest[key]=int(r["candidates"])>0
+    for (ds,clip,mode),arms in sorted(groups.items()):
+        if "R2-D" not in arms:continue
+        d=arms["R2-D"]
+        for method,v in sorted(arms.items()):
+            if not method.startswith("R1-"):continue
+            require(d.keys()==v.keys() and len(d)==10,"different questions or cutoffs")
+            c=Counter((d[k],v[k]) for k in d)
+            yield dict(dataset=ds,clip=clip,association=mode,arm=method,questions=len(d),
+                       both=c[True,True],dino_only=c[True,False],vlm_only=c[False,True],
+                       neither=c[False,False],either=len(d)-c[False,False])
+
+def save(rows,name,write):
     buf=io.StringIO()
     w=csv.DictWriter(buf,fieldnames=rows[0].keys(),delimiter="\t",lineterminator="\n")
     w.writeheader()
     w.writerows(rows)
-    out=HERE/"paired/k2-search.tsv"
+    out=HERE/"paired"/name
     data=buf.getvalue().encode()
     if write:out.write_bytes(data)
-    require(out.read_bytes()==data,"changed K2 search index")
+    require(out.read_bytes()==data,"changed K2 search table "+name)
+
+def table(jobs,write=False):
+    rows=index(jobs)
+    require(rows and all(r["arm"].startswith(("R1-","R2-")) for r in rows),"missing recognized answers")
+    save(rows,"k2-search.tsv",write)
+    save(list(overlap(rows)),"k2-overlap.tsv",write)
     return rows
 
 if __name__=="__main__":

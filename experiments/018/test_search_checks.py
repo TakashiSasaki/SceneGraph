@@ -9,6 +9,17 @@ from control import worker
 from stability import cardinality,overlap
 
 class Tests(unittest.TestCase):
+    def test_availability(self):
+        import search_index
+        rows=[dict(dataset="sample",clip="desk",association="features",arm=a,query_id=str(i),
+                   at_ms=90,question="location",candidates=int(i in hits))
+              for a,hits in (("R2-D",{1,2,3}),("R1-Q",{2,3,4,5})) for i in range(10)]
+        result,=search_index.overlap(rows)
+        self.assertEqual([result[k] for k in ("both","dino_only","vlm_only","neither","either")],[2,1,2,5,5])
+        self.assertFalse(list(search_index.overlap(rows[:10])))
+        rows[-1]["at_ms"]=89
+        with self.assertRaisesRegex(ValueError,"different questions"):list(search_index.overlap(rows))
+
     def test_just_compression(self):
         control=ROOT/"experiments/016/frame_mix/reports/control/D"
         original={p.name:p.read_bytes() for p in control.iterdir() if p.is_file()}

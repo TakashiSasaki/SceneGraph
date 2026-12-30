@@ -2,6 +2,7 @@
 from unittest import TestCase,main
 
 from stage_index import limit_reason
+from stage_pairs import paired
 
 class Limit(TestCase):
     def setUp(self):
@@ -29,5 +30,16 @@ class Limit(TestCase):
         self.assertEqual(limit_reason(self.r,self.meta),"http_other")
         e["response"]="altered"
         with self.assertRaisesRegex(ValueError,"identity"):limit_reason(self.r,self.meta)
+
+    def test_same_frames(self):
+        graph=dict(frame_id="a:1",sha256="a"*64,clip_id="a",t_ms=31,outcome="ok",nodes=[])
+        calls=[dict(duration_s="1",generated_tokens="4096",repeat_period_at_limit="9",predicted_ms="800")]
+        def frame():return ({"local":dict(graph),"global":dict(graph,outcome="incomplete")},calls)
+        data=dict(Q={"a_1":frame(),"a_2":frame()},G={"a_1":frame()})
+        rows=list(paired(data))
+        self.assertEqual([(r["frame"],r["ok"],r["limit_calls"],r["nonempty"]) for r in rows],
+                         [("a_1",1,1,0)]*2)
+        data["G"]["a_1"][0]["local"]["sha256"]="b"*64
+        with self.assertRaisesRegex(ValueError,"different source"):list(paired(data))
 
 if __name__=="__main__":main()
