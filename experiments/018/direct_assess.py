@@ -99,7 +99,8 @@ def extract(q,n,files,wd,record):
     if record:
         live=[r for r in direct.lines(direct.LIVE/"predictions.jsonl")
               if r["condition"]==cond and r["clip_id"]==clip]
-        require(pred==live,"native export differs or is not ready")
+        require(len(live)==len(pred),f"native export has {len(live)}/{len(pred)} frames, wait for the next export")
+        require(pred==live,"native export differs from verified checkpoint")
     for name,rows in [("tasks",tasks),("artifacts",artifacts),("predictions",pred)]:
         (dst/(name+".jsonl")).write_bytes(b"".join(direct.pack(x)+b"\n" for x in rows))
     return dict(clip=clip,condition=cond,frames=len(pred),predictions=file_sha(dst/"predictions.jsonl"),
@@ -139,7 +140,7 @@ def run(q,n,record=False):
         source=extract(q,n,files,wd,record)
         if not record:require(read(target)["source"]==source,"changed source")
         events=assess.calculate(q,n,wd,plan)
-        assess.store_reports(q,n,wd,events,record,plan)
+        assess.store_reports(q,n,wd,events,record,plan,None if record else read(target))
         if record:put(target,packed(dict(source=source,events=events)))
 
 if __name__=="__main__":

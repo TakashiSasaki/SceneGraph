@@ -148,13 +148,32 @@ def calculate(q,n,wd,planner=plan):
         print(num,round(seconds,2),v.stdout.decode().strip(),flush=True)
     return events
 
-def store_reports(q,n,wd,events,record,planner=plan):
+def compare_reports(temp,published,files):
+    # Each gzip file has already been checked against its own native hash manifest.
+    # A different zlib can change the envelope even for identical answer bytes.
+    for name in files:
+        left=(temp/name).read_bytes()
+        right=(published/name).read_bytes()
+        if name.endswith(".gz"):
+            require(gzip.decompress(left)==gzip.decompress(right),"changed report content "+name)
+        elif name=="hashes.json":
+            def pins(b):
+                return {k:h for k,h in json.loads(b).items() if not k.endswith(".gz")}
+            require(pins(left)==pins(right),"changed report provenance")
+        else:require(left==right,"changed report "+name)
+
+def store_reports(q,n,wd,events,record,planner=plan,reference=None):
     for (num,args,folder),e in zip(planner(q,n),events,strict=True):
         if args[-1]=="--save":continue
+        if not record:
+            original,=[r for r in reference["events"] if r["number"]==num]
+            require(result_hashes(ROOT,folder,args[1])==original["files"],"changed public report")
+            compare_reports(wd/folder,ROOT/folder,e["files"])
+            continue
         for name in e["files"]:
             data=(wd/folder/name).read_bytes()
             dst=ROOT/folder/name
-            if record and not dst.exists():
+            if not dst.exists():
                 safe(gzip.decompress(data) if name.endswith(".gz") else data)
                 dst.parent.mkdir(exist_ok=True,parents=True)
                 with dst.open("xb") as f:f.write(data)
@@ -165,7 +184,7 @@ def run(q,n,cache=None,offline=False,record=False):
     group=sources(q,n,ready)
     require(group,"missing verified partitions")
     target=receipt_path(ready,n)
-    require(not record or not target.exists(),"previously recorded")
+    require(target.exists()!=record,"already recorded or missing replay target")
     WORK.mkdir(exist_ok=True,parents=True)
     with tempfile.TemporaryDirectory(dir=WORK,prefix="assess-") as temp:
         wd=Path(temp).resolve()
@@ -175,7 +194,7 @@ def run(q,n,cache=None,offline=False,record=False):
             p=process(rid,r["number"],cache,offline)
             materialize(wd,p)
         events=calculate(q,n,wd)
-        store_reports(q,n,wd,events,record)
+        store_reports(q,n,wd,events,record,reference=None if record else read(target))
         if record:put(target,packed(dict(sources=refs(group),events=events)))
 
 if __name__=="__main__":

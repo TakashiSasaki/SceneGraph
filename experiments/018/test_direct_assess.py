@@ -11,6 +11,24 @@ import direct_assess as a
 from verify import queue
 
 class Replay(unittest.TestCase):
+    def test_compare_native_compression(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a1=Path(tmp)/"first"
+            a2=Path(tmp)/"second"
+            name="answers.json.gz"
+            for folder,level in ((a1,1),(a2,9)):
+                folder.mkdir()
+                raw=gzip.compress(b"[1,2,3]",compresslevel=level,mtime=0)
+                (folder/name).write_bytes(raw)
+                (folder/"hashes.json").write_bytes(a.packed({name:a.sha(raw),"metrics.tsv":"same"}))
+            a.assess.compare_reports(a1,a2,[name,"hashes.json"])
+            (a2/name).write_bytes(gzip.compress(b"[1,2,4]"))
+            with self.assertRaisesRegex(ValueError,"changed report content"):
+                a.assess.compare_reports(a1,a2,[name])
+            (a2/"hashes.json").write_bytes(a.packed({"metrics.tsv":"different"}))
+            with self.assertRaisesRegex(ValueError,"changed report provenance"):
+                a.assess.compare_reports(a1,a2,["hashes.json"])
+
     def test_pairs(self):
         q=queue()
         groups=[list(a.plan(q,n)) for n in a.JOBS]
