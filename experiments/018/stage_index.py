@@ -76,6 +76,23 @@ def validate_job(path,spec,result,j,n):
     else:require("continued_from" not in row and "previous_frames" not in row,"unregistered continuation")
     return row,p,previous
 
+def limit_reason(c,context):
+    outcome=c["outcome"]
+    generated=int(c["generated_tokens"] or 0)
+    size=context["slots"].get(c["server"])
+    if outcome=="http_error":
+        e=context["http_errors"][c["attempt"]]
+        require(e["response"]==c["response_sha256"],"HTTP failure identity")
+        if e.get("status")==400 and size and e.get("n_ctx")==size and e.get("n_prompt_tokens",0)>size:
+            return "prompt_overflow"
+        return "http_other"
+    if outcome!="truncated":return outcome
+    if generated==4096:return "max_tokens"
+    if (size and c["finish"]=="length" and c["prompt_tokens"] and generated<4096
+            and int(c["prompt_tokens"])+generated==size):
+        return "context_limit"
+    return "other_truncation"
+
 def recorded(path,n,row,previous):
     p=path/f"archive-{n:04d}.json"
     if not p.exists():return None
@@ -85,6 +102,11 @@ def recorded(path,n,row,previous):
     require(summary["number"]==n and summary["archive"]==row["archive"] and
             sha(c)==summary["calls_sha256"] and sha(g)==summary["predictions"],"unverified tables")
     calls=list(csv.DictReader(io.StringIO(c.decode()),delimiter="\t"))
+    context=read(path/f"context-{n:04d}.json")
+    require(len(context["slots"])==summary["servers"] and set(context["slots"].values())=={8192}
+            and set(context["http_errors"])=={r["attempt"] for r in calls if r["outcome"]=="http_error"},
+            "changed context or HTTP audit")
+    for v in calls:v["limit_reason"]=limit_reason(v,context)
     graphs=[json.loads(x) for x in g.splitlines()]
     require(len({x["attempt"] for x in calls})==len(calls)==summary["calls"] and
             len({x["task_id"] for x in graphs})==len(graphs)==row["audit"]["records"] and
@@ -151,6 +173,7 @@ def collect(accepted,q,write=False):
             audit=row["audit"]
             tok=sum(int(v["generated_tokens"] or 0) for v in calls)
             decode=sum(float(v["predicted_ms"] or 0) for v in calls)/1000
+            reasons=Counter(v["limit_reason"] for v in calls)
             attempts.append(dict(run=path.name,number=n,model=j["args"][-1],device=row["device"],
                    loaded_layers=row["loaded"],started=row["started"],ended=row["ended"],
                    load_s=row["startup"]["seconds"],run_s=row["run_s"],verify_s=row["verify_s"],
@@ -158,6 +181,9 @@ def collect(accepted,q,write=False):
                    records_to_date=audit["records"],ok_to_date=audit["outcomes"].get("ok",0),
                    full=audit["all_complete"],new_calls=len(calls),new_at_limit=sum(v["generated_tokens"]=="4096"
                    for v in calls),new_repeated=sum(int(v["repeat_period_at_limit"])>0 for v in calls),
+                   new_context_limit=reasons["context_limit"],new_prompt_overflow=reasons["prompt_overflow"],
+                   new_other_truncation=reasons["other_truncation"],new_http_other=reasons["http_other"],
+                   new_invalid=reasons["invalid"],new_ok=reasons["ok"],
                    new_tokens=tok,new_generation_s=round(decode,4),new_request_s=round(sum(
                        float(v["duration_s"] or 0) for v in calls),4)))
             if not audit["all_complete"]:continue

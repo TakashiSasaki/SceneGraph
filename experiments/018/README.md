@@ -155,6 +155,7 @@ $env:PYTHONPATH = (Resolve-Path experiments/016/.local/video).Path
 python -B -X utf8 experiments/016/frame_stage/test_stage_packets.py
 python -B -X utf8 experiments/018/test_stage_resume.py
 python -B -X utf8 experiments/018/test_stage_assess.py
+python -B -X utf8 experiments/018/test_stage_limits.py
 ```
 
 ### 段階認識の追試
@@ -171,3 +172,5 @@ python -B -X utf8 experiments/018/stage_assess.py
 検索結果の公開後に `stage_assess.py 938` を実行すると、CPUで940〜943の4工程を独立した作業ディレクトリに再現する。016のPython環境とGitが必要。保存済みの回答、最後の観測時刻、出力元、集計値を照合する。検索で上位候補が得られた件数は、正解場所を確認した件数とは区別する。
 
 時間を分析する場合は `stage-times.tsv` の `new_` 列を使う。前回分の応答とグラフが変更されていないことを確認し、新たなモデル呼び出しだけを集計する。途中の1コマで呼び出しを終えた場合、コマの完了と一部の処理時間が異なる行に載る。個々の呼び出しは `records/実行ID/calls-工程番号.tsv.gz`、グラフは `graphs-工程番号.jsonl.gz` に累積で記録する。完了台帳では推論に継続分を含む全実行秒数、検証に全件を再検査した最後の時間を記録する。部分検証・準備・待機は別に扱う。
+
+打ち切りを区別するため、`context-工程番号.json` に実際のサーバーのコンテキスト上限とHTTPエラーの識別情報を保存する。`new_at_limit` は4,096トークンを出した件数で、`new_repeated` はそのうち周期的な末尾があった件数。`new_context_limit` は4,096未満で長さによる終了となり、入力と生成の合計がコンテキスト上限に一致した件数。`new_prompt_overflow` はHTTP 400かつ入力長が記録された上限を超えていた件数。判別できない打ち切りとその他のHTTPエラーは別列に残す。実例は[段階認識での速度と打ち切りの内訳](RESULTS.md)に記載。

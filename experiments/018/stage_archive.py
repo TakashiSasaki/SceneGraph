@@ -164,6 +164,34 @@ def inspect(path,j,pins):
                      servers=len({SERVER.fullmatch(s)[1] for s in servers}))
     return summary,preds,times
 
+def context_evidence(path,times):
+    """Pin actual HTTP failures and slot sizes without republishing response text."""
+    slots={}
+    errors={}
+    with zipfile.ZipFile(path) as z:
+        for k in z.namelist():
+            if not (SERVER.fullmatch(k) and k.endswith("/props.json")):continue
+            props=json.loads(z.read(k))
+            slots[k.split("/")[1]]=props["default_generation_settings"]["n_ctx"]
+            require(props["total_slots"]==1 and slots[k.split("/")[1]]==8192,"changed slot configuration")
+        require(slots,"missing context sizes")
+        for r in csv.DictReader(io.StringIO(times.decode()),delimiter="\t"):
+            if r["outcome"]!="http_error":continue
+            key=r["attempt"]
+            require(re.fullmatch("[0-9a-f]{32}",key),"bad attempt id")
+            prefix="raw/"+key[:2]+"/"+key+"/"
+            data=json.loads(z.read(prefix+"output.json"))["result"] or {}
+            error={}
+            if r["response_sha256"]!="-":
+                raw=z.read(prefix+"response.bin")
+                require(sha(raw)==r["response_sha256"],"bad HTTP reference")
+                try:error=json.loads(raw).get("error",{})
+                except (ValueError,AttributeError):pass
+                if not isinstance(error,dict):error={}
+            fields={k:error[k] for k in ("n_ctx","n_prompt_tokens") if type(error.get(k)) is int}
+            errors[key]=dict(status=data.get("http_status"),response=r["response_sha256"],**fields)
+    return dict(slots=slots,http_errors=errors)
+
 def process(rid,n,cache=None,offline=False,record=False):
     row,j,pins=pin(rid,n)
     a=j["archive"]
@@ -176,6 +204,7 @@ def process(rid,n,cache=None,offline=False,record=False):
     archives.fetch(f"{archives.RELEASES}/{archives.tag(rid)}/{a['name']}",p,a["bytes"],a["sha256"],offline)
     summary,preds,times=inspect(p,j,pins)
     for name,data in [(f"graphs-{n:04d}.jsonl.gz",preds),(f"calls-{n:04d}.tsv.gz",times),
+                      (f"context-{n:04d}.json",packed(context_evidence(p,times))),
                       (f"archive-{n:04d}.json",packed(summary))]:
         f=RECORDS/rid/name
         if record:put(f,data,f.suffix==".gz")
