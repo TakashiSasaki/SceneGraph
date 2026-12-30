@@ -110,7 +110,11 @@ def gather(model,capture):
             for name,entry,_,_,_ in group:
                 if name==k+"-"+model:totals.update(entry)
             require(totals["calls"]==metrics["pairs"],"pair mismatch")
-            for field in ("attempts","ok","at_max","periodic","tokens","seconds","decode"):
+            fields=("attempts","ok","at_max","periodic","tokens","seconds","decode","cap_seconds")
+            if k=="R1":
+                require(totals["empty"]+totals["nonempty"]==totals["ok"],"missing graph")
+                fields+=("raw_empty","empty","nonempty","edges_without_nodes")
+            for field in fields:
                 metrics[k+"_"+field]=round(totals[field],3)
         yield metrics
 

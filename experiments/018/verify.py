@@ -16,6 +16,7 @@ import throughput
 import matched
 import stage_index
 import stage_assess
+import direct_assess
 import stability
 import repeat_dino
 import telemetry
@@ -207,6 +208,7 @@ def verify(write=False):
     repeat_dino.verify()
     rows.extend(stage_index.collect(accepted,q,write))
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
+    rows.extend(direct_assess.collect(q))
     for path,spec,result in accepted:
         if "dino-" in spec["stage"]:
             rows.extend(finished_dino(path,spec,result,plans))

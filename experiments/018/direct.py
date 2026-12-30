@@ -85,9 +85,19 @@ def examine(row,src,task):
                 (choice["finish_reason"]=="length")==(end["outcome"]=="truncated"),"token count mismatch")
         obs["tokens"]+=token
         obs["decode"]+=payload["timings"]["predicted_ms"]/1000
+        content=choice["message"]["content"]
+        if task.startswith("R1-") and end["outcome"]=="ok":
+            result=data["output.json"]["result"]
+            obs["empty"]+=not result["nodes"]
+            obs["nonempty"]+=bool(result["nodes"])
+            obs["raw_empty"]+=not result["data"]["nodes"]
         if token==4096:
             obs["at_max"]+=1
-            obs["periodic"]+=bool(repeat(choice["message"]["content"]))
+            obs["periodic"]+=bool(repeat(content))
+            obs["cap_seconds"]+=end["duration_s"]
+            if task.startswith("R1-"):
+                obs["edges_without_nodes"]+=bool(re.search(r'"edges"\s*:\s*\[',content)
+                                                  and not re.search(r'"nodes"\s*:\s*\[',content))
     return obs
 
 def checkpoint(model,through):

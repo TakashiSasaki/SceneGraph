@@ -126,11 +126,11 @@ def materialize(wd,zpath):
             p.parent.mkdir(parents=True,exist_ok=True)
             with z.open(name) as src,p.open("xb") as out:shutil.copyfileobj(src,out)
 
-def calculate(q,n,wd):
+def calculate(q,n,wd,planner=plan):
     env={**os.environ,"PYTHONPATH":str(ROOT/EXP/".local/video"),"CUDA_VISIBLE_DEVICES":"",
          "OPENBLAS_NUM_THREADS":"1","OMP_NUM_THREADS":"1","MKL_NUM_THREADS":"1","PYTHONUTF8":"1"}
     events=[]
-    for num,args,folder in plan(q,n):
+    for num,args,folder in planner(q,n):
         code=wd/q[num]["script"]
         require(archives.file_sha(code)==q[num]["script_sha256"],"different analysis source")
         start=datetime.now(timezone.utc).isoformat()
@@ -148,6 +148,18 @@ def calculate(q,n,wd):
         print(num,round(seconds,2),v.stdout.decode().strip(),flush=True)
     return events
 
+def store_reports(q,n,wd,events,record,planner=plan):
+    for (num,args,folder),e in zip(planner(q,n),events,strict=True):
+        if args[-1]=="--save":continue
+        for name in e["files"]:
+            data=(wd/folder/name).read_bytes()
+            dst=ROOT/folder/name
+            if record and not dst.exists():
+                safe(gzip.decompress(data) if name.endswith(".gz") else data)
+                dst.parent.mkdir(exist_ok=True,parents=True)
+                with dst.open("xb") as f:f.write(data)
+            require(dst.read_bytes()==data,"different published report "+name)
+
 def run(q,n,cache=None,offline=False,record=False):
     ready=inventory()
     group=sources(q,n,ready)
@@ -163,16 +175,7 @@ def run(q,n,cache=None,offline=False,record=False):
             p=process(rid,r["number"],cache,offline)
             materialize(wd,p)
         events=calculate(q,n,wd)
-        for (num,args,folder),e in zip(plan(q,n),events,strict=True):
-            if args[-1]=="--save":continue
-            for name in e["files"]:
-                data=(wd/folder/name).read_bytes()
-                dst=ROOT/folder/name
-                if record and not dst.exists():
-                    safe(gzip.decompress(data) if name.endswith(".gz") else data)
-                    dst.parent.mkdir(exist_ok=True,parents=True)
-                    with dst.open("xb") as f:f.write(data)
-                require(dst.read_bytes()==data,"different published report "+name)
+        store_reports(q,n,wd,events,record)
         if record:put(target,packed(dict(sources=refs(group),events=events)))
 
 if __name__=="__main__":
