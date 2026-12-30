@@ -16,7 +16,19 @@ python -B -X utf8 experiments/018/replay_search.py control
 
 Python 3.12で確認。016の依存関係が既に揃っていればインストールは省略できる。PyAVは既存のフレーム処理モジュールが読み込む。検証に使う[グラフ2ファイル](records/graphs/ego/)は合計約427 KiBで、公開当時の `016-inventory.zip` の予測ファイルと展開後のSHA-256が一致する。画像の識別情報と出力元を照合し、016の検索コードを呼び出して、[対照実験](../016/frame_mix/reports/control/D/)の20条件×10問を再計算する。候補、順位、時刻、根拠を含む回答と集計が一致すると `answers 200 verified` と表示される。この200件は正解数ではない。
 
-全収録の検索結果が公開済みなら、引数を `tum` または `ego` に替える。`--clip freiburg1_desk` のように収録単位でも指定できる。こちらはK4を含む22条件で、K2との対応表も再計算する。元の画像からの検出の追試は下記のZIP・動画・モデルを使う手順に従う。
+全収録の検索結果を再計算するには、引数を `tum` または `ego` に替える。`--clip freiburg1_desk` のように収録単位でも指定できる。こちらはK4を含む22条件で、K2との対応表も再計算する。元の画像からの検出の追試は下記のZIP・動画・モデルを使う手順に従う。
+
+```powershell
+python -B -X utf8 experiments/018/replay_search.py tum
+python -B -X utf8 experiments/018/replay_search.py ego
+```
+
+|対象|映像数|時刻順の画像|K4で再検出|質問数|照合した回答数|
+|---|---:|---:|---:|---:|---:|
+|[TUM](records/graphs/tum/)|6|8,903|1,185|60|1,320|
+|[EgoViz](records/graphs/ego/)|8|7,959|915|80|1,760|
+
+実験用の[照合表](paired/)と[結果の読み方](RESULTS.md)も参照。K4の画像や箱の対照条件を独立標本として重ねて数えない。対応付けの計算と圧縮ファイルの比較手順のテストは `python -B -X utf8 experiments/018/test_search_checks.py` で実行する。
 
 ## 実験の範囲
 

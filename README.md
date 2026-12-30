@@ -1,5 +1,7 @@
 # シーングラフ実験
 
+**[実験018　PCとKaggleの並列実験と追試](experiments/018/README.md)**　TUMとEgoVizの計14本で、撮影後の物品検索を評価しています。保存したグラフから検索を再現する場合は、動画・モデル・GPUは不要です。[結果の読み方](experiments/018/RESULTS.md) ｜ [検証を終えた工程](experiments/018/completed.tsv) ｜ [GPU稼働記録](experiments/018/pc-clips.tsv) ｜ [所要時間の試算](experiments/018/forecast/)
+
 **[実験017　Kaggleでの追試とTUM検索](experiments/017/README.md)**　実験001〜016の分析基準版を保存し、後続分は別の記録として管理しています。
 
 **[全実験の分析を始める](experiments/analysis/README.md)** ｜ [001〜016の目的と観測](experiments/analysis/EXPERIMENTS.md) ｜ [追試の設定・時間・結果と欠測](experiments/analysis/RECORDS.md) ｜ [分析の分担と仮説](experiments/analysis/PLAN.md)

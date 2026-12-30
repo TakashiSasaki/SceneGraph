@@ -119,6 +119,51 @@ def control(root,env):
     print("CONTROL",p.stdout.strip(),flush=True)
     return p.stdout.strip()
 
+def compare_control(original,current):
+    import gzip
+    proof="proof.json"
+    required={"answers.json.gz","origins.json.gz","metrics.tsv"}
+    pins=[json.loads(group[proof]) for group in (original,current)]
+    details={}
+    for pin,group in zip(pins,(original,current)):
+        require(group.keys()==required|{proof} and pin["files"]=={k:digest(group[k]) for k in required},
+                "invalid control files")
+    require(digest(original[proof].strip())=="7d472481f57d66e8aabb820554aaf1835f0c61a7b724aa07235959e2c6ca159e",
+            "not the registered PC control")
+    require({k:v for k,v in pins[0].items() if k!="files"}=={k:v for k,v in pins[1].items() if k!="files"},
+            "control sources, questions or programs changed")
+    for name in sorted(required):
+        old,new=original[name],current[name]
+        uncompress=gzip.decompress if name.endswith(".gz") else bytes
+        left,right=uncompress(old),uncompress(new)
+        print("CONTROL_BYTES",name,len(old),len(new),old==new,left==right,flush=True)
+        require(left==right,"changed decompressed control "+name)
+        details[name]=dict(pc_sha256=digest(old),worker_sha256=digest(new),payload_sha256=digest(left),
+                           pc_bytes=len(old),worker_bytes=len(new),payload_bytes=len(left),
+                           identical_bytes=old==new,identical_payload=True)
+    return details
+
+def native_control(root,env,target,out):
+    # Both directories are inside this worker's disposable, isolated checkout.
+    parent=root/"experiments/016/frame_mix/reports/control"
+    folder=parent/"D"
+    archived=parent/"pc-original"
+    require(folder.resolve()==folder and folder.is_dir() and not archived.exists(),"unexpected control path")
+    folder.rename(archived)
+    p=subprocess.run([sys.executable,"-B","experiments/016/frame_mix/lookup.py","ego",BOX,"D",
+                      "--control","--save"],cwd=root,env=env,stdout=subprocess.PIPE,text=True,
+                     encoding="utf8",timeout=1800,check=True)
+    out["control"]=control(root,env)
+    require(p.stdout.strip()==out["control"],"different native control replay")
+    def read_all(f):return {x.name:x.read_bytes() for x in f.iterdir()}
+    current=read_all(folder)
+    require(set(current)=={"answers.json.gz","origins.json.gz","metrics.tsv","proof.json"},"control contents")
+    dest=target/"box-control.zip"
+    with zipfile.ZipFile(dest,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=4) as z:
+        for name,raw in current.items():z.writestr(name,raw)
+    out["control_archive"]=dict(name=dest.name,sha256=file_hash(dest),bytes=dest.stat().st_size)
+    out["control_comparison"]=compare_control(read_all(archived),current)
+
 def task(root,target,report):
     report["device"]="CPU"
     out=report["outputs"]
@@ -141,7 +186,7 @@ def task(root,target,report):
     out["sources"]=release_parents(root,ds)
     out["media_sha256"]=SPEC["media_sha256"]
     if ds=="ego":
-        out["control"]=control(root,env)
+        native_control(root,env,target,out)
     print("LOOKUP",ds,len(jobs),len(blobs),flush=True)
     def study(item):
         clip,commands=item

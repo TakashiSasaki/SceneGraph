@@ -75,8 +75,39 @@ def check_report(data,ds,clip,runs):
             {(arm,f) for arm in ("R2-D","R2-geo") for f in origins["True"]},"missing K4 pair")
     return sha(data["proof.json"].rstrip(b"\n"))
 
+def verify_control(path,out,install=False):
+    ref=EXP/"frame_mix/reports/control/D"
+    meta=out["control_archive"]
+    require(meta["name"]=="box-control.zip","wrong native control archive")
+    local=path/meta["name"]
+    raw=((WORK/path.name/"remote"/meta["name"]) if install else local).read_bytes()
+    require(len(raw)==meta["bytes"] and sha(raw)==meta["sha256"],"changed control archive")
+    expected={"answers.json.gz","origins.json.gz","metrics.tsv"}
+    prior=read(ref/"proof.json")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        require(sorted(z.namelist())==sorted(expected|{"proof.json"}),"unexpected control files")
+        report=json.loads(z.read("proof.json"))
+        require(dict(report,files=prior["files"])==prior and report["files"].keys()==expected and
+                out["control"].endswith(sha(z.read("proof.json").strip())),"different lookup protocol")
+        safe(z.read("proof.json"))
+        for name in expected:
+            old=(ref/name).read_bytes()
+            new=z.read(name)
+            decode=gzip.decompress if name.endswith(".gz") else bytes
+            decoded=decode(new)
+            safe(decoded)
+            require(decode(old)==decoded and sha(old)==prior["files"][name] and sha(new)==report["files"][name],
+                    "control payload changed")
+            require(out["control_comparison"][name]==dict(pc_sha256=sha(old),worker_sha256=sha(new),
+                    pc_bytes=len(old),worker_bytes=len(new),payload_sha256=sha(decoded),payload_bytes=len(decoded),
+                    identical_bytes=old==new,identical_payload=True),"control comparison changed")
+    if install and not local.exists():
+        with local.open("xb") as f:f.write(raw)
+    require(local.read_bytes()==raw,"different control snapshot")
+
 def collect(path,spec,r,queue,install=False):
     ds=spec["dataset"]
+    if ds=="ego":verify_control(path,r["outputs"],install)
     clips,runs=inputs(spec)
     archive=r["outputs"]["archive"]
     folders={c:EXP/"frame_mix/reports"/c/"D" for c in clips}
