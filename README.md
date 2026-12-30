@@ -1,5 +1,7 @@
 # シーングラフ実験
 
+**[実験017　Kaggleでの追試とTUM検索](experiments/017/README.md)**　実験001〜016の分析基準版を保存し、後続分は別の記録として管理しています。
+
 **[全実験の分析を始める](experiments/analysis/README.md)** ｜ [001〜016の目的と観測](experiments/analysis/EXPERIMENTS.md) ｜ [追試の設定・時間・結果と欠測](experiments/analysis/RECORDS.md) ｜ [分析の分担と仮説](experiments/analysis/PLAN.md)
 
 **2026-12-30 05:07:07 JST**　[第472工程までの記録](reproduce/inventory/direct-replies/tum/closed/README.md)を確定し、後続の実行を保留しました。[小さな配布ファイルでの追試](experiments/analysis/RECORDS.md#小さいzipで試す)では、1件の設定、時間、入力、応答、処理結果を取り出せます。
