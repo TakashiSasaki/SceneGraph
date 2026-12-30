@@ -15,6 +15,7 @@ import reports
 import throughput
 import matched
 import stage_index
+import stage_pairs
 import stage_assess
 import direct_assess
 import stability
@@ -213,6 +214,7 @@ def verify(write=False):
     accepted=list(submissions())
     repeat_dino.verify()
     rows.extend(stage_index.collect(accepted,q,write))
+    stage_pairs.table(write)
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
     rows.extend(direct_assess.collect(q))
     rows.extend(pc_archive.collect(q))
