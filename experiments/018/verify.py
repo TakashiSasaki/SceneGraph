@@ -21,6 +21,7 @@ import stability
 import repeat_dino
 import telemetry
 import parallel
+import search_index
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -234,6 +235,7 @@ def verify(write=False):
     throughput.table(write)
     telemetry.table(write)
     parallel.table(write)
+    search_index.table({n:q[n]["command"] for n in nums},write)
     if write:target.write_bytes(out.getvalue().encode())
     require(target.read_bytes()==out.getvalue().encode(),"stale completed.tsv")
     print("scheduled DINO partitions",len(plans),"confirmed Kaggle applications",len(accepted))

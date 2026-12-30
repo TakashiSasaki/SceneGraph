@@ -4,6 +4,14 @@
 
 [実験017の区切り](../017/) ｜ [追加工程の一覧](completed.tsv) ｜ [各試行の入力・出力・時間](records/) ｜ [所要時間とDGX Sparkの試算](forecast/) ｜ [開発動画と出典](../016/MATERIALS.md) ｜ [全1,854工程の原表](../../catalog/queue.tsv)
 
+## 同じ質問を方式別に調べる
+
+[K2の質問別一覧](paired/k2-search.tsv)に、保存と再計算の両方が完了した回答をまとめた。`python -B -X utf8 experiments/018/search_index.py` で元の回答、質問時刻、候補がある質問の件数を再照合できる。未完了の方式は行を作らない。
+
+- `dataset`、`clip`、`query_id`、`association` が同じ行で `arm` を比較する。比較したい方式が全てある質問に絞る。観測の対応付けに特徴を使う `features` と、各フレームを独立に見る `independent` は同じ質問を使う。
+- `candidates` は候補の数。`state` は検索プログラムによる判定で、`confirmed` でも人手で正解を確認したとは限らない。`unknown` の回答にも候補がある。`top_last_seen_ms` は1位候補の最後の観測時刻。`top_path_depth` は同じ候補の上位の収納先の数。0は候補があり経路が空、ハイフンは候補がないことを表す。
+- `source` から順位、根拠、位置、経路をたどれる。DINOは回答ファイル中で `arm`・`method=K2`・`mode` を選び、直接生成と段階認識は `K2/features` または `K2/independent` を選ぶ。いずれも `query_id` で照合する。`save_job` と `replay_job` は追補台帳の工程番号。K2以外の標本の採り方を比べるときは元ファイルを使う。
+
 ## GitHubから検索だけを追試する
 
 まず箱の映像570枚分の対照条件を試せる。このブランチのGit管理ファイルに、物体と関係の記録、時刻、質問、出典と比較先の回答を含めた。検索の再計算には動画、モデル、GPU、大容量のReleaseのダウンロードは不要。リポジトリのルートで実行する。
