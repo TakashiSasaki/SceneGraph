@@ -51,7 +51,7 @@ def freeze(spec,code,owner,parents):
     print(json.dumps(request))
     return folder
 
-def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None):
+def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,detector=None):
     spec=dict(run_id=run_id,stage=stage,base=BASE,machine_shape=shape,enable_internet=True)
     if stage=="speed":
         if shape not in ("NvidiaL4X1","NvidiaL4") or len(parent)!=1:
@@ -65,6 +65,19 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None):
         spec["timeout_seconds"]=7200 if stage=="media-ego" else 5400
         helper=(PREV/"rank.py").read_text(encoding="utf8")
         code=helper[helper.index("ZNG_SHA="):helper.index("DECODER =")]+(HERE/"inputs.py").read_text(encoding="utf8")
+    elif stage in ("lookup-tum","lookup-ego"):
+        dataset=stage.split("-")[-1]
+        detectors=dict(item.split("=",1) for item in detector or [])
+        if (shape!="None" or len(parent)!=3 or len(detectors)!=2 or
+                not re.fullmatch("sg018-"+dataset+"-inputs-[a-z0-9-]+",media_run or "") or
+                not re.fullmatch("[a-f0-9]{64}",media_sha256 or "") or
+                any(not re.fullmatch("sg018-"+dataset+"-[a-z0-9-]+",rid) or
+                    not re.fullmatch("[a-f0-9]{64}",h) for rid,h in detectors.items())):
+            raise ValueError("lookup requires verified media plus two completed DINO batches")
+        spec.update(dataset=dataset,media_run=media_run,media_sha256=media_sha256,
+                    detectors=detectors,timeout_seconds=14400)
+        code=(HERE/"inputs.py").read_text(encoding="utf8").split("VERIFY=r")[0]+"\n"
+        code+=(HERE/"lookup.py").read_text(encoding="utf8")
     elif stage in ("dino-sample","dino-rest","ego-dino-sample","ego-dino-rest"):
         if (shape not in ("NvidiaL4X1","NvidiaL4","NvidiaTeslaT4") or len(parent)!=2
                 or not re.fullmatch("sg018-[a-z0-9-]+",media_run or "")
@@ -93,4 +106,5 @@ if __name__=="__main__":
     p.add_argument("--parent",action="append",default=[])
     p.add_argument("--media-run")
     p.add_argument("--media-sha256")
+    p.add_argument("--detector",action="append",help="DINO run ID=result SHA-256")
     prepare(**vars(p.parse_args()))

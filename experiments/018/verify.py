@@ -132,11 +132,55 @@ def submissions():
             require(parent["success"] and parent["outputs"]["index_sha256"]==spec["media_sha256"],"media pin")
         yield path,spec,r
 
+def finished_dino(path,spec,result,plans):
+    """Count a GPU/CPU pair only once the whole batch and its raw files have passed."""
+    out=result["outputs"]
+    devices=result["device"]
+    require(isinstance(devices,list) and 1<=len(devices)<=2 and
+            all({"T4","L4"} & set(v.split()) for v in devices),"unverified GPU")
+    expected={n:j for n,j in plans.items() if j["args"][0]==spec["dataset"] and j["args"][2] in spec["parts"]}
+    rows=out["parts"]
+    require(len(rows)==len(expected) and {j["number"] for j in rows}==set(expected),"wrong DINO jobs")
+    require(out["exit"] and all(v==0 for v in out["exit"].values()),"worker failed")
+    require(all(sum(j[k] for j in rows)==v for k,v in out["counts"].items()),"DINO totals")
+    loads={}
+    for row in rows:
+        n=row["number"]
+        j=expected[n]
+        receipt=path/f"job-{n:04d}.json"
+        require(receipt.is_file() and digest(receipt)==row["receipt_sha256"],"missing DINO receipt "+str(n))
+        rec=read(receipt)
+        require(all(rec[k]==v for k,v in j.items()) and
+                all(row[k]==rec[k] for k in ("number","verify","archive","gpu","run_s","verify_s","verify_exit"))
+                and rec["run_exit"]==rec["verify_exit"]==0 and rec["device"]==devices[int(row["gpu"])],
+                "incorrect job "+str(n))
+        a=rec["audit"]
+        f=j["frames"]
+        require(sha(packed(a))==rec["audit_sha256"] and a["deep"] and a["planned"]==a["images"]==a["frames"]==f
+                and a["queries"]==5*f==a["arrays"]+a.get("failed_queries",0) and a["records"]==2*f
+                and [a["dataset"],a["clip"],a["part"]]==j["args"] and a["run"]+".zip"==row["archive"]["name"]
+                and all(row[k]==a[k] for k in ("frames","queries","arrays","nodes","records"))
+                and a["geometry"]==row["edges"] and a.get("failed_queries",0)==row["failed"],
+                "audit mismatch "+str(n))
+        require(rec["summary"]["first_open"] is None and rec["summary"]["logical_tasks"]==7*f,"open tasks")
+        loads[row["gpu"]]=loads.get(row["gpu"],0)+rec["model_loads"]
+        archive=path/f"archive-{n:04d}.json"
+        if archive.is_file():
+            cached=read(archive)
+            require(cached["number"]==n and cached["archive"]==rec["archive"] and cached["npz"]>=a["arrays"]
+                    and cached["predictions"]==a["predictions"],"archive mismatch "+str(n))
+            yield n,path.name,row["run_s"],receipt
+            yield j["verify"],path.name,row["verify_s"],receipt
+    require(len(loads)==len(devices) and all(v==1 for v in loads.values()),"wrong model load count")
+
 def verify(write=False):
     q=queue()
     plans=planned()
     rows=list(prior(q))+list(cpu(q))
     accepted=list(submissions())
+    for path,spec,result in accepted:
+        if "dino-" in spec["stage"]:
+            rows.extend(finished_dino(path,spec,result,plans))
     nums={r[0] for r in rows}
     require(len(nums)==len(rows) and nums.isdisjoint(range(1,473)),"double counted")
     out=io.StringIO()
