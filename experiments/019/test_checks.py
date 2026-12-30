@@ -38,6 +38,7 @@ class TestInputs(unittest.TestCase):
             self.assertEqual(v.grade(dict(full, output=bad), key), 'incorrect')
 
     def test_records(self):
+        v.check_sessions()
         for sub in sorted(v.OUT.glob('*/submission.json')):
             result = v.verify(sub.parent)
             with self.subTest(run=result['run']), tempfile.TemporaryDirectory() as tmp:

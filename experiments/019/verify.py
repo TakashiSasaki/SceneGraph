@@ -99,6 +99,33 @@ def grade(row, target):
     return 'correct' if norm(row['output']) == norm(target) else 'incorrect'
 
 
+def check_sessions():
+    def parse(t):
+        return datetime.strptime(t, '%Y-%m-%d %H:%M:%S UTC')
+
+    for path in sorted((HERE / 'interactive').glob('*.json')):
+        state = read(path)
+        require(state['session_matched'] and state['saved_as_private'] and
+                state['verified_model_source'] and state['model'] == MODEL, 'session identity')
+        start = parse(state['submitted_utc'])
+        elapsed, observed_ready = 0, False
+        for obs in state['observations']:
+            dt = int((parse(obs['t']) - start).total_seconds())
+            require(dt >= elapsed and dt == obs['elapsed'], 'session observation time')
+            require(obs['ready'] == bool(obs['done'] and obs['state'] == 'submitted' and
+                                         obs['error'] is None), 'inconsistent readiness')
+            elapsed, observed_ready = dt, observed_ready or obs['ready']
+        closed = state['cancellation']
+        after = state.get('final_observation')
+        if closed:
+            require((parse(closed['at']) - start).total_seconds() == closed['elapsed'] >= elapsed,
+                    'cancellation order')
+        if after:
+            require(closed and parse(after['at']) >= parse(closed['at']), 'closure order')
+        print(path.stem, state['shape'], 'last_check_s', elapsed, 'ready_observed', observed_ready,
+              'closure_observed', bool(after and after['done']))
+
+
 def verify(folder):
     cases, gold = check()
     rid = folder.name
@@ -156,5 +183,6 @@ if __name__ == '__main__':
     ap.add_argument('--capture', nargs='+', default=[])
     for run_id in ap.parse_args().capture:
         capture(run_id)
+    check_sessions()
     for p in sorted(OUT.glob('*/submission.json')):
         print(json.dumps(verify(p.parent), ensure_ascii=False))
