@@ -1,6 +1,6 @@
 # 実験017　Kaggleでの追試とTUM検索
 
-[作業計画](PLAN.md) ｜ [実行記録](records/) ｜ [元の設定と欠測](../analysis/RECORDS.md) ｜ [分析基準版](https://github.com/TakashiSasaki/SceneGraph/tree/11aa2981e1d88035c622c7130c95bafbed791b61)
+[作業計画](PLAN.md) ｜ [追試手順](REPLAY.md) ｜ [実行記録](records/) ｜ [元の設定と欠測](../analysis/RECORDS.md) ｜ [分析基準版](https://github.com/TakashiSasaki/SceneGraph/tree/11aa2981e1d88035c622c7130c95bafbed791b61)
 
 ローカルの工程472までを保存し、後続の実験を別の環境で実行する。Kaggleの非公開バッチを使い、実験001〜016のディレクトリは上書きしない。時刻は記録ファイル内でUTC、説明ではJSTを使用。実行ごとに試行IDを分け、後の成功で失敗を上書きしない。
 
@@ -55,6 +55,14 @@ Grounding DINO Tinyの80要求と後処理8件、Qwen3-VL 4BとGemma 4 E4Bの各
 各工程の開始・終了記録から集計し、工程間の待ち時間や全体の準備等は除外。PCのDINOは追加の診断があったため、開始から共通のD00条件の最後の応答までを採用した。PCは関係判定が各2,164件で、再推論では候補の変化により各65件増加した。全工程の比は約1.51倍。画像・工程・要求種別ごとに送信内容が一意に一致した関係判定235件に絞ったHTTP時間の和は、PCが158.78秒、Kaggleが219.39秒だった。物体対を固定した速度専用の測定を次節に示す。
 
 **GPUを2枚使っていても、同時処理の効果が出ない工程があった。** この再推論ではサーバーを1回ずつ起動して保持し、実行台帳の整合性を保つために2モデルの要求を直列に処理した。約5秒ごとの観測で、Qwenの関係判定中はGPU 0の使用率が平均71.9%、GPU 1は443回中442回が0%。Gemmaの関係判定中はGPU 1が平均67.9%、GPU 0は428回すべて0%。これらは観測値の平均で、稼働時間の割合ではない。
+
+**個別事例の入口**　[288グラフの対応表](records/sg017-gpu-20261230-a1/graphs.tsv)の `hit_change` が1ならKaggle側だけ、−1ならPC側だけが指定の関係を検出した。12件すべてで両端を検出でき、全ノードのラベルも重複込みで一致した。詳細は画像IDと [condition_id](../015/conditions.tsv) で照合する。差が生じた場所を調べるときは枠、物体の対応、辺の向き、モデルへの実際の送信内容を確認する。
+
+|事前に選んだ正例|Kaggle側だけ|PC側だけ|
+|---|---:|---:|
+|[person wearing hat](../003/images/44c70f423305ccde.jpg) · 44c70f423305ccde|5|2|
+|[person wearing hat](../003/images/0be6fd5c4b8b2f0c.jpg) · 0be6fd5c4b8b2f0c|2|2|
+|[person holding bicycle](../003/images/ec724ef6386c46fd.jpg) · ec724ef6386c46fd|1|0|
 
 [工程別の時間とGPU観測](records/sg017-gpu-20261230-a1/timing.json)のほか、同じフォルダーの `calls.json.gz` に各試行の処理記録、対応した要求、各グラフの比較とGPUの観測値を、`pairs.json.gz` に採点の対応表を、`scores.json.gz` に採点報告全体を収録した。
 

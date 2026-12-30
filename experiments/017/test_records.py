@@ -7,7 +7,7 @@ import struct
 from tempfile import TemporaryDirectory
 import unittest
 
-from compare_dev8 import pairing, payload_hash, speed, utilization
+from compare_dev8 import pairing, payload_hash, speed, utilization, review_rows
 from inspect_tum import array_offset, questions
 from verify import HERE, interval, read, sha, verify, verify_pairs, verify_trace
 
@@ -86,6 +86,16 @@ class Tests(unittest.TestCase):
         pairs[0]["kaggle"]["hit"]=not pairs[0]["kaggle"]["hit"]
         with self.assertRaises(ValueError):
             verify_pairs(ref,pairs,ref,totals)
+
+    def test_review_table_has_one_row_per_case(self):
+        folder=HERE/"records/sg017-gpu-20261230-a1"
+        cases=json.loads(gzip.decompress((folder/"calls.json.gz").read_bytes()))["graphs"]
+        self.assertEqual(review_rows(folder,cases[::-1]),(folder/"graphs.tsv").read_bytes())
+        with self.assertRaises(ValueError):
+            review_rows(folder,cases[:-1]+cases[:1])
+        cases[0]["kaggle_hit"]=not cases[0]["kaggle_hit"]
+        with self.assertRaises(ValueError):
+            review_rows(folder,cases)
 
     def test_wrong_bytes_and_status(self):
         source=HERE/"records"/"sg017-assets-20261230-a1"

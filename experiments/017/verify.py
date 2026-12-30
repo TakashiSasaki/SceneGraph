@@ -150,6 +150,10 @@ def verify_gpu(folder,report):
     check(summary["first_open"] is None and summary["run_id"]==folder.name and
           summary["attempts"]==summary["attempt_ends"] and out["archive"]["name"]=="dev8.zip",
           "GPU journal")
+    check(summary["states"]["finished"]==summary["attempts"] and
+          sum(summary["states"].values())==summary["logical_tasks"]==sum(summary["outcomes"].values())
+          and summary["outcomes"]=={"ok":summary["logical_tasks"]} and
+          set(summary["states"])<={"finished","reused"},"task outcomes")
 
 
 def verify_trace(trace,raw,out):
@@ -335,7 +339,7 @@ def verify_analysis(folder,stage):
                   "future frame in ranking")
         print("  verified compact TUM records",len(a),len(b))
     if stage=="gpu":
-        from compare_dev8 import pairing,speed,graphs
+        from compare_dev8 import pairing,speed,graphs,review_rows
         totals=read(folder/"timing.json")
         rows=json.loads(gzip.decompress((folder/"calls.json.gz").read_bytes()))
         scores=json.loads(gzip.decompress((folder/"pairs.json.gz").read_bytes()))
@@ -343,9 +347,18 @@ def verify_analysis(folder,stage):
         stats,cases=graphs(rows["pc"],rows["kaggle"],scores)
         check(paired==rows["pairs"] and speed(paired)==totals["matched"] and
               stats==totals["graphs"] and cases==rows["graphs"],"derived GPU figures")
+        check(review_rows(folder,cases)==(folder/"graphs.tsv").read_bytes(),"review table differs")
         for side in ("pc","kaggle"):
             check(Counter(r["stage"] for r in rows[side])=={s:t["attempts"] for s,t in totals[side].items()},
                   "stage attempts")
+            for name,stage in totals[side].items():
+                attempts=[r for r in rows[side] if r["stage"]==name]
+                check(stage["outcomes"]==dict(Counter(r["outcome"] for r in attempts)) and
+                      stage["attempt_s"]==sum(r["seconds"] for r in attempts) and
+                      stage["http_s"]==sum(r["http_s"] for r in attempts if r["http_s"] is not None),
+                      "stage outcomes and durations")
+        check(len(rows["kaggle"])==read(folder/"result.json")["outputs"]["summary"]["attempts"],
+              "GPU journal count")
         print("  verified graph pairs",len(cases),"unique matched HTTP requests",len(paired))
 
 

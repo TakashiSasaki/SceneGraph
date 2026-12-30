@@ -7,6 +7,7 @@ import csv
 from datetime import datetime
 import gzip
 import hashlib
+import io
 import json
 from pathlib import Path
 from statistics import median
@@ -272,6 +273,36 @@ def graphs(left,right,rows):
     return totals,values
 
 
+def review_rows(folder,cases):
+    """Give reviewers condition/image keys even where hit is unchanged."""
+    raw=(HERE.parent/"015/dataset/evaluation/dev40-annotations.jsonl").read_bytes()
+    annotation={a["id"]:a for a in map(json.loads,raw.splitlines())}
+    pc=read(HERE.parent/"015/measurements/dev8-v1.json")
+    kg=json.loads(gzip.decompress((folder/"scores.json.gz").read_bytes()))
+    check(sha(raw)==pc["annotation_sha256"]==kg["annotation_sha256"],"review annotations")
+    def by_key(report):
+        return {(k,r["id"]):r for k,group in report["selected"]["rows"].items() for r in group}
+    original,rerun=by_key(pc),by_key(kg)
+    keys={(r["condition"],r["image"]) for r in cases}
+    check(len(keys)==len(cases)==288 and keys==original.keys()==rerun.keys(),"review keys")
+    buf=io.StringIO()
+    out=csv.writer(buf,delimiter="\t",lineterminator="\n")
+    measures=("hit","both","endpoints","direction","reverse","e","normal_empty","state")
+    extra=("pc_nodes","kaggle_nodes","same_node_labels","same_nodes","same_edge_ids","same_graph","same_scores")
+    out.writerow(["image","condition","subject","predicate","object","hit_change",
+                  *(side+"_"+k for k in measures for side in ("pc","kaggle")),*extra])
+    for r in sorted(cases,key=lambda r:(r["image"],r["condition"])):
+        key=(r["condition"],r["image"])
+        a,b=original[key],rerun[key]
+        gt=annotation[r["image"]]
+        check(all(r[side+"_"+k]==s[k] for side,s in (("pc",a),("kaggle",b)) for k in ("hit","both")),
+              "review score mismatch")
+        out.writerow([r["image"],r["condition"],gt["subject"]["label"],gt["predicate"],
+                      gt["object"]["label"],int(b["hit"])-int(a["hit"]),
+                      *(s[k] for k in measures for s in (a,b)),*(r[k] for k in extra)])
+    return buf.getvalue().encode("utf8")
+
+
 def compare(archives,folder,archive):
     check(verify(folder)=="verified","Kaggle trial not verified")
     expected=read(folder/"result.json")["outputs"]["archive"]
@@ -300,6 +331,12 @@ def main():
     args=parser.parse_args()
     folder=HERE/"records"/args.run
     report,rows=compare(args.archives,folder,args.gpu_archive)
+    tsv=review_rows(folder,rows["graphs"])
+    path=folder/"graphs.tsv"
+    if args.write and not path.exists():
+        with path.open("xb") as f:
+            f.write(tsv)
+    check(path.read_bytes()==tsv,"graph review table")
     for name,obj in (("timing.json",report),("calls.json.gz",rows)):
         path=folder/name
         data=(json.dumps(obj,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
