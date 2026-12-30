@@ -42,6 +42,7 @@ def load_tokenizer(folder, report):
     f = folder / 'tokenizer.json'
     report['tokenizer_sha256'] = sha(f.read_bytes())
     assert f.stat().st_size == 32169626
+    assert report['tokenizer_sha256'] == 'cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f'
     t = Tokenizer.from_file(str(f))
     markers = ['<bos>', '<|turn>', '<turn|>', '<|image>', '<image|>', '<|image|>']
     assert [t.token_to_id(s) for s in markers] == [2, 105, 106, 255999, 258882, 258880]
