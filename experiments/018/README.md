@@ -70,6 +70,8 @@ python -B -X utf8 experiments/018/archives.py
 
 DINOの検索は各コマの入力・出力を検査してから、同一収録のK2・equal・rest・shuffleをまとめて `frame_mix/lookup.py` の保存と再読込を行う。K4は順序を変えた新規推論。使用した台帳を合流後のVLM記録と取り違えないこと。
 
+検索用CPUバッチは `lookup-tum` または `lookup-ego`。対応する動画の準備バッチと、同じデータセットのDINOの2バッチ（sample、rest）の出力を添付する。後者の指定にはそれぞれ `--detector 実行ID=結果JSONのSHA256` を使う。K2は配布時点の検出専用ZIPを使う。結果は `experiments/016/frame_mix/reports/<収録名>/D/`。各収録22行の `metrics.tsv` と `answers.json.gz` が検索集計と個別回答、`origins.json.gz` は出典、`repeat.tsv` は同一画像のK2とK4の照合。K4は時間に沿った追跡を行わない。K2とK4で順序の効果だけを調べるときは双方で `independent` を比較する。K2とK4の実行環境の違いも記録する。
+
 **箱の対照実験を再現するには**　[元の20条件](../016/frame_mix/reports/control/D/)に使ったファイルは `016-inventory.zip` 内の `box-k2-v1` と `box-gap-v1`。016の環境で次の2行を実行する。Gitの索引に登録済みのコードと公開ZIPから一時ディレクトリを作り、GPUを使わず照合する。
 
 ```powershell

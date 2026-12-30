@@ -11,6 +11,7 @@ from capture import GROUPS,JOBS,PREPARED,RECORDS,read,require,sha,packed
 from prepare import HERE,ROOT,BASE,PREV
 import dino
 import direct
+import reports
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -182,6 +183,8 @@ def verify(write=False):
     for path,spec,result in accepted:
         if "dino-" in spec["stage"]:
             rows.extend(finished_dino(path,spec,result,plans))
+        if spec["stage"].startswith("lookup-"):
+            rows.extend(reports.collect(path,spec,result,q))
     nums={r[0] for r in rows}
     require(len(nums)==len(rows) and nums.isdisjoint(range(1,473)),"double counted")
     for model in "QG":
