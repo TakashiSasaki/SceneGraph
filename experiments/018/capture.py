@@ -1,0 +1,103 @@
+"""Export only selected 018 evidence. No owner names, auth data, signed URLs or raw platform metadata."""
+import argparse
+import ast
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+
+from prepare import BASE, HERE, ROOT, WORK
+from cpu import JOBS
+
+RECORDS=HERE/"records"
+GROUPS={"pc-cpu-a1":"checks","pc-base-a1":"base","pc-frozen-a1":"frozen","pc-frozen-a2":"frozen"}
+PREPARED={609:"box-k2-local-v1",612:"tum-k2-local-v1"}
+def require(ok,why):
+    if not ok:raise ValueError(why)
+def read(p):return json.loads(p.read_bytes())
+def sha(data):return hashlib.sha256(data).hexdigest()
+def packed(obj):return (json.dumps(obj,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n").encode()
+def safe(data):
+    if re.search(rb"(?i)(?:\\users\\|\b[a-z]:\\(?![nrt] )|x-goog-signature=|x-amz-signature=|authorization:\s*bearer|gh[pousr]_[a-z0-9]{28}|kaggle_(?:key|api_token)=)",data):
+        raise ValueError("review before exporting")
+def put(p,data,compress=False):
+    safe(data)
+    if p.exists():
+        old=p.read_bytes()
+        require((gzip.decompress(old) if compress else old)==data,"immutable record "+str(p))
+        return
+    p.parent.mkdir(exist_ok=True,parents=True)
+    with p.open("xb") as f:f.write(gzip.compress(data,compresslevel=6,mtime=0) if compress else data)
+def cpu(folder):
+    src=WORK/folder
+    dest=RECORDS/folder
+    rows=[json.loads(x) for x in (src/"events.jsonl").read_bytes().splitlines()]
+    require(tuple(r["number"] for r in rows)==JOBS[GROUPS[folder]],"unexpected jobs")
+    files={}
+    for r in rows:
+        n=r["number"]
+        logs=(src/f"{n}.log").read_bytes()
+        require(sha(logs)==r["log_sha256"],"changed stdout")
+        if folder=="pc-frozen-a1":
+            require(r["exit"]!=0 and b"FileNotFoundError" in logs and b"conditions.tsv" in logs,"unexpected error")
+            r.update(failure="Missing experiments/015/conditions.tsv in temporary tree before inference",
+                     log_withheld="Traceback contains machine-specific absolute paths")
+        else:
+            require(r["exit"]==0,"failed job")
+            files[f"{n}.stdout"]=logs
+        if n in PREPARED:
+            path=ROOT/"experiments/016/runs"/PREPARED[n]
+            subset=["manifest.json","conditions.jsonl","pools.jsonl","requests.jsonl","sources.jsonl"]
+            r["prepared"]={}
+            for name in subset:
+                raw=(path/name).read_bytes()
+                r["prepared"][name]=sha(raw)
+                files[f"{n}/{name}.gz"]=raw
+    for name,raw in files.items():put(dest/name,raw,name.endswith(".gz"))
+    put(dest/"events.jsonl",b"".join(map(packed,rows)))
+    print(folder,len(rows),"exit zero",sum(r["exit"]==0 for r in rows))
+
+def kaggle(rid):
+    require(re.fullmatch(r"sg018-[a-z0-9-]+",rid),"bad run id")
+    src=WORK/rid
+    dest=RECORDS/rid
+    req=read(src/"request.json")
+    rec=read(src/"receipt.json")
+    meta=read(src/"kernel-metadata.json")
+    code=(src/"source.py").read_bytes()
+    spec=ast.literal_eval(code.splitlines()[0].decode().removeprefix("SPEC = "))
+    require(spec["base"]==BASE and req["run_id"]==rec["run_id"]==spec["run_id"]==rid,"wrong run")
+    require(spec=={k:v for k,v in req.items() if k not in {"owner","kernel_sources","code_bytes","code_sha256"}},"wrong spec")
+    require(sha(code)==req["code_sha256"]==rec["source_sha256"] and len(code)==req["code_bytes"],"source mismatch")
+    require(req["owner"].encode() not in code and meta["is_private"] and bool(meta["docker_image"]),"check metadata")
+    require(len(req["kernel_sources"])==len(meta["kernel_sources"]) and
+            sorted(x.rsplit("/",1)[0] for x in req["kernel_sources"])==
+            sorted(x if x.count("/")==1 else x.rsplit("/",1)[0] for x in meta["kernel_sources"]),"input mismatch")
+    submission={"spec":spec,"code_sha256":sha(code),"code_bytes":len(code),
+                "accepted":rec["created_at"],"version":rec["version_number"],
+                "inputs_sha256":rec["inputs_sha256"],"input_count":len(req["kernel_sources"]),
+                "saved":{k:meta.get(k) for k in ("machine_shape","enable_gpu","enable_internet","docker_image")}}
+    put(dest/"source.py.gz",code,True)
+    put(dest/"submission.json",packed(submission))
+    end=next((src/p for p in ("terminal.json","failure.json") if (src/p).exists()),None)
+    if not end:
+        print(rid,"recorded submission only")
+        return
+    state=read(end)
+    r=state["report"]
+    data=packed(r)
+    require(r["run_id"]==rid and r["base"]==BASE and len(data)==state["bytes"] and sha(data)==state["sha256"],
+            "result mismatch")
+    require(state["scheduler"] in {"COMPLETE","ERROR","CANCEL_ACKNOWLEDGED"},"not terminal")
+    require(req["owner"].encode() not in data,"redact private paths first")
+    put(dest/"result.json",data)
+    put(dest/"outcome.json",packed({k:state[k] for k in ("scheduler","bytes","sha256")}))
+    print(rid,state["scheduler"],r["success"],state["sha256"][:12])
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ids",nargs="+")
+    for rid in parser.parse_args().ids:
+        if rid in GROUPS:cpu(rid)
+        else:kaggle(rid)
