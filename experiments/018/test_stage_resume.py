@@ -11,6 +11,8 @@ import unittest
 from unittest.mock import patch
 
 from prepare import HERE,ROOT,PREV,WORK,prepare
+import stage_archive
+import stage_index
 
 def joined():
     jobs=[938,944,1531,1537,1363,1369,986,992,1579,1585,1411,1417,998,1004]
@@ -30,6 +32,12 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):source["staged_jobs"](ROOT)
 
     def test_recover(self):
+        self.exercise(False)
+
+    def test_recover_inside_frame(self):
+        self.exercise(True)
+
+    def exercise(self,inside_frame):
         import stage_lane as lane
         import stage_audit
         from test_stage_packets import Simulated,never
@@ -58,20 +66,34 @@ class Tests(unittest.TestCase):
             class Local(w.stage_v2.InventoryServer):
                 def __init__(self,m,folder):
                     self.test=Simulated(m)
-                    self.folder=folder/"servers"/str(len(launches))
+                    self.folder=folder/"servers"/f"{m}-{len(launches):012x}"
+                    self.test.fake.folder=self.folder
                     self.folder.mkdir(parents=True)
                     (self.folder/"server.log").write_bytes(b"CUDA test offloaded 1/1 layers\n")
                     (self.folder/"ready.json").write_bytes(b'{"seconds": 0}\n')
+                    (folder/"gpu.jsonl").touch()
                     launches.append(self)
                 def running(self):return nullcontext(self)
                 def call(self,*args):
-                    if len(launches)==1:config["soft"]=0
+                    if len(launches)==1:
+                        if not inside_frame:config["soft"]=0
+                        elif len((self.folder.parents[1]/"intake.jsonl").read_bytes().splitlines())==2:
+                            config["hard"]=0
                     return self.test.call(*args)
             @contextmanager
             def simulated():
                 with recipe(),patch.object(w.s.v,"Server",Local):
                     yield
             runtime=w.runtime
+            def inspect(path,row,audit,arc,previous=None):
+                full=dict(row,audit=audit,archive=arc)
+                summary,graphs,times=stage_archive.inspect(path/arc["name"],full,{})
+                self.assertEqual(summary["servers"],len(launches))
+                n=job["number"]
+                stage_archive.put(path/f"archive-{n:04d}.json",stage_archive.packed(summary))
+                stage_archive.put(path/f"graphs-{n:04d}.jsonl.gz",graphs,True)
+                stage_archive.put(path/f"calls-{n:04d}.tsv.gz",times,True)
+                return stage_index.recorded(path,n,full,[(previous,None)] if previous else [])
             with tempfile.TemporaryDirectory(dir=WORK) as temp,patch.object(w.s,"lock",isolated_lock),\
                  patch.object(w.s.base,"monitor",lambda *a:nullcontext()),patch.object(w,"recipe",simulated),\
                  patch.object(w.s.base,"check_model_files",never),patch.object(w.s.base,"Detector",never),\
@@ -89,6 +111,9 @@ class Tests(unittest.TestCase):
                     self.assertEqual(verify["records"],2)
                     prior_attempts=(folder/"attempts.jsonl").read_bytes()
                     arc=lane.archive(folder,mount)
+                    self.assertEqual(bool(row.get("time_reserve")),inside_frame)
+                    initial=inspect(mount,row,verify,arc)
+                    self.assertTrue(initial)
                 spec=scope["SPEC"]
                 rec=dict(number=job["number"],all_complete=False,archive=arc,records=2,frames_replayed=1)
                 previous=dict(run_id="early",success=True,base=spec["base"],
@@ -100,6 +125,7 @@ class Tests(unittest.TestCase):
                     scope["resume_jobs"](wd,[job],mount)
                     self.assertEqual(job["previous_frames"],1)
                     config["soft"]=time.monotonic()+600
+                    config["hard"]=time.monotonic()+900
                     row,folder=lane.calculate(config,job,wd)
                     self.assertEqual(row["status"]["finished_frames"],2)
                     self.assertEqual(len(launches),2)
@@ -109,6 +135,9 @@ class Tests(unittest.TestCase):
                         verified=stage_audit.verify(folder,cfg,clip,rows)
                         self.assertTrue(verified["all_complete"])
                         self.assertEqual(verified["records"],4)
+                    later=inspect(wd,row,verified,lane.archive(folder,wd),mount)
+                    self.assertTrue(later)
+                    self.assertTrue({x["attempt"] for x in later}.isdisjoint(x["attempt"] for x in initial))
                 with (mount/arc["name"]).open("ab") as f:f.write(b"!")
                 with self.assertRaisesRegex(ValueError,"changed partial run"):
                     scope["resume_jobs"](wd/"tampered",[job],mount)

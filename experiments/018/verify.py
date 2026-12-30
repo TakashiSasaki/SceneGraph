@@ -14,6 +14,8 @@ import direct
 import reports
 import throughput
 import matched
+import stage_index
+import stage_assess
 
 EXP=HERE.parent/"016"
 def digest(p):return sha(p.read_bytes())
@@ -199,6 +201,8 @@ def verify(write=False):
     plans=planned()
     rows=list(prior(q))+list(cpu(q))
     accepted=list(submissions())
+    rows.extend(stage_index.collect(accepted,q,write))
+    rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
     for path,spec,result in accepted:
         if "dino-" in spec["stage"]:
             rows.extend(finished_dino(path,spec,result,plans))
