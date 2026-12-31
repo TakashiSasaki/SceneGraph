@@ -109,6 +109,22 @@ python -B -X utf8 experiments/018/rank_check.py sg018-rank-ego-20261231-a1
 
 現在の実行状態、公開済みの範囲、次回の確認手順は[引き継ぎ](HANDOFF.md)を参照。[候補の変化と比較できる件数](RESULTS.md#再判定でdinoを組み合わせると入力は変わるか)は全915枚の前段の結果から算出した。
 
+### 箱の中の物品と二段以上の経路を調べる
+
+[箱の対応表](paired/box-refinement.tsv)の1行は1フレーム・1モデル。動画の先頭が `frame=0`、時刻は `t_ms`。同じ番号のQとGで同じ画像を見ている。DINOだけを候補にするR3、自分の直接生成とDINOを混ぜるR4、両モデルを使うR6で、`input` は前段の結果による呼び出し可否、`outcome` は実際の結果。上流失敗、候補なし、未保存、正常だが関係0本を区別する。画像の正否は元映像で別途確認する。
+
+[関係が残った画像数](paired/box-refinement-counts.tsv)の `sealed` は再判定の結果が確定した画像数で、前段失敗による省略も含む。各行の `direct_linked` と `guided_linked` はその同じ画像に絞って数える。`guided_only` は再判定だけに1本以上の関係が残った枚数で、直接生成の結果によって `after_ok`、`after_invalid`、`after_truncated` に分解できる。`both_linked` は両方に何らかの関係があるという意味で、同じ物品・関係の一致は検査していない。
+
+[収納経路の候補](paired/box-paths.tsv)は、正常なグラフだけを対象に `history.py` の4種の親関係（on、inside、located_in、part_of）をたどる。R2-Dの関係は座標による推定。DINOの信頼度や物体数を関係の本数に換算していない。[集計](paired/box-path-counts.tsv)の `sealed`、`ok`、`with_inside` は順に結果確定、正常、insideが1本以上ある画像の数。`two_hops` は異なる3ノードを順に結ぶ組数、`nested` はそのうち2本ともinsideの組数。同じ3ノードを複数の述語でつないでも一度だけ数える。`multi_parent` は異なる複数の親を持つ物品数、`cycle` は親関係に循環があれば1。複数の親が妥当な場合もある。循環を含む画像も表に残す。集計の `with_` で始まる列はその特徴がある画像数。
+
+元のグラフを開くには `job` が477なら [pc-477](records/pc-477/)、482なら [pc-482](records/pc-482/) を選ぶ。R1は直下、R2・R3・R4・R6は `refinement/` の `checkpoint` を展開する。`frame_id` のコロンを下線に変えたIDと `arm` を照合する。工程482の再判定の記録後は `refine_pairs.py --number 482` で `box-gap-refinement-*.tsv` を検査できる。比較できる画像がまだない表は列名だけを残す。
+
+```powershell
+python -B -S -X utf8 experiments/018/box_direct.py
+python -B -S -X utf8 experiments/018/box_refinement.py
+python -B -S -X utf8 experiments/018/box_paths.py
+```
+
 ### 再判定の入力と応答を検査する
 
 両モデルを同じ画像にそろえるには[動画別の共通範囲](paired/refinement-common.tsv)を使う。`observed` はR6の4通りに実要求がある枚数、`own_pair_ok` はそのうち当該モデルでDINOなし・ありが双方正常、`four_ok` は両モデルとも双方正常な枚数。ノード・関係の合計とその増減は `four_ok` の画像だけを使う。前段の失敗でR6を呼べない画像は[条件別の集計](paired/refinement-counts.tsv)から確認できる。

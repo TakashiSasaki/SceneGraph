@@ -1,4 +1,4 @@
-"""Observed calls, cleaned graphs and paired R6 changes in the sealed 477 records."""
+"""Observed calls, cleaned graphs and paired R6 changes in sealed 477 and 482 records."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -8,7 +8,7 @@ import json
 from capture import require, sha
 from direct import pack, label_issues
 from edge_repetition import output
-from refine_checkpoint import FOLDER, KINDS
+from refine_checkpoint import EGO, KINDS, SOURCES
 
 
 def invalid_reasons(result):
@@ -113,15 +113,18 @@ def shared_frames(changes, fields):
             for (clip,m),c in sorted(counts.items())]
 
 
-def table(write=False):
-    with (FOLDER/"merged.tsv").open(encoding="utf-8",newline="") as f:
+def table(write=False, source=EGO):
+    folder = source.refinement
+    prefix = "" if source.number==477 else "box-gap-"
+    with (folder/"merged.tsv").open(encoding="utf-8",newline="") as f:
         inputs = list(csv.DictReader(f,delimiter="\t"))
+    require(len(inputs)==source.frames and len({r["id"] for r in inputs})==len(inputs), "input coverage")
     total = defaultdict(Counter)
     pairs = defaultdict(Counter)
     changes = []
     invalid = []
     last = Counter()
-    for path in sorted(FOLDER.glob("verify?-*.jsonl.gz")):
+    for path in sorted(folder.glob("verify?-*.jsonl.gz")):
         with gzip.open(path,"rb") as f:
             h = json.loads(next(f))
             m = h["model"]
@@ -172,26 +175,30 @@ def table(write=False):
     for v in total.values():
         require(v["ok"]+v["invalid"]+v["truncated"]==v["calls"] and
                 v["calls"]+v["upstream_failed"]+v["no_candidates"]==v["frames"], "unclassified outcome")
-    output("refinement-counts.tsv",[dict(arm=k, **{n:v[n] for n in keys}) for k,v in sorted(total.items())],write)
+    # Empty exports keep the schema. Unmatched frames cannot be interpreted as a zero change.
+    output(prefix+"refinement-counts.tsv",[dict(arm=k, **{n:v[n] for n in keys})
+           for k,v in sorted(total.items())],write,["arm"]+keys)
     require(len(invalid)==sum(v["invalid"] for v in total.values()), "missing invalid record")
-    if invalid:
-        output("refinement-invalid.tsv",invalid,write)
+    output(prefix+"refinement-invalid.tsv",invalid,write,
+           "arm frame clip id blank_label duplicate_id unknown_kind unclassified_invalid attempt checkpoint".split())
     common = ("pairs same_reply both_ok only_left_ok only_right_ok neither_ok "
               "left_nodes right_nodes left_edges right_edges").split()
     r6 = ("D_in D_nodes D_edges frames_D_nodes frames_D_edges lost_nodes gained_nodes lost_edges gained_edges "
           "lost_endpoint lost_kept_endpoints lost_kept_to_D").split()
-    output("refinement-pairs.tsv",[dict(model=m,left=x,right=y,same_input=eq,
+    output(prefix+"refinement-pairs.tsv",[dict(model=m,left=x,right=y,same_input=eq,
            **{n:v[n] for n in common}, **{n:v[n] if x=="R6-noD" else "-" for n in r6})
-           for (m,x,y,eq),v in sorted(pairs.items())],write)
-    output("refinement-r6.tsv",[dict(row, **{n:v[n] if v["both_ok"] else "-" for n in common[-4:]+r6})
-           for row,v in changes],write)
+           for (m,x,y,eq),v in sorted(pairs.items())],write,"model left right same_input".split()+common+r6)
+    output(prefix+"refinement-r6.tsv",[dict(row, **{n:v[n] if v["both_ok"] else "-" for n in common[-4:]+r6})
+           for row,v in changes],write,"model frame clip id noD withD".split()+common[-4:]+r6)
     shared = shared_frames(changes, common[-4:]+r6)
-    if shared:
-        output("refinement-common.tsv",shared,write)
-    print("paired refinement frames", dict(last))
+    output(prefix+"refinement-common.tsv",shared,write,
+           "clip model observed own_pair_ok four_ok".split()+common[-4:]+r6)
+    print("paired refinement frames",source.number,dict(last))
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--write",action="store_true")
-    table(cli.parse_args().write)
+    cli.add_argument("--number",type=int,choices=list(SOURCES),default=477)
+    args = cli.parse_args()
+    table(args.write,SOURCES[args.number])

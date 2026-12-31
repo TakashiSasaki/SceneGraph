@@ -1,7 +1,15 @@
 """Keep failure denominators and directed R6 changes separate from graph accuracy."""
+import gzip
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
-from refine_pairs import compare, invalid_reasons, shared_frames
+from refine_pairs import compare, invalid_reasons, shared_frames, table, KINDS
+from box_refinement import paired_counts
+from box_paths import properties
 
 
 def graph(nodes, edges, d=(), status="ok"):
@@ -11,6 +19,52 @@ def graph(nodes, edges, d=(), status="ok"):
 
 
 class Test(unittest.TestCase):
+    def test_parent_chains(self):
+        def case(*edges):
+            return properties([dict(id=x) for x in "abcd"],
+                              [dict(subject_id=s,predicate=p,object_id=t) for s,p,t in edges])
+        c=case(("a","inside","b"),("a","on","b"),("b","inside","c"),("c","held_by","d"))
+        self.assertEqual([c[k] for k in ("two_hops","nested","parents","multi_parent","cycle")],[1,1,3,0,0])
+        c=case(("a","inside","b"),("b","inside","a"),("a","on","d"))
+        self.assertEqual((c["cycle"],c["nested"],c["multi_parent"]),(1,0,1))
+        self.assertTrue(case(("a","on","b"),("b","part_of","c"),("c","located_in","a"))["cycle"])
+        with self.assertRaisesRegex(ValueError,"invalid accepted"):
+            case(("d","inside","d"))
+
+    def test_box_coverage_is_not_accuracy(self):
+        def row(a,b,c,d):
+            return dict(direct_outcome=a,direct_edges=b,R3_outcome=c,R3_edges=d)
+        data=[row("ok",0,"ok",1),row("invalid","-","ok",2),row("truncated","-","ok",1),
+              row("ok",1,"upstream_failed","-"),row("ok",1,"ok",1),row("ok",1,"pending","-"),
+              row("ok",0,"no_candidates","-")]
+        c=paired_counts(data,"R3")
+        self.assertEqual((c["sealed"],c["both_ok"],c["guided_only"],c["direct_only"]),(6,2,3,1))
+        self.assertEqual((c["guided_linked"],c["direct_linked"],c["pending"],c["neither"]),(4,2,1,1))
+        with self.assertRaisesRegex(ValueError,"unknown count"):
+            paired_counts([row("invalid",0,"ok",0)],"R3")
+
+    def test_gap_without_any_eligible_pairs(self):
+        with tempfile.TemporaryDirectory() as root, patch("edge_repetition.HERE",Path(root)):
+            folder=Path(root)
+            (folder/"paired").mkdir()
+            source=SimpleNamespace(number=482,refinement=folder,frames=1)
+            keys="frame clip id R3_nodes R4-Q_nodes R6-noD_nodes R6-withD_nodes same_R3_R4-Q same_R6-noD_R6-withD".split()
+            (folder/"merged.tsv").write_text("\t".join(keys)+"\n1\ta\tx"+"\t-"*6+"\n",encoding="utf-8")
+            table(True,source)
+            with gzip.open(folder/"verifyQ-0001-0001.jsonl.gz","wt",encoding="utf-8") as f:
+                print(json.dumps(dict(model="Q",first=1,through=1)),file=f)
+                for k in KINDS:
+                    tid=k+"-Q/x"
+                    print(json.dumps(dict(task=dict(task_id=tid),artifacts=[],
+                        prediction=dict(condition=k+"-Q",id="x",task_id=tid,outcome="upstream_failed"))),file=f)
+            table(True,source)
+            table(False,source)
+            paths=sorted((folder/"paired").glob("box-gap-refinement-*.tsv"))
+            self.assertEqual(len(paths),5)
+            for p in paths:
+                content=p.read_text(encoding="utf-8").splitlines()
+                self.assertEqual(len(content),5 if p.name.endswith("-counts.tsv") else 1)
+
     def test_shared_frames(self):
         def obs(m,unit,ok):
             return dict(model=m,id=unit,clip="a"),dict(both_ok=ok,D_in=3,left_nodes=2)

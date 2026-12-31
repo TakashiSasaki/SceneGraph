@@ -20,6 +20,8 @@ import local_archive
 import local_storage
 import direct_graphs
 import box_direct
+import box_refinement
+import box_paths
 from gpu_choice import allowed_cards
 import stage_pairs
 import stage_assess
@@ -296,11 +298,14 @@ def verify(write=False):
     if pc_archive.GAP.refinement.exists():
         refine_checkpoint.input_table(source=pc_archive.GAP)
         refine_checkpoint.check_saved(source=pc_archive.GAP)
+        refine_pairs.table(write,pc_archive.GAP)
     edge_repetition.table(write)
     direct_graphs.table(write)
     if pc_archive.GAP.dest.exists():
         edge_repetition.table(write,pc_archive.GAP)
         box_direct.table(write)
+        box_refinement.table(write)
+        box_paths.table(write)
     refine_pairs.table(write)
     out=io.StringIO()
     w=csv.writer(out,delimiter="\t",lineterminator="\n")

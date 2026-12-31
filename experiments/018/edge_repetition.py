@@ -135,9 +135,10 @@ def records(source=EGO):
                    source=path.relative_to(HERE).as_posix(),attempt=trial["attempt_id"])
 
 
-def output(filename, rows, write):
+def output(filename, rows, write, columns=None):
     buf=io.StringIO()
-    writer=csv.DictWriter(buf,fieldnames=rows[0],delimiter="\t",lineterminator="\n")
+    writer=csv.DictWriter(buf,fieldnames=columns if columns is not None else rows[0],
+                          delimiter="\t",lineterminator="\n")
     writer.writeheader()
     writer.writerows(rows)
     data=buf.getvalue().encode()
