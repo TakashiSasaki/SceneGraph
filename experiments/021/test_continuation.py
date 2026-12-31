@@ -4,8 +4,11 @@ import base64
 import gzip
 import json
 from pathlib import Path
+import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import collect_colab as c
 import make
@@ -16,6 +19,67 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_history_of_prelaunch_failure(self):
+        folder=make.HERE/"failures/sg021-tum-q-20261231-c1"
+        r=read(folder/"failure.json")
+        self.assertFalse((RECORDS/folder.name).exists())
+        raw=(folder/"result.json").read_bytes()
+        result=json.loads(raw)
+        source=gzip.decompress((folder/"source.py.gz").read_bytes())
+        self.assertEqual(make.sha(source),r["upload_sha256"])
+        self.assertEqual(make.sha(raw),r["result_sha256"])
+        self.assertEqual(make.sha((folder/"worker.log").read_bytes()),r["log_sha256"])
+        self.assertEqual(result["run_id"],folder.name)
+        self.assertEqual(r["exit_code"],2)
+        self.assertIs(result["success"],False)
+        self.assertNotIn("staged",result["outputs"])
+        self.assertIn("rglob",result["error"])
+        self.assertNotIn(b'    return base\n',source.split(b'def restore_cached(')[1])
+
+    def test_cached_inputs_return_a_runnable_mount(self):
+        # No actual Colab VM, downloads, or model reads. Exercise the real adapter in a private tree.
+        with tempfile.TemporaryDirectory() as tmp:
+            content=Path(tmp).resolve()/"content"
+            cache=content/"sg021-assets"
+            root=Path(tmp)/"work/project"
+            root.mkdir(parents=True)
+            previous="sg021-test-tum-previous"
+            def write(path, data):
+                path.parent.mkdir(exist_ok=True,parents=True)
+                path.write_bytes(data)
+                return make.sha(data)
+            def local_path(name):
+                if str(name).startswith("/content"):return content/str(name)[8:].lstrip("/")
+                return Path(name)
+            archive=dict(name="test.zip",bytes=3,sha256=write(content/previous/"test.zip",b"arc"))
+            parent=dict(success=True,run_id=previous,outputs=dict(staged=[dict(number=1363,archive=archive,records=46)]))
+            raw=json.dumps(parent).encode()
+            assets={"runtime/pin":dict(sha256=write(cache/"input/runtime/pin",b"assets"))}
+            wheel={"av.whl":write(cache/"wheels/av.whl",b"wheel")}
+            media={"files":{"libz.so.1":"0"*64,"video.avi":write(cache/"input/video.avi",b"media")}}
+            codec={"library_sha256":write(cache/"input/libz.so.1",b"codec")}
+            _,_,env=self.scope(1363,"T4")
+            env.update(Path=local_path,assets=lambda root:assets)
+            env["SPEC"].update(prior_b64=base64.b64encode(raw).decode(),resume={previous:make.sha(raw)},
+                assets_sha256=env["save"](root/"assets",assets),media_index=media,
+                media_sha256=env["save"](root/"media",media),
+                reuse={"from":previous,"dataset":"tum","wheels":wheel,"zlib_ng":codec})
+            def fail(*a):self.fail("unexpected download")
+            exec((make.HERE/"reuse.py").read_text(encoding="utf8"),env)
+            report={"outputs":{}}
+            with patch.dict(sys.modules,{"restore":SimpleNamespace(fetch=fail)}):
+                mount=env["restore_cached"](root,root,report)
+                self.assertEqual(mount,root.parent/"input")
+                self.assertEqual(next(mount.rglob("verified-tum.json")),mount/"verified-tum.json")
+                self.assertEqual((mount/"video.avi").read_bytes(),b"media")
+                self.assertEqual((mount/"test.zip").read_bytes(),b"arc")
+                self.assertEqual((root.parent/"wheels/av.whl").read_bytes(),b"wheel")
+                self.assertTrue(report["outputs"]["different_build"])
+                world=Path(tmp)/"changed/project"
+                world.mkdir(parents=True)
+                write(cache/"wheels/av.whl",b"wrong")
+                with self.assertRaisesRegex(ValueError,"changed cached file"):
+                    env["restore_cached"](world,world,{"outputs":{}})
     def scope(self,number,device):
         raw,q=make.build("sg021-test-"+str(number),number,device,2460,240)
         scope={"__name__":"dry_run"}

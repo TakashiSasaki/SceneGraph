@@ -44,6 +44,10 @@ Get-Content experiments/016/runs/box-gap-v1/summary.json
 
 ## Kaggleで引き継ぐもの
 
+23時46分（JST）に同じT4で `sg021-tum-q-20261231-c2` を開始した。先行するc1は[入力準備での失敗](../021/failures/sg021-tum-q-20261231-c1/)で、新しい推論はない。c2の引き継ぎ元はb1の23枚。
+
+12月31日23時43分（JST）。工程1363は[23/89枚まで回収・検証済み](records/sg021-tum-q-20261231-b1/)。同じColabのT4へ実行ID `sg021-tum-q-20261231-c1` で残り66枚を渡した。ここから先は前回の出力を含む。検証記録を確認するまで完了件数に含めない。
+
 2026年12月31日22時58分（JST）から、[実験021](../021/)で1363の続きをColabのT4に割り当てた。専用VMのIDは `sg021-tum-q-20261231-a1`、実行IDは `sg021-tum-q-20261231-b1`。下記はKaggle側で確定した区間の記録。再開時は[区間別の実測](stage-times.tsv)と実行中のジョブを先に確認する。
 
 工程478〜481は477の全件版を使うCPUの検索と順位検証。[入力の事前確認](records/sg018-ego-inputs-20261230-a1/result.json)の索引SHA-256は `6e7ea2b0cdfc1bde3cc9ae479d33fb0bf865043d45c739fe9b7dd6237674a603`。[実行内容](rank_ego.py)と[結果の照合](rank_check.py)を参照。

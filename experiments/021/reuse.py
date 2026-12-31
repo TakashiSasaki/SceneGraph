@@ -54,3 +54,4 @@ def restore_cached(root,target,report):
     out["source_libz_sha256"]=old["files"]["libz.so.1"]
     out["different_build"]=out["zlib_ng"]["library_sha256"]!=out["source_libz_sha256"]
     print("CACHED_INPUTS",len(packages),len(frozen["wheels"]),out["reused_from"],flush=True)
+    return base
