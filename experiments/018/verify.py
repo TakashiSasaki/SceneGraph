@@ -16,6 +16,7 @@ import throughput
 import matched
 import stage_index
 import local_plan
+import local_archive
 import local_storage
 import direct_graphs
 from gpu_choice import allowed_cards
@@ -266,6 +267,7 @@ def verify(write=False):
     rows.extend(direct_assess.collect(q))
     rows.extend(pc_archive.collect(q))
     rows.extend(pc_archive.collect(q,pc_archive.GAP))
+    rows.extend(local_archive.collect(q))
     for path,spec,result in accepted:
         if spec["stage"]=="rank-ego":
             require(any(x[0]==477 for x in rows),"missing job 477")

@@ -125,12 +125,12 @@ def classify(k):
     if cond in DETECT:return "D"
     return ("" if cond in DIRECT else "verify")+cond[-1]
 
-def checked_servers(z):
+def checked_servers(z,expected=STAGES):
     folders={n.split("/")[1] for n in z.namelist() if n.startswith("servers/")}
     stages=defaultdict(list)
     for c in sequence(z,"checks"):
-        if c["stage"] in STAGES:stages[c["stage"]].append(c)
-    require(tuple(stages)==STAGES,"unexpected VLM stage order")
+        if c["stage"] in expected:stages[c["stage"]].append(c)
+    require(tuple(stages)==expected,"unexpected VLM stage order")
     names={}
     for stage,events in stages.items():
         first,last=events
@@ -150,7 +150,7 @@ def checked_servers(z):
                                    startup_s=ready["seconds"],stop_code=stop["exit"]))
         row,=candidates
         names[stage]=row
-    require(folders=={r["server"] for r in names.values()} and len(folders)==4,"unexpected server history")
+    require(folders=={r["server"] for r in names.values()} and len(folders)==len(expected),"unexpected server history")
     return names
 
 def check_response(z,k,end,task,src,servers):

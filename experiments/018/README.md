@@ -231,6 +231,16 @@ python -B -X utf8 experiments/018/pc_archive.py --number 482
 
 610の一部は618と同じ入力なので独立の標本として合算しない。表は初期の局所画像をメモリ内で生成して測定したもの。全景の参照、再分割後の画像、応答、ファイルシステムの割り当て単位、原本の圧縮・展開に必要な容量は含まない。
 
+### 全景と局所のペアを追試する
+
+工程610と611、613と614、618と619は前者が推論、後者が集計。両方に終了コード0が記録され、実行器がキューの終了を報告した後に [local_archive.py](local_archive.py) で保存する。[完了台帳](completed.tsv) に未掲載の番号は実行前または処理中。この手順とテストの存在は工程完了を示さない。
+
+1. 例として610が掲載済みなら、`records/pc-610/closed/` にある `receipt.json` の時刻、原本のサイズとハッシュ、`calls.tsv.gz` の要求別時間、`predictions.jsonl.gz` の出力、`report.json.gz` のフレーム別比較を参照する。`python -B -S -X utf8 experiments/018/verify.py` でGitだけから件数と時間、対応する関係の一致数を照合できる。
+2. `python -B -S -X utf8 experiments/018/local_archive.py 610` で対応するGitHub ReleaseのZIPを取得して、計画、原応答、実行ログ、全景・局所の候補範囲、分割結果も検査する。取得後は `--offline` を付けられる。ZIPには切り出し画像を含めず、画像ごとのサイズとSHA-256、座標、切り出しコードを残す。
+3. 画像を含めた再集計には、元画像、元の認識記録と実験016のPython環境を用意する。`--restore` で未作成のディレクトリを指定する。末尾は順に `box-k2-local-v1`、`tum-k2-local-v1`、`ego-k2-local-v1`。原画像と再生成した切り出しを照合し、元の集計処理をCPUで実行する。報告JSONの全バイトが一致した場合だけ復元先を確定する。
+
+保存側では元のPCで `python -B -X utf8 experiments/018/local_archive.py 610 --capture --offline` を使う。公開前にリリース用ZIPの内容と機密情報を別途確認する。試験用の `tum-local-v1` では、158回のモデル呼び出し、48グラフ分の処理結果、再生成した68個のJPEGを含む722ファイルと報告JSONが一致した。この12枚は工程610以降の測定値に加えない。試験方法は [test_local_archive.py](test_local_archive.py) を参照。
+
 `python -B -X utf8 experiments/018/local_storage.py` は保存した設定IDと計画件数を照合する。
 元のK2のPNG、実験016の環境と表のPillowの版を用意して `--compute` を付けると、入力ファイルと生成コードを確認し、JPEGをディスクに書かずに全件を作り直す。件数、バイト数、順序付きのダイジェストが記録と一致するか確認できる。実測時間は一致判定から除く。
 
