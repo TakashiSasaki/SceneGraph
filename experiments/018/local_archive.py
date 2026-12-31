@@ -15,6 +15,7 @@ from archives import file_sha,valid_name
 from capture import PREPARED,ROOT,WORK,RECORDS,put,packed,require,read,sha
 from direct import pack
 from local_plan import PLANS,load
+import local_prefix
 from pc_archive import SERVER,available,checked_servers,script_jobs,utc,validate_path
 from stage_archive import RAW,private_check,rows,timing
 
@@ -358,6 +359,10 @@ def record(n,cache,offline=False,capture=False,restore_to=None):
         logs=[load(dest,j["log"]) for j in jobs]
         measure=load(dest,"report.json")
     rec,times,preds=inspect(path,plan,measure)
+    if (dest.parent/"prefix").exists():
+        with zipfile.ZipFile(path) as z:
+            prefix=local_prefix.audit(n,archive=z)
+        local_prefix.compare(prefix,times)
     rec.update(number=n,steps=jobs,dispatch=sha(events),stdout=[sha(t) for t in logs])
     files={"events.jsonl":events,"calls.tsv.gz":times,"predictions.jsonl.gz":preds,"report.json.gz":measure}
     files.update({j["log"]+".gz":t for j,t in zip(jobs,logs)})
@@ -376,6 +381,7 @@ def collect(q):
     for n in PLANS:
         rid=f"pc-{n}"
         dest=RECORDS/rid/"closed"
+        if (dest.parent/"prefix").exists():local_prefix.audit(n)
         receipt=dest/"receipt.json"
         if not receipt.exists():continue
         rec=read(receipt)

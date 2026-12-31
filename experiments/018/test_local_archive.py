@@ -6,6 +6,7 @@ import unittest
 import zipfile
 
 import local_archive as a
+import local_prefix as prefix
 
 
 def events(n,q):
@@ -81,6 +82,23 @@ class TestArchivedPilot(unittest.TestCase):
             a.make(SOURCE,path)
             rec,calls,preds=a.inspect(path,plan,report)
             self.assertEqual((rec["records"],rec["calls"],rec["omitted_crops"]),(48,158,68))
+            man=plan["manifest.json"]
+            completed=prefix.ended(SOURCE,json.loads(man))
+            self.assertEqual(len(completed),158)
+            chunks=[]
+            with zipfile.ZipFile(path) as archive:
+                for start,end in ((1,41),(42,158)):
+                    body=prefix.seal(SOURCE,man,completed[start-1:end],start)
+                    prefix.save(path.parent/f"part-{start}.jsonl.gz",body)
+                    chunks.extend(prefix.verify(body,man,start,archive))
+                    self.assertNotIn(b'crop.jpg',body)
+                    with self.assertRaisesRegex(ValueError,"wrong interval"):
+                        prefix.verify(body,man,start+1)
+                    with self.assertRaisesRegex(ValueError,"wrong interval"):
+                        prefix.verify(body+b"\n",man,start)
+            prefix.compare(chunks,calls)
+            with self.assertRaisesRegex(ValueError,"final timing"):
+                prefix.compare(chunks[1:],calls)
             a.verify_public(cfg,rec,json.loads(report),calls,preds)
             dest=path.parent/SOURCE.name
             a.restore(path,dest,report)
