@@ -147,6 +147,12 @@ python -B -X utf8 experiments/018/direct.py --model Q
 
 公開された範囲のハッシュと試行の紐付けを再検査し、状態・生成時間・上限・反復件数を再集計する。工程477全体にはGemmaと両モデルの再判定も含む。途中の保存件数だけでは工程全体を完了と扱わない。
 
+### 正常終了した画像に関係がいくつ残ったか
+
+[直接生成の件数表](paired/direct-graph-counts.tsv)では、`frames` が保存済みの全画像数、`r1_ok` が正常終了した数、`with_nodes` が物品などのノードを持つ数、`with_edges` が少なくとも1本の関係を保持した画像数。関係が正しいかどうかは別の評価が必要。
+
+[画像単位の表](paired/direct-graphs.tsv)は正常終了した画像だけを対象とし、原本の相対パスと試行IDを併記した。`raw_edges` は生成された関係数、`rejected` は元のデコーダが除いた数、`self_edges` は生成時の自己参照数、`kept` は残った数。`self_only=1` は提案が1本以上あり、すべて自己参照だった場合に限る。関係を1つも提案しなかった画像と区別する。追試はリポジトリ直下で `python -B -S -X utf8 experiments/018/direct_graphs.py` を実行する。
+
 ### 生成打ち切りと反復を確認する
 
 `python -B -X utf8 experiments/018/edge_repetition.py` で[応答ごとの確認表](paired/edge-repetition.tsv)と[件数](paired/edge-repetition-counts.tsv)を再現できる。[分析例と検出条件](RESULTS.md#生成上限に達する前に同じ関係を繰り返していたか)も参照。集計対象は公開区間のグラフ生成の最終試行。R0、前段失敗、候補なしでモデルを呼ばなかった処理は含めない。

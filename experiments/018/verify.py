@@ -17,6 +17,7 @@ import matched
 import stage_index
 import local_plan
 import local_storage
+import direct_graphs
 from gpu_choice import allowed_cards
 import stage_pairs
 import stage_assess
@@ -291,6 +292,7 @@ def verify(write=False):
         refine_checkpoint.input_table(source=pc_archive.GAP)
         refine_checkpoint.check_saved(source=pc_archive.GAP)
     edge_repetition.table(write)
+    direct_graphs.table(write)
     if pc_archive.GAP.dest.exists():
         edge_repetition.table(write,pc_archive.GAP)
     refine_pairs.table(write)
