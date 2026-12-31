@@ -1,5 +1,6 @@
 """Audit the four EgoViz search jobs using the version-pinned TUM scoring logic from 017."""
 import argparse
+from collections import Counter, defaultdict
 from datetime import datetime
 import gzip
 import json
@@ -78,7 +79,64 @@ def products(scope,index,ranks,summary):
         result[name+".jsonl.gz"]=b"".join(scope["packed"](x)+b"\n" for x in rows)
     return result
 
-def collect(path,q):
+def paired(index,ranks,write=False):
+    """For each query, hold the judge and I4/K2 fixed and toggle DINO in R6."""
+    from edge_repetition import output
+    qs={x["query_id"]:x for x in map(json.loads,(HERE.parent/"016/queries/ego.jsonl").read_bytes().splitlines())}
+    def subset(rows):
+        wanted={(f"R6-{d}-{m}",k) for d in ("noD","withD") for m in "QG" for k in qs}
+        rows=[x for x in rows if x["level"]=="I4" and x.get("sample","K2")=="K2"
+              and (x["condition"],x["query_id"]) in wanted]
+        out={(x["condition"],x["query_id"]):x for x in rows}
+        require(len(rows)==len(out)==320 and set(out)==wanted,"R6 comparison coverage")
+        return out
+    index,ranks=map(subset,(index,ranks))
+    detail=[]
+    totals=defaultdict(Counter)
+    for qid,q in sorted(qs.items()):
+        for m in "QG":
+            row=dict(query_id=qid,model=m,clip=q["segment"],at_ms=q["at_ms"],text=q["text"])
+            flags=[]
+            for d in ("noD","withD"):
+                k=(f"R6-{d}-{m}",qid)
+                i,r=index[k],ranks[k]
+                literal=r["top"]["lexical"]
+                require(i["mode"]=="native" and i["state"]==i["native_state"] and
+                        i["last_seen_ms"]==literal["t_ms"] and
+                        (i["item"] is None)==(literal["event"] is None),"index vs lexical mismatch")
+                attrs=dict(state=i["state"],item=i["item"],last_seen_ms=i["last_seen_ms"],depth=i["depth"],
+                           issues="|".join(i["issues"]),cited="|".join(i["cited"]),pool=r["regions"])
+                f=dict(item=i["item"] is not None,parent=i["depth"]>0,nested=i["depth"]>1,
+                       confirmed_path=i["depth"]>0 and i["state"]=="confirmed" and not i["issues"],
+                       ambiguous=i["state"]=="ambiguous")
+                for method in ("lexical","e5","siglip","fusion"):
+                    top=r["top"][method]
+                    require(top["event"] is None or (top["frame"].startswith(q["segment"]+":")
+                            and 0<=top["t_ms"]<=q["at_ms"]),"outside query window")
+                    attrs[method+"_event"]=top["event"]
+                    attrs[method+"_ms"]=top["t_ms"]
+                    attrs[method+"_ties"]=top["tied"]
+                    attrs[method+"_parent"]=int(bool(top["has_parent"]))
+                    f[method+"_parent"]=bool(top["has_parent"])
+                flags.append(f)
+                row.update({d+"_"+name:val if val is not None else "-" for name,val in attrs.items()})
+            for metric,before in flags[0].items():
+                after=flags[1][metric]
+                status=("both" if after else "lost") if before else ("gained" if after else "neither")
+                totals[m,metric][status]+=1
+                row["change_"+metric]=status
+            detail.append(row)
+    summary=[]
+    for (model,metric),c in sorted(totals.items()):
+        require(c.total()==80,"wrong number of questions")
+        summary.append(dict(model=model,metric=metric,n=c.total(),noD=c["both"]+c["lost"],
+                            withD=c["both"]+c["gained"],both=c["both"],gained=c["gained"],
+                            lost=c["lost"],neither=c["neither"]))
+    output("ego-r6-queries.tsv",detail,write)
+    output("ego-r6-counts.tsv",summary,write)
+
+
+def collect(path,q,write=False):
     out=check_run(path,q)
     dest=path/"verified.json"
     if not dest.exists():return []
@@ -91,6 +149,7 @@ def collect(path,q):
     require(meta==dict(files=out["files"],products={k:sha(v) for k,v in blobs.items()}),"wrong result links")
     for k,v in blobs.items():
         if not k.endswith(".gz"):require((path/k).read_bytes()==v,"changed rank audit")
+    paired(*rows,write=write)
     return [(r["number"],path.name,r["seconds"],dest) for r in out["phases"]]
 
 def run(rid,cache=None,record=False,offline=False):

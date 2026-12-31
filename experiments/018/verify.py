@@ -252,7 +252,7 @@ def verify(write=False):
     for path,spec,result in accepted:
         if spec["stage"]=="rank-ego":
             require(any(x[0]==477 for x in rows),"missing job 477")
-            rows.extend(rank_check.collect(path,q))
+            rows.extend(rank_check.collect(path,q,write))
         if "dino-" in spec["stage"]:
             rows.extend(finished_dino(path,spec,result,plans))
             if "shuffle" in spec["parts"] and all((path/f"archive-{j['number']:04d}.json").is_file()
