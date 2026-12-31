@@ -1,9 +1,23 @@
 """Check the status/structure distinction against committed graph evidence."""
 import unittest
+import box_direct
 from direct_graphs import records, EGO, GAP, summarize, table
 
 
 class DirectGraphQuality(unittest.TestCase):
+    def test_complete_box_sequence(self):
+        rows={(r["model"],r["selection"]):r for r in box_direct.table()}
+        for model in "QG":
+            before,after,whole=[rows[model,k] for k in ("K2","complement","all")]
+            self.assertEqual((before["frames"],after["frames"],whole["frames"]),(60,510,570))
+            for key in whole.keys()-{"model","selection"}:
+                self.assertEqual(whole[key],before[key]+after[key])
+            self.assertEqual(whole["frames"],whole["sealed"]+whole["pending"])
+            self.assertEqual(whole["sealed"],sum(whole[k] for k in ("ok","truncated","invalid","other")))
+            self.assertEqual(whole["ok"],whole["empty"]+whole["with_nodes"])
+        self.assertEqual([rows["Q","all"][k] for k in ("sealed","ok","truncated","with_nodes","kept")],
+                         [570,166,404,47,0])
+
     def test_detect_self_reference_and_empty(self):
         e={"subject_id":"a","predicate":"inside","object_id":"a"}
         r=dict(nodes=[dict(id="a")],data={"edges":[e]},issues=[e],edges=[])
