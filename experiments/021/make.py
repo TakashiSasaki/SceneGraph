@@ -43,8 +43,14 @@ def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None):
     base=PREV/SCHEDULE[number]
     prev=base
     if prior is not None:
-        require(re.fullmatch(r'sg021-[a-z0-9-]{5,44}',prior) and prior!=rid,"predecessor ID")
+        require(re.fullmatch(r'sg(?:021-|018-stage-(?:tum|ego)-)[a-z0-9-]{5,44}',prior)
+                and prior!=rid,"predecessor ID")
         prev=PREV/prior
+        if prev!=base and prior.startswith("sg018-"):
+            parent=read(prev/"submission.json")["spec"]
+            require(parent["run_id"]==prior and number in parent["continuations"] and
+                    parent["resume"].get(base.name)==sha((base/"result.json").read_bytes()),
+                    "not a direct continuation of the scheduled Kaggle run")
     old=read(base/"submission.json")
     raw=gzip.decompress((base/"source.py.gz").read_bytes())
     require(sha(raw)==old["code_sha256"],"original worker")

@@ -8,7 +8,7 @@ import io
 import json
 
 from capture import HERE,RECORDS,read,require
-from direct import DEST
+from direct import EGO, GAP
 from matched import compare
 
 def tab(name):
@@ -18,9 +18,9 @@ def tab(name):
 def seconds(b,e):return (e-b).total_seconds()
 def instant(s):return datetime.fromisoformat(s)
 
-def pc():
+def pc_intervals(source):
     intervals=[]
-    for path in sorted(DEST.glob("[QG]-*.jsonl.gz")):
+    for path in sorted(source.dest.glob("[QG]-*.jsonl.gz")):
         with gzip.open(path,"rb") as f:
             for row in map(json.loads,f):
                 for trial in row["trials"]:
@@ -31,7 +31,7 @@ def pc():
                     intervals.append((begin,end,duration))
     # Later GPU batches overlap the refinement stages. Use the definitive journal
     # after closure, and otherwise only contiguous, verified checkpoints.
-    closed=DEST/"closed/calls.tsv.gz"
+    closed=source.dest/"closed/calls.tsv.gz"
     if closed.exists():
         with gzip.open(closed,"rt",encoding="utf-8",newline="") as f:
             for r in csv.DictReader(f,delimiter="\t"):
@@ -40,7 +40,7 @@ def pc():
     else:
         for model in "QG":
             through=0
-            for path in sorted((DEST/"refinement").glob("verify"+model+"-*.jsonl.gz")):
+            for path in sorted((source.dest/"refinement").glob("verify"+model+"-*.jsonl.gz")):
                 with gzip.open(path,"rb") as f:
                     header=json.loads(next(f))
                     require(header.get("first",1)==through+1,"missing PC frames")
@@ -52,8 +52,11 @@ def pc():
                         if json.loads(request["text"]).get("no_candidates"):continue
                         intervals.append((instant(events["start"]["utc"]),instant(events["end"]["utc"]),
                                           events["end"]["duration_s"]))
-            if through!=915:break
-    intervals.sort()
+            if through!=source.frames:break
+    return intervals
+
+def pc():
+    intervals=sorted(pc_intervals(EGO)+pc_intervals(GAP))
     require(all(prev[1]<=nxt[0] for prev,nxt in zip(intervals,intervals[1:])),"overlap of PC calls")
     return intervals
 

@@ -1,6 +1,7 @@
 """Offline checks on the real queue, prior digests, source generator and verified continuations."""
 import ast
 import base64
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ from unittest.mock import patch
 
 import collect_colab as c
 import make
+import timing
 from capture import RECORDS, ROOT, read
 import stage_archive
 import stage_index
@@ -19,6 +21,24 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_gpu_time_and_capacity(self):
+        table={r["run"]:r for r in timing.table()}
+        first=table["sg021-tum-q-20261231-b1"]
+        self.assertEqual((first["calls"],first["new_frame_pairs"],first["used"]),(170,11,1))
+        self.assertEqual(first["device_s"],first["worker_s"])
+        self.assertEqual(first["request_share_pct"],80.73)
+        multi=table[make.TUM]
+        self.assertEqual((multi["allocated"],multi["used"],multi["calls"]),(2,2,53))
+        self.assertAlmostEqual(multi["device_s"],2*multi["worker_s"],delta=0.002)
+        self.assertGreater(multi["request_s"],multi["worker_s"])
+        self.assertLess(multi["request_s"],multi["device_s"])
+        with (make.EXP/"018/stage-times.tsv").open(encoding="utf8") as f:
+            rows=[r for r in csv.DictReader(f,delimiter="\t") if r["run"]==make.TUM]
+        with self.assertRaisesRegex(ValueError,"job count"):
+            timing.measure(make.TUM,rows[:1])
+        with self.assertRaisesRegex(ValueError,"stage timing"):
+            timing.measure(make.TUM,[dict(rows[0],new_request_s="1000000"),rows[1]])
+
     def test_history_of_prelaunch_failure(self):
         folder=make.HERE/"failures/sg021-tum-q-20261231-c1"
         r=read(folder/"failure.json")
@@ -106,6 +126,28 @@ class Continuations(unittest.TestCase):
                 self.assertEqual(q["timeout_seconds"],3000)
                 with tempfile.TemporaryDirectory() as d:
                     self.assertEqual(m["save"](Path(d)/"index.json",spec["media_index"]),spec["media_sha256"])
+
+    def test_predecessor_scope(self):
+        args=("sg021-test-944",944,"T4",2460,240)
+        self.assertEqual(make.build(*args),make.build(*args,prior=make.TUM))
+        for prior in ["../other", "sg018-unknown-worker", "sg021-test-944",
+                      "sg018-stage-tum-20261231-a2",make.EGO]:
+            with self.subTest(prior=prior),self.assertRaises(ValueError):
+                make.build(*args,prior=prior)
+
+    def test_partial_kaggle_image(self):
+        prev="sg018-stage-tum-20261231-a4"
+        original=read(RECORDS/prev/"stage-0944.json")
+        self.assertEqual(original["continued_calls"],6)
+        raw,request=make.build("sg021-test-new-944",944,"T4",26700,240,prior=prev,
+                               reuse="sg021-tum-q-20261231-b1")
+        self.assertEqual(request["prior_frames"],23)
+        spec=ast.literal_eval(ast.parse(raw).body[0].value)
+        data=base64.b64decode(spec["prior_b64"],validate=True)
+        self.assertEqual(spec["resume"],{prev:make.sha(data)})
+        self.assertEqual(json.loads(data)["outputs"]["staged"][0]["archive"],original["archive"])
+        with self.assertRaisesRegex(ValueError,"direct continuation"):
+            make.build("sg021-test-new-1363",1363,"T4",26700,240,prior=prev)
 
     def test_bad_request(self):
         for args in [("../outside",1363,"T4",1000),("sg021-invalid",938,"T4",1000),

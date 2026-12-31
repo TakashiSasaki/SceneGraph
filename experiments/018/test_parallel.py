@@ -1,12 +1,22 @@
 """Examples with known elapsed times to check the throughput calculations."""
 from datetime import datetime,timedelta,timezone
 import unittest
+from unittest.mock import patch
 import parallel as p
 
 def t(s):return datetime(2026,12,30,tzinfo=timezone.utc)+timedelta(seconds=s)
 def run(a,b,n=1):return dict(begin=t(a),end=t(b),calls=n,pc_eq_s=12,alt_pc_eq_s=10)
 
 class Check(unittest.TestCase):
+    def test_two_pc_runs(self):
+        earlier=[(t(0),t(10),9)]
+        later=[(t(12),t(18),6)]
+        with patch.object(p,"pc_intervals",side_effect=[earlier,later]):
+            self.assertEqual(p.exposure(p.pc(),t(0),t(18)),(2,15,True))
+        with patch.object(p,"pc_intervals",side_effect=[earlier,earlier]):
+            with self.assertRaisesRegex(ValueError,"overlap"):
+                p.pc()
+
     def test_boundaries(self):
         intervals=[(t(0),t(10),8),(t(15),t(25),10)]
         self.assertEqual(p.exposure(intervals,t(5),t(21)),(1,10,True))
