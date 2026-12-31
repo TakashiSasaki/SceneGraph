@@ -79,7 +79,8 @@ def replay(raw, parents, nodes):
     header = next(it)
     model = header["model"]
     total = Counter()
-    for (k, src, _), row in zip(ref.tasks(ref.sources()[:header["through"]], model), it, strict=True):
+    rows = ref.sources()[header.get("first",1)-1:header["through"]]
+    for (k, src, _), row in zip(ref.tasks(rows, model), it, strict=True):
         require(row["task"]["task_id"] == k, "wrong task during replay")
         pool, spec = rebuild(src, parents, nodes, model, ref.group(k)[:-2])
         inputs = [a["text"] for a in row["artifacts"] if a["metadata"]["kind"] == "request"]

@@ -6,6 +6,38 @@ import zipfile
 import pc_archive as a
 
 class Check(TestCase):
+    def test_two_distinct_dispatches(self):
+        q=a.script_jobs()
+        for source in a.SOURCES.values():
+            job=q[source.number]
+            key=job["dispatch_sha256"]
+            self.assertEqual(source.log,"000-"+key[:10]+".log")
+            cmd=job["command"].split()
+            first=dict(pid=30,key=key,job=cmd,event="start",log=source.log,utc="2026-12-31T01:00:00+00:00")
+            last=dict(first,event="done",exit=0,utc="2026-12-31T02:00:00+00:00")
+            drained=dict(last,event="drained",n=1,key=a.sha(a.pack([cmd])))
+            raw=b"".join(map(a.packed,[first,last,drained]))
+            self.assertEqual(a.dispatch(q,raw,source),(first,last))
+            other=a.GAP if source==a.EGO else a.EGO
+            with self.assertRaisesRegex(ValueError,"unconfirmed"):
+                a.dispatch(q,raw,other)
+            with self.assertRaises(ValueError):
+                a.dispatch(q,a.packed(first),source)
+
+    def test_preexisting_detector_indices(self):
+        for source in a.SOURCES.values():
+            path=a.ROOT/".local/evidence"/(source.prior+".zip")
+            if not path.exists():self.skipTest("optional original ZIPs not restored")
+            with zipfile.ZipFile(path) as z:
+                rows={k[len(source.prefix):]:(h,n) for k,h,n in a.json.loads(z.read("index.json"))
+                      if k.startswith(source.prefix)}
+                self.assertEqual(set(k for k in rows if not k.startswith("raw/")),a.HEADER)
+                raw={k:v for k,v in rows.items() if k.startswith("raw/")}
+                self.assertEqual(len(raw),23*source.frames)
+                self.assertEqual(a.sha(a.pack(raw)),source.prior_index)
+                manifest=a.json.loads(z.read("sha256/"+rows["manifest.json"][0]))
+                self.assertEqual((manifest["run_id"],manifest["config_sha256"]),(source.live.name,source.config))
+
     def test_events(self):
         q=a.script_jobs()
         key=q[477]["dispatch_sha256"]

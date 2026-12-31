@@ -24,6 +24,21 @@ def joined():
     return scope
 
 class Tests(unittest.TestCase):
+    def test_short_resume_only_for_saved_work(self):
+        prev="sg018-stage-tum-20261231-a2"
+        info=json.loads((Path(__file__).parent/"records"/prev/"result.json").read_bytes())
+        def trial(jobs):
+            with patch("prepare.freeze",lambda spec,*a:spec):
+                return prepare("stage-tum","sg018-stage-test","example","NvidiaL4X1",
+                               ["a/b/1","c/d/2","e/f/1"],"sg018-tum-inputs-20261230-a1",
+                               info["outputs"]["media_sha256"],jobs=jobs,continuation=[prev],
+                               short_resume=True)
+        cfg=trial([1363,944])
+        self.assertEqual([cfg[k] for k in ("work_s","reserve_s","timeout_seconds")],[480,120,1200])
+        self.assertEqual(set(cfg["continuations"]),{1363,944})
+        for jobs in ([1363,1531],[944,1369],[944,944],[938]):
+            with self.assertRaises(ValueError):trial(jobs)
+
     def test_registration(self):
         source=joined()
         jobs=source["staged_jobs"](ROOT)

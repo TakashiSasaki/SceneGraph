@@ -9,7 +9,7 @@ import refine_checkpoint as ref
 
 
 def first_frame():
-    file, = ref.FOLDER.glob("verifyQ-*.jsonl.gz")
+    file, = ref.FOLDER.glob("verifyQ-0001-*.jsonl.gz")
     with gzip.open(file, "rb") as f:
         h, *entries = [json.loads(next(f)) for _ in range(5)]
     h["through"] = 1
@@ -24,6 +24,14 @@ def verify(rows):
 
 
 class Check(unittest.TestCase):
+    def test_intervals(self):
+        h = first_frame()[0]
+        h2 = dict(h,first=2,through=3,end="2027-01-01T00:00:00+00:00")
+        ref.extend(None,h)
+        ref.extend(h,h2)
+        for row in (h,dict(h2,first=3),dict(h2,server="Q-000000000000"),dict(h2,end=h["end"])):
+            with self.assertRaises(ValueError):
+                ref.extend(h,row)
     def test_dependencies(self):
         rows = first_frame()
         _, counts = verify(rows)

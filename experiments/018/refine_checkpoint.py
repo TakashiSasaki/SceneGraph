@@ -149,10 +149,10 @@ def exported(model):
     return n, pred
 
 
-def snapshot(model, n, detector):
+def snapshot(model, n, detector, first=1):
     available, pred = exported(model)
-    require(0 < n <= available, "not yet exported by the inference worker")
-    rows = sources()[:n]
+    require(1 <= first <= n <= available, "not yet exported by the inference worker")
+    rows = sources()[first-1:n]
     require((LIVE / "manifest.json").read_bytes() == gzip.decompress((DEST / "manifest.json.gz").read_bytes()),
             "live configuration differs")
     ordered = list(tasks(rows, model))
@@ -175,6 +175,8 @@ def snapshot(model, n, detector):
     r2 = {"R2-D/"+r["id"]: detector["R2-D/"+r["id"]] for r in rows}
     header = dict(model=model, through=n, config=CFG, stage=stage, server=server.name, start=start, ready=ready,
                   detector_tasks_sha256=BASE_TASKS, detector_attempts=r2, end=done[ordered[-1][0]]["utc"])
+    if first != 1:
+        header["first"] = first
     out = [pack(header)]
     for k, src, _ in ordered:
         t = done[k]
@@ -203,15 +205,17 @@ def verify(raw, detector=None, final=None):
     header = next(it)
     model, n = header["model"], header["through"]
     stage = "verify"+model
-    rows = sources()[:n]
-    require(model in ("Q","G") and 0 < n == len(rows) and header["config"] == CFG and
+    first = header.get("first",1)
+    require(1 <= first <= n <= 915, "invalid checkpoint interval")
+    rows = sources()[first-1:n]
+    require(model in ("Q","G") and len(rows) == n-first+1 and header["config"] == CFG and
             header["stage"] == stage and re.fullmatch(model+"-[a-f0-9]{12}", header["server"]) and
             header["detector_tasks_sha256"] == BASE_TASKS, "checkpoint identity")
     require(datetime.fromisoformat(header["start"]) <= datetime.fromisoformat(header["ready"]["utc"])
             <= datetime.fromisoformat(header["end"]), "stage ordering")
     parents = direct_parents([r["id"] for r in rows])
     d = header["detector_attempts"]
-    require(set(d) == {"R2-D/"+s["id"] for s in rows} and len(set(d.values())) == n and
+    require(set(d) == {"R2-D/"+s["id"] for s in rows} and len(set(d.values())) == len(rows) and
             all(re.fullmatch("[0-9a-f]{32}", x) for x in d.values()), "DINO prefix")
     parents.update(dino_parents())
     require(all(parents[k][0] == v for k,v in d.items()), "DINO source mismatch")
@@ -302,23 +306,33 @@ def compare_final(raw, final):
         require(Counter(map(pack,current)) == Counter(map(pack,saved)), "final "+name+" differ")
 
 
+def extend(previous, header):
+    first = header.get("first",1)
+    require(first == (previous["through"]+1 if previous else 1), "overlap or missing frames")
+    if previous:
+        require(all(header[k]==previous[k] for k in ("model","config","stage","server","start","ready"))
+                and datetime.fromisoformat(header["end"])>datetime.fromisoformat(previous["end"]),
+                "model, server or timing changed")
+
+
 def check_saved(detector=None, final=None):
     files = sorted(set(FOLDER.glob("*.jsonl.gz")) - {DINO})
     receipts = sorted(FOLDER.glob("verify?-*.sha256"))
     require([p.name.removesuffix(".jsonl.gz") for p in files] == [p.stem for p in receipts],
             "missing checkpoint or checksum")
-    seen = set()
+    seen = {}
     for p, receipt in zip(files, receipts, strict=True):
         raw = gzip.decompress(p.read_bytes())
         require(receipt.read_bytes() == (sha(raw)+"\n").encode(), "checkpoint checksum")
         header, counts = verify(raw, detector, final)
         if final is not None:
             compare_final(raw, final)
-        require(p.name == f"{header['stage']}-0001-{header['through']:04d}.jsonl.gz", "wrong prefix filename")
-        require(header["stage"] not in seen, "duplicate model prefix")
-        seen.add(header["stage"])
+        first = header.get("first",1)
+        require(p.name == f"{header['stage']}-{first:04d}-{header['through']:04d}.jsonl.gz", "wrong prefix filename")
+        extend(seen.get(header["stage"]),header)
+        seen[header["stage"]] = header
         print(p.name, header["end"], {k:{a:round(b,3) for a,b in c.items()} for k,c in counts.items()})
-    return seen
+    return set(seen)
 
 
 if __name__ == "__main__":
@@ -340,13 +354,20 @@ if __name__ == "__main__":
     ids = detector_ids(a.detector, a.extract) if a.detector else None
     input_table(a.extract)
     if a.through is not None:
-        raw = snapshot(a.model, a.through, ids)
+        first, previous = 1, None
+        if a.capture:
+            earlier = sorted(FOLDER.glob("verify"+a.model+"-*.jsonl.gz"))
+            if earlier:
+                with gzip.open(earlier[-1], "rb") as f:
+                    previous = json.loads(next(f))
+                first = previous["through"]+1
+        raw = snapshot(a.model, a.through, ids, first)
         h, stats = verify(raw, ids)
-        print("validated", h["through"], "frames", sum(x["calls"] for x in stats.values()), "calls")
+        print("validated", first, "through", h["through"], "frames", sum(x["calls"] for x in stats.values()), "calls")
         if a.capture:
             from capture import put
-            path = FOLDER / f"{h['stage']}-0001-{a.through:04d}.jsonl.gz"
-            require(not any(p != path for p in FOLDER.glob(h['stage']+"-*.jsonl.gz")), "duplicate prefix")
+            extend(previous, h)
+            path = FOLDER / f"{h['stage']}-{first:04d}-{a.through:04d}.jsonl.gz"
             save(path, raw)
             put(path.with_suffix("").with_suffix(".sha256"), (sha(raw)+"\n").encode())
     if a.final:

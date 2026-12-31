@@ -69,8 +69,10 @@ def rank_code():
             (HERE/"rank_ego.py").read_text(encoding="utf8")+"\n"+code)
 
 def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,detector=None,
-            jobs=None,work_s=None,reserve_s=2400,continuation=None):
+            jobs=None,work_s=None,reserve_s=2400,continuation=None,short_resume=False):
     spec=dict(run_id=run_id,stage=stage,base=BASE,machine_shape=shape,enable_internet=True)
+    if short_resume and stage not in ("stage-tum","stage-ego"):
+        raise ValueError("short execution requires a staged continuation")
     if stage=="speed":
         if shape not in ("NvidiaL4X1","NvidiaL4") or len(parent)!=1:
             raise ValueError("L4 with one verified assets notebook required")
@@ -96,11 +98,17 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
         code=rank_code()
     elif stage in ("stage-tum","stage-ego"):
         dataset=stage.split("-")[-1]
+        # The original worker already stops between journal entries and reserves 600 s
+        # beyond the hard cutoff for inference in flight, replay and output sealing.
+        if short_resume:
+            if not continuation or work_s is not None or reserve_s!=2400:
+                raise ValueError("use the fixed short resume timing with a predecessor")
+            work_s,reserve_s=480,120
         if (shape not in ("NvidiaL4X1","NvidiaL4","NvidiaTeslaT4") or len(parent)!=2+len(continuation or [])
                 or not re.fullmatch("sg018-"+dataset+"-inputs-[a-z0-9-]+",media_run or "")
                 or not re.fullmatch("[a-f0-9]{64}",media_sha256 or "")
                 or not jobs or len(jobs)!=len(set(jobs)) or any(n<926 or n>1850 for n in jobs)
-                or not work_s or work_s<600 or reserve_s<900 or work_s+reserve_s+1200>41400):
+                or not work_s or (not short_resume and (work_s<600 or reserve_s<900)) or work_s+reserve_s+1200>41400):
             raise ValueError("staged job needs two verified inputs, a job list and a shutdown reserve")
         resume={}
         continued=[]
@@ -111,12 +119,16 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
             if not result["success"] or result["run_id"]!=rid:raise ValueError("unverified predecessor")
             pending=[x["number"] for x in result["outputs"]["staged"] if not x["all_complete"] and x["number"] in jobs]
             if not pending:raise ValueError("no continuation in job list")
+            if short_resume and any(x["records"]<2 for x in result["outputs"]["staged"] if x["number"] in pending):
+                raise ValueError("short resume requires a verified frame pair")
             continued.extend(pending)
             resume[rid]=hashlib.sha256(data).hexdigest()
         if len(continued)!=len(set(continued)):raise ValueError("duplicate continuation")
+        if short_resume and (set(continued)!=set(jobs) or len(jobs)>2):
+            raise ValueError("only one or two previously started jobs can use short resume")
         assets=json.loads((PREV/"records/sg017-assets-20261230-a1/result.json").read_bytes())["outputs"]
         spec.update(dataset=dataset,media_run=media_run,media_sha256=media_sha256,jobs=jobs,
-                    work_s=work_s,reserve_s=reserve_s,timeout_seconds=work_s+reserve_s+1200,
+                    work_s=work_s,reserve_s=reserve_s,timeout_seconds=work_s+reserve_s+(600 if short_resume else 1200),
                     assets_sha256=assets["manifest_sha256"],server_sha256=assets["binary_sha256"],
                     resume=resume,continuations=continued)
         lane=(HERE/"stage_lane.py").read_text(encoding="utf8")
@@ -172,4 +184,5 @@ if __name__=="__main__":
     p.add_argument("--work-s",type=int,help="stop starting new frames after this many seconds")
     p.add_argument("--reserve-s",type=int,default=2400,help="allow current frame to finish")
     p.add_argument("--continuation",action="append",help="earlier verified partial batch ID")
+    p.add_argument("--short-resume",action="store_true",help="1200 s total, only for verified partial runs")
     prepare(**vars(p.parse_args()))

@@ -103,7 +103,7 @@ python -B -X utf8 experiments/018/refine_inputs.py
 
 最初の2本は標準ライブラリで動く。最後の1本は上記の検索用Python環境で、実験時のソースをハッシュ照合し、実験016の候補統合と指示文生成をやり直す。画像は保存済みのSHA-256を用い、指示文、出力スキーマ、生成設定、候補の由来と統合履歴を含む要求全体を公開した各要求と比較する。モデルのダウンロード・起動は行わない。
 
-[再判定の記録](records/pc-477/refinement/)にある `verifyQ-0001-*.jsonl.gz` の先頭行はモデル・サーバー・対象枚数・時刻・検出の親試行ID、以降は1枚につきR3、R4、R6-noD、R6-withDの順に4行。各行の `task`、`prediction`、`events`、`artifacts` を照合する。モデルを呼ばなかった理由も行を省かず残した。同名の `.sha256` は展開後のハッシュ。手元に検出のZIPがあれば `refine_checkpoint.py --detector .local/evidence/k2-detector-ego.zip` で出典も検査できる。
+[再判定の記録](records/pc-477/refinement/)は `verifyQ-開始番号-終了番号.jsonl.gz` とGemma用の `verifyG` に分ける。番号は1始まりで両端を含む。先頭行はモデル・サーバー・対象範囲・時刻・検出の親試行ID、以降は1枚につきR3、R4、R6-noD、R6-withDの順に4行。各行の `task`、`prediction`、`events`、`artifacts` を照合する。モデルを呼ばなかった理由も行を省かず残した。同名の `.sha256` は展開後のハッシュ。手元に検出のZIPがあれば `refine_checkpoint.py --detector .local/evidence/k2-detector-ego.zip` で出典も検査できる。
 
 ### 自由記述と直接生成の時間・応答を調べる
 
@@ -153,6 +153,22 @@ python -B -X utf8 experiments/018/test_rank_ego.py
 初回の試行では元動画のRGBと時刻が一致しても、PNGを標準の圧縮設定で再保存するとファイルの照合に失敗した。EgoVizの保存済みK2は圧縮レベル1なので、[元の入力復元処理](../016/frame_inputs/replay_inputs.py)で強制的に復号・再圧縮し、画像ファイルのSHA-256まで照合する。[入力検査の記録](records/pc-477/input-check.json)は検査専用で、推論や検索の完了件数に含めない。8枚の過去の試行を使ったテストは、復元済みのデータがあるときだけ行う。
 
 工程477が完了した後、[pc_archive.py](pc_archive.py) で応答の原本、失敗、親子の依存関係、実行時間、モデルサーバーの設定を確認する。既に公開済みのDINOの生データ21,045ファイルを再利用し、追加分と合わせて検証する。全ての入力の確定と公開後に、[rank_check.py](rank_check.py) で検索と順位付けの結果を照合する。実施済みの工程は [completed.tsv](completed.tsv) を参照。
+
+### PCの工程477と482の原本を復元する
+
+完了後に公開するZIPは、変更のない検出結果を再収録せず、VLMの生応答・要求・実行環境・時間・全予測を収める。前段の検出記録はそれぞれ別のアーカイブにある。[完了台帳](completed.tsv)に対象番号があり、`records/pc-番号/closed/receipt.json` がある場合だけ次の手順を使える。
+
+|工程|実行名|対象|以前のZIP|再利用する検出関連ファイル数|
+|---|---|---|---|---:|
+|477|ego-k2-v1|EgoViz 8動画のK2、915枚|k2-detector-ego.zip|21,045|
+|482|box-gap-v1|箱の動画でK2の60枚を除いた510枚|016-inventory.zip|11,730|
+
+```powershell
+python -B -X utf8 experiments/018/pc_archive.py --number 477
+python -B -X utf8 experiments/018/pc_archive.py --number 482
+```
+
+各コマンドは2つのZIPを取得してハッシュとタスクの対応を照合する。必要なZIPが揃っているディレクトリを `--cache` で指定し、`--offline` を加えると通信を行わない。ファイルの復元には既存ディレクトリの下にある未作成の出力先を `--restore` で指定する。末尾の名前は表の実行名と一致させる。工程477の途中記録は範囲ごとに連続しており、同じ試行の完成版に含まれる。完成版と途中記録は重ねて集計しない。
 
 ## PCで記録を点検する
 
@@ -220,6 +236,12 @@ python -B -X utf8 experiments/018/test_stage_resume.py
 python -B -X utf8 experiments/018/test_stage_assess.py
 python -B -X utf8 experiments/018/test_stage_limits.py
 ```
+
+### 残りのGPU枠で途中から再開する場合
+
+`prepare.py` の `--short-resume` は検証済みの未完了の工程を1〜2件だけ指定した場合に使う。通常時の時間設定は変更しない。各工程で少なくとも1枚の全景・局所の対が保存済みであること、同じ動画と前回の実行ID・出力ハッシュを確認する。新規の実験や完了済みの工程は対象外。
+
+実行上限は1,200秒。データの準備を含めて480秒に達したら新しい画像の開始を止め、600秒に達したら個々の処理の区切りで中断する。残る時間で進行中の応答、整合性の検査、保存を終える。キューでの待ち時間は別。途中の画像で止まった場合は、新しく記録された応答があるかを照合し、全景・局所の両方が揃うまで完了画像に加えない。
 
 ### 段階認識の追試
 

@@ -1,6 +1,7 @@
-"""Capture/verify the final job 477 journal. Reuse the original frozen R2 files on restore."""
+"""Capture/verify PC jobs 477 and 482. Reuse the corresponding original R2 files on restore."""
 import argparse
 from collections import Counter,defaultdict
+from dataclasses import dataclass
 import csv
 from datetime import datetime
 import gzip
@@ -33,6 +34,39 @@ REFINE={a+"-"+m for a in ("R3","R4","R6-noD","R6-withD") for m in "QG"}
 SERVER={"start.json","ready.json","stop.json","props.json","server.log"}
 STAGES=("Q","G","verifyQ","verifyG")
 
+@dataclass(frozen=True)
+class Source:
+    number: int
+    live: Path
+    frames: int
+    config: str
+    prior: str
+    prefix: str
+    prior_index: str
+    log: str
+    command: tuple
+
+    @property
+    def full(self):return DEST.parent/f"pc-{self.number}"/"closed"
+    @property
+    def hold(self):return WORK/f"pc-{self.number}"
+    @property
+    def job(self):return JOB.parent/f"sg018-pc-{self.number}"
+    @property
+    def name(self):return self.live.name+"-vlm.zip"
+    @property
+    def tag(self):return f"evidence-018-pc-{self.number}"
+
+EGO=Source(477,LIVE,915,CFG,BASE,PREFIX,
+           "0a7dc6faf4f06861d2e4ac8b9acc7f6e005abc0060eb87bd56a46bfd3203f2fe",
+           LOG,("ego","ego-k2-v1","all",*STAGES))
+GAP=Source(482,LIVE.parent/"box-gap-v1",510,
+           "018dc0726fb6687b4d5250b2859046d921a2645b6c8db0b68ba57cbf7913d7d3",
+           "016-inventory","experiments/016/runs/box-gap-v1/",
+           "d65d28efc6a5cb965ecbf2e417ae7d6ed5f0576e67de0424adf96e6dfa932ae4",
+           "000-b5c4403c1c.log",("016/complement.py","box-gap-v1",*STAGES))
+SOURCES={s.number:s for s in (EGO,GAP)}
+
 def group(task):return task.split("/")[0]
 def utc(t):return datetime.fromisoformat(t)
 
@@ -40,18 +74,18 @@ def script_jobs():
     with (ROOT/"catalog/queue.tsv").open(encoding="utf-8-sig",newline="") as f:
         return {int(r["number"]):r for r in csv.DictReader(f,delimiter="\t")}
 
-def dispatch(q,raw):
+def dispatch(q,raw,source=EGO):
     start,end,drained=map(json.loads,raw.splitlines())
-    job=q[477]
+    job=q[source.number]
     command=job["command"].split()
     key=sha(pack([command,job["script_sha256"]]))
-    require(job["dispatch_sha256"]==key and command==["ego","ego-k2-v1","all",*STAGES] and
+    require(job["dispatch_sha256"]==key and tuple(command)==source.command and
             file_sha(ROOT/job["script"])==job["script_sha256"],"changed PC command")
     require((start["event"],end["event"],drained["event"])==("start","done","drained") and
             start["key"]==end["key"]==key and start["job"]==end["job"]==command and
-            start["pid"]==end["pid"]==drained["pid"] and start["log"]==end["log"]==LOG and
+            start["pid"]==end["pid"]==drained["pid"] and start["log"]==end["log"]==source.log and
             end["exit"]==0 and drained["n"]==1 and drained["key"]==sha(pack([command])) and
-            utc(start["utc"])<utc(end["utc"])<=utc(drained["utc"]),"unconfirmed job 477")
+            utc(start["utc"])<utc(end["utc"])<=utc(drained["utc"]),f"unconfirmed job {source.number}")
     return start,end
 
 def validate_path(p,folder):
@@ -171,6 +205,8 @@ def inspect(path,rid="ego-k2-v1",count=915):
         if rid=="ego-k2-v1":
             require(count==915 and fp==CFG and z.read("manifest.json")==gzip.decompress(
                     (DEST/"manifest.json.gz").read_bytes()),"not the original PC run")
+        if rid==GAP.live.name:
+            require(count==GAP.frames and fp==GAP.config,"changed box complement registration")
         sources={r["id"]:r for r in cfg["sources"]}
         require(len(sources)==count and list(sequence(z,"sources"))==[
               dict(s,run_id=rid,schema_version=1) for s in cfg["sources"]],"source mismatch")
@@ -288,26 +324,27 @@ def restore_file(dest,name,data):
     p.parent.mkdir(parents=True,exist_ok=True)
     with p.open("xb") as f:f.write(data)
 
-def restore_and_check(path,base_zip,omitted,dest=None,compare_live=False):
+def restore_and_check(path,base_zip,omitted,dest=None,compare_live=False,source=EGO):
     """Validate every byte in the two archives before exposing a reconstructed run."""
-    entry=read(ROOT/"reproduce/assets.json")["files"][BASE]
+    entry=read(ROOT/"reproduce/assets.json")["files"][source.prior]
+    require(sha(pack(omitted))==source.prior_index,"changed detector index")
     require(file_sha(base_zip)==entry["sha256"] and base_zip.stat().st_size==entry["bytes"],"different R2 ZIP")
     if dest:
-        require(dest.is_absolute() and dest.resolve()==dest and dest.name==LIVE.name and
+        require(dest.is_absolute() and dest.resolve()==dest and dest.name==source.live.name and
                 not dest.exists() and not dest.is_symlink() and dest.parent.is_dir(),"need a fresh destination")
         with zipfile.ZipFile(path) as delta:
             needed=sum(i.file_size+4096 for i in delta.infolist())+sum(n+4096 for h,n in omitted.values())
         require(shutil.disk_usage(dest.parent).free>needed+5*2**30,"reserve disk space")
     def take(folder,name,data):
         if compare_live:
-            p=LIVE/valid_name(name)
-            validate_path(p,LIVE)
+            p=source.live/valid_name(name)
+            validate_path(p,source.live)
             require(p.read_bytes()==data,"mismatch with original "+name)
         restore_file(folder,name,data)
     with tempfile.TemporaryDirectory(dir=dest.parent if dest else WORK) as tmp:
-        temp=Path(tmp).resolve()/LIVE.name if dest else None
+        temp=Path(tmp).resolve()/source.live.name if dest else None
         with zipfile.ZipFile(path) as delta,zipfile.ZipFile(base_zip) as z:
-            saved={k[len(PREFIX):]:(h,n) for k,h,n in json.loads(z.read("index.json")) if k.startswith(PREFIX)}
+            saved={k[len(source.prefix):]:(h,n) for k,h,n in json.loads(z.read("index.json")) if k.startswith(source.prefix)}
             require(saved.keys()==HEADER|omitted.keys(),"original archive coverage changed")
             for name,(digest,size) in saved.items():
                 raw=z.read("sha256/"+digest)
@@ -318,9 +355,9 @@ def restore_and_check(path,base_zip,omitted,dest=None,compare_live=False):
                 elif name=="predictions.jsonl":
                     prior={r["task_id"]:r for r in map(json.loads,raw.splitlines())}
                     current={r["task_id"]:r for r in sequence(delta,"predictions") if r["condition"] in DETECT}
-                    require(prior==current and len(prior)==3660,"changed R2 records")
+                    require(prior==current and len(prior)==4*source.frames,"changed R2 records")
                 elif name=="summary.json":
-                    require(json.loads(raw)["attempt_ends"]==8235,"wrong checkpoint")
+                    require(json.loads(raw)["attempt_ends"]==9*source.frames,"wrong checkpoint")
                 else:require(delta.read(name).startswith(raw),"changed R2 record "+name)
             for name in delta.namelist():
                 take(temp,name,delta.read(name))
@@ -350,33 +387,37 @@ def available(cache,name,tag,entry,offline):
     fetch(f"{RELEASES}/{tag}/{name}",target,entry["bytes"],entry["sha256"],offline)
     return target
 
-def record(cache,offline,restore,capture=False):
+def record(cache,offline,restore,capture=False,source=EGO):
     cache.mkdir(exist_ok=True,parents=True)
     WORK.mkdir(exist_ok=True,parents=True)
     q=script_jobs()
     if capture:
-        require(not restore and cache==HOLD and not (FULL/"receipt.json").exists(),"existing result or wrong target")
-        raw=(JOB/"events.jsonl").read_bytes()
-        log=(JOB/LOG).read_bytes()
-        dispatch(q,raw)
-        path=cache/NAME
+        require(not restore and cache==source.hold and not (source.full/"receipt.json").exists(),"existing result or wrong target")
+        raw=(source.job/"events.jsonl").read_bytes()
+        log=(source.job/source.log).read_bytes()
+        dispatch(q,raw,source)
+        path=cache/source.name
         if not path.exists():
             require(shutil.disk_usage(cache).free>6*2**30,"disk reserve")
             with tempfile.TemporaryDirectory(dir=cache) as tmp:
-                candidate=Path(tmp).resolve()/NAME
-                make(LIVE,candidate)
+                candidate=Path(tmp).resolve()/source.name
+                make(source.live,candidate)
                 require(not path.exists(),"changed destination")
                 candidate.rename(path)
     else:
-        raw=(FULL/"events.jsonl").read_bytes()
-        log=gzip.decompress((FULL/"dispatch.log.gz").read_bytes())
-        r=read(FULL/"receipt.json")
-        path=available(cache,NAME,TAG,r["archive"],offline)
-    start,end=dispatch(q,raw)
-    report,times,preds,omitted=inspect(path)
-    direct_match(path)
-    item=read(ROOT/"reproduce/assets.json")["files"][BASE]
-    base=ROOT/".local/evidence"/(BASE+".zip") if capture else cache/(BASE+".zip")
+        raw=(source.full/"events.jsonl").read_bytes()
+        log=gzip.decompress((source.full/"dispatch.log.gz").read_bytes())
+        r=read(source.full/"receipt.json")
+        path=available(cache,source.name,source.tag,r["archive"],offline)
+    start,end=dispatch(q,raw,source)
+    report,times,preds,omitted=inspect(path,source.live.name,source.frames)
+    if source==EGO:
+        direct_match(path)
+        from refine_checkpoint import check_saved
+        with zipfile.ZipFile(path) as z:
+            require("verifyQ" in check_saved(final=z),"missing Qwen snapshot")
+    item=read(ROOT/"reproduce/assets.json")["files"][source.prior]
+    base=(ROOT/".local/evidence" if capture else cache)/(source.prior+".zip")
     if not base.exists():base=available(cache,base.name,item["release"],item,offline)
     report.update(dispatch=sha(raw),stdout=sha(log),detector_zip=item["sha256"],exit=end["exit"],
                   start=start["utc"],end=end["utc"],seconds=(utc(end["utc"])-utc(start["utc"])).total_seconds())
@@ -384,34 +425,38 @@ def record(cache,offline,restore,capture=False):
              "predictions.jsonl.gz":preds,"receipt.json":packed(report)}
     if not capture:
         for name,data in records.items():
-            old=(FULL/name).read_bytes()
+            old=(source.full/name).read_bytes()
             require((gzip.decompress(old) if name.endswith(".gz") else old)==data,"changed public evidence "+name)
-    restore_and_check(path,base,omitted,restore,capture)
+    restore_and_check(path,base,omitted,restore,capture,source)
     if capture:
-        for name,data in records.items():put(FULL/name,data,name.endswith(".gz"))
+        for name,data in records.items():put(source.full/name,data,name.endswith(".gz"))
     print("verified",report["run"],report["frames"],"frames",report["attempts"],"attempts",
           report["files"]+report["prior_files"],"files",report["archive"]["sha256"])
 
-def collect(q):
-    p=FULL/"receipt.json"
+def collect(q,source=EGO):
+    p=source.full/"receipt.json"
     if not p.exists():return []
     r=read(p)
-    raw=(FULL/"events.jsonl").read_bytes()
-    start,end=dispatch(q,raw)
-    require(r["run"]==LIVE.name and r["config"]==CFG and r["frames"]==915 and
-            r["tasks"]==19215 and r["prior_files"]==21045 and r["archive"]["name"]==NAME
+    raw=(source.full/"events.jsonl").read_bytes()
+    start,end=dispatch(q,raw,source)
+    require(r["run"]==source.live.name and r["config"]==source.config and r["frames"]==source.frames and
+            r["tasks"]==21*source.frames and r["prior_files"]==23*source.frames and r["archive"]["name"]==source.name
+            and r["prior_index_sha256"]==source.prior_index and
+            r["detector_zip"]==read(ROOT/"reproduce/assets.json")["files"][source.prior]["sha256"]
             and re.fullmatch("[a-f0-9]{64}",r["archive"]["sha256"]) and r["dispatch"]==sha(raw)
             and r["start"]==start["utc"] and r["end"]==end["utc"] and r["exit"]==0 and
             r["seconds"]==(utc(end["utc"])-utc(start["utc"])).total_seconds(),"changed completion record")
     for name,key in [("dispatch.log","stdout"),("calls.tsv","calls_sha256"),("predictions.jsonl","prediction_sha256")]:
-        require(sha(gzip.decompress((FULL/(name+".gz")).read_bytes()))==r[key],"changed journal "+name)
-    return [(477,"pc-477",r["seconds"],p)]
+        require(sha(gzip.decompress((source.full/(name+".gz")).read_bytes()))==r[key],"changed journal "+name)
+    return [(source.number,f"pc-{source.number}",r["seconds"],p)]
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--cache",type=Path,default=HOLD)
+    cli.add_argument("--number",type=int,choices=list(SOURCES),default=477)
+    cli.add_argument("--cache",type=Path)
     cli.add_argument("--capture",action="store_true",help="maintainer: require completed original job and checkpoints")
     cli.add_argument("--offline",action="store_true")
-    cli.add_argument("--restore",type=Path,help="new directory named ego-k2-v1, under an existing directory")
+    cli.add_argument("--restore",type=Path,help="new directory named ego-k2-v1 or box-gap-v1 under an existing directory")
     a=cli.parse_args()
-    record(a.cache.resolve(),a.offline,a.restore.absolute() if a.restore else None,a.capture)
+    target=SOURCES[a.number]
+    record((a.cache or target.hold).resolve(),a.offline,a.restore.absolute() if a.restore else None,a.capture,target)
