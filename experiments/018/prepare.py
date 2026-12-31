@@ -70,9 +70,13 @@ def rank_code():
             (HERE/"rank_ego.py").read_text(encoding="utf8")+"\n"+code)
 
 def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,detector=None,
-            jobs=None,work_s=None,reserve_s=2400,continuation=None,short_resume=False):
+            jobs=None,work_s=None,reserve_s=2400,continuation=None,short_resume=False,tail_resume=False):
     shape=selection(stage,shape)
     spec=dict(run_id=run_id,stage=stage,base=BASE,machine_shape=shape,enable_internet=True)
+    if tail_resume:
+        if short_resume or len(jobs or [])!=1 or len(continuation or [])!=1:
+            raise ValueError("tail resume is for one unfinished job with one predecessor")
+        short_resume=True
     if short_resume and stage not in ("stage-tum","stage-ego"):
         raise ValueError("short execution requires a staged continuation")
     if stage=="speed":
@@ -100,12 +104,12 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
         code=rank_code()
     elif stage in ("stage-tum","stage-ego"):
         dataset=stage.split("-")[-1]
-        # The original worker already stops between journal entries and reserves 600 s
-        # beyond the hard cutoff for inference in flight, replay and output sealing.
+        # Guarded at journal entries. A tail run allows one T4 response in flight,
+        # verification and export (270 s following the final call boundary).
         if short_resume:
             if not continuation or work_s is not None or reserve_s!=2400:
                 raise ValueError("use the fixed short resume timing with a predecessor")
-            work_s,reserve_s=480,120
+            work_s,reserve_s=(290,70) if tail_resume else (480,120)
         if (shape not in KAGGLE_GPU or len(parent)!=2+len(continuation or [])
                 or not re.fullmatch("sg018-"+dataset+"-inputs-[a-z0-9-]+",media_run or "")
                 or not re.fullmatch("[a-f0-9]{64}",media_sha256 or "")
@@ -129,8 +133,9 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
         if short_resume and (set(continued)!=set(jobs) or len(jobs)>2):
             raise ValueError("only one or two previously started jobs can use short resume")
         assets=json.loads((PREV/"records/sg017-assets-20261230-a1/result.json").read_bytes())["outputs"]
+        finish_s=270 if tail_resume else (600 if short_resume else 1200)
         spec.update(dataset=dataset,media_run=media_run,media_sha256=media_sha256,jobs=jobs,
-                    work_s=work_s,reserve_s=reserve_s,timeout_seconds=work_s+reserve_s+(600 if short_resume else 1200),
+                    work_s=work_s,reserve_s=reserve_s,timeout_seconds=work_s+reserve_s+finish_s,
                     assets_sha256=assets["manifest_sha256"],server_sha256=assets["binary_sha256"],
                     resume=resume,continuations=continued)
         lane=(HERE/"stage_lane.py").read_text(encoding="utf8")
@@ -189,4 +194,5 @@ if __name__=="__main__":
     p.add_argument("--reserve-s",type=int,default=2400,help="allow current frame to finish")
     p.add_argument("--continuation",action="append",help="earlier verified partial batch ID")
     p.add_argument("--short-resume",action="store_true",help="1200 s total, only for verified partial runs")
+    p.add_argument("--tail-resume",action="store_true",help="630 s total for a single previously verified partial run")
     prepare(**vars(p.parse_args()))

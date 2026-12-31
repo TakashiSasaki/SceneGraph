@@ -16,6 +16,7 @@ import throughput
 import matched
 import stage_index
 import local_plan
+import local_storage
 from gpu_choice import allowed_cards
 import stage_pairs
 import stage_assess
@@ -254,7 +255,7 @@ def verify(write=False):
         print("confirmed Colab continuations",len(colab))
     rows.extend(stage_index.collect(accepted+colab,q,write))
     stage_pairs.table(write)
-    local_plan.table(write)
+    local_storage.recorded(local_plan.table(write))
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
     rows.extend(direct_assess.collect(q))
     rows.extend(pc_archive.collect(q))

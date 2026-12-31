@@ -23,6 +23,23 @@ class Selection(unittest.TestCase):
         with self.assertRaises(ValueError):
             prepare.prepare("speed","sg018-invalid","example","NvidiaTeslaT4",["x/a/1"])
 
+    def test_single_tail_resume(self):
+        kw=dict(stage="stage-tum",run_id="sg018-test-tail",owner="example",shape=None,
+                parent=["x/a/1","x/b/1","x/c/1"],media_run="sg018-tum-inputs-20261230-a1",
+                media_sha256="98824f71086bea812c08a3408c5817db68c4deab59a9d5731008d112c7cf79b7",
+                jobs=[944],continuation=["sg018-stage-tum-20261231-a3"],tail_resume=True)
+        with patch("prepare.freeze",lambda spec,body,*a:spec):
+            spec=prepare.prepare(**kw)
+            self.assertEqual((spec["work_s"],spec["reserve_s"],spec["timeout_seconds"]),(290,70,630))
+            self.assertEqual(spec["continuations"],[944])
+            self.assertEqual(spec["machine_shape"],"NvidiaTeslaT4")
+            normal=prepare.prepare(**{**kw,"tail_resume":False,"short_resume":True})
+            self.assertEqual(normal["timeout_seconds"],1200)
+            for broken in ({"jobs":[944,1363]},{"short_resume":True},{"jobs":[938]},
+                           {"continuation":[]},{"stage":"media"},{"work_s":120},{"reserve_s":1}):
+                with self.subTest(broken=broken),self.assertRaises(ValueError):
+                    prepare.prepare(**{**kw,**broken})
+
     def test_frozen_workers(self):
         for shape in [None,*KAGGLE_GPU]:
             for stage in ["stage-tum","dino-sample"]:
