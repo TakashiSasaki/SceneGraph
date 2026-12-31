@@ -42,6 +42,8 @@ Get-Content experiments/016/runs/box-gap-v1/summary.json
 
 ## Kaggleで引き継ぐもの
 
+2026年12月31日22時58分（JST）から、[実験021](../021/)で1363の続きをColabのT4に割り当てた。専用VMのIDは `sg021-tum-q-20261231-a1`、実行IDは `sg021-tum-q-20261231-b1`。下記はKaggle側で確定した区間の記録。再開時は[区間別の実測](stage-times.tsv)と実行中のジョブを先に確認する。
+
 工程478〜481は477の全件版を使うCPUの検索と順位検証。[入力の事前確認](records/sg018-ego-inputs-20261230-a1/result.json)の索引SHA-256は `6e7ea2b0cdfc1bde3cc9ae479d33fb0bf865043d45c739fe9b7dd6237674a603`。[実行内容](rank_ego.py)と[結果の照合](rank_check.py)を参照。
 
 Kaggle GPUの段階認識は[TUMのa3](records/sg018-stage-tum-20261231-a3/result.json)の944が23/89枚、1363が12/89枚、[EgoViz](records/sg018-stage-ego-20261230-a2/result.json)の1076が26/82枚。元の実行IDとアーカイブのハッシュを照合して残りを引き継ぐ。938、1070、1531は完了済み。

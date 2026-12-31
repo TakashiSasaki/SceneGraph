@@ -1,5 +1,7 @@
 # 実験018　PCとKaggleの並列実行
 
+段階認識の途中結果を引き継いだ[Colabでの実行](../021/)も同じ台帳で集計する。KaggleとPCの並行時間の表は従来どおりKaggle分だけを対象にする。
+
 [実測した機器と所要時間](RESULTS.md) ｜ [DINO実行時間の集計表](throughput.tsv) ｜ [PCとKaggleが並行した時間と推定処理量](parallel.tsv)
 
 [実験017の区切り](../017/) ｜ [追加工程の一覧](completed.tsv) ｜ [各試行の入力・出力・時間](records/) ｜ [所要時間とDGX Sparkの試算](forecast/) ｜ [開発動画と出典](../016/MATERIALS.md) ｜ [全1,854工程の原表](../../catalog/queue.tsv)

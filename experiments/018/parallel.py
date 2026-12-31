@@ -111,7 +111,9 @@ def batches():
         yield batch(rid,"dino",n,rates_d[ds]*n,3600*sum(hours[x["number"]] for x in parts))
     if not (HERE/"stage-times.tsv").exists():return
     grouped=defaultdict(list)
-    for row in tab("stage-times.tsv"):grouped[row["run"]].append(row)
+    for row in tab("stage-times.tsv"):
+        # This historical comparison uses Kaggle batch start/finish and GPU counts.
+        if row["run"].startswith("sg018-"):grouped[row["run"]].append(row)
     for rid,rows in grouped.items():
         # Do not attribute all elapsed batch time until every job has passed archive inspection.
         staged=read(RECORDS/rid/"result.json")["outputs"]["staged"]

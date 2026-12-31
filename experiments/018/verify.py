@@ -243,7 +243,14 @@ def verify(write=False):
     rows=list(prior(q))+list(cpu(q))
     accepted=list(submissions())
     repeat_dino.verify()
-    rows.extend(stage_index.collect(accepted,q,write))
+    colab=[]
+    if any(RECORDS.glob("sg021-*")):
+        import sys
+        sys.path.insert(0,str(HERE.parent/"021"))
+        import collect_colab
+        colab=list(collect_colab.submissions())
+        print("confirmed Colab continuations",len(colab))
+    rows.extend(stage_index.collect(accepted+colab,q,write))
     stage_pairs.table(write)
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
     rows.extend(direct_assess.collect(q))

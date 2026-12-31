@@ -26,7 +26,7 @@ NEEDS={"base":["k2"],"equal":["k2","equal"],"shuffle":["k2","shuffle"],"all":["k
 
 def inventory():
     ready={}
-    for path in sorted(RECORDS.glob("sg018-*/stage-????.json")):
+    for path in sorted(p for prefix in ("sg018-","sg021-") for p in RECORDS.glob(prefix+"*/stage-????.json")):
         r=read(path)
         if not r["audit"]["all_complete"]:continue
         a=path.with_name(f"archive-{r['number']:04d}.json")

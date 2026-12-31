@@ -222,7 +222,7 @@ if __name__=="__main__":
     cli.add_argument("--offline",action="store_true")
     cli.add_argument("--record",action="store_true")
     a=cli.parse_args()
-    candidates=[(r["number"],p.name,r) for p in sorted(RECORDS.glob("sg018-*"))
+    candidates=[(r["number"],p.name,r) for prefix in ("sg018-","sg021-") for p in sorted(RECORDS.glob(prefix+"*"))
                 if not a.run or a.run==p.name for r in jobs(p.name)]
     if not a.number:
         for n,rid,r in sorted(candidates):

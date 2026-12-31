@@ -1,0 +1,135 @@
+"""Verify a Colab continuation. Use the same 018 archive and stage counters as Kaggle."""
+import argparse
+import ast
+from datetime import datetime
+import gzip
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE.parent/"018"))
+import stage_archive
+from capture import WORK, RECORDS, put, require, safe, sha, read, packed
+import make
+
+ID=re.compile("sg021-[a-z0-9-]{5,44}")
+
+def instant(s):
+    stamp=datetime.fromisoformat(s.replace(" UTC","+00:00"))
+    require(stamp.utcoffset() is not None,"naive timestamp")
+    return stamp
+
+def validate(rid,source,receipt,log,data,files):
+    require(ID.fullmatch(rid),"execution ID")
+    plan=receipt["request"]
+    card=plan["accelerator"]
+    n=plan["number"]
+    prior=plan["previous"]
+    require(prior.startswith("sg021-") or prior==make.SCHEDULE[n],"wrong chain")
+    payload,request=make.build(rid,n,card,plan["work_s"],plan["reserve"],
+                               prior if prior.startswith("sg021-") else None,plan.get("reuse"))
+    require(plan==request and source==payload and receipt["upload_sha256"]==sha(source)
+            and receipt["upload_bytes"]==len(source),"source or request changed")
+    spec=ast.literal_eval(ast.parse(source).body[0].value)
+    machine=receipt["machine"]
+    require(ID.fullmatch(receipt["runtime_id"]) and receipt["exclusive"] is True and
+            receipt["job_id"]==rid and receipt["exit_code"]==0 and
+            machine["variant"]=="VARIANT_GPU" and machine["accelerator"] in make.CARDS and
+            machine["shape"] in ("SHAPE_STANDARD","SHAPE_HIGHMEM") and
+            receipt["ccu_per_hour"]>0,"allocation or exit")
+    command=("cd /content && echo '"+sha(source)+"  "+rid+
+             ".py' | sha256sum -c - && PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 "
+             "timeout -k 45s "+str(plan["timeout_seconds"])+"s python3 -u -B "+rid+".py")
+    require(receipt["command"]==command,"launch command")
+    require(sha(data)==receipt["result_sha256"] and len(data)==receipt["result_bytes"]
+            and sha(log)==receipt["log_sha256"],"result or log digest")
+    outputs=[x for x in log.decode().splitlines() if x.startswith("RESULT ")]
+    require(outputs==[f"RESULT {rid} {sha(data)} success True bytes {len(data)}"],"result marker")
+    report=json.loads(data)
+    require(report["success"] is True and report["run_id"]==rid and report["base"]==spec["base"] and
+            report["machine_shape"]==card and len(report["device"])==1 and
+            machine["accelerator"] in report["device"][0].split(),"device mismatch")
+    start,end=instant(report["started_utc"]),instant(report["finished_utc"])
+    require(instant(receipt["requested_utc"])<=instant(receipt["allocated_utc"])<=instant(receipt["launched_utc"])
+            <=start<=end<=instant(receipt["recovered_utc"]) and
+            abs((end-start).total_seconds()-report["elapsed_s"])<2 and
+            0<report["elapsed_s"]<plan["timeout_seconds"],"duration")
+    out=report["outputs"]
+    if plan.get("reuse"):
+        supplier=read(RECORDS/plan["reuse"]/"submission.json")
+        require(receipt["runtime_id"]==supplier["runtime_id"] and out.get("reused_from")==plan["reuse"]
+                and out["wheels"]==spec["reuse"]["wheels"] and out["zlib_ng"]==spec["reuse"]["zlib_ng"],
+                "cached input identity")
+    require(out["installed"]==spec["packages"] and out["lane_sha256"]==request["lane_sha256"] and
+            out["zlib_ng"]["source_sha256"]=="f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1"
+            and out["source_libz_sha256"]==spec["media_index"]["files"]["libz.so.1"]
+            and out["different_build"]==(out["source_libz_sha256"]!=out["zlib_ng"]["library_sha256"])
+            and out["media_sha256"]==spec["media_sha256"],"environment or input identity")
+    require(out["devices"][0]["name"]==report["device"][0] and
+            out["fallback"]==(card not in report["device"][0].split()) and out["exit"]=={"0":0}
+            and out["lanes"]==[[n]] and len(out["staged"])==1 and
+            out["prepare_s"]>0 and report["checkout_s"]>0,"execution")
+    row=out["staged"][0]
+    stage=files[f"stage-{n:04d}.json"]
+    require(row["number"]==n and row["previous_frames"]==request["prior_frames"] and
+            row["archive"]["name"]==request["name"] and row["archive"]["sha256"]==receipt["archive_sha256"] and
+            row["archive"]["bytes"]==receipt["archive_bytes"] and sha(stage)==row["receipt_sha256"] and
+            sha(files["pins.json"])==out["pins_sha256"],"output receipt")
+    predecessor=RECORDS/prior
+    require(files["pins.json"]==(predecessor/"pins.json").read_bytes(),"changed model pins")
+    job=json.loads(stage)
+    require(job["continued_from"]==read(predecessor/f"stage-{n:04d}.json")["archive"]["sha256"]
+            and job["archive"]==row["archive"] and job["loaded"]==job["total"]>0 and
+            start<=instant(job["started"])<=instant(job["ended"])<=instant(job["sealed_utc"])<=end,
+            "resume or time mismatch")
+    for b in [source,packed(receipt),log,data,*files.values()]:
+        safe(b)
+        require(not re.search(rb"(?i)connectioninfo|[?&](?:x-amz-signature|x-goog-signature|token)=",b),
+                "review private connection data")
+    return spec,report
+
+def captured(rid):
+    require(ID.fullmatch(rid),"execution ID")
+    path=make.WORK/rid
+    dest=RECORDS/rid
+    remote=WORK/rid/"remote"
+    receipt=read(path/"receipt.json")
+    src=(path/"source.py").read_bytes()
+    log=(remote/"worker.log").read_bytes()
+    data=(remote/"result.json").read_bytes()
+    n=receipt["request"]["number"]
+    files={k:(remote/k).read_bytes() for k in ("pins.json",f"stage-{n:04d}.json")}
+    spec,result=validate(rid,src,receipt,log,data,files)
+    row=json.loads(files[f"stage-{n:04d}.json"])
+    archive=remote/row["archive"]["name"]
+    stage_archive.inspect(archive,row,json.loads(files["pins.json"]))
+    put(dest/"source.py.gz",src,True)
+    put(dest/"worker.log.gz",log,True)
+    put(dest/"submission.json",packed(receipt))
+    put(dest/"result.json",data)
+    put(dest/"outcome.json",packed(dict(scheduler="exited",bytes=len(data),sha256=sha(data))))
+    for name,b in files.items():put(dest/name,b)
+    stage_archive.process(rid,n,offline=True,record=True)
+    return result
+
+def submissions():
+    for p in sorted(RECORDS.glob("sg021-*")):
+        req=read(p/"submission.json")
+        n=req["request"]["number"]
+        files={k:(p/k).read_bytes() for k in ("pins.json",f"stage-{n:04d}.json")}
+        data=(p/"result.json").read_bytes()
+        spec,report=validate(p.name,gzip.decompress((p/"source.py.gz").read_bytes()),req,
+                             gzip.decompress((p/"worker.log.gz").read_bytes()),data,files)
+        require(read(p/"outcome.json")==dict(scheduler="exited",bytes=len(data),sha256=sha(data)) and
+                (p/f"archive-{n:04d}.json").exists(),"incomplete Colab record")
+        yield p,spec,report
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--capture")
+    a=cli.parse_args()
+    if a.capture:captured(a.capture)
+    for p,spec,result in submissions():
+        print(p.name,spec["jobs"][0],result["device"],result["outputs"]["counts"])

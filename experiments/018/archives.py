@@ -14,7 +14,7 @@ sys.path.insert(0,str(ROOT/"reproduce"))
 from restore import BASE as RELEASES, fetch
 
 def tag(run):
-    require(re.fullmatch("sg018-[a-z0-9-]+",run),"bad batch identifier")
+    require(re.fullmatch("sg(?:018|021)-[a-z0-9-]+",run),"bad batch identifier")
     return "evidence-"+run.removeprefix("sg")
 
 def file_sha(p):
