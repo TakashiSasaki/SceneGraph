@@ -37,8 +37,9 @@ def once(s,a,b):
     require(s.count(a)==1,"unexpected count for "+a[:42])
     return s.replace(a,b)
 
-def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None):
+def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None,checkpoint_every=10):
     require(re.fullmatch(r'sg021-[a-z0-9-]{5,44}',rid),"run ID")
+    require(type(checkpoint_every) is int and 1<=checkpoint_every<=10,"checkpoint interval")
     require(number in SCHEDULE and card in CARDS and 600<=work_s<=34000 and 180<=reserve<=1800,"bounds")
     base=PREV/SCHEDULE[number]
     prev=base
@@ -109,6 +110,8 @@ def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None):
                     receipt=archive(folder,step)
                     put(step/"receipt.json",receipt)
                     print("CHECKPOINT",index+1,receipt["bytes"],receipt["sha256"],flush=True)''')
+    if checkpoint_every!=10:
+        lane_code=once(lane_code,"if (index+1)%10==0:",f"if (index+1)%{checkpoint_every}==0:")
     compile(lane_code,"lane.py","exec")
     body=once(body,lane[0],"LANE = "+repr(lane_code))
     rank=(EXP/"017/rank.py").read_text(encoding="utf8")
@@ -133,6 +136,7 @@ def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None):
                  name=job["archive"]["name"],sha256=sha(source),bytes=len(source),
                  timeout_seconds=spec["timeout_seconds"],lane_sha256=sha(lane_code.encode()))
     if reuse:request["reuse"]=reuse
+    if checkpoint_every!=10:request["checkpoint_every"]=checkpoint_every
     return source,request
 
 if __name__=="__main__":
@@ -143,10 +147,11 @@ if __name__=="__main__":
     cli.add_argument("--work",type=int,required=True)
     cli.add_argument("--reserve",type=int,default=360)
     cli.add_argument("--prior")
+    cli.add_argument("--checkpoint-every",type=int,default=10,help="save a cumulative snapshot after 1 to 10 new frames")
     cli.add_argument("--reuse",help="Colab run that supplied the verified cache on this same VM")
     cli.add_argument("--out",type=Path,default=WORK)
     a=cli.parse_args()
-    data,r=build(a.run_id,a.number,a.card,a.work,a.reserve,a.prior,a.reuse)
+    data,r=build(a.run_id,a.number,a.card,a.work,a.reserve,a.prior,a.reuse,a.checkpoint_every)
     put(a.out/a.run_id/"source.py",data)
     put(a.out/a.run_id/"request.json",(json.dumps(r,indent=2)+"\n").encode())
     print(json.dumps(r))

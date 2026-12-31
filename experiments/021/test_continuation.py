@@ -21,6 +21,36 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_missing_runtime_retains_only_previous_graphs(self):
+        folder=make.HERE/"failures/sg021-tum-q-20261231-c2"
+        failure=read(folder/"failure.json")
+        plan=failure["request"]
+        self.assertFalse((RECORDS/folder.name).exists())
+        source=gzip.decompress((folder/"source.py.gz").read_bytes())
+        log=(folder/"worker.partial.log").read_bytes()
+        self.assertEqual(make.sha(log),failure["partial_log_sha256"])
+        self.assertEqual(make.sha(source),failure["source_sha256"])
+        self.assertEqual((source,plan),make.build(folder.name,1363,"T4",26700,240,
+                                                plan["previous"],plan["reuse"]))
+        self.assertEqual(failure["observed_pairs"],len([x for x in log.splitlines() if x.startswith(b"staged ")]))
+        self.assertFalse(any(x.startswith(b"RESULT ") for x in log.splitlines()))
+        self.assertEqual(failure["new_sealed_pairs"],0)
+        self.assertIsNone(failure["exit_code"])
+        self.assertEqual(failure["artifact_states"],["runtime_unavailable"]*4)
+        self.assertEqual(failure["resume_from"],plan["previous"])
+        self.assertLess(c.instant(failure["last_log_read_utc"]),c.instant(failure["unavailable_check_utc"]))
+        self.assertLess(c.instant(failure["unavailable_check_utc"]),c.instant(failure["expire_time_reported_at_last_read"]))
+
+    def test_checkpoint_spacing(self):
+        for every in [1,2,10]:
+            raw,plan=make.build("sg021-test-checkpoints",1363,"T4",2380,240,
+                                prior="sg021-tum-q-20261231-b1",checkpoint_every=every)
+            self.assertEqual(plan.get("checkpoint_every",10),every)
+            self.assertEqual(raw.count(f"if (index+1)%{every}==0:".encode()),1)
+        for every in [0,-1,11,True,1.5]:
+            with self.assertRaisesRegex(ValueError,"checkpoint interval"):
+                make.build("sg021-test-checkpoints",1363,"T4",2380,240,checkpoint_every=every)
+
     def test_gpu_time_and_capacity(self):
         table={r["run"]:r for r in timing.table()}
         first=table["sg021-tum-q-20261231-b1"]
