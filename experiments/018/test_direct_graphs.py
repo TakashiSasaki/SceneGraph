@@ -17,6 +17,13 @@ class DirectGraphQuality(unittest.TestCase):
             self.assertEqual(whole["ok"],whole["empty"]+whole["with_nodes"])
         self.assertEqual([rows["Q","all"][k] for k in ("sealed","ok","truncated","with_nodes","kept")],
                          [570,166,404,47,0])
+        self.assertEqual([rows["G","K2"][k] for k in ("invalid","invalid_all_blank","invalid_blank_labels")],
+                         [44,44,175])
+        first=list(box_direct.saved(GAP,"G").values())[:25]
+        self.assertEqual(len(first),25)
+        self.assertEqual(sum(r["blank_labels"] for _,r in first),81)
+        self.assertTrue(all(r["outcome"]=="invalid" and r["blank_labels"]==r["proposed_nodes"]>0
+                            and r["kept"]=="-" for _,r in first))
 
     def test_detect_self_reference_and_empty(self):
         e={"subject_id":"a","predicate":"inside","object_id":"a"}

@@ -60,12 +60,20 @@ def saved(job,model):
                 require(t["selected_attempt_id"]==e["attempt_id"] and e["outcome"]==t["outcome"],
                         "unselected attempt")
                 status=e["outcome"]
-                fields=dict(outcome=status,nodes="-",kept="-",self_edges="-",seconds=e["duration_s"],
+                fields=dict(outcome=status,nodes="-",kept="-",self_edges="-",proposed_nodes="-",
+                            blank_labels="-",seconds=e["duration_s"],
                             attempt=e["attempt_id"],source=p.relative_to(HERE).as_posix())
-                if status=="ok":
+                if status in ("ok","invalid"):
                     data,=[json.loads(x["text"]) for x in trial["artifacts"] if x["metadata"]["kind"]=="response"]
+                    proposals=((data.get("result") or {}).get("data") or {}).get("nodes")
+                    if isinstance(proposals,list) and all(isinstance(n,dict) and
+                                                         isinstance(n.get("label"),str) for n in proposals):
+                        fields.update(proposed_nodes=len(proposals),
+                                      blank_labels=sum(not n["label"].strip() for n in proposals))
+                if status=="ok":
                     stats=summarize(data["result"])
                     fields.update({k:stats[k] for k in ("nodes","kept","self_edges")})
+                    require(fields["blank_labels"]==0,"accepted graph with blank labels")
                 out[unit]=(t["input_artifact_ids"],fields)
     return out
 
@@ -82,7 +90,8 @@ def table(write=False,images=False):
                 require(result[0]==[x["sha256"]],"wrong input")
                 data=result[1]
             else:
-                data=dict(outcome="pending",nodes="-",kept="-",self_edges="-",seconds="-",attempt="-",source="-")
+                data=dict(outcome="pending",nodes="-",kept="-",self_edges="-",proposed_nodes="-",
+                          blank_labels="-",seconds="-",attempt="-",source="-")
             r.update({m+"_"+k:v for k,v in data.items()})
         rows.append(r)
     require(not any(evidence.values()),"unmatched box records")
@@ -92,6 +101,7 @@ def table(write=False,images=False):
             subset=[r for r in rows if name=="all" or r["selection"]==name]
             outcomes=Counter(r[m+"_outcome"] for r in subset)
             valid=[r for r in subset if r[m+"_outcome"]=="ok"]
+            invalid=[r for r in subset if r[m+"_outcome"]=="invalid" and r[m+"_proposed_nodes"]!="-"]
             counts.append(dict(model=m,selection=name,frames=len(subset),sealed=len(subset)-outcomes["pending"],
                                pending=outcomes["pending"],ok=len(valid),truncated=outcomes["truncated"],
                                invalid=outcomes["invalid"],other=sum(v for k,v in outcomes.items()
@@ -100,7 +110,12 @@ def table(write=False,images=False):
                                with_nodes=sum(bool(r[m+"_nodes"]) for r in valid),
                                with_edges=sum(bool(r[m+"_kept"]) for r in valid),
                                kept=sum(r[m+"_kept"] for r in valid),
-                               self_edges=sum(r[m+"_self_edges"] for r in valid)))
+                               self_edges=sum(r[m+"_self_edges"] for r in valid),
+                               invalid_inspected=len(invalid),
+                               invalid_with_blank=sum(r[m+"_blank_labels"]>0 for r in invalid),
+                               invalid_all_blank=sum(r[m+"_blank_labels"]==r[m+"_proposed_nodes"]>0 for r in invalid),
+                               invalid_nodes=sum(r[m+"_proposed_nodes"] for r in invalid),
+                               invalid_blank_labels=sum(r[m+"_blank_labels"] for r in invalid)))
     for stem,data in [("box-direct",rows),("box-direct-counts",counts)]:
         out=io.StringIO()
         w=csv.DictWriter(out,fieldnames=data[0],delimiter="\t",lineterminator="\n")
