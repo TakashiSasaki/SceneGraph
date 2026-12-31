@@ -18,6 +18,7 @@ import collect_colab as c
 import make
 import timing
 import zip_delta
+import continuations
 from capture import RECORDS, ROOT, read
 import stage_archive
 import stage_index
@@ -25,6 +26,27 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_graph_pairs(self):
+        def graph(i,m,outcome):
+            arm=f"R1-Q-staged-{m}"
+            return dict(id=i,task_id=arm+"/"+i,condition=arm,outcome=outcome)
+        rows=[]
+        for i,x in enumerate(("ok","incomplete")):
+            for j,y in enumerate(("ok","incomplete")):
+                ident=str(i*2+j)
+                rows+=[graph(ident,"global",x),graph(ident,"local",y)]
+        rows.append(graph("4","global","ok"))
+        self.assertEqual(continuations.pairs(rows,"Q"),dict(zip("0123",continuations.STATES)))
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            continuations.pairs(rows+[rows[0]],"Q")
+        with self.assertRaisesRegex(ValueError,"partial"):
+            continuations.pairs(rows+[graph("5","local","ok")],"Q")
+        data={(r["run"],r["number"]):r for r in continuations.table()}
+        last=data["sg021-tum-q-20270101-e1",1363]
+        self.assertEqual([last[k] for k in continuations.STATES],[36,0,1,19])
+        self.assertEqual([last["added"],last["new_both_ok"],last["new_local_only"]],[12,8,1])
+        self.assertEqual(data["sg018-stage-tum-20261231-a4",944]["calls_in_partial"],6)
+
     def test_transport_does_not_change_a_zip(self):
         def raw(stamp,count):
             stream=io.BytesIO()
@@ -100,6 +122,23 @@ class Continuations(unittest.TestCase):
         for every in [0,-1,11,True,1.5]:
             with self.assertRaisesRegex(ValueError,"checkpoint interval"):
                 make.build("sg021-test-checkpoints",1363,"T4",2380,240,checkpoint_every=every)
+
+    def test_refused_launch_not_counted(self):
+        rid="sg021-tum-q-20270101-d3"
+        f=read(make.HERE/"failures"/rid/"failure.json")
+        self.assertFalse((RECORDS/rid).exists())
+        self.assertIsNone(f["pid"])
+        self.assertIsNone(f["exit_code"])
+        self.assertFalse(f["inference_started"])
+        self.assertEqual(f["status"],"needs_verification")
+        self.assertEqual(f["files_observed"],[rid+".py"])
+        raw,q=make.build(rid,1363,"T4",2220,240,"sg021-tum-q-20270101-d2",
+                         "sg021-tum-q-20270101-d1",1)
+        self.assertEqual(q,f["request"])
+        self.assertEqual(make.sha(raw),f["uploaded_sha256"])
+        record=read(RECORDS/q["previous"]/"vm-exit.json")
+        self.assertEqual(json.loads(record["exit_text"])["returncode"],f["previous_exit"])
+        self.assertEqual(record["host_status"],"runtime_unavailable")
 
     def test_gpu_time_and_capacity(self):
         table={r["run"]:r for r in timing.table()}

@@ -256,7 +256,9 @@ def verify(write=False):
     rows.extend(stage_index.collect(accepted+colab,q,write))
     if colab:
         import timing as gpu_timing
+        import continuations
         gpu_timing.table(write)
+        continuations.table(write)
     stage_pairs.table(write)
     local_storage.recorded(local_plan.table(write))
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
