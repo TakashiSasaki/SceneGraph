@@ -81,6 +81,26 @@ Kaggle CPUで元動画から[TUM](records/sg018-tum-inputs-20261230-a1/result.js
 
 ## 工程477の途中経過
 
+現在の実行状態、公開済みの範囲、次回の確認手順は[引き継ぎ](HANDOFF.md)を参照。[候補の変化と比較できる件数](RESULTS.md#再判定でdinoを組み合わせると入力は変わるか)は全915枚の前段の結果から算出した。
+
+### 再判定の入力と応答を検査する
+
+[入力表](records/pc-477/refinement/inputs.tsv)の `frame` は1始まりの通し番号。`eligible` は候補あり、`no_candidates` は候補が空でモデルを呼ばない処理、`upstream_failed` は前段の結果を使えない処理を示す。後二者は区別して扱う。R1のノード数の `-` は出力が使えなかった場合で、0は正常な空の配列。R2-Dは[既存の検出記録](../../reproduce/assets.json)の `k2-detector-ego` から対象条件だけを抜き出した [DINO.jsonl.gz](records/pc-477/refinement/DINO.jsonl.gz)を使用する。
+
+[統合表](records/pc-477/refinement/merged.tsv) の `_nodes` は統合後の候補数、`_from_D` はそのうちDINO由来の数。`same_` で始まる列は同一画像で両方に候補があるとき、モデルが見るID・ラベル・座標が順序も含めて一致すれば1、異なれば0、それ以外は `-`。各行は入力表と同じ `frame`、`clip`、`id` で対応する。R3とR6は判定モデルを変えても候補を集める方法が同じなので、統合表では各1列にまとめた。
+
+```powershell
+python -B -X utf8 experiments/018/refine_checkpoint.py
+python -B -X utf8 experiments/018/test_refine_checkpoint.py
+python -B -X utf8 experiments/018/refine_inputs.py
+```
+
+最初の2本は標準ライブラリで動く。最後の1本は上記の検索用Python環境で、実験時のソースをハッシュ照合し、実験016の候補統合と指示文生成をやり直す。画像は保存済みのSHA-256を用い、指示文、出力スキーマ、生成設定、候補の由来と統合履歴を含む要求全体を公開した各要求と比較する。モデルのダウンロード・起動は行わない。
+
+[再判定の記録](records/pc-477/refinement/)にある `verifyQ-0001-*.jsonl.gz` の先頭行はモデル・サーバー・対象枚数・時刻・検出の親試行ID、以降は1枚につきR3、R4、R6-noD、R6-withDの順に4行。各行の `task`、`prediction`、`events`、`artifacts` を照合する。モデルを呼ばなかった理由も行を省かず残した。同名の `.sha256` は展開後のハッシュ。手元に検出のZIPがあれば `refine_checkpoint.py --detector .local/evidence/k2-detector-ego.zip` で出典も検査できる。
+
+### 自由記述と直接生成の時間・応答を調べる
+
 [収録別の時間とGPUの記録](pc-clips.tsv)は `telemetry.py` で再計算できる。各モデル・収録ごとに、両方の出力が確定した画像だけを集計する。`TOTAL` は収録を合わせた値。所要秒は最初の要求から最後の台帳記入まで。`loads` と `startup_s` は同じサーバーが最初に現れた収録でのみ数え、初回の準備は最初の要求より前に終えている。起動回数は応答が記録したサーバーIDに基づく。
 
 GPUの値は約5秒おきの `nvidia-smi` の観測で、PC全体で使ったGPUメモリ量、利用率、温度を記録した。平均と中央値は有効な観測点の集計。ほかのプロセスも含む。欠測を稼働時間やアイドル時間として補完しない。`gpu_below_10_pct` は利用率10%未満の観測回数。各応答の `seconds` は最終試行の所要秒、`decode` はモデルが報告した生成秒。生成上限で反復している間もGPUの利用率は高くなりうる。

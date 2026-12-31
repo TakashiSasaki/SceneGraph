@@ -24,6 +24,7 @@ import telemetry
 import parallel
 import search_index
 import pc_archive
+import refine_checkpoint
 import rank_check
 import preflight_ego
 
@@ -236,6 +237,8 @@ def verify(write=False):
     for model in "QG":
         sealed,_=direct.verified(model,quiet=True)
         if sealed:print("477",model,"pairs with sealed responses",len(sealed),"of 915")
+    refine_checkpoint.input_table()
+    require("verifyQ" in refine_checkpoint.check_saved(), "missing Qwen refinement checkpoint")
     out=io.StringIO()
     w=csv.writer(out,delimiter="\t",lineterminator="\n")
     w.writerow(["number","run_id","seconds","command","evidence","sha256"])
