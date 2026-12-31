@@ -1,6 +1,8 @@
 """Verify a Colab continuation. Use the same 018 archive and stage counters as Kaggle."""
 import argparse
 import ast
+import csv
+from collections import Counter
 from datetime import datetime
 import gzip
 import json
@@ -21,6 +23,34 @@ def instant(s):
     stamp=datetime.fromisoformat(s.replace(" UTC","+00:00"))
     require(stamp.utcoffset() is not None,"naive timestamp")
     return stamp
+
+
+def live_checks(path,request):
+    """Verify a provisional call count against only this job's newly finished requests."""
+    evidence=path/"live-checks.json"
+    if not evidence.is_file():return
+    data=read(evidence)
+    q=request["request"]
+    name=f"calls-{q['number']:04d}.tsv.gz"
+    def rows(p):
+        with gzip.open(p/name,"rt",encoding="utf8") as f:return list(csv.DictReader(f,delimiter="\t"))
+    old=rows(RECORDS/q["previous"])
+    all_calls=rows(path)
+    require(all_calls[:len(old)]==old and data["run_id"]==path.name and
+            data["archive_sha256"]==request["archive_sha256"] and data["checkpoints"],"live check provenance")
+    new=all_calls[len(old):]
+    last=0
+    for cp in data["checkpoints"]:
+        n=cp["calls"]
+        require(type(n) is int and last<n<=len(new) and cp["verified_against_final"] is True and
+                cp["bytes"]>0 and re.fullmatch("[a-f0-9]{64}",cp["sha256"]),"live check boundary")
+        c=Counter(x["outcome"] for x in new[:n])
+        at_limit=[x for x in new[:n] if x["generated_tokens"]=="4096"]
+        if at_limit:
+            c["at_cap"]=len(at_limit)
+            c["periodic_at_cap"]=sum(int(x["repeat_period_at_limit"])>0 for x in at_limit)
+        require(dict(c)==cp["counts"],"live counts differ from final")
+        last=n
 
 def validate(rid,source,receipt,log,data,files):
     require(ID.fullmatch(rid),"execution ID")
@@ -123,6 +153,7 @@ def submissions():
         data=(p/"result.json").read_bytes()
         log=gzip.decompress((p/"worker.log.gz").read_bytes())
         spec,report=validate(p.name,gzip.decompress((p/"source.py.gz").read_bytes()),req,log,data,files)
+        live_checks(p,req)
         if (p/"vm-exit.json").is_file():
             e=read(p/"vm-exit.json")
             require(e["job_id"]==p.name and e["pid"]>0 and e["boot_id_match"] is True

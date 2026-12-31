@@ -18,6 +18,7 @@ import collect_colab as c
 import make
 import timing
 import zip_delta
+import live_attempts as live
 import continuations
 from capture import RECORDS, ROOT, read
 import stage_archive
@@ -26,6 +27,57 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_interrupted_frame_retains_only_complete_model_calls(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d).resolve()/"sample"
+            out=root.parent/"sg021-live-test"
+            out.mkdir()
+            config={"model":"G"}
+            man=dict(run_id=root.name,config=config,config_sha256=live.digest(live.pack(config)))
+            old=b'{"event":"end"}\n'
+            base=root.with_suffix(".zip")
+            with zipfile.ZipFile(base,"w") as z:
+                z.writestr("manifest.json",live.pack(man))
+                z.writestr("attempts.jsonl",old)
+            h=live.digest(base.read_bytes())
+            folder=root/"raw"/"aa"/("a"*32)
+            folder.mkdir(parents=True)
+            (root/"manifest.json").write_bytes(live.pack(man))
+            req={"model":"G","image_sha256":"a"*64}
+            fp=live.digest(live.pack([man["config_sha256"],req]))
+            raw=b"example"
+            result=dict(response_sha256=live.digest(raw),usage={"completion_tokens":4096},text="a"*1000)
+            answer=dict(result=result,request_sha256=fp,duration_s=2,outcome="truncated")
+            row=dict(event="end",attempt_id=folder.name,run_id=root.name,log_ref=folder.relative_to(root).as_posix(),
+                     request_sha256=fp,duration_s=2,outcome="truncated")
+            line=live.pack(row)+b"\n"
+            (root/"attempts.jsonl").write_bytes(old+line+b'{"event":"start"}\n{"eve')
+            (folder/"input.json").write_bytes(live.pack(req))
+            (folder/"output.json").write_bytes(live.pack(answer))
+            (folder/"response.bin").write_bytes(raw)
+            name,size,sha=live.capture(root,base,h,out.name,out)
+            self.assertEqual(live.capture(root,base,h,out.name,out),(name,size,sha))
+            args=(out/name,sha,base,h,out.name)
+            result=live.check(*args)
+            self.assertEqual(result["calls"],1)
+            self.assertEqual(result["counts"],dict(truncated=1,at_cap=1,periodic_at_cap=1))
+            self.assertFalse(result["verified_against_final"])
+            for change in (False,True):
+                final=out/("changed.zip" if change else "sealed.zip")
+                with zipfile.ZipFile(final,"w") as z:
+                    z.writestr("attempts.jsonl",old+line)
+                    for f in folder.iterdir():
+                        z.writestr(f.relative_to(root).as_posix(),
+                                   b"bad" if change and f.name=="response.bin" else f.read_bytes())
+                params=(*args,final,live.digest(final.read_bytes()))
+                if change:
+                    with self.assertRaisesRegex(ValueError,"disagrees"):live.check(*params)
+                else:self.assertTrue(live.check(*params)["verified_against_final"])
+            with self.assertRaisesRegex(ValueError,"transfer digest"):
+                live.check(out/name,"0"*64,base,h,out.name)
+            (root/"attempts.jsonl").write_bytes(old+line+line)
+            with self.assertRaisesRegex(ValueError,"duplicate end"):live.capture(root,base,h,out.name,out)
+
     def test_graph_pairs(self):
         def graph(i,m,outcome):
             arm=f"R1-Q-staged-{m}"
