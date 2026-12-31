@@ -121,8 +121,17 @@ def submissions():
         n=req["request"]["number"]
         files={k:(p/k).read_bytes() for k in ("pins.json",f"stage-{n:04d}.json")}
         data=(p/"result.json").read_bytes()
-        spec,report=validate(p.name,gzip.decompress((p/"source.py.gz").read_bytes()),req,
-                             gzip.decompress((p/"worker.log.gz").read_bytes()),data,files)
+        log=gzip.decompress((p/"worker.log.gz").read_bytes())
+        spec,report=validate(p.name,gzip.decompress((p/"source.py.gz").read_bytes()),req,log,data,files)
+        if (p/"transfer.json").is_file():
+            t=read(p/"transfer.json")
+            size=len(log)+len(data)+sum(map(len,files.values()))+req["archive_bytes"]
+            start,end=instant(t["start_utc"]),instant(t["finish_utc"])
+            require(t["run_id"]==p.name and t["number"]==n and t["previous"]==req["request"]["previous"]
+                    and sha(data)==t["result_sha256"] and t["files"]==5 and t["recovered_bytes"]==size
+                    and t["compressed_bytes"]>0 and re.fullmatch("[0-9a-f]{64}",t["compressed_sha256"])
+                    and t["chunks"]>0 and start<=end<=instant(req["recovered_utc"])
+                    and (end-start).total_seconds()==t["transfer_s"],"transport receipt")
         require(read(p/"outcome.json")==dict(scheduler="exited",bytes=len(data),sha256=sha(data)) and
                 (p/f"archive-{n:04d}.json").exists(),"incomplete Colab record")
         yield p,spec,report
