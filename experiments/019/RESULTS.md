@@ -6,6 +6,8 @@
 
 ## 実機と待ち時間
 
+12月31日17時43分37秒（JST）にも、同じバッチの同じ版は `QUEUED` のままだった。申請受付からの観測時間は35,483秒（9時間51分23秒）。この時間はGPUやTPUでの推論時間、利用枠の消費時間には加えていない。
+
 [Kaggle公式CLIの候補](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md)と、このアカウントで申請が受理された構成は `TpuV5E8` と `TpuV6E8`。公式発表では[旧v3-8からv5e-8へ移行](https://www.kaggle.com/discussions/product-announcements/607202)している。以下は[Google Cloudの機種別仕様](https://docs.cloud.google.com/compute/docs/tpus/tpu-machines)に基づく公称値。8チップを認識しても今回の処理が使うデバイスは1台である。
 
 |申請する機種|チップ数|チップごとのHBM|チップごとのBF16理論ピーク|
