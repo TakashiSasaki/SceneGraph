@@ -6,9 +6,16 @@ import gzip
 import json
 
 from capture import require, sha
-from direct import pack
+from direct import pack, label_issues
 from edge_repetition import output
 from refine_checkpoint import FOLDER, KINDS
+
+
+def invalid_reasons(result):
+    reasons = label_issues(result)
+    keys = ("blank_label","duplicate_id","unknown_kind")
+    return {**{k:int(bool(reasons[k])) for k in keys},
+            "unclassified_invalid":int(not any(reasons.values()))}
 
 
 def observe(row):
@@ -37,7 +44,8 @@ def observe(row):
     require(status == "ok" or not (nodes or edges), "failed row with output")
     model_in = {k:req[k] for k in ("image_sha256","model","prompt","settings","schema")}
     message = files["raw"]["choices"][0]["message"]["content"]
-    return dict(status=status, inputs=sha(pack(model_in)), content=sha(message.encode()),
+    reasons = invalid_reasons(files["response"]["result"] or {}) if status=="invalid" else {}
+    return dict(status=status, inputs=sha(pack(model_in)), content=sha(message.encode()), reasons=reasons,
                 pool=pool, d=d, nodes=nodes, edges=edges)
 
 
@@ -83,6 +91,7 @@ def table(write=False):
     total = defaultdict(Counter)
     pairs = defaultdict(Counter)
     changes = []
+    invalid = []
     last = Counter()
     for path in sorted(FOLDER.glob("verify?-*.jsonl.gz")):
         with gzip.open(path,"rb") as f:
@@ -106,6 +115,11 @@ def table(write=False):
                         continue
                     require(len(a["pool"]) == int(before) and len(a["d"]) == int(src[name+"_from_D"]), "wrong input count")
                     c["calls"] += 1
+                    if a["reasons"]:
+                        c.update(a["reasons"])
+                        invalid.append(dict(arm=arm, frame=src["frame"], clip=src["clip"], id=src["id"],
+                                            **a["reasons"], attempt=row["events"]["end"]["attempt_id"],
+                                            checkpoint=path.name))
                     if a["status"] == "ok":
                         c.update(input_ok=len(a["pool"]), input_D_ok=len(a["d"]), nodes=len(a["nodes"]),
                                  edges=len(a["edges"]), D_nodes=len(a["d"] & a["nodes"]), D_edges=len(d_edges(a)),
@@ -125,11 +139,15 @@ def table(write=False):
             require(not f.read(), "extra data")
             last[m] = h["through"]
     keys = ("frames calls upstream_failed no_candidates ok invalid truncated nonempty linked "
-            "input_ok input_D_ok nodes edges D_nodes D_edges").split()
+            "input_ok input_D_ok nodes edges D_nodes D_edges "
+            "blank_label duplicate_id unknown_kind unclassified_invalid").split()
     for v in total.values():
         require(v["ok"]+v["invalid"]+v["truncated"]==v["calls"] and
                 v["calls"]+v["upstream_failed"]+v["no_candidates"]==v["frames"], "unclassified outcome")
     output("refinement-counts.tsv",[dict(arm=k, **{n:v[n] for n in keys}) for k,v in sorted(total.items())],write)
+    require(len(invalid)==sum(v["invalid"] for v in total.values()), "missing invalid record")
+    if invalid:
+        output("refinement-invalid.tsv",invalid,write)
     common = ("pairs same_reply both_ok only_left_ok only_right_ok neither_ok "
               "left_nodes right_nodes left_edges right_edges").split()
     r6 = ("D_in D_nodes D_edges frames_D_nodes frames_D_edges lost_nodes gained_nodes lost_edges gained_edges "

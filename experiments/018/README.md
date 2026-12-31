@@ -91,6 +91,8 @@ Kaggle CPUで元動画から[TUM](records/sg018-tum-inputs-20261230-a1/result.js
 
 ### 再判定の入力と応答を検査する
 
+[形式が無効だった応答](paired/refinement-invalid.tsv)を調べるには、`checkpoint` 列のファイルを[区間別の記録](records/pc-477/refinement/)で開き、`attempt` 列の試行IDを探す。まとめて記録されたエラー `duplicate id or malformed label` を元のノードから調べ直し、空の物品名・ID重複・不明な種別をそれぞれ1件ずつ数える。1応答で複数の理由が成立し得る。どれにも分類できない場合は `unclassified_invalid` に記録する。出力の書き換えや部分的な採用は行わない。
+
 保存済みの出力を `python -B -X utf8 experiments/018/refine_pairs.py` で再集計する。[条件別](paired/refinement-counts.tsv)の `frames` は各モデルの確定範囲、`calls` はモデルへの実要求数。正常応答だけを対象に、候補数とそのうちDINO由来の数を `input_ok` と `input_D_ok`、1個以上の物品・関係がある枚数を `nonempty` と `linked` に記録した。`D_nodes` は残ったDINO由来のノード数、`D_edges` は片端以上がそのノードである関係数。
 
 [対比較](paired/refinement-pairs.tsv)は同じ画像で両方のモデル呼び出しがあった場合のみ。画像・モデル・指示文・設定・スキーマの一致で行を分け、応答本文の一致数を `same_reply` に記録する。打ち切り・無効な応答も比較件数に含み、物品や関係の計数は両方正常なペアに限る。[R6の各画像](paired/refinement-r6.tsv)では、既存候補の由来とIDが変わらないことを確認してから、有向の三つ組で比較する。`lost_*` と `gained_*` はDINO以外の候補に限る。消えた関係のうち端点が消えた数が `lost_endpoint`、両端が残った数が `lost_kept_endpoints`、後者のうち同じ子からDINOの親への関係が出た数が `lost_kept_to_D`。評価できない欄は `-` で示す。
