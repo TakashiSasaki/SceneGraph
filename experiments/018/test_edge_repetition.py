@@ -2,10 +2,19 @@
 import json
 import unittest
 
-from edge_repetition import cycles, triples, repeat
+from edge_repetition import cycles, triples, repeat, stop
 
 
 class Test(unittest.TestCase):
+    def test_stop_limits(self):
+        def reason(p,g,finish="length"):
+            return stop(dict(prompt_tokens=p,completion_tokens=g),finish,4096,8192)
+        self.assertEqual(reason(2931,4096),"max_tokens")
+        self.assertEqual(reason(4862,3330),"context_limit")
+        self.assertEqual(reason(4096,4096),"both_limits")
+        self.assertEqual(reason(2931,3330),"other_length")
+        self.assertEqual(reason(4862,3330,"stop"),"-")
+
     def test_incomplete_rotation(self):
         items=[dict(subject_id=f"n{i}",predicate="on",object_id="n4") for i in (8,5,6,7)]
         text=json.dumps({"edges":items*35,"nodes":[]},indent=2)

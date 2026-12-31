@@ -366,7 +366,9 @@ if __name__ == "__main__":
         print("validated", first, "through", h["through"], "frames", sum(x["calls"] for x in stats.values()), "calls")
         if a.capture:
             from capture import put
+            from telemetry import capture_server
             extend(previous, h)
+            capture_server(h["server"])
             path = FOLDER / f"{h['stage']}-{first:04d}-{a.through:04d}.jsonl.gz"
             save(path, raw)
             put(path.with_suffix("").with_suffix(".sha256"), (sha(raw)+"\n").encode())

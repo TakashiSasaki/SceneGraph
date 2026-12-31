@@ -5,8 +5,9 @@ import csv
 import gzip
 import io
 import json
+import re
 
-from capture import HERE, require, sha
+from capture import HERE, require, sha, read
 from direct import DEST, pack, repeat
 
 
@@ -82,8 +83,21 @@ def responses():
                     yield path,row["events"]["end"],row["artifacts"]
 
 
+def stop(usage, finish, requested, context):
+    if finish!="length":
+        return "-"
+    generated=usage.get("completion_tokens")
+    prompt=usage.get("prompt_tokens")
+    output=generated is not None and generated==requested
+    window=prompt is not None and generated is not None and context is not None and prompt+generated==context
+    if output and window:return "both_limits"
+    if output:return "max_tokens"
+    if window:return "context_limit"
+    return "other_length"
+
+
 def records():
-    seen=set()
+    seen,contexts=set(),{}
     for path, trial, files in responses():
         key=trial["task_id"]
         require(key not in seen,"duplicate response")
@@ -99,11 +113,21 @@ def records():
         choice=(raw.get("choices") or [{}])[0]
         text=choice.get("message",{}).get("content") or ""
         usage=raw.get("usage",{})
+        server=(json.loads(data["response"])["result"] or {}).get("server")
+        if server and server not in contexts:
+            require(re.fullmatch("[QG]-[0-9a-f]{12}",server),"invalid server")
+            info=read(DEST/f"server-{server}.json")
+            require(info["server"]==server and info["context"]==8192 and info["slots"]==1,"changed context")
+            contexts[server]=info["context"]
+        context=contexts.get(server)
+        requested=request["settings"]["max_tokens"]
+        reason=stop(usage,choice.get("finish_reason"),requested,context)
         edges,state=triples(text)
         n,p,k=cycles(edges)
         model_in={s:request[s] for s in ("model","image_sha256","prompt","settings","schema")}
         yield dict(arm=arm,unit=unit,outcome=trial["outcome"],finish=choice.get("finish_reason") or "-",
                    prompt=usage.get("prompt_tokens","-"),generated=usage.get("completion_tokens","-"),
+                   max_tokens=requested,context=context or "-",limit_reason=reason,server=server or "-",
                    seconds=round(trial["duration_s"],4),old_period_chars=repeat(text),edge_array=state,
                    edges=len(edges),distinct=len(set(edges)),repeated_edges=n,period_edges=p,cycles=k,
                    self_in_cycle=sum(s==o for s,_,o in edges[-p:]) if p else 0,
@@ -129,6 +153,8 @@ def table(write=False):
     for r in records():
         c=totals[r["arm"],r["outcome"]]
         c["calls"]+=1
+        for name in ("max_tokens","context_limit","both_limits","other_length"):
+            c[name]+=int(r["limit_reason"]==name)
         old=int(r["old_period_chars"]>0)
         flag=r["flagged"]
         c["old"]+=old

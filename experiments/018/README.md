@@ -127,6 +127,8 @@ python -B -X utf8 experiments/018/direct.py --model Q
 
 確認表は打ち切りか、いずれかの検査で反復が見つかった要求に絞る。`source` の圧縮ファイルを開き、`attempt` のIDを探す。`input_sha256` はモデル・画像ハッシュ・プロンプト・スキーマ・生成設定、`content_sha256` は応答本文のハッシュ。入力の統合過程だけに使う `trace` と `source_scope` はハッシュの対象外。`old_period_chars` は従来の文字列の周期、`period_edges` は最も長く繰り返した末尾区間での1周の関係数、`self_in_cycle` はそのうち両端が同じIDの数。`edge_array` が `closed` の場合もグラフ全体が完成したとは限らない。
 
+終了理由が `length` の場合に限り、`limit_reason` は出力上限のみなら `max_tokens`、入力と出力の合計がコンテキスト上限だけに達した場合は `context_limit`、同時なら `both_limits`、どちらにも当てはまらないものは `other_length` とする。サーバーの観測値は `records/pc-477/server-サーバーID.json` に保存した。指定した上限、応答の長さ、反復パターンを区別して解釈する。[具体例](RESULTS.md#先頭825枚までに観測した生成上限とコンテキスト上限)も参照。
+
 ### 映像単位でQwen・Gemmaの直接生成から検索を追試する
 
 工程650〜677は、箱以外のEgoVizの各映像について、K0・K1・K2で直接生成したグラフを検索する。各映像で片方のモデルの対象画像がすべて確定すると保存と再計算を行える。最初の箱の評価は工程622〜625の別記録を参照。実行には冒頭のPython環境とGitを使用する。
