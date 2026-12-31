@@ -1,5 +1,6 @@
-"""Read-only checkpoint of completed R0/R1 pairs in 477. Never read a currently generating response."""
+"""Seal completed R0/R1 pairs in jobs 477 and 482. Never read a currently generating response."""
 from collections import Counter,defaultdict
+from dataclasses import dataclass
 from pathlib import Path
 import argparse
 import gzip
@@ -10,6 +11,21 @@ from capture import RECORDS,ROOT,safe,sha,require
 LIVE=ROOT/"experiments/016/runs/ego-k2-v1"
 DEST=RECORDS/"pc-477"
 CFG="ce266c2546f3055aed88e62dd4ede96ad35813ae6e0af5eb5dc14b365ece93f0"
+
+@dataclass(frozen=True)
+class Run:
+    number: int
+    live: Path
+    frames: int
+    config: str
+
+    @property
+    def dest(self):return RECORDS/f"pc-{self.number}"
+
+EGO=Run(477,LIVE,915,CFG)
+GAP=Run(482,LIVE.parent/"box-gap-v1",510,
+        "018dc0726fb6687b4d5250b2859046d921a2645b6c8db0b68ba57cbf7913d7d3")
+
 def pack(obj):return json.dumps(obj,sort_keys=True,ensure_ascii=False,allow_nan=False,separators=(",",":")).encode()
 def read(path):return json.loads(path.read_bytes())
 
@@ -40,10 +56,10 @@ def save(path,content):
     path.parent.mkdir(exist_ok=True,parents=True)
     with path.open("xb") as f:f.write(gzip.compress(content,compresslevel=6,mtime=0))
 
-def manifest(raw):
+def manifest(raw,source=EGO):
     m=json.loads(raw)
-    require(m["config_sha256"]==CFG==sha(pack(m["config"])) and
-            m["run_id"]=="ego-k2-v1" and len(m["config"]["sources"])==915,"source configuration")
+    require(m["config_sha256"]==source.config==sha(pack(m["config"])) and
+            m["run_id"]==source.live.name and len(m["config"]["sources"])==source.frames,"source configuration")
     return m["config"]["sources"]
 
 def ids(rows,model):
@@ -55,10 +71,10 @@ def repeat(s):
         if len(s)>=n and s[-n+p:]==s[-n:-p]:return p
     return 0
 
-def examine(row,src,task):
+def examine(row,src,task,source=EGO):
     final=row["task"]
-    require(final["task_id"]==task and final["state"]=="finished" and final["config_sha256"]==CFG and
-            final["run_id"]=="ego-k2-v1" and final["input_artifact_ids"]==[src["sha256"]],"wrong task")
+    require(final["task_id"]==task and final["state"]=="finished" and final["config_sha256"]==source.config and
+            final["run_id"]==source.live.name and final["input_artifact_ids"]==[src["sha256"]],"wrong task")
     end=None
     inputs=[]
     for i,trial in enumerate(row["trials"],1):
@@ -79,7 +95,7 @@ def examine(row,src,task):
             require(name in ("input.json","output.json","response.bin") and name not in data,"extra artifact")
             data[name]=json.loads(raw)
         req=data["input.json"]
-        key=sha(pack([CFG,req]))
+        key=sha(pack([source.config,req]))
         settings=req["settings"]
         require(req["image_sha256"]==src["sha256"] and settings["max_tokens"]==4096 and
                 settings["cache_prompt"] is False and
@@ -116,46 +132,47 @@ def examine(row,src,task):
                                                   and not re.search(r'"nodes"\s*:\s*\[',content))
     return obs
 
-def checkpoint(model,through):
-    m=(LIVE/"manifest.json").read_bytes()
-    rows=manifest(m)
+def checkpoint(model,through,source=EGO):
+    live=source.live
+    m=(live/"manifest.json").read_bytes()
+    rows=manifest(m,source)
     require(1<=through<=len(rows),"unknown cutoff")
-    old=len(verified(model,quiet=True)[0])
+    old=len(verified(model,quiet=True,source=source)[0])
     require(old<through,"new cutoff must advance")
     tasks=ids(rows[old:through],model)
     requested=set(tasks)
-    finalized={a["task_id"]:a for a in lines(LIVE/"tasks.jsonl") if a["task_id"] in requested and a["state"]=="finished"}
+    finalized={a["task_id"]:a for a in lines(live/"tasks.jsonl") if a["task_id"] in requested and a["state"]=="finished"}
     require(set(finalized)==requested,"incomplete pairs")
     starts={}
     trials=defaultdict(list)
-    for v in lines(LIVE/"attempts.jsonl"):
+    for v in lines(live/"attempts.jsonl"):
         if v["task_id"] not in requested:continue
         if v["event"]=="start":starts[v["attempt_id"]]=v
         else:trials[v["task_id"]].append(dict(start=starts.pop(v["attempt_id"]),end=v))
     require(not starts,"open attempt")
-    info={a["artifact_id"]:a for a in lines(LIVE/"artifacts.jsonl") if a["task_id"] in requested}
+    info={a["artifact_id"]:a for a in lines(live/"artifacts.jsonl") if a["task_id"] in requested}
     content=[]
     for pos,task in enumerate(tasks):
         for attempt in trials[task]:
             files=[]
             for k in attempt["end"]["output_artifact_ids"]:
                 meta=info[k]
-                p=(LIVE/meta["path"]).resolve()
-                require(p.is_relative_to(LIVE/"raw") and p.name in ("input.json","output.json","response.bin"),
+                p=(live/meta["path"]).resolve()
+                require(p.is_relative_to(live/"raw") and p.name in ("input.json","output.json","response.bin"),
                         "unknown raw file")
                 files.append(dict(metadata=meta,text=p.read_bytes().decode()))
             attempt["artifacts"]=files
         item=dict(task=finalized[task],trials=trials[task])
-        examine(item,rows[old+pos//2],task)
+        examine(item,rows[old+pos//2],task,source)
         content.append(pack(item)+b"\n")
-    save(DEST/"manifest.json.gz",m)
-    save(DEST/f"{model}-{old+1:04d}-{through:04d}.jsonl.gz",b"".join(content))
+    save(source.dest/"manifest.json.gz",m)
+    save(source.dest/f"{model}-{old+1:04d}-{through:04d}.jsonl.gz",b"".join(content))
 
-def verified(model,quiet=False):
-    files=sorted(DEST.glob(f"{model}-*.jsonl.gz"))
+def verified(model,quiet=False,source=EGO):
+    files=sorted(source.dest.glob(f"{model}-*.jsonl.gz"))
     obs=defaultdict(Counter)
     if not files:return [],obs
-    rows=manifest(gzip.decompress((DEST/"manifest.json.gz").read_bytes()))
+    rows=manifest(gzip.decompress((source.dest/"manifest.json.gz").read_bytes()),source)
     want=ids(rows,model)
     n=0
     for path in files:
@@ -165,7 +182,7 @@ def verified(model,quiet=False):
             for line in f:
                 require(line.endswith(b"\n"),"incomplete row")
                 key=want[n]
-                obs[key.split("/")[0]].update(examine(json.loads(line),rows[n//2],key))
+                obs[key.split("/")[0]].update(examine(json.loads(line),rows[n//2],key,source))
                 n+=1
         require(n==int(t)*2,"wrong final count")
     if not quiet:
@@ -176,6 +193,8 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--through",type=int,help="maintainers only: append up to this many complete paired frames")
     p.add_argument("--model",choices=("Q","G"),default="Q")
+    p.add_argument("--number",type=int,choices=(477,482),default=477)
     a=p.parse_args()
-    if a.through is not None:checkpoint(a.model,a.through)
-    verified(a.model)
+    run={477:EGO,482:GAP}[a.number]
+    if a.through is not None:checkpoint(a.model,a.through,run)
+    verified(a.model,source=run)

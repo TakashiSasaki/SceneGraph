@@ -1,9 +1,12 @@
-"""CPU checks for job 477. Tests use an earlier pilot and never write its outputs to the ledger."""
+"""CPU checks for jobs 477 and 482. The optional pilot never writes to the ledger."""
+from dataclasses import replace
+from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase,main
 import zipfile
 import pc_archive as a
+import direct
 
 class Check(TestCase):
     def test_two_distinct_dispatches(self):
@@ -37,6 +40,11 @@ class Check(TestCase):
                 self.assertEqual(a.sha(a.pack(raw)),source.prior_index)
                 manifest=a.json.loads(z.read("sha256/"+rows["manifest.json"][0]))
                 self.assertEqual((manifest["run_id"],manifest["config_sha256"]),(source.live.name,source.config))
+                raw=z.read("sha256/"+rows["manifest.json"][0])
+                self.assertEqual(len(direct.manifest(raw,source)),source.frames)
+                other=a.GAP if source==a.EGO else a.EGO
+                with self.assertRaisesRegex(ValueError,"source configuration"):
+                    direct.manifest(raw,other)
 
     def test_events(self):
         q=a.script_jobs()
@@ -61,11 +69,24 @@ class Check(TestCase):
 
     def test_pilot(self):
         name="ego-pilot-v1"
-        run=a.LIVE.parent/name
+        run=a.EGO.live.parent/name
         if not run.exists():self.skipTest("optional original 8-frame pilot not restored")
         with TemporaryDirectory() as temp:
             target=Path(temp).resolve()/"pilot.zip"
             a.make(run,target)
+            mock_run=replace(a.GAP,live=run,frames=8,config=a.read(run/"manifest.json")["config_sha256"])
+            with patch.object(direct,"RECORDS",target.parent/"scratch"):
+                direct.checkpoint("Q",3,mock_run)
+                self.assertEqual(len(direct.verified("Q",True,mock_run)[0]),3)
+                with self.assertRaisesRegex(ValueError,"new cutoff"):
+                    direct.checkpoint("Q",3,mock_run)
+                with self.assertRaisesRegex(ValueError,"incomplete PC"):
+                    a.direct_match(target,mock_run)
+                direct.checkpoint("Q",8,mock_run)
+                direct.checkpoint("G",8,mock_run)
+                self.assertEqual(len(direct.verified("Q",True,mock_run)[0]),8)
+                self.assertFalse(a.EGO.dest.exists())
+                a.direct_match(target,mock_run)
             report,times,preds,prior=a.inspect(target,name,8)
             self.assertEqual(report["states"],{"finished":138,"upstream_failed":30})
             self.assertEqual(len(times.splitlines())-1,66)

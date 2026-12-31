@@ -15,7 +15,7 @@ import zipfile
 
 from archives import file_sha,valid_name,fetch,RELEASES
 from capture import ROOT,WORK,read,require,put,sha,packed
-from direct import DEST,LIVE,CFG,pack,repeat
+from direct import DEST,CFG,pack,repeat,Run,EGO as DIRECT_EGO,GAP as DIRECT_GAP
 from stage_archive import private_check
 
 TAG="evidence-018-pc-477"
@@ -35,11 +35,7 @@ SERVER={"start.json","ready.json","stop.json","props.json","server.log"}
 STAGES=("Q","G","verifyQ","verifyG")
 
 @dataclass(frozen=True)
-class Source:
-    number: int
-    live: Path
-    frames: int
-    config: str
+class Source(Run):
     prior: str
     prefix: str
     prior_index: str
@@ -47,7 +43,7 @@ class Source:
     command: tuple
 
     @property
-    def full(self):return DEST.parent/f"pc-{self.number}"/"closed"
+    def full(self):return self.dest/"closed"
     @property
     def hold(self):return WORK/f"pc-{self.number}"
     @property
@@ -57,14 +53,12 @@ class Source:
     @property
     def tag(self):return f"evidence-018-pc-{self.number}"
 
-EGO=Source(477,LIVE,915,CFG,BASE,PREFIX,
-           "0a7dc6faf4f06861d2e4ac8b9acc7f6e005abc0060eb87bd56a46bfd3203f2fe",
-           LOG,("ego","ego-k2-v1","all",*STAGES))
-GAP=Source(482,LIVE.parent/"box-gap-v1",510,
-           "018dc0726fb6687b4d5250b2859046d921a2645b6c8db0b68ba57cbf7913d7d3",
-           "016-inventory","experiments/016/runs/box-gap-v1/",
-           "d65d28efc6a5cb965ecbf2e417ae7d6ed5f0576e67de0424adf96e6dfa932ae4",
-           "000-b5c4403c1c.log",("016/complement.py","box-gap-v1",*STAGES))
+EGO=Source(**vars(DIRECT_EGO),prior=BASE,prefix=PREFIX,
+           prior_index="0a7dc6faf4f06861d2e4ac8b9acc7f6e005abc0060eb87bd56a46bfd3203f2fe",
+           log=LOG,command=("ego","ego-k2-v1","all",*STAGES))
+GAP=Source(**vars(DIRECT_GAP),prior="016-inventory",prefix="experiments/016/runs/box-gap-v1/",
+           prior_index="d65d28efc6a5cb965ecbf2e417ae7d6ed5f0576e67de0424adf96e6dfa932ae4",
+           log="000-b5c4403c1c.log",command=("016/complement.py","box-gap-v1",*STAGES))
 SOURCES={s.number:s for s in (EGO,GAP)}
 
 def group(task):return task.split("/")[0]
@@ -365,13 +359,15 @@ def restore_and_check(path,base_zip,omitted,dest=None,compare_live=False,source=
             require(not dest.exists() and temp.parent==Path(tmp).resolve(),"restore destination changed")
             temp.rename(dest)
 
-def direct_match(path):
+def direct_match(path,source=EGO):
     with zipfile.ZipFile(path) as z:
+        require(z.read("manifest.json")==gzip.decompress((source.dest/"manifest.json.gz").read_bytes()),
+                "different direct inputs")
         done={}
         for t in sequence(z,"tasks"):
             if group(t["task_id"]) in DIRECT and t["state"]=="finished":done[t["task_id"]]=t
-        require(len(done)==3660,"missing direct outcomes")
-        for p in sorted(DEST.glob("[QG]-*.jsonl.gz")):
+        require(len(done)==4*source.frames,"missing direct outcomes")
+        for p in sorted(source.dest.glob("[QG]-*.jsonl.gz")):
             with gzip.open(p,"rb") as f:
                 for item in map(json.loads,f):
                     key=item["task"]["task_id"]
@@ -411,8 +407,8 @@ def record(cache,offline,restore,capture=False,source=EGO):
         path=available(cache,source.name,source.tag,r["archive"],offline)
     start,end=dispatch(q,raw,source)
     report,times,preds,omitted=inspect(path,source.live.name,source.frames)
+    direct_match(path,source)
     if source==EGO:
-        direct_match(path)
         from refine_checkpoint import check_saved
         with zipfile.ZipFile(path) as z:
             require("verifyQ" in check_saved(final=z),"missing Qwen snapshot")

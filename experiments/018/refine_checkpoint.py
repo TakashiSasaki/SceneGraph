@@ -332,6 +332,9 @@ def check_saved(detector=None, final=None):
         extend(seen.get(header["stage"]),header)
         seen[header["stage"]] = header
         print(p.name, header["end"], {k:{a:round(b,3) for a,b in c.items()} for k,c in counts.items()})
+    if final is not None:
+        require({stage:header["through"] for stage, header in seen.items()} == {"verifyQ":915,"verifyG":915},
+                "incomplete final refinement checkpoints")
     return set(seen)
 
 

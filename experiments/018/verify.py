@@ -265,8 +265,10 @@ def verify(write=False):
     nums={r[0] for r in rows}
     require(len(nums)==len(rows) and nums.isdisjoint(range(1,473)),"double counted")
     for model in "QG":
-        sealed,_=direct.verified(model,quiet=True)
-        if sealed:print("477",model,"pairs with sealed responses",len(sealed),"of 915")
+        for source in pc_archive.SOURCES.values():
+            sealed,_=direct.verified(model,quiet=True,source=source)
+            if sealed:print(source.number,model,"pairs with sealed responses",len(sealed),"of",source.frames)
+            if source.number in nums:require(len(sealed)==source.frames,"incomplete direct evidence")
     refine_checkpoint.input_table()
     require("verifyQ" in refine_checkpoint.check_saved(), "missing Qwen refinement checkpoint")
     edge_repetition.table(write)
