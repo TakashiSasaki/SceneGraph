@@ -37,11 +37,11 @@ def task(root,target,report):
     names=[c[1] for c in cards]
     report["device"]=names
     print("HARDWARE",names,flush=True)
-    require(1<=len(cards)<=4 and all(set(c.split())&{"T4","L4"} for c in names),"expected T4 or L4")
+    require(1<=len(cards)<=4 and allowed_cards(names),"expected T4, L4 or A100")
     out=report["outputs"]
     out["devices"]=[dict(index=i,name=n,memory=m,driver=d) for i,n,_,m,d in cards]
-    out["preferred"]="L4"
-    out["fallback"]=any("T4" in n.split() for n in names)
+    out["preferred"]=GPU_ORDER[0]
+    out["fallback"]=any(gpu_family(n)!=KAGGLE_GPU[SPEC["machine_shape"]] for n in names)
     jobs=partition_jobs(root)
     marker,=Path("/kaggle/input").rglob("verified-"+SPEC["dataset"]+".json")
     src=marker.parent

@@ -2,6 +2,8 @@
 
 段階認識の途中結果を引き継いだ[Colabでの実行](../021/)も同じ台帳で集計する。KaggleとPCの並行時間の表は従来どおりKaggle分だけを対象にする。
 
+2026年12月31日以降、新規の段階認識とDINOのGPU選択ではT4を優先し、L4とA100も使える。準備用 `prepare.py` は該当する処理の `--shape` を省略すると `NvidiaTeslaT4`、CPU作業は `None` を使う。実機と要求が異なる場合は記録する。既存のL4限定の速度比較と過去の再現用コードは当時の機種指定を維持する。
+
 [実測した機器と所要時間](RESULTS.md) ｜ [DINO実行時間の集計表](throughput.tsv) ｜ [PCとKaggleが並行した時間と推定処理量](parallel.tsv)
 
 [実験017の区切り](../017/) ｜ [追加工程の一覧](completed.tsv) ｜ [各試行の入力・出力・時間](records/) ｜ [所要時間とDGX Sparkの試算](forecast/) ｜ [開発動画と出典](../016/MATERIALS.md) ｜ [全1,854工程の原表](../../catalog/queue.tsv)

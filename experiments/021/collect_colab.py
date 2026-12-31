@@ -12,6 +12,7 @@ HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"018"))
 import stage_archive
 from capture import WORK, RECORDS, put, require, safe, sha, read, packed
+from gpu_choice import gpu_family
 import make
 
 ID=re.compile("sg021-[a-z0-9-]{5,44}")
@@ -50,7 +51,7 @@ def validate(rid,source,receipt,log,data,files):
     report=json.loads(data)
     require(report["success"] is True and report["run_id"]==rid and report["base"]==spec["base"] and
             report["machine_shape"]==card and len(report["device"])==1 and
-            machine["accelerator"] in report["device"][0].split(),"device mismatch")
+            machine["accelerator"]==gpu_family(report["device"][0]),"device mismatch")
     start,end=instant(report["started_utc"]),instant(report["finished_utc"])
     require(instant(receipt["requested_utc"])<=instant(receipt["allocated_utc"])<=instant(receipt["launched_utc"])
             <=start<=end<=instant(receipt["recovered_utc"]) and
@@ -68,7 +69,7 @@ def validate(rid,source,receipt,log,data,files):
             and out["different_build"]==(out["source_libz_sha256"]!=out["zlib_ng"]["library_sha256"])
             and out["media_sha256"]==spec["media_sha256"],"environment or input identity")
     require(out["devices"][0]["name"]==report["device"][0] and
-            out["fallback"]==(card not in report["device"][0].split()) and out["exit"]=={"0":0}
+            out["fallback"]==(card!=gpu_family(report["device"][0])) and out["exit"]=={"0":0}
             and out["lanes"]==[[n]] and len(out["staged"])==1 and
             out["prepare_s"]>0 and report["checkout_s"]>0,"execution")
     row=out["staged"][0]

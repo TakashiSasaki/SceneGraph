@@ -4,13 +4,14 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from gpu_choice import KAGGLE_GPU,selection
 
 HERE=Path(__file__).resolve().parent
 PREV=HERE.parent/"017"
 ROOT=HERE.parents[1]
 WORK=ROOT/".local/018"
 BASE="89ca9dfaa62dc8f3375539816b03364e0fa189ae"
-SHAPES=("None","NvidiaL4X1","NvidiaL4","NvidiaTeslaT4")
+SHAPES=("None",*KAGGLE_GPU)
 
 def exact(text,old,new):
     if text.count(old)!=1:
@@ -70,6 +71,7 @@ def rank_code():
 
 def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,detector=None,
             jobs=None,work_s=None,reserve_s=2400,continuation=None,short_resume=False):
+    shape=selection(stage,shape)
     spec=dict(run_id=run_id,stage=stage,base=BASE,machine_shape=shape,enable_internet=True)
     if short_resume and stage not in ("stage-tum","stage-ego"):
         raise ValueError("short execution requires a staged continuation")
@@ -104,7 +106,7 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
             if not continuation or work_s is not None or reserve_s!=2400:
                 raise ValueError("use the fixed short resume timing with a predecessor")
             work_s,reserve_s=480,120
-        if (shape not in ("NvidiaL4X1","NvidiaL4","NvidiaTeslaT4") or len(parent)!=2+len(continuation or [])
+        if (shape not in KAGGLE_GPU or len(parent)!=2+len(continuation or [])
                 or not re.fullmatch("sg018-"+dataset+"-inputs-[a-z0-9-]+",media_run or "")
                 or not re.fullmatch("[a-f0-9]{64}",media_sha256 or "")
                 or not jobs or len(jobs)!=len(set(jobs)) or any(n<926 or n>1850 for n in jobs)
@@ -152,7 +154,7 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
         code=(HERE/"inputs.py").read_text(encoding="utf8").split("VERIFY=r")[0]+"\n"
         code+=(HERE/"lookup.py").read_text(encoding="utf8")
     elif stage in ("dino-sample","dino-rest","ego-dino-sample","ego-dino-rest"):
-        if (shape not in ("NvidiaL4X1","NvidiaL4","NvidiaTeslaT4") or len(parent)!=2
+        if (shape not in KAGGLE_GPU or len(parent)!=2
                 or not re.fullmatch("sg018-[a-z0-9-]+",media_run or "")
                 or not re.fullmatch("[a-f0-9]{64}",media_sha256 or "")):
             raise ValueError("DINO requires two pinned sources and verified input digest")
@@ -168,6 +170,8 @@ def prepare(stage,run_id,owner,shape,parent,media_run=None,media_sha256=None,det
         code=prelude+"\nLANE = "+repr(lane)+"\n\n"+(HERE/"dino.py").read_text(encoding="utf8")
     else:
         raise ValueError(stage)
+    if shape in KAGGLE_GPU and stage!="speed":
+        code=(HERE/"gpu_choice.py").read_text(encoding="utf8")+"\n"+code
     return freeze(spec,code,owner,parent)
 
 if __name__=="__main__":
@@ -175,7 +179,7 @@ if __name__=="__main__":
     p.add_argument("stage")
     p.add_argument("run_id")
     p.add_argument("--owner",required=True)
-    p.add_argument("--shape",required=True,choices=SHAPES)
+    p.add_argument("--shape",choices=SHAPES,help="default T4 for staged/DINO work and CPU for preparation")
     p.add_argument("--parent",action="append",default=[])
     p.add_argument("--media-run")
     p.add_argument("--media-sha256")

@@ -10,6 +10,7 @@ from capture import HERE, RECORDS, ROOT, read, require, sha
 from prepare import PREV
 from stage_archive import NAME
 import archives
+from gpu_choice import gpu_family
 
 def selected(q,ds,n):
     command=q[n]["command"]
@@ -51,8 +52,7 @@ def validate_job(path,spec,result,j,n):
             datetime.fromisoformat(row["started"])<=datetime.fromisoformat(row["ended"])<=
             datetime.fromisoformat(row["sealed_utc"]),"job or clock mismatch")
     gpu=int(row["gpu"])
-    allowed={"T4","L4","A100"} if spec.get("platform")=="colab" else {"T4","L4"}
-    require(result["device"][gpu]==row["device"] and allowed & set(row["device"].split())
+    require(result["device"][gpu]==row["device"] and gpu_family(row["device"]) is not None
             and row["loaded"]==row["total"]>0 and n in out["lanes"][gpu],"wrong accelerator")
     require(all(row.get(k)==r.get(k) for k in
                 ("number","verify","gpu","frames","archive","previous_frames","run_s","verify_s")) and

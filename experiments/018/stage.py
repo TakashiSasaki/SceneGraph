@@ -61,12 +61,13 @@ def task(root,target,report):
     raw=cmd(["nvidia-smi","--query-gpu=index,name,uuid,memory.total,driver_version","--format=csv,noheader"],root)
     cards=[[v.strip() for v in line.split(",")] for line in raw.splitlines()]
     names=[c[1] for c in cards]
-    require(1<=len(cards)<=2 and all({"T4","L4"} & set(n.split()) for n in names),"unexpected accelerator")
+    require(1<=len(cards)<=2 and allowed_cards(names),"unexpected accelerator")
     print("HARDWARE",names,flush=True)
     out=report["outputs"]
     report["device"]=names
     out["devices"]=[dict(index=i,name=n,memory=m,driver=d) for i,n,_,m,d in cards]
-    out["fallback"]=any("T4" in n.split() for n in names)
+    out["preferred"]=GPU_ORDER[0]
+    out["fallback"]=any(gpu_family(n)!=KAGGLE_GPU[SPEC["machine_shape"]] for n in names)
     jobs=staged_jobs(root)
     mount=Path("/kaggle/input")
     media,=mount.rglob("verified-"+SPEC["dataset"]+".json")

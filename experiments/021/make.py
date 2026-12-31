@@ -76,6 +76,11 @@ def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None):
     body=once(body,'1<=len(cards)<=2','len(cards)==1')
     body=once(body,'out["fallback"]=any("T4" in n.split() for n in names)',
               'out["fallback"]=SPEC["machine_shape"] not in names[0].split()')
+    if card=="A100" or reuse:
+        body=once(body,'all(any(k in n.split() for k in ("T4","L4","A100")) for n in names)',
+                  'allowed_cards(names)')
+        body=once(body,'SPEC["machine_shape"] not in names[0].split()','SPEC["machine_shape"]!=gpu_family(names[0])')
+        body=(EXP/"018/gpu_choice.py").read_text(encoding="utf8")+"\n"+body
     body=once(body,'mount=Path("/kaggle/input")','mount=restore_work(root,target,report)')
     body=once(body,'extra=av_install(root,wheel)','extra=install_and_check(root,wheel,report)')
     body=once(body,'require(file_hash(lib)==info["files"][lib.name],"codec mismatch")',
