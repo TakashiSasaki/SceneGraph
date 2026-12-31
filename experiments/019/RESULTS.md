@@ -6,7 +6,7 @@
 
 ## 実機と待ち時間
 
-12月31日17時43分37秒（JST）にも、同じバッチの同じ版は `QUEUED` のままだった。申請受付からの観測時間は35,483秒（9時間51分23秒）。この時間はGPUやTPUでの推論時間、利用枠の消費時間には加えていない。
+2026年12月31日23時11分21秒（JST）に同じv6e-8バッチの第1版を照会したところ、受付から55,147秒（15時間19分7秒）で `QUEUED` だった。受付と設定の照合が成功しても状態だけを取得できない場合があり、今回は同じ版の `local_kernel_status` と取得直後のクライアント時計を使った。[観測履歴](records/sg019-tpu6-control-20261231-b1/status.json)の待ち時間は、TPUの推論時間や利用枠の消費時間に加えていない。
 
 [Kaggle公式CLIの候補](https://github.com/Kaggle/kaggle-cli/blob/main/docs/kernels.md)と、このアカウントで申請が受理された構成は `TpuV5E8` と `TpuV6E8`。公式発表では[旧v3-8からv5e-8へ移行](https://www.kaggle.com/discussions/product-announcements/607202)している。以下は[Google Cloudの機種別仕様](https://docs.cloud.google.com/compute/docs/tpus/tpu-machines)に基づく公称値。8チップを認識しても今回の処理が使うデバイスは1台である。
 
