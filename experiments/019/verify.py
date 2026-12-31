@@ -126,6 +126,23 @@ def check_sessions():
               'closure_observed', bool(after and after['done']))
 
 
+def check_observations(accepted, rows):
+    """Check observed states. No observation reveals the exact allocation time."""
+    begin = datetime.fromisoformat(accepted)
+    last = begin
+    ended = False
+    require(rows and begin.tzinfo, 'missing observation time')
+    for r in rows:
+        t = datetime.fromisoformat(r['t'].replace(' UTC', '+00:00'))
+        require(not ended and t.tzinfo and t >= last, 'invalid observation order')
+        require(abs((t-begin).total_seconds() - r['elapsed_s']) < 1, 'observation elapsed')
+        ended = r['status'] in ('COMPLETE','ERROR','CANCEL_ACKNOWLEDGED')
+        require(r['terminal'] is ended and (ended or r['status'] in ('QUEUED','RUNNING','CANCEL_REQUESTED')),
+                'inconsistent scheduler state')
+        last = t
+    return dict(status=rows[-1]['status'], observed_at=rows[-1]['t'], elapsed_s=rows[-1]['elapsed_s'])
+
+
 def verify(folder):
     cases, gold = check()
     rid = folder.name
@@ -137,9 +154,11 @@ def verify(folder):
     require(req['run_id'] == spec['run_id'] == rid and spec['model'] == MODEL and
             spec['cases'] == expected and spec['revision'] == PIN and
             spec['backend'] == ('cpu' if req['machine_shape'] == 'None' else 'tpu'), 'worker inputs')
+    timeline = folder / 'status.json'
+    observed_status = check_observations(req['accepted'], read(timeline)) if timeline.exists() else None
     if not (folder / 'outcome.json').exists():
         require(not (folder / 'result.json').exists(), 'missing outcome')
-        return {'run': rid, 'status': 'no terminal report'}
+        return {'run': rid, 'status': 'no terminal report', 'last_observation': observed_status}
     end = read(folder / 'outcome.json')
     b = (folder / 'result.json').read_bytes()
     r = json.loads(b)

@@ -11,6 +11,16 @@ import verify as v
 
 
 class TestInputs(unittest.TestCase):
+    def test_observations(self):
+        start = "2026-12-31T00:00:00Z"
+        a = dict(t="2026-12-31 00:00:02 UTC", elapsed_s=2, status="QUEUED", terminal=False)
+        b = dict(t="2026-12-31T00:04:00.01Z", elapsed_s=240, status="COMPLETE", terminal=True)
+        self.assertEqual(v.check_observations(start,[a,b])["elapsed_s"],240)
+        for rows in ([a,dict(b,elapsed_s=2)], [dict(a,terminal=True)], [b,b],
+                     [dict(a,t=b["t"],elapsed_s=240),a]):
+            with self.assertRaises(ValueError):
+                v.check_observations(start,rows)
+
     def test_split(self):
         rows, keys = check()
         self.assertEqual(keys['synthetic_01'], 'LEFT')
