@@ -3,17 +3,21 @@ import ast
 import base64
 import csv
 import gzip
+import io
 import json
 from pathlib import Path
 import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+import zipfile
+import zlib
 from unittest.mock import patch
 
 import collect_colab as c
 import make
 import timing
+import zip_delta
 from capture import RECORDS, ROOT, read
 import stage_archive
 import stage_index
@@ -21,6 +25,39 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_transport_does_not_change_a_zip(self):
+        def raw(stamp,count):
+            stream=io.BytesIO()
+            with zipfile.ZipFile(stream,"w") as z:
+                for i in range(count):
+                    entry=zipfile.ZipInfo(f"units/{i}.json",(2026,12,20,11,stamp,0))
+                    data=" ".join(make.sha(str(n+i).encode()) for n in range(50))
+                    z.writestr(entry,data.encode(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=4)
+                z.writestr("n",str(count).encode())
+            return stream.getvalue()
+        a,b=raw(5,10),raw(45,11)
+        patch_bytes=zip_delta.encode(a,b)
+        self.assertLess(len(patch_bytes),len(b)//2)
+        self.assertEqual(zip_delta.decode(a,patch_bytes,len(b),make.sha(b)),b)
+        for base,payload,size,digest in [(a,patch_bytes[:-1],len(b),make.sha(b)),
+                                       (a,patch_bytes,len(b)-1,make.sha(b)),
+                                       (a,patch_bytes,len(b),"0"*64),
+                                       (b"",patch_bytes,len(b),make.sha(b)),
+                                       (a,patch_bytes+b"X",len(b),make.sha(b))]:
+            with self.assertRaises((ValueError,zlib.error)):
+                zip_delta.decode(base,payload,size,digest)
+        with tempfile.TemporaryDirectory() as d:
+            old,new,delta,dest=[Path(d)/name for name in ["old","new","delta","output"]]
+            old.write_bytes(a)
+            new.write_bytes(b)
+            r=zip_delta.create(old,make.sha(a),new,make.sha(b),delta)
+            args=old,make.sha(a),delta,r["sha256"],dest,len(b),make.sha(b)
+            zip_delta.recover(*args)
+            self.assertEqual(dest.read_bytes(),b)
+            dest.write_bytes(a)
+            with self.assertRaises(ValueError):zip_delta.recover(*args)
+            self.assertEqual(dest.read_bytes(),a)
+
     def test_missing_runtime_retains_only_previous_graphs(self):
         folder=make.HERE/"failures/sg021-tum-q-20261231-c2"
         failure=read(folder/"failure.json")
@@ -40,6 +77,19 @@ class Continuations(unittest.TestCase):
         self.assertEqual(failure["resume_from"],plan["previous"])
         self.assertLess(c.instant(failure["last_log_read_utc"]),c.instant(failure["unavailable_check_utc"]))
         self.assertLess(c.instant(failure["unavailable_check_utc"]),c.instant(failure["expire_time_reported_at_last_read"]))
+
+    def test_transfer_manifest_links_to_the_original_log(self):
+        rid="sg021-tum-q-20261231-b1"
+        path=RECORDS/rid
+        result=(path/"result.json").read_bytes()
+        log=gzip.decompress((path/"worker.log.gz").read_bytes())
+        pins,arc=zip_delta.job_info(rid,1363,log,result)
+        self.assertEqual(arc,read(path/"archive-1363.json")["archive"])
+        for name,h in pins.items():self.assertEqual(make.sha((path/name).read_bytes()),h)
+        for bad in [(rid,944,log,result),("sg021-other-worker",1363,log,result),
+                    (rid,1363,log+log,result),(rid,1363,log,result+b" ")]:
+            with self.assertRaises(ValueError):
+                zip_delta.job_info(*bad)
 
     def test_checkpoint_spacing(self):
         for every in [1,2,10]:

@@ -42,7 +42,7 @@ Get-Content experiments/016/runs/box-gap-v1/summary.json
 
 キューの内容は `016/complement.py box-gap-v1 Q G verifyQ verifyG` の1件。最後に `done`、終了コード0、`drained`、`first_open` が `null` であることを確認する。処理中の推論を改めて起動しない。途中記録を両モデルそれぞれ510枚まで保存した上で `python -B -X utf8 experiments/018/pc_archive.py --number 482 --capture --offline` を使い、元の `016-inventory.zip` と最終の記録を照合する。
 
-工程482のQwenは[170枚分](records/pc-482/)の自由記述と直接生成を保存した。直接生成の167件で自己参照の反復が生じ、生成上限に達した。生成中に設定は変更しない。
+工程482のQwenは[200枚分](records/pc-482/)の自由記述と直接生成を保存した。直接生成の197件で自己参照の反復が生じ、生成上限に達した。応答本文が5種類に集中したため[内訳と追試方法](RESULTS.md#工程482の先頭200枚で反復の集中を確認する)を参照。生成中に設定は変更しない。
 
 ## クラウドでの再開順
 
