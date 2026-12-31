@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from refine_pairs import compare, invalid_reasons, shared_frames, table, KINDS
 from box_refinement import paired_counts
-from box_paths import properties
+from box_paths import geometry,properties
 
 
 def graph(nodes, edges, d=(), status="ok"):
@@ -19,6 +19,15 @@ def graph(nodes, edges, d=(), status="ok"):
 
 
 class Test(unittest.TestCase):
+    def test_strict_center_in_smallest_larger_container(self):
+        def box(i,b,kind="container"):
+            return dict(id=i,bbox=b,kind=kind)
+        rows=[box("a",[4,4,6,6],"item"),box("b",[3,3,7,7]),box("c",[0,0,10,10]),
+              box("d",[4,4,5,6])]
+        edges=geometry(rows)
+        self.assertEqual([(e["subject_id"],e["object_id"]) for e in edges],[("a","b"),("b","c"),("d","b")])
+        self.assertFalse(geometry([box("x",[4,4,6,6],"item"),box("y",[5,3,8,7])]))
+
     def test_parent_chains(self):
         def case(*edges):
             return properties([dict(id=x) for x in "abcd"],
@@ -33,7 +42,8 @@ class Test(unittest.TestCase):
 
     def test_box_coverage_is_not_accuracy(self):
         def row(a,b,c,d):
-            return dict(direct_outcome=a,direct_edges=b,R3_outcome=c,R3_edges=d)
+            return dict(direct_outcome=a,direct_edges=b,R3_outcome=c,R3_edges=d,
+                        R3_input=c if c in ("upstream_failed","no_candidates") else "eligible")
         data=[row("ok",0,"ok",1),row("invalid","-","ok",2),row("truncated","-","ok",1),
               row("ok",1,"upstream_failed","-"),row("ok",1,"ok",1),row("ok",1,"pending","-"),
               row("ok",0,"no_candidates","-")]

@@ -115,9 +115,11 @@ python -B -X utf8 experiments/018/rank_check.py sg018-rank-ego-20261231-a1
 
 [関係が残った画像数](paired/box-refinement-counts.tsv)の `sealed` は再判定の結果が確定した画像数で、前段失敗による省略も含む。各行の `direct_linked` と `guided_linked` はその同じ画像に絞って数える。`guided_only` は再判定だけに1本以上の関係が残った枚数で、直接生成の結果によって `after_ok`、`after_invalid`、`after_truncated` に分解できる。`both_linked` は両方に何らかの関係があるという意味で、同じ物品・関係の一致は検査していない。
 
-[収納経路の候補](paired/box-paths.tsv)は、正常なグラフだけを対象に `history.py` の4種の親関係（on、inside、located_in、part_of）をたどる。R2-Dの関係は座標による推定。DINOの信頼度や物体数を関係の本数に換算していない。[集計](paired/box-path-counts.tsv)の `sealed`、`ok`、`with_inside` は順に結果確定、正常、insideが1本以上ある画像の数。`two_hops` は異なる3ノードを順に結ぶ組数、`nested` はそのうち2本ともinsideの組数。同じ3ノードを複数の述語でつないでも一度だけ数える。`multi_parent` は異なる複数の親を持つ物品数、`cycle` は親関係に循環があれば1。複数の親が妥当な場合もある。循環を含む画像も表に残す。集計の `with_` で始まる列はその特徴がある画像数。
+[収納経路の候補](paired/box-paths.tsv)は、正常なグラフだけを対象に `history.py` の4種の親関係（on、inside、located_in、part_of）をたどる。[集計](paired/box-path-counts.tsv)の `sealed`、`ok`、`with_inside` は順に結果確定、正常、insideが1本以上ある画像の数。`two_hops` は異なる3ノードを順に結ぶ組数、`nested` はそのうち2本ともinsideの組数。同じ3ノードを複数の述語でつないでも一度だけ数える。`multi_parent` は異なる複数の親を持つ物品数、`cycle` は親関係に循環があれば1。複数の親が妥当な場合もある。循環を含む画像も表に残す。集計の `with_` で始まる列はその特徴がある画像数。
 
-元のグラフを開くには `job` が477なら [pc-477](records/pc-477/)、482なら [pc-482](records/pc-482/) を選ぶ。R1は直下、R2・R3・R4・R6は `refinement/` の `checkpoint` を展開する。`frame_id` のコロンを下線に変えたIDと `arm` を照合する。工程482の再判定の記録後は `refine_pairs.py --number 482` で `box-gap-refinement-*.tsv` を検査できる。比較できる画像がまだない表は列名だけを残す。
+R2-Dは検出のみ。座標から `inside` を推定するのはR2-geoだけで、R2-Dと物体候補が同一であることを確認した。R2-lowは閾値0.20、R2-cap12は閾値0.30で上位12件まで。R2は `detector/box-detector.jsonl.gz` の記録を使う。EgoVizの検出ZIPと実験016の原本がある環境で `box_paths.py --cache .local/evidence` を実行すると、4条件の予測を元の2つのZIPと照合できる。座標の規則も保存済みの検出枠から再計算する。
+
+元のグラフを開くには `job` が477なら [pc-477](records/pc-477/)、482なら [pc-482](records/pc-482/) を選ぶ。R1は直下、R2は `detector/`、R3・R4・R6は `refinement/` の `checkpoint` を展開する。`frame_id` のコロンを下線に変えたIDと `arm` を照合する。工程482は `refine_pairs.py --number 482` で `box-gap-refinement-*.tsv` を検査できる。比較できる画像がまだない表は列名だけを残す。
 
 ```powershell
 python -B -S -X utf8 experiments/018/box_direct.py

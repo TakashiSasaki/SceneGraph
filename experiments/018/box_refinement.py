@@ -53,6 +53,9 @@ def paired_counts(rows,kind):
     """Partition all sealed frames by presence of a surviving edge on either path."""
     c=Counter()
     for r in rows:
+        planned=r[kind+"_input"]
+        require(planned in ("eligible","upstream_failed","no_candidates","-"),"unknown input")
+        c["planned_"+planned]+=1
         state=r[kind+"_outcome"]
         if state=="pending":continue
         require(state in ("ok","invalid","truncated","upstream_failed","no_candidates")
@@ -79,7 +82,10 @@ def paired_counts(rows,kind):
             "incomplete edge accounting")
     keys=("sealed ok invalid truncated upstream_failed no_candidates both_ok direct_linked guided_linked "
           "both_linked direct_only guided_only neither after_ok after_invalid after_truncated").split()
-    return dict(frames=len(rows),pending=len(rows)-c["sealed"],**{k:c[k] for k in keys})
+    return dict(frames=len(rows),planned_eligible=c["planned_eligible"],
+                planned_upstream_failed=c["planned_upstream_failed"],
+                planned_no_candidates=c["planned_no_candidates"],unplanned=c["planned_-"],
+                pending=len(rows)-c["sealed"],**{k:c[k] for k in keys})
 
 
 def table(write=False):
