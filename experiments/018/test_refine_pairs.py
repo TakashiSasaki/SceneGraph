@@ -1,7 +1,7 @@
 """Keep failure denominators and directed R6 changes separate from graph accuracy."""
 import unittest
 
-from refine_pairs import compare, invalid_reasons
+from refine_pairs import compare, invalid_reasons, shared_frames
 
 
 def graph(nodes, edges, d=(), status="ok"):
@@ -11,6 +11,16 @@ def graph(nodes, edges, d=(), status="ok"):
 
 
 class Test(unittest.TestCase):
+    def test_shared_frames(self):
+        def obs(m,unit,ok):
+            return dict(model=m,id=unit,clip="a"),dict(both_ok=ok,D_in=3,left_nodes=2)
+        rows = [obs("Q",1,1),obs("G",1,1),obs("Q",2,1),obs("G",2,0),obs("Q",3,1)]
+        d = {x["model"]:x for x in shared_frames(rows,["left_nodes"]) if x["clip"]=="TOTAL"}
+        self.assertEqual([d["Q"][k] for k in ("observed","own_pair_ok","four_ok","left_nodes")],[2,2,1,2])
+        self.assertEqual(d["G"]["own_pair_ok"],1)
+        with self.assertRaisesRegex(ValueError,"duplicate"):
+            shared_frames(rows+rows,["left_nodes"])
+
     def test_invalid_overlap(self):
         nodes = [dict(id="n5",kind="item",label=x) for x in ("box"," ")]
         result = dict(error="duplicate id or malformed label",data=dict(nodes=nodes))

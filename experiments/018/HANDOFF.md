@@ -2,16 +2,15 @@
 
 [計画と目的](../GOAL.md) ｜ [全工程](../../catalog/queue.tsv) ｜ [実行済みの追加分](completed.tsv) ｜ [検索結果の分析](RESULTS.md) ｜ [TPUの別試行](../019/RESULTS.md)
 
-2026年12月31日15時45分（JST）の記録。PCの工程477はQwenの再判定915枚を終えてGemmaを実行中。KaggleにはTPUバッチ1件を申請済み。後続のジョブの起動や定期監視は予約していない。
+2026年12月31日20時（JST）。工程477と617が終わり、PCは次の箱の映像で工程482を実行中。Kaggleでは478〜481の検索検証を行う。重複実行を防ぐため、`development-01` の保留は維持する。
 
 ## どこまで終わったか
 
-- **679／1,854工程が確定、残り1,175工程**。実験016までの原表で完了済み472件と、実験017・018の[追加分](completed.tsv)207件の合計。工程1102は登録内容の照合。工程477と段階認識の途中結果は残りに含む。実験019は別集計。
-- 工程477のEgoViz 8動画・915枚で、QwenとGemmaの自由記述と直接生成が終了。[4系列、合計3,660件の応答記録](records/pc-477/)を保存。生成上限や無効な応答も記録している。各モデルの起動回数・所要時間は[収録別の時間表](pc-clips.tsv)にある。
-- DINOの検出結果と両モデルの直接生成結果から[再判定できる入力](records/pc-477/refinement/inputs.tsv)と[統合後の候補](records/pc-477/refinement/merged.tsv)を全件分復元。再判定の出力は一部だけが確定した。公開区間より後の応答はPCの実行台帳に順次追加される。
-- [実験019](../019/)の対話型TPUはv5eとv6eとも約1時間で打ち切った。バッチ版は既存の `sg019-tpu6-control-20261231-b1` の同じバージョンを照会する。[最終確認状態](../019/records/sg019-tpu6-control-20261231-b1/status.json)を参照。CPUの10枚と2枚の結果はTPUの実測に含めない。
-
-**公開した途中記録**　[各条件の件数](paired/refinement-counts.tsv)の `frames` に保存済みの範囲を示した。Qwenの再判定は15:18:22 JSTまでの全915枚。モデルへの要求1,861件のうち正常1,852件、打ち切り9件。Gemmaは同日15:18から再判定を実行中。各モデルで同じ通し番号の画像を使用する。途中で集計した値には動画ごとの偏りがある。正常終了は形式の確認で、内容の正しさは別途検証する。
+- **681／1,854工程が確定、残り1,173工程**。実験016までに完了した472件と、実験017・018の[追加分](completed.tsv)209件。実験019は別集計。
+- 工程477は8動画915枚の全件でQwen・Gemmaの自由記述、直接生成、候補再判定を終了。実行器の経過時間は30時間27分51秒。前段が失敗して省略した3,800枠も記録されている。各条件の実要求数は[直接生成の時間表](pc-clips.tsv)と[再判定の集計](paired/refinement-counts.tsv)で確認する。
+- [工程477の記録](records/pc-477/closed/)で試行15,415件とファイル42,566点を照合。過去のDINO検出8,235試行を含む。ZIPの取得と復元は[追試手順](README.md#pcの工程477と482の原本を復元する)を参照。
+- [工程617](records/pc-ego-local-a1/)は局所比較用の入力準備を135.97秒で終了。候補集合3,660件、要求台帳7,320行、分割前の予定16,534呼び出し。これらは新規の推論回数に加えない。
+- [実験019](../019/)の対話型TPUはv5eとv6eとも約1時間で打ち切った。バッチは既存の `sg019-tpu6-control-20261231-b1` 第1版の[照会履歴](../019/records/sg019-tpu6-control-20261231-b1/status.json)を確認する。CPU対照はTPUの実測に含めない。
 
 ## 分析者の入口
 
@@ -22,33 +21,25 @@
 3. [DINOを併用した場合の候補の違い](RESULTS.md#再判定でdinoを組み合わせると入力は変わるか)に注意。Qwenの候補を加えてもR3とR4の両方に候補のある565枚中561枚は同じ入力になる。R6でDINOだけを追加する比較は、両方の直接生成が有効な201枚を対応させる。915枚全体での取りこぼしも別に集計する。
 4. [追試手順](README.md)で、保存済みの応答、候補、検索結果までをGitのファイルから照合する。画像からの再推論は別途、動画・モデル・環境を復元して行う。生成上限・形式不備・候補なし・上流の失敗を混同しない。
 
-## PCの作業を再開する前に
+5. QwenとGemmaを条件をそろえて比較するには[R6の共通192枚](paired/refinement-common.tsv)を参照。採用枚数の動画ごとの偏りと、前段の失敗も報告する。[形式不備](paired/refinement-invalid.tsv)は空欄ラベルとIDの重複を区別した。
 
-リポジトリのルートで、次の読み取り専用の確認をする。先頭のコマンドはPython 3.12の標準ライブラリで実行できる。残りは実行元PCのローカル記録を参照する。
+## 工程482の再開前に確認するもの
+
+箱の動画570枚のうち、先行のK2と重ならない510枚が対象。先行の60枚は[工程477の最初の動画](pc-clips.tsv)と照合済み。次の読み取り専用コマンドで実行状態を確かめる。最初のコマンドはGitだけのコピーで動作し、残りは実行元のPCの記録を使う。
 
 ```powershell
 python -B -X utf8 experiments/018/verify.py
-Get-Content .local/018/sg018-pc-477.txt
-Get-Content .local/scenegraph-jobs/sg018-pc-477/events.jsonl -Tail 3
-Get-Content .local/scenegraph-jobs/sg018-pc-477/000-885271d63b.log -Tail 3
-Get-Content experiments/016/runs/ego-k2-v1/gpu.jsonl -Tail 1
-Get-Content experiments/016/runs/ego-k2-v1/attempts.jsonl -Tail 1
-Get-Content experiments/016/runs/ego-k2-v1/summary.json
+Get-Content .local/scenegraph-jobs/sg018-pc-482/events.jsonl -Tail 3
+Get-Content .local/scenegraph-jobs/sg018-pc-482/000-b5c4403c1c.log -Tail 3
+Get-Content experiments/016/runs/box-gap-v1/gpu.jsonl -Tail 1
+Get-Content experiments/016/runs/box-gap-v1/attempts.jsonl -Tail 1
+Get-Content experiments/016/runs/box-gap-v1/summary.json
 ```
 
-キューには `ego ego-k2-v1 all Q G verifyQ verifyG` の1件だけがある。Qwenの再判定からGemmaの再判定へ自動で移り、終了後に工程482を起動する設定はない。実行中のモデルはGPUの `stage`、試行ID、ログの更新で確認する。`first_open` は未処理項目の一つで、実際の実行順序とは異なる場合がある。別の一括キュー `development-01` は保留中。重複を防ぐため、その保留は維持する。
+キューの内容は `016/complement.py box-gap-v1 Q G verifyQ verifyG` の1件。最後に `done`、終了コード0、`drained`、`first_open` が `null` であることを確認する。処理中の推論を改めて起動しない。途中記録を両モデルそれぞれ510枚まで保存した上で `python -B -X utf8 experiments/018/pc_archive.py --number 482 --capture --offline` を使い、元の `016-inventory.zip` と最終の記録を照合する。
 
-## 477が終了した後の作業
+## Kaggleで引き継ぐもの
 
-1. 実行器に `done`、終了コード0、`drained` があり、`summary.json` の `first_open` が `null` であることを確認。エラーや中断があれば記録を保全し、先に原因を調べる。
-2. 初回だけ実行元で以下を実行する。元のDINOアーカイブ `.local/evidence/k2-detector-ego.zip` を使用する。ZIPと台帳に秘密情報が含まれないかも検査する。
+工程478〜481は477の全件版を使うCPUの検索と順位検証。[入力の事前確認](records/sg018-ego-inputs-20261230-a1/result.json)の索引SHA-256は `6e7ea2b0cdfc1bde3cc9ae479d33fb0bf865043d45c739fe9b7dd6237674a603`。[実行内容](rank_ego.py)と[結果の照合](rank_check.py)を参照。
 
-```powershell
-python -B -X utf8 experiments/018/pc_archive.py --capture --offline
-python -B -X utf8 experiments/018/refine_checkpoint.py --detector .local/evidence/k2-detector-ego.zip --final .local/018/pc-477/ego-k2-v1-vlm.zip
-python -B -X utf8 experiments/018/verify.py --write
-```
-
-3. 検証に通った `ego-k2-v1-vlm.zip` をGitHubのリリース `evidence-018-pc-477` に置き、[検証器](pc_archive.py)と受領記録で取得・復元を確認する。ここまでの公開済み途中記録も保存する。
-4. 工程478〜481はその全件版を使うCPUの検索と順位検証。[事前検査の結果](records/sg018-ego-inputs-20261230-a1/result.json)の入力索引SHA-256は `6e7ea2b0cdfc1bde3cc9ae479d33fb0bf865043d45c739fe9b7dd6237674a603`。[実行内容](rank_ego.py)と[結果の照合](rank_check.py)を参照。
-5. 後続のPC候補はGPUで482の `box-gap-v1`、CPUで617の局所処理用入力の準備。Kaggle GPUの段階認識は[TUMのa3](records/sg018-stage-tum-20261231-a3/result.json)の944が23/89枚、1363が12/89枚、[EgoViz](records/sg018-stage-ego-20261230-a2/result.json)の1076が26/82枚。元の実行IDとアーカイブのハッシュを照合して残りを引き継ぐ。938、1070、1531は完了済み。
+Kaggle GPUの段階認識は[TUMのa3](records/sg018-stage-tum-20261231-a3/result.json)の944が23/89枚、1363が12/89枚、[EgoViz](records/sg018-stage-ego-20261230-a2/result.json)の1076が26/82枚。元の実行IDとアーカイブのハッシュを照合して残りを引き継ぐ。938、1070、1531は完了済み。

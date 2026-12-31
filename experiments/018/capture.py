@@ -12,7 +12,7 @@ from cpu import JOBS
 
 RECORDS=HERE/"records"
 GROUPS={"pc-cpu-a1":"checks","pc-base-a1":"base","pc-frozen-a1":"frozen","pc-frozen-a2":"frozen",
-        "pc-r5-a1":"r5"}
+        "pc-r5-a1":"r5","pc-ego-local-a1":"ego-local"}
 PREPARED={609:"box-k2-local-v1",612:"tum-k2-local-v1",617:"ego-k2-local-v1"}
 R5_REGISTRY=ROOT/"experiments/016/stage_lookup/registered.json"
 R5_SHA="cbeab46011f827ccb15b797479a6284b7dba56610376edbf4fe11a3ece1b406b"

@@ -85,6 +85,34 @@ def compare(a, b, r6):
     return c
 
 
+def shared_frames(changes, fields):
+    """Use only the same image when comparing two candidate sets and two judges."""
+    grouped = defaultdict(dict)
+    for row, metrics in changes:
+        key = row["clip"], row["id"]
+        m = row["model"]
+        require(m not in grouped[key], "duplicate R6 input")
+        grouped[key][m] = metrics
+    counts = defaultdict(Counter)
+    for (clip,_), models in grouped.items():
+        if set(models) != {"Q","G"}:
+            continue
+        both = all(v["both_ok"] for v in models.values())
+        if both:
+            require(models["Q"]["D_in"] == models["G"]["D_in"],"different DINO pool sizes")
+        for m,v in models.items():
+            for subset in (clip,"TOTAL"):
+                c = counts[subset,m]
+                c["observed"] += 1
+                c["own_pair_ok"] += v["both_ok"]
+                if both:
+                    c["four_ok"] += 1
+                    c.update({k:v[k] for k in fields})
+    return [dict(clip=clip,model=m,observed=c["observed"],own_pair_ok=c["own_pair_ok"],four_ok=c["four_ok"],
+                 **{k:c[k] if c["four_ok"] else "-" for k in fields})
+            for (clip,m),c in sorted(counts.items())]
+
+
 def table(write=False):
     with (FOLDER/"merged.tsv").open(encoding="utf-8",newline="") as f:
         inputs = list(csv.DictReader(f,delimiter="\t"))
@@ -157,6 +185,9 @@ def table(write=False):
            for (m,x,y,eq),v in sorted(pairs.items())],write)
     output("refinement-r6.tsv",[dict(row, **{n:v[n] if v["both_ok"] else "-" for n in common[-4:]+r6})
            for row,v in changes],write)
+    shared = shared_frames(changes, common[-4:]+r6)
+    if shared:
+        output("refinement-common.tsv",shared,write)
     print("paired refinement frames", dict(last))
 
 

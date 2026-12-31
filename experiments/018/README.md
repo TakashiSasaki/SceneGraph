@@ -85,11 +85,15 @@ Kaggle CPUで元動画から[TUM](records/sg018-tum-inputs-20261230-a1/result.js
 
 リポジトリ直下で `python -B -X utf8 experiments/018/verify.py` を実行すると、保存した4組のマニフェスト、画像リスト、条件、要求のハッシュと件数、実行器のコマンド・終了状態を照合する。入力ファイルは [1102](records/pc-r5-a1/1102/) の各実行名の下にgzip圧縮してある。元の登録照合を繰り返す場合は、[実験016の復元手順](../016/)で画像、先行実行、実行時コードの写しも用意し、`python -B -X utf8 experiments/016/stage_lookup/lookup.py register` を使う。
 
-## 工程477の途中経過
+## 工程477の実行記録
+
+[全件版の記録](records/pc-477/closed/)は2026年12月31日19時56分（JST）までの処理を含む。直接生成、再判定ともにQwenとGemmaで全915枚の記録を確定した。モデル呼び出しがなかった画像や無効な応答も分母に残す。[モデル間の比較](RESULTS.md#工程477のgemma再判定とモデル間の比較)を参照。
 
 現在の実行状態、公開済みの範囲、次回の確認手順は[引き継ぎ](HANDOFF.md)を参照。[候補の変化と比較できる件数](RESULTS.md#再判定でdinoを組み合わせると入力は変わるか)は全915枚の前段の結果から算出した。
 
 ### 再判定の入力と応答を検査する
+
+両モデルを同じ画像にそろえるには[動画別の共通範囲](paired/refinement-common.tsv)を使う。`observed` はR6の4通りに実要求がある枚数、`own_pair_ok` はそのうち当該モデルでDINOなし・ありが双方正常、`four_ok` は両モデルとも双方正常な枚数。ノード・関係の合計とその増減は `four_ok` の画像だけを使う。前段の失敗でR6を呼べない画像は[条件別の集計](paired/refinement-counts.tsv)から確認できる。
 
 [形式が無効だった応答](paired/refinement-invalid.tsv)を調べるには、`checkpoint` 列のファイルを[区間別の記録](records/pc-477/refinement/)で開き、`attempt` 列の試行IDを探す。まとめて記録されたエラー `duplicate id or malformed label` を元のノードから調べ直し、空の物品名・ID重複・不明な種別をそれぞれ1件ずつ数える。1応答で複数の理由が成立し得る。どれにも分類できない場合は `unclassified_invalid` に記録する。出力の書き換えや部分的な採用は行わない。
 
