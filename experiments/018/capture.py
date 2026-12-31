@@ -11,8 +11,11 @@ from prepare import BASE, HERE, ROOT, WORK
 from cpu import JOBS
 
 RECORDS=HERE/"records"
-GROUPS={"pc-cpu-a1":"checks","pc-base-a1":"base","pc-frozen-a1":"frozen","pc-frozen-a2":"frozen"}
-PREPARED={609:"box-k2-local-v1",612:"tum-k2-local-v1"}
+GROUPS={"pc-cpu-a1":"checks","pc-base-a1":"base","pc-frozen-a1":"frozen","pc-frozen-a2":"frozen",
+        "pc-r5-a1":"r5"}
+PREPARED={609:"box-k2-local-v1",612:"tum-k2-local-v1",617:"ego-k2-local-v1"}
+R5_REGISTRY=ROOT/"experiments/016/stage_lookup/registered.json"
+R5_SHA="cbeab46011f827ccb15b797479a6284b7dba56610376edbf4fe11a3ece1b406b"
 def require(ok,why):
     if not ok:raise ValueError(why)
 def read(p):return json.loads(p.read_bytes())
@@ -46,6 +49,13 @@ def cpu(folder):
         else:
             require(r["exit"]==0,"failed job")
             files[f"{n}.stdout"]=logs
+        if n==1102:
+            require(sha(R5_REGISTRY.read_bytes())==R5_SHA, "changed R5 registry")
+            for name,info in read(R5_REGISTRY).items():
+                for filename,digest in info["files"].items():
+                    raw=(ROOT/"experiments/016/runs"/name/filename).read_bytes()
+                    require(sha(raw)==digest, "changed R5 input")
+                    files[f"{n}/{name}/{filename}.gz"]=raw
         if n in PREPARED:
             path=ROOT/"experiments/016/runs"/PREPARED[n]
             subset=["manifest.json","conditions.jsonl","pools.jsonl","requests.jsonl","sources.jsonl"]

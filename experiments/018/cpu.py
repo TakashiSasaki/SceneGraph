@@ -3,7 +3,8 @@ from pathlib import Path
 from datetime import datetime,timezone
 import csv,hashlib,json,os,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[2]
-JOBS={"checks":(*range(483,492),539,578),"base":(*range(622,650),609,612),"frozen":tuple(range(492,499))}
+JOBS={"checks":(*range(483,492),539,578),"base":(*range(622,650),609,612),"frozen":tuple(range(492,499)),
+      "r5":(1102,), "ego-local":(617,)}
 def now():return datetime.now(timezone.utc).isoformat()
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def run(folder,group="checks",workspace=ROOT):
@@ -25,12 +26,17 @@ def run(folder,group="checks",workspace=ROOT):
                     (args[1]=="tum" or args[2]=="ego_7115c084e3af" or (group=="frozen" and args[1]=="ego" and args[3]=="k2")))
                 or (script=="016/frame_one/assess.py" and args[2]=="base" and args[3] in ("Q","G")
                     and (args[0]=="tum" or args[1]=="ego_7115c084e3af") and args[4:] in ([],["--save"]))
+                or (n==1102 and script=="016/stage_lookup/lookup.py" and args==["register"])
+                or (n==617 and script=="016/local_compare/run.py" and args==["prepare","ego-k2-v1","ego-k2-local-v1"])
                 or (script=="016/local_compare/run.py" and args in (
                     ["prepare","box-k2-v1","box-k2-local-v1","--families","R4"],
                     ["prepare","tum-k2-v1","tum-k2-local-v1"]))):
             raise ValueError("not a registered CPU job")
         if sha(path)!=job["script_sha256"] or path!=workspace/job["script"]:
             raise ValueError("recipe has changed")
+        if n==617:
+            if json.loads((workspace/"experiments/016/runs/ego-k2-v1/summary.json").read_bytes())["first_open"] is not None:
+                raise ValueError("wait for job 477 to close")
         log=folder/f"{n}.log"
         entry=dict(number=n,command=job["command"],script_sha256=sha(path),started_utc=now())
         print("START",n,entry["started_utc"],flush=True)

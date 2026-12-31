@@ -7,7 +7,7 @@ import gzip
 import io
 import json
 import re
-from capture import GROUPS,JOBS,PREPARED,RECORDS,read,require,sha,packed
+from capture import GROUPS,JOBS,PREPARED,R5_REGISTRY,R5_SHA,RECORDS,read,require,sha,packed
 from prepare import HERE,ROOT,BASE,PREV
 import dino
 import direct
@@ -74,6 +74,31 @@ def base_check(cmd):
     require({x.name:digest(x) for x in pins+files}==read(out/"hashes.json"),"changed report "+str(out))
     for f in files[:2]:json.loads(gzip.decompress(f.read_bytes()))
 
+def r5_plan(path,stdout):
+    """1102 checks the original requested records, even before any R5 predictions exist."""
+    require(digest(R5_REGISTRY)==R5_SHA,"changed R5 registration")
+    registry=read(R5_REGISTRY)
+    expected=[]
+    for ds,clips,count in (("ego",8,915),("tum",6,1185)):
+        for model in "QG":
+            name=f"{ds}-k2-r5-{model}-v2"
+            info=registry[name]
+            data={k:gzip.decompress((path/name/(k+".gz")).read_bytes()) for k in info["files"]}
+            require({k:sha(b) for k,b in data.items()}==info["files"],"R5 input differs")
+            cfg=json.loads(data["manifest.json"])["config"]
+            src=list(map(json.loads,data["sources.jsonl"].splitlines()))
+            modes=list(map(json.loads,data["conditions.jsonl"].splitlines()))
+            req=list(map(json.loads,data["requests.jsonl"].splitlines()))
+            require(info["run"]==name and cfg["dataset"]==ds and cfg["model"]==model and
+                    len(src)==count and len({s["id"] for s in src})==count and
+                    len({s["clip_id"] for s in src})==clips and
+                    [m["condition"] for m in modes]==cfg["conditions"]==info["conditions"] and
+                    len(req)==info["records"]==count*2 and
+                    [(r["task_id"],r["state"]) for r in req]==
+                    [(c+"/"+s["id"],"planned") for s in src for c in info["conditions"]],"R5 plan")
+            expected.append(f"{name} {clips} {count} {2*count}")
+    require(stdout.read_text("utf8").splitlines()==expected,"R5 registration log")
+
 def cpu(q):
     checks=0
     for folder,group in GROUPS.items():
@@ -105,6 +130,8 @@ def cpu(q):
                 m=json.loads(data["manifest.json"])
                 require(m["run_id"]==PREPARED[n] and m["config"]["pool_sha256"]==sha(data["pools.jsonl"])
                         and m["config"]["requests_sha256"]==sha(data["requests.jsonl"]),"plan identity")
+            elif n==1102:
+                r5_plan(path/str(n),f)
             elif n>=622:
                 if n%2:
                     require(q[n-1]["command"]==job["command"]+" --save" and
