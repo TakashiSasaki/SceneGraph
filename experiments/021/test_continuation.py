@@ -47,6 +47,22 @@ class Continuations(unittest.TestCase):
         self.assertEqual([last["added"],last["new_both_ok"],last["new_local_only"]],[12,8,1])
         self.assertEqual(data["sg018-stage-tum-20261231-a4",944]["calls_in_partial"],6)
 
+    def test_append_only_log_preserves_original_zip_bytes(self):
+        def journal(body):
+            data=io.BytesIO()
+            with zipfile.ZipFile(data,"w") as z:
+                z.writestr("attempts.jsonl",body)
+                z.writestr("tail",b"last")
+            return data.getvalue()
+        body=b"".join((make.sha(str(i).encode())+"\n").encode() for i in range(4096))
+        older=journal(body)
+        variants=(body+b"appended\n",body[:-120],body[:-8]+b"changed!",b"new first"+body)
+        for i,x in enumerate(variants):
+            latest=journal(x)
+            patch_bytes=zip_delta.encode(older,latest)
+            if i<3:self.assertLess(len(patch_bytes),len(body)//30)
+            self.assertEqual(zip_delta.decode(older,patch_bytes,len(latest),make.sha(latest)),latest)
+
     def test_transport_does_not_change_a_zip(self):
         def raw(stamp,count):
             stream=io.BytesIO()
@@ -224,6 +240,27 @@ class Continuations(unittest.TestCase):
         scope={"__name__":"dry_run"}
         exec(compile(raw,"colab.py","exec"),scope)
         return raw,q,scope
+
+    def test_t4_fallbacks_on_a_new_machine(self):
+        args=("sg021-test-t4-fallback",944,"T4",2380,240)
+        raw,q=make.build(*args,gpu_fallbacks=True)
+        self.assertEqual(q["fallback_specs"],["L4","A100"])
+        scope={"__name__":"dry_run"}
+        exec(compile(raw,"colab.py","exec"),scope)
+        for label,family in [("Tesla T4","T4"),("NVIDIA L4","L4"),
+                             ("NVIDIA A100-SXM4-40GB","A100"),("NVIDIA A100-PCIE-80GB","A100")]:
+            self.assertTrue(scope["allowed_cards"]([label]))
+            self.assertEqual(scope["gpu_family"](label),family)
+        self.assertFalse(scope["allowed_cards"](["NVIDIA A10"]))
+        self.assertIn(b'out["fallback"]=SPEC["machine_shape"]!=gpu_family(names[0])',raw)
+        _,previous=make.build(*args)
+        self.assertNotIn("fallback_specs",previous)
+        self.assertEqual(q["lane_sha256"],previous["lane_sha256"])
+        for card in ("L4","A100"):
+            with self.assertRaisesRegex(ValueError,"new T4"):
+                make.build(*args[:2],card,*args[3:],gpu_fallbacks=True)
+        with self.assertRaisesRegex(ValueError,"new T4"):
+            make.build(*args,reuse="sg021-tum-q-20270101-e1",gpu_fallbacks=True)
 
     def test_actual_job_identities(self):
         queue=verify.queue()

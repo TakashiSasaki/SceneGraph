@@ -37,9 +37,12 @@ def once(s,a,b):
     require(s.count(a)==1,"unexpected count for "+a[:42])
     return s.replace(a,b)
 
-def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None,checkpoint_every=10):
+def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None,checkpoint_every=10,
+          gpu_fallbacks=False):
     require(re.fullmatch(r'sg021-[a-z0-9-]{5,44}',rid),"run ID")
     require(type(checkpoint_every) is int and 1<=checkpoint_every<=10,"checkpoint interval")
+    require(type(gpu_fallbacks) is bool and (not gpu_fallbacks or (card=="T4" and not reuse)),
+            "fallbacks apply to new T4 requests only")
     require(number in SCHEDULE and card in CARDS and 600<=work_s<=34000 and 180<=reserve<=1800,"bounds")
     base=PREV/SCHEDULE[number]
     prev=base
@@ -83,7 +86,7 @@ def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None,checkpoint_ev
     body=once(body,'1<=len(cards)<=2','len(cards)==1')
     body=once(body,'out["fallback"]=any("T4" in n.split() for n in names)',
               'out["fallback"]=SPEC["machine_shape"] not in names[0].split()')
-    if card=="A100" or reuse:
+    if card=="A100" or reuse or gpu_fallbacks:
         body=once(body,'all(any(k in n.split() for k in ("T4","L4","A100")) for n in names)',
                   'allowed_cards(names)')
         body=once(body,'SPEC["machine_shape"] not in names[0].split()','SPEC["machine_shape"]!=gpu_family(names[0])')
@@ -136,6 +139,7 @@ def build(rid,number,card,work_s,reserve=360,prior=None,reuse=None,checkpoint_ev
                  name=job["archive"]["name"],sha256=sha(source),bytes=len(source),
                  timeout_seconds=spec["timeout_seconds"],lane_sha256=sha(lane_code.encode()))
     if reuse:request["reuse"]=reuse
+    if gpu_fallbacks:request["fallback_specs"]=list(CARDS[1:])
     if checkpoint_every!=10:request["checkpoint_every"]=checkpoint_every
     return source,request
 
@@ -147,11 +151,13 @@ if __name__=="__main__":
     cli.add_argument("--work",type=int,required=True)
     cli.add_argument("--reserve",type=int,default=360)
     cli.add_argument("--prior")
+    cli.add_argument("--gpu-fallbacks",action="store_true",
+                     help="new T4 request with L4 and A100 alternatives, including suffixed A100 model names")
     cli.add_argument("--checkpoint-every",type=int,default=10,help="save a cumulative snapshot after 1 to 10 new frames")
     cli.add_argument("--reuse",help="Colab run that supplied the verified cache on this same VM")
     cli.add_argument("--out",type=Path,default=WORK)
     a=cli.parse_args()
-    data,r=build(a.run_id,a.number,a.card,a.work,a.reserve,a.prior,a.reuse,a.checkpoint_every)
+    data,r=build(a.run_id,a.number,a.card,a.work,a.reserve,a.prior,a.reuse,a.checkpoint_every,a.gpu_fallbacks)
     put(a.out/a.run_id/"source.py",data)
     put(a.out/a.run_id/"request.json",(json.dumps(r,indent=2)+"\n").encode())
     print(json.dumps(r))

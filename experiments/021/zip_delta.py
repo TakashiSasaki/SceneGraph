@@ -51,6 +51,21 @@ def parts(raw):
             if end-pos>=40:yield i.filename,pos,end
 
 
+def same_prefix(prev,view,i,j,a,b):
+    """Length of an identical prefix of two compressed member payloads."""
+    hi=min(j-i,b-a)
+    if prev[i:i+hi]==view[a:a+hi]:return hi
+    if hi<1024 or prev[i:i+40]!=view[a:a+40]:return 0
+    # An appended journal usually changes the last deflate block, even when
+    # its earlier blocks are byte-identical. Never rely on that assumption.
+    lo=40
+    while lo<hi:
+        m=(lo+hi+1)//2
+        if prev[i+lo:i+m]==view[a+lo:a+m]:lo=m
+        else:hi=m-1
+    return lo
+
+
 def encode(base,data):
     idx={name:(a,b) for name,a,b in parts(base)}
     view=memoryview(data)
@@ -60,11 +75,12 @@ def encode(base,data):
     for name,a,b in parts(data):
         if name not in idx:continue
         i,j=idx[name]
-        if j-i!=b-a or prev[i:j]!=view[a:b]:continue
+        length=same_prefix(prev,view,i,j,a,b)
+        if not length:continue
         require(a>=cursor,"overlapping ranges")
-        out+=struct.pack("<III",a-cursor,i,b-a)
+        out+=struct.pack("<III",a-cursor,i,length)
         out+=view[cursor:a]
-        cursor=b
+        cursor=a+length
     out+=struct.pack("<III",len(data)-cursor,0,0)
     out+=view[cursor:]
     return zlib.compress(out,4)

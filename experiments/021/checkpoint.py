@@ -21,7 +21,7 @@ def check(folder,step,byte_count,digest):
     prev=req["previous"]
     require(req["run_id"]==folder.name and colab.ID.fullmatch(folder.name),"run identity")
     source,rebuilt=make.build(folder.name,number,req["accelerator"],req["work_s"],req["reserve"],
-                              prev,req.get("reuse"),req.get("checkpoint_every",10))
+                              prev,req.get("reuse"),req.get("checkpoint_every",10),"fallback_specs" in req)
     require(req==rebuilt and source==(folder/"source.py").read_bytes(),"changed source")
     require(0<step<=req["frames"]-req["prior_frames"] and step%req.get("checkpoint_every",10)==0,
             "bad snapshot number")

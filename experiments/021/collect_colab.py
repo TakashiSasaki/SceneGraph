@@ -30,7 +30,7 @@ def validate(rid,source,receipt,log,data,files):
     prior=plan["previous"]
     payload,request=make.build(rid,n,card,plan["work_s"],plan["reserve"],
                                prior if prior!=make.SCHEDULE[n] else None,plan.get("reuse"),
-                               plan.get("checkpoint_every",10))
+                               plan.get("checkpoint_every",10),"fallback_specs" in plan)
     require(plan==request and source==payload and receipt["upload_sha256"]==sha(source)
             and receipt["upload_bytes"]==len(source),"source or request changed")
     spec=ast.literal_eval(ast.parse(source).body[0].value)
