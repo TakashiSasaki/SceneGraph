@@ -91,6 +91,10 @@ Kaggle CPUで元動画から[TUM](records/sg018-tum-inputs-20261230-a1/result.js
 
 ### 再判定の入力と応答を検査する
 
+保存済みの出力を `python -B -X utf8 experiments/018/refine_pairs.py` で再集計する。[条件別](paired/refinement-counts.tsv)の `frames` は各モデルの確定範囲、`calls` はモデルへの実要求数。正常応答だけを対象に、候補数とそのうちDINO由来の数を `input_ok` と `input_D_ok`、1個以上の物品・関係がある枚数を `nonempty` と `linked` に記録した。`D_nodes` は残ったDINO由来のノード数、`D_edges` は片端以上がそのノードである関係数。
+
+[対比較](paired/refinement-pairs.tsv)は同じ画像で両方のモデル呼び出しがあった場合のみ。画像・モデル・指示文・設定・スキーマの一致で行を分け、応答本文の一致数を `same_reply` に記録する。打ち切り・無効な応答も比較件数に含み、物品や関係の計数は両方正常なペアに限る。[R6の各画像](paired/refinement-r6.tsv)では、既存候補の由来とIDが変わらないことを確認してから、有向の三つ組で比較する。`lost_*` と `gained_*` はDINO以外の候補に限る。消えた関係のうち端点が消えた数が `lost_endpoint`、両端が残った数が `lost_kept_endpoints`、後者のうち同じ子からDINOの親への関係が出た数が `lost_kept_to_D`。評価できない欄は `-` で示す。
+
 [入力表](records/pc-477/refinement/inputs.tsv)の `frame` は1始まりの通し番号。`eligible` は候補あり、`no_candidates` は候補が空でモデルを呼ばない処理、`upstream_failed` は前段の結果を使えない処理を示す。後二者は区別して扱う。R1のノード数の `-` は出力が使えなかった場合で、0は正常な空の配列。R2-Dは[既存の検出記録](../../reproduce/assets.json)の `k2-detector-ego` から対象条件だけを抜き出した [DINO.jsonl.gz](records/pc-477/refinement/DINO.jsonl.gz)を使用する。
 
 [統合表](records/pc-477/refinement/merged.tsv) の `_nodes` は統合後の候補数、`_from_D` はそのうちDINO由来の数。`same_` で始まる列は同一画像で両方に候補があるとき、モデルが見るID・ラベル・座標が順序も含めて一致すれば1、異なれば0、それ以外は `-`。各行は入力表と同じ `frame`、`clip`、`id` で対応する。R3とR6は判定モデルを変えても候補を集める方法が同じなので、統合表では各1列にまとめた。

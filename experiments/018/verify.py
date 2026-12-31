@@ -26,6 +26,7 @@ import search_index
 import pc_archive
 import refine_checkpoint
 import edge_repetition
+import refine_pairs
 import rank_check
 import preflight_ego
 
@@ -269,6 +270,7 @@ def verify(write=False):
     refine_checkpoint.input_table()
     require("verifyQ" in refine_checkpoint.check_saved(), "missing Qwen refinement checkpoint")
     edge_repetition.table(write)
+    refine_pairs.table(write)
     out=io.StringIO()
     w=csv.writer(out,delimiter="\t",lineterminator="\n")
     w.writerow(["number","run_id","seconds","command","evidence","sha256"])
