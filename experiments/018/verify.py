@@ -22,6 +22,7 @@ import direct_graphs
 from gpu_choice import allowed_cards
 import stage_pairs
 import stage_assess
+import stage_repeat
 import direct_assess
 import stability
 import repeat_dino
@@ -264,6 +265,7 @@ def verify(write=False):
     stage_pairs.table(write)
     local_storage.recorded(local_plan.table(write))
     rows.extend(stage_assess.collect(q,{r[0] for r in rows}))
+    stage_repeat.verify()
     rows.extend(direct_assess.collect(q))
     rows.extend(pc_archive.collect(q))
     rows.extend(pc_archive.collect(q,pc_archive.GAP))
