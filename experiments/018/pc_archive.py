@@ -45,6 +45,10 @@ class Source(Run):
     @property
     def full(self):return self.dest/"closed"
     @property
+    def refinement(self):return self.dest/"refinement"
+    @property
+    def dino(self):return self.refinement/"DINO.jsonl.gz"
+    @property
     def hold(self):return WORK/f"pc-{self.number}"
     @property
     def job(self):return JOB.parent/f"sg018-pc-{self.number}"
@@ -408,10 +412,10 @@ def record(cache,offline,restore,capture=False,source=EGO):
     start,end=dispatch(q,raw,source)
     report,times,preds,omitted=inspect(path,source.live.name,source.frames)
     direct_match(path,source)
-    if source==EGO:
+    if source==EGO or source.refinement.exists():
         from refine_checkpoint import check_saved
         with zipfile.ZipFile(path) as z:
-            require("verifyQ" in check_saved(final=z),"missing Qwen snapshot")
+            check_saved(final=z,source=source)
     item=read(ROOT/"reproduce/assets.json")["files"][source.prior]
     base=(ROOT/".local/evidence" if capture else cache)/(source.prior+".zip")
     if not base.exists():base=available(cache,base.name,item["release"],item,offline)

@@ -271,7 +271,12 @@ def verify(write=False):
             if source.number in nums:require(len(sealed)==source.frames,"incomplete direct evidence")
     refine_checkpoint.input_table()
     require("verifyQ" in refine_checkpoint.check_saved(), "missing Qwen refinement checkpoint")
+    if pc_archive.GAP.refinement.exists():
+        refine_checkpoint.input_table(source=pc_archive.GAP)
+        refine_checkpoint.check_saved(source=pc_archive.GAP)
     edge_repetition.table(write)
+    if pc_archive.GAP.dest.exists():
+        edge_repetition.table(write,pc_archive.GAP)
     refine_pairs.table(write)
     out=io.StringIO()
     w=csv.writer(out,delimiter="\t",lineterminator="\n")

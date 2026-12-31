@@ -9,12 +9,12 @@ import json
 import re
 from statistics import median
 from capture import HERE,require,sha,read,packed,put
-from direct import LIVE,DEST,manifest,lines,examine,ids
+from direct import LIVE,DEST,manifest,lines,examine,ids,EGO
 
 def date(t):return datetime.fromisoformat(t)
 
-def capture_server(name):
-    folder=LIVE/"servers"/name
+def capture_server(name,source=EGO):
+    folder=source.live/"servers"/name
     start,ready,props=[read(folder/k) for k in ("start.json","ready.json","props.json")]
     cmd=start["cmd"]
     require(cmd[5:13]==["-ngl","99","--reasoning","off","-c","8192","-np","1"] and
@@ -23,7 +23,7 @@ def capture_server(name):
     info=dict(server=name,started=start["utc"],ready=ready["utc"],startup_s=ready["seconds"],
               gpu_layers_requested=99,context=8192,slots=1,reasoning="off",
               hashes={p.name:sha(p.read_bytes()) for p in (folder/"start.json",folder/"ready.json",folder/"props.json")})
-    put(DEST/("server-"+name+".json"),packed(info))
+    put(source.dest/("server-"+name+".json"),packed(info))
 
 def get_samples(model):
     for x in lines(LIVE/"gpu.jsonl"):

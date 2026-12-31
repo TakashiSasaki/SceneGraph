@@ -170,9 +170,15 @@ python -B -X utf8 experiments/018/test_rank_ego.py
 
 初回の試行では元動画のRGBと時刻が一致しても、PNGを標準の圧縮設定で再保存するとファイルの照合に失敗した。EgoVizの保存済みK2は圧縮レベル1なので、[元の入力復元処理](../016/frame_inputs/replay_inputs.py)で強制的に復号・再圧縮し、画像ファイルのSHA-256まで照合する。[入力検査の記録](records/pc-477/input-check.json)は検査専用で、推論や検索の完了件数に含めない。8枚の過去の試行を使ったテストは、復元済みのデータがあるときだけ行う。
 
-工程477が完了した後、[pc_archive.py](pc_archive.py) で応答の原本、失敗、親子の依存関係、実行時間、モデルサーバーの設定を確認する。既に公開済みのDINOの生データ21,045ファイルを再利用し、追加分と合わせて検証する。全ての入力の確定と公開後に、[rank_check.py](rank_check.py) で検索と順位付けの結果を照合する。実施済みの工程は [completed.tsv](completed.tsv) を参照。
+工程477の[全件版のZIP](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-018-pc-477)を公開し、[pc_archive.py](pc_archive.py) で元のDINO検出21,045ファイルと合わせて42,566ファイルを照合した。2026年12月31日20時04分（JST）にGitHubから別フォルダーに2本のZIPを取得し直し、全ファイル・試行・予測・区間記録が一致した。検索と順位付けには [rank_check.py](rank_check.py) を使う。実施済みの工程は [completed.tsv](completed.tsv) を参照。
+
+[工程477の受領記録](records/pc-477/closed/receipt.json)の `attempts=15415` には前からあったDINO検出8,235試行が含まれる。`model_attempts=7180` は言語モデル側で試行を記録した数で、このうち51件は空の候補を受け取ってモデルの実行を省略している。[要求ごとの時間](records/pc-477/closed/calls.tsv.gz)から `finish=no_candidates` を除いた7,129件が実要求数。さらに前段で失敗して試行自体がなかった3,800枠も含めると全19,215枠になる。
 
 ### PCの工程477と482の原本を復元する
+
+工程482の[反復の確認表](paired/box-gap-edge-repetition.tsv)と[件数](paired/box-gap-edge-repetition-counts.tsv)は `python -B -X utf8 experiments/018/edge_repetition.py --number 482` で再集計できる。表の範囲は[公開済み区間](records/pc-482/)に限る。途中の区間ファイル、サーバー、グラフの入力、モデルの応答のハッシュを工程477と分けた。
+
+再判定の途中記録は、該当工程の直接生成が両モデルとも全枚数そろってから扱う。`refine_checkpoint.py` と `refine_inputs.py` の `--number` は既定が477、箱の追加510枚は482を指定する。実行元で区間を作る際は各工程で初回に限り `refine_checkpoint.py --number 482 --extract` と `refine_inputs.py --number 482 --write` で検出応答と候補表を固定する。検証は同じコマンドから `--extract` と `--write` を外して実行する。工程名・画像・検出記録・設定のハッシュが異なる組み合わせは拒否する。
 
 途中の記録を検査するには、`python -B -X utf8 experiments/018/direct.py --number 482 --model Q` のように工程番号とモデル（QかG）を指定する。チェック済みの自由記述と直接生成の対だけが集計される。未収録のモデルには集計を表示しない。工程ごとに対象画像の集合・実行名・設定のハッシュを照合する。ファイル名の番号はその工程内で1から数えた位置で、動画内のフレーム番号ではない。運用側で `--through` を付けると、指定枚数まで確定している場合に限り前回からの差分を保存する。全件版の検査では途中記録の入力と応答原本が一致することを確認する。
 

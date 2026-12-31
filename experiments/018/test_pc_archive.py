@@ -45,6 +45,14 @@ class Check(TestCase):
                 other=a.GAP if source==a.EGO else a.EGO
                 with self.assertRaisesRegex(ValueError,"source configuration"):
                     direct.manifest(raw,other)
+                import refine_checkpoint as ref
+                with TemporaryDirectory() as temp, patch.object(direct,"RECORDS",Path(temp)):
+                    direct.save(source.dest/"manifest.json.gz",raw)
+                    ids=ref.detector_ids(path,extract=True,source=source)
+                    self.assertEqual(len(ids),source.frames)
+                    self.assertEqual(len(ref.sources(source)),source.frames)
+                    self.assertTrue(source.dino.is_file())
+                    self.assertFalse(other.dino.exists())
 
     def test_events(self):
         q=a.script_jobs()

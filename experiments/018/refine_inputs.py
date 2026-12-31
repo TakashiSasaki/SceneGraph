@@ -1,4 +1,4 @@
-"""Replay 477's original merge and reconstruct each sealed request without running a model."""
+"""Replay 477 or 482 candidate merges and reconstruct each sealed request without running a model."""
 import argparse
 from collections import Counter
 import csv
@@ -17,8 +17,8 @@ ARMS = ("R3", "R4-Q", "R4-G", "R6-noD", "R6-withD")
 PAIRS = (("R3", "R4-Q"), ("R3", "R4-G"), ("R6-noD", "R6-withD"))
 
 
-def check_recipe():
-    cfg = json.loads(gzip.decompress((ref.DEST / "manifest.json.gz").read_bytes()))["config"]
+def check_recipe(source=ref.EGO):
+    cfg = json.loads(gzip.decompress((source.dest / "manifest.json.gz").read_bytes()))["config"]
     for name, digest in cfg["code"].items():
         folder = "016" if name == "recognition.py" else "015"
         require(sha((ROOT / "experiments" / folder / name).read_bytes()) == digest, "different recipe "+name)
@@ -40,7 +40,7 @@ def rebuild(src, parents, nodes, model, kind):
     return pool, spec
 
 
-def table(rows, parents, nodes, write):
+def table(rows, parents, nodes, write, source=ref.EGO):
     buf = io.StringIO()
     w = csv.writer(buf, delimiter="\t", lineterminator="\n")
     w.writerow(["frame","clip","id"] + [arm+suffix for arm in ARMS for suffix in ("_nodes","_from_D")]
@@ -64,7 +64,7 @@ def table(rows, parents, nodes, write):
             result.append(same)
             counts[b][same] += 1
         w.writerow(result)
-    target = ref.FOLDER / "merged.tsv"
+    target = source.refinement / "merged.tsv"
     data = buf.getvalue().encode()
     if write:
         put(target, data)
@@ -74,12 +74,13 @@ def table(rows, parents, nodes, write):
         print(a,b,"equal",c[1],"different",c[0],"not paired",c["-"])
 
 
-def replay(raw, parents, nodes):
+def replay(raw, parents, nodes, source=ref.EGO):
     it = map(json.loads, raw.splitlines())
     header = next(it)
     model = header["model"]
     total = Counter()
-    rows = ref.sources()[header.get("first",1)-1:header["through"]]
+    ref.require(header["config"] == source.config, "wrong source configuration")
+    rows = ref.sources(source)[header.get("first",1)-1:header["through"]]
     for (k, src, _), row in zip(ref.tasks(rows, model), it, strict=True):
         require(row["task"]["task_id"] == k, "wrong task during replay")
         pool, spec = rebuild(src, parents, nodes, model, ref.group(k)[:-2])
@@ -95,18 +96,20 @@ def replay(raw, parents, nodes):
     return total
 
 
-def inputs():
-    check_recipe()
-    rows, nodes = ref.sources(), {}
-    parents = ref.direct_parents([r["id"] for r in rows], nodes) | ref.dino_parents(nodes)
+def inputs(source=ref.EGO):
+    check_recipe(source)
+    rows, nodes = ref.sources(source), {}
+    parents = ref.direct_parents([r["id"] for r in rows], nodes, source) | ref.dino_parents(nodes, source)
     return rows, parents, nodes
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--write", action="store_true", help="maintainer: save an immutable merge table")
+    cli.add_argument("--number", type=int, choices=list(ref.SOURCES), default=477)
     a = cli.parse_args()
-    rows, parents, nodes = inputs()
-    table(rows, parents, nodes, a.write)
-    for p in sorted(ref.FOLDER.glob("verify?-*.jsonl.gz")):
-        replay(gzip.decompress(p.read_bytes()), parents, nodes)
+    source = ref.SOURCES[a.number]
+    rows, parents, nodes = inputs(source)
+    table(rows, parents, nodes, a.write, source)
+    for p in sorted(source.refinement.glob("verify?-*.jsonl.gz")):
+        replay(gzip.decompress(p.read_bytes()), parents, nodes, source)

@@ -152,6 +152,7 @@ def checkpoint(model,through,source=EGO):
     require(not starts,"open attempt")
     info={a["artifact_id"]:a for a in lines(live/"artifacts.jsonl") if a["task_id"] in requested}
     content=[]
+    servers=set()
     for pos,task in enumerate(tasks):
         for attempt in trials[task]:
             files=[]
@@ -164,7 +165,16 @@ def checkpoint(model,through,source=EGO):
             attempt["artifacts"]=files
         item=dict(task=finalized[task],trials=trials[task])
         examine(item,rows[old+pos//2],task,source)
+        for a in item["trials"][-1]["artifacts"]:
+            if a["metadata"]["kind"]=="response":
+                name=(json.loads(a["text"])["result"] or {}).get("server")
+                if name:
+                    require(re.fullmatch(model+"-[a-f0-9]{12}",name),"wrong server")
+                    servers.add(name)
         content.append(pack(item)+b"\n")
+    from telemetry import capture_server
+    for name in sorted(servers):
+        capture_server(name,source)
     save(source.dest/"manifest.json.gz",m)
     save(source.dest/f"{model}-{old+1:04d}-{through:04d}.jsonl.gz",b"".join(content))
 

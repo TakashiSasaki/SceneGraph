@@ -8,7 +8,7 @@ import json
 import re
 
 from capture import HERE, require, sha, read
-from direct import DEST, pack, repeat
+from direct import EGO, GAP, pack, repeat
 
 
 def triples(text):
@@ -68,14 +68,14 @@ def cycles(edges):
     return best
 
 
-def responses():
-    for path in sorted(DEST.glob("[QG]-*.jsonl.gz")):
+def responses(source=EGO):
+    for path in sorted(source.dest.glob("[QG]-*.jsonl.gz")):
         with gzip.open(path,"rb") as f:
             for row in map(json.loads, f):
                 if row["task"]["task_id"].startswith("R1-"):
                     final=row["trials"][-1]
                     yield path,final["end"],final["artifacts"]
-    for path in sorted((DEST/"refinement").glob("verify?-*.jsonl.gz")):
+    for path in sorted((source.dest/"refinement").glob("verify?-*.jsonl.gz")):
         with gzip.open(path,"rb") as f:
             next(f)
             for row in map(json.loads,f):
@@ -96,9 +96,9 @@ def stop(usage, finish, requested, context):
     return "other_length"
 
 
-def records():
+def records(source=EGO):
     seen,contexts=set(),{}
-    for path, trial, files in responses():
+    for path, trial, files in responses(source):
         key=trial["task_id"]
         require(key not in seen,"duplicate response")
         seen.add(key)
@@ -116,7 +116,7 @@ def records():
         server=(json.loads(data["response"])["result"] or {}).get("server")
         if server and server not in contexts:
             require(re.fullmatch("[QG]-[0-9a-f]{12}",server),"invalid server")
-            info=read(DEST/f"server-{server}.json")
+            info=read(source.dest/f"server-{server}.json")
             require(info["server"]==server and info["context"]==8192 and info["slots"]==1,"changed context")
             contexts[server]=info["context"]
         context=contexts.get(server)
@@ -147,10 +147,10 @@ def output(filename, rows, write):
     require(path.read_bytes()==data,"stale "+filename)
 
 
-def table(write=False):
+def table(write=False,source=EGO):
     totals=defaultdict(Counter)
     selected=[]
-    for r in records():
+    for r in records(source):
         c=totals[r["arm"],r["outcome"]]
         c["calls"]+=1
         for name in ("max_tokens","context_limit","both_limits","other_length"):
@@ -165,12 +165,15 @@ def table(write=False):
         if r["outcome"]=="truncated" or old or flag:
             selected.append(r)
     rows=[dict(arm=a,outcome=o,**c) for (a,o),c in sorted(totals.items())]
-    output("edge-repetition.tsv",sorted(selected,key=lambda r:(r["arm"],r["unit"])),write)
-    output("edge-repetition-counts.tsv",rows,write)
-    print("graph requests",sum(r["calls"] for r in rows),"review rows",len(selected))
+    stem = "edge-repetition" if source.number==477 else "box-gap-edge-repetition"
+    output(stem+".tsv",sorted(selected,key=lambda r:(r["arm"],r["unit"])),write)
+    output(stem+"-counts.tsv",rows,write)
+    print(source.number,"graph requests",sum(r["calls"] for r in rows),"review rows",len(selected))
 
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("--write",action="store_true")
-    table(cli.parse_args().write)
+    cli.add_argument("--number",type=int,choices=(477,482),default=477)
+    args=cli.parse_args()
+    table(args.write, {477:EGO,482:GAP}[args.number])
