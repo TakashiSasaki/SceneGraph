@@ -123,6 +123,14 @@ def submissions():
         data=(p/"result.json").read_bytes()
         log=gzip.decompress((p/"worker.log.gz").read_bytes())
         spec,report=validate(p.name,gzip.decompress((p/"source.py.gz").read_bytes()),req,log,data,files)
+        if (p/"vm-exit.json").is_file():
+            e=read(p/"vm-exit.json")
+            require(e["job_id"]==p.name and e["pid"]>0 and e["boot_id_match"] is True
+                    and sha(req["command"].encode())==e["command_sha256"] and sha(log)==e["log_sha256"]
+                    and sha(e["exit_text"].encode())==e["exit_sha256"]
+                    and json.loads(e["exit_text"])=={"returncode":req["exit_code"]}
+                    and instant(e["host_observed_utc"])<=instant(e["observed_utc"])<=instant(req["recovered_utc"]),
+                    "direct VM exit")
         if (p/"transfer.json").is_file():
             t=read(p/"transfer.json")
             size=len(log)+len(data)+sum(map(len,files.values()))+req["archive_bytes"]
