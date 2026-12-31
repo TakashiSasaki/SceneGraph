@@ -6,6 +6,8 @@
 
 ## 同じ質問を方式別に調べる
 
+最初に[EgoViz全80問の3方式比較](paired/ego-direct.tsv)を開き、`association` を `features` または `independent` に限定する。2設定で扱う質問は同じ。`D` はDINOのR2-D、`Q` と `G` は直接生成のR1-QとR1-G。各方式の候補数・回答状態・最上位の時刻・注意点を横に並べた。`returned_by` は候補を返した方式、`confirmed_by` は確定と判断した方式を示す。該当なしは `-`。`DG_top_time_equal` は両方に候補がある場合だけ時刻の一致を1、不一致を0で示す。時刻が同じでも同じ物品かどうかは別に調べる。[方式別集計](paired/ego-direct-totals.tsv)と[読み方](RESULTS.md#egovizの80問で方式によって候補が変わるか)も参照。
+
 [K2の質問別一覧](paired/k2-search.tsv)に、保存と再計算の両方が完了した回答をまとめた。`python -B -X utf8 experiments/018/search_index.py` で元の回答、質問時刻、候補がある質問の件数を再照合できる。未完了の方式は行を作らない。
 
 [DINOとの重なり](paired/k2-overlap.tsv) は同じ動画・対応付け方式・質問文・質問時刻で、R2-Dと各方式に候補が出たかを比較する。`both` は両方、`dino_only` はDINOだけ、`vlm_only` は比較するVLMだけ、`neither` はどちらにも候補がなかった件数。`either` は少なくとも一方が返した件数。候補の同一性や併用時の正解率は測っていない。

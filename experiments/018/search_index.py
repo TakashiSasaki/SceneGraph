@@ -92,6 +92,44 @@ def overlap(rows):
                        both=c[True,True],dino_only=c[True,False],vlm_only=c[False,True],
                        neither=c[False,False],either=len(d)-c[False,False])
 
+def ego_direct(rows):
+    """Align all three baseline arms without counting the two association rules twice."""
+    arms={"R2-D":"D","R1-Q":"Q","R1-G":"G"}
+    grouped=defaultdict(dict)
+    for r in rows:
+        if r["dataset"]!="ego" or r["arm"] not in arms:continue
+        key=r["association"],r["clip"],r["query_id"]
+        require(r["arm"] not in grouped[key],"duplicate Ego baseline")
+        grouped[key][r["arm"]]=r
+    joined=[]
+    for (mode,clip,qid),a in sorted(grouped.items()):
+        require(a.keys()==arms.keys(),"incomplete Ego baseline")
+        require(len({(r["at_ms"],r["question"]) for r in a.values()})==1,"Ego question mismatch")
+        item=dict(association=mode,clip=clip,query_id=qid,question=a["R2-D"]["question"],
+                  at_ms=a["R2-D"]["at_ms"])
+        for arm,label in arms.items():
+            for field in ("candidates","state","top_last_seen_ms","top_issues"):
+                item[label+"_"+field]=a[arm][field]
+        item["returned_by"]="".join(s for k,s in arms.items() if int(a[k]["candidates"])) or "-"
+        item["confirmed_by"]="".join(s for k,s in arms.items() if a[k]["state"]=="confirmed") or "-"
+        item["DG_top_time_equal"]=("-" if not (int(item["D_candidates"]) and int(item["G_candidates"]))
+                                   else int(item["D_top_last_seen_ms"]==item["G_top_last_seen_ms"]))
+        joined.append(item)
+    return joined
+
+def ego_totals(joined):
+    for mode in ("features","independent"):
+        part=[r for r in joined if r["association"]==mode]
+        require(len(part)==80 and Counter(Counter(r["clip"] for r in part).values())=={10:8},
+                "expected eight Ego clips with ten questions each")
+        for label in "DQG":
+            states=Counter(r[label+"_state"] for r in part)
+            require(set(states)<={"confirmed","ambiguous","unknown"},"unexpected search outcome")
+            yield dict(association=mode,arm=label,questions=len(part),
+                       with_candidates=sum(label in r["returned_by"] for r in part),
+                       confirmed=states["confirmed"],ambiguous=states["ambiguous"],unknown=states["unknown"],
+                       unlocated_top=sum("unlocated" in r[label+"_top_issues"].split(",") for r in part))
+
 def save(rows,name,write):
     buf=io.StringIO()
     w=csv.DictWriter(buf,fieldnames=rows[0].keys(),delimiter="\t",lineterminator="\n")
@@ -107,6 +145,9 @@ def table(jobs,write=False):
     require(rows and all(r["arm"].startswith(("R1-","R2-")) for r in rows),"missing recognized answers")
     save(rows,"k2-search.tsv",write)
     save(list(overlap(rows)),"k2-overlap.tsv",write)
+    joined=ego_direct(rows)
+    save(joined,"ego-direct.tsv",write)
+    save(list(ego_totals(joined)),"ego-direct-totals.tsv",write)
     return rows
 
 if __name__=="__main__":

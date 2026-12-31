@@ -9,6 +9,22 @@ from control import worker
 from stability import cardinality,overlap
 
 class Tests(unittest.TestCase):
+    def test_three_way(self):
+        import search_index
+        rows=[dict(dataset="ego",clip="kitchen",association="features",arm=a,query_id="q",
+                   at_ms=240,question="where",candidates=count,top_last_seen_ms=ts,top_issues="-",
+                   state=state) for a,count,ts,state in
+              [("R2-D",1,210,"unknown"),("R1-Q",0,"-","unknown"),("R1-G",2,211,"confirmed")]]
+        result,=search_index.ego_direct(rows)
+        self.assertEqual((result["returned_by"],result["confirmed_by"],result["DG_top_time_equal"]),
+                         ("DG","G",0))
+        with self.assertRaisesRegex(ValueError,"incomplete"):search_index.ego_direct(rows[1:])
+        with self.assertRaisesRegex(ValueError,"duplicate"):search_index.ego_direct(rows+rows[:1])
+        rows[0].update(candidates="0",top_last_seen_ms="-")
+        self.assertEqual(search_index.ego_direct(rows)[0]["DG_top_time_equal"],"-")
+        rows[0]["question"]="wrong"
+        with self.assertRaisesRegex(ValueError,"mismatch"):search_index.ego_direct(rows)
+
     def test_availability(self):
         import search_index
         rows=[dict(dataset="sample",clip="desk",association="features",arm=a,query_id=str(i),
