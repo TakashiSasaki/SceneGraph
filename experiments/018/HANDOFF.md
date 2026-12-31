@@ -14,6 +14,8 @@
 
 ## 分析者の入口
 
+全景と局所の入力比較は[工程610・613・618の準備表](paired/local-plans.tsv)を参照。箱の60枚はEgoVizのR4に重なる。全景を再び使う組、前段の失敗で候補集合を作れなかった画像、候補が空だった画像は[分析の注意点](RESULTS.md#全景と局所の比較で分母をどう決めるか)のとおり区別する。
+
 検索の検証は[80問の比較](paired/ego-r6-queries.tsv)から始める。`change_item=gained` の各14問で `change_parent=gained` はQwenが3問、Gemmaが1問。逆に `change_parent=lost` はQwenが7問、Gemmaが5問。候補の消失と親だけの消失を区別する。[順位計算の検証記録](records/sg018-rank-ego-20261231-a1/verified.json) と[結果の読み方](RESULTS.md#工程478から481までの検索と収納先の比較)を参照。
 
 [画像別のR6の変化](paired/refinement-r6.tsv)で、物品候補の追加と、既存の関係の維持・消失を分けて確認する。Qwenでは両方で正常な199枚において、消えた783件のうち769件は両端の物品が残っている。[集計と読み方](RESULTS.md#工程477のqwen再判定全915枚)を参照。
