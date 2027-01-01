@@ -27,6 +27,41 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_delta_checkpoint_replay_rejects_bad_base_or_edited_receipt(self):
+        import checkpoint as cp
+        from capture import packed, put, sha
+        def make_bytes(n):
+            data=io.BytesIO()
+            with zipfile.ZipFile(data,"w") as z:
+                z.writestr("shared",b"x"*4096)
+                z.writestr("stage",str(n))
+            return data.getvalue()
+        old,new=make_bytes(2),make_bytes(3)
+        delta=zip_delta.encode(old,new)
+        def describe(data):
+            return dict(name="test.zip",bytes=len(data),sha256=sha(data))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            run=root/"live"
+            old_file=root/"work/prev/remote/test.zip"
+            put(old_file,old)
+            put(root/"records/prev/archive-0944.json",packed(dict(archive=describe(old))))
+            put(run/"transfer/transfer-1.z",delta)
+            args=(run,1,describe(new),"prev",944)
+            with patch.object(cp,"RECORDS",root/"records"),patch.object(cp,"WORK",root/"work"):
+                with self.assertRaises(ValueError):cp.snapshot(*args,"f"*64)
+                rebuilt,note=cp.snapshot(*args,sha(delta))
+                self.assertEqual(rebuilt.getvalue(),new)
+                pin=run/"checkpoint-0001/delta.json"
+                put(pin,packed(note))
+                self.assertEqual(cp.snapshot(*args,None)[0].getvalue(),new)
+                self.assertFalse((pin.parent/"test.zip").exists())
+                pin.write_bytes(packed(dict(note,previous="other")))
+                with self.assertRaises(ValueError):cp.snapshot(*args,None)
+                pin.write_bytes(packed(note))
+                old_file.write_bytes(new)
+                with self.assertRaises(ValueError):cp.snapshot(*args,None)
+
     def test_cache_repair_keeps_old_bytes_and_detects_equal_size_damage(self):
         import cache_inputs as cache
         with tempfile.TemporaryDirectory() as tmp:
