@@ -22,6 +22,17 @@
 
 [本文全体の比較表](summary.tsv) ｜ [物品名の比較表](labels-summary.tsv) ｜ [試行ごとの検知位置](labels.tsv.gz) ｜ [本文全体の検知位置・元の応答ハッシュ](warnings.tsv.gz)
 
+## 続く2区間で検出条件を変えずに照合
+
+追加計画の[コミット](https://github.com/TakashiSasaki/SceneGraph/blob/6fec9591348acb44654960838730e8fb39dfc31c/experiments/023/LABEL_PLAN.md)後に確定した工程944の[l1・l2の集計](later-summary.tsv)と[試行別の記録](later.tsv.gz)。l1が始まった後に規則を決めていることと、同じ動画を継続して使っていることに注意する。試行のうち本文のない失敗が1件あった。
+
+|区間|試行数|4,096到達|末尾反復あり|そのうち強い警告|正常で512文字警告|正常で3,072文字警告|
+|---|---:|---:|---:|---:|---:|---:|
+|l1|53|17|16|16|9/35|0/35|
+|l2|68|20|20|20|0/48|0/48|
+
+強い警告は末尾反復36件全てで終了前に検出し、初回位置は中央値3,200文字目、残り文字の割合の中央値は77.4%。正常83件には出なかった。一方、512文字の警告が出た正常9件は[同じ1枚の試行](../018/records/sg021-tum-g-20270101-l1/calls-0944.tsv.gz)に集中していた。`freiburg1_desk_00000368` の物品抽出1件、関係判定と再確認各4件で、同じ画像の各段階に影響が連なる。短いほうの警告は途中記録用に留める。
+
 ## 同じ関係の繰り返しも検出できるか
 
 [実験016で使った関係三つ組の規則](../016/scope_grid/prefix/RESULTS.md)を追加で調べた。[EdgeWatch](edge_watch.py) は先頭の `edges` 配列で、閉じた主語・関係・目的語の組を数える。途中で別の関係が入っても同じ組を数え、逆向きは区別する。同じ組が8回以上出て、かつ本文が先頭から3,072文字以上に達したら強い警告を出す。物品名の規則で使う**連続する反復の長さ**とは異なる。
@@ -52,7 +63,7 @@ for event in observe(decoded_events, warnings.append, relations=True):
 
 ## 再現
 
-Python 3.11以上、リポジトリのルートで実行する。最初の4行はGitに含まれるファイルだけでテストと再集計ができる。続く3行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
+Python 3.11以上、リポジトリのルートで実行する。最初の4行はGitに含まれるファイルだけでテストと再集計ができる。続く4行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
 
 ```sh
 python -B -S -X utf8 experiments/023/test_watch.py
@@ -62,6 +73,7 @@ python -B -S -X utf8 experiments/023/token_estimate.py
 python -B -S -X utf8 experiments/023/replay.py --download
 python -B -S -X utf8 experiments/023/label_replay.py --download
 python -B -S -X utf8 experiments/023/edge_replay.py --download
+python -B -S -X utf8 experiments/023/label_replay.py --later --download
 ```
 
 トークン推定を原本から再現するときは `token_estimate.py --download --tokenizer <llama-tokenize実行ファイル> --model <gemma-4-E4B-it-Q4_K_M.gguf>`。ビルドのリビジョンと重みを照合してから、BOSなし、GPUオフロード0、1スレッドでトークン化し、結合処理した入力を3か所で単独入力と照合する。
