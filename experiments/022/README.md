@@ -21,7 +21,7 @@ PC側の実測は2026年12月15日の実験015 `dev8-v1`。Windows版とLinux版
 
 ## 既存の本実験から見た生成速度
 
-[集計表](long-runs.tsv)は2027年1月1日の比較開始時点で固定した。PCは箱の動画の工程477・482。ColabはTUM机上動画の工程1363のg1までと工程944のf2まで。Kaggleで処理済みの先頭部分は行の一致を確認してから取り除いた。2台の入力や工程、出力量が異なるので、下表の比にはデータの違いも含まれる。
+[集計表](long-runs.tsv)は2027年1月1日の比較開始時点で固定した。PCはEgoVizの工程477（8動画915枚）と箱の動画の工程482（510枚）。ColabはTUM机上動画の工程1363のg1までと工程944のf2まで。Kaggleで処理済みの先頭部分は行の一致を確認してから取り除いた。2台の入力や工程、出力量が異なるので、下表の比にはデータの違いも含まれる。
 
 |モデル|PCの計測件数|PCの生成速度|Colabの計測件数|T4の生成速度|PC / T4|
 |---|---:|---:|---:|---:|---:|
@@ -29,6 +29,25 @@ PC側の実測は2026年12月15日の実験015 `dev8-v1`。Windows版とLinux版
 |Gemma|5,217|57.01 tok/s|684|44.57 tok/s|1.28倍|
 
 ColabのGemmaは686回試行し、うち2回は約240秒で失敗しトークン計測値がない。失敗は試行時間に含めた。4,096トークンに達した行には反復もあり、正常な完了や同じ質問を意味しない。特にColabのQwenで上限まで生成したのは4件だけだった。
+
+## 起動時の待ち時間
+
+同じ時点で固定した[実行区間の内訳](intervals.tsv)と[起動時間の集計](overhead.tsv)。PCはモデルごとに4回のサーバー起動、ColabはQwen 8区間、Gemma 11区間。初回の待ち時間は、サーバーが起動するまでと、起動後に最初の入力を処理する時間に分ける。
+
+|実行条件|区間数|サーバー起動の中央値|初回のプロンプト評価の中央値|
+|---|---:|---:|---:|
+|PC、Qwen|4|5.38秒|1.56秒|
+|PC、Gemma|4|11.05秒|0.63秒|
+|新しいColab VM、Qwen|5|100.09秒|143.22秒|
+|同じVMで同じ工程を再開、Qwen|3|15.59秒|1.17秒|
+|新しいColab VM、Gemma|5|132.02秒|152.47秒（計測できた3件）|
+|同じVMで同じ工程を再開、Gemma|5|27.64秒|1.32秒|
+
+Gemmaの新しいVMでは2件が初回要求でタイムアウトした。初回プロンプト評価の中央値には両方とも入っていない。QwenからGemmaに切り替えた1区間は別に集計した。再開時もモデルサーバーは起動し直している。各中央値は別の分布なので、その和は実測の中央値にはならない。
+
+[PC初回8件](first-pc.tsv)は各サーバーの最初の応答から再取得した。初回の画像や要求はマシンごとに異なる。プロンプト評価には初回だけの準備が含まれる場合がある。各カーネルのコンパイル時間は計測していない。
+
+起動時間の合計は、PCのモデルサーバー稼働時間のうちQwenで0.06%、Gemmaで0.18%。Colabの推論工程のうちQwenで3.21%、Gemmaで3.34%だった。Colabの `server_run_s` は [run_stage の実行区間](../018/stage_lane.py)で、入力の読み込みや記録も含む。`worker_s` は環境準備、ダウンロード、検証、ZIP作成を含む。後者で出力トークン合計を割るとQwen 36.65 tok/s、Gemma 37.58 tok/s。割当待ち、回収、次の投入までの空き時間は含まない。PCとは処理内容・計時区間が違うため、固定入力の速度比とは分ける。
 
 ## 検証と追試
 
@@ -38,6 +57,7 @@ ColabのGemmaは686回試行し、うち2回は約240秒で失敗しトークン
 python -B -X utf8 -S experiments/022/test_compare.py
 python -B -X utf8 -S experiments/022/compare.py --pc-only
 python -B -X utf8 -S experiments/022/long_runs.py
+python -B -X utf8 -S experiments/022/intervals.py
 ```
 
 元の応答バイト列と照合するには、[パッケージ一覧](../../catalog/packages.tsv)で公開している3つのZIPを取得する。公開済みの実験017の照合結果に加え、画像・プロンプト・出力・サーバー時刻を検証する。
@@ -45,6 +65,12 @@ python -B -X utf8 -S experiments/022/long_runs.py
 ```console
 python -B -X utf8 -S reproduce/restore.py --download-only --cache .local/evidence dev8-v1-raw dev8-v1-records dev8-v1-crops
 python -B -X utf8 -S experiments/022/compare.py --pc-only --archives .local/evidence
+```
+
+PC初回の計測値を元の応答から照合するには、[工程477](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-018-pc-477)の `ego-k2-v1-vlm.zip` を `.local/018/pc-477/` に、[工程482](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-018-pc-482)の `box-gap-v1-vlm.zip` を `.local/018/pc-482/` に置く。
+
+```console
+python -B -X utf8 -S experiments/022/intervals.py --archives .local/018
 ```
 
 自分のT4で再測定するときは、次のコマンドに新しいIDを与える。実行コードと要求設定が `.local/022/<ID>/` に生成される。コード生成だけではColabに接続しない。
