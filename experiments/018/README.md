@@ -8,6 +8,17 @@
 
 [実験017の区切り](../017/) ｜ [追加工程の一覧](completed.tsv) ｜ [各試行の入力・出力・時間](records/) ｜ [所要時間とDGX Sparkの試算](forecast/) ｜ [開発動画と出典](../016/MATERIALS.md) ｜ [全1,854工程の原表](../../catalog/queue.tsv)
 
+## 公開ZIPを1件だけ取り直して検証する
+
+[release_check.py](release_check.py) は今回取得するファイルだけを一時フォルダーに置き、サイズ、SHA-256、個々の要求と回答、グラフ、時刻と台帳を検証する。手元にある同じ名前のZIPは変更しない。PCでの全景・局所比較と、ColabやKaggleの段階処理に対応。下の2件は公開原本で検証済み。
+
+```sh
+python -B -S -X utf8 experiments/018/release_check.py 610 --reserve-mib 256
+python -B -S -X utf8 experiments/018/release_check.py 944 --run sg021-tum-g-20270101-l2 --reserve-mib 256
+```
+
+検証完了後は今回の一時ファイルだけが消える。ZIPを残したい場合や再生成したJPEGまで調べる場合は従来の `local_archive.py`、`stage_archive.py` を使う。ダウンロード用の領域は圧縮後のサイズとファイルの割当用4 KiBで見積もる。`--reserve-mib` は他の処理のために残したい空き容量の指定で、上の例では256 MiBを指定した。
+
 ## 同じ質問を方式別に調べる
 
 箱の動画の全フレームは [box-direct.tsv](paired/box-direct.tsv) を時刻順に確認する。QwenとGemmaで `outcome` が `ok` の場合に `nodes`、`kept`、`self_edges` を掲載する。順に物体数、検査後に残った関係数、提案された自己参照数。`-` は未評価で、実際に確認した0件と分けて扱う。Git上では `python -B -S -X utf8 experiments/018/box_direct.py` で集計と対応を再計算できる。実験016のPNG一式とPillowがある環境では `-S` を外し、末尾に `--images` を付けると全入力のファイル内容とRGB画素の双方を照合できる。
