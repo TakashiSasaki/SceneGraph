@@ -1,12 +1,15 @@
 """Check dispatch and damaged evidence without dispatching a job or calling a model."""
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 import zipfile
 
 import local_archive as a
 import local_prefix as prefix
+import local_pairs as pairs
 
 
 def events(n,q):
@@ -21,6 +24,31 @@ def events(n,q):
 
 
 class TestLocalArchive(unittest.TestCase):
+    def test_cli_reads_completed_run_once(self):
+        raw=a.WORK/"pc-610/box-k2-local-v1.zip"
+        if not raw.is_file() or not (a.RECORDS/"pc-610/closed/receipt.json").exists():
+            self.skipTest("requires the verified PC 610 archive")
+        cmd=[sys.executable,"-B","-S","-X","utf8",a.__file__,"610","--offline"]
+        result=subprocess.run(cmd,capture_output=True,check=True,encoding="utf8")
+        self.assertEqual(result.stdout.count("verified box-k2-local-v1 "),1)
+        self.assertIn(a.file_sha(raw),result.stdout)
+
+    def test_direction_and_fallback(self):
+        m,n=pairs.MODES
+        row=dict(condition="R4-G",id="item",leaf_groups=2,full_frame_fallbacks=1,missing={},
+                 outcomes={m:"ok",n:"ok"},evidence={m:"a",n:"b"},
+                 costs={key:dict(attempts=2,attempt_seconds=1.5,unknown_durations=0) for key in (m,n)},
+                 comparisons={m+"_vs_"+n:dict(counts=dict(edges_union=2))})
+        graphs={"R4-G-"+mode+"/item":dict(id="item",clip_id="box",frame_id="1",t_ms=5,sha256="sha",
+               source_ref=row["evidence"][mode],outcome="ok",
+               edges=[dict(subject_id=s,object_id=t,predicate="inside")]) for mode,s,t in ((m,1,2),(n,2,1))}
+        one=pairs.one(610,row,graphs)
+        self.assertEqual((one["group_images"],one["shared_inside"],one["global_edges"]),("mixed",0,1))
+        row["full_frame_fallbacks"]=2
+        self.assertEqual(pairs.one(610,row,graphs)["group_images"],"all_full")
+        row["full_frame_fallbacks"]=3
+        with self.assertRaisesRegex(ValueError,"fallback"):pairs.one(610,row,graphs)
+
     def test_dispatch(self):
         q=a.script_jobs()
         for n in a.PLANS:
@@ -100,6 +128,11 @@ class TestArchivedPilot(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"final timing"):
                 prefix.compare(chunks[1:],calls)
             a.verify_public(cfg,rec,json.loads(report),calls,preds)
+            index={p["task_id"]:p for p in map(json.loads,preds.splitlines())}
+            rows=[pairs.one(0,r,index) for r in json.loads(report)["frames"]]
+            self.assertEqual(len(rows),24)
+            check=[r for r in pairs.summarize(rows) if r["group_images"]=="all"]
+            self.assertEqual(sum(r["local_attempts"]+r["global_attempts"] for r in check),158)
             dest=path.parent/SOURCE.name
             a.restore(path,dest,report)
             files=[p for p in dest.rglob("*") if p.is_file()]

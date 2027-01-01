@@ -2,11 +2,11 @@
 
 [計画と目的](../GOAL.md) ｜ [全工程](../../catalog/queue.tsv) ｜ [実行済みの追加分](completed.tsv) ｜ [検索結果の分析](RESULTS.md) ｜ [TPUの別試行](../019/RESULTS.md)
 
-2027年1月1日11時12分（JST）。工程482が終了。PCは工程610で箱の60枚を全景・局所で比較している。ColabのT4では工程944の31枚と32枚目の9試行まで回収し、続きのe1が進行中。最新の確定点は[区間記録](../021/continuations.tsv)で確認する。重複実行を防ぐため、`development-01` の保留は維持する。
+2027年1月1日11時27分（JST）。工程482、610、611が終了。PCは工程613でTUMの1,185枚の比較を開始した。ColabのT4では工程944の31枚と32枚目の9試行まで回収し、続きのe1が進行中。最新の確定点は[区間記録](../021/continuations.tsv)で確認する。重複実行を防ぐため、`development-01` の保留は維持する。
 
 ## どこまで終わったか
 
-- **692／1,854工程が確定、残り1,162工程**。実験016までに完了した472件と[追加分](completed.tsv)220件。Colabで引き継いだ実験021も同じ工程番号で集計し、実験019・020の動作確認は含めない。
+- **694／1,854工程が確定、残り1,160工程**。実験016までに完了した472件と[追加分](completed.tsv)222件。Colabで引き継いだ実験021も同じ工程番号で集計し、実験019・020の動作確認は含めない。
 - [工程1363〜1368の順序比較](RESULTS.md#工程1363から1368までの順序比較)はK2とK4の全1,738件の本文、検索結果、失敗の一致を確認した。同じ入力を2回使うので、正解率の分析では標本数を2倍にしない。
 - 工程477は8動画915枚の全件でQwen・Gemmaの自由記述、直接生成、候補再判定を終了。実行器の経過時間は30時間27分51秒。前段が失敗して省略した3,800枠も記録されている。各条件の実要求数は[直接生成の時間表](pc-clips.tsv)と[再判定の集計](paired/refinement-counts.tsv)で確認する。
 - [工程477の記録](records/pc-477/closed/)で試行15,415件とファイル42,566点を照合。過去のDINO検出8,235試行を含む。ZIPの取得と復元は[追試手順](README.md#pcの工程477と482の原本を復元する)を参照。
@@ -38,13 +38,13 @@
 
 工程482は終了コード0、`drained`、`first_open=null` を確認。[受領記録](records/pc-482/closed/receipt.json)の実行時間は54,695.69秒（15時間11分36秒）。検出部分を含む22,551ファイルと8,189試行を照合した。内訳は以前の検出4,590試行と今回の3,599試行。前段失敗の2,521枠も記録した。追試は `python -B -X utf8 experiments/018/pc_archive.py --number 482` で原本から検証する。
 
-工程610・611は同じ実行器で推論と集計を順に行う。実行中に別の推論を開始しない。工程613・614はTUM、618・619はEgoVizの同様の比較。各組の終了と原本の照合が済むまでは予定数から完了を推定しない。[全景と局所のペアを追試する](README.md#全景と局所のペアを追試する)を参照。
+[工程610・611](records/pc-610/closed/)は原本からの復元も完了。比較は[全景・局所の対応表](paired/local-pairs.tsv)を使う。工程613・614はTUM、618・619はEgoVizの同様の比較。実行中のジョブを調べ、同じ工程の二重起動を避ける。各組の終了と原本の照合が済むまでは予定数から完了を推定しない。[全景と局所のペアを追試する](README.md#全景と局所のペアを追試する)を参照。
 
 ```powershell
 python -B -X utf8 experiments/018/verify.py
-Get-Content .local/scenegraph-jobs/sg018-pc-610/events.jsonl -Tail 5
-Get-Content experiments/016/runs/box-k2-local-v1/record_status.json
-Get-Content experiments/016/runs/box-k2-local-v1/gpu.jsonl -Tail 1
+Get-Content .local/scenegraph-jobs/sg018-pc-613/events.jsonl -Tail 5
+Get-Content experiments/016/runs/tum-k2-local-v1/record_status.json
+Get-Content experiments/016/runs/tum-k2-local-v1/gpu.jsonl -Tail 1
 ```
 
 工程482の[保存区間](records/pc-482/)と[直接生成の反復集計](paired/box-gap-edge-repetition-counts.tsv)で最新の分母を確認する。先頭200枚では直接生成の197件で自己参照の反復が生じ、生成上限に達した。応答本文が5種類に集中したため[内訳と追試方法](RESULTS.md#工程482の先頭200枚で反復の集中を確認する)を参照。生成中に設定は変更しない。
