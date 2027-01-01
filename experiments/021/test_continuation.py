@@ -244,6 +244,19 @@ class Continuations(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"interval requests"):
             timing.first_request(dict(rows[base+"c1"],new_calls="2"))
 
+    def test_matched_request_arms(self):
+        import view_inputs as views
+        content=views.DETAIL.read_bytes()
+        checks=views.check(content)
+        self.assertEqual([sum(x[key] for x in checks) for key in
+                          ("pairs","same_input","same_input_text_equal","different_crop","different_prompt",
+                           "global_only","local_only","same_input_both_invalid")],[814,217,217,561,36,8,6,2])
+        rows=views.read_rows(content)
+        r=next(r for r in rows if r["global_rect"]==r["local_rect"] and r["global_prompt"]==r["local_prompt"])
+        r["local_prompt"]="a"*64 if r["local_prompt"]!="a"*64 else "b"*64
+        with self.assertRaisesRegex(ValueError,"request identity"):views.summarize(rows)
+        with self.assertRaisesRegex(ValueError,"unmatched frame"):views.summarize(rows[1:])
+
     def test_host_seconds_and_vm_timestamp_stay_distinct(self):
         rid="sg021-tum-g-20270101-f2"
         r=read(RECORDS/rid/"submission.json")

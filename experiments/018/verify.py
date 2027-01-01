@@ -267,6 +267,8 @@ def verify(write=False):
         import continuations
         import matched_limits
         matched_limits.verify(matched_limits.ISSUES.read_bytes())
+        import view_inputs
+        view_inputs.check(view_inputs.DETAIL.read_bytes())
         gpu_timing.table(write)
         continuations.table(write)
     stage_pairs.table(write)
