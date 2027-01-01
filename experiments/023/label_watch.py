@@ -53,15 +53,20 @@ class LabelWatch:
         return alerts
 
 
-def observe(events,notify):
+def observe(events,notify,*,relations=False):
     """Pass through parsed chat completion chunks. Do not skip or close the response."""
     watcher=LabelWatch()
+    if relations:
+        from edge_watch import EdgeWatch
+        edges=EdgeWatch()
     for chunk in events:
         for choice in chunk.get("choices",[]):
             if choice.get("index",0)!=0:raise ValueError("expected one choice")
             text=(choice.get("delta") or {}).get("content")
             if text:
-                for alert in watcher.feed(text):notify(asdict(alert))
+                for alert in watcher.feed(text):notify(dict(kind="label",**asdict(alert)))
+                if relations:
+                    for alert in edges.feed(text):notify(dict(kind="edge",**asdict(alert)))
         yield chunk
 
 

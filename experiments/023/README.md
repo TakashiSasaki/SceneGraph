@@ -22,6 +22,14 @@
 
 [本文全体の比較表](summary.tsv) ｜ [物品名の比較表](labels-summary.tsv) ｜ [試行ごとの検知位置](labels.tsv.gz) ｜ [本文全体の検知位置・元の応答ハッシュ](warnings.tsv.gz)
 
+## 同じ関係の繰り返しも検出できるか
+
+[実験016で使った関係三つ組の規則](../016/scope_grid/prefix/RESULTS.md)を追加で調べた。[EdgeWatch](edge_watch.py) は先頭の `edges` 配列で、閉じた主語・関係・目的語の組を数える。途中で別の関係が入っても同じ組を数え、逆向きは区別する。同じ組が8回以上出て、かつ本文が先頭から3,072文字以上に達したら強い警告を出す。物品名の規則で使う**連続する反復の長さ**とは異なる。
+
+今回の[該当4試行](edges.tsv)はすべて工程1363のQwen。4,096トークン上限に到達した4件すべてで、3,072〜3,388文字目に強い警告が出た。完全な周期を持たなかった2件も含む。正常終了1,405件には反応しなかった。上限に達した標本は4件しかない。以前の実験016で同じ辺が8回という条件だけを使うと、正常終了19,694件のうち19件にも反応した。
+
+今回の本文ありの試行では、受け取った部分だけを処理する実装の検出位置と、従来の保存済み全文から初回位置を調べる実装が一致した。出力の先頭に `edges` がない形式や、物品名での反復にはこの規則を使わない。
+
 ## 検知までのおよそのトークン数
 
 上記320件の見えている文字列を、同じGemmaの重みとllama.cpp b13056の語彙で再びトークン化した。512文字の警告は中央値240トークン、90パーセンタイル573トークン。3,072文字の強い警告は検出した318件の中央値1,085トークン、90パーセンタイル1,706トークン。
@@ -30,13 +38,13 @@
 
 ## 生のストリームへの接続点
 
-現在の [vision.py](../015/vision.py) はHTTP応答全体を受け取ってから本文を読むため、既存の運転中のサーバーと呼び出し元のままでは途中警告を出せない。別条件でチャット補完のストリームを使う場合、受信側が復号したイベントを [label_watch.observe](label_watch.py) に渡す。1応答につき1つの監視器を使い、`choices[0].delta.content` の差分だけを読む。通知内容は判定閾値、先頭からの検知文字数、反復周期。既存の生イベントの保存と完了・使用量の処理は続ける。コールバックで外部に本文を送らない。
+現在の [vision.py](../015/vision.py) はHTTP応答全体を受け取ってから本文を読むため、既存の運転中のサーバーと呼び出し元のままでは途中警告を出せない。別条件でチャット補完のストリームを使う場合、受信側が復号したイベントを [label_watch.observe](label_watch.py) に渡す。1応答につき1つの監視器を使い、`choices[0].delta.content` の差分だけを読む。通知の `kind` で物品名と関係を区別する。物品名用の通知は判定閾値、先頭からの検知文字数、反復周期を含む。関係の検査は任意で、下の例では有効にしている。既存の生イベントの保存と完了・使用量の処理は続ける。コールバックで外部に本文を送らない。
 
 ```python
 from label_watch import observe
 
 warnings = []
-for event in observe(decoded_events, warnings.append):
+for event in observe(decoded_events, warnings.append, relations=True):
     save_event(event)  # 呼び出し側の記録処理
 ```
 
@@ -44,7 +52,7 @@ for event in observe(decoded_events, warnings.append):
 
 ## 再現
 
-Python 3.11以上、リポジトリのルートで実行する。最初の4行はGitに含まれるファイルだけでテストと再集計ができる。続く2行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
+Python 3.11以上、リポジトリのルートで実行する。最初の4行はGitに含まれるファイルだけでテストと再集計ができる。続く3行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
 
 ```sh
 python -B -S -X utf8 experiments/023/test_watch.py
@@ -53,6 +61,7 @@ python -B -S -X utf8 experiments/023/label_replay.py
 python -B -S -X utf8 experiments/023/token_estimate.py
 python -B -S -X utf8 experiments/023/replay.py --download
 python -B -S -X utf8 experiments/023/label_replay.py --download
+python -B -S -X utf8 experiments/023/edge_replay.py --download
 ```
 
 トークン推定を原本から再現するときは `token_estimate.py --download --tokenizer <llama-tokenize実行ファイル> --model <gemma-4-E4B-it-Q4_K_M.gguf>`。ビルドのリビジョンと重みを照合してから、BOSなし、GPUオフロード0、1スレッドでトークン化し、結合処理した入力を3か所で単独入力と照合する。

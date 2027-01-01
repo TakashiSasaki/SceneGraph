@@ -63,6 +63,33 @@ class TestWatch(unittest.TestCase):
         self.assertEqual([r["period"] for r in out],[4,4,4])
         with self.assertRaises(ValueError):list(observe([{"choices":[{"index":1}]}],out.append))
 
+    def test_edge_stream_boundary_and_direction(self):
+        from edge_watch import EdgeWatch
+        a={"subject_id":"n1","predicate":"on","object_id":"n2"}
+        b={"subject_id":"n2","predicate":"on","object_id":"n1"}
+        row='{\n "edges" : '+json.dumps([a,b]*7+[a])
+        text=row+', "extra": "'+"z"*2600+'"}'
+        for n in (1,16,43,500,len(text)):
+            w=EdgeWatch()
+            hits=[alert for j in range(0,len(text),n) for alert in w.feed(text[j:j+n])]
+            self.assertEqual([(h.copies,h.minimum_text) for h in hits],[(4,0),(8,0),(8,3072)])
+            self.assertEqual(hits[1].at,len(row)-1)
+            self.assertEqual(hits[2].at,3072)
+        self.assertFalse(EdgeWatch().feed(json.dumps({"ed ges":[a]*8})))
+        self.assertFalse(EdgeWatch().feed(json.dumps({"edges":[a,b]*3})))
+        self.assertFalse(EdgeWatch().feed(json.dumps({"edges":[a]*4})[:-3]))
+        self.assertFalse(EdgeWatch().feed(json.dumps({"edges":[dict(a,extra=True)]*4})))
+        self.assertTrue(EdgeWatch().feed(json.dumps({"edges":[dict(a,predicate='"}\\')]*4})))
+
+    def test_relation_notices_are_optional(self):
+        text=json.dumps({"edges":[{"subject_id":"x","predicate":"at","object_id":"y"}]*8})
+        chunks=[{"choices":[{"delta":{"content":text[i:i+3]}}]} for i in range(0,len(text),3)]
+        notices=[]
+        self.assertEqual(list(observe(chunks,notices.append)),chunks)
+        self.assertEqual(notices,[])
+        self.assertEqual(list(observe(chunks,notices.append,relations=True)),chunks)
+        self.assertEqual([x["copies"] for x in notices if x["kind"]=="edge"],[4,8])
+
     def test_no_final_lookahead(self):
         self.assertEqual(Watch().feed("x"*511),[])
         a,=Watch().feed("x"*512)
