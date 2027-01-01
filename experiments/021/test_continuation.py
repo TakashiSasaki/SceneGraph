@@ -244,6 +244,16 @@ class Continuations(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"interval requests"):
             timing.first_request(dict(rows[base+"c1"],new_calls="2"))
 
+    def test_host_seconds_and_vm_timestamp_stay_distinct(self):
+        rid="sg021-tum-g-20270101-f2"
+        r=read(RECORDS/rid/"submission.json")
+        start=c.instant(read(RECORDS/rid/"result.json")["started_utc"])
+        self.assertTrue(c.launch_order(r,start))
+        self.assertAlmostEqual((start-c.instant(r["launched_utc"])).total_seconds(),-0.213884)
+        self.assertFalse(c.launch_order(dict(r,launched_utc="2027-01-01 04:16:53 UTC"),start))
+        self.assertFalse(c.launch_order(dict(r,launched_utc="2027-01-01T04:16:52.000000+00:00"),start))
+        self.assertFalse(c.launch_order(dict(r,allocated_utc=r["launched_utc"]),start))
+
     def test_gpu_time_and_capacity(self):
         table={r["run"]:r for r in timing.table()}
         first=table["sg021-tum-q-20261231-b1"]

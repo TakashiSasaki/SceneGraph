@@ -25,6 +25,15 @@ def instant(s):
     return stamp
 
 
+def launch_order(receipt,start):
+    requested,allocated,launched=(instant(receipt[k+"_utc"]) for k in ("requested","allocated","launched"))
+    # Host clock records whole seconds. The VM timestamps use an independent clock.
+    delta=(start-launched).total_seconds()
+    host_tick=re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d UTC",receipt["launched_utc"])
+    return (requested<=allocated<=launched and allocated<=start
+            and (delta>=0 or (host_tick is not None and -1<delta<0)))
+
+
 def live_checks(path,request):
     """Verify a provisional call count against only this job's newly finished requests."""
     evidence=path/"live-checks.json"
@@ -83,8 +92,7 @@ def validate(rid,source,receipt,log,data,files):
             report["machine_shape"]==card and len(report["device"])==1 and
             machine["accelerator"]==gpu_family(report["device"][0]),"device mismatch")
     start,end=instant(report["started_utc"]),instant(report["finished_utc"])
-    require(instant(receipt["requested_utc"])<=instant(receipt["allocated_utc"])<=instant(receipt["launched_utc"])
-            <=start<=end<=instant(receipt["recovered_utc"]) and
+    require(launch_order(receipt,start) and start<=end<=instant(receipt["recovered_utc"]) and
             abs((end-start).total_seconds()-report["elapsed_s"])<2 and
             0<report["elapsed_s"]<plan["timeout_seconds"],"duration")
     out=report["outputs"]
