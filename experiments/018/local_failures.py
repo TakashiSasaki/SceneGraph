@@ -8,6 +8,7 @@ import json
 import sys
 
 import local_prefix as prefix
+from direct import repeat
 
 LABEL_ERROR="duplicate id or malformed label"
 
@@ -31,6 +32,23 @@ def issues(nodes,allowed):
         if node["kind"] not in allowed:reasons.append((i,"bad_kind"))
         taken.add(node["id"])
     return reasons
+
+
+def truncation(call,raw):
+    """The prefix pins the generation limit, but has no server context receipt."""
+    if call["outcome"]!="truncated":return "-",None
+    prefix.require(prefix.sha(raw.encode())==call["response_sha256"],"truncated response hash")
+    reply=json.loads(raw)
+    ch,=reply["choices"]
+    usage=reply["usage"]
+    generated=usage["completion_tokens"]
+    prefix.require(ch["finish_reason"]==call["finish"]
+                   and usage["prompt_tokens"]==call["prompt_tokens"]
+                   and generated==call["generated_tokens"],"truncated usage mismatch")
+    if generated!=4096:return "other_truncation",None
+    period=repeat(ch["message"]["content"])
+    prefix.require(period==call["repeat_period_at_limit"],"truncated content mismatch")
+    return "max_tokens",period
 
 
 def inspect(n):
@@ -64,9 +82,14 @@ def inspect(n):
                     failed=issues(graph["nodes"],allowed)
                     prefix.require(bool(failed),"expected a decoder failure")
                 reasons=",".join(sorted({why for _,why in failed})) or a["outcome"]
+                call=calls[number-1]
+                limit,period=truncation(call,row["files"].get("response.bin",""))
                 details.append(dict(index=number,model=model,mode=mode,frame=frame,attempt=a["attempt_id"],
                                     outcome=a["outcome"],finish=data.get("finish_reason") or "-",
-                                    issues=reasons,positions=",".join(f"{i}/{why}" for i,why in failed) or "-"))
+                                    issues=reasons,positions=",".join(f"{i}/{why}" for i,why in failed) or "-",
+                                    limit_evidence=limit,prompt_tokens=call["prompt_tokens"],
+                                    generated_tokens=call["generated_tokens"],period_chars=period,
+                                    duration_s=call["duration_s"],task=call["task"]))
     prefix.require(number==len(calls),"incomplete scan")
     return counts,details
 
@@ -79,10 +102,14 @@ if __name__=="__main__":
     counts,details=inspect(args.number)
     if args.rows:
         writer=csv.DictWriter(sys.stdout,delimiter="\t",lineterminator="\n",
-            fieldnames="index model mode frame attempt outcome finish issues positions".split())
+            fieldnames=("index model mode frame attempt outcome finish issues positions "
+                        "limit_evidence prompt_tokens generated_tokens period_chars duration_s task").split())
         writer.writeheader()
         writer.writerows(details)
     else:
         print("saved requests",sum(counts.values()),counts)
         print("one row per request",Counter((d["model"],d["issues"]) for d in details))
         print("distinct affected frames",len(set(d["frame"] for d in details)))
+        limited=[d for d in details if d["limit_evidence"]=="max_tokens"]
+        print("at generation limit",len(limited),"periodic tail",sum(bool(d["period_chars"]) for d in limited),
+              "seconds",round(sum(d["duration_s"] for d in limited),3))

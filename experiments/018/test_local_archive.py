@@ -24,6 +24,23 @@ def events(n,q):
 
 
 class TestLocalArchive(unittest.TestCase):
+    def test_local_limit_and_repeated_tail(self):
+        import local_failures as failures
+        def response(tokens):
+            prompt=544 if tokens==4096 else 7000
+            raw=json.dumps({"choices":[{"finish_reason":"length","message":{"content":"abc"*200}}],
+                            "usage":{"prompt_tokens":prompt,"completion_tokens":tokens}})
+            call=dict(outcome="truncated",finish="length",prompt_tokens=prompt,generated_tokens=tokens,
+                      response_sha256=prefix.sha(raw.encode()),repeat_period_at_limit=3 if tokens==4096 else 0)
+            return call,raw
+        call,raw=response(4096)
+        self.assertEqual(failures.truncation(call,raw),("max_tokens",3))
+        self.assertEqual(failures.truncation(dict(outcome="invalid"),""),("-",None))
+        self.assertEqual(failures.truncation(*response(1192)),("other_truncation",None))
+        for changed in (dict(generated_tokens=4000),dict(prompt_tokens=6999),
+                        dict(repeat_period_at_limit=0),dict(response_sha256="0"*64)):
+            with self.assertRaises(ValueError):failures.truncation(dict(call,**changed),raw)
+
     def test_node_issue_diagnostics(self):
         import local_failures as failures
         allowed=failures.kinds(613)
