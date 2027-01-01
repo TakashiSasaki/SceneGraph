@@ -1,10 +1,23 @@
 """Ensure context exhaustion, HTTP errors and configured output limits remain distinct."""
 from unittest import TestCase,main
 
-from stage_index import limit_reason
+from stage_index import limit_reason,attempt_history,failure_counts
 from stage_pairs import paired
 
 class Limit(TestCase):
+    def test_failed_request_retried_in_next_interval(self):
+        failed=dict(task="test",attempt="a",number="1",outcome="failed",duration_s="240.14218",
+                    request_sha256="same",server="-",generated_tokens="")
+        retry=dict(failed,attempt="b",number="2",outcome="truncated",duration_s="102.97",generated_tokens="4096")
+        attempt_history([failed,retry])
+        self.assertEqual(limit_reason(failed,dict(slots={})),"failed")
+        self.assertEqual(limit_reason(retry,dict(slots={})),"max_tokens")
+        self.assertEqual(failure_counts([failed]),dict(new_failed=1,new_failed_s=240.1422,new_retries=0))
+        self.assertEqual(failure_counts([retry]),dict(new_failed=0,new_failed_s=0,new_retries=1))
+        with self.assertRaisesRegex(ValueError,"attempt numbering"):attempt_history([retry])
+        with self.assertRaisesRegex(ValueError,"retry request"):
+            attempt_history([failed,dict(retry,request_sha256="changed")])
+
     def setUp(self):
         self.r=dict(server="G-example",attempt="one",response_sha256="digest",outcome="truncated",
                     prompt_tokens="7839",generated_tokens="353",finish="length")

@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from refine_pairs import compare, invalid_reasons, shared_frames, table, KINDS
-from box_refinement import paired_counts
+from box_refinement import paired_counts,matched_r6
 from box_paths import geometry,properties
 
 
@@ -19,6 +19,17 @@ def graph(nodes, edges, d=(), status="ok"):
 
 
 class Test(unittest.TestCase):
+    def test_r6_compare_like_for_like(self):
+        def case(before,after):
+            return {key+"_"+field:value for key,n in (("R6-noD",before),("R6-withD",after))
+                    for field,value in (("input","eligible" if n is not None else "no_candidates"),
+                                        ("outcome","ok" if n is not None else "no_candidates"),
+                                        ("edges",n if n is not None else "-"))}
+        counts=matched_r6([case(None,3),case(0,2),case(2,0),case(1,5),case(0,0)])
+        self.assertEqual((counts["paired"],counts["both_ok"],counts["withD_only_called_linked"]),(4,4,1))
+        self.assertEqual((counts["linked_noD"],counts["linked_withD"],counts["edges_withD"]),(2,2,7))
+        self.assertEqual(matched_r6([case(None,1)])["linked_withD"],"-")
+
     def test_strict_center_in_smallest_larger_container(self):
         def box(i,b,kind="container"):
             return dict(id=i,bbox=b,kind=kind)

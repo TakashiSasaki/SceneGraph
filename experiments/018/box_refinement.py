@@ -88,6 +88,43 @@ def paired_counts(rows,kind):
                 pending=len(rows)-c["sealed"],**{k:c[k] for k in keys})
 
 
+def matched_r6(rows):
+    """Compare edges only on frames where both requests produced a valid graph."""
+    c=Counter()
+    for r in rows:
+        a,b="R6-noD","R6-withD"
+        if r[b+"_outcome"]=="pending":
+            c["pending"]+=1
+            continue
+        if r[b+"_input"]!="eligible":
+            require(r[a+"_input"]!="eligible","lost all candidates by adding DINO")
+            c["neither_called"]+=1
+            continue
+        if r[a+"_input"]!="eligible":
+            c["withD_only_called"]+=1
+            c["withD_only_called_linked"]+=int(r[b+"_edges"] not in ("-","0",0))
+            continue
+        c["paired"]+=1
+        if r[a+"_outcome"]!="ok" or r[b+"_outcome"]!="ok":continue
+        l,h=int(r[a+"_edges"]),int(r[b+"_edges"])
+        c["both_ok"]+=1
+        c["edges_noD"]+=l
+        c["edges_withD"]+=h
+        c["linked_noD"]+=int(l>0)
+        c["linked_withD"]+=int(h>0)
+        c["both_linked"]+=int(l>0 and h>0)
+        c["noD_only_linked"]+=int(l>0 and h==0)
+        c["withD_only_linked"]+=int(l==0 and h>0)
+        c["neither_linked"]+=int(l==h==0)
+    require(sum(c[k] for k in ("pending","neither_called","withD_only_called","paired"))==len(rows)
+            and c["linked_noD"]==c["both_linked"]+c["noD_only_linked"]
+            and c["linked_withD"]==c["both_linked"]+c["withD_only_linked"],"R6 totals")
+    fields="pending neither_called withD_only_called withD_only_called_linked paired both_ok".split()
+    metrics="linked_noD linked_withD both_linked noD_only_linked withD_only_linked neither_linked edges_noD edges_withD"
+    return dict(frames=len(rows),**{k:c[k] for k in fields},
+                **{k:c[k] if c["both_ok"] else "-" for k in metrics.split()})
+
+
 def table(write=False):
     direct=read_table(HERE/"paired/box-direct.tsv")
     require([int(r["frame"]) for r in direct]==list(range(570)),"missing box frame")
@@ -116,13 +153,16 @@ def table(write=False):
             rows.append(row)
     require(not any(parents or saved for parents,saved in data.values()),"unmatched evidence")
     counts=[]
+    matched=[]
     for m in "QG":
         for select in ("K2","complement","all"):
             sub=[r for r in rows if r["model"]==m and (select=="all" or select==r["selection"])]
+            matched.append(dict(model=m,selection=select,**matched_r6(sub)))
             for k in KINDS:
                 counts.append(dict(model=m,selection=select,arm=k,**paired_counts(sub,k)))
     output("box-refinement.tsv",rows,write)
     output("box-refinement-counts.tsv",counts,write)
+    output("box-r6.tsv",matched,write)
     return counts
 
 

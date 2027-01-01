@@ -99,6 +99,25 @@ def limit_reason(c,context):
         return "context_limit"
     return "other_truncation"
 
+def attempt_history(calls):
+    """Validate the full per-task history before slicing at an interval boundary."""
+    latest={}
+    for row in calls:
+        previous=latest.get(row["task"])
+        number=int(row["number"])
+        require(number==(int(previous["number"])+1 if previous else 1),"broken attempt numbering")
+        if previous:
+            require(previous["request_sha256"]==row["request_sha256"] and
+                    previous["attempt"]!=row["attempt"],"changed retry request")
+        latest[row["task"]]=row
+
+
+def failure_counts(calls):
+    failed=[v for v in calls if v["outcome"]=="failed"]
+    return dict(new_failed=len(failed),new_failed_s=round(sum(float(v["duration_s"] or 0) for v in failed),4),
+                new_retries=sum(int(v["number"])>1 for v in calls))
+
+
 def recorded(path,n,row,previous):
     p=path/f"archive-{n:04d}.json"
     if not p.exists():return None
@@ -108,6 +127,7 @@ def recorded(path,n,row,previous):
     require(summary["number"]==n and summary["archive"]==row["archive"] and
             sha(c)==summary["calls_sha256"] and sha(g)==summary["predictions"],"unverified tables")
     calls=list(csv.DictReader(io.StringIO(c.decode()),delimiter="\t"))
+    attempt_history(calls)
     context=read(path/f"context-{n:04d}.json")
     require(len(context["slots"])==summary["servers"] and set(context["slots"].values())=={8192}
             and set(context["http_errors"])=={r["attempt"] for r in calls if r["outcome"]=="http_error"},
@@ -194,7 +214,7 @@ def collect(accepted,q,write=False):
                    for v in calls),new_repeated=sum(int(v["repeat_period_at_limit"])>0 for v in calls),
                    new_context_limit=reasons["context_limit"],new_prompt_overflow=reasons["prompt_overflow"],
                    new_other_truncation=reasons["other_truncation"],new_http_other=reasons["http_other"],
-                   new_invalid=reasons["invalid"],new_ok=reasons["ok"],
+                   new_invalid=reasons["invalid"],new_ok=reasons["ok"],**failure_counts(calls),
                    new_tokens=tok,new_generation_s=round(decode,4),new_request_s=round(sum(
                        float(v["duration_s"] or 0) for v in calls),4)))
             if not audit["all_complete"]:continue
