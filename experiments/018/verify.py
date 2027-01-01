@@ -265,6 +265,8 @@ def verify(write=False):
     if colab:
         import timing as gpu_timing
         import continuations
+        import matched_limits
+        matched_limits.verify(matched_limits.ISSUES.read_bytes())
         gpu_timing.table(write)
         continuations.table(write)
     stage_pairs.table(write)

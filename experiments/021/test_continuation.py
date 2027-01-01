@@ -208,6 +208,26 @@ class Continuations(unittest.TestCase):
         self.assertEqual(json.loads(record["exit_text"])["returncode"],f["previous_exit"])
         self.assertEqual(record["host_status"],"runtime_unavailable")
 
+    def test_matched_incidents_and_graph_coverage(self):
+        import matched_limits as m
+        cases=m.read_rows(m.ISSUES.read_bytes())
+        data=m.verify(m.ISSUES.read_bytes())
+        self.assertEqual((len(cases),len(data)),(475,128))
+        for n,frames,ok,blocked,cap,periodic,global_edges,local_edges in (
+                (938,38,24,0,0,0,9,9),(944,38,5,31,269,234,5,5),
+                (1070,26,20,0,0,0,11,8),(1076,26,4,22,126,118,4,4)):
+            subset=[x for x in data if x["number"]==n]
+            self.assertEqual(len(subset),frames)
+            self.assertEqual(sum(r["failure_stage"]=="none" for r in subset),ok)
+            self.assertEqual(sum(bool(r["object_token_limit"]) for r in subset),blocked)
+            self.assertEqual(sum(r["object_token_limit"] for r in subset),cap)
+            self.assertEqual(sum(r["periodic_object_limit"] for r in subset),periodic)
+            self.assertEqual(sum(bool(r["global_edges"]) for r in subset),global_edges)
+            self.assertEqual(sum(bool(r["local_edges"]) for r in subset),local_edges)
+        with self.assertRaisesRegex(ValueError,"duplicate incident"):m.summarize(cases+cases[:1])
+        with self.assertRaisesRegex(ValueError,"mismatched selected attempt"):
+            m.summarize([dict(cases[0],tokens="9001"),*cases[1:]])
+
     def test_first_request_excludes_cumulative_prefix_and_preserves_missing_timings(self):
         with (make.EXP/"018/stage-times.tsv").open(encoding="utf8") as f:
             rows={r["run"]:r for r in csv.DictReader(f,delimiter="\t")}

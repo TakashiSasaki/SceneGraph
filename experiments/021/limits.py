@@ -20,6 +20,11 @@ def summarize(rid,offline=False):
     prev=RECORDS/req["previous"]
     old={json.loads(line)["task_id"] for line in gzip.open(prev/f"graphs-{n:04d}.jsonl.gz","rb")}
     archive=process(rid,n,offline=offline)
+    return trace(archive,rid,n,old)
+
+
+def trace(archive,rid,n,old,include_attempt=False):
+    """Deduplicate a shared upstream incident across the two output graphs."""
     with zipfile.ZipFile(archive) as z:
         tasks={r["task_id"]:r for r in rows(z,"tasks")}
         found={}
@@ -39,6 +44,7 @@ def summarize(rid,offline=False):
                        outcome=out["outcome"],items=len(r.get("items",[])),more=data.get("more","-"),
                        hit_limit=r.get("hit_limit","-"),tokens=(r.get("usage") or {}).get("completion_tokens","-"),
                        output_sha256=sha(raw))
+                if include_attempt:d["attempt"]=attempt
                 prior=found.setdefault((graph["id"],key,issue["reason"]),(d,set()))
                 require(prior[0]==d,"different root cause for one task")
                 prior[1].add(graph["condition"])
