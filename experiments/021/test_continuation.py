@@ -208,6 +208,22 @@ class Continuations(unittest.TestCase):
         self.assertEqual(json.loads(record["exit_text"])["returncode"],f["previous_exit"])
         self.assertEqual(record["host_status"],"runtime_unavailable")
 
+    def test_first_request_excludes_cumulative_prefix_and_preserves_missing_timings(self):
+        with (make.EXP/"018/stage-times.tsv").open(encoding="utf8") as f:
+            rows={r["run"]:r for r in csv.DictReader(f,delimiter="\t")}
+        base="sg021-tum-g-20270101-"
+        d1=timing.first_request(rows[base+"d1"])
+        self.assertEqual((d1["reuse"],d1["reason"],d1["request_s"]),("new_vm","failed",240.142))
+        self.assertEqual((d1["prompt_s"],d1["generated_tokens"],d1["generation_s"]),("","",""))
+        self.assertEqual(d1["retry_outcome"],"truncated")
+        self.assertEqual(d1["retry_attempt"],"9154ad22606c41888401a60d1143ecf9")
+        d2=timing.first_request(rows[base+"d2"])
+        self.assertEqual((d2["reuse"],d2["prompt_s"],d2["retry_attempt"]),("same_job",1.324,"-"))
+        self.assertEqual(timing.first_request(rows[base+"a1"])["reuse"],"other_job")
+        self.assertEqual(timing.first_request(rows[base+"c1"])["reason"],"max_tokens")
+        with self.assertRaisesRegex(ValueError,"interval requests"):
+            timing.first_request(dict(rows[base+"c1"],new_calls="2"))
+
     def test_gpu_time_and_capacity(self):
         table={r["run"]:r for r in timing.table()}
         first=table["sg021-tum-q-20261231-b1"]

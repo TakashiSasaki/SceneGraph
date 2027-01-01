@@ -276,6 +276,22 @@ python -B -X utf8 experiments/018/pc_archive.py --number 482
 `python -B -X utf8 experiments/018/local_storage.py` は保存した設定IDと計画件数を照合する。
 元のK2のPNG、実験016の環境と表のPillowの版を用意して `--compute` を付けると、入力ファイルと生成コードを確認し、JPEGをディスクに書かずに全件を作り直す。件数、バイト数、順序付きのダイジェストが記録と一致するか確認できる。実測時間は一致判定から除く。
 
+## 全景・局所の検索を元の入力から追試する
+
+工程615〜616（TUM）と620〜621（EgoViz）は、工程613〜614と618〜619がそれぞれ終了した後に実行する。表の有無や進捗は [完了台帳](completed.tsv) と照合する。準備確認や以前の試験例 `tum-v1` の再計算は完了数に含めない。
+
+下記では作業場所をリポジトリのルートとし、元の実験016のPython環境、K2の入力、元の物品認識と再判定の記録、全景・局所の出力、[固定したエンコーダー](../016/encoder_assets.json) を用いる。ローカルの予測とモデルを復元する前に、Gitの記録だけを調べる場合は `python -B -S -X utf8 experiments/018/verify.py` を使う。
+
+```sh
+python -B -X utf8 experiments/018/local_rank.py 615
+python -B -X utf8 experiments/018/local_rank.py 615 --run
+python -B -S -X utf8 experiments/018/local_rank_evidence.py 615 --capture
+```
+
+- 1行目は登録コマンドとモデルファイルを照合する。`verified local inputs False` なら前段の受領記録が未確定。2行目は入力が確定し、同じ名前の出力がない場合にCPUで順位計算と `replay --original` を実行する。EgoVizは3行とも `620` を指定する。既に順位がある場合は生成し直さず、実験016の `k2_rank/run_rank.py replay tum-local-all-v1 --original` または `replay ego-local-all-v1 --original` で照合する。
+- 3行目は元の実行者用。実行時間、終了記録、順位と設定を `experiments/018/records/pc-615/` または `pc-620/` に、ベクトル、要求、出力を含むZIPを `.local/018/pc-615/` または `pc-620/` に保存する。独立した追試時は公開済みの原記録を上書きしない。
+- R3-Q、R3-G、R4-Q、R4-Gの各方式に元の全景、候補を分割した全景、同じ分割での局所切り出しがある。各質問につき物品と所在の2粒度、計24行を検査する。各行には語彙、E5、SigLIP、融合の順位が入る。問い合わせ時点より後の画像を最上位とする行や、質問の重複・欠落は受け付けない。検索候補が出た割合と実際に正しい物品を見つけた割合は区別する。
+
 ## PCで記録を点検する
 
 リポジトリのルートでPython 3.12を使う。次の検査は標準ライブラリだけで動く。推論やダウンロードは行わない。

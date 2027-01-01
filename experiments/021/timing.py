@@ -3,9 +3,11 @@ import argparse
 from collections import defaultdict
 import csv
 from datetime import datetime
+import gzip
 import io
 import json
 from pathlib import Path
+from statistics import median
 import sys
 
 HERE=Path(__file__).resolve().parent
@@ -71,20 +73,63 @@ def measure(rid,rows):
                 recovery_lag_s=sec((stamp(submission["recovered_utc"])-end).total_seconds()) if colab else "-")
 
 
+def first_request(row):
+    """One initial request per Colab interval, keeping timeouts separate from token limits."""
+    import stage_index
+    folder=RECORDS/row["run"]
+    spec=read(folder/"submission.json")["request"]
+    n=int(row["number"])
+    require(spec["number"]==n and spec["run_id"]==folder.name,"wrong continuation")
+    def ledger(path):
+        raw=gzip.decompress((path/f"calls-{n:04d}.tsv.gz").read_bytes())
+        require(sha(raw)==read(path/f"archive-{n:04d}.json")["calls_sha256"],"changed request log")
+        return raw
+    before=ledger(RECORDS/spec["previous"])
+    now=ledger(folder)
+    require(now.startswith(before),"different predecessor requests")
+    header=now.split(b"\n",1)[0]
+    rows=list(csv.DictReader(io.StringIO((header+b"\n"+now[len(before):]).decode()),delimiter="\t"))
+    require(len(rows)==int(row["new_calls"]) and all(
+        r["model"]==row["model"] and stamp(row["started"])<=stamp(r["end_utc"])<=stamp(row["ended"])
+        for r in rows),"interval requests")
+    if not rows:return None
+    stage_index.attempt_history(list(csv.DictReader(io.StringIO(now.decode()),delimiter="\t")))
+    b=rows[0]
+    cache=spec.get("reuse")
+    prior=read(RECORDS/cache/"submission.json")["request"]["number"] if cache else None
+    reuse="new_vm" if not cache else ("same_job" if prior==n else "other_job")
+    retry=next((r for r in rows[1:] if r["task"]==b["task"]),None)
+    later=[float(r["prompt_ms"])/1000 for r in rows[1:] if r["prompt_ms"]]
+    def seconds(x):
+        return round(float(x)/1000,3) if x else ""
+    return dict(run=folder.name,number=n,model=row["model"],reuse=reuse,load_s=round(float(row["load_s"]),3),
+                attempt=b["attempt"],stage=b["stage"],outcome=b["outcome"],reason=stage_index.limit_reason(
+                    b,read(folder/f"context-{n:04d}.json")),request_s=round(float(b["duration_s"]),3),
+                prompt_tokens=b["prompt_tokens"],prompt_s=seconds(b["prompt_ms"]),
+                generated_tokens=b["generated_tokens"],generation_s=seconds(b["predicted_ms"]),
+                later_timed=len(later),later_median_prompt_s=round(median(later),3) if later else "",
+                retry_attempt=retry["attempt"] if retry else "-",retry_outcome=retry["outcome"] if retry else "-")
+
+
+def save_table(target,data,write):
+    buf=io.StringIO()
+    writer=csv.DictWriter(buf,fieldnames=list(data[0]),delimiter="\t",lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(data)
+    payload=buf.getvalue().encode()
+    if write:target.write_bytes(payload)
+    require(target.read_bytes()==payload,"stale GPU timing "+target.name)
+
+
 def table(write=False):
     items=defaultdict(list)
     with (HERE.parent/"018/stage-times.tsv").open(encoding="utf8") as f:
         for row in csv.DictReader(f,delimiter="\t"):
             items[row["run"]].append(row)
     data=sorted((measure(k,v) for k,v in items.items()),key=lambda x:x["start"])
-    buf=io.StringIO()
-    writer=csv.DictWriter(buf,fieldnames=list(data[0]),delimiter="\t",lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(data)
-    target=HERE/"timing.tsv"
-    payload=buf.getvalue().encode()
-    if write:target.write_bytes(payload)
-    require(target.read_bytes()==payload,"stale GPU timing")
+    initial=[first_request(items[r["run"]][0]) for r in data if r["platform"]=="Colab"]
+    save_table(HERE/"timing.tsv",data,write)
+    if any(initial):save_table(HERE/"first-requests.tsv",[b for b in initial if b],write)
     return data
 
 
