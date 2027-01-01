@@ -101,5 +101,31 @@ class CompareTests(unittest.TestCase):
         self.assertNotIn(b'/kaggle/input',code)
 
 
+    def test_recorded_files_and_user_replay(self):
+        import outputs
+        folders=sorted((c.HERE/"records").glob("sg022-*/receipt.json"))
+        self.assertTrue(folders)
+        for p in folders:
+            rid,links,direct=c.replay(p.parent,self.pc)
+            self.assertEqual((links,direct),c.audit(rid,self.pc))
+            self.assertEqual((links[0]["n"],direct[0]["n"]),(64,8))
+            data={k:(p.parent/k).read_bytes() for k in c.FILES}
+            _,plan=c.build(rid)
+            for key in c.FILES:
+                altered=dict(data)
+                altered[key]=b"{}" if key!="worker.log" else b"NO RESULT\n"
+                if key=="result.json":altered[key]=data[key]+b" "
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    c.measurements(rid,plan,self.pc,altered)
+            rows=c.read(p.parent/"direct.json")
+            changed=copy.deepcopy(rows)
+            changed[0]["raw"]=rows[1]["raw"]
+            with self.assertRaises(ValueError):
+                c.join_direct(changed,9999)
+            report=outputs.fields(outputs.originals(None),rows)
+            self.assertEqual(sum(x["difference"]=="identical" for x in report),
+                             next(x["same_text"] for x in direct if x["model"]=="QG" and x["subset"]=="all"))
+
+
 if __name__=="__main__":
     unittest.main()

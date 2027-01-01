@@ -1,6 +1,6 @@
 # 実験022　同じ画像と質問でColab T4と手元のRTX 4070 Laptopを比較する
 
-[実験015の設定](../015/) ｜ [実験017のPC側の照合](../017/README.md) ｜ [本実験の実行記録](../021/README.md)
+[同一入力での実測結果](RESULTS.md) ｜ [実験015の設定](../015/) ｜ [実験017のPC側の照合](../017/README.md) ｜ [本実験の実行記録](../021/README.md)
 
 調べたいのは、収納写真を処理するときに待ち時間がどこで生じるか。1件の短い関係判定と、写真全体からシーングラフを作る1回の生成を分けて測る。Kaggleでの実測は実験017に置いた。ここで比較するGPUは各1枚。
 
@@ -55,7 +55,8 @@ Gemmaの新しいVMでは2件が初回要求でタイムアウトした。初回
 
 ```console
 python -B -X utf8 -S experiments/022/test_compare.py
-python -B -X utf8 -S experiments/022/compare.py --pc-only
+python -B -X utf8 -S experiments/022/compare.py
+python -B -X utf8 -S experiments/022/outputs.py
 python -B -X utf8 -S experiments/022/long_runs.py
 python -B -X utf8 -S experiments/022/intervals.py
 ```
@@ -64,7 +65,8 @@ python -B -X utf8 -S experiments/022/intervals.py
 
 ```console
 python -B -X utf8 -S reproduce/restore.py --download-only --cache .local/evidence dev8-v1-raw dev8-v1-records dev8-v1-crops
-python -B -X utf8 -S experiments/022/compare.py --pc-only --archives .local/evidence
+python -B -X utf8 -S experiments/022/compare.py --archives .local/evidence
+python -B -X utf8 -S experiments/022/outputs.py --archives .local/evidence
 ```
 
 PC初回の計測値を元の応答から照合するには、[工程477](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-018-pc-477)の `ego-k2-v1-vlm.zip` を `.local/018/pc-477/` に、[工程482](https://github.com/TakashiSasaki/SceneGraph/releases/tag/evidence-018-pc-482)の `box-gap-v1-vlm.zip` を `.local/018/pc-482/` に置く。
@@ -80,7 +82,15 @@ python -B -X utf8 -S experiments/022/make_speed.py sg022-fixed-replay-01
 ```
 
 1. 専用のColab T4で `source.py` を `/content/<ID>.py` として転送し、`request.json` のSHA-256とサイズを照合する。インターネットに接続でき、CUDA対応のPyTorch、Pillow、requests、Git、GNU timeoutがある環境で実行する。計算ユニットを消費する。モデル等の固定ファイル約10.8 GBに加えて展開用ディスクが必要。
-2. `/content` で `PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 timeout -k 45s 2100s python3 -u -B sg022-fixed-replay-01.py` を実行する。標準出力と標準エラーを保存する。モデル、ランタイム、元の要求は固定した公開元から取得され、ハッシュが異なれば停止する。
+2. `/content` で `PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 timeout -k 45s 2100s python3 -u -B sg022-fixed-replay-01.py` を実行する。標準出力と標準エラーをまとめて `worker.log` に保存する。モデル、ランタイム、元の要求は固定した公開元から取得され、ハッシュが異なれば停止する。
 3. 終了コード、ログ末尾の `RESULT` と結果ファイルのSHA-256を確認する。出力先は `/content/<ID>/`。応答の回収が済んだら専用ランタイムを解放する。別の実験が動いているランタイムは解放しない。
 
-実験018の工程数には加えない。2027年1月1日の最初の専用T4の追加割当は成立せず、進行中のGemma区間が終わってから1台で測る。割当失敗や準備段階のプログラムには推論時間を与えない。
+自分で測った結果は、`result.json`、`pins.json`、`trace.json`、`responses.b64.gz`、`direct.json` と `worker.log` の6ファイルを1つのフォルダーにまとめて照合する。
+
+```console
+python -B -X utf8 -S experiments/022/compare.py --replay .local/022/sg022-fixed-replay-01/remote
+```
+
+`--replay` は新しい計測データを読み取り、元のPCとの比較表を画面に表示する。実行時に転送したコードと日時、VMの割当情報までは検証できない。公開記録を検証する通常モードでは、これらの照合に加え、公開された集計表を再計算しバイト単位で比較する。
+
+実験018の工程数には加えない。2027年1月1日の最初の専用T4の追加割当は成立せず、進行中のGemma区間が終わってから1台で測定した。割当失敗や準備段階のプログラムには推論時間を与えない。

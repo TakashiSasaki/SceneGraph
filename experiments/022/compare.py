@@ -240,25 +240,8 @@ def stamp(t):
     return result
 
 
-def audit(rid,pc,capture=False):
-    dest=HERE/"records"/rid
-    code,plan=build(rid)
-    if capture:
-        work=ROOT/".local/022"/rid
-        check((work/"source.py").read_bytes()==code and read(work/"request.json")==plan,"source changed")
-        receipt=read(work/"receipt.json")
-        data={k:(work/"remote"/k).read_bytes() for k in FILES}
-    else:
-        receipt=read(dest/"receipt.json")
-        data={k:(dest/k).read_bytes() for k in FILES}
-    check(receipt["request"]==plan and receipt["job_id"]==receipt["runtime_id"]==rid and
-          receipt["exclusive"] is True and receipt["exit_code"]==0 and receipt["accelerator"]=="T4" and
-          receipt["uploaded_sha256"]==sha(code) and receipt["uploaded_bytes"]==len(code),"submission")
-    check(receipt["recovered"]=={k:dict(sha256=sha(v),bytes=len(v)) for k,v in data.items()},"transfer")
-    cmd=("cd /content && echo '"+sha(code)+"  "+rid+".py' | sha256sum -c - && "
-         "PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 timeout -k 45s "+
-         str(plan["timeout_seconds"])+"s python3 -u -B "+rid+".py")
-    check(receipt["command"]==cmd,"command")
+def measurements(rid,plan,pc,data):
+    """Check all worker data without assuming the runner keeps an MCP transfer receipt."""
     log=data["worker.log"].decode()
     check([s for s in log.splitlines() if s.startswith("RESULT ")]==
           [f'RESULT {rid} {sha(data["result.json"])} success True bytes {len(data["result.json"])}'],"end marker")
@@ -267,9 +250,7 @@ def audit(rid,pc,capture=False):
           len(report["device"])==1 and "T4" in report["device"][0].split() and
           report["machine_shape"]==plan["machine_shape"],"Colab hardware")
     start,end=map(stamp,(report["started_utc"],report["finished_utc"]))
-    req,alloc,launch,recovery=[stamp(receipt[k+"_utc"]) for k in ("requested","allocated","launched","recovered")]
-    check(req<=alloc<=launch and alloc<=start<=end<=recovery and (start-launch).total_seconds()>-1 and
-          0<report["elapsed_s"]<plan["timeout_seconds"] and
+    check(0<report["elapsed_s"]<plan["timeout_seconds"] and start<end and
           abs((end-start).total_seconds()-report["elapsed_s"])<2,"time or limit")
     out=report["outputs"]
     prior=read(PREV/"records"/BASELINE/"result.json")["outputs"]
@@ -298,6 +279,41 @@ def audit(rid,pc,capture=False):
           +out["direct_seconds"]+out["download_s"]+out["request_preparation_s"]+out["model_verification_s"]
           +report["checkout_s"]<report["elapsed_s"],"unaccounted runtime duration")
     direct=join_direct(json.loads(data["direct.json"]),out["direct_seconds"])
+    return samples,direct,start,end
+
+
+def replay(folder,pc):
+    """Read-only verification for a new investigator's files. Never creates a published record."""
+    data={k:(folder/k).read_bytes() for k in FILES}
+    rid=json.loads(data["result.json"])["run_id"]
+    _,plan=build(rid)
+    samples,direct,_,_=measurements(rid,plan,pc,data)
+    return rid,metrics(samples),metrics(direct,"direct")
+
+
+def audit(rid,pc,capture=False):
+    dest=HERE/"records"/rid
+    code,plan=build(rid)
+    if capture:
+        work=ROOT/".local/022"/rid
+        check((work/"source.py").read_bytes()==code and read(work/"request.json")==plan,"source changed")
+        receipt=read(work/"receipt.json")
+        data={k:(work/"remote"/k).read_bytes() for k in FILES}
+    else:
+        receipt=read(dest/"receipt.json")
+        data={k:(dest/k).read_bytes() for k in FILES}
+    check(receipt["request"]==plan and receipt["job_id"]==receipt["runtime_id"]==rid and
+          receipt["exclusive"] is True and receipt["exit_code"]==0 and receipt["accelerator"]=="T4" and
+          receipt["uploaded_sha256"]==sha(code) and receipt["uploaded_bytes"]==len(code),"submission")
+    check(receipt["recovered"]=={k:dict(sha256=sha(v),bytes=len(v)) for k,v in data.items()},"transfer")
+    cmd=("cd /content && echo '"+sha(code)+"  "+rid+".py' | sha256sum -c - && "
+         "PYTHONUTF8=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1 timeout -k 45s "+
+         str(plan["timeout_seconds"])+"s python3 -u -B "+rid+".py")
+    check(receipt["command"]==cmd,"command")
+    samples,direct,start,end=measurements(rid,plan,pc,data)
+    req,alloc,launch,recovery=[stamp(receipt[k+"_utc"]) for k in ("requested","allocated","launched","recovered")]
+    check(req<=alloc<=launch and alloc<=start<=end<=recovery and (start-launch).total_seconds()>-1,
+          "inconsistent transfer times")
     result=metrics(samples)
     direct_summary=metrics(direct,"direct")
     for k,v in data.items():frozen(dest/k,v,capture)
@@ -321,15 +337,22 @@ def audit(rid,pc,capture=False):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--archives",type=Path,help="verify the PC sample from all three original dev8-v1 ZIPs")
-    cli.add_argument("--capture",metavar="RUN",help="verify and record a local Colab run")
-    cli.add_argument("--pc-only",action="store_true")
+    modes=cli.add_mutually_exclusive_group()
+    modes.add_argument("--replay",type=Path,help="read six worker files without a submission receipt")
+    modes.add_argument("--capture",metavar="RUN",help="verify and record a local Colab run")
+    modes.add_argument("--pc-only",action="store_true")
     args=cli.parse_args()
     pc=json.loads(gzip.decompress(PC.read_bytes()))
     compare_pc(pc)
     if args.archives:check(pc==pc_sample(args.archives),"PC raw evidence mismatch")
     direct_pc()
     print("PC 128 object-pair requests, two preparation calls and 16 full-image graphs verified")
-    if not args.pc_only:
+    if args.replay:
+        rid,links,direct=replay(args.replay,pc)
+        print("Independent replay (transport and allocation not audited)",rid)
+        for label,values in (("pair",links),("joint",direct)):
+            print(label,tsv(values).decode(),sep="\n")
+    elif not args.pc_only:
         ids=[args.capture] if args.capture else [p.parent.name for p in sorted((HERE/"records").glob("sg022-*/receipt.json"))]
         check(ids,"no Colab evidence")
         for rid in ids:
