@@ -4,6 +4,20 @@
 
 調べたいのは、収納写真を処理するときに待ち時間がどこで生じるか。1件の短い関係判定と、写真全体からシーングラフを作る1回の生成を分けて測る。Kaggleでの実測は実験017に置いた。ここで比較するGPUは各1枚。
 
+## 並行稼働した時間を公開記録だけで再計算する
+
+リポジトリのルートで次を実行する。クラウドのアカウント、重み、GPU、`.local` は使わない。集計は[測定後に追加した分析](RESULTS.md#colabを併用すると全体でどれだけ進むか)で、同じ要求を両機に送った実験とは対象が異なる。
+
+```sh
+python -B -X utf8 -S experiments/022/long_runs.py
+python -B -X utf8 -S experiments/022/overlap.py
+python -B -X utf8 -S experiments/022/test_overlap.py
+```
+
+[overlap.py](overlap.py) は工程482の開始・終了時刻、610・613の終了時刻と所要時間、Colabでの追加試行の終了時刻と所要時間を使う。613は[13,778試行目までの中間記録](../018/records/pc-613/prefix/)を連番とハッシュで検査する。Kaggleの先頭部分は順序と内容が完全一致することを確認した上で引く。各試行を計測窓に切り詰め、同じ機器で重なる時間を一度だけ数える。
+
+`overlap.tsv` の `both_s` は同時処理時間、`pc_decode_est_s` は追加した全出力のPC換算、`pc_ok_decode_est_s` は正常終了だけの換算。後者の2つを `wall_s` で割ると、観測時間に対してどれだけの生成を分担したかを見積もれる。`pc_joint_est_s` と `pc_pair_est_s` は代替の換算法。これらの推定値は加算しない。実験条件や割当GPUの変更は行わない。
+
 ## Colabで測る前に固定した手順
 
 PC側の実測は2026年12月15日の実験015 `dev8-v1`。Windows版とLinux版のllama.cppは同じビルド `b13056-d7e1e799b`。Qwen3-VL 4B Instruct と Gemma 4 E4B it はいずれもQ4_K_M。画像投影モデルを含む4ファイルのSHA-256、画像と質問・スキーマを含むHTTP要求のSHA-256を照合する。設定はコンテキスト8,192、出力上限4,096、temperature 0、seed 20261208、repeat_penalty 1.0、推論モードoff、1スロット、プロンプトキャッシュなし。
