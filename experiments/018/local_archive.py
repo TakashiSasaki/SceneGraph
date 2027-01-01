@@ -1,6 +1,7 @@
 """Check the PC global/local arms, including rejected graphs and every request. No GPU."""
 import argparse
 from collections import Counter
+from contextlib import nullcontext
 import csv
 import gzip
 import io
@@ -287,26 +288,46 @@ def validate_answers(z,cfg,tasks,artifacts,summary,preds,calls,report,models):
             {k:dict(v) for k,v in totals.items()}==report["totals"],"report totals")
 
 
-def restore(path,dest,report):
-    """Recreate image derivatives only from locally supplied, pinned frames."""
+def compare_member(folder,name,source):
+    """Compare one regenerated JPEG or ZIP entry, without copying the run to disk."""
+    p=folder/valid_name(name)
+    validate_path(p,folder)
+    with p.open("rb") as existing:
+        while block:=source.read(1<<20):
+            require(existing.read(len(block))==block,"original differs "+name)
+        require(not existing.read(1),"original longer "+name)
+
+
+def restore(path,dest,report,*,compare_existing=False):
+    """Recreate derivatives from pinned frames. Optionally compare an existing run in place."""
     import sys
     from PIL import Image
     from pc_archive import restore_file
     sys.path.insert(0,str(ROOT/"experiments/015"))
     import detector_extras as dx
     require(dest.is_absolute() and dest.name==path.stem and dest==dest.resolve()
-            and dest.parent.is_dir() and not dest.exists() and not dest.is_symlink(),"use a fresh run directory")
-    with zipfile.ZipFile(path) as z,tempfile.TemporaryDirectory(dir=dest.parent) as root:
+            and dest.parent.is_dir() and not dest.is_symlink(),"unexpected run directory")
+    if compare_existing:
+        require(dest.is_dir(),"missing original run")
+        target=nullcontext(dest.parent)
+    else:
+        require(not dest.exists(),"use a fresh run directory")
+        target=tempfile.TemporaryDirectory(dir=dest.parent)
+    with zipfile.ZipFile(path) as z,target as root:
         folder=Path(root).resolve()/path.stem
         cfg=json.loads(z.read("manifest.json"))["config"]
         require(file_sha(Path(dx.__file__))==cfg["code"]["detector_extras.py"],"changed crop function")
         src={s["id"]:s for s in cfg["sources"]}
         tasks={t["task_id"]:t for t in rows(z,"tasks")}
         crops=[a for a in rows(z,"artifacts") if CROP.fullmatch(a["path"])]
-        required=sum(i.file_size+4096 for i in z.infolist())+sum(a["size"]+4096 for a in crops)
-        require(shutil.disk_usage(root).free>required,"not enough space")
+        if not compare_existing:
+            required=sum(i.file_size+4096 for i in z.infolist())+sum(a["size"]+4096 for a in crops)
+            require(shutil.disk_usage(root).free>required,"not enough space")
         for k in z.namelist():
-            restore_file(folder,k,z.read(k))
+            if compare_existing:
+                with z.open(k) as src_file:compare_member(folder,k,src_file)
+            else:
+                restore_file(folder,k,z.read(k))
         last=None
         for a in crops:
             key=a["path"]
@@ -320,17 +341,20 @@ def restore(path,dest,report):
             req=json.loads(z.read(key.removesuffix("crop.jpg")+"input.json"))
             data=dx._region(frame,req["rect"])
             require(len(data)==a["size"] and sha(data)==a["sha256"]==req["image_sha256"],"crop bytes "+key)
-            restore_file(folder,key,data)
+            if compare_existing:compare_member(folder,key,io.BytesIO(data))
+            else:restore_file(folder,key,data)
         # Replay upstream reconstruction and all comparisons using the original Python files on disk.
         sys.path.insert(0,str(ROOT/"experiments/016/local_compare"))
         import run as local
         require(all(file_sha(p)==cfg["code"][p.name] for p in local.SCRIPTS),"different comparison code")
         require(pack(local.report(folder))+b"\n"==report,"offline replay differs")
-        require(not dest.exists() and not dest.is_symlink(),"destination appeared")
-        folder.rename(dest)
+        if not compare_existing:
+            require(not dest.exists() and not dest.is_symlink(),"destination appeared")
+            folder.rename(dest)
 
 
-def record(n,cache,offline=False,capture=False,restore_to=None):
+def record(n,cache,offline=False,capture=False,restore_to=None,*,compare_existing=False):
+    require(not (compare_existing and (capture or restore_to)),"compare completed runs separately")
     run=PREPARED[n-1]
     name=run+".zip"
     rid=f"pc-{n}"
@@ -373,6 +397,9 @@ def record(n,cache,offline=False,capture=False,restore_to=None):
             actual=(dest/key).read_bytes()
             require((gzip.decompress(actual) if key.endswith(".gz") else actual)==raw,"public record mismatch "+key)
     if restore_to:restore(path,restore_to,measure)
+    if compare_existing:
+        restore(path,ROOT/"experiments/016/runs"/run,measure,compare_existing=True)
+        print("compared original",rec["files"]+rec["omitted_crops"],"files and report",run)
     print("verified",run,"calls",rec["calls"],"graphs",rec["records"],"referenced JPEGs",rec["omitted_crops"],
           rec["archive"]["sha256"])
 
@@ -452,9 +479,11 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("number",type=int,choices=tuple(PLANS))
     cli.add_argument("--cache",type=Path)
-    cli.add_argument("--capture",action="store_true",help="maintainer only, after execute and report return successfully")
+    mode=cli.add_mutually_exclusive_group()
+    mode.add_argument("--compare-existing",action="store_true",help="check archive and regenerated JPEGs against the closed original run without writing a second copy")
+    mode.add_argument("--capture",action="store_true",help="maintainer only, after execute and report return successfully")
     cli.add_argument("--offline",action="store_true")
-    cli.add_argument("--restore",type=Path,help="new folder named for the run, requires original frames and source run")
+    mode.add_argument("--restore",type=Path,help="new folder named for the run, requires original frames and source run")
     a=cli.parse_args()
     cache=(a.cache or WORK/f"pc-{a.number}").resolve()
-    record(a.number,cache,a.offline,a.capture,a.restore.absolute() if a.restore else None)
+    record(a.number,cache,a.offline,a.capture,a.restore.absolute() if a.restore else None,compare_existing=a.compare_existing)

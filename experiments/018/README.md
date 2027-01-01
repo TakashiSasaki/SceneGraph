@@ -288,6 +288,8 @@ python -B -X utf8 experiments/018/pc_archive.py --number 482
 2. `python -B -S -X utf8 experiments/018/local_archive.py 610` で対応するGitHub ReleaseのZIPを取得して、計画、原応答、実行ログ、全景・局所の候補範囲、分割結果も検査する。取得後は `--offline` を付けられる。ZIPには切り出し画像を含めず、画像ごとのサイズとSHA-256、座標、切り出しコードを残す。
 3. 画像を含めた再集計には、元画像、元の認識記録と実験016のPython環境を用意する。`--restore` で未作成のディレクトリを指定する。末尾は順に `box-k2-local-v1`、`tum-k2-local-v1`、`ego-k2-local-v1`。原画像と再生成した切り出しを照合し、元の集計処理をCPUで実行する。報告JSONの全バイトが一致した場合だけ復元先を確定する。
 
+元の完了済みフォルダーが残っている場合は `python -B -X utf8 experiments/018/local_archive.py 610 --offline --compare-existing` で、復元用の空き容量を使わずに照合できる。ローカルに検証用ZIP、元画像、親工程、実験016の環境が必要。ZIPの各ファイルを原本と順番に比較し、切り出し画像も1枚ずつ再生成して、サイズ・SHA-256・元のJPEGの全バイトを検査する。最後に元のフォルダーで報告JSONを作り直し、公開記録との一致を確かめる。元ファイルが壊れていた場合も上書きしない。`--restore` は別フォルダーに一式を復元したいときに使う。工程610で1,608ファイルと114枚の再生成JPEG、報告JSONを照合済み。工程613と618でも完了記録の作成後に同じオプションを使える。
+
 保存側では元のPCで `python -B -X utf8 experiments/018/local_archive.py 610 --capture --offline` を使う。公開前にリリース用ZIPの内容と機密情報を別途確認する。試験用の `tum-local-v1` では、158回のモデル呼び出し、48グラフ分の処理結果、再生成した68個のJPEGを含む722ファイルと報告JSONが一致した。この12枚は工程610以降の測定値に加えない。試験方法は [test_local_archive.py](test_local_archive.py) を参照。
 
 `python -B -X utf8 experiments/018/local_storage.py` は保存した設定IDと計画件数を照合する。

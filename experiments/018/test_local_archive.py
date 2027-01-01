@@ -1,4 +1,5 @@
 """Check dispatch and damaged evidence without dispatching a job or calling a model."""
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -50,6 +51,25 @@ class TestLocalArchive(unittest.TestCase):
                {"id":"n1","label":"another","kind":"no-such-kind"}]
         self.assertEqual(failures.issues([],allowed),[])
         self.assertEqual(failures.issues(nodes,allowed),[(2,"blank_label"),(3,"duplicate_id"),(3,"bad_kind")])
+
+    def test_read_only_comparison_never_repairs_changed_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp).resolve()
+            name="test.bin"
+            original=b"x"*(1<<20)+b"z"
+            target=root/name
+            target.write_bytes(original)
+            a.compare_member(root,name,io.BytesIO(original))
+            for damaged in [original[:-1],original+b"!",original[:-1]+b"a",b""]:
+                with self.assertRaisesRegex(ValueError,"original"):
+                    a.compare_member(root,name,io.BytesIO(damaged))
+                self.assertEqual(target.read_bytes(),original)
+            for missing in ["missing.bin","../test.bin"]:
+                with self.assertRaises(ValueError):a.compare_member(root,missing,io.BytesIO(original))
+            self.assertEqual(list(root.iterdir()),[target])
+            for args in [dict(restore_to=target),dict(capture=True)]:
+                with self.assertRaisesRegex(ValueError,"separately"):
+                    a.record(610,root,compare_existing=True,**args)
 
     def test_cli_reads_completed_run_once(self):
         raw=a.WORK/"pc-610/box-k2-local-v1.zip"
@@ -161,13 +181,21 @@ class TestArchivedPilot(unittest.TestCase):
             check=[r for r in pairs.summarize(rows) if r["group_images"]=="all"]
             self.assertEqual(sum(r["local_attempts"]+r["global_attempts"] for r in check),158)
             dest=path.parent/SOURCE.name
+            with self.assertRaisesRegex(ValueError,"missing original"):
+                a.restore(path,dest,report,compare_existing=True)
             a.restore(path,dest,report)
+            a.restore(path,dest,report,compare_existing=True)
             files=[p for p in dest.rglob("*") if p.is_file()]
             self.assertEqual(len(files),rec["files"]+rec["omitted_crops"])
             for p in files:
                 self.assertEqual(a.file_sha(p),a.file_sha(SOURCE/p.relative_to(dest)))
             with self.assertRaisesRegex(ValueError,"fresh run"):
                 a.restore(path,dest,report)
+            changed=next(p for p in files if p.suffix==".jpg")
+            changed.write_bytes(b"corruption")
+            with self.assertRaisesRegex(ValueError,"original differs"):
+                a.restore(path,dest,report,compare_existing=True)
+            self.assertEqual(changed.read_bytes(),b"corruption")
             with zipfile.ZipFile(path,"a") as z:
                 self.assertFalse(any(k.endswith(".jpg") for k in z.namelist()))
                 z.writestr("../extra",b"forbidden")
