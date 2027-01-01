@@ -1,5 +1,7 @@
 # シーングラフ実験
 
+**[実験022　Colab T4とRTX 4070 Laptopの処理速度](experiments/022/RESULTS.md)**　同じ入力144件を比較しました。PCは全景からの生成で1.37倍、物体ペアの関係判定で1.59倍の速度でした。[追試方法](experiments/022/README.md) ｜ [実験021のColab実行記録](experiments/021/README.md)
+
 **[実験019　KaggleでGemma 4の画像推論を試す](experiments/019/README.md)**　TPUの割り当てと実際の計算を区別し、同じ重みを使うCPU対照を記録します。[結果と時間](experiments/019/RESULTS.md) ｜ [画像ごとの出力](experiments/019/predictions.tsv)
 
 **[実験018　PCとKaggleの並列実験と追試](experiments/018/README.md)**　TUMとEgoVizの計14本で、撮影後の物品検索を評価しています。保存したグラフから検索を再現する場合は、動画・モデル・GPUは不要です。[結果の読み方](experiments/018/RESULTS.md) ｜ [検証を終えた工程](experiments/018/completed.tsv) ｜ [GPU稼働記録](experiments/018/pc-clips.tsv) ｜ [所要時間の試算](experiments/018/forecast/)
