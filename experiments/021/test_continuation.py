@@ -27,6 +27,48 @@ import verify
 
 
 class Continuations(unittest.TestCase):
+    def test_cache_repair_keeps_old_bytes_and_detects_equal_size_damage(self):
+        import cache_inputs as cache
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            a=root/"supplied"
+            b=root/"cached"
+            a.write_bytes(b"verified")
+            for old in (b"ver",b"damaged!"):
+                if b.exists():b.unlink()
+                b.write_bytes(old)
+                self.assertEqual(cache.stage_file(a,b),"linked")
+                self.assertEqual(b.read_bytes(),b"verified")
+                self.assertEqual(cache.stage_file(a,b),"reused")
+                self.assertIn(old,[p.read_bytes() for p in root.glob(".incomplete-*")])
+            self.assertEqual(a.read_bytes(),b"verified")
+
+    def test_cache_io_interruption_does_not_publish_partial_files(self):
+        import cache_inputs as cache
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            a=root/"supplied"
+            b=root/"cache/target"
+            a.write_bytes(b"verified")
+            stat=Path.stat
+            def cross_device(path,*args,**kw):
+                res=stat(path,*args,**kw)
+                if path!=a:return res
+                fields=list(res)
+                fields[2]=res.st_dev+1
+                return os.stat_result(fields)
+            def interrupt(src,dst):
+                dst.write_bytes(b"bad")
+                raise OSError("copy interrupted")
+            with patch.object(Path,"stat",cross_device):
+                with patch.object(cache.shutil,"copyfile",interrupt), self.assertRaises(OSError):
+                    cache.stage_file(a,b)
+                self.assertFalse(b.exists())
+                self.assertEqual(cache.stage_file(a,b),"copied")
+                self.assertEqual(b.read_bytes(),b"verified")
+                self.assertEqual(cache.stage_file(a,b),"reused")
+
     def test_interrupted_frame_retains_only_complete_model_calls(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d).resolve()/"sample"
