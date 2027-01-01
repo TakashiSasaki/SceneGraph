@@ -72,6 +72,19 @@ Qwenの26枚は82枚の内数。Gemmaの強い警告はすべて物品名、Qwen
 
 [条件別の集計](ego-summary.tsv) ｜ [試行単位の位置・原本ハッシュ](ego.tsv.gz) ｜ [再生用コード](ego_replay.py) ｜ [Kaggleの原記録](../018/records/sg018-stage-ego-20261230-a2/)
 
+### 追加の観察　文字情報の欄も監視する
+
+上の2件の見逃しを確認してから、[手順](TEXT_PLAN.md)を決め、`scene_text=True` を指定した場合だけ `text` 欄を別に検査できるようにした。物品名と同じ判定方法で、欄をまたいだ長さの合算はしない。通知の `kind` は `text` になる。既存の物品名・関係の検知位置は追加前後で一致した。
+
+|Qwenの試行|本文の総文字数|文字欄の512文字警告|文字欄の3,072文字警告|
+|---|---:|---:|---:|
+|`fd1e2ebe…`|4,235|736文字目|3,296文字目|
+|`eb02228b…`|4,221|720文字目|3,280文字目|
+
+これでEgoVizのQwenの4,096到達は追加前の17/19から19/19に増えた。**この2件は規則を追加したきっかけでもある**。正常2,336件では文字欄による新たな反応はなく、関係の強い警告1件は残った。Gemma 985試行では文字欄の警告なし。別の実験の[TUM等間隔61枚](../018/records/sg018-stage-tum-20261231-a2/)でもQwenの正常1,005件とその他の5件に警告は出なかったが、この1,010試行には4,096到達がないため検出できる割合の評価はできない。
+
+[追加前後の比較](text-summary.tsv) ｜ [試行別の位置](text.tsv.gz) ｜ [追加検査の再生](text_replay.py)
+
 ## 検知までのおよそのトークン数
 
 上記320件の見えている文字列を、同じGemmaの重みとllama.cpp b13056の語彙で再びトークン化した。512文字の警告は中央値240トークン、90パーセンタイル573トークン。3,072文字の強い警告は検出した318件の中央値1,085トークン、90パーセンタイル1,706トークン。
@@ -80,13 +93,13 @@ Qwenの26枚は82枚の内数。Gemmaの強い警告はすべて物品名、Qwen
 
 ## 生のストリームへの接続点
 
-現在の [vision.py](../015/vision.py) はHTTP応答全体を受け取ってから本文を読むため、既存の運転中のサーバーと呼び出し元のままでは途中警告を出せない。別条件でチャット補完のストリームを使う場合、受信側が復号したイベントを [label_watch.observe](label_watch.py) に渡す。1応答につき1つの監視器を使い、`choices[0].delta.content` の差分だけを読む。通知の `kind` で物品名と関係を区別する。物品名用の通知は判定閾値、先頭からの検知文字数、反復周期を含む。関係の検査は任意で、下の例では有効にしている。既存の生イベントの保存と完了・使用量の処理は続ける。コールバックで外部に本文を送らない。
+現在の [vision.py](../015/vision.py) はHTTP応答全体を受け取ってから本文を読むため、既存の運転中のサーバーと呼び出し元のままでは途中警告を出せない。別条件でチャット補完のストリームを使う場合、受信側が復号したイベントを [label_watch.observe](label_watch.py) に渡す。1応答につき1つの監視器を使い、`choices[0].delta.content` の差分だけを読む。通知の `kind` で物品名と関係を区別する。物品名用の通知は判定閾値、先頭からの検知文字数、反復周期を含む。関係と文字欄の検査は任意で、下の例では両方を有効にしている。既存の生イベントの保存と完了・使用量の処理は続ける。コールバックで外部に本文を送らない。
 
 ```python
 from label_watch import observe
 
 warnings = []
-for event in observe(decoded_events, warnings.append, relations=True):
+for event in observe(decoded_events, warnings.append, relations=True, scene_text=True):
     save_event(event)  # 呼び出し側の記録処理
 ```
 
@@ -114,7 +127,7 @@ with open("response.sse", "xb") as raw:
                        {"Content-Type": "application/json", "Accept": "text/event-stream"})
     with connection.getresponse() as response:
         for event in watch_response(response, notify, start_ns=start,
-                                    save_bytes=raw.write, relations=True):
+                                    save_bytes=raw.write, relations=True, scene_text=True):
             save_event(event)  # 呼び出し側で終了理由、使用量、本文も保存
 ```
 
@@ -124,7 +137,7 @@ with open("response.sse", "xb") as raw:
 
 ## 再現
 
-Python 3.11以上、リポジトリのルートで実行する。最初の6行はGitに含まれるファイルだけでテストと再集計ができる。続く6行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。TUMはKaggleからの引き継ぎ分を行ごとに確認して除く。EgoVizはKaggleの累積ZIPをモデルごとに1回ずつ使う。モデル推論やクラウド計算は実行しない。
+Python 3.11以上、リポジトリのルートで実行する。最初の7行はGitに含まれるファイルだけでテストと再集計ができる。続く7行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。TUMはKaggleからの引き継ぎ分を行ごとに確認して除く。EgoVizはKaggleの累積ZIPをモデルごとに1回ずつ使う。モデル推論やクラウド計算は実行しない。
 
 ```sh
 python -B -S -X utf8 experiments/023/test_watch.py
@@ -133,6 +146,8 @@ python -B -S -X utf8 experiments/023/replay.py
 python -B -S -X utf8 experiments/023/label_replay.py
 python -B -S -X utf8 experiments/023/token_estimate.py
 python -B -S -X utf8 experiments/023/ego_replay.py
+python -B -S -X utf8 experiments/023/text_replay.py
+python -B -S -X utf8 experiments/023/text_replay.py --download
 python -B -S -X utf8 experiments/023/ego_replay.py --download
 python -B -S -X utf8 experiments/023/replay.py --download
 python -B -S -X utf8 experiments/023/label_replay.py --download

@@ -82,7 +82,7 @@ def measure(r, raw):
     return out
 
 
-def replay(download):
+def source(download):
     for number, (model, count, size, digest) in PIN.items():
         info, calls = rows(RUN, number)
         name = "fs-v1-ego-ego_f050810aa8ba-k2-" + model + ".zip"
@@ -101,7 +101,12 @@ def replay(download):
             for row in calls:
                 key = row["attempt"]
                 require(row["model"] == model and re.fullmatch(r"[a-f0-9]{32}", key), "identity")
-                yield measure(row, z.read(f"raw/{key[:2]}/{key}/response.bin"))
+                yield row, z.read(f"raw/{key[:2]}/{key}/response.bin")
+
+
+def replay(download):
+    for r, raw in source(download):
+        yield measure(r, raw)
 
 
 def summary(records):

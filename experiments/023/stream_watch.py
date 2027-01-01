@@ -57,12 +57,13 @@ def decode_sse(source, *, save_bytes=None, max_bytes=1 << 20):
         yield event
 
 
-def watch_response(response, notify, *, start_ns=None, save_bytes=None, relations=False):
+def watch_response(response, notify, *, start_ns=None, save_bytes=None, relations=False, scene_text=False):
     """Yield every chat event. Flush alerts immediately after receipt of each event.
 
     Pass monotonic_ns() measured before the HTTP request for request-relative times.
     Without it, elapsed_ns is relative to consuming the response. No body text is
-    included in alerts. No cancellation, retries or changes to the request.
+    included in alerts. Pass scene_text=True to watch quoted text fields too.
+    No cancellation, retries or changes to the request.
     """
     if response.status != 200 or response.headers.get_content_type() != "text/event-stream":
         raise StreamError("expected HTTP 200 text/event-stream")
@@ -103,4 +104,4 @@ def watch_response(response, notify, *, start_ns=None, save_bytes=None, relation
         notify({**row, "event": event_no, "received_chars": chars,
                 "received_ns": received - start_ns, "elapsed_ns": monotonic_ns() - start_ns})
 
-    yield from observe(chunks(), alert, relations=relations)
+    yield from observe(chunks(), alert, relations=relations, scene_text=scene_text)

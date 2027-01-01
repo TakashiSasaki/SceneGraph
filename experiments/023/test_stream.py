@@ -101,6 +101,27 @@ class TestStream(unittest.TestCase):
             self.assertTrue(0 <= alert["received_ns"] <= alert["elapsed_ns"])
             self.assertNotIn("棚", str(alert))
 
+    def test_optional_scene_text_isolated_ordered_and_chunk_independent(self):
+        text = json.dumps({"nodes": [{"text": "123 " * 850}, {"label": "x" * 3200}]})
+        reference = None
+        for n in [1, 37, 1024, len(text)]:
+            wire = b"".join(frame(chunk(text[i:i+n])) for i in range(0, len(text), n))
+            wire += frame(chunk("", "stop")) + DONE
+            alerts = []
+            list(watch_response(reply(wire), alerts.append, scene_text=True, relations=True))
+            row = [(a["at"], a["kind"], a["minimum"]) for a in alerts]
+            self.assertEqual(row, sorted(row))
+            self.assertEqual([k for _, k, _ in row], ["text"] * 3 + ["label"] * 3)
+            self.assertEqual(reference or row, row)
+            reference = row
+            original = []
+            list(watch_response(reply(wire), original.append))
+            self.assertEqual([(a["at"], a["kind"], a["minimum"]) for a in original], row[3:])
+        for obj in [{"text": "x"*300, "label": "x"*300}, [{"text": "x"*300}]*20,
+                    {"textual": "x"*520}, {"other": '"text":"'+"x"*520}]:
+            list(watch_response(reply(frame(chunk(json.dumps(obj), "stop")) + DONE),
+                                self.fail, scene_text=True))
+
     def test_multiline_data_with_heartbeat_and_utf8(self):
         prefix = b"\xef\xbb\xbf: ping\n\nid: id\nevent: message\n"
         obj = chunk("工具🧰\n", "stop")
