@@ -72,12 +72,43 @@ for event in observe(decoded_events, warnings.append, relations=True):
 
 再生では37文字単位の模擬イベントを使い、本文の完全一致と、全警告で直前の1文字では発火しないことを確認した。実際のチャンクが長い場合はそのチャンクを受信してから警告が届く。次に測るべきものは、別の映像で警告後も生成を続けた場合の自然回復率、検知時刻、キャンセル後のサーバー解放、再試行と再分割を含む合計時間。研究用の比較では途中終了を独立した条件にし、元の出力を上書きしない。
 
+### HTTPで応答が終わる前に警告が届くか
+
+[受信用の実装](stream_watch.py)と[模擬サーバーを使うテスト](test_stream.py)を追加した。テストではPC内部のHTTP接続を使い、512文字の警告を受けるまでサーバーは次の本文を送らず、3,072文字の警告を受けるまで物品名の終端も送らない。どちらも続きを待たずに警告が届き、最後まで読むとイベント、使用量、送信したSSE本文の全バイトが一致した。日本語1文字の途中でHTTPチャンクを分けた場合も確認した。わざと警告後に正常終了させた合成例であり、警告だけで失敗を断定できないことも確認できる。
+
+別条件で計測する場合は、1件のチャット補完に `stream=true` を指定し、標準ライブラリの `http.client.HTTPResponse` を次のように渡す。テストで実際のモデルは起動しない。進行中の実験015・018・021のリクエスト形式は変えていない。
+
+```python
+import json
+from time import monotonic_ns
+from stream_watch import watch_response
+
+def notify(row):
+    print(json.dumps(row), flush=True)
+
+# connection は準備済みの接続、payload は同じ入力から作った単一応答用の設定
+body = json.dumps({**payload, "stream": True}).encode()
+with open("response.sse", "xb") as raw:
+    start = monotonic_ns()
+    connection.request("POST", "/v1/chat/completions", body,
+                       {"Content-Type": "application/json", "Accept": "text/event-stream"})
+    with connection.getresponse() as response:
+        for event in watch_response(response, notify, start_ns=start,
+                                    save_bytes=raw.write, relations=True):
+            save_event(event)  # 呼び出し側で終了理由、使用量、本文も保存
+```
+
+- `at` は反復が検知可能になった最初の本文文字位置、`received_chars` はそのイベントまでに到着した本文の総文字数。1回で長い本文が届くと両者に差が出る。`event` は受け取ったJSONイベントの通し番号。
+- `received_ns` は当該イベントを復号した時点、`elapsed_ns` は通知の直前までの経過ナノ秒。どちらも上の例では送信直前を起点とする。サーバー内部の生成時刻やトークン数は表さない。
+- 非圧縮の `text/event-stream`、単一の選択肢、1イベント1 MiB以内、LFまたはCRLFの改行が対象。`finish_reason` と `[DONE]` の両方を確認する。途中の切断、壊れたデータ、APIエラーは完了扱いにしない。最後まで受信しても終了理由が `length` なら生成上限の判定が別途必要。警告時に生成を止める処理は含まない。試行ごとに保存先を変え、既存結果を保護する。
+
 ## 再現
 
-Python 3.11以上、リポジトリのルートで実行する。最初の4行はGitに含まれるファイルだけでテストと再集計ができる。続く5行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
+Python 3.11以上、リポジトリのルートで実行する。最初の5行はGitに含まれるファイルだけでテストと再集計ができる。続く5行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
 
 ```sh
 python -B -S -X utf8 experiments/023/test_watch.py
+python -B -S -X utf8 experiments/023/test_stream.py
 python -B -S -X utf8 experiments/023/replay.py
 python -B -S -X utf8 experiments/023/label_replay.py
 python -B -S -X utf8 experiments/023/token_estimate.py
