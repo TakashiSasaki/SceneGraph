@@ -10,10 +10,10 @@ from replay import require, sha, put, HERE, table, tsv, quant
 from label_watch import LEVELS, LabelWatch, observe
 
 
-def later(download):
+def later(download,subsequent=False):
     n=944
-    prev="sg021-tum-g-20270101-k2"
-    for suffix in ["l1","l2"]:
+    prev="sg021-tum-g-20270101-"+("l2" if subsequent else "k2")
+    for suffix in (["m1","m2"] if subsequent else ["l1","l2"]):
         run="sg021-tum-g-20270101-"+suffix
         _,before=base.rows(prev,n)
         info,rr=base.rows(run,n)
@@ -24,6 +24,21 @@ def later(download):
                 raw=z.read(f"raw/{a[:2]}/{a}/response.bin") if r["response_sha256"]!="-" else None
                 yield "G-"+suffix,r,raw
         prev=run
+    if not subsequent:return
+    first=16048
+    manifest=base.local_prefix.load(base.RECORDS/base.local_prefix.PLANS[613],"manifest.json")
+    for path in sorted((base.RECORDS/"pc-613/prefix").glob("*.jsonl.gz")):
+        if int(path.name.split("-")[0])<first:continue
+        if first>17286:break
+        data=gzip.decompress(path.read_bytes())
+        calls=base.local_prefix.verify(data,manifest,first)
+        for r,line in zip(calls,data.splitlines()[1:],strict=True):
+            record=json.loads(line)
+            require(r["attempt"]==record["end"]["attempt_id"] and r["model"]=="G","PC identity")
+            content=record["files"].get("response.bin")
+            yield "G-PC-new",r,content.encode() if content is not None else None
+            first+=1
+    require(first==17287,"PC sample boundary")
 
 
 def stream(text):
@@ -86,12 +101,12 @@ def report(rr):
 
 
 def main(args):
-    prefix="later" if args.later else "labels"
+    prefix="subsequent" if args.subsequent else "later" if args.later else "labels"
     target=HERE/(prefix+".tsv.gz")
     summary=HERE/(prefix+"-summary.tsv")
     if args.offline or args.download:
-        if args.later:
-            data=[measure(s,r,b,base.record(s,r,b)) for s,r,b in later(args.download)]
+        if args.later or args.subsequent:
+            data=[measure(s,r,b,base.record(s,r,b)) for s,r,b in later(args.download,args.subsequent)]
         else:
             rr=table(gzip.decompress((HERE/"warnings.tsv.gz").read_bytes()))
             data=[measure(s,r,b,x) for (s,r,b),x in zip(base.inputs(args.download),rr,strict=True)]
@@ -102,7 +117,10 @@ def main(args):
         require(not args.write,"require original responses")
         raw=gzip.decompress(target.read_bytes())
     measured=table(raw)
-    if not args.later:require(Counter(r["sample"] for r in measured)==base.EXPECTED,"coverage")
+    expected=base.EXPECTED
+    if args.later:expected={"G-l1":53,"G-l2":68}
+    if args.subsequent:expected={"G-m1":102,"G-m2":54,"G-PC-new":1239}
+    require(Counter(r["sample"] for r in measured)==expected,"coverage")
     result=report(measured)
     if args.write:put(summary,tsv(result))
     require(summary.read_bytes()==tsv(result),"changed label summary")
@@ -115,5 +133,7 @@ if __name__=="__main__":
     mode.add_argument("--offline",action="store_true")
     mode.add_argument("--download",action="store_true")
     parser.add_argument("--write",action="store_true")
-    parser.add_argument("--later",action="store_true",help="separate l1/l2 follow-up")
+    cohort=parser.add_mutually_exclusive_group()
+    cohort.add_argument("--later",action="store_true",help="separate l1/l2 follow-up")
+    cohort.add_argument("--subsequent",action="store_true",help="subsequent m1/m2 and PC 16048-17286")
     main(parser.parse_args())

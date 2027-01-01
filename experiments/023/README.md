@@ -33,6 +33,17 @@
 
 強い警告は末尾反復36件全てで終了前に検出し、初回位置は中央値3,200文字目、残り文字の割合の中央値は77.4%。正常83件には出なかった。一方、512文字の警告が出た正常9件は[同じ1枚の試行](../018/records/sg021-tum-g-20270101-l1/calls-0944.tsv.gz)に集中していた。`freiburg1_desk_00000368` の物品抽出1件、関係判定と再確認各4件で、同じ画像の各段階に影響が連なる。短いほうの警告は途中記録用に留める。
 
+### 規則決定後に新たに受信したGemmaの応答
+
+[その後の集計](subsequent-summary.tsv)は、規則を決めた後に開始したColab m1・m2と、PCの工程613の16,048〜17,286試行目の計1,395試行を追加検査したもの。試行を新たに生成し直したものはなく、過去の表との重複もない。収録ごとに同じ映像を使っているため、未知の環境での性能を示すものではない。
+
+|対象|試行|末尾反復を伴う上限到達|うち強い警告|正常で512文字警告|正常で強い警告|
+|---|---:|---:|---:|---:|---:|
+|T4 m1・m2|156|31|31|0/120|0/120|
+|PC 613の追加分|1,239|3|3|1/1,199|0/1,199|
+
+この区間でも強い警告が発生したのは、全て出力が上限に達したケースだった。T4には末尾反復を伴わず4,096に達した2件もあり、どちらもこの方法では検知できなかった。[追試用の試行別出力](subsequent.tsv.gz)に警告の位置を残した。
+
 ## 同じ関係の繰り返しも検出できるか
 
 [実験016で使った関係三つ組の規則](../016/scope_grid/prefix/RESULTS.md)を追加で調べた。[EdgeWatch](edge_watch.py) は先頭の `edges` 配列で、閉じた主語・関係・目的語の組を数える。途中で別の関係が入っても同じ組を数え、逆向きは区別する。同じ組が8回以上出て、かつ本文が先頭から3,072文字以上に達したら強い警告を出す。物品名の規則で使う**連続する反復の長さ**とは異なる。
@@ -63,7 +74,7 @@ for event in observe(decoded_events, warnings.append, relations=True):
 
 ## 再現
 
-Python 3.11以上、リポジトリのルートで実行する。最初の4行はGitに含まれるファイルだけでテストと再集計ができる。続く4行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
+Python 3.11以上、リポジトリのルートで実行する。最初の4行はGitに含まれるファイルだけでテストと再集計ができる。続く5行は正式な応答の再生。原本が `.local/018/<ID>/remote/` にある場合は `--offline` を使える。なければ `--download` はGitHub Releasesから必要なZIPをメモリに読み、固定のサイズとSHA-256を照合する。Kaggleからの引き継ぎ分は行ごとに一致を確認してから除く。モデル推論やクラウド計算は実行しない。
 
 ```sh
 python -B -S -X utf8 experiments/023/test_watch.py
@@ -74,6 +85,7 @@ python -B -S -X utf8 experiments/023/replay.py --download
 python -B -S -X utf8 experiments/023/label_replay.py --download
 python -B -S -X utf8 experiments/023/edge_replay.py --download
 python -B -S -X utf8 experiments/023/label_replay.py --later --download
+python -B -S -X utf8 experiments/023/label_replay.py --subsequent --download
 ```
 
 トークン推定を原本から再現するときは `token_estimate.py --download --tokenizer <llama-tokenize実行ファイル> --model <gemma-4-E4B-it-Q4_K_M.gguf>`。ビルドのリビジョンと重みを照合してから、BOSなし、GPUオフロード0、1スレッドでトークン化し、結合処理した入力を3か所で単独入力と照合する。
