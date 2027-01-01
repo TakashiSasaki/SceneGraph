@@ -24,6 +24,16 @@ def events(n,q):
 
 
 class TestLocalArchive(unittest.TestCase):
+    def test_node_issue_diagnostics(self):
+        import local_failures as failures
+        allowed=failures.kinds(613)
+        self.assertIn("item",allowed)
+        nodes=[{"id":"n1","label":"switch","kind":"item"},
+               {"id":"n2","label":"   ","kind":"item"},
+               {"id":"n1","label":"another","kind":"no-such-kind"}]
+        self.assertEqual(failures.issues([],allowed),[])
+        self.assertEqual(failures.issues(nodes,allowed),[(2,"blank_label"),(3,"duplicate_id"),(3,"bad_kind")])
+
     def test_cli_reads_completed_run_once(self):
         raw=a.WORK/"pc-610/box-k2-local-v1.zip"
         if not raw.is_file() or not (a.RECORDS/"pc-610/closed/receipt.json").exists():
