@@ -153,8 +153,10 @@ def captured(rid):
     stage_archive.process(rid,n,offline=True,record=True)
     return result
 
-def submissions():
-    for p in sorted(RECORDS.glob("sg021-*")):
+def submissions(only=None):
+    if only is not None:require(ID.fullmatch(only),"execution ID")
+    paths=[RECORDS/only] if only is not None else sorted(RECORDS.glob("sg021-*"))
+    for p in paths:
         req=read(p/"submission.json")
         n=req["request"]["number"]
         files={k:(p/k).read_bytes() for k in ("pins.json",f"stage-{n:04d}.json")}
@@ -188,5 +190,5 @@ if __name__=="__main__":
     cli.add_argument("--capture")
     a=cli.parse_args()
     if a.capture:captured(a.capture)
-    for p,spec,result in submissions():
+    for p,spec,result in submissions(a.capture):
         print(p.name,spec["jobs"][0],result["device"],result["outputs"]["counts"])

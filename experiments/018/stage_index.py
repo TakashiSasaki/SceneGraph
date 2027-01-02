@@ -158,10 +158,12 @@ def recorded(path,n,row,previous):
                 "no verified within-frame progress")
     return calls[prior:]
 
-def collect(accepted,q,write=False):
+def measure(accepted,q,*,parents=None):
+    """Collect measurements. A supplied predecessor is only valid for an open continuation."""
     rows=[]
     attempts=[]
-    parents={}
+    extending=parents is not None
+    parents=dict(parents or {})
     totals={}
     issued=set()
     items=[x for x in accepted if x[1]["stage"].startswith("stage-")]
@@ -218,7 +220,13 @@ def collect(accepted,q,write=False):
                    new_tokens=tok,new_generation_s=round(decode,4),new_request_s=round(sum(
                        float(v["duration_s"] or 0) for v in calls),4)))
             if not audit["all_complete"]:continue
+            require(not extending,"a completed stage requires the full index")
             rows.extend([(n,path.name,totals[n],p),(n+1,path.name,row["verify_s"],p)])
+    return rows,attempts
+
+
+def collect(accepted,q,write=False):
+    rows,attempts=measure(accepted,q)
     dest=HERE/"stage-times.tsv"
     if attempts:
         buf=io.StringIO()
