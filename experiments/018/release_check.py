@@ -8,6 +8,7 @@ import tempfile
 
 import archives
 import local_archive
+import local_rank_evidence as ranks
 import stage_archive
 from capture import PREPARED, RECORDS, WORK, read, require
 
@@ -42,6 +43,14 @@ def check(number,run=None,reserve_mib=0):
         _,job,_=stage_archive.pin(run,number)
         with downloaded(tag,job["archive"],reserve_mib) as cache:
             stage_archive.process(run,number,cache=cache,offline=True)
+    elif number in ranks.RUNS:
+        done={n for n,*_ in ranks.collect(ranks.script_jobs())}
+        require({number,number+1}<=done,"missing completed CPU rank jobs")
+        meta=read(RECORDS/f"pc-{number}"/"receipt.json")
+        with downloaded(f"evidence-018-pc-{number}",meta["archive"],reserve_mib) as cache:
+            count=ranks.verify_zip(cache/meta["archive"]["name"],meta["ranking"])
+            require(count==meta["archive"]["files"],"wrong rank file count")
+            print("verified",number,count,meta["archive"]["sha256"])
     else:
         require(number in local_archive.PLANS,"specify a staged run or a PC local comparison number")
         meta=read(RECORDS/f"pc-{number}"/"closed/receipt.json")
@@ -54,7 +63,7 @@ def check(number,run=None,reserve_mib=0):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("number",type=int)
-    parser.add_argument("--run",help="staged batch ID, omit for a closed PC local comparison")
+    parser.add_argument("--run",help="staged batch ID, omit for a closed PC local comparison or CPU ranking")
     parser.add_argument("--reserve-mib",type=int,default=0,help="additional free space for unrelated work")
     args=parser.parse_args()
     check(args.number,args.run,args.reserve_mib)

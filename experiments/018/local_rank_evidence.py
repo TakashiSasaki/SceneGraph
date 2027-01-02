@@ -31,21 +31,53 @@ def evidence(name):
         for k,h in sorted(receipt[key].items()):
             require(file_sha(folder/k)==h,"rank receipt mismatch "+k)
             yield f"{prefix}/{name}/{k}",folder/k
+    for key,a in artifacts(name,(runs/"artifacts.jsonl").read_bytes(),receipt["attempts"]):
+        p=runs/key
+        require(not p.is_symlink() and p.resolve().is_relative_to(runs.resolve()) and p.stat().st_size==a["size"]
+                and file_sha(p)==a["sha256"],"changed encoder raw file")
+        yield f"runs/{name}/{key}",p
+
+
+def artifacts(name,data,count):
     attempts=Counter()
     seen=set()
-    for a in map(json.loads,(runs/"artifacts.jsonl").read_bytes().splitlines()):
+    for a in map(json.loads,data.splitlines()):
         aid=a["attempt_id"]
         filename={"request":"input.json","response":"output.json","raw":"embeddings.npy"}[a["kind"]]
         key=f"raw/{aid[:2]}/{aid}/{filename}"
         require(re.fullmatch("[0-9a-f]{32}",aid) and a["path"]==key and key not in seen
                 and a["run_id"]==name,"invalid raw reference")
-        p=runs/key
-        require(not p.is_symlink() and p.resolve().is_relative_to(runs.resolve()) and p.stat().st_size==a["size"]
-                and file_sha(p)==a["sha256"],"changed encoder raw file")
         attempts[aid]+=1
         seen.add(key)
-        yield f"runs/{name}/{key}",p
-    require(len(attempts)==receipt["attempts"] and set(attempts.values())=={3},"missing raw data")
+        yield key,a
+    require(len(attempts)==count and set(attempts.values())=={3},"missing raw data")
+
+
+def verify_zip(path,receipt):
+    """Verify the receipt, reports, ledger and every vector artifact without extracting the ZIP."""
+    name=receipt["name"]
+    require(re.fullmatch("[a-z0-9-]+",name) and set(receipt["files"])==REPORTS
+            and set(receipt["ledger"])==LEDGER and receipt["tasks"]==receipt["attempts"]>0,
+            "wrong rank receipt")
+    with zipfile.ZipFile(path) as z:
+        names=set(z.namelist())
+        require(len(names)==len(z.infolist()),"duplicate member")
+        key=f"reports/{name}/receipt.json"
+        require(key in names and json.loads(z.read(key))==receipt,"wrong archived receipt")
+        names.remove(key)
+        for root,k in (("reports","files"),("runs","ledger")):
+            for leaf,digest in receipt[k].items():
+                key=f"{root}/{name}/{leaf}"
+                require(key in names and sha(z.read(key))==digest,"changed report or ledger")
+                names.remove(key)
+        log=z.read(f"runs/{name}/artifacts.jsonl")
+        for leaf,a in artifacts(name,log,receipt["attempts"]):
+            key=f"runs/{name}/{leaf}"
+            require(key in names and z.getinfo(key).file_size==a["size"] and sha(z.read(key))==a["sha256"],
+                    "changed encoder raw file")
+            names.remove(key)
+        require(not names,"unexpected archive member")
+        return len(z.infolist())
 
 
 def archive(name,dest):

@@ -39,4 +39,52 @@ class TestDownload(unittest.TestCase):
         self.assertEqual(list(self.f.iterdir()),[])
 
 
+class RankZip(unittest.TestCase):
+    def setUp(self):
+        import json
+        self.td=tempfile.TemporaryDirectory()
+        self.addCleanup(self.td.cleanup)
+        self.zip=Path(self.td.name)/"rank.zip"
+        self.files={}
+        self.raw=[]
+        jobs=[]
+        aid="0"*32
+        for role,leaf in (("request","input.json"),("response","output.json"),("raw","embeddings.npy")):
+            path=f"raw/00/{aid}/{leaf}"
+            key="runs/test/"+path
+            self.raw.append(key)
+            self.files[key]=role.encode()
+            jobs.append(json.dumps(dict(kind=role,attempt_id=aid,path=path,run_id="test",
+                                         size=len(role),sha256=sha(self.files[key]))))
+        self.receipt=dict(name="test",tasks=1,attempts=1,files={},ledger={})
+        for sub,field,keys in (("runs","ledger",rc.ranks.LEDGER),("reports","files",rc.ranks.REPORTS)):
+            for name in keys:
+                data="\n".join(jobs).encode() if name=="artifacts.jsonl" else name.encode()
+                self.files[f"{sub}/test/{name}"]=data
+                self.receipt[field][name]=sha(data)
+        self.files["reports/test/receipt.json"]=json.dumps(self.receipt).encode()
+
+    def write(self,files):
+        import zipfile
+        with zipfile.ZipFile(self.zip,"w") as z:
+            for name,b in files.items():z.writestr(name,b)
+
+    def test_rank_archive(self):
+        self.write(self.files)
+        self.assertEqual(rc.ranks.verify_zip(self.zip,self.receipt),len(self.files))
+        for key in [*self.raw,"reports/test/registry.json","runs/test/artifacts.jsonl","reports/test/receipt.json"]:
+            with self.subTest(key=key):
+                self.write({name:b for name,b in self.files.items() if name!=key})
+                with self.assertRaises(ValueError):rc.ranks.verify_zip(self.zip,self.receipt)
+                self.write({**self.files,key:b"bad"})
+                with self.assertRaises(ValueError):rc.ranks.verify_zip(self.zip,self.receipt)
+        self.write({**self.files,"unexpected":b"extra"})
+        with self.assertRaisesRegex(ValueError,"unexpected"):rc.ranks.verify_zip(self.zip,self.receipt)
+
+    def test_rank_gated_on_ledger(self):
+        with patch.object(rc.ranks,"collect",return_value=[]),patch.object(rc,"downloaded") as get:
+            with self.assertRaisesRegex(ValueError,"missing completed"):rc.check(615)
+            get.assert_not_called()
+
+
 if __name__=="__main__":unittest.main()
