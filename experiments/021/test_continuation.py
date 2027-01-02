@@ -374,6 +374,33 @@ class Continuations(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"stage timing"):
             timing.measure(make.TUM,[dict(rows[0],new_request_s="1000000"),rows[1]])
 
+    def test_server_readiness_failure(self):
+        rid="sg021-tum-g-20270102-v1"
+        folder=make.HERE/"failures"/rid
+        r=read(folder/"failure.json")
+        src,q=make.build(rid,944,"T4",2570,240,"sg021-tum-g-20270102-u2",None,1,True)
+        self.assertEqual((r["request"],r["job_id"],r["runtime_id"]),(q,rid,rid))
+        self.assertEqual(gzip.decompress((folder/"source.py.gz").read_bytes()),src)
+        self.assertEqual(make.sha(src),r["upload_sha256"])
+        self.assertFalse((RECORDS/rid).exists())
+        prior=read(RECORDS/q["previous"]/"submission.json")
+        self.assertEqual(prior["archive_sha256"],r["prior_archive_sha256"])
+        raw=(folder/"result.json").read_bytes()
+        result=json.loads(raw)
+        log=(folder/"worker.log").read_bytes()
+        helper=(folder/"cache.log").read_bytes()
+        self.assertEqual((make.sha(raw),len(raw)),(r["result_sha256"],r["result_bytes"]))
+        self.assertEqual((make.sha(log),make.sha(helper)),(r["log_sha256"],r["cache_log_sha256"]))
+        self.assertEqual((result["run_id"],result["success"],result["device"]),(rid,False,["Tesla T4"]))
+        self.assertEqual((result["outputs"]["staged"],result["outputs"]["exit"]),([],{"0":1}))
+        self.assertEqual((r["exit_code"],r["cache_exit_code"],r["new_confirmed_attempts"]),(2,1,0))
+        self.assertTrue(r["released_after_recovery"])
+        self.assertIn(b"TimeoutError: server not ready",log)
+        self.assertNotIn(b"READY 944 ",log)
+        self.assertNotIn(b"staged freiburg",log)
+        self.assertIn(b"unexpected source or cache entry",helper)
+        self.assertEqual(log.splitlines()[-1].decode(),f"RESULT {rid} {make.sha(raw)} success False bytes {len(raw)}")
+
     def test_history_of_prelaunch_failure(self):
         folder=make.HERE/"failures/sg021-tum-q-20261231-c1"
         r=read(folder/"failure.json")
