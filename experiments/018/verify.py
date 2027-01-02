@@ -27,6 +27,7 @@ import box_paths
 from gpu_choice import allowed_cards
 import stage_pairs
 import stage_assess
+import frame_jobs
 import stage_repeat
 import direct_assess
 import stability
@@ -250,6 +251,7 @@ def finished_dino(path,spec,result,plans):
 def verify(write=False):
     q=queue()
     preflight_ego.verify(q)
+    frame_jobs.table(q,write)
     plans=planned()
     rows=list(prior(q))+list(cpu(q))
     accepted=list(submissions())
