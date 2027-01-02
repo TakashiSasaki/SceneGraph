@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 import csv,hashlib,json,os,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[2]
 JOBS={"checks":(*range(483,492),539,578),"base":(*range(622,650),609,612),"frozen":tuple(range(492,499)),
-      "r5":(1102,), "ego-local":(617,)}
+      "r5":(1102,), "ego-local":(617,), "box-equal":(762,763,764,765)}
 def now():return datetime.now(timezone.utc).isoformat()
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def run(folder,group="checks",workspace=ROOT):
@@ -26,6 +26,9 @@ def run(folder,group="checks",workspace=ROOT):
                     (args[1]=="tum" or args[2]=="ego_7115c084e3af" or (group=="frozen" and args[1]=="ego" and args[3]=="k2")))
                 or (script=="016/frame_one/assess.py" and args[2]=="base" and args[3] in ("Q","G")
                     and (args[0]=="tum" or args[1]=="ego_7115c084e3af") and args[4:] in ([],["--save"]))
+                or (group=="box-equal" and script=="016/frame_one/assess.py" and
+                    args==["ego","ego_7115c084e3af","equal","Q" if n<764 else "G"]+
+                    (["--save"] if n%2==0 else []))
                 or (n==1102 and script=="016/stage_lookup/lookup.py" and args==["register"])
                 or (n==617 and script=="016/local_compare/run.py" and args==["prepare","ego-k2-v1","ego-k2-local-v1"])
                 or (script=="016/local_compare/run.py" and args in (

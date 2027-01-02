@@ -98,6 +98,16 @@ Kaggle CPUで元動画から[TUM](records/sg018-tum-inputs-20261230-a1/result.js
 |QwenとGemmaの直接生成で検索候補が残るか|622〜649。[箱1本とTUM 6本の各R1-Q、R1-G](../016/frame_one/reports/) の base フォルダーにK0・K1・K2別の集計、時刻、回答、出典を保存して再照合。検索候補は人手確認済みの正解を意味しない。|
 |R3とR4の局所再判定の規模はどう違うか|609・612。[準備時の候補と依頼](records/pc-base-a1/)を番号別に保存。呼び出し数は分割前の見込み。後続のGPU実行時間や成績には算入しない。|
 
+## 箱の動画からそれぞれ45枚を選ぶ方法と検索結果
+
+工程762〜765で変化点45枚と等間隔45枚を比較した。選ばれた画像のうち共通なのは8枚。検索対象は同じ10問。実験016のPython環境でリポジトリのルートから以下を実行すると、Gitで管理している予測からQwenとGemmaの検索をやり直せる。モデルと動画のダウンロードは不要。
+
+```powershell
+python -B -X utf8 experiments/018/replay_box_equal.py
+```
+
+[60枚の記録](../../reproduce/inventory/box-history/predictions.jsonl.gz)と[残り510枚の記録](records/pc-482/closed/predictions.jsonl.gz)を読み、今回使った各97枚の出典、時刻、選択した応答を照合する。K0・K1・K1_equal・K2、物品の対応付け2方式を組み合わせ、モデルごとに80回答、先頭候補の時刻と各条件の集計を再計算する。保存時と再計算時のコマンドと秒数は[実行台帳](records/pc-box-equal-a1/events.jsonl)を参照。K4は別途新規推論が必要なので今回の集計に含めない。
+
 ## 工程1102　R5の登録の照合
 
 [R5の計画](../016/stage_lookup/registered.json)では、QwenまたはGemmaで物品名を出し、Grounding DINOで再探索してから同じ言語モデルで全景・局所を判定する。工程1102の `register` は既に作成された計画を元の画像やスクリプトと照合する。今回の[実行ログと入力](records/pc-r5-a1/)では、EgoViz 8本915枚とTUM 6本1,185枚が対象だった。2モデルと2方式を掛けて予定は8,400件。照合にかかった88.96秒は推論時間に加えない。
