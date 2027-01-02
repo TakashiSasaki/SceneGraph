@@ -37,6 +37,22 @@ class LocalRank(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"duplicate"):
             audit.check_ranks(self.cfg,self.rows[:-1]+self.rows[:1])
 
+    def test_preserve_scanned_rank_gzip(self):
+        with tempfile.TemporaryDirectory() as root:
+            dest=Path(root)/"ranks.jsonl.gz"
+            raw=b'{"order":[2,0,1]}\n'
+            blob=gzip.compress(raw,compresslevel=9,mtime=0)
+            with self.assertRaisesRegex(ValueError,"review before exporting"):
+                audit.put_ranks(dest,gzip.compress(b'{"ref":"x-amz-signature=example"}',mtime=0))
+            with self.assertRaisesRegex(ValueError,"different rank gzip"):
+                audit.put_ranks(dest,gzip.compress(raw,compresslevel=9,mtime=1))
+            self.assertFalse(dest.exists())
+            audit.put_ranks(dest,blob)
+            audit.put_ranks(dest,blob)
+            with self.assertRaisesRegex(ValueError,"immutable rank"):
+                audit.put_ranks(dest,gzip.compress(raw*2,compresslevel=9,mtime=0))
+            self.assertEqual(dest.read_bytes(),blob)
+
     def test_query_bound(self):
         first=next(r for r in self.rows if r["method"]["fusion"]["returned"])
         original=first["method"]["fusion"]

@@ -159,6 +159,17 @@ def check(plan,receipt,cfg,data,events,logs):
         previous=end
 
 
+def put_ranks(path, blob):
+    """Scan the JSON, not arbitrary deflate bytes. Match the original metadata-free gzip."""
+    data=gzip.decompress(blob)
+    safe(data)
+    require(gzip.compress(data,compresslevel=9,mtime=0)==blob,"different rank gzip encoding")
+    if path.exists():
+        require(path.read_bytes()==blob,"immutable rank artifact")
+        return
+    with path.open("xb") as f:f.write(blob)
+
+
 def capture(n):
     plan=recipe(n,script_jobs())
     src=WORK/f"pc-{n}"
@@ -176,8 +187,7 @@ def capture(n):
     put(dest/"events.jsonl",raw)
     for e,b in zip(events,logs):put(dest/(str(e["number"])+".log.gz"),b,True)
     put(dest/"registry.json.gz",registry,True)
-    safe(gzip.decompress(ranks))
-    put(dest/"ranks.jsonl.gz",ranks)
+    put_ranks(dest/"ranks.jsonl.gz",ranks)
     put(dest/"receipt.json",packed(dict(plan=plan,archive=item,events_sha256=sha(raw),ranking=receipt)))
     print(item)
 
