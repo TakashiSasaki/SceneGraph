@@ -2,6 +2,21 @@
 
 [試行別の時間](time.tsv) ｜ [全回答・終了理由・正誤](predictions.tsv) ｜ [同条件のCPUとTPU](cpu-tpu.tsv)
 
+## TPUで画像推論できたか
+
+2027年1月3日03時42分58秒（JST）の時点で、この研究のTPUでの画像推論完了は0件。実際の生成速度、精度、Gemmaの実機互換性は未測定。Kaggleで利用時間が計上されたことや、バッチが起動したことだけではモデルの動作を確認できない。
+
+|申請|確認できた段階|画像推論|
+|---|---|---|
+|Kaggle 対話型 [v5e-8](interactive/sg019-t1-interactive.json)・[v6e-8](interactive/sg019-t2-interactive.json)|各約1時間で未接続のまま取り消しを確認|未着手|
+|Kaggle バッチ [v6e-8](records/sg019-tpu6-control-20261231-b1/result.json)|受付から約58時間16分後に起動し、開始期限を過ぎていたため終了|未着手|
+|Kaggle 対話型 [v6e-8再試行](interactive/sg019-t3-interactive.json)|申請から22,408秒（6時間13分28秒）後も接続待ち。観測継続中|未着手|
+|Colab [v6e-1](../020/records/sg020-v6e1-20261231-a1/allocation.json)・[v5e-1](../020/records/sg020-v5e1-20261231-a1/allocation.json)|作成要求が各120秒でタイムアウトし、再照会でも見つからなかった|実行記録なし|
+
+Gemmaの動作を確認できた比較対象は[KaggleのCPUとColabのL4](../020/README.md)。これらの結果をTPUの成功数に含めない。
+
+## バッチの起動と終了
+
 2027年1月2日 21時25分57秒（JST）に [v6e-8バッチ第1版](records/sg019-tpu6-control-20261231-b1/status.json) の終了を確認した。Kaggleの状態は `ERROR`。[実行記録](records/sg019-tpu6-control-20261231-b1/result.json)では同日18時08分02秒にスクリプトが開始した。受付から起動まで209,748.58秒（約58時間16分）。17時02分11秒にはまだ待機中で、起動後に状態を照会するまでの約3時間18分は待ち時間に含めていない。
 
 [実行コードの399～400行目](records/sg019-tpu6-control-20261231-b1/source.py#L399-L400)で、事前に定めた開始期限（1月1日0時、JST）を過ぎたため `TimeoutError` を出して停止した。コードの実行は約0.00031秒。デバイスの照会、行列積、重みの読み込み、画像推論は行っていない。回答は0件。v6e-8の申請でスクリプトが起動したことは確認できる。実機の機種・台数やGemmaがTPUで動作したかどうかは判定できない。CPUとTPUの比較表は0件のまま。
