@@ -269,7 +269,13 @@ class Continuations(unittest.TestCase):
                 make.build("sg021-test-checkpoints",1363,"T4",2380,240,checkpoint_every=every)
 
     def test_refused_launch_not_counted(self):
-        rid="sg021-tum-q-20270101-d3"
+        for prefix,number,work in [("sg021-tum-q-20270101-d",1363,2220),
+                                   ("sg021-tum-g-20270102-u",944,2190)]:
+            with self.subTest(prefix=prefix):
+                self.refused_run(prefix,number,work)
+
+    def refused_run(self,prefix,number,work):
+        rid=prefix+"3"
         f=read(make.HERE/"failures"/rid/"failure.json")
         self.assertFalse((RECORDS/rid).exists())
         self.assertIsNone(f["pid"])
@@ -277,8 +283,14 @@ class Continuations(unittest.TestCase):
         self.assertFalse(f["inference_started"])
         self.assertEqual(f["status"],"needs_verification")
         self.assertEqual(f["files_observed"],[rid+".py"])
-        raw,q=make.build(rid,1363,"T4",2220,240,"sg021-tum-q-20270101-d2",
-                         "sg021-tum-q-20270101-d1",1)
+        self.assertEqual(f["host_registry_status"],"runtime_deleted")
+        self.assertTrue(f["released_after_prior_recovery"])
+        if number==944:
+            self.assertTrue(all(f[k] for k in ("log_absent","reservation_absent","worker_directory_absent")))
+            self.assertTrue(f["preflight"]["listed"])
+            self.assertEqual(f["preflight"]["assignments"],1)
+            self.assertEqual(f["post_release"],{"assignments":0,"ccu_per_hour":0})
+        raw,q=make.build(rid,number,"T4",work,240,prefix+"2",prefix+"1",1)
         self.assertEqual(q,f["request"])
         self.assertEqual(make.sha(raw),f["uploaded_sha256"])
         record=read(RECORDS/q["previous"]/"vm-exit.json")
