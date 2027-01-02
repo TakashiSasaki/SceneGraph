@@ -11,10 +11,11 @@ sys.path.insert(0,str(HERE.parent/"018"))
 from prepare import PREV, BASE, exact, reference
 
 
-def build(rid):
+def build(rid, accelerator="T4"):
+    if accelerator not in ("T4","L4"):raise ValueError("unsupported accelerator")
     if not re.fullmatch(r"sg022-fixed-[a-z0-9-]{5,28}",rid):raise ValueError("run ID")
     pins=json.loads((PREV/"records/sg017-assets-20261230-a1/result.json").read_bytes())["outputs"]
-    spec=dict(run_id=rid,stage="single",base=BASE,machine_shape="T4",platform="colab",
+    spec=dict(run_id=rid,stage="single",base=BASE,machine_shape=accelerator,platform="colab",
               assets_sha256=pins["manifest_sha256"],server_sha256=pins["binary_sha256"],
               timeout_seconds=2100,enable_internet=True)
     worker=(PREV/"worker.py").read_text(encoding="utf8").split("def launch():")[0]
@@ -23,8 +24,8 @@ def build(rid):
                  '        traceback.print_tb(exc.__traceback__)\n        print("FAILED",report["error"],flush=True)\n        raise SystemExit(2) from None\n')
     main=reference()
     main=exact(main,'require(count>=1 and all("L4" in n.split() for n in names),"expected L4 hardware")',
-               'require(count==1 and all("T4" in n.split() for n in names),"expected one T4")')
-    main=exact(main,"Single-device L4 reference","Single T4 Colab replay")
+               f'require(count==1 and all("{accelerator}" in n.split() for n in names),"expected one {accelerator}")')
+    main=exact(main,"Single-device L4 reference",f"Single {accelerator} Colab replay")
     main=exact(main,'marker,=Path("/kaggle/input").rglob("verified-assets.json")','marker=download(root,report)')
     main=exact(main,'pins["linux/llama-server"]=file_hash(server)',
                'pins["linux/llama-server"]=file_hash(server)\n    require(pins["linux/llama-server"]==SPEC["server_sha256"],"server hash")')
@@ -49,8 +50,9 @@ def build(rid):
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("run_id")
+    cli.add_argument("--accelerator",choices=("T4","L4"),default="T4")
     args=cli.parse_args()
-    code,spec=build(args.run_id)
+    code,spec=build(args.run_id,args.accelerator)
     wd=HERE.parents[1]/".local/022"/args.run_id
     wd.mkdir(parents=True,exist_ok=False)
     (wd/"source.py").write_bytes(code)

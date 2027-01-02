@@ -247,7 +247,8 @@ def measurements(rid,plan,pc,data):
           [f'RESULT {rid} {sha(data["result.json"])} success True bytes {len(data["result.json"])}'],"end marker")
     report=json.loads(data["result.json"])
     check(report["success"] and report["run_id"]==rid and report["base"]==plan["base"] and
-          len(report["device"])==1 and "T4" in report["device"][0].split() and
+          len(report["device"])==1 and plan["machine_shape"] in ("T4","L4") and
+          plan["machine_shape"] in report["device"][0].split() and
           report["machine_shape"]==plan["machine_shape"],"Colab hardware")
     start,end=map(stamp,(report["started_utc"],report["finished_utc"]))
     check(0<report["elapsed_s"]<plan["timeout_seconds"] and start<end and
