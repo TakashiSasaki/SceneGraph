@@ -136,6 +136,20 @@ python -B -S -X utf8 experiments/018/test_frame_jobs.py
 - 維持担当者は同じ実行単位の全コマンドが終了して `drained` が記録されてから `one_archive.py 工程番号 --capture 実行名` を使う。GPUジョブを新たに起動する操作は含まない。ローカル原本との照合後、Gitの記録とZIPはそれぞれ検査して公開する。
 - 公開された区分の追試は `python -B -S -X utf8 experiments/018/release_check.py 工程番号` で一時フォルダーに取得して検証する。手元にZIPがある場合は `one_archive.py 工程番号 --offline --cache ZIPのあるディレクトリ` を使う。記録のない時点でも `python -B -X utf8 experiments/018/test_one_archive.py` で模擬台帳に対する検査は実行できる。
 
+### 直接生成から物品検索までをGitだけで検証する
+
+[replay_one.py](replay_one.py) は、保存済みの予測、画像の識別子、時刻、画像ハッシュ、応答への参照を照合し、検索順位・最後の観測時刻・集計表を再計算する。K4のある条件では物品と関係がK2と一致するかも確認する。実験016のPython環境でリポジトリ直下から実行する。動画、重み、GPU、公開ZIPの取得は不要。応答原本のバイト列まで検査する場合は、上記の原本照合を併用する。
+
+```powershell
+python -B -X utf8 experiments/018/replay_one.py 622 624 762 764
+python -B -X utf8 experiments/018/replay_one.py
+python -B -X utf8 experiments/018/test_one_assess.py
+```
+
+最初の行では箱のK0・K1・K2と等間隔選択をQwen・Gemmaで確認する。指定するのは対応表の `direct_search`（検索の保存工程）。2行目は完了表にある全組が対象。初回の検証では、14動画×2モデルの28組で1,680件、箱の等間隔を含む2組で160件、計1,840件が一致した。同じ質問を複数の条件で使うため、独立した質問数や正解数には使わない。
+
+維持担当者は `python -B -S -X utf8 experiments/018/one_assess.py` で、直接生成の新しい区分を含み、入力の検証を終えた保存・再計算の組だけを列挙できる。原本があるPCで `-S` を外し、`--record` の後ろに先頭の保存番号を指定して実行する。記録時には元の検索コードで2回実行し、さらにGit用の予測から回答を照合する。全件が一致した場合だけ検証記録を作成する。
+
 ## 箱の動画からそれぞれ45枚を選ぶ方法と検索結果
 
 工程762〜765で変化点45枚と等間隔45枚を比較した。選ばれた画像のうち共通なのは8枚。検索対象は同じ10問。実験016のPython環境でリポジトリのルートから以下を実行すると、Gitで管理している予測からQwenとGemmaの検索をやり直せる。モデルと動画のダウンロードは不要。

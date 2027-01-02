@@ -12,7 +12,7 @@ from replay_search import EXP, assess
 import stage_assess as stage
 
 
-def linked(p, ref, run, arm, clock, png):
+def linked(p, ref, run, arm, clock, png, *, prefix="frame_stage/runs/"):
     """The output digest is a reference. Only a raw ZIP can verify its original bytes."""
     fid = p["frame_id"]
     unit = fid.replace(":", "_")
@@ -20,7 +20,7 @@ def linked(p, ref, run, arm, clock, png):
     require(p["run_id"] == run and p["id"] == unit and p["condition"] == arm
             and p["task_id"] == task == arm + "/" + unit and p["outcome"] == state
             and p["t_ms"] == clock and p["sha256"] == png, "wrong frame, clock, task or input")
-    require(path == "frame_stage/runs/" + run + "/" + p["source_ref"]
+    require(path == prefix + run + "/" + p["source_ref"]
             and re.fullmatch(r"raw/([0-9a-f]{2})/\1[0-9a-f]{30}/output\.json", p["source_ref"])
             and re.fullmatch("[0-9a-f]{64}", digest), "wrong response reference")
     require(state == "ok" or not (p["nodes"] or p["edges"]), "graph from a failed record")

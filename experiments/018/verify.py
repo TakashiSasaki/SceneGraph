@@ -29,6 +29,7 @@ import stage_pairs
 import stage_assess
 import frame_jobs
 import one_archive
+import one_assess
 import stage_repeat
 import direct_assess
 import stability
@@ -283,6 +284,7 @@ def verify(write=False):
     rows.extend(pc_archive.collect(q,pc_archive.GAP))
     rows.extend(local_archive.collect(q))
     rows.extend(one_archive.collect(q))
+    rows.extend(one_assess.collect(q, set(range(1, 473)) | {r[0] for r in rows}))
     rows.extend(local_rank_evidence.collect(q))
     local_pairs.table(write)
     for path,spec,result in accepted:
