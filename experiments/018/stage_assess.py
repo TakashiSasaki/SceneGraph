@@ -16,7 +16,7 @@ import zipfile
 import archives
 from capture import RECORDS, ROOT, WORK, read, put, packed, require, safe, sha
 from control import worker
-from stage_archive import process,rows
+from stage_archive import DEFAULT_RESERVE_MIB,check_space,process,rows
 from stage_index import selected
 
 EXP=Path("experiments/016")
@@ -111,7 +111,7 @@ def checkout(wd,env=None):
                    input=files,cwd=ROOT,check=True,env=env)
     namespace["normalize"](wd)
 
-def materialize(wd,zpath):
+def materialize(wd,zpath,*,reserve_mib=DEFAULT_RESERVE_MIB):
     """The registered assessor reads the journal and only the final record artifacts."""
     dst=wd/EXP/"frame_stage/runs"/zpath.stem
     require(not dst.exists() and dst.resolve()==dst,"unsafe extraction")
@@ -120,7 +120,7 @@ def materialize(wd,zpath):
         needed={a for t in rows(z,"tasks") if t["stage"]=="record" and t["state"]=="finished"
                 for a in t["output_artifact_ids"]}
         keys.update(a["path"] for a in rows(z,"artifacts") if a["artifact_id"] in needed)
-        require(shutil.disk_usage(wd).free>sum(z.getinfo(k).file_size for k in keys)+5*2**30,"disk reserve")
+        check_space(wd,(z.getinfo(k).file_size for k in keys),reserve_mib)
         for name in keys:
             p=dst/archives.valid_name(name)
             p.parent.mkdir(parents=True,exist_ok=True)
@@ -179,7 +179,8 @@ def store_reports(q,n,wd,events,record,planner=plan,reference=None):
                 with dst.open("xb") as f:f.write(data)
             require(dst.read_bytes()==data,"different published report "+name)
 
-def run(q,n,cache=None,offline=False,record=False):
+def run(q,n,cache=None,offline=False,record=False,*,reserve_mib=DEFAULT_RESERVE_MIB):
+    require(type(reserve_mib) is int and reserve_mib>=0,"invalid disk reserve")
     ready=inventory()
     group=sources(q,n,ready)
     require(group,"missing verified partitions")
@@ -189,10 +190,11 @@ def run(q,n,cache=None,offline=False,record=False):
     with tempfile.TemporaryDirectory(dir=WORK,prefix="assess-") as temp:
         wd=Path(temp).resolve()
         require(wd.parent==WORK.resolve(),"wrong checkout")
+        check_space(wd,[],reserve_mib)
         checkout(wd)
         for rid,r in group:
-            p=process(rid,r["number"],cache,offline)
-            materialize(wd,p)
+            p=process(rid,r["number"],cache,offline,reserve_mib=reserve_mib)
+            materialize(wd,p,reserve_mib=reserve_mib)
         events=calculate(q,n,wd)
         store_reports(q,n,wd,events,record,reference=None if record else read(target))
         if record:put(target,packed(dict(sources=refs(group),events=events)))
@@ -203,6 +205,7 @@ if __name__=="__main__":
     cli.add_argument("--cache",type=Path)
     cli.add_argument("--offline",action="store_true")
     cli.add_argument("--record",action="store_true",help="maintainer: store previously unrecorded reports")
+    cli.add_argument("--reserve-mib",type=int,default=DEFAULT_RESERVE_MIB,help="free margin when downloading or extracting each archive, in MiB (default 5120)")
     a=cli.parse_args()
     with (ROOT/"catalog/queue.tsv").open(encoding="utf-8-sig",newline="") as f:
         q={int(row["number"]):row for row in csv.DictReader(f,delimiter="\t")}
@@ -211,4 +214,4 @@ if __name__=="__main__":
         for rid,r in ready.values():
             n=r["number"]
             print(n,"ready" if sources(q,n,ready) else "waiting","recorded" if receipt_path(ready,n).exists() else "")
-    for n in a.number:run(q,n,a.cache,a.offline,a.record)
+    for n in a.number:run(q,n,a.cache,a.offline,a.record,reserve_mib=a.reserve_mib)

@@ -192,7 +192,22 @@ def context_evidence(path,times):
             errors[key]=dict(status=data.get("http_status"),response=r["response_sha256"],**fields)
     return dict(slots=slots,http_errors=errors)
 
-def process(rid,n,cache=None,offline=False,record=False):
+DEFAULT_RESERVE_MIB=5120
+
+
+def check_space(folder,sizes,reserve_mib):
+    """Budget a 4 KiB allowance per file in addition to the selected free margin."""
+    require(type(reserve_mib) is int and reserve_mib>=0,"invalid disk reserve")
+    required=reserve_mib*2**20
+    for size in sizes:
+        require(type(size) is int and size>=0,"invalid size")
+        required+=size+4096
+    free=shutil.disk_usage(folder).free
+    require(free>=required,f"disk reserve: need {required} bytes including margin, have {free}")
+
+
+def process(rid,n,cache=None,offline=False,record=False,*,reserve_mib=DEFAULT_RESERVE_MIB):
+    require(type(reserve_mib) is int and reserve_mib>=0,"invalid disk reserve")
     row,j,pins=pin(rid,n)
     a=j["archive"]
     require(NAME.fullmatch(a["name"]),"bad staged filename")
@@ -200,7 +215,7 @@ def process(rid,n,cache=None,offline=False,record=False):
     p=dest/a["name"]
     if not offline and not p.exists():
         dest.mkdir(exist_ok=True,parents=True)
-        require(shutil.disk_usage(dest).free>a["bytes"]+5*2**30,"disk reserve")
+        check_space(dest,[a["bytes"]],reserve_mib)
     archives.fetch(f"{archives.RELEASES}/{archives.tag(rid)}/{a['name']}",p,a["bytes"],a["sha256"],offline)
     summary,preds,times=inspect(p,j,pins)
     for name,data in [(f"graphs-{n:04d}.jsonl.gz",preds),(f"calls-{n:04d}.tsv.gz",times),
@@ -221,6 +236,7 @@ if __name__=="__main__":
     cli.add_argument("--cache",type=Path)
     cli.add_argument("--offline",action="store_true")
     cli.add_argument("--record",action="store_true")
+    cli.add_argument("--reserve-mib",type=int,default=DEFAULT_RESERVE_MIB,help="free margin after each new ZIP download, in MiB (default 5120)")
     a=cli.parse_args()
     candidates=[(r["number"],p.name,r) for prefix in ("sg018-","sg021-") for p in sorted(RECORDS.glob(prefix+"*"))
                 if not a.run or a.run==p.name for r in jobs(p.name)]
@@ -230,4 +246,4 @@ if __name__=="__main__":
             print(n,rid,r["records"],r["all_complete"],z["bytes"],z["sha256"],z["name"])
     for n in a.number:
         rid,=[k for i,k,r in candidates if i==n and (a.run or r["all_complete"])]
-        process(rid,n,a.cache,a.offline,a.record)
+        process(rid,n,a.cache,a.offline,a.record,reserve_mib=a.reserve_mib)
