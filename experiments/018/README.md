@@ -8,6 +8,20 @@
 
 [実験017の区切り](../017/) ｜ [追加工程の一覧](completed.tsv) ｜ [各試行の入力・出力・時間](records/) ｜ [所要時間とDGX Sparkの試算](forecast/) ｜ [開発動画と出典](../016/MATERIALS.md) ｜ [全1,854工程の原表](../../catalog/queue.tsv)
 
+## 残りの工程を調べる
+
+```sh
+python -B -S -X utf8 experiments/018/remaining.py
+python -B -S -X utf8 experiments/018/remaining.py --list
+python -B -S -X utf8 experiments/018/remaining.py --json
+```
+
+[原表](../../catalog/queue.tsv)の先頭472工程と[追加分](completed.tsv)を工程番号とコマンドで突き合わせる。標準ライブラリだけで使える。`--list` は実行中を含む未確定の一覧で、実行キューには使わない。再開前には[引き継ぎ](HANDOFF.md)、稼働中のジョブ、保存済みの区間を確認する。証拠の内容まで照合する場合は `verify.py` を実行する。
+
+- `inference` は画像の推論を含み得る工程。R5の `stage_v2.py verify` はモデルで再判定する。一方、段階方式・併用方式の `run_stage.py verify` と `run_mix.py verify` は記録の照合に入る。上流の失敗や候補の有無によって実際の推論回数は変わる。
+- `frame_slots` は直接生成・段階認識・併用の3種類だけを対象に、モデル、収録、区分ごとに入力枚数を数えたもの。同じ画像の重複を含む。段階認識では[区間別の台帳](stage-times.tsv)から全景と局所の両方が確定した枚数を引く。`saved_pairs_in_open_jobs` がその内訳。途中の画像や未公開の進捗は差し引かない。画像単位の失敗も記録が揃えば処理済みになる。
+- 工程の割合から所要時間や検索の正解率は推定できない。たとえば1工程に数千回の生成を含む処理も、保存結果の照合だけで終わる処理もある。
+
 ## 公開ZIPを1件だけ取り直して検証する
 
 [release_check.py](release_check.py) は今回取得するファイルだけを一時フォルダーに置き、サイズ、SHA-256、個々の要求と回答、グラフ、時刻と台帳を検証する。手元にある同じ名前のZIPは変更しない。PCでの全景・局所比較と、ColabやKaggleの段階処理に対応。下の2件は公開原本で検証済み。
